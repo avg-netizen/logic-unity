@@ -1,19 +1,21 @@
-# KT(Σ) implies that the canonical codes are well-ordered: a proof over RCA₀
+# A case of Kruskal's theorem implies that the canonical codes are well-ordered: a proof over RCA₀
 
 24 December 2026 · Claude (Opus 5.6), subagent · Grade of this text: **[hand]**. It is complete in itself: every definition, every recursion and every induction is written out. No step rests on a computer proof. A formal version exists; its names are kept in another file (section 16).
 
 **Theorem.** RCA₀ proves:
  (a) the canonical codes (section 5) with the relation ≺ are a strict linear order;
- (b) if KT(Σ), then no infinite sequence of canonical codes descends in ≺; so with KT(Σ) they are a well-order.
+ (b) if KT(c,g,f), then no infinite sequence of canonical codes descends in ≺; so with KT(c,g,f) they are a well-order.
+
+KT(c,g,f) is Kruskal's theorem for the finite trees that are built from one constant c, a symbol g with one place and a symbol f with three places (1.4).
 
 **What is claimed, and what is not.**
 1. "RCA₀ proves" means: an ordinary proof in which each function is primitive recursive, each induction is for a Π⁰₁ formula, and each set is given by Δ⁰₁-comprehension. All of them are listed.
-2. KT(Σ) is a hypothesis. Nothing is said about its strength, and no implication is reversed.
+2. KT(c,g,f) is a hypothesis. Nothing is said about its strength, and no implication is reversed: it is not shown that it is needed.
 3. Nothing is said about independence, consistency strength, or novelty.
 4. The theorem is about the definitions in sections 2 to 5. It does not show that they are the intended ones (section 15, point 1).
 5. It is not shown here that print(p) is a canonical code for every legal source p, and this is not used. A proof, also over RCA₀ and without ranks: `../unique-reading/PROOF.md` [hand].
 
-**Plan.** Sections 2 to 5: definitions, with a page in words before section 5. Section 6: all functions are total. Sections 7 to 10: notations, the comparator, sums, values of trees. Section 11: part (b); it needs nothing after section 10. Sections 12 and 13: part (a). Section 14: two facts that are not part of the theorem. Sections 15 to 18: points of care, where the formal names are, differences from the older text, instructions for a reader.
+**Plan.** Sections 2 to 5: definitions, with a page in words before section 5. Section 6: all functions are total. Sections 7 to 10: notations, the comparator, sums, the tree of an expression. Section 11: part (b); it needs nothing after section 10. Sections 12 and 13: part (a). Section 14: two facts that are not part of the theorem. Sections 15 to 18: points of care, where the formal names are, differences from the older text, instructions for a reader.
 
 ## 1. The base theory
 
@@ -31,10 +33,14 @@ We do not distinguish an object from its code. **The size of an object is its co
 Two tables, for starting points x and x′, agree wherever both are defined: strong induction on the size z, for the formula "for all y with |y| = z that occur in the two constructions, and for all levels, both tables agree at y if they are defined there"; it is a test with parameters x, x′, because only finitely many y and levels occur. So for y ∈ S(x) the table t_{N−1} of x has the value F(y), and F(x) = h(x, F↾S(x)). Two functions with this equation agree at x by strong induction on |x|. ∎
 The values of F may be as large as they like. The set S(x) must be computed from x alone; it may contain more arguments than h uses.
 
-**1.4 KT(Σ).** Σ has the constants a₀, a₁, a₂, a₃ and the ternary symbols b₀, b₁, b₂, b₃. *Trees* are the closed terms of Σ. s ⊴ t is the test
- * aᵢ ⊴ aⱼ iff i = j; no bⱼ(…) is ⊴ a constant;
- * s ⊴ bⱼ(t₁,t₂,t₃) iff s ⊴ t_k for some k, or s = bⱼ(s₁,s₂,s₃) with s_k ⊴ t_k for k = 1, 2, 3.
-**KT(Σ):** for each infinite sequence (t_n) of trees there are i < j with tᵢ ⊴ t_j.
+**1.4 KT(c,g,f).** *Trees* are the closed terms over a constant c, a symbol g with one place and a symbol f with three places. s ⊴ t ("s is embedded in t") is the test
+ * c ⊴ c; no other tree is ⊴ c;
+ * s ⊴ g(t₁) iff s ⊴ t₁, or s = g(s₁) with s₁ ⊴ t₁;
+ * s ⊴ f(t₁,t₂,t₃) iff s ⊴ t_k for some k ("s goes into a component"), or s = f(s₁,s₂,s₃) with s_k ⊴ t_k for k = 1, 2, 3 ("componentwise").
+**KT(c,g,f):** for each infinite sequence (t_n) of trees there are i < j with tᵢ ⊴ t_j.
+ Two facts. g^a(X) is X with a symbols g in front.
+ (1) *If s ⊴ t and g occurs in s, then g occurs in t; the same for f.* Induction on t, for all s.
+ (2) *Let X and Y begin with f. If g^a(X) ⊴ g^b(Y), then there is a′ ≤ a with a ≤ a′+b and g^{a′}(X) ⊴ Y.* Induction on b, for all a. b = 0: a′ = a. b+1: if g^a(X) ⊴ g^b(Y), the hypothesis. Else a ≥ 1 and g^{a−1}(X) ⊴ g^b(Y); the hypothesis gives a′ ≤ a−1 with a−1 ≤ a′+b.
 
 ## 2. Notations, expressions, the comparator
 
@@ -63,7 +69,7 @@ The values of F may be as large as they like. The set S(x) must be computed from
  x ⊕ [] = x. For y ≠ [] with first term t: [] ⊕ y = y; (h::x′) ⊕ y = y if h < t, and h::(x′ ⊕ y) if not h < t.
  [] ⊙ f = []; x ⊙ 0 = x; for x ≠ [] with first term (o,e) and f ≠ 0: x ⊙ f = [(o, e+f)].
 
-## 3. Scripts, sources, trees of sources
+## 3. Scripts and sources
 
 **3.1 Scripts.** nil | say p | s;t | s^a, with p a number and a a script, the *exponent*. *Base letters* of a script: nil has none, say p has p, s;t those of s and of t, s^a those of s. A script is *live* if it has a base letter, else *dead*.
  cnf(nil) = 0, cnf(say p) = 1, cnf(s;t) = cnf s + cnf t, cnf(s^a) = cnf s ⊙ cnf a.
@@ -81,10 +87,6 @@ The values of F may be as large as they like. The set S(x) must be computed from
 **3.3 The expression p⟨n⟩.** For a list E of expressions and a script s:
  sum_E(nil) = []; sum_E(say p) = [(E[p],0)] if p < |E|, else [(none,0)]; sum_E(s;t) = sum_E s ⊕ sum_E t; sum_E(s^a) = sum_E s ⊙ cnf a.
  seed⟨n⟩ = seed; (raise t)⟨n⟩ = t⟨n+1⟩; (move p q K w)⟨n⟩ = ⟨n; p⟨n⟩, q⟨n⟩; sum_{K⟨n⟩}(read |K| w)⟩, where K⟨n⟩ is the list of the K_i⟨n⟩.
-
-**3.4 The tree of a source.** For a list X of trees and a script s:
- A_X(nil) = a₀; A_X(say p) = X[p] if p < |X|, else a₁; A_X(s;t) = b₀(A_X s, A_X t, a₀); A_X(s^t) = b₁(A_X s, A_[] t, a₀) if s is live, else a₀.
- sh(seed) = a₂; sh(raise t) = b₃(a₀, a₀, sh t); sh(move p q K w) = b₂(sh p, sh q, A_{sh K}(read |K| w)), where sh K is the list of the sh K_i.
 
 ## 4. The canonical source
 
@@ -212,13 +214,11 @@ All functions of sections 2 to 5 are p.r., and so are their graphs as tests. The
 | cmp on expressions and sums, together | a pair (u,v) of the same kind | u+v | moves: (y,y′), (y,v), (y′,u) for each part y of u and y′ of v (p, q, the atom of the first term of c), and (c,c′); sums: (atom, atom) of the first terms, (rest, rest) |
 | x ⊕ y | x, for fixed y | x | rest of x |
 | live, cnf, sel, items, sum_E, base letters | the script | its code | its parts |
-| A_X(s) | (X,s) | s | (X, parts of s); for s = s′^t also ([],t) |
 | process | see 6.1 | | |
 | app x t (12.8) | as process, see 6.1 | | |
 | read d w | (d,w) | w | (d+1, rest of w) |
 | p⟨n⟩ | (n,p) | p | (n+1,t); (n,p), (n,q), (n,K_i) |
-| sh | the source | its code | its parts |
-| s ⊴ t | (s,t) | s+t | (s,t_k), (s_k,t_k) for k = 1, 2, 3 |
+| s ⊴ t | (s,t) | s+t | (s,t_k), (s_k,t_k) for the components |
 | tidy | expression or sum | its code | its parts |
 | v^{(k)} | k | k | k−1 |
 | pw | the notation | its code | e, r |
@@ -229,9 +229,10 @@ All functions of sections 2 to 5 are p.r., and so are their graphs as tests. The
 | the blocks of 5.3 | the word | its length | from left to right, with the list of the lengths so far |
 | D(m,k,P) | (m,k,P) | m | see 6.2 |
 | St(xs,V) | (xs,V) | V | see 6.3 |
-| lv, ord, Ex, Am, Src, val_n(x) (section 10) | the tree x, or (n,x) | x | parts; for b₃ the pair (n+1,x₃) |
+| ν(k); ε(x) (section 10) | k; the notation x | k; x | k−1; e, r |
+| τ_i(u), σ_i(s) (section 10), together | (i,u), (i,s) | u, s | (n,p), (n,q), (n,c); (i,o), (i, rest of s) |
 | legal; sk, f·k (12.6) | the source; the script; the skeleton | its code | its parts |
-| printable at i, reduced (section 12) | (i,u), or u | u | parts, with the new stage j |
+| orderly at i (10.3); printable at i, reduced (section 12) | (i,u), or u | u | parts, with the new stage j |
 
 **6.1 process.** The clause for s;t uses a value of the function as an argument, so 1.3 does not apply as it stands. Let items(nil) = [], items(say p) = [say p], items(s;t) = items(s) ++ items(t), items(s^a) = items(s) if a is dead and [s^a] if a is live. For x and an item u let step_i(x,u) be the clause of process for u; here u is some say p, or s^a with a live, and these clauses do not call process. *Define* process i x t as the result of applying step_i(·,u) to x for the items u of t, from left to right. This is a primitive recursion on the list. The clauses hold: for s;t because the items of s come first, then those of t; for a dead a because the items are those of s.
 
@@ -251,16 +252,14 @@ Inductions on the notation a, for all other notations, unless something else is 
  *Normal form:* for x in normal form so is ins(e,n,x), by its three cases (in the third the leading exponent of x is below e); so a+b is, by induction on a; and ω^{e+f} is.
  From the definition, by the cases for the leading exponent of x: ins(e,n,ins(f,m,x)) = ins(f,m,x) for e < f; ins(e,n,ins(e,m,x)) = ins(e,n+m,x). *Then* ins(e,n,x)+c = ins(e,n,x+c): for x = 0 this is the clause of +. For x = ω^g·m + r: if e < g, both sides are ins(g,m,r+c), by the first identity; if e = g, both are ins(e,n+m,r+c), by the second; if e > g, it is the clause of +. Associativity by induction on a: ((ω^e·n + r)+b)+c = ins(e,n,r+b)+c = ins(e,n,(r+b)+c). And a+0 = ins(e,n,r+0) = ins(e,n,r) = a, since r has a smaller leading exponent.
 
-**7.3** b ≤ a+b; a ≤ a+b; a < a+b if b ≠ 0; b ≤ c ⇒ a+b ≤ a+c; a ≤ b ⇒ a+c ≤ b+c.
- *Three facts on ins,* by cases for the leading exponents: x ≤ ins(e,n,x) and ω^e·n ≤ ins(e,n,x); x ≤ y ⇒ ins(e,n,x) ≤ ins(e,n,y); n ≤ m ⇒ ins(e,n,x) ≤ ins(e,m,x). They give the first and the fourth law by induction on a; the second is the fourth with 0 ≤ b. The third by induction on a: r < r+b, and ω^e·n + r < ins(e,n,y) for each y > r.
- *The last law.* First: (z) if the leading exponent of a is < f, or a = 0, then a+c = c, or a+c has a leading exponent < f, or a+c = 0. Induction on a: r+c is c or has a leading exponent < f or is 0; ins(e,n,·) of a value with a leading exponent > e does nothing, otherwise the leading exponent becomes e < f. Now let a ≤ b, a = ω^e·n + r, b = ω^f·m + s (a = 0 is the first law). If e < f: by (z) a+c = c ≤ b+c, or a+c is 0 or has a leading exponent < f, and ω^f·m ≤ b+c. If e = f and n < m: by (z) for r and e, r+c = c, and ins(e,n,c) ≤ ins(e,m,c) ≤ ins(e,m,s+c); or r+c is 0 or has a leading exponent < e, and ins(e,n,r+c) = ω^e·n + (r+c) < ω^e·m ≤ b+c. If e = f, n = m: r ≤ s, the hypothesis r+c ≤ s+c, and ins is monotone. (If e = f and n > m, or e > f, then not a ≤ b.)
+**7.3** For x = ω^e·n + r in normal form: r < x and e < x. And a+b ≠ 0 iff a ≠ 0 or b ≠ 0.
+ r = 0, or the leading exponent of r is below e. *e < ω^e·n + r for all n, r:* induction on e. For e = ω^g·m + s the hypothesis for g gives g < e; and g is the leading exponent of the left side, e that of the right side. The last claim: ins(e,n,x) is never 0.
 
-**7.4** (a⊙e)⊙f = a⊙(e+f); 1⊙f = ω^f; ω^{e+f} = ω^e⊙f; a⊙f ≠ 0 iff a ≠ 0; a ≤ b and e ≤ f ⇒ a⊙e ≤ b⊙f; a ≤ a⊙f; ω^f ≤ a⊙f if a ≠ 0; a < ω^a.
- The first four are the clauses with 7.2. *Monotone:* let a, b ≠ 0 with leading exponents g ≤ h. e = f = 0: clear. e = 0 < f: g < h+f by 7.3, so a < ω^{h+f}. e ≠ 0: then f ≠ 0 and g+e ≤ h+f. Then a = a⊙0 ≤ a⊙f. ω^f ≤ a⊙f: for f = 0 it is 1 ≤ a; else f ≤ g+f. *Last:* e < ω^e·n + r for all n, r, by induction on e: for e = ω^g·m + s the hypothesis for g gives g < e, and g is the leading exponent of the left side, e that of the right side. So for a = ω^e·n + r we have e < a, hence a < ω^a.
+**7.4** (a⊙e)⊙f = a⊙(e+f); 1⊙f = ω^f; ω^{e+f} = ω^e⊙f; a⊙f ≠ 0 iff a ≠ 0. These are the clauses, with 7.2.
 
 **7.5** ω^e·k + ω^e = ω^e·(k+1) (from ins), and ω^e·k + r in normal form is the sum of ω^e·k and r.
 
-**7.6** cnf(s) ≠ 0 iff s is live. Induction on the script; a+b ≠ 0 iff a ≠ 0 or b ≠ 0; a⊙f ≠ 0 iff a ≠ 0.
+**7.6** cnf(s) ≠ 0 iff s is live. Induction on the script; 7.3, 7.4.
 
 ## 8. The comparator is a total preorder
 
@@ -309,49 +308,54 @@ x, y, z are sums, t is the first term of y. Inductions are on x, for all other s
 
 **9.1** x = h::x′ sorted ⇒ x′ < x. If x′ = [], clear. Else its first term h′ is ≤ h; if h′ < h, clear; if h′ ≡ h, the hypothesis says that the rest of x′ is < x′.
 **9.2** x, y sorted ⇒ x⊕y and x⊙f are sorted. (If not h < t, the first term of x′⊕y is that of x′ or t, and h is below neither.) Hence sum_E(s) is sorted (induction on the script).
-**9.3** x ≤ x⊕y. If x = [], or h < t for the first term h of x, then x ≤ y = x⊕y. Else the first terms are equal; the hypothesis for the rest.
-**9.4** y sorted ⇒ y ≤ x⊕y. First term h of x. If h < t, or x = []: equal. If h > t: clear. If h ≡ t: the rest y′ of y satisfies y′ < y ≤ x′⊕y, by 9.1 and the hypothesis.
-**9.5** x ≤ x′, y ≤ y′, y sorted ⇒ x⊕y ≤ x′⊕y′.
- *First x⊕y ≤ x′⊕y,* for y ≠ [], induction on x for all x′. x = []: 9.4. Else the first terms are h ≤ h′. If h < t: x⊕y = y ≤ x′⊕y by 9.4. If not h < t, then not h′ < t; h < h′ is clear, and for h ≡ h′ use the hypothesis for the rests.
- *Then x′⊕y ≤ x′⊕y′.* If y = []: 9.3. Else y′ ≠ [], with first terms t ≤ t′. Induction on x′. x′ = []: the claim is y ≤ y′. Else let h be the first term of x′. h < t: then h < t′, and the claim is y ≤ y′. Not h < t, but h < t′: the left side begins with h, the right side with t′. Not h < t′: the hypothesis for the rest.
-**9.6** (x⊕y)⊕z = x⊕(y⊕z), for all sums; (x⊙e)⊙f = x⊙(e+f). *First:* for y = [] or z = [] both sides are the same by definition. Let y, z ≠ [] with first terms t, t₁. Induction on x, first term h (x = [] is clear). The first term of y⊕z is t if not t < t₁, and t₁ if t < t₁ (then y⊕z = z); so it is the larger of the two. If h < t: both sides are y⊕z. If not h < t, but h < t₁: then t < t₁, y⊕z = z, and both sides are z. Else both sides begin with h; the hypothesis. *Second:* 7.2.
-**9.7** x ≤ x⊙f; x ≤ y and f ≤ g ⇒ x⊙f ≤ y⊙g. For x ≠ [] let (o,e), (o′,e′) be the first terms of x and y; then o ≤ o′. If o < o′, clear. Let o ≡ o′, so e ≤ e′. If f = g = 0: clear. If f = 0 < g: e < e′+g by 7.3, so x < y⊙g. If f ≠ 0: then g ≠ 0 and e+f ≤ e′+g. The first claim is x⊙0 ≤ x⊙f.
-**9.8** sum_E(s) ≠ [] iff s is live. If |E| = |E′| and E[i] ≤ E′[i] for all i, then sum_E(s) ≤ sum_{E′}(s). (Only the first statement is used below.) Induction on the script; 9.5, 9.7.
-**9.9 (pure sums)** Let PB(x,a) mean: x = [] iff a = 0; and if x ≠ [], its first term is (none,e) with ω^e ≤ a.
- PB(x,a), PB(y,b) ⇒ PB(x⊕y, a+b): the first term of x⊕y is that of x or that of y; 7.3. PB(x,a) ⇒ PB(x⊙f, a⊙f): for f ≠ 0, ω^{e+f} = ω^e⊙f ≤ a⊙f; 7.4.
- **If x ≠ [] and PB(y,b), then y ≤ x⊙b.** If y = [], clear. Else b ≠ 0; let (none,e) be the first term of y and (o,e₁) that of x; x⊙b = [(o,e₁+b)]. If o is an atom, y < x⊙b. If o is none: e < ω^e ≤ b ≤ e₁+b, so again y < x⊙b.
+**9.3** (x⊕y)⊕z = x⊕(y⊕z), for all sums; (x⊙e)⊙f = x⊙(e+f). *First:* for y = [] or z = [] both sides are the same by definition. Let y, z ≠ [] with first terms t, t₁. Induction on x, first term h (x = [] is clear). The first term of y⊕z is t if not t < t₁, and t₁ if t < t₁ (then y⊕z = z); so it is the larger of the two. If h < t: both sides are y⊕z. If not h < t, but h < t₁: then t < t₁, y⊕z = z, and both sides are z. Else both sides begin with h; the hypothesis. *Second:* 7.2.
 
-## 10. An embedding of trees does not lower the value
+## 10. The tree of an expression
 
-**10.1 Values.** For trees x and numbers n:
- ord a₁ = 1; ord b₀(x,y,z) = ord x + ord y; ord b₁(x,y,z) = ord x ⊙ ord y; ord x = 0 for all other trees.
- val_n a₀ = val_n a₃ = []; val_n a₁ = [(none,0)]; val_n a₂ = [(seed,0)]; val_n b₀(x,y,z) = val_n x ⊕ val_n y; val_n b₁(x,y,z) = val_n x ⊙ ord y; val_n b₂(x,y,z) = [(⟨n; hd(val_n x), hd(val_n y); val_n z⟩, 0)]; val_n b₃(x,y,z) = val_{n+1} z.
- *Tests.* lv: a₁, a₂ yes; a₀, a₃ no; b₀(x,y,z): lv x or lv y; b₁(x,y,z): lv x; b₂: yes; b₃(x,y,z): lv z.
- * Ex: a₀; a₁; b₀(x,y,a₀) with Ex x, Ex y; b₁(x,y,a₀) with Ex x, Ex y, lv x.
- * Src: a₂; b₂(x,y,z) with Src x, Src y, Am z; b₃(a₀,a₀,z) with Src z.
- * Am: all trees in Src; a₀; a₁; b₀(x,y,a₀) with Am x, Am y; b₁(x,y,a₀) with Am x, Ex y, lv x.
+This section maps each expression to a tree, so that an embedding of the trees does not lower the expression. Two things need care. A move and a term of a sum are both written with f; they are kept apart by g, which occurs in the tree of every expression, but never in the tree of a notation. And the stage of an expression is counted from the stage of the move around it.
 
-**10.2** *Inductions on x, for all n.* (V1) lv x iff val_n x ≠ []. (V2) Src x ⇒ val_n x = [(e,0)] for some expression e. (V3) Ex x ⇒ Am x and PB(val_n x, ord x) (9.9). So Ex x and lv x give ord x ≠ 0, by (V1). (V4) val_n x is sorted (9.2).
+**10.1 The trees.** For numbers k, i, notations x, expressions u and sums s:
+ * ν(0) = c; ν(k+1) = f(ν(k), c, c).
+ * ε(0) = c; ε(ω^e·n + r) = f(ν(n−1), ε(e), ε(r)).
+ * τ_i(seed) = g(c); τ_i(⟨n;p,q;c′⟩) = g^{n∸i}( f(τ_n(p), τ_n(q), σ_n(c′)) ); and τ_i(none) = c.
+ * σ_i([]) = c; σ_i((o,e)::r) = f(τ_i(o), ε(e), σ_i(r)).
 
-**10.3** Let X be a list of trees and E a list of expressions, |X| = |E|, Src X[i] and val_n X[i] = [(E[i],0)] for all i. Then for all scripts s: Am(A_X s) and val_n(A_X s) = sum_E(s). If X = [], also Ex(A_[] s) and ord(A_[] s) = cnf s.
- *Induction on s,* first for X = E = [], then in general. The only case that is not immediate is s^t. s live: A_X(s^t) = b₁(A_X s, A_[] t, a₀); lv(A_X s) by (V1), since val_n(A_X s) = sum_E(s) ≠ [] by 9.8; Ex(A_[] t) and ord(A_[] t) = cnf t by the case X = []; so the value is sum_E s ⊙ cnf t. s dead: A_X(s^t) = a₀, and sum_E(s) ⊙ cnf t = [], cnf(s) ⊙ cnf t = 0 by 9.8, 7.6.
+ So g does not occur in ν(k) or ε(x), and g occurs in τ_i(u) for each expression u (inductions on k, x, u).
 
-**10.4** For each source p, legal or not: Src(sh p), and val_n(sh p) = [(p⟨n⟩,0)] for all n. *Induction on p, for all n.* seed: clear. raise t: val_n(sh(raise t)) = val_{n+1}(sh t). move: the hypothesis for p, q and the kids, and 10.3 with X = sh K, E = K⟨n⟩.
+**10.2 Notations.**
+ (1) *If f(x₁,x₂,x₃) ⊴ ν(k), then x₂ = x₃ = c, and if moreover x₁ = ν(m), then m < k. If ν(m) ⊴ ν(k), then m ≤ k.* Induction on k; for each k the second statement follows from the first, since ν(m) = f(ν(m−1),c,c) for m ≥ 1. k = 0: f(…) is not ⊴ c. k+1: if f(x₁,x₂,x₃) goes into a component, this is ν(k), and the hypothesis applies. Componentwise: x₂ ⊴ c, x₃ ⊴ c, and ν(m) ⊴ ν(k) gives m ≤ k.
+ (2) ***ε(x) ⊴ ε(y) ⇒ x ≤ y.*** Induction on y, for all x. x = 0 is clear; if y = 0, then ε(x) = c and x = 0. Let x = ω^e·n + r, y = ω^{e′}·n′ + r′. If ε(x) ⊴ ν(n′−1): by (1) ε(e) = ε(r) = c, so x = ω⁰·n, and n < n′; so x < y. If ε(x) ⊴ ε(e′) or ε(x) ⊴ ε(r′): x ≤ e′ or x ≤ r′ by the hypothesis, and both are < y by 7.3. Componentwise: n ≤ n′ by (1), e ≤ e′ and r ≤ r′ by the hypothesis; so x ≤ y.
+ (3) *If s = (o,e)::r and σ_i(s) ⊴ ε(x), then o is none and e < x.* If o were an expression, g would occur in ε(x), by 1.4 (1). The rest by induction on x; x = 0 is impossible. Let x = ω^a·n + b. If σ_i(s) ⊴ ν(n−1): ε(e) = c by (1), so e = 0 < x. If σ_i(s) ⊴ ε(a) or ⊴ ε(b): e < a or e < b, and 7.3. Componentwise: e ≤ a by (2), and a < x.
 
-**10.5** Am x ⇒ val_n x ≤ val_{n+1} x. *Induction on x, for all n.* Constants: equal. b₀: 9.5 with (V4). b₁: 9.7. b₂: 8.6 with n ≤ n+1; by (V2) the comparison of val_n x₁ and val_{n+1} x₁ is that of their atoms. b₃: the hypothesis at n+1.
+**10.3 Orderly expressions.** The seed is *orderly at i*; ⟨j;a,b;s⟩ is orderly at i if i ≤ j, and a, b and s are orderly at j. A sum is orderly at j if it is sorted and each of its atoms is orderly at j; terms without an atom are allowed. If something is orderly at j and i ≤ j, it is orderly at i.
+ **For each source p, legal or not, and each n: p⟨n⟩ is orderly at n.** *Induction on p, for all n.* seed: clear. raise t: t⟨n+1⟩ is orderly at n+1, so at n. move p q K w: the stage is n; p⟨n⟩, q⟨n⟩ and all K_k⟨n⟩ are orderly at n by the hypothesis. The sum is sorted by 9.2, and each atom in it is one of the K_k⟨n⟩ (for sum_E(s), induction on the script s: the terms of x⊕y are terms of x or y; x⊙f is [], x, or one term with the first atom of x, if there is one).
 
-**10.6** Ex x, Ex y, x ⊴ y ⇒ ord x ≤ ord y. *Induction on y, for all x.* y constant: x = y. Equal symbols: 7.3, 7.4. Else x ⊴ a component of y. The third component is a₀: x = a₀, ord x = 0. For b₀: a component is ≤ the sum. For b₁(y₁,y₂,a₀): ord y₁ ≤ ord y₁ ⊙ ord y₂; and ord y₂ < ω^{ord y₂} ≤ ord y₁ ⊙ ord y₂, since ord y₁ ≠ 0 by lv y₁ and 10.2.
+**10.4 Lemma.** Let i ≤ j, let the expression u and the sum s be orderly at i, and the expression v and the sum t orderly at j. Then
+ (A) **τ_i(u) ⊴ τ_j(v) ⇒ u ≤ v;**
+ (B) τ_i(u) ⊴ σ_j(t) ⇒ t ≠ [], the first term of t has an atom b, and u ≤ b;
+ (C) σ_i(s) ⊴ τ_j(v) ⇒ s ≤ [(v,0)];
+ (D) σ_i(s) ⊴ σ_j(t) ⇒ s ≤ t.
 
-**10.7** Am x, Am y, x ⊴ y ⇒ val_n x ≤ val_n y for all n. *Induction on y, for all x and n.* y constant: x = y.
- *Equal symbols, componentwise.* b₀: 9.5, (V4). b₁: 9.7 with 10.6 for the exponents. b₂: 8.6, (V2). b₃: the hypothesis at n+1.
- *x ⊴ a component.* The components of y are in Am (for the second component of b₁ by (V3)), so the hypothesis gives val_n x ≤ the value of that component. It remains:
- b₀(y₁,y₂,a₀): 9.3, and 9.4 with (V4). b₁(y₁,y₂,a₀): val_n y₁ ≤ val_n y₁ ⊙ ord y₂ by 9.7; and val_n y₂ ≤ val_n y₁ ⊙ ord y₂ by 9.9, since PB(val_n y₂, ord y₂) by (V3) and val_n y₁ ≠ [] by (V1). b₂(y₁,y₂,y₃): 8.4, with (V2) for y₁, y₂. b₃(a₀,a₀,y₃): 10.5 for y₃. A component a₀: x = a₀ and val_n x = []. ∎
+ *One induction for all four, on the object at the right side* (v or t), *for all u, s, i, j.* The seed is ≤ each expression, and [] is ≤ each sum; so in (A) let u be a move, and in (C), (D) let s = (o,e)::r. Then f occurs in the tree at the left side; in (B) g occurs in it. In all comparisons 8.5 is used without mention.
 
-**10.8** **sh p ⊴ sh q ⇒ p⟨n⟩ ≤ q⟨n⟩**, for all sources p, q and all n. By 10.4 and 10.7.
+ *v = seed.* τ_j(v) = g(c) contains no f; by 1.4 (1) there is nothing to show.
+
+ *v = ⟨n′;p′,q′;c′⟩.* Then i ≤ j ≤ n′; p′, q′, c′ are orderly at n′, and τ_j(v) = g^{n′−j}(Y) with Y = f(τ_{n′}(p′), τ_{n′}(q′), σ_{n′}(c′)).
+ (∗) If k ≤ n′, u is orderly at k, and τ_k(u) goes into a component of Y, then u ≤ v. For by the hypothesis (A), (A), (B): u ≤ p′, or u ≤ q′, or u ≤ b for the first atom b of c′. Now p′ < v, q′ ≤ v, c′ ≤ [(v,0)] by 8.4; the last gives b ≤ v.
+ (A) Let u = ⟨n;p,q;c⟩, i ≤ n, and X = f(τ_n(p), τ_n(q), σ_n(c)). By 1.4 (2) there is a ≤ n−i with n−i ≤ a+(n′−j) and g^a(X) ⊴ Y. Put k = n−a. Then i ≤ k ≤ n, k ≤ i+(n′−j) ≤ n′, u is orderly at k, and g^a(X) = τ_k(u). If it goes into a component of Y, use (∗). Else a = 0, because Y begins with f; so n = k ≤ n′, and X ⊴ Y componentwise. The hypothesis (A), (A), (D) gives p ≤ p′, q ≤ q′, c ≤ c′. By 8.6 u ≤ v.
+ (C) If o is none, s < [(v,0)]. Let o be an expression. By 1.4 (2) with a = 0, σ_i(s) ⊴ Y. Into a component: by the hypothesis (C), (C), (D), s ≤ [(p′,0)], or s ≤ [(q′,0)], or s ≤ c′; and each of these is ≤ [(v,0)] by 8.4. Componentwise: τ_i(o) ⊴ τ_{n′}(p′), so o ≤ p′ < v by the hypothesis (A), and s < [(v,0)].
+
+ *t = [].* σ_j(t) = c contains neither g nor f; nothing to show.
+
+ *t = (o′,e′)::r′.* Then σ_j(t) = f(τ_j(o′), ε(e′), σ_j(r′)); o′ (if it is an atom) and r′ are orderly at j.
+ (B) Into the first component: it contains g, so o′ is an atom, and u ≤ o′ by the hypothesis (A). Into the second: impossible, since ε(e′) contains no g. Into the third: by the hypothesis (B) r′ has a first atom b with u ≤ b. Since t is sorted, (o′,e′) is not below the first term of r′; so o′ is an atom and b ≤ o′. Componentwise: then τ_i(u) begins with f, so u = ⟨i;p,q;c⟩, and τ_i(q) ⊴ ε(e′); impossible, since g occurs in τ_i(q).
+ (D) Into the first component: o′ is an atom, since f does not occur in c; by the hypothesis (C) s ≤ [(o′,0)] ≤ t. Into the second: by 10.2 (3) o is none and e < e′; so s < t, whether o′ is an atom or not. Into the third: s ≤ r′ < t, by the hypothesis (D) and 9.1. Componentwise: if o is none and o′ an atom, s < t. If o is an atom, g occurs in τ_i(o), so o′ is an atom, and o ≤ o′ by the hypothesis (A); if o < o′, then s < t. There remain the cases o ≡ o′, and o, o′ both none. By 10.2 (2) e ≤ e′; if e < e′, then s < t. If e = e′: r ≤ r′ by the hypothesis (D), so s ≤ t. ∎
+
+**10.5** **τ₀(p⟨0⟩) ⊴ τ₀(q⟨0⟩) ⇒ p⟨0⟩ ≤ q⟨0⟩**, for all sources p, q. By 10.3 and 10.4 (A).
 
 ## 11. Part (b) of the theorem
 
-Assume KT(Σ), and let (U_n) be a sequence of canonical codes with U_{n+1} ≺ U_n for all n. Put p_n = canon(src U_n) and t_n = sh(p_n). The sequence (t_n) exists by Δ⁰₁-comprehension, because sh, canon and src are p.r. KT(Σ) gives i < j with t_i ⊴ t_j. By 10.8, **p_i⟨0⟩ ≤ p_j⟨0⟩**.
+Assume KT(c,g,f), and let (U_n) be a sequence of canonical codes with U_{n+1} ≺ U_n for all n. Put p_n = canon(src U_n) and t_n = τ₀(p_n⟨0⟩). The sequence (t_n) exists by Δ⁰₁-comprehension, because all these functions are p.r. KT(c,g,f) gives i < j with t_i ⊴ t_j. By 10.5, **p_i⟨0⟩ ≤ p_j⟨0⟩**.
 On the other hand U_{n+1} ≺ U_n says p_{n+1}⟨0⟩ < p_n⟨0⟩. By induction on m, p_{i+m+1}⟨0⟩ < p_i⟨0⟩; the formula is a test in the sequence (U_n), the step is 8.5. For m = j−i−1: p_j⟨0⟩ < p_i⟨0⟩. This contradicts p_i⟨0⟩ ≤ p_j⟨0⟩. ∎
 
 Of canon, print and the parser only this was used: they are p.r. functions.
@@ -376,12 +380,12 @@ Of canon, print and the parser only this was used: they are p.r. functions.
  (2) *Renaming.* Let |w′| = |w|, and for all k let p = w[k], w′[k] = f(p), with: p < d and f(p) < j, or p ≥ d and f(p) = j+(p−d). Then **f·sk(read d w) = sk(read j w′)**. Induction on w, for all w′, d, j, with f fixed. For the rest of w and d+1, j+1 the assumption holds again (for p = d: f(p) = j < j+1). A base letter q of read (d+1) (rest) is a letter of w, so f(q) = j ⇔ q = d by the assumption. Now (1).
 
 **12.7** *If all base letters of t are i, then sum_E(process i x t) = sum_E(x) ⊙ cnf(t) and cnf(process i x t) = cnf(x) ⊙ cnf(t),* for all x. Induction on t, for all x.
- nil: ⊙ 0. say i: x^(say 0) gives ⊙ 1. s;s₁: 9.6, 7.4 with cnf s + cnf s₁. s^a, a dead: cnf(s^a) = cnf s ⊙ 0 = cnf s, and the hypothesis for s. s^a, a live, s live: by 12.5 (1) the value is (x;c)^(s^a) with c dead, so sum_E(c) = [], and the sum is sum_E(x) ⊙ cnf(s^a). s dead: the value is x;(c^a) with c dead, and cnf(s^a) = 0. For cnf the same.
+ nil: ⊙ 0. say i: x^(say 0) gives ⊙ 1. s;s₁: 9.3, 7.4 with cnf s + cnf s₁. s^a, a dead: cnf(s^a) = cnf s ⊙ 0 = cnf s, and the hypothesis for s. s^a, a live, s live: by 12.5 (1) the value is (x;c)^(s^a) with c dead, so sum_E(c) = [], and the sum is sum_E(x) ⊙ cnf(s^a). s dead: the value is x;(c^a) with c dead, and cnf(s^a) = 0. For cnf the same.
 
 **12.8 append.** app x t is defined by the clauses of process without the letter i: app x nil = x; app x (say p) = x;say p; app x (s;s₁) = app (app x s) s₁; app x (s^a) = x;(s^a) if a is live, else app x s. It is p.r. as in 6.1.
  (1) If i is no base letter of t: process i x t = app x t. Induction on t, for all x; for s^a with a live use 12.5 (1).
  (2) If i is no base letter of t: process i x (app y t) = app (process i x y) t. Induction on t, for all y; for t = say p or s^a with a live, app y t is y;t, and the clause for ; with (1) applies.
- (3) **sum_E(app x t) = sum_E(x) ⊕ sum_E(t), cnf(app x t) = cnf x + cnf t.** Induction on t, for all x; 9.6, 7.2; for a dead exponent sum_E(s^a) = sum_E(s) ⊙ 0.
+ (3) **sum_E(app x t) = sum_E(x) ⊕ sum_E(t), cnf(app x t) = cnf x + cnf t.** Induction on t, for all x; 9.3, 7.2; for a dead exponent sum_E(s^a) = sum_E(s) ⊙ 0.
  (4) *If w ≠ [] and all base letters of read (d+|w|) z are < d, then read d (w++z) = app (read d w) (read (d+|w|) z).* Induction on w, for all d. Let Z = read (d+|w|) z; d is no base letter of Z. w = [p]: process d (say p) Z = app (say p) Z by (1), and read d [p] = say p. w = p::w₁, w₁ ≠ []: by the hypothesis for d+1 it is process d (say p) (app (read (d+1) w₁) Z), and (2).
 
 **12.9 join.** *Let z be scoped at d. Then sum_E(read d join_d(w,z)) = sum_E(read d w) ⊕ sum_E(read d z), and cnf(read d join_d(w,z)) = cnf(read d w) + cnf(read d z). If w is scoped at d, so is join_d(w,z).*
@@ -410,8 +414,8 @@ Of canon, print and the parser only this was used: they are p.r. functions.
 
 ## 14. Two facts that are not part of the theorem
 
-**14.1** For legal p: canon(p)⟨0⟩ ≡ p⟨0⟩, by 13.3 and 12.1. So for canonical codes U ≺ V ⇔ (src U)⟨0⟩ < (src V)⟨0⟩. And if sh(src U) ⊴ sh(src V), then not V ≺ U, by 10.8.
-**14.2** *One pair is enough for one break.* If i < j and sh(canon(src U_i)) ⊴ sh(canon(src U_j)), then U_{n+1} ≺ U_n fails for some n with i ≤ n < j. This is the argument of section 11, without KT(Σ).
+**14.1** For legal p: canon(p)⟨0⟩ ≡ p⟨0⟩, by 13.3 and 12.1. So for canonical codes U ≺ V ⇔ (src U)⟨0⟩ < (src V)⟨0⟩. And if τ₀((src U)⟨0⟩) ⊴ τ₀((src V)⟨0⟩), then not V ≺ U, by 10.5.
+**14.2** *One pair is enough for one break.* If i < j and t_i ⊴ t_j for the trees t_n = τ₀(canon(src U_n)⟨0⟩), then U_{n+1} ≺ U_n fails for some n with i ≤ n < j. This is the argument of section 11, without KT(c,g,f).
 
 ## 15. Where a reader should be most careful
 
@@ -421,7 +425,7 @@ Of canon, print and the parser only this was used: they are p.r. functions.
 3. **6.2 and 6.3:** the arguments of the parser are found during the run. Check that every one of them is ≤ P, and that every choice in the stream uses at least one row.
 4. **8.3:** transitivity is not available there. Check that every comparison used is an instance of the hypothesis, of 8.1, or of the definition of the scans.
 5. **8.5, case 3:** the strict forms are used for triples with a smaller sum.
-6. **10.7, second component of b₁:** the only place that needs 9.9, and with it e < ω^e.
+6. **10.4:** the four statements are proved together, by one induction on the right side. In (A) check that k ≤ n′: here it matters that the stages are counted from the stage around (with n symbols g instead of n∸i the statement is false [computation]). In (B), third component, "sorted" is used. In (D), second component, only terms without an atom can occur (10.2 (3)).
 7. **12.6 (1), (2):** the letters i and j correspond only for the base letters that occur; f is fixed during the induction, but d and j change.
 8. **12.3** is for objects with one code each (1.1). With a coding in which different numbers stand for the same expression it is false.
 9. In 13.3 it is essential that tidy keeps "sorted"; that is where 12.1 is used.
@@ -441,8 +445,9 @@ The older text is `lanes/main/agents-2026-12-23/finite-proof-second/PROOF.md` (2
 6. **Scripts:** 12.7 holds for every x, not only for a sum with one term; 12.8 (3) gives the sum of an append; so the induction in 12.11 needs no accumulated sum, and two lemmas of the older text (skeletons of an append; the sum bracketed from the left) are gone. (These simplifications come from the formal version by another session, `finite-scripts/NOTE.md`.) The two operations "join" and "shift in digits" are one operation join_d, and "high" is tg₃ (on pure words, where alone it is used, they agree).
 7. The condition "i is not a base letter of x" in the older (BL) is not needed (12.5 (2)).
 8. s₃ is defined by its cases, and s₃(u;x) = cmp(c,[(x,0)]) is a remark; so the recursion of cmp visibly calls only parts.
-9. The last law of 7.3 is proved in full; the older text gave the idea.
+9. The monotone laws for a+b, a⊙f, x⊕y and x⊙f are gone; no step needs them now.
 10. Left out: the remark on Kruskal's theorem for branching ≤ 3 at the end of section 10 of the older text. It is not needed for the theorem. It rests on a cited source [source read in part, hand].
+11. **The hypothesis is smaller, and section 10 is new.** The older text, and this one until the afternoon of 24 December, assumed KT(Σ), Kruskal's theorem for four constants and four symbols b₀, …, b₃ with three places; it gave each source a tree over Σ and each such tree a value. Now each expression has a tree over c, g, f. KT(Σ) implies KT(c,g,f): read c as one of the constants, g(x) as b₁(x,c,c) and f as b₀; an embedding of the new trees gives one of the old (induction on the right side). The idea of the map is from the project's lane `next-needs-3`, the present form from `wo-kruskal`. This form of section 10 has had no reader but its author.
 
 ## 18. Instructions for an independent reader
 
@@ -454,7 +459,7 @@ The older text is `lanes/main/agents-2026-12-23/finite-proof-second/PROOF.md` (2
 1. *Totality* (sections 1, 6). Lemma 1.3, with a proof of your own. For each row of the table: do the calls listed include all calls of the definition, and does the size go down? For the comparator: all pairs in the clauses. For the parser: 6.2 (every piece ≤ P) and 6.3 (every choice uses a row).
 2. *Notations* (section 7): each law, with the place where normal form is used.
 3. *L1* (section 8): 8.1 to 8.6. For 8.3 write down each case of (D1), (D2) and of the conclusion, with the pair to which the hypothesis is applied.
-4. *Sums and trees* (sections 9, 10): for 10.7 one line for each symbol and each component.
+4. *Sums and trees* (sections 9, 10, and 1.4 (1), (2)): for 10.4 one line for each of (A) to (D), each form of the right side and each component, with the instance of the hypothesis that is used.
 5. *Part (b)* (section 11). Which facts about canon, print and the parser are used?
 6. *Normal-form identities* (section 12): 12.6, 12.7, 12.9, 12.10 (3), 12.11, 12.12.
 7. *Legality* (13.1), with the induction on the stream.
@@ -467,16 +472,17 @@ The older text is `lanes/main/agents-2026-12-23/finite-proof-second/PROOF.md` (2
 |---|---|---|---|
 | 1.1 (codes do not grow) | the list | – | |
 | 1.3 | j; the size of y; the size of x | –; levels; – | |
+| 1.4 (1); (2) | the tree t; b | s; a | |
 | 6.1 (clause for s;t) | the list items(s) | x | |
 | 7.1 to 7.4 | the notation (7.1: sum of the codes) | the other notations | |
 | 7.6 | the script | – | |
 | 8.1, 8.3, 8.5 | sum of the codes | the objects with this sum | |
-| 9.1 to 9.7 | the sum x | the other sums | |
-| 9.2 (sum_E), 9.8 | the script | – | |
-| 10.2, 10.5 | the tree x | n | |
-| 10.3 | the script | – | |
-| 10.4 | the source p | n | 10.3 |
-| 10.6, 10.7 | the tree y | x; x and n | |
+| 9.1 to 9.3 | the sum x | the other sums | |
+| 9.2 (sum_E) | the script | – | |
+| 10.1 (where g occurs) | k; x; u or s | –; –; i | |
+| 10.2 (1); (2); (3) | k; the notation y; the notation x | m, x₁, x₂, x₃; x; – | |
+| 10.3 | the source p | n | on the script |
+| 10.4 | v or t | u, s, i, j | |
 | 11 | m | – | |
 | 12.1, 12.2 | the expression or sum | – | |
 | 12.3 | u | v | |
