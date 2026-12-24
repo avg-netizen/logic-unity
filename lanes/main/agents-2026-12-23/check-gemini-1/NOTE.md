@@ -17,7 +17,7 @@
 - `fourRanked` is literally `Open.FourRanked`; `out4_rank_zero` gives rank 0 for the four tapes.
 - Not empty: among the valid tapes with 3 rows all 7 are covered, with 4 rows 96 of 112. The bound 4 is needed: `(0,1,2)(0,1,2,3)(0,1,2,3,4)/2 (0,1,3,4,5)/2` has rows of length at most 5 and rank 4 (`five_fails`).
 - **Own proof**, without the module: `rank_low` (the rank is 1 for a successor, otherwise 0) and `out4_zero`.
-- **Tests** with `runRk`, 200 steps (limit tapes: calls 0, 1, 2): 3 rows: 7 of 7 as predicted. 4 rows: 78 of 96 as predicted, 18 without an answer in the budget. 5 rows, every 40th of 4032: 55 covered, 30 as predicted, 25 without an answer. No wrong value. For the four tapes themselves the run confirms calls 0 and 1 of two of them; the other two give no answer in 400 steps, so there only the proof speaks.
+- **Tests** with `runRk`, 200 steps for 3 and 4 rows, 100 for 5 rows (limit tapes: calls 0, 1, 2): 3 rows: 7 of 7 as predicted. 4 rows: 78 of 96 as predicted, 18 without an answer in the budget. 5 rows, every 40th of 4032: 55 covered, 29 as predicted, 26 without an answer. No wrong value. For the four tapes themselves the run confirms calls 0 and 1 of two of them; the other two give no answer in 400 steps, so there only the proof speaks.
 
 ## 2. `GeminiCrossRootNamesBridge`
 
