@@ -3,8 +3,7 @@ import LogicUnity.CrossRepo.RoadWeakBaseOccSen
 import LogicUnity.CrossRepo.RoadWeakBaseSenClo
 import LogicUnity.CrossRepo.RoadWeakBaseSenNam
 import LogicUnity.CrossRepo.RoadWeakBaseNamStd
-import LogicUnity.CrossRepo.RoadWeakBaseResSen
-import LogicUnity.CrossRepo.RoadWeakBaseResMulSen
+import LogicUnity.CrossRepo.RoadWeakBaseReaSen
 import LogicUnity.CrossRepo.RoadWeakBaseClrSen
 import LogicUnity.CrossRepo.RoadWeakBaseMifSen
 import LogicUnity.CrossRepo.RoadWeakBaseDrvRca
@@ -106,3 +105,11 @@ open LogicUnity.CrossRepo
 #print axioms WeakBase.Syn.res_prv
 #check @WeakBase.Syn.resM_prv
 #print axioms WeakBase.Syn.resM_prv
+#check @WeakBase.Rea.rea_iff
+#print axioms WeakBase.Rea.rea_iff
+#check @WeakBase.Rea.reaM_iff
+#print axioms WeakBase.Rea.reaM_iff
+#check @WeakBase.Syn.rea_prv
+#print axioms WeakBase.Syn.rea_prv
+#check @WeakBase.Syn.reaM_prv
+#print axioms WeakBase.Syn.reaM_prv

@@ -47,12 +47,12 @@ No statement says how strong KT(Σ) is, and no derivation is written down (secti
 | The two above in one theorem, with the meaning of the sentences written out | | `Uni.rca_main` | `kruskal-sentence` |
 | KT(Σ) implies that no sequence of sources descends in value | `no_descent_src` | yes, `Uni.kt_src_prv` | `audit-method` |
 | KT(Σ) implies: in each sequence of recognized tapes a later one covers an earlier one (its term embeds) | `cov_good` | yes, `Uni.kt_cov_prv` | sentence: `audit-final`; definitions: `kruskal-link` |
-| If each sequence of canonical tapes has such a pair, no sequence of them descends; no KT(Σ) | `no_descent_of_good`† | not written as a sentence | nobody |
+| If each sequence of canonical tapes has such a pair, no sequence of them descends; no KT(Σ) | `no_descent_of_good` | not written as a sentence | `audit-combined-9` |
 | KT_ℓ(3) implies KT(Σ), and so the well-order | `Kru.kt_of_ktl`, `Kru.wo_of_ktl` | yes, `Uni.ktl_main` | `audit-kruskal`; the sentences: `audit-combined-7` |
 | KT(Σ) implies KT_ℓ(3) for one label | `Kru.one_of_kt` | yes, `Uni.kt_one_prv` | `audit-kruskal`; the sentence: `audit-combined-7` |
 | Two sources with the same printed rows have the same value | `Urd.unique_reading` | not written as a sentence | `audit-unique` |
 | Each printed tape is canonical, and there are no other canonical tapes | `Urd.cod_print`, `Urd.cod_iff` | not written as a sentence | `audit-unique` |
-| Whether one recognized tape covers another depends only on their rows | `Rco.cov_tre`† | not written as a sentence | nobody |
+| Two sources with the same printed rows have the same tree; so covering does not depend on which source the parser finds | `Rco.tree_rows`, `Rco.cov_tre` | not written as a sentence | `audit-combined-9` |
 
 All of these need only RCA₀. The last three are not used for the others.
 
@@ -64,7 +64,7 @@ All of these need only RCA₀. The last three are not used for the others.
 
 **The objects.** Iterating one normal measure along a linear order X gives points, and sums of points. Each has a *name*: a finite sum of terms x·ω^β and ω^β, with x in X and β < ω^ω. Only the names occur here; no measure does. N(X) is the set of the names with its order. A finite set of names is *closed* if it contains, with each name, certain parts of it. A *pattern* is a finite table of facts about places; its *copies* over X are tuples of names for which the facts are right. (Definitions and purpose: `lanes/main/stage-3/EXPOSITION.md`, section 2.)
 
-**The calculus itself needs only RCA₀.** Four sentences are derivable; `Mif.every_prv`† is all four in one.
+**The calculus itself needs only RCA₀.** Four sentences are derivable; `Mif.every_prv` is all four in one.
 
 *The level, seven parts* [`Syn.level_prv`; read by `audit-sentences`, the notions by `audit-models`]. For names over linear orders:
 
@@ -80,7 +80,7 @@ All of these need only RCA₀. The last three are not used for the others.
 
 *The rest* [`Clr.rest_prv`; read by `audit-combined-8`]: a closed pattern has a least copy among those with given seeds [`Clr.seed_least`]; for a pattern that need not come from a closed set, below each copy over a well-order there is a minimal one [`Clr.min_ex`]; and N(X) is described by recursion on X: N(∅) is ω^(ω^ω), a new greatest element of X multiplies by N(∅), and if X is not empty and has no greatest element, N(X) is the union of its initial parts [`Clr.ord_zero`, `Clr.ord_succ`, `Clr.ord_lim`]. That these clauses fix the order type is proved for ordinals, not in the models.
 
-*Finiteness* [`Mif.finX_prv`†]: over a well-order each pattern, closed or not, has only finitely many minimal copies, at most b(n) for n places [`Mif.min_list`†].
+*Finiteness* [`Mif.finX_prv`; read by `audit-combined-9`]: over a well-order each pattern, closed or not, has only finitely many minimal copies, at most b(n) for n places [`Mif.min_list`].
 
 **Some statements beside the calculus need more.** Each row is an equivalence, proved in every model and derivable in RCA₀ as one sentence [read by `audit-models` and `audit-sentences`, the last row by `audit-combined-8`]. ACA₀ and BΣ⁰₂ stand there as one sentence each, not as a list of axioms; over RCA₀ this is the same [`Syn.wo_prv_aca`, `Syn.bs2_coll`].
 
@@ -108,7 +108,14 @@ So this calculus is weak: it says something about notations, not about measures.
 
 The reason for BΣ⁰₂ and IΣ⁰₂ is that β may have a nonstandard number of terms. For β with a fixed number of terms RCA₀ is enough, and ω·ξ adds nothing if the worlds are given so that the map exists on the names *(both hand, `named-strength`)*.
 
-**The restriction theorem** reduces other patterns to closed sets. It says that each property of m points which depends only on a closed set around them has finitely many minimal tuples, given by one finite list for all worlds; in a model, a property is a *set* of types of tuples. For each ordinary number m ≥ 1 it is equivalent to "ω^ω is a well-order", without a named map and for ω·ξ over orders ω + Y [`Res.res_iff`†, `Res.resM_iff`†; as sentences, one for each m, `Syn.res_prv`†, `Syn.resM_prv`†]. This is more than RCA₀ proves *(standard)*. For all m at once, and for β + ξ, there are only bounds *(hand, `named-strength`)*.
+**The restriction theorem** reduces other patterns to closed sets. It says that each property of m points which depends only on a closed set around them has finitely many minimal tuples, given by one finite list for all worlds; in a model, a property is a *set* of types of tuples. Its strength is that of a well-order, without a named map and for ω·ξ over orders ω + Y [read by `audit-combined-9`]:
+
+| Number m of points | Equivalent to | In every model | Derivable |
+|---|---|---|---|
+| one ordinary number m ≥ 1, each by itself | ω^ω is a well-order | `Res.res_iff`, `Res.resM_iff` | one sentence for each m: `Syn.res_prv`, `Syn.resM_prv` |
+| all m at once, nonstandard ones included | ω^(ω²) is a well-order | `Rea.rea_iff`, `Rea.reaM_iff` | `Syn.rea_prv`, `Syn.reaM_prv` |
+
+RCA₀ proves neither of the two well-orders *(standard)*. For β + ξ, all β and all m, it is equivalent to BΣ⁰₂ together with "ω^(ω²) is a well-order" *(hand, `restriction-all`)*.
 
 ## 5. How far "derivable" goes
 
@@ -132,6 +139,6 @@ The reason for BΣ⁰₂ and IΣ⁰₂ is that β may have a nonstandard number 
 3. *The base:* `RoadWeakBaseModel.lean` (models), `RoadWeakBaseSynDef.lean` (formulas, axioms), `RoadWeakBaseDrvDef.lean` (the calculus).
 4. *The argument for Mixed in ordinary mathematics:* `finite-paper/PROOF.md`; its section 18 has instructions for an independent reader. Such a reading is what is missing most.
 5. *Closed sets:* `RoadWeakBaseSynLevel.lean`, `RoadWeakBaseSenClo.lean`, `RoadWeakBaseClrSen.lean`, `RoadWeakBaseMifSen.lean`; notes `clos-models-2`, `formal-sentence`, `completeness`, `clos-rest`, `min-finite`.
-6. *One named map:* `RoadWeakBaseSenNam.lean`, `RoadWeakBaseOccSen.lean`; notes `named-strength`, `named-models`, `sentences-2`, `nam-occurrence`, `restriction-models`.
+6. *One named map:* `RoadWeakBaseSenNam.lean`, `RoadWeakBaseOccSen.lean`; notes `named-strength`, `named-models`, `sentences-2`, `nam-occurrence`, `restriction-models`, `restriction-all`.
 
 A note named `x` is the folder `lanes/main/agents-2026-12-23/x`.

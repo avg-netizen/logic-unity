@@ -44,6 +44,8 @@ open LogicUnity.CrossRepo
 #print axioms WeakBase.Urd.cod_print
 #check @WeakBase.Urd.cod_iff
 #print axioms WeakBase.Urd.cod_iff
+#check @WeakBase.Rco.tree_rows
+#print axioms WeakBase.Rco.tree_rows
 #check @WeakBase.Rco.cov_tre
 #print axioms WeakBase.Rco.cov_tre
 #check @WeakBase.Std.kt_std
