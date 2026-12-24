@@ -1,0 +1,15 @@
+== no
+ok True closed True need(ind) {('!', ('c', 1), ('c', 1)), ('=', ('c', 0), ('c', 0))} need(d) {('=', ('c', 0), ('c', 0))}
+rd Rep
+STEP LEMMA FAILS: need
+random steps 23085 {'All': 1989, 'Ax': 6066, 'Rep': 7656, 'Ex': 1968, 'Or': 3541, 'And': 1865} failures {'need': 55}
+== fix
+ok True closed True need(ind) {('=', ('c', 0), ('c', 0))} need(d) {('=', ('c', 0), ('c', 0))}
+rd Rep
+step lemma holds here
+random steps 23343 {'Rep': 7781, 'All': 2040, 'Ax': 6119, 'Ex': 2040, 'Or': 3470, 'And': 1894} failures {}
+== fix noR
+ok True closed True need(ind) {('=', ('c', 0), ('c', 0))} need(d) {('=', ('c', 0), ('c', 0))}
+rd Rep
+step lemma holds here
+random steps 26771 {'Rep': 3844, 'All': 2612, 'Cut': 1615, 'Ax': 8496, 'And': 2652, 'Or': 4979, 'Ex': 2574} failures {}
