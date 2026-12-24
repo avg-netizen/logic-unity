@@ -1,0 +1,16 @@
+[([0, 1, 2], 1), ([0, 1, 2, 3], 1), ([0, 1, 2, 3, 4], 2), ([0, 1, 2, 3, 4, 5], 3), ([3, 4, 5, 6], 1),
+  ([3, 4, 5, 6, 7], 2), ([0, 1, 2, 5, 7, 8], 3), ([0, 1, 2, 3, 8, 9], 3), ([3, 8, 9, 10], 1), ([3, 8, 9, 10, 11], 2),
+  ([9, 10, 11, 12], 1), ([0, 1, 2, 10, 12, 13], 3), ([3, 8, 13, 14], 1), ([0, 1, 2, 13, 14, 15], 3),
+  ([3, 8, 13, 15, 16], 2), ([0, 1, 2, 13, 16, 17], 3), ([3, 8, 13, 15, 17, 18], 3), ([0, 1, 2, 13, 18, 19], 3),
+  ([3, 8, 13, 17, 19, 20], 3)]
+(12, 15)
+'LogicUnity.CrossRepo.CgGap.c_literal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CgGap.a_literal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CgGap.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CgGap.c_tape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CgGap.a_tape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CgGap.a_from_c' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CgGap.same_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CgGap.never_wrong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CgGap.still_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CgGap.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
