@@ -1,27 +1,42 @@
-# Stage 3, one measure: the full state
+# Stage 3, one measure: index of the results
 
-This text comes from ROADMAP.md at commit be03e77 (23 December 2026), where it was one row of a table; it was moved here on the same day and cut into items at its full stops and semicolons. ROADMAP.md keeps a short form. Paths start at the root of the repository. Bold that opens in one item may close in a later one. Corrected after the move: Ω well-ordered where it is needed; the calculus with addition; "by decision 3".
+State of 23 December 2026, written for people who work on it. In words: `EXPOSITION.md`. Status, audits and grades of each result: ROADMAP.md, row "3. One measure". This index replaces the list moved here from ROADMAP.md at commit be03e77. The longer page on general structures, hierarchies and names of measures is `EXPOSITION.md` at commit 73853f4. Modules are in `lean/LogicUnity/CrossRepo/`, prefix `RoadCrossRootMain`. *Not audited* means: no second reader of the statements.
 
-## Has
+"V normal at δ" is `NormalAt V κ δ`, in the plain files `NormalFor V κ δ`. "Ample δ" is ω^δ = δ or δ = 0 (`ample_iff`); `LimC δ` is δ = ω^(ω^a), a a limit (`limC_iff`).
 
-- A dependent name is a witness for Mitchell's order, and each candidate name that is defined on a large set is confirmed or refuted by one set;
-- U has a predecessor iff it concentrates on points with a normal measure;
-- two names give the same measure below U iff they agree on a set in U, the order of the measures below U is that of the names at almost all points, and, for Ω well-ordered, so is the rank, and at most 2^#Ω measures lie below U (`RoadCrossRootMainMeas*`: `same_iff`, `below_iff`, `rankIso`, `card_pred_le`);
-- W is below U iff W belongs to the ultrapower by U (`mitchell_iff_mem`);
-- for Ω well-ordered, one name of W for all measures above it exists if the rank of W is at most #Ω⁺ and at most #Ω measures have this rank (`absolute_of_few`) [Lean];
-- a first finite calculus, for the structure with only the order on a regular uncountable θ: names for all parameter-free points of every iterate with primitive recursive normal form and comparison (`named_iff_free`, `nlt_iff`, `nlt_primrec`), and for patterns of points the four benchmark results and recovery of the shifts (`occurs_iff`, `least_copy`, `agree`, `recover_iter`), easy because each point depends on at most one seed and a pattern records its distance to it (`RoadCrossRootMainMeasCalc*`) [Lean];
-- agreement of two structures with constant names in the sense of `StageAgreed`, which holds at every limit stage without a size condition (`stageAgreed_of_limit`; at ω: `agrees_omega_without_smallness`), so it is not a comparison of iterates;
-- a comparison that needs the size condition: for one normal measure each and fewer than θ functions, θ regular and uncountable, both iterates have height θ and the image measures agree on the common sets (`compare`), false for "at most θ" at θ = ℵ₁ (`size_needed`);
-- the same comparison for measures that decide only the sets of their structure, if the iterates are well-ordered (`RoadCrossRootMainCoitPart*`: `Measured.compare`, a sufficient condition for that `Measured.wellFounded`, the example `order_compare`, which at ω₁ has no total measure by `no_total_measure`) [Lean];
-- transfinite Mitchell rank below the order type (A-R1495, 1521, 1588, 1610).
+## Names of measures (`Meas{Names,Canon,Rank,Count,Two*}`; normal measures on all subsets of Ω)
 
-## From the column "Lacks", with what is proved towards it
+- Two names give the same measure below U iff they agree on a set in U; Mitchell's order and, for Ω well-ordered, the rank are read off the names (`same_iff`, `below_iff`, `rankIso`); at most 2^#Ω measures lie below U (`card_pred_le`); W is below U iff it belongs to the ultrapower by U (`mitchell_iff_mem`).
+- One name of W for all measures above it, if the rank of W is at most #Ω⁺ and at most #Ω measures share it (`absolute_of_few`); it can fail if more than 2^#Ω share it (`no_absolute_of_rank`). Open between these bounds.
 
-- Several coherent measures;
-- one name of W for all measures above it if more than #Ω and at most 2^#Ω measures have the rank of W, or the rank is above #Ω⁺ (for Ω well-ordered it fails for some W if more than 2^#Ω measures share a rank and any two lie below a common one, `no_absolute_of_rank`; no name has a least domain, `smaller_domain`);
-- two-sided strength;
-- one iterate as an initial part of the other for levels J_α[U] (proved for hierarchies with one formula as rule and full definability in the structure with the measure as a predicate, `Long.initial_part`, for θ regular, uncountable and above both numbers of functions and well-ordered iterates, which are shown to be levels; the iterate as a structure of the same kind `iterate`, iterates of iterates `sumIso`, both if every large set of the iterate has a member, `Rich` [Lean]; the same initial part when only bounded formulas have to be definable, `Short.initial_part`, with an example that the stronger version cannot treat, `ladder_not_long`; a hierarchy with one set for each step and one rule in which every set definable over a closed level has a number before the next one, `next_level` [Lean]; this hierarchy and the levels L_α[N] by definable subsets have the same bounded sets of ordinals below every ample ordinal, for example below every uncountable cardinal, `same_sets`, so that for a structure that obeys the rule `pairRule`, θ regular, uncountable and above the number of functions, and a well-ordered iterate, the sets of ordinals of the iterate bounded in an ample E up to its length are those of L_E over the club filter on θ, `Short.iterate_sets` (`RoadCrossRootMainCoitLev*`; for E ≤ θ this is L_E without the filter) [Lean]; with L_δ[U] itself as the starting structure, for a U that is a normal measure for the sets and functions with a number below δ and δ a closed limit of closed ordinals, one of two iterates along a large θ is an initial part of the other if both are well-ordered, `inner_iff`, `inner_initial`, `inner_sets` (`RoadCrossRootMainCoitInn*`) [Lean, not audited yet; the translation of "number below δ" to functions in L_δ[U] is by hand]; missing: an example without a measurable cardinal, well-ordered iterates beyond countably complete measures, all sets instead of sets of ordinals, other δ, and lengths that are not ample; a page on this stage: `lanes/main/stage-3/EXPOSITION.md`);
-- the finite calculus for a structure with addition: names for all points without parameters, comparison and recovery of the shifts are proved (`RoadCrossRootMainMeasSum*`: `sumDecided`, `all_named`, `cmp_iff`, `cmp_primrec` for primitive recursive orders of the indices, `recover_plus`; finitely many multiplications do not recover the shifts, `finite_not_enough`) [Lean, not audited yet]; patterns are missing;
-- any finite calculus for a structure with membership;
-- already for the order alone, some patterns with moving maps have no least copy, already with one map (`no_least_copy`, `one_mover`);
-- the minimal copies along ω are a finite list computed from the pattern, and every copy lies above one of them (`minCopies_iff`, `minCopies_below`, `minCopies_primrec`; by decision 3 in ROADMAP.md this does not count as least copies), and which patterns with moving maps occur differs between ω and ω^ω (`not_along_nat`) [Lean].
+## Structures with a measure (`CoitPart*`, `CoitTwo*`, `CoitSig*`; no large cardinal)
+
+- Two iterates along a regular uncountable θ above the numbers of functions, both well-ordered, agree on the common sets (`Measured.compare`); the size condition is needed (`size_needed`). Under the same rule one is an initial part of the other (`Short.initial_part`).
+- The iterate is again such a structure if every large set has a member (`iterate`, `sumIso`).
+
+## Levels L_δ[V] (`CoitLev*`, `CoitInn*`, `CoitStep*`, `CoitDir*`, `CoitCond*`, `CoitAgree*`)
+
+- The main theorems from plain definitions: `PlainMeas` (9 statements), `PlainMore` (10), proofs in `PlainMeasProof`, `PlainMoreProof`. The clauses of `IsIteration` determine the iterate for well-orders only; for a dense order without first element they also allow the constant system. So for other orders use the library's iterate: `siter_isIter` (all linear orders).
+- Stages of an iteration are levels (`stage`), the maps between them (`pi_fix`, `pi_kap`, `pred_iff`), iterating a stage (`stage_add`), agreement at a club of stages (`agree_club`), the measure of a stage is in no later stage (`pred_notin`).
+- Łoś's theorem for all formulas iff witnesses can be chosen by functions of the level (`los_all_iff`); for a cardinal δ > κ iff no cofinal function κ → δ is definable over the level (`card_unif_iff`); failure for some δ (`exists_bad`).
+- Closed δ that are not ample: `not_ample`, `same_sets_iff`, `exists_flip`.
+- Small levels: `small_level_exists`, `condensation_move`, `ptw_unique`; exact form `small_level_exact`, `no_extension`, `ptw_kap_unique` (*not audited*).
+- Levels from games and ideals: `exists_level_card`, `level_iff`, `answers_iff_measure`, `exists_level_ideal`, `measure_of_dense`.
+
+## Calculi (`MeasCalc*`, `MeasSum*`, `MeasPat*`, `MeasExp*`, `MeasNf*`, `MeasFin*`, `MeasLab*`, `MeasClos*`, `MeasClax*`, `MeasPrd*`, `MeasOt*`, `Bench*`)
+
+- Levels that pass the test: `order_passes`, `decomp_passes`, `fin_passes`, `clos_passes`, `axl_passes`, `prd_passes`, `closedMovers_passes`. `lab` has B and F and no least copies (`lab_all`).
+- Which relations are needed: `each_needed`, `sums_needed`, `tim_needed`, `next_needed`, `four_iff`, `prd_need`; which restrictions: `open_next`, `omega_needed`.
+- Refinement of patterns: `names_forgotten`, `not_exhausted`, `front_iff`, `minimal_least`.
+- Programs without search for decomposed patterns: `direct_iff`, `nform_iff`, `finite_bound` (*not audited*).
+- Order of the names: `Nor.iter`, `type_nor`, `principle_iff`, `one_iff`.
+- Moving maps: `one_mover`, `not_along_nat`, `minCopies_iff`, `fill`; with sums, closed patterns only: `gen_least`, `gen_in` (*not audited*).
+- Inside M_I: order, sums and points on the image of κ (`sum_low`, `sum_agree`, `sum_agree_self`, `sum_recover`, `sum_named_agree`); order with limits and points (`coloured_points`, *not audited*). All good index orders agree with each other; a bad one does not agree with itself.
+- Membership: `undecidable`, `no_compare`, `free_iff`, `no_least`, `one_set`.
+
+## Open
+
+- Two-sided strength, use in a proof, several measures.
+- Uniqueness for general levels below κ⁺, and whether of two levels with the same κ one is an initial part of the other; elementary maps for cardinals δ with cof δ = cof κ; an example not taken from a normal measure on all subsets.
+- Occurrence and minimal copies for patterns with sums and moving maps; one theorem for calculi with functions of L_δ[V] (`lanes/main/BLOCKED-OPUS56.md`, entries 21 and 22; open to others).
+- Carlson's closure `Ca`: a list of axioms. Products: closed sets (`closed-products`, in progress).
