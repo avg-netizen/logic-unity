@@ -1,0 +1,15 @@
+'LogicUnity.CrossRepo.MixedRecog.no_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MixedRecog.rcov_larger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MixedRecog.source_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Std.lg_bij' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Std.legal_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+WeakBase.Std.legal_nat : (∀ (x : WeakBase.standard.N), WeakBase.Leg x ↔ ∃! p, p.legal ∧ WeakBase.Std.cm p = x) ∧
+  ∀ (p : Mixed),
+    (∀ (n : ℕ), WeakBase.cp (WeakBase.Std.nn n) (WeakBase.Std.cm p) = WeakBase.Std.ce (Mixed.toExpr n p)) ∧
+      WeakBase.can (WeakBase.Std.cm p) = WeakBase.Std.cm (canonical p) ∧
+        (∀ (k : ℕ),
+            WeakBase.RR (WeakBase.Std.nn k) (WeakBase.Std.cm p) = WeakBase.Std.ct (Mixed.rows (TapeText.T k) p)) ∧
+          WeakBase.prt (WeakBase.Std.cm p) = WeakBase.Std.ct (emitTape (BOPath.Above.Product.epsStep 5) p) ∧
+            ∀ (q : Mixed), WeakBase.sLt (WeakBase.Std.cm p) (WeakBase.Std.cm q) ↔ p.cmp q = Ordering.lt
+Mixed.cmp : Mixed → Mixed → Ordering
+Ctl EXIT 0
