@@ -1,0 +1,6 @@
+bigrun: exit 0, peak 2838 MB
+leanchecker RoadCrossRootMainBenchRpcAbs RoadCrossRootMainBenchRpcTyp: exit 0
+bigrun: exit 0, peak 3610 MB
+leanchecker RoadCrossRootMainBenchRpcTwo RoadCrossRootMainBenchRpcDet: exit 0
+bigrun: exit 0, peak 3452 MB
+leanchecker RoadCrossRootMainBenchRpcMov RoadCrossRootMainBenchRpcIts: exit 0
