@@ -1,0 +1,122 @@
+61 declarations; an error is shown for any other axiom than propext, Classical.choice, Quot.sound
+@Absolute.reflect : ∀ {Ω : Type u_1} [inst : LinearOrder Ω] {W U : LogicUnity.CrossRepo.SubtleOmega.NormalMeasure Ω}
+  {w : LogicUnity.CrossRepo.MeasureDependentMitchell.DepMeasureName Ω},
+  Absolute W w →
+    LogicUnity.CrossRepo.MeasureDependentMitchell.MitchellLT W U →
+      {x |
+          ∃ (k : x ∈ w.dom),
+            Absolute (w.localM x k) (LogicUnity.CrossRepo.MeasureDependentMitchell.restrictDepName w x)} ∈
+        U.U
+@no_absolute_below : ∀ {Ω : Type u_1} [inst : LinearOrder Ω] [inst_1 : WellFoundedLT Ω]
+  {U : LogicUnity.CrossRepo.SubtleOmega.NormalMeasure Ω} {α : Ordinal.{u_1}} {f : Ω → Ordinal.{u_1}},
+  Canon α f →
+    {x | Crowded x (f x)} ∈ U.U →
+      ∃ W,
+        LogicUnity.CrossRepo.MeasureDependentMitchell.MitchellLT W U ∧
+          LogicUnity.CrossRepo.MitchellRankTransfinite.o W = α ∧
+            ∀ (w : LogicUnity.CrossRepo.MeasureDependentMitchell.DepMeasureName Ω), ¬Absolute W w
+@gap_fails : ∀ {Ω : Type u_1} [inst : LinearOrder Ω] [inst_1 : WellFoundedLT Ω]
+  {U : LogicUnity.CrossRepo.SubtleOmega.NormalMeasure Ω} {α : Ordinal.{u_1}} {f : Ω → Ordinal.{u_1}},
+  Canon α f →
+    {x | Crowded x (f x)} ∈ U.U →
+      (∀ (W : LogicUnity.CrossRepo.SubtleOmega.NormalMeasure Ω),
+          LogicUnity.CrossRepo.MitchellRankTransfinite.o W = α →
+            LogicUnity.CrossRepo.MeasureDependentMitchell.MitchellLT W U) →
+        Cardinal.mk ↑{W | LogicUnity.CrossRepo.MitchellRankTransfinite.o W = α} ≤ 2 ^ Cardinal.mk Ω ∧
+          ∃ W,
+            LogicUnity.CrossRepo.MitchellRankTransfinite.o W = α ∧
+              (∃ V, LogicUnity.CrossRepo.MeasureDependentMitchell.MitchellLT W V) ∧
+                ∀ (w : LogicUnity.CrossRepo.MeasureDependentMitchell.DepMeasureName Ω), ¬Absolute W w
+@gap_fails_zero : ∀ {Ω : Type u_1} [inst : LinearOrder Ω] [inst_1 : WellFoundedLT Ω]
+  {U : LogicUnity.CrossRepo.SubtleOmega.NormalMeasure Ω},
+  {x | Crowded x 0} ∈ U.U →
+    (∀ (W : LogicUnity.CrossRepo.SubtleOmega.NormalMeasure Ω),
+        LogicUnity.CrossRepo.MitchellRankTransfinite.o W = 0 →
+          LogicUnity.CrossRepo.MeasureDependentMitchell.MitchellLT W U) →
+      Cardinal.mk ↑{W | LogicUnity.CrossRepo.MitchellRankTransfinite.o W = 0} ≤ 2 ^ Cardinal.mk Ω ∧
+        ∃ W,
+          LogicUnity.CrossRepo.MitchellRankTransfinite.o W = 0 ∧
+            (∃ V, LogicUnity.CrossRepo.MeasureDependentMitchell.MitchellLT W V) ∧
+              ∀ (w : LogicUnity.CrossRepo.MeasureDependentMitchell.DepMeasureName Ω), ¬Absolute W w
+@gap_fails_linear : ∀ {Ω : Type u_1} [inst : LinearOrder Ω] [WellFoundedLT Ω]
+  {U : LogicUnity.CrossRepo.SubtleOmega.NormalMeasure Ω},
+  {x |
+        2 ^ Cardinal.mk ↑(Set.Iio x) < Cardinal.mk (LogicUnity.CrossRepo.SubtleOmega.NormalMeasure ↑(Set.Iio x)) ∧
+          ∀ (N₁ N₂ : LogicUnity.CrossRepo.SubtleOmega.NormalMeasure ↑(Set.Iio x)),
+            LogicUnity.CrossRepo.MeasureDependentMitchell.MitchellLT N₁ N₂ ∨
+              N₁ = N₂ ∨ LogicUnity.CrossRepo.MeasureDependentMitchell.MitchellLT N₂ N₁} ∈
+      U.U →
+    ∃ W,
+      LogicUnity.CrossRepo.MeasureDependentMitchell.MitchellLT W U ∧
+        ∀ (w : LogicUnity.CrossRepo.MeasureDependentMitchell.DepMeasureName Ω), ¬Absolute W w
+@borel_one_set : ∀ {Ω : Type u_1} [inst : LinearOrder Ω] {P : LogicUnity.CrossRepo.SubtleOmega.NormalMeasure Ω → Prop},
+  Borel P → ∃ B, ∀ (V : LogicUnity.CrossRepo.SubtleOmega.NormalMeasure Ω), P V ↔ B ∈ V.U
+@absolute_of_glue : ∀ {Ω : Type u_1} [inst : LinearOrder Ω] [WellFoundedLT Ω]
+  {W : LogicUnity.CrossRepo.SubtleOmega.NormalMeasure Ω} (S : Ω → Set Ω)
+  (w : Ω → LogicUnity.CrossRepo.MeasureDependentMitchell.DepMeasureName Ω),
+  (∀ (U : LogicUnity.CrossRepo.SubtleOmega.NormalMeasure Ω),
+      LogicUnity.CrossRepo.MeasureDependentMitchell.MitchellLT W U → ∃ a, S a ∈ U.U) →
+    (∀ (a : Ω) (U : LogicUnity.CrossRepo.SubtleOmega.NormalMeasure Ω),
+        LogicUnity.CrossRepo.MeasureDependentMitchell.MitchellLT W U →
+          S a ∈ U.U → LogicUnity.CrossRepo.MeasureDependentMitchell.RepresentedBy W U (w a)) →
+      ∃ v, Absolute W v
+@absolute_of_point : ∀ {Ω : Type u_1} [inst : LinearOrder Ω] [inst_1 : WellFoundedLT Ω]
+  {W : LogicUnity.CrossRepo.SubtleOmega.NormalMeasure Ω} {f : Ω → Ordinal.{u_1}},
+  Canon (LogicUnity.CrossRepo.MitchellRankTransfinite.o W) f →
+    (∀ (S : Other W → Set Ω),
+        (∀ (V : Other W), S V ∈ W.U) → ∃ A ∈ W.U, ∀ (V : Other W), ∃ b, ∀ x ∈ A, b < x → x ∈ S V) →
+      ∃ w, Absolute W w
+@absolute_of_chain : ∀ {Ω : Type u_1} [inst : LinearOrder Ω] [inst_1 : WellFoundedLT Ω]
+  {W : LogicUnity.CrossRepo.SubtleOmega.NormalMeasure Ω} {f : Ω → Ordinal.{u_1}},
+  Canon (LogicUnity.CrossRepo.MitchellRankTransfinite.o W) f →
+    ∀ {I : Type u_2} [inst_2 : Preorder I] (A : I → Set Ω),
+      (∀ (i : I), A i ∈ W.U) →
+        (∀ (i j : I), i ≤ j → ∃ b, ∀ x ∈ A j, b < x → x ∈ A i) →
+          (∀ B ∈ W.U, ∃ i b, ∀ x ∈ A i, b < x → x ∈ B) →
+            (∀ (g : Other W → I), ∃ j, ∀ (V : Other W), g V ≤ j) → ∃ w, Absolute W w
+@coded : ∀ {Ω : Type u_1} [inst : LinearOrder Ω] [inst_1 : WellFoundedLT Ω] {α : Ordinal.{u_1}} {f : Ω → Ordinal.{u_1}},
+  Canon α f →
+    ∃ E,
+      (∀ (x : Ω) (a : Set ↑(Set.Iio x)) (N : LogicUnity.CrossRepo.SubtleOmega.NormalMeasure ↑(Set.Iio x)),
+          E x a = some N → LogicUnity.CrossRepo.MitchellRankTransfinite.o N = f x) ∧
+        ∀ (U : LogicUnity.CrossRepo.SubtleOmega.NormalMeasure Ω),
+          {x |
+                Cardinal.mk ↑{N | LogicUnity.CrossRepo.MitchellRankTransfinite.o N = f x} ≤
+                  2 ^ Cardinal.mk ↑(Set.Iio x)} ∈
+              U.U →
+            ∀ (W : LogicUnity.CrossRepo.SubtleOmega.NormalMeasure Ω),
+              LogicUnity.CrossRepo.MeasureDependentMitchell.MitchellLT W U →
+                LogicUnity.CrossRepo.MitchellRankTransfinite.o W = α → ∃ A, E.Codes U W A
+@absolute_iff_code : ∀ {Ω : Type u_1} [inst : LinearOrder Ω] (E : Coding Ω)
+  {W : LogicUnity.CrossRepo.SubtleOmega.NormalMeasure Ω},
+  (∀ (U : LogicUnity.CrossRepo.SubtleOmega.NormalMeasure Ω),
+      LogicUnity.CrossRepo.MeasureDependentMitchell.MitchellLT W U → ∃ A, E.Codes U W A) →
+    ((∃ w, Absolute W w) ↔
+      ∃ S,
+        ∀ (U : LogicUnity.CrossRepo.SubtleOmega.NormalMeasure Ω),
+          LogicUnity.CrossRepo.MeasureDependentMitchell.MitchellLT W U → E.Codes U W (trace S U))
+@Canon.add : ∀ {Ω : Type u_1} [inst : LinearOrder Ω] [inst_1 : WellFoundedLT Ω] {α β : Ordinal.{u_1}}
+  {f g : Ω → Ordinal.{u_1}}, Canon α f → Canon β g → Canon (α + β) fun x => f x + g x
+@exists_canon_sq : ∀ {Ω : Type u_1} [inst : LinearOrder Ω] [inst_1 : WellFoundedLT Ω] {α : Ordinal.{u_1}},
+  α < plus Ω * plus Ω → ∃ f, Canon α f
+@absolute_of_few_sq : ∀ {Ω : Type u_1} [inst : LinearOrder Ω] [inst_1 : WellFoundedLT Ω]
+  {W : LogicUnity.CrossRepo.SubtleOmega.NormalMeasure Ω},
+  LogicUnity.CrossRepo.MitchellRankTransfinite.o W < plus Ω * plus Ω →
+    Cardinal.mk
+          ↑{V | LogicUnity.CrossRepo.MitchellRankTransfinite.o V = LogicUnity.CrossRepo.MitchellRankTransfinite.o W} ≤
+        Cardinal.mk Ω →
+      ∃ w, Absolute W w
+@exists_rank_no_function : ∀ {Ω : Type u_1} [inst : LinearOrder Ω] [inst_1 : WellFoundedLT Ω],
+  (∀ (W₁ W₂ : LogicUnity.CrossRepo.SubtleOmega.NormalMeasure Ω),
+      ∃ U,
+        LogicUnity.CrossRepo.MeasureDependentMitchell.MitchellLT W₁ U ∧
+          LogicUnity.CrossRepo.MeasureDependentMitchell.MitchellLT W₂ U) →
+    (∀ β < (Order.succ (2 ^ Cardinal.mk Ω)).ord, ∃ W, β ≤ LogicUnity.CrossRepo.MitchellRankTransfinite.o W) →
+      ∃ α,
+        plus Ω * plus Ω ≤ α ∧
+          (∃ W, LogicUnity.CrossRepo.MitchellRankTransfinite.o W = α) ∧
+            ∀ (W : LogicUnity.CrossRepo.SubtleOmega.NormalMeasure Ω),
+              LogicUnity.CrossRepo.MitchellRankTransfinite.o W = α →
+                (∀ (f : Ω → Ordinal.{u_1}), ¬AbsRank W f) ∧
+                  ∀ (w : LogicUnity.CrossRepo.MeasureDependentMitchell.DepMeasureName Ω), ¬Absolute W w
+Ax EXIT 0
