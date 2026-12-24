@@ -1,0 +1,24 @@
+'LogicUnity.CrossRepo.MainBenchUip.ramsey' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainBenchUip.emb_act' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainBenchUip.emb_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainBenchUip.ramsey_ord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainBenchUip.embN_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainBenchUip.ramsey_nor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainBenchUip.plain_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainBenchUip.plain_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainBenchUip.plain_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ramsey_ord : ∀ {n r : ℕ} (p : Fin n → Ordinal.{u_1}),
+  (∀ (a : Fin n), p a < W ^ Ordinal.omega0) →
+    ∀ (c : (Fin n → Ordinal.{u_1}) → Fin r),
+      ∃ h, Emb h ∧ ∃ d, ∀ (g : Ordinal.{u_1} → Ordinal.{u_1}), Emb g → c (h ∘ g ∘ p) = d
+@ramsey_nor : ∀ {n r : ℕ} (p : Fin n → LogicUnity.CrossRepo.MainMeasOt.Nor ℕ)
+  (c : (Fin n → LogicUnity.CrossRepo.MainMeasOt.Nor ℕ) → Fin r),
+  ∃ h,
+    EmbN h ∧
+      ∃ d,
+        ∀ (g : LogicUnity.CrossRepo.MainMeasOt.Nor ℕ → LogicUnity.CrossRepo.MainMeasOt.Nor ℕ),
+          EmbN g → c (h ∘ g ∘ p) = d
+plain_fails : ∃ c,
+  ¬∃ h,
+      Plain h ∧
+        ∃ d, ∀ (g : Ordinal.{0} → Ordinal.{0}), Plain g → c (h (g (Ordinal.omega0 ^ 1)), h (g (Ordinal.omega0 ^ 2))) = d
