@@ -1,0 +1,27 @@
+warning: mathlib: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/mathlib' has local changes
+warning: plausible: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/plausible' has local changes
+warning: LeanSearchClient: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/LeanSearchClient' has local changes
+warning: importGraph: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/importGraph' has local changes
+warning: proofwidgets: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/proofwidgets' has local changes
+warning: aesop: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/aesop' has local changes
+warning: Qq: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/Qq' has local changes
+warning: batteries: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/batteries' has local changes
+warning: Cli: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/Cli' has local changes
+ℹ [3002/3006] Built LogicUnity.CrossRepo.RoadWeakBaseSynPar (3.0s)
+info: LogicUnity/CrossRepo/RoadWeakBaseSynPar.lean:130:0: 'LogicUnity.CrossRepo.WeakBase.Par.sig0_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadWeakBaseSynPar.lean:131:0: 'LogicUnity.CrossRepo.WeakBase.Par.rca_of_formulas' depends on axioms: [propext, Quot.sound]
+ℹ [3003/3006] Built LogicUnity.CrossRepo.RoadWeakBaseCltMore (3.2s)
+info: LogicUnity/CrossRepo/RoadWeakBaseCltMore.lean:92:0: 'LogicUnity.CrossRepo.WeakBase.More.ca_iff_closD' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadWeakBaseCltMore.lean:93:0: 'LogicUnity.CrossRepo.WeakBase.More.occ_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3004/3006] Built LogicUnity.CrossRepo.RoadWeakBaseSynDef (4.7s)
+info: LogicUnity/CrossRepo/RoadWeakBaseSynDef.lean:531:0: 'LogicUnity.CrossRepo.WeakBase.Syn.rca_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadWeakBaseSynDef.lean:532:0: 'LogicUnity.CrossRepo.WeakBase.Syn.aca_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadWeakBaseSynDef.lean:533:0: 'LogicUnity.CrossRepo.WeakBase.Syn.ent_iff_str' depends on axioms: [propext, Quot.sound]
+ℹ [3005/3006] Built LogicUnity.CrossRepo.RoadWeakBaseSynExt (3.1s)
+info: LogicUnity/CrossRepo/RoadWeakBaseSynExt.lean:154:0: 'LogicUnity.CrossRepo.WeakBase.Syn.sat_tr' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3006/3006] Built LogicUnity.CrossRepo.RoadWeakBaseSynWo (2.2s)
+info: LogicUnity/CrossRepo/RoadWeakBaseSynWo.lean:175:0: 'LogicUnity.CrossRepo.WeakBase.Syn.aca_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadWeakBaseSynWo.lean:176:0: 'LogicUnity.CrossRepo.WeakBase.Syn.wo_sentence' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadWeakBaseSynWo.lean:177:0: 'LogicUnity.CrossRepo.WeakBase.Syn.aca_of_wo' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3006 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 324340 kB
