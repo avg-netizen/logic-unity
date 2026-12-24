@@ -4,3 +4,6 @@ EXIT 0 ; PEAK anonymous memory of a descendant: 347524 kB
 build2 RoadCrossRootNamesPhiOm:
 Build completed successfully (6654 jobs).
 EXIT 0 ; PEAK anonymous memory of a descendant: 272192 kB
+build3 GeminiWeakBaseAnyStepCover GeminiCrossRootRestDecided GeminiClosureEFirstLimit GeminiTrackAExactTransfer:
+Build completed successfully (13559 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 2872548 kB
