@@ -17,8 +17,8 @@
 4. **The size is the number of rows**, not the size of the code. The numbers in the rows are not bounded by the statement.
 5. The finite form was not derived from an infinite principle inside RCA₀; its truth is shown on ℕ only.
 6. What the sentences say is known through their truth in the models of RCA₀ (`tru_…`), as for all sentences of this group. The formulas were not written out by hand.
-7. The bound k + i is a hand argument (section 5), not Lean.
-8. No second reader yet. No error found in the modules that are used.
+7. The modules for the bound k + i (`RoadWeakBaseFnl*`, section 5) have no second reader; reader-1 read the modules `RoadWeakBaseFnf*` and the hand proof of section 5.
+8. Between the two finite forms only one direction is proved: the form with 2^(k^(i+1)) implies the one with k + i (`flm_of_ffm`, `ffmAr_flmAr_prv`). The converse is open.
 
 ## 2. The bound does not mention derivations
 
@@ -53,9 +53,29 @@ New is the recursion (`tab_iff`, `AfF.rec1` to `rec3`). F x = T F x, where T use
 | `Arr`, `Arl`, `Arw`, `Arp` | formulas without set variables; lists and trees; rows; parser and covering |
 | `Ari`, `Pa` | `ffmArSent`, its implications, controls; `paArSent` |
 
-## 5. The bound k + i [hand; the invariant also tested by a program up to the start of the second block, k = 4, 5, 6, 8, 10]
+## 5. The bound k + i [Lean]
 
-**Claim.** The implication to `patSent` also holds for the finite form with k + i rows in place of 2^(k^(i+1)). That this form is true on ℕ is `ffmB_nat` [Lean].
+**Results** (`RoadWeakBaseFnl*`, namespace `Fnl`). `Flm`: as `Ffm`, with at most k + i rows for the tape number i.
+1. In every model of RCA₀ `Flm` implies that PAT has no derivation of the empty sequent (`pat_of_flm`).
+2. `flmArSent`, a sentence without a set variable (`ar_flm`; what it says: `tru_flmArSent`). RCA₀ derives `flmArSent ⟹ patArSent` and `flmArSent ⟹ paArSent` (`flmAr_patAr_prv`, `flmAr_paAr_prv`; no set variable: `ar_impFl`).
+3. `flmArSent` is true on ℕ (`flmArSent_nat`); for tapes of the library, without codes, `flm_tapes`.
+4. `Ffm` implies `Flm`, by k + i ≤ 2^((k+2)^(i+1)) (`lin_le`, `flm_of_ffm`), and RCA₀ derives it (`ffmAr_flmAr_prv`).
+5. Example: the tapes of s and move s s () (), with 8 and 24 rows; the first is covered by the second, not conversely (`ex_cov`); so n = 2 is not enough for k = 24 (`ex_two`).
+
+| Module | Content |
+|---|---|
+| `Slow` | `sf r a`, the notation ω²·a + r (`nf_sf`, `cN_sf`, `lw_sf`); the numbers and the invariant (`Inv`, `inv_start`, `inv_q`, `inv_p`, `inv_i`); **`slow`**, the slow descent |
+| `Main` | `Flm`, `pat_of_flm`, `flm_of_ffm` |
+| `Sen` | the sentence, its implications, truth on ℕ |
+| `Std` | tapes of the library; the example |
+
+460 lines; official build, three standard axioms, kernel replay exit 0 for all 4 (`scratch/replay-linear.log`). The statements and axioms of all names in `SECTION.md`: `scratch/PageF.lean`.
+
+**Differences to the proof below.** k is made at least 6, not 4. The filler is ω·(p+1) + (q+1), so that no case with an empty term occurs; this costs 3 letters, K = 6h₀ + 3. The descent holds for every sequence G of the model with ℓ(G i) ≤ 2^(k^(i+1)); derivations do not occur in `Slow`.
+
+### The proof by hand (it came first; the invariant was also tested by a program up to the start of the second block, k = 4, 5, 6, 8, 10)
+
+**Claim.** The implication to `patSent` also holds for the finite form with k + i rows in place of 2^(k^(i+1)). That this form is true on ℕ is `ffmB_nat`.
 
 Let ℓ(a) be the number of letters of a notation. Given a₀ > a₁ > … with ℓ(aᵢ) ≤ hᵢ = 2^(k^(i+1)), k ≥ 4. Wanted: b₀ > b₁ > … with ℓ(b_t) ≤ K + t. Take K = 6h₀ and
 
@@ -75,8 +95,6 @@ The sequence descends, since ω²·aᵢ ≥ ω²·aᵢ₊₁ + ω².
 
 The tapes of the b_t have c + ℓ(b_t) rows, so K + c is the k of the new statement.
 
-**What Lean would need:** the map a ↦ ω²·a on codes (normal form, order, letters), a function (i, p, q) of t by recursion, the invariant, and the sentence, which `Af` gives at once. **Estimate:** 300 to 400 lines. By my own speed in this task (12 modules between 08:32 and 09:02) about 20 minutes. I see no obstacle. It is not started; the assignment asked for paper only.
-
 ## 6. Suggested texts
 
-See `TEXTS.md`. Each old text occurs exactly once.
+For the bound k + i: `TEXTS-LINEAR.md`, and `SECTION.md` for the page. For the earlier part (entered): `TEXTS.md`. Each old text occurs exactly once.

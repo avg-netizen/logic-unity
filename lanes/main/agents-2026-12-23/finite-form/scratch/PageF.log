@@ -1,0 +1,83 @@
+def LogicUnity.CrossRepo.WeakBase.Fnl.Flm.{u} : (𝔐 : Model) → [RCA0 𝔐] → Prop :=
+fun 𝔐 [RCA0 𝔐] =>
+  ∀ (k : 𝔐.N),
+    ∃ n,
+      ∀ (s : 𝔐.N),
+        (∀ i < n, Ls (ent s i) ∧ Rcg (ent s i) ∧ leng (ent s i) ≤ k + i) →
+          ∃ i j, i < j ∧ j < n ∧ Cov (ent s i) (ent s j)
+def LogicUnity.CrossRepo.WeakBase.Fnf.Ffm.{u} : (𝔐 : Model) → [RCA0 𝔐] → Prop :=
+fun 𝔐 [RCA0 𝔐] =>
+  ∀ (k : 𝔐.N),
+    ∃ n,
+      ∀ (s : 𝔐.N),
+        (∀ i < n, Ls (ent s i) ∧ Rcg (ent s i) ∧ leng (ent s i) ≤ pw (1 + 1) (pw k (i + 1))) →
+          ∃ i j, i < j ∧ j < n ∧ Cov (ent s i) (ent s j)
+@pat_of_flm : ∀ {𝔐 : Model} [inst : RCA0 𝔐], Flm 𝔐 → ¬∃ d, Gtz.Der d ∧ Gtz.need d = 0
+@pat_of_ffm : ∀ {𝔐 : Model} [inst : RCA0 𝔐], Ffm 𝔐 → ¬∃ d, Gtz.Der d ∧ Gtz.need d = 0
+tru_flmArSent : ∀ (𝔐 : Model) [inst : RCA0 𝔐],
+  Syn.Tru 𝔐 flmArSent ↔
+    ∀ (k : 𝔐.N),
+      ∃ n,
+        ∀ (s : 𝔐.N),
+          (∀ i < n, Ls (ent s i) ∧ Rcg (ent s i) ∧ leng (ent s i) ≤ k + i) →
+            ∃ i j, i < j ∧ j < n ∧ Cov (ent s i) (ent s j)
+ar_flm : Gtz.Ar flmArSent = true
+ar_impFl : Gtz.Ar (Syn.Fml.imp flmArSent Gtz.patArSent) = true ∧
+  Gtz.Ar (Syn.Fml.imp flmArSent paArSent) = true ∧ Gtz.Ar (Syn.Fml.imp ffmArSent flmArSent) = true
+flmAr_patAr_prv : Syn.Prv Syn.RCA (Syn.Fml.imp flmArSent Gtz.patArSent)
+flmAr_paAr_prv : Syn.Prv Syn.RCA (Syn.Fml.imp flmArSent paArSent)
+flmArSent_nat : Syn.Tru standard flmArSent
+flm_tapes : ∀ (k : ℕ),
+  ∃ n,
+    ∀ (f : ℕ → LogicUnity.TrackA.Raw.Pat),
+      (∀ i < n, LogicUnity.CrossRepo.RoadFiniteProof.Reduce.Recognized (f i) ∧ List.length (f i) ≤ k + i) →
+        ∃ i j, i < j ∧ j < n ∧ LogicUnity.CrossRepo.RoadFiniteProof.Reduce.Covers (f i) (f j)
+@flm_of_ffm : ∀ {𝔐 : Model} [inst : RCA0 𝔐], Ffm 𝔐 → Flm 𝔐
+ffmAr_flmAr_prv : Syn.Prv Syn.RCA (Syn.Fml.imp ffmArSent flmArSent)
+ffmAr_patAr_prv : Syn.Prv Syn.RCA (Syn.Fml.imp ffmArSent Gtz.patArSent)
+ffmArSent_nat : Syn.Tru standard ffmArSent
+@unbounded_not : ∀ {𝔐 : Model} [inst : RCA0 𝔐],
+  ¬∃ n, ∀ (s : 𝔐.N), (∀ i < n, Ls (ent s i) ∧ Rcg (ent s i)) → ∃ i j, i < j ∧ j < n ∧ Cov (ent s i) (ent s j)
+@slow : ∀ {𝔐 : Model} [inst : RCA0 𝔐] {G : 𝔐.N → 𝔐.N} {k : 𝔐.N},
+  (Fn fun v => G (v 0)) →
+    (∀ (i : 𝔐.N), NF (G i)) →
+      (∀ (i : 𝔐.N), nLt (G (i + 1)) (G i)) →
+        (∀ (i : 𝔐.N), lw (G i) ≤ hh k i) →
+          ∃ K B,
+            (Fn fun v => B (v 0)) ∧
+              (∀ (t : 𝔐.N), NF (B t)) ∧ (∀ (t : 𝔐.N), nLt (B (t + 1)) (B t)) ∧ ∀ (t : 𝔐.N), lw (B t) ≤ K + t
+@small_desc : ∀ {𝔐 : Model} [inst : RCA0 𝔐] {d : 𝔐.N},
+  Gtz.Der d →
+    Gtz.need d = 0 →
+      ∀ (c : 𝔐.N),
+        ∃ k G,
+          (Fn fun v => G (v 0)) ∧
+            (∀ (i : 𝔐.N), NF (G i)) ∧
+              (∀ (i : 𝔐.N), nLt (G (i + 1)) (G i)) ∧ ∀ (i : 𝔐.N), lw (G i) + c ≤ pw (1 + 1) (pw k (i + 1))
+rcg_finite : ∀ (N : ℕ), {U | Ls U ∧ Rcg U ∧ leng U ≤ Std.nn N}.Finite
+ex_rows : List.length smallT = 8 ∧ List.length bigT = 24 ∧ smallT <+: bigT
+ex_cov : LogicUnity.CrossRepo.RoadFiniteProof.Reduce.Covers smallT bigT ∧
+  ¬LogicUnity.CrossRepo.RoadFiniteProof.Reduce.Covers bigT smallT
+ex_two : ∃ f,
+  (∀ i < 2, LogicUnity.CrossRepo.RoadFiniteProof.Reduce.Recognized (f i) ∧ List.length (f i) ≤ 24 + i) ∧
+    ¬∃ i j, i < j ∧ j < 2 ∧ LogicUnity.CrossRepo.RoadFiniteProof.Reduce.Covers (f i) (f j)
+'LogicUnity.CrossRepo.WeakBase.Fnl.pat_of_flm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Fnf.pat_of_ffm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Fnl.tru_flmArSent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Fnl.ar_flm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Fnl.ar_impFl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Fnl.flmAr_patAr_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Fnl.flmAr_paAr_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Fnl.flmArSent_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Fnl.flm_tapes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Fnl.flm_of_ffm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Fnl.ffmAr_flmAr_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Fnf.ffmAr_patAr_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Fnf.ffmArSent_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Fnf.unbounded_not' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Fnl.slow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Fnf.small_desc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Fnf.rcg_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Fnl.ex_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Fnl.ex_cov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Fnl.ex_two' depends on axioms: [propext, Classical.choice, Quot.sound]
