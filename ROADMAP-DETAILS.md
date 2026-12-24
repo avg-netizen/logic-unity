@@ -455,7 +455,7 @@ Upper part [Lean, no ordinals] (`RoadFiniteProofUpChain`, `covers_iff_emb`). Low
 
 **Calibration:** the order has type τ, the least fixed point of ξ ↦ φ(1,0,0,ξ) (`Calibration.qi_type`), and ε₀ ≤ φ(1,0,0,0) < τ (`RoadFiniteProofUpType`). KT(Σ) follows from Kruskal's theorem for ordered trees of branching ≤ 3 with wqo labels, equivalent over RCA₀ to ∀X (WO(X) → WO(ϑ(Ω³·X))) [source read in part: Buriola–Weiermann, arXiv 2511.11196v2, Thm 3.1; hand]. This is more than the lower bound needs; the strength of KT(Σ) is not known here, and no arrow is reversed.
 
-**Licensed:** two relative bounds for the covering principle (components 5, 8).
+**Licensed:** two relative bounds for the covering principle (components 5, 8); in every model of RCA₀ they are `good_cod` and `no_descent_of_good` (`RoadWeakBaseRstMore`), and the set of canonical codes is not empty there (`cod_seed`) [Lean, not audited].
 
 **Not claimed:** a derivation in RCA₀ (the calculus and the axioms of RCA₀ are in Lean since 24 December, `RoadWeakBaseDrv*`, and KT(Σ) ⇒ well-order of the canonical codes is proved in every model of RCA₀, but not yet stated as one sentence of the language; in ω-models every arrow is vacuous), exact strength, tightness, independence, consistency strength. `RoadFiniteProofOrder` does not build; nothing may import it. Notes: `NOTE.md`, `UPPER.md`, `CLOSE.md` in `lanes/main/agents-2026-12-22/finite-proof-comparator/`.
 
