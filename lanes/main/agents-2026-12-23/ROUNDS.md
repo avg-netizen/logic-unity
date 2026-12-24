@@ -21,5 +21,5 @@ The user: "please resume all agent lanes for the next 24 hrs". The pause after f
 | A | closed-delta, done 22:46; all-lengths, done 23:27; content-test, done 00:44; audit-named, done 00:51; named-iterates (running) |
 | B | audit-disagree, done 22:15; agree-bound, done 22:33; agree-gap, done 23:07; audit-front, done 23:14; names-absolute, done 23:25; clos-models, done 00:48; clos-models-2 (running) |
 | C | audit-combined-5, done 22:19; card-los, done 22:47; low-delta, done 23:11; roadmap-short, done 23:20; two-measures-spec, done 23:30; audit-late, done 23:37; low-all, done 00:47; close-a (running) |
-| D | disagree-many, done 22:44; mover-rep, done 23:03; mover-maps, done 23:18; named-mover, done 00:42; named-rep (running) |
+| D | disagree-many, done 22:44; mover-rep, done 23:03; mover-maps, done 23:18; named-mover, done 00:42; named-rep, done 01:02 (second reader still to be assigned, not agent D); named-strength (running) |
 | E | tower-rule, done 22:27; tower-orders, done 22:45; audit-bound, done 22:51; movers-front, done 23:06; audit-movers, done 23:20; closure-fixed, done 00:44; exponent-next, done 00:59; exponent-lift (running) |
