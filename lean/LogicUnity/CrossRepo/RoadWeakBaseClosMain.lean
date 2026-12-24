@@ -89,7 +89,7 @@ theorem flat_tup {D L : Set 𝔐.N} {m e c : 𝔐.N} (he : Tup D L m e) (h : Fla
     · obtain rfl := lt_one hj; exact z h.one_ent.1
     · rcases place_lt (hj.trans hi) with rfl | rfl | ⟨k', hk', rfl⟩
       · exact z (h.seed_ent hk).1
-      · refine (lexS_one h.one_ent.1 (h.seed_ent hk).1).mpr (tl.mpr (.inl ?_))
+      · refine (lexS_one h.one_ent.1 (h.seed_ent hk).1).mpr (tl_iff.mpr (.inl ?_))
         rw [h.one_ent.2, (h.seed_ent hk).2, fst_pair, fst_pair]; exact zero_olt _
       · exact lexL.mp ((seedAt_lt (h.seed hk') (h.seed hk)).mpr (he.inc k hk k' (lt_of_add_lt_add_right (lt_of_add_lt_add_right hj))))
 

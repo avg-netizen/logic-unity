@@ -296,7 +296,7 @@ theorem FacR.uniq (h : FacR p x j) (k : FacR p y a) (hx : x ∈ NmD D L) (hy : y
   obtain ⟨e1, e2⟩ := h.2.2.2.uniq k.2.2.2 (nm_exp hx h.2.1).1 (nm_exp hy k.2.1).1
   exact ⟨nm_one hx hy h.2.1 k.2.1 (h.2.2.1.trans k.2.2.1.symm) e1, e2⟩
 omit l in
-theorem one_lt {p q : 𝔐.N} (e : len p = 1) (e' : len q = 1) : Less (NmL L) p q ↔ TLt L (ent p 0) (ent q 0) := lexL.trans ((lexS_one e e').trans tl)
+theorem one_lt {p q : 𝔐.N} (e : len p = 1) (e' : len q = 1) : Less (NmL L) p q ↔ TLt L (ent p 0) (ent q 0) := lexL.trans ((lexS_one e e').trans tl_iff)
 omit l in
 theorem FacR.left (h : FacR p x j) : Less (NmL L) x p := (one_lt h.2.1 h.1).mpr (.inr ⟨h.2.2.1, lexL.mpr h.2.2.2.lex⟩)
 omit l in
@@ -319,18 +319,18 @@ theorem FacR.lt (h : FacR p x j) (k : FacR q y a) (hx : x ∈ NmD D L) (hy : y �
     have hp : p ∈ NmD D L ∨ True := .inr trivial
     rcases (one_lt k.2.1 h.1).mp l2 with w | ⟨w, -⟩
     · rw [← h.2.2.1] at w
-      exact absurd (tl.mpr (.inl w)) (T.asymm (nm_term hx h.2.1) (nm_term hy k.2.1) (tl.mpr (.inl z)))
+      exact absurd (tl_iff.mpr (.inl w)) (T.asymm (nm_term hx h.2.1) (nm_term hy k.2.1) (tl_iff.mpr (.inl z)))
     · rw [w, ← h.2.2.1] at z
-      exact absurd (tl.mpr (.inl z)) (T.irr _ (nm_term hx h.2.1))
+      exact absurd (tl_iff.mpr (.inl z)) (T.irr _ (nm_term hx h.2.1))
   · rcases (one_lt k.2.1 h.1).mp l2 with w | ⟨-, w⟩
-    · rw [← h.2.2.1, z1] at w; exact absurd (tl.mpr (.inl w)) (T.irr _ (nm_term hy k.2.1))
+    · rw [← h.2.2.1, z1] at w; exact absurd (tl_iff.mpr (.inl w)) (T.irr _ (nm_term hy k.2.1))
     · refine (one_lt k.1 h.1).mpr (.inr ⟨by rw [← k.2.2.1, ← z1, h.2.2.1], lexL.mpr ?_⟩)
       exact snoc_lt h.2.2.2 k.2.2.2 (fun i _ => nlt_irr _ i) (lexL.mp z2) (lexL.mp w)
 theorem FacR.same (h : FacR p x j) (k : FacR q x a) (hx : x ∈ NmD D L) : Less (NmL L) p q ↔ j < a := by
   refine (one_lt h.1 k.1).trans (Iff.trans ?_ ((snoc_same h.2.2.2 k.2.2.2 fun i _ => nlt_irr _ i).trans nlt))
   unfold TLt
   rw [← h.2.2.1, ← k.2.2.1, lexL]
-  exact ⟨fun z => z.elim (fun z => absurd (tl.mpr (.inl z)) ((td_lin l).irr _ (nm_term hx h.2.1))) And.right, fun z => .inr ⟨rfl, z⟩⟩
+  exact ⟨fun z => z.elim (fun z => absurd (tl_iff.mpr (.inl z)) ((td_lin l).irr _ (nm_term hx h.2.1))) And.right, fun z => .inr ⟨rfl, z⟩⟩
 omit l in
 /-- A product and a closed point. -/
 theorem FacR.closed (h : FacR p x j) (e : len q = 1) (z : len (snd (ent q 0)) = 0) : Less (NmL L) p q ↔ Less (NmL L) x q := by
@@ -382,8 +382,8 @@ theorem times_cut (h : TimesR x d p) (hm : Mrk j d) (p1 : len p = 1) (k : FacR p
   obtain ⟨e1, e2, e3⟩ := put_last h3 k.2.2.2
   refine ⟨e1, fun z => one_le k.2.1 ne (fun w => ?_) (lexL.mp z)⟩
   have t0 := hx.2.1 0 (pos_iff_ne_zero.mpr ne)
-  rcases tl.mp w with w | ⟨-, w⟩
-  · rw [k.2.2.1, h2] at w; exact (td_lin l).irr _ t0 (tl.mpr (.inl w))
+  rcases tl_iff.mp w with w | ⟨-, w⟩
+  · rw [k.2.2.1, h2] at w; exact (td_lin l).irr _ t0 (tl_iff.mpr (.inl w))
   · obtain ⟨i, i1, i2, -, i4⟩ := lexL.mp w
     rcases i4 with q | ⟨-, q⟩
     · exact not_lt.mpr e2 (q ▸ i1)

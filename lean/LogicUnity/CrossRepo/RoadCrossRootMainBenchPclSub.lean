@@ -84,17 +84,17 @@ section
 variable {θ : Cardinal.{u}} (r : θ.IsRegular) (h : ℵ₀ < θ) {J : Type v} [LinearOrder J]
 
 /-- ω. -/
-noncomputable def om : (times r h).Iter J := ptx r h [[(none, [])]]
+noncomputable def ptOm : (times r h).Iter J := ptx r h [[(none, [])]]
 
 /-- ω^ω. -/
 noncomputable def oo : (times r h).Iter J := ptx r h [[(none, [0])]]
 
-theorem pw_oo : PwT r h (om r h) (om r h) (oo r h : (times r h).Iter J) := ⟨fn 0, 0, rfl, rfl, rfl⟩
+theorem pw_oo : PwT r h (ptOm r h) (ptOm r h) (oo r h : (times r h).Iter J) := ⟨fn 0, 0, rfl, rfl, rfl⟩
 
-theorem om_five : rel r h 5 (om r h : (times r h).Iter J) (om r h) (om r h) := ⟨indA_one r h _, indM_let r h _, (let_cl r h rfl).mpr rfl⟩
+theorem om_five : rel r h 5 (ptOm r h : (times r h).Iter J) (ptOm r h) (ptOm r h) := ⟨indA_one r h _, indM_let r h _, (let_cl r h rfl).mpr rfl⟩
 
 /-- ω is the only closed letter x that has a power x^x. -/
-theorem om_of {p q : (times r h).Iter J} (c : rel r h 5 p p p) (H : PwT r h p p q) : p = om r h := by
+theorem om_of {p q : (times r h).Iter J} (c : rel r h 5 p p p) (H : PwT r h p p q) : p = ptOm r h := by
   obtain ⟨t, j, e1, e2, -⟩ := H
   have e := (let_eq r h (nf_idem t) (fn_nf j)).mp ((ptx_nf r h t).symm.trans (e1.symm.trans e2))
   rw [e2] at c
@@ -103,7 +103,7 @@ theorem om_of {p q : (times r h).Iter J} (c : rel r h 5 p p p) (H : PwT r h p p 
   exact e2
 
 /-- If ω is a point of a copy, the first closed letter of the copy is ω. -/
-theorem bot_of {D : Dat} (P : MainMeasPcl.CP D) {g : ℕ → WithBot J} (m : Mono g (nc D)) {a : ℕ} (ha : a < D.1) (e : ptx r h (gx (G g) (nm D a)) = om r h) :
+theorem bot_of {D : Dat} (P : MainMeasPcl.CP D) {g : ℕ → WithBot J} (m : Mono g (nc D)) {a : ℕ} (ha : a < D.1) (e : ptx r h (gx (G g) (nm D a)) = ptOm r h) :
     g 0 = ⊥ ∧ 0 < nc D := by
   obtain ⟨t, ht, e'⟩ := let_mem r h (A := gx (G g) (nm D a)) (by rw [e]; exact ⟨(om_five r h).1, (om_five r h).2.1⟩)
   rw [gx_fl] at ht
@@ -138,12 +138,12 @@ end
 theorem pcl_const (M : N0) : ∃ (D : LPat) (a : Fin D.1.1), (∀ w : Iterate.{u, v}, pcl.Occurs D w) ∧
     ∀ (w : Iterate.{u, v}) (x), pcl.Copy D w x → x a = ptx w.reg w.unc (cx M w.I) := by
   let W : Iterate.{u, v} := ⟨Order.succ ℵ₀, isRegular_succ le_rfl, Order.lt_succ _, PEmpty.{v+1}⟩
-  obtain ⟨D, x, hx, s⟩ := in_copy W {ptx W.reg W.unc (cx M W.I), om W.reg W.unc, oo W.reg W.unc} (by simp)
+  obtain ⟨D, x, hx, s⟩ := in_copy W {ptx W.reg W.unc (cx M W.I), ptOm W.reg W.unc, oo W.reg W.unc} (by simp)
   obtain ⟨a, ea⟩ := s (show ptx W.reg W.unc (cx M W.I) ∈ _ by simp)
-  obtain ⟨b, eb⟩ := s (show om W.reg W.unc ∈ _ by simp)
+  obtain ⟨b, eb⟩ := s (show ptOm W.reg W.unc ∈ _ by simp)
   obtain ⟨c, ec⟩ := s (show oo W.reg W.unc ∈ _ by simp)
   -- the place b has the value ω in all copies
-  have om_b {w : Iterate.{u, v}} {y : Fin D.1.1 → (times w.reg w.unc).Iter w.I} (hy : pcl.Copy D w y) : y b = om w.reg w.unc := by
+  have om_b {w : Iterate.{u, v}} {y : Fin D.1.1 → (times w.reg w.unc).Iter w.I} (hy : pcl.Copy D w y) : y b = ptOm w.reg w.unc := by
     refine om_of w.reg w.unc ((copies_rel D hx hy 5 (by norm_num) b b b).mp ?_) ((copies_rel D hx hy 6 (by norm_num) b b c).mp ?_)
     · rw [eb]; exact om_five W.reg W.unc
     · rw [eb, ec]; exact pw_oo W.reg W.unc

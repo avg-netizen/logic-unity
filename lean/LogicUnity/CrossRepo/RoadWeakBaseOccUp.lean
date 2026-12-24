@@ -4,7 +4,7 @@ import LogicUnity.CrossRepo.RoadWeakBaseOccLow
 # WEAK BASE: one set decides occurrence for ξ ↦ β + ξ iff IΣ⁰₂, in every model of RCA₀
 
 * `inj_le`: a coded injection from the numbers below a into those below b gives a ≤ b. `few_exp`, `mem_len`: a closed tuple with m members has at most m exponents, and its members have less than m terms.
-* `emb_ex`: with the table of the finite gaps of β, each closed tuple with m members has a copy with exponents in a finite set that depends only on m.
+* `occ_emb_ex`: with the table of the finite gaps of β, each closed tuple with m members has a copy with exponents in a finite set that depends only on m.
 * `occ_of_isig`: IΣ⁰₂ gives the deciding set. **`occ_iff`: `OccF 𝔐 ↔ ISig2 𝔐`** in every model of RCA₀.
 
 The proof. IΣ⁰₂ gives the list of the gaps of β with finitely many elements, and one bound for these elements (`sbd`). If P occurs, then with m the number of places of P it occurs with exponents of β, elements of finite gaps, and the first m listed elements of each infinite gap.
@@ -112,7 +112,7 @@ theorem th_PI_of : PI L L (Th B W V) := by
 end
 
 /-- **Each closed tuple has a copy with exponents in the finite set of Z**, if Z lists enough elements. -/
-theorem emb_ex {D L : Set 𝔐.N} (l : Lin D L) {B s M Z y : 𝔐.N} (hB : B ∈ Pw D L)
+theorem occ_emb_ex {D L : Set 𝔐.N} (l : Lin D L) {B s M Z y : 𝔐.N} (hB : B ∈ Pw D L)
     (tab : ∀ j, j < len B + 1 → InL s j → ∀ x, x ∈ GapS D L B j → x < M) (G : Good D L B s M (len y) Z) (hy : ClosedB D L B y) :
     ∃ c, CopB D L B y c ∧ ∀ p, p < len y → ∀ i, i < len (ent c p) → InE B Z (ent (ent c p) i) := by
   -- the exponents of y in each gap
@@ -180,7 +180,7 @@ theorem occ_of_isig (H : ISig2 𝔐) : OccF 𝔐 := by
     · rintro ⟨y, y1, y2⟩ z ⟨G, ⟨v1, v2⟩, h⟩
       have e : fst P = len y := by rw [y2.1, fst_pair]
       rw [e] at G v1 v2
-      obtain ⟨c, c1, c2⟩ := emb_ex l hB (fun j hj => (tab j hj).2) G y1
+      obtain ⟨c, c1, c2⟩ := occ_emb_ex l hB (fun j hj => (tab j hj).2) G y1
       obtain ⟨k1, k2⟩ := (occ_copy l hB y1 y2).mpr c1
       have cl := c1.tup.len
       refine h c (v2.bd c1.tup.seq cl.le fun p hp => v1.bd (k1.tup.dom p hp).1 (cl ▸ (mem_len l k1 hp).le) fun i hi => (lt_succ_le _ _).mpr ?_) (fun p hp i hi => c2 p (cl ▸ hp) i hi) ⟨(closed_iff l hB).mp k1, (dT c k1.tup.dom P).mp k2⟩

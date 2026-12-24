@@ -10,7 +10,7 @@ open LogicUnity.CrossRepo.MainCoitPart LogicUnity.CrossRepo.MainBench
 #print axioms few_lev
 #print axioms lev_stage
 #print axioms exists_play
-#print axioms exists_level
+#print axioms exists_level_ample
 #print axioms level_iterate
 #print axioms exists_ample_cof
 #print axioms exists_level_card

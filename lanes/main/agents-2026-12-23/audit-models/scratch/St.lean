@@ -41,7 +41,7 @@ set_option format.width 220
 #check @wo_true
 #check @good_true
 #check @bsig2_std
-#check @real
+#check @clt_real
 #print axioms rep_names
 #print axioms hull
 #print axioms uniq_names

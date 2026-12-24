@@ -39,7 +39,7 @@ import LogicUnity.CrossRepo.RoadCrossRootMainCoitKapSmall
 #print axioms LogicUnity.CrossRepo.MainCoitPart.Stg.card_place
 #print axioms LogicUnity.CrossRepo.MainCoitPart.Stg.place_covby
 #print axioms LogicUnity.CrossRepo.MainCoitPart.Stg.iio_succ
-#print axioms LogicUnity.CrossRepo.MainCoitPart.Stg.two_kappas
+#print axioms LogicUnity.CrossRepo.MainCoitPart.Stg.stage_two_kappas
 #print axioms LogicUnity.CrossRepo.MainCoitPart.Stg.two_kappas_explicit
 #print axioms LogicUnity.CrossRepo.MainCoitPart.Stg.two_measures
 #print axioms LogicUnity.CrossRepo.MainCoitPart.Stg.sep_lev

@@ -82,7 +82,7 @@ theorem decomp_const (L : List (List ℕ)) : ∃ (D : DPat) (i : Fin D.1.1), (�
 
 /-- **A decomposed pattern with fixed marks inside a pattern of `fin`.** -/
 theorem down_pat {θ : Cardinal.{u}} (r : θ.IsRegular) (h : ℵ₀ < θ) {I : Type v} [LinearOrder I] (D : DPat) (x : Fin D.1.1 → (plus r h).Iter I)
-    (hx : Cop r h (patx D.1) x) : ∃ (D' : FPat) (e : Fin D.1.1 → Fin D'.1.1), ∀ {θ' : Cardinal.{u}} (r' : θ'.IsRegular) (h' : ℵ₀ < θ') {J : Type w}
+    (hx : Cop r h (patx D.1) x) : ∃ (D' : FinPat) (e : Fin D.1.1 → Fin D'.1.1), ∀ {θ' : Cardinal.{u}} (r' : θ'.IsRegular) (h' : ℵ₀ < θ') {J : Type w}
       [LinearOrder J] (Y : Fin D'.1.1 → (plus r' h').Iter J), CopY r' h' D'.1 Y → Cop r' h' (patx D.1) (Y ∘ e) := by
   obtain ⟨N, hN⟩ := exists_bound (patx D.1)
   choose L hL using fun a => all_named r h (x a)
@@ -157,7 +157,7 @@ theorem down_pat {θ : Cardinal.{u}} (r : θ.IsRegular) (h : ℵ₀ < θ) {I : T
     exact this.symm
 
 /-- **Every point without a seed is a constant of the level `fin`.** -/
-theorem fin_const (L : List (List ℕ)) : ∃ (D : FPat) (i : Fin D.1.1), ∀ (w : Iterate.{u, v}) (x), fin.Copy D w x → x i = pt w.reg w.unc (con L w.I) := by
+theorem fin_const (L : List (List ℕ)) : ∃ (D : FinPat) (i : Fin D.1.1), ∀ (w : Iterate.{u, v}) (x), fin.Copy D w x → x i = pt w.reg w.unc (con L w.I) := by
   obtain ⟨D, i, ⟨θ, r, h, x, hx⟩, H⟩ := decomp_const.{u, v} L
   obtain ⟨D', e, K⟩ := down_pat.{u, 0, v} r h D x hx
   exact ⟨D', e i, fun w' y hy => H w' (y ∘ e) (K w'.reg w'.unc y hy)⟩

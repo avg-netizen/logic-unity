@@ -78,7 +78,7 @@ theorem olt_nat {a b : 𝔐.N} : OLt (NLt 𝔐) a b ↔ a < b := by
 theorem tfst_anti {x i j : 𝔐.N} (hx : x ∈ NmD Set.univ (NLt 𝔐)) (hi : i < len x) (h : j ≤ i) : fst (ent x i) ≤ fst (ent x j) := by
   rcases h.eq_or_lt with rfl | h
   · exact le_rfl
-  · exact not_lt.mp fun q => hx.2.2 i hi j h (tl.mpr (.inl (olt_nat.mpr q)))
+  · exact not_lt.mp fun q => hx.2.2 i hi j h (tl_iff.mpr (.inl (olt_nat.mpr q)))
 
 /-- **A tuple that is place by place below κ has no larger seeds.** -/
 theorem seed_le {m κ κ' n : 𝔐.N} (hκ' : Ptn Set.univ (NLt 𝔐) m κ') (a : Abv (TL (NLt 𝔐)) m κ' κ) (b : ∀ q, q < m → ∀ i, i < len (ent κ q) → fst (ent (ent κ q) i) ≤ n) : ∀ q, q < m → ∀ i, i < len (ent κ' q) → fst (ent (ent κ' q) i) ≤ n := by
@@ -88,7 +88,7 @@ theorem seed_le {m κ κ' n : 𝔐.N} (hκ' : Ptn Set.univ (NLt 𝔐) m κ') (a 
   have no := a q hq
   rcases (_root_.zero_le (a := len (ent κ q))).eq_or_lt with e | e
   · exact absurd ⟨0, p, _root_.zero_le, fun j hj => absurd hj (not_lt_zero j), .inl e⟩ no
-  · refine le_trans (not_lt.mp fun c => no ⟨0, p, _root_.zero_le, fun j hj => absurd hj (not_lt_zero j), .inr ⟨e, tl.mpr (.inl (olt_nat.mpr c))⟩⟩) (b q hq 0 e)
+  · refine le_trans (not_lt.mp fun c => no ⟨0, p, _root_.zero_le, fun j hj => absurd hj (not_lt_zero j), .inr ⟨e, tl_iff.mpr (.inl (olt_nat.mpr c))⟩⟩) (b q hq 0 e)
 
 /-! ### Types over ω as a function of the model -/
 

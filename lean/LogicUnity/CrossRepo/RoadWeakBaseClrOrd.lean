@@ -42,7 +42,7 @@ theorem td_none {D : Set 𝔐.N} {l : 𝔐.N} (h : l ∈ Pw Set.univ (NLt 𝔐))
 
 /-- Terms with the same first part compare as their exponents. -/
 theorem same_fst {L : Set 𝔐.N} {a l l' : 𝔐.N} (h : ¬ OLt L a a) : Less (TL L) (pair a l) (pair a l') ↔ Less (LexL (NLt 𝔐)) l l' := by
-  rw [tl]; unfold TLt; rw [fst_pair, fst_pair, snd_pair, snd_pair]
+  rw [tl_iff]; unfold TLt; rw [fst_pair, fst_pair, snd_pair, snd_pair]
   exact ⟨fun h' => (h'.resolve_left h).2, fun h' => .inr ⟨rfl, h'⟩⟩
 
 /-- **Names without seeds: ω^(ω^ω).** -/
@@ -97,7 +97,7 @@ theorem ord_init {s : 𝔐.N} (hs : s ∈ D) {x y : 𝔐.N} (hx : x ∈ NmD {a |
   · exact .inl e
   · refine .inr ⟨a, a1, a2, a3, ?_⟩
     by_contra c
-    refine le (tl.mpr (.inl ?_))
+    refine le (tl_iff.mpr (.inl ?_))
     rw [a2]
     rcases t0.2.1 with e | ⟨b, -, b2, b3, b4⟩
     · rw [e]; exact zero_olt _
@@ -126,7 +126,7 @@ theorem ord_lim (no : ∀ x, x ∈ D → ∃ y, y ∈ D ∧ Less L x y) (ne : �
         · rw [succ_inj _ _ (b2.symm.trans a2)]; exact a3
       · have le := hx.2.2 _ hi 0 (pos_iff_ne_zero.mpr (succ_ne_zero i))
         rcases lt with e | ⟨a, a2, a3⟩
-        · exact absurd (tl.mpr (.inl (by rw [e, b2]; exact zero_olt b))) le
+        · exact absurd (tl_iff.mpr (.inl (by rw [e, b2]; exact zero_olt b))) le
         · have ha : a ∈ D := by
             rcases (hx.2.1 0 x0).2.1 with e | ⟨a', -, e, h⟩
             · exact absurd (a2.symm.trans e) (succ_ne_zero a)
@@ -134,7 +134,7 @@ theorem ord_lim (no : ∀ x, x ∈ D → ∃ y, y ∈ D ∧ Less L x y) (ne : �
           rcases l.tot b a b3 ha with q | q | q
           · exact l.tr _ _ _ b3 ha hs q a3
           · exact q ▸ a3
-          · exact absurd (tl.mpr (.inl (by rw [a2, b2]; exact olt_succ.mpr q))) le
+          · exact absurd (tl_iff.mpr (.inl (by rw [a2, b2]; exact olt_succ.mpr q))) le
   · obtain ⟨s, hs⟩ := ne
     exact ⟨s, hs, hx.1, fun i hi => absurd (zero_le.trans_lt hi) x0, hx.2.2⟩
 
@@ -154,9 +154,9 @@ theorem ord_succ {z : 𝔐.N} (hz : z ∈ D) (top : ∀ x, x ∈ D → ¬ Less L
   -- a term is of the form (z, …) or below all of these
   have low {t : 𝔐.N} (ht : t ∈ TD D) (h : ¬ fst t = z + 1) : t ∈ TD D0 ∧ ∀ t', fst t' = z + 1 → Less (TL L) t t' := by
     rcases ht.2.1 with e | ⟨a, a1, a2, a3⟩
-    · exact ⟨⟨ht.1, .inl e, ht.2.2⟩, fun t' e' => tl.mpr (.inl (by rw [e, e']; exact zero_olt z))⟩
+    · exact ⟨⟨ht.1, .inl e, ht.2.2⟩, fun t' e' => tl_iff.mpr (.inl (by rw [e, e']; exact zero_olt z))⟩
     · have n : ¬ a = z := fun e => h (by rw [a2, e])
-      refine ⟨⟨ht.1, .inr ⟨a, a1, a2, a3, n⟩, ht.2.2⟩, fun t' e' => tl.mpr (.inl ?_)⟩
+      refine ⟨⟨ht.1, .inr ⟨a, a1, a2, a3, n⟩, ht.2.2⟩, fun t' e' => tl_iff.mpr (.inl ?_)⟩
       rw [a2, e']; refine olt_succ.mpr ?_
       rcases l.tot a z a3 hz with q | q | q
       exacts [q, absurd q n, absurd q (top a a3)]

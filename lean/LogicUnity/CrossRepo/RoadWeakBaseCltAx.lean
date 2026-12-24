@@ -132,7 +132,7 @@ theorem Pat.zero : len (ent y 0) = 0 ∧ 0 < len y := by
 /-- 1 is below all names that are not 0. -/
 theorem one_least {x o : 𝔐.N} (ho : One o) (ne : len x ≠ 0) : ¬ Less (NmL L) x o := by
   refine fun z => one_le ho.1 ne (fun w => ?_) (lexL.mp z)
-  rcases tl.mp w with w | ⟨-, w⟩
+  rcases tl_iff.mp w with w | ⟨-, w⟩
   · rw [ho.2.1] at w; exact olt_zero _ w
   · exact lexS_nil ho.2.2 (lexL.mp w)
 

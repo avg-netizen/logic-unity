@@ -171,7 +171,7 @@ theorem Cod.tfa (inj : Function.Injective c) : Fa (TL (𝔐 := standard) L) (Tc 
       rw [WithBot.coe_inj]
       exact ⟨fun h => inj (Nat.succ.inj h), fun h => by rw [h]⟩
   constructor
-  · refine (tl (𝔐 := standard)).trans (Iff.trans ?_ Prod.Lex.lt_iff.symm)
+  · refine (tl_iff (𝔐 := standard)).trans (Iff.trans ?_ Prod.Lex.lt_iff.symm)
     exact or_congr O.1 (and_congr O.2 ((lexL (𝔐 := standard)).trans lx))
   · constructor
     · rintro rfl; exact ofLex.injective (Prod.ext (O.2.mp rfl) (le.mp rfl))

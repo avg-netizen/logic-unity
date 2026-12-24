@@ -206,7 +206,7 @@ theorem goodC {m : 𝔐.N} (W : WOc 𝔐 m) : GoodP (TD Set.univ) (TL (NLt 𝔐)
   have lE : Lin {p : 𝔐.N | p ∈ TD (EM 𝔐 m) ∨ p = t0} (TL (L2 𝔐)) := l2T.sub hE fun x hx => by
     rcases hx with q | rfl
     exacts [sT x q, tE pw_nil (e2_pair _ _)]
-  have W' := top_wo (t := t0) lE lW.dom (fun _ q => .inl q) (.inr rfl) (fun _ q => q) (fun x q => tl.mpr (.inl ?_)) W
+  have W' := top_wo (t := t0) lE lW.dom (fun _ q => .inl q) (.inr rfl) (fun _ q => q) (fun x q => tl_iff.mpr (.inl ?_)) W
   swap
   · show OLt _ _ (fst (pair _ _)); rw [fst_pair]
     rcases q.2.1 with e | ⟨y, -, e, hy⟩
@@ -236,7 +236,7 @@ theorem goodC {m : 𝔐.N} (W : WOc 𝔐 m) : GoodP (TD Set.univ) (TL (NLt 𝔐)
           by_cases e : c = fst j
           · subst e; rw [if_neg f]; exact _root_.zero_le
           · rw [ch2 b x j c hc e])
-        rcases tl.mp h3 with h3 | ⟨h3, h4⟩
+        rcases tl_iff.mp h3 with h3 | ⟨h3, h4⟩
         · refine .inl (l2_pair.mpr (.inr ⟨U2, sum_lt hS eS (c := fst j) (fun c hc => ?_) h1 ?_⟩))
           · by_cases e : c = fst j
             · subst e; rw [ch1 b x j h1, fst_pair, if_neg one0, if_neg f, b1]; exact (olt_nat.mp h3).le
@@ -265,7 +265,7 @@ theorem goodC {m : 𝔐.N} (W : WOc 𝔐 m) : GoodP (TD Set.univ) (TL (NLt 𝔐)
           · exact le_antisymm (sum_le hG eG (g1 e (s1 e he).le)) (sum_le hG eG (g2 e (s1 e he).ge))
           · refine sum_lt hG eG (c := fst j) (g1 e0 s2.le) h1 ?_
             rw [G1, G1, ch1 b x j h1, fst_pair, if_neg one0, if_neg f, b1]; exact s2
-    refine ⟨⟨⟨⟨(chs b x j).1, (chs b x j).2.1⟩, fun c hc => ?_⟩, .inl ?_⟩, tl.mpr ?_⟩
+    refine ⟨⟨⟨⟨(chs b x j).1, (chs b x j).2.1⟩, fun c hc => ?_⟩, .inl ?_⟩, tl_iff.mpr ?_⟩
     · by_cases e : c = fst j
       · subst e; rw [ch1 b x j h1, b1]; exact .inr h2'
       · rw [ch2 b x j c hc e]; exact hb.1.2 c hc

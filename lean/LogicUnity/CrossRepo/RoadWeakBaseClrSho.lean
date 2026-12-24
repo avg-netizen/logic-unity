@@ -262,7 +262,7 @@ theorem short_ex {D L : Set 𝔐.N} (l : Lin D L) {n b1 b2 c : 𝔐.N} (H : Bds 
     have h2 := Z.eq _ (ix ha hi) _ (ix hb hj)
     rw [ee ha hi, ee hb hj] at h1 h2
     refine ⟨?_, ?_⟩
-    · rw [tl, tl]; unfold TLt; rw [fst_pair, fst_pair, snd_pair, snd_pair, h1]
+    · rw [tl_iff, tl_iff]; unfold TLt; rw [fst_pair, fst_pair, snd_pair, snd_pair, h1]
     · constructor
       · intro e; rw [e, h2.mp (by rw [e])]
       · intro e
@@ -306,8 +306,8 @@ theorem short_ex {D L : Set 𝔐.N} (l : Lin D L) {n b1 b2 c : 𝔐.N} (H : Bds 
       subst e
       intro z
       have ht := (Y.mem b hb).2.1 i hi
-      rcases tl.mp z with z | ⟨-, z⟩
-      · rw [fst_pair] at z; exact lT.irr _ ht (tl.mpr (.inl z))
+      rcases tl_iff.mp z with z | ⟨-, z⟩
+      · rw [fst_pair] at z; exact lT.irr _ ht (tl_iff.mpr (.inl z))
       · rw [snd_pair, ← ee hb hi] at z; exact Z.le _ (ix hb hi) z
     rcases lN.tot _ _ (Y.mem a ha) (mem a ha) with z | z | z
     · exact q1 z

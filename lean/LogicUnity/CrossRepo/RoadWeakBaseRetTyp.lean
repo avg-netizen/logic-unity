@@ -115,7 +115,7 @@ theorem occ_trm : ∀ p, p < len y → len (ent y p) = 1 → ∀ k, k < len (snd
   · exact ⟨p, hp, e1, rfl, e.symm, fun _ _ => rfl⟩
   obtain ⟨n, en⟩ := (zero_or_succ (len (snd (ent (ent y p) 0)))).resolve_left fun e => not_lt_zero k (e ▸ h)
   obtain ⟨⟨a, ha, a1, a2, a3, a4⟩, -⟩ := hy.2.mul p hp e1 n (en ▸ lt_succ_self n) en
-  have ap : a < p := (hy.1.lt_iff (names_lin l) ha hp).mp (lexL.mpr ((lexS_one a1 e1).mpr (tl.mpr (.inr ⟨a2, lexL.mpr (lexS_prefix en a3 a4)⟩))))
+  have ap : a < p := (hy.1.lt_iff (names_lin l) ha hp).mp (lexL.mpr ((lexS_one a1 e1).mpr (tl_iff.mpr (.inr ⟨a2, lexL.mpr (lexS_prefix en a3 a4)⟩))))
   obtain ⟨q, hq, q0, q1, q2, q3⟩ := ih a ap ha a1 k (by rw [a3, ← en]; exact h)
   exact ⟨q, hq, q0, q1.trans a2, q2, fun i hi => (q3 i hi).trans (a4 i (hi.trans_le ((lt_succ_le _ _).mp (en ▸ h))))⟩
 

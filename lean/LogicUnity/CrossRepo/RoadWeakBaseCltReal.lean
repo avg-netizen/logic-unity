@@ -5,7 +5,7 @@ import LogicUnity.CrossRepo.RoadWeakBaseCltAx
 
 * `Mu`: the numbers of the marks, a sequence of the model: a mark follows the one before it at once if the structure says "consecutive", and leaves out one mark if not.
 * `Spec`, `Main`: the name of a place is computed from the names of its parts; the names are in the order of the places.
-* `real`: **if R satisfies `Axm R n` and the seeds get elements of a linear order in increasing order, there is an increasing tuple of names with the relations R**, and its set is closed.
+* `clt_real`: **if R satisfies `Axm R n` and the seeds get elements of a linear order in increasing order, there is an increasing tuple of names with the relations R**, and its set is closed.
 The inductions are over the places below n, for bounded formulas about one coded tuple; the existence of the tuple is one Σ⁰₁ induction.
 -/
 
@@ -587,7 +587,7 @@ theorem main_agree : Agree n R (relT L x) := by
 end
 
 /-- **Every structure that satisfies the list is realized** along every linear order of the model, with any increasing seeds; the tuple is closed. -/
-theorem real {R : RS 𝔐} {D L : Set 𝔐.N} {n : 𝔐.N} {τ : 𝔐.N → 𝔐.N → Prop} (l : Lin D L) (B : R.Bd) (A : Axm R n) (T : SdOk R D L n τ) :
+theorem clt_real {R : RS 𝔐} {D L : Set 𝔐.N} {n : 𝔐.N} {τ : 𝔐.N → 𝔐.N → Prop} (l : Lin D L) (B : R.Bd) (A : Axm R n) (T : SdOk R D L n τ) :
     ∃ x, len x = n ∧ Pat D L x ∧ Agree n R (relT L x) ∧ ∀ p, p < n → Sdp R p → ∃ s, τ p s ∧ SeedAt s (ent x p) := by
   obtain ⟨u, U⟩ := mu_ex B A.pos
   obtain ⟨x, h1, h2, H⟩ := main_ex l B A U T

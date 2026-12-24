@@ -106,7 +106,7 @@ def ODom (D : Set 𝔐.N) (a : 𝔐.N) : Prop := a = 0 ∨ ∃ x, x < a ∧ (a =
 def TD (D : Set 𝔐.N) : Set 𝔐.N := {t | t = pair (fst t) (snd t) ∧ ODom D (fst t) ∧ snd t ∈ Pw Set.univ (NLt 𝔐)}
 def TLt (L : Set 𝔐.N) (t t' : 𝔐.N) : Prop := OLt L (fst t) (fst t') ∨ fst t = fst t' ∧ Less (LexL (NLt 𝔐)) (snd t) (snd t')
 def TL (L : Set 𝔐.N) : Set 𝔐.N := relSet (TLt L)
-theorem tl {L : Set 𝔐.N} {t t' : 𝔐.N} : Less (TL L) t t' ↔ TLt L t t' := mem_relSet
+theorem tl_iff {L : Set 𝔐.N} {t t' : 𝔐.N} : Less (TL L) t t' ↔ TLt L t t' := mem_relSet
 
 theorem olt_succ {L : Set 𝔐.N} {x y : 𝔐.N} : OLt L (x + 1) (y + 1) ↔ Less L x y := by
   constructor
@@ -126,10 +126,10 @@ theorem td_lin {D L : Set 𝔐.N} (l : Lin D L) : Lin (TD D) (TL L) := by
   have irrO {a : 𝔐.N} (h : ODom D a) : ¬ OLt L a a := by
     rcases h with rfl | ⟨x, -, rfl, hx⟩
     exacts [olt_zero _, fun k => l.irr x hx (olt_succ.mp k)]
-  refine ⟨set0 (by unfold ODom; bdd [Fn0.memF hp, Fn0.fst, Fn0.snd]), relSet_mem (by unfold TLt OLt; bdd [Fn0.less hq, Fn0.fst, Fn0.snd, Fn0.less]), fun t ht h => ?_, fun r s t hr hs ht h k => tl.mpr ?_, fun s t hs ht => ?_⟩
-  · rcases tl.mp h with h | h
+  refine ⟨set0 (by unfold ODom; bdd [Fn0.memF hp, Fn0.fst, Fn0.snd]), relSet_mem (by unfold TLt OLt; bdd [Fn0.less hq, Fn0.fst, Fn0.snd, Fn0.less]), fun t ht h => ?_, fun r s t hr hs ht h k => tl_iff.mpr ?_, fun s t hs ht => ?_⟩
+  · rcases tl_iff.mp h with h | h
     exacts [irrO ht.2.1 h, p.irr _ ht.2.2 h.2]
-  · rcases tl.mp h with h | h <;> rcases tl.mp k with k | k
+  · rcases tl_iff.mp h with h | h <;> rcases tl_iff.mp k with k | k
     · refine .inl ?_
       obtain ⟨-, hr, -⟩ := hr; obtain ⟨-, hs, -⟩ := hs; obtain ⟨-, ht, -⟩ := ht
       rcases ht with e | ⟨z, -, ez, hz⟩
@@ -153,10 +153,10 @@ theorem td_lin {D L : Set 𝔐.N} (l : Lin D L) : Lin (TD D) (TL L) := by
         rcases l.tot x y hx hy with h | h | h
         exacts [.inl (olt_succ.mpr h), .inr (.inl (by rw [h])), .inr (.inr (olt_succ.mpr h))]
     rcases this with h | h | h
-    · exact .inl (tl.mpr (.inl h))
+    · exact .inl (tl_iff.mpr (.inl h))
     · rcases p.tot _ _ hs.2.2 ht.2.2 with k | k | k
-      exacts [.inl (tl.mpr (.inr ⟨h, k⟩)), .inr (.inl (by rw [hs.1, ht.1, h, k])), .inr (.inr (tl.mpr (.inr ⟨h.symm, k⟩)))]
-    · exact .inr (.inr (tl.mpr (.inl h)))
+      exacts [.inl (tl_iff.mpr (.inr ⟨h, k⟩)), .inr (.inl (by rw [hs.1, ht.1, h, k])), .inr (.inr (tl_iff.mpr (.inr ⟨h.symm, k⟩)))]
+    · exact .inr (.inr (tl_iff.mpr (.inl h)))
 
 /-- **The names over (D, L)** and their order. -/
 def NmD (D L : Set 𝔐.N) : Set 𝔐.N := Pw (TD D) (TL L)
@@ -213,7 +213,7 @@ theorem PI.term {L L' : Set 𝔐.N} {S M : 𝔐.N → 𝔐.N → Prop} (h : PI L
     · exact ⟨iff_of_false (olt_zero _) (olt_zero _), iff_of_false (succ_ne_zero _) (succ_ne_zero _)⟩
     · obtain ⟨h1, h2⟩ := h _ _ _ _ q q2
       exact ⟨olt_succ.trans (h1.trans olt_succ.symm), ⟨fun z => by rw [h2.mp (succ_inj _ _ z)], fun z => by rw [h2.mpr (succ_inj _ _ z)]⟩⟩
-  refine ⟨tl.trans (Iff.trans ?_ tl.symm), ?_⟩
+  refine ⟨tl_iff.trans (Iff.trans ?_ tl_iff.symm), ?_⟩
   · unfold TLt; rw [O.1, O.2, m1]
   · constructor
     · intro e; rw [a2, b2, O.2.mp (congrArg fst e), m2.mp (congrArg snd e)]
@@ -230,7 +230,7 @@ theorem term_le {L : Set 𝔐.N} {S S' M M' : 𝔐.N → 𝔐.N → Prop} (h : �
     ¬ Less (TL L) v u := by
   obtain ⟨-, -, a3, a4⟩ := a; obtain ⟨-, -, b3, b4⟩ := b
   intro z
-  rcases tl.mp z with z | z
+  rcases tl_iff.mp z with z | z
   · rcases a3 with ⟨-, e'⟩ | ⟨s, -, x, -, e, e', q⟩
     · rw [e'] at z; exact olt_zero _ z
     · rcases b3 with ⟨d, -⟩ | ⟨s2, -, x2, -, d, d', q2⟩

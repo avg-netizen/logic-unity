@@ -214,7 +214,7 @@ theorem ax_of_closed {y : 𝔐.N} (hy : Pat D' L y) : ∃ D, (AxD D ∧ CopD D' 
 /-- **Every datum with the list is realized by a closed tuple of names**, with any increasing seeds. -/
 theorem closed_of_ax {D : 𝔐.N} (A : AxD D) {τ : 𝔐.N → 𝔐.N → Prop} (T : SdOk (datR D) D' L (fst D) τ) :
     ∃ x, Pat D' L x ∧ CopD D' L D x ∧ ∀ p, p < fst D → Sdp (datR D) p → ∃ s, τ p s ∧ SeedAt s (ent x p) := by
-  obtain ⟨x, h1, h2, h3, h4⟩ := real l (datR_bd D) A.2 T
+  obtain ⟨x, h1, h2, h3, h4⟩ := clt_real l (datR_bd D) A.2 T
   exact ⟨x, h2, ⟨h1 ▸ h2.1, h3⟩, h4⟩
 end
 

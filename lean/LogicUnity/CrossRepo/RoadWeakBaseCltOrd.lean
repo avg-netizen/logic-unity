@@ -180,7 +180,7 @@ theorem td_wo : WO (TD D) (TL L) := by
   obtain ⟨p, ⟨p1, p2⟩, p3⟩ := w2.min_val (S := fun p => f.val (fst p) = snd p ∧ fst (snd p) = o) (by bdd [f.graph, Fn0.fst, Fn0.snd]) (g := fun p => snd (snd p)) (.snd (.snd (.var 0)))
     (fun p hp => by rw [← hp.1]; exact (hd _).2.2) (a := pair n (f.val n)) ⟨by rw [fst_pair, snd_pair], by rw [snd_pair]; exact hn⟩
   rw [← p1] at p2 p3
-  rcases tl.mp (hl (fst p)) with h | ⟨h, h'⟩
+  rcases tl_iff.mp (hl (fst p)) with h | ⟨h, h'⟩
   · rw [p2] at h; exact ho _ h
   · have := p3 (pair (fst p + 1) (f.val (fst p + 1))) ⟨by rw [fst_pair, snd_pair], by rw [snd_pair]; exact h.trans p2⟩
     rw [snd_pair] at this; exact this h'
@@ -409,7 +409,7 @@ theorem nam_mem {t e x : 𝔐.N} (h : Lst f t e) (k : Nam f t e x) : x ∈ NmD S
       · exact ⟨ent e j + 1, by rw [a3.2.1, z]; exact lt_succ_self _, by rw [a3.2.1, z], trivial⟩
     · obtain rfl := lt_one (a3.2.2.2.1 ▸ hj); exact absurd hj' (not_lt_zero j')
   refine ⟨k.1, tm, fun i hi j ij => ?_⟩
-  refine lt.asymm (tm i hi) (tm j (ij.trans hi)) (tl.mpr (.inl ?_))
+  refine lt.asymm (tm i hi) (tm j (ij.trans hi)) (tl_iff.mpr (.inl ?_))
   obtain ⟨o, -, c, -, a1, -, a3⟩ := k.2.2 i (k.2.1 ▸ hi)
   obtain ⟨o', -, c', -, b1, -, b3⟩ := k.2.2 j (ij.trans (k.2.1 ▸ hi))
   rw [a3.2.1, b3.2.1]
@@ -472,7 +472,7 @@ theorem nam_desc (inj : Function.Injective f.val) {t e x e' x' : 𝔐.N} (h : Ls
   · obtain ⟨o, -, c, -, a1, a2, a3⟩ := k'.2.2 j (by rw [g0]; exact (lt_succ_self j).trans (lt_succ_self _))
     obtain ⟨o', -, c', -, b1, b2, b3⟩ := k.2.2 j ((lt_succ_le _ _).mpr jl)
     obtain rfl := a1.uniq b1 fun r hr => g1 hr
-    refine tl.mpr (.inr ⟨a3.2.1.trans b3.2.1.symm, lexL.mpr ((lexS_one a3.2.2.2.1 b3.2.2.2.1).mpr (nlt.mpr ?_))⟩)
+    refine tl_iff.mpr (.inr ⟨a3.2.1.trans b3.2.1.symm, lexL.mpr ((lexS_one a3.2.2.2.1 b3.2.2.2.1).mpr (nlt.mpr ?_))⟩)
     rw [a3.2.2.2.2, b3.2.2.2.2]
     have q1 := (a2.resolve_right fun q => (g0 ▸ lt_succ_self j).ne q.1).2
     rw [g2] at q1

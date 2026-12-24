@@ -18,7 +18,7 @@ theorem pair_two {S : Str.{v}} {p x y : S.M} : S.Pair p x y ↔ ∃ a b, S.Two p
   exists_congr fun a => exists_congr fun b => and_congr_right fun _ => and_congr_left fun _ => forall_congr' fun z => by rw [or_self]
 
 /-- A family of iterates along the finite parts of W, whose index maps keep s = {x, y}. -/
-structure Family {S₀ : Str.{v}} (K₀ : S₀.M) (W : Type v) [LinearOrder W] where
+structure LimFamily {S₀ : Str.{v}} (K₀ : S₀.M) (W : Type v) [LinearOrder W] where
   N : Finset W → Str.{v}
   j : ∀ F, S₀.M → (N F).M
   k : ∀ F : Finset W, F → (N F).M
@@ -26,8 +26,8 @@ structure Family {S₀ : Str.{v}} (K₀ : S₀.M) (W : Type v) [LinearOrder W] w
   two : ∀ {F G : Finset W} (h : F ⊆ G) (i : (N F).M → (N G).M), IsIndexMap K₀ (j F) (k F) (j G) (k G) (fun a => ⟨a.1, h a.2⟩) i →
     ∀ s x y, (N F).Two s x y → (N G).Two (i s) (i x) (i y)
 
-namespace Family
-variable {S₀ : Str.{v}} {K₀ : S₀.M} {W : Type v} [LinearOrder W] (Φ : Family K₀ W)
+namespace LimFamily
+variable {S₀ : Str.{v}} {K₀ : S₀.M} {W : Type v} [LinearOrder W] (Φ : LimFamily K₀ W)
 
 theorem mono {F G : Finset W} (h : F ⊆ G) : StrictMono fun a : F => (⟨a.1, h a.2⟩ : G) := fun _ _ l => l
 
@@ -215,13 +215,13 @@ theorem lim_at : IsIterateAt K₀ W Φ.lim Φ.jL Φ.kL := by
     obtain ⟨F, a, rfl⟩ := im a
     obtain ⟨y, rfl, hy'⟩ := Φ.down (b := fun l => a (d l)) hf hy
     exact Φ.cls_P.trans ((Φ.at_ F).pred n p a d f y ha hf hy')
-end Family
+end LimFamily
 
 theorem exist_finite : ExistFinite.{v} := by
   intro S₀ K₀ ex two W _
   let e (F : Finset W) : F ≃o Fin F.card := (F.orderIsoOfFin rfl).symm
   choose N j k h using ex
-  refine ⟨_, _, _, (Family.mk (K₀ := K₀) (W := W) (fun F => N F.card) (fun F => j F.card) (fun F a => k F.card (e F a)) (fun F => (h F.card).reindex (e F)) ?_).lim_at⟩
+  refine ⟨_, _, _, (LimFamily.mk (K₀ := K₀) (W := W) (fun F => N F.card) (fun F => j F.card) (fun F a => k F.card (e F a)) (fun F => (h F.card).reindex (e F)) ?_).lim_at⟩
   intro F G g i hi
   refine two F.card G.card (fun x => e G ⟨((e F).symm x).1, g ((e F).symm x).2⟩) _ _ _ _ _ _ i (fun x y l => ?_) (h _) (h _) fun n f b y hf hy => ?_
   · exact (e G).strictMono ((e F).symm.strictMono l)

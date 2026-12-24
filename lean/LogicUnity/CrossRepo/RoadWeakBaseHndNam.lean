@@ -243,7 +243,7 @@ theorem occ_fix (k : ℕ) {D L : Set 𝔐.N} (w : WO D L) {B : 𝔐.N} (hB : B �
     · rintro ⟨y, y1, y2⟩ z ⟨G, ⟨v1, v2⟩, h⟩
       have e : fst P = len y := by rw [y2.1, fst_pair]
       rw [e] at G v1 v2
-      obtain ⟨c, c1, c2⟩ := emb_ex l hB (fun j hj => (tab j hj).2) G y1
+      obtain ⟨c, c1, c2⟩ := occ_emb_ex l hB (fun j hj => (tab j hj).2) G y1
       obtain ⟨k1, k2⟩ := (occ_copy l hB y1 y2).mpr c1
       have cl := c1.tup.len
       refine h c (v2.bd c1.tup.seq cl.le fun p hp => v1.bd (k1.tup.dom p hp).1 (cl ▸ (mem_len l k1 hp).le) fun i hi => (lt_succ_le _ _).mpr ?_) (fun p hp i hi => c2 p (cl ▸ hp) i hi) ⟨(closed_iff l hB).mp k1, (dT c k1.tup.dom P).mp k2⟩

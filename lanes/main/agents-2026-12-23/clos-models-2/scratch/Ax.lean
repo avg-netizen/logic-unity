@@ -25,7 +25,7 @@ run_meta do
   logInfo m!"{n} declarations; an error is shown for any other axiom than propext, Classical.choice, Quot.sound"
 set_option pp.funBinderTypes true
 open LogicUnity.CrossRepo.WeakBase
-#check @real
+#check @clt_real
 #check @axm_of_closed
 #check @ax_of_closed
 #check @closed_of_ax

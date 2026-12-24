@@ -131,12 +131,12 @@ theorem lexS_one {L : Set 𝔐.N} {s t : 𝔐.N} (h : len s = 1) (k : len t = 1)
   · exact fun q => ⟨0, k ▸ zero_lt_one', zero_le, fun i hi => absurd hi (not_lt_zero i), .inr ⟨h ▸ zero_lt_one', q⟩⟩
 
 theorem seedAt_lt {L : Set 𝔐.N} {s t a b : 𝔐.N} (h : SeedAt s a) (k : SeedAt t b) : Less (NmL L) a b ↔ Less L s t := by
-  refine lexL.trans ((lexS_one h.1 k.1).trans (tl.trans ?_))
+  refine lexL.trans ((lexS_one h.1 k.1).trans (tl_iff.trans ?_))
   unfold TLt
   rw [h.2.1, k.2.1, olt_succ]
   exact or_iff_left fun c => lexS_nil k.2.2 (lexL.mp c.2)
 theorem mrk_lt {L : Set 𝔐.N} {i j a b : 𝔐.N} (h : Mrk i a) (k : Mrk j b) : Less (NmL L) a b ↔ i < j := by
-  refine lexL.trans ((lexS_one h.1 k.1).trans (tl.trans ?_))
+  refine lexL.trans ((lexS_one h.1 k.1).trans (tl_iff.trans ?_))
   unfold TLt
   rw [h.2.1, k.2.1, lexL, lexS_one h.2.2.1 k.2.2.1, h.2.2.2, k.2.2.2, nlt]
   exact ⟨fun c => c.elim (fun c => absurd c (olt_zero _)) And.right, fun c => .inr ⟨rfl, c⟩⟩

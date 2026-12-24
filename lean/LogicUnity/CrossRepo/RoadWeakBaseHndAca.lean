@@ -48,7 +48,7 @@ theorem td_wo_of {D L : Set 𝔐.N} (w : WO D L) (w2 : WO (Pw Set.univ (NLt 𝔐
   obtain ⟨p, ⟨p1, p2⟩, p3⟩ := w2.min_val (S := fun p => f.val (fst p) = snd p ∧ fst (snd p) = o) (by bdd [f.graph, Fn0.fst, Fn0.snd]) (g := fun p => snd (snd p)) (.snd (.snd (.var 0)))
     (fun p hp => by rw [← hp.1]; exact (hd _).2.2) (a := pair n (f.val n)) ⟨by rw [fst_pair, snd_pair], by rw [snd_pair]; exact hn⟩
   rw [← p1] at p2 p3
-  rcases tl.mp (hl (fst p)) with h | ⟨h, h'⟩
+  rcases tl_iff.mp (hl (fst p)) with h | ⟨h, h'⟩
   · rw [p2] at h; exact ho _ h
   · have := p3 (pair (fst p + 1) (f.val (fst p + 1))) ⟨by rw [fst_pair, snd_pair], by rw [snd_pair]; exact h.trans p2⟩
     rw [snd_pair] at this; exact this h'

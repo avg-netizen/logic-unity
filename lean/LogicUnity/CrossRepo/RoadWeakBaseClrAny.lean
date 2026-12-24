@@ -157,7 +157,7 @@ theorem dec_ex : ∃ P : 𝔐.N, Fm P ∧ fst P = 1 ∧ ∀ D' L : Set 𝔐.N, L
 
 /-- The term 1, the least of all terms. -/
 theorem one_le_term {L : Set 𝔐.N} (t : 𝔐.N) : ¬ Less (TL L) t (pair 0 0) := fun h => by
-  rcases tl.mp h with h | ⟨-, h⟩
+  rcases tl_iff.mp h with h | ⟨-, h⟩
   · rw [fst_pair] at h; exact olt_zero _ h
   · rw [snd_pair] at h; exact lexS_nil len_zero (lexL.mp h)
 

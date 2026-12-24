@@ -343,7 +343,7 @@ theorem need_above : ∃ F : Code → List (Code × List ℕ), Computable F ∧ 
     exact ⟨(p, [0]), List.mem_singleton.mpr rfl, d, d', hd, k, fun _ => le_refl ()⟩
 
 /-- Points: the natural numbers. Pattern false: one point in A. Pattern true: two points, the first one is 0 and in A. -/
-def two (A : Set ℕ) : Level.{0, 0} where
+def twoLev (A : Set ℕ) : Level.{0, 0} where
   Pat := Bool
   size b := 1 + b.toNat
   size_comp := (Primrec.dom_finite _).to_comp
@@ -352,16 +352,16 @@ def two (A : Set ℕ) : Level.{0, 0} where
   Copy b _ c := c ⟨0, by omega⟩ ∈ A ∧ (b = true → c ⟨0, by omega⟩ = 0)
   Emb _ _ g := ∀ (b : Bool) (c : Fin (1 + b.toNat) → ℕ), (c ⟨0, by omega⟩ ∈ A ∧ (b = true → c ⟨0, by omega⟩ = 0)) → g (c ⟨0, by omega⟩) ∈ A ∧ (b = true → g (c ⟨0, by omega⟩) = 0)
 
-theorem two_passes : (two {0}).Passes := by
-  have z (b : Bool) : (two {0}).LeastCopy b () fun _ => (0 : ℕ) := ⟨⟨rfl, fun _ => rfl⟩, fun _ _ _ => Nat.zero_le _⟩
+theorem two_passes : (twoLev {0}).Passes := by
+  have z (b : Bool) : (twoLev {0}).LeastCopy b () fun _ => (0 : ℕ) := ⟨⟨rfl, fun _ => rfl⟩, fun _ _ _ => Nat.zero_le _⟩
   exact passes_of (fun _ => computablePred_of (Computable.const true) fun b => iff_of_true rfl ⟨_, (z b).1⟩)
     ⟨fun _ => true, Computable.const true, fun _ p q _ _ => ⟨_, _, z p, z q, fun _ _ => iff_of_true rfl (le_refl (0 : ℕ))⟩⟩ fun _ _ _ => Iff.rfl
 
 /-- **Completion passes only to copies below.** The named level passes the test, the raw pattern false has one reference, all of whose copies extend to copies of the pattern true, compatibly with the
 projection; but the raw copy 1 does not. -/
-theorem not_all_completed : (two {0}).Passes ∧ Refines (N := two {0}) (R := two Set.univ) (fun b => [(b, List.range (1 + b.toNat))]) () () (RelEmbedding.refl (α := ℕ) (· ≤ ·)) ∧
-    (two {0}).Completes () false true [0] ∧ (∀ (c : Fin (1 + true.toNat) → ℕ) (d : Fin (1 + false.toNat) → ℕ), (two {0}).Copy true () c → Proj id [0] c d → ∃ d', (two Set.univ).Copy true () d' ∧ Proj id [0] d' d) ∧
-    ¬ (two Set.univ).Completes () false true [0] := by
+theorem not_all_completed : (twoLev {0}).Passes ∧ Refines (N := twoLev {0}) (R := twoLev Set.univ) (fun b => [(b, List.range (1 + b.toNat))]) () () (RelEmbedding.refl (α := ℕ) (· ≤ ·)) ∧
+    (twoLev {0}).Completes () false true [0] ∧ (∀ (c : Fin (1 + true.toNat) → ℕ) (d : Fin (1 + false.toNat) → ℕ), (twoLev {0}).Copy true () c → Proj id [0] c d → ∃ d', (twoLev Set.univ).Copy true () d' ∧ Proj id [0] d' d) ∧
+    ¬ (twoLev Set.univ).Completes () false true [0] := by
   refine ⟨two_passes, ⟨?_, ?_, ?_⟩, ?_, fun c d hc k => ⟨c, ⟨trivial, hc.2⟩, k⟩, ?_⟩
   · intro b q hq
     obtain rfl := List.mem_singleton.mp hq

@@ -241,7 +241,7 @@ theorem re_lev {K : ℕ → Prop} (hK : REPred K) : ∃ X ∈ Lev V (typeLT A), 
       ((Bd.sub (Q := fun S x => φ.Sat S x) ⟨φ, fun _ _ => Iff.rfl⟩ (f := ![fun _ x => x 1, fun _ x => x 2])
         (Fin.cases ⟨1, fun _ _ => rfl⟩ (Fin.cases ⟨2, fun _ _ => rfl⟩ fun i => i.elim0))).congr
           fun S x => iff_of_eq (congrArg (φ.Sat S) (funext (Fin.cases rfl (Fin.cases rfl fun i => i.elim0))))))
-  obtain ⟨X, hX, eX⟩ := lev_sep hE c (lev_kap (c := c) hE) hp' b
+  obtain ⟨X, hX, eX⟩ := iter_lev_sep hE c (lev_kap (c := c) hE) hp' b
   refine ⟨X, hX, fun z => (eX z).trans ⟨?_, ?_⟩⟩
   · rintro ⟨-, h, d, -, k⟩
     obtain ⟨n, rfl⟩ := nmZ.mp h

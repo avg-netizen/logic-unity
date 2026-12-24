@@ -170,23 +170,23 @@ theorem cv_mem {m t : 𝔐.N} (m0 : 0 < m) (h : t ∈ TD (EM 𝔐 m)) : cv t ∈
 
 /-- **`cv` is strictly increasing.** -/
 theorem cv_lt {m t t' : 𝔐.N} (h : t ∈ TD (EM 𝔐 m)) (h' : t' ∈ TD (EM 𝔐 m)) (q : Less (TL (L2 𝔐)) t t') : Less (Pwl (TL (NLt 𝔐))) (cv t) (cv t') := by
-  have lk {a b c d : 𝔐.N} : Less (TL (NLt 𝔐)) (pair a b) (pair c d) ↔ a < c ∨ a = c ∧ LexS (NLt 𝔐) b d := tl.trans (by unfold TLt; rw [fst_pair, fst_pair, snd_pair, snd_pair]; exact or_congr olt_nat (and_congr_right fun _ => lexL))
+  have lk {a b c d : 𝔐.N} : Less (TL (NLt 𝔐)) (pair a b) (pair c d) ↔ a < c ∨ a = c ∧ LexS (NLt 𝔐) b d := tl_iff.trans (by unfold TLt; rw [fst_pair, fst_pair, snd_pair, snd_pair]; exact or_congr olt_nat (and_congr_right fun _ => lexL))
   have two (e : fst t = fst t') (r : Less (LexL (NLt 𝔐)) (snd t) (snd t')) (u c : 𝔐.N) : Less (Pwl (TL (NLt 𝔐))) (pair u (pair c (st (snd t)))) (pair u (pair c (st (snd t')))) :=
     pwl_pair.mpr (.inr ⟨rfl, lk.mpr (.inr ⟨rfl, st_lt h'.2.2 (lexL.mp r)⟩)⟩)
   rcases h.2.1 with e | ⟨s, -, e, hs⟩ <;> rcases h'.2.1 with e' | ⟨s', -, e', hs'⟩
   · rw [cv_zero e, cv_zero e']
-    rcases tl.mp q with q | q
+    rcases tl_iff.mp q with q | q
     · rw [e'] at q; exact absurd q (olt_zero _)
     · exact two q.1 q.2 _ _
   · rw [cv_zero e, cv_succ e']
     refine pwl_pair.mpr ?_
     rcases (_root_.zero_le (a := fst s')).eq_or_lt with c | c
     exacts [.inr ⟨c, lk.mpr (.inl (pos_iff_ne_zero.mpr (succ_ne_zero _)))⟩, .inl c]
-  · rcases tl.mp q with q | q
+  · rcases tl_iff.mp q with q | q
     · rw [e'] at q; exact absurd q (olt_zero _)
     · exact absurd (e.symm.trans (q.1.trans e')) (succ_ne_zero _)
   · rw [cv_succ e, cv_succ e']
-    rcases tl.mp q with q | q
+    rcases tl_iff.mp q with q | q
     · rw [e, e'] at q
       refine pwl_pair.mpr ((l2.mp (olt_succ.mp q)).imp id fun q => ⟨q.1, lk.mpr (.inl (add_lt_add_left q.2 1))⟩)
     · obtain rfl : s = s' := succ_inj _ _ (e.symm.trans (q.1.trans e'))
@@ -208,7 +208,7 @@ theorem Sds.pw {N y : 𝔐.N} (h : Sds N y) : y ∈ NmD Set.univ (NLt 𝔐) := b
     exacts [.inl e, .inr ⟨x, e ▸ lt_succ_self x, e, trivial⟩]
   · have hi := h.1.2 ▸ hi
     rw [h.2 i hi, h.2 j (hj.trans hi)] at q
-    rcases tl.mp q with q | q
+    rcases tl_iff.mp q with q | q
     · rw [fst_pair, fst_pair, olt_nat] at q; exact RCA0.irrefl _ (q.trans (sb_anti hj hi.le))
     · rw [fst_pair, fst_pair] at q; exact absurd q.1 (sb_anti hj hi.le).ne'
 theorem Sds.use {N y t : 𝔐.N} (h : Sds N y) (ht : t < N) : ∃ j, j < len y ∧ fst (ent y j) = t + 1 := by
@@ -228,7 +228,7 @@ def Bdc (d N : 𝔐.N) : Prop := (∀ i, i < len d → fst (snd (ent d i)) ≤ N
 theorem part_anti {d i j : 𝔐.N} (hd : d ∈ Pw (Pwr (TD Set.univ)) (Pwl (TL (NLt 𝔐)))) (hi : i < len d) (h : j ≤ i) (e : fst (ent d j) = fst (ent d i)) : fst (snd (ent d i)) ≤ fst (snd (ent d j)) := by
   rcases h.eq_or_lt with rfl | h
   · exact le_rfl
-  · exact not_lt.mp fun q => hd.2.2 i hi j h (pwl.mpr (.inr ⟨e, tl.mpr (.inl (olt_nat.mpr q))⟩))
+  · exact not_lt.mp fun q => hd.2.2 i hi j h (pwl.mpr (.inr ⟨e, tl_iff.mpr (.inl (olt_nat.mpr q))⟩))
 
 theorem bdc_ex {d : 𝔐.N} (hd : d ∈ Pw (Pwr (TD Set.univ)) (Pwl (TL (NLt 𝔐)))) : ∃ N, Bdc d N := by
   obtain ⟨N, N1, N2⟩ := sig_least (P := fun N => ∀ i, i < len d → fst (snd (ent d i)) ≤ N) (Sig0.sig1 (by bdd [Fn0.len, Fn0.ent, Fn0.fst, Fn0.snd])) (a := d) fun i _ => (fst_le _).trans ((snd_le _).trans (ent_le _ _))
@@ -267,7 +267,7 @@ theorem bdc_le {d d' N N' k : 𝔐.N} (hd' : d' ∈ Pw (Pwr (TD Set.univ)) (Pwl 
     refine le_trans ?_ (h.1 i k1)
     rcases pwl.mp lt with q | q
     · rw [z] at q; exact absurd q (not_lt_zero _)
-    · rcases tl.mp q.2 with q | q
+    · rcases tl_iff.mp q.2 with q | q
       exacts [(olt_nat.mp q).le, q.1.le]
 
 /-- z = ((N, (y, (x, I))), s): the entries of s are the parts of d; only the part y with number 0 is merged with the seeds x below N. -/
@@ -357,7 +357,7 @@ theorem prtC_lt {d' z z' : 𝔐.N} (hd' : d' ∈ Pw (PM m) (Pwl (TL (NLt 𝔐)))
       refine ⟨0, _root_.zero_le.trans_lt hr, _root_.zero_le, fun i hi => absurd hi (not_lt_zero i), ?_⟩
       rcases (_root_.zero_le (a := len (ent (snd z') 0))).eq_or_lt with c | c
       · exact .inl c
-      · refine .inr ⟨c, tl.mpr (.inl (olt_nat.mpr (lt_of_le_of_lt ?_ big)))⟩
+      · refine .inr ⟨c, tl_iff.mpr (.inl (olt_nat.mpr (lt_of_le_of_lt ?_ big)))⟩
         rcases h6'.src lT c with ⟨i, hi, e'⟩ | ⟨i, hi, e'⟩ <;> rw [e']
         exacts [(blk_ent m0 hd' b' h3' hi).1, h5'.le hi]
   · exact B _ _ (h4 _ um z0) (h4' _ um z0)

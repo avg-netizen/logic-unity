@@ -3,7 +3,7 @@ import LogicUnity.CrossRepo.RoadCrossRootMainCoitKapGap
 /-!
 # Two structures with one measure on κ ≤ κ'
 
-`two_kappas`: (L_δ[V], ∈, V) and (L_δ'[V'], ∈, V') have ample lengths and one normal measure, on κ and κ', κ ≤ κ'. θ is regular, uncountable, above 2^κ', all iterates of length < θ are
+`stage_two_kappas`: (L_δ[V], ∈, V) and (L_δ'[V'], ∈, V') have ample lengths and one normal measure, on κ and κ', κ ≤ κ'. θ is regular, uncountable, above 2^κ', all iterates of length < θ are
 well-founded, and δ, δ' are at least a regular cardinal δ₀ > θ with μ^κ' < δ₀ for all μ < δ₀. **Then there is a stage N_a = (L_{δ_a}[V_a], ∈, V_a), a < θ, of the iteration of the first
 structure with κ_a = κ', and N_a and the second structure have the same subsets of κ', the same large sets, and the same levels up to the smaller one of the two lengths.**
 
@@ -108,7 +108,7 @@ variable {θ : Cardinal.{u}} (r : θ.IsRegular) (h : ℵ₀ < θ) (pw : 2 ^ #(Ii
 
 include r h pw in
 /-- **Theorem (κ ≤ κ').** The second structure is a stage of the first one, on the common part of the levels. -/
-theorem two_kappas [∀ a : Stage θ, WellFoundedLT (OI hE H (Iio a))] [∀ a : Stage θ, WellFoundedLT (OI hE' H' (Iio a))] (le : place c ≤ place c') {δ₀ : Cardinal.{u}}
+theorem stage_two_kappas [∀ a : Stage θ, WellFoundedLT (OI hE H (Iio a))] [∀ a : Stage θ, WellFoundedLT (OI hE' H' (Iio a))] (le : place c ≤ place c') {δ₀ : Cardinal.{u}}
     (r₀ : δ₀.IsRegular) (hθ : θ < δ₀) (pw₀ : ∀ μ < δ₀, μ ^ #(Iio c') < δ₀) (hA : δ₀.ord ≤ typeLT A) (hB : δ₀.ord ≤ typeLT B) :
     ∃ a : Stage θ, kp hE H a = place c' ∧ Same (place c') (vv hE H a) V' (dl hE H a) (typeLT B) := by
   have wθ := wf_theta hE H r h
@@ -168,7 +168,7 @@ theorem two_kappas_explicit (eθ : θ = Order.succ (2 ^ #(Iio c'))) [∀ a : Sta
   have i2 : ℵ₀ ≤ 2 ^ #(Iio c') := inf.trans (cantor _).le
   have pw : 2 ^ #(Iio c') < θ := eθ ▸ Order.lt_succ _
   have h : ℵ₀ < θ := i2.trans_lt pw
-  refine two_kappas hE H hE' H' (eθ ▸ isRegular_succ i2) h pw le (isRegular_succ (h.le.trans (cantor _).le)) ((cantor _).trans (Order.lt_succ _)) (fun μ hμ => ?_) hA hB
+  refine stage_two_kappas hE H hE' H' (eθ ▸ isRegular_succ i2) h pw le (isRegular_succ (h.le.trans (cantor _).le)) ((cantor _).trans (Order.lt_succ _)) (fun μ hμ => ?_) hA hB
   refine Order.lt_succ_of_le ((power_le_power_right (Order.lt_succ_iff.mp hμ)).trans ?_)
   rw [← power_mul]
   exact power_le_power_left two_ne_zero ((mul_le_max _ _).trans (max_le (max_le le_rfl ((cantor _).trans pw).le) h.le))

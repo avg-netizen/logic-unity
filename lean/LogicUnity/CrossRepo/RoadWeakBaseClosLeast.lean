@@ -51,11 +51,11 @@ theorem Fn0.prd {a : (Fin n → 𝔐.N) → 𝔐.N} (h : Fn0 a) : Fn0 fun v => p
 /-- The seed of a name of a seed. -/
 noncomputable def sv (x : 𝔐.N) : 𝔐.N := prd (fst (ent x 0))
 /-- The number of a mark. -/
-noncomputable def mv (x : 𝔐.N) : 𝔐.N := ent (snd (ent x 0)) 0
+noncomputable def mrkVal (x : 𝔐.N) : 𝔐.N := ent (snd (ent x 0)) 0
 theorem SeedAt.sv {s x : 𝔐.N} (h : SeedAt s x) : sv x = s := by rw [WeakBase.sv, h.2.1, prd_succ]
-theorem Mrk.mv {s x : 𝔐.N} (h : Mrk s x) : mv x = s := h.2.2.2
+theorem Mrk.mv {s x : 𝔐.N} (h : Mrk s x) : mrkVal x = s := h.2.2.2
 theorem Fn0.sv {a : (Fin n → 𝔐.N) → 𝔐.N} (h : Fn0 a) : Fn0 fun v => sv (a v) := (h.ent (.const 0)).fst.prd
-theorem Fn0.mv {a : (Fin n → 𝔐.N) → 𝔐.N} (h : Fn0 a) : Fn0 fun v => mv (a v) := (h.ent (.const 0)).snd.ent (.const 0)
+theorem Fn0.mv {a : (Fin n → 𝔐.N) → 𝔐.N} (h : Fn0 a) : Fn0 fun v => mrkVal (a v) := (h.ent (.const 0)).snd.ent (.const 0)
 
 /-- The name of a seed. -/
 def IsSd (x : 𝔐.N) : Prop := ∃ s, s < x + 1 ∧ SeedAt s x
@@ -159,13 +159,13 @@ theorem least_marks (l : Lin D L) : ∃ c, Cop L₀ D L y c ∧ ∀ c', Cop L₀
   refine ⟨c, hc, fun c' hc' => ?_⟩
   by_contra bad
   -- the first mark that is smaller in c'
-  obtain ⟨p, ⟨hp, ⟨j, -, a⟩, lt⟩, mp⟩ : ∃ p, (p < len y ∧ IsM (ent y p) ∧ mv (ent c' p) < mv (ent c p)) ∧ ∀ q, q < p → ¬ (q < len y ∧ IsM (ent y q) ∧ mv (ent c' q) < mv (ent c q)) := by
+  obtain ⟨p, ⟨hp, ⟨j, -, a⟩, lt⟩, mp⟩ : ∃ p, (p < len y ∧ IsM (ent y p) ∧ mrkVal (ent c' p) < mrkVal (ent c p)) ∧ ∀ q, q < p → ¬ (q < len y ∧ IsM (ent y q) ∧ mrkVal (ent c' q) < mrkVal (ent c q)) := by
     push Not at bad
     obtain ⟨j, u, v, ⟨p, hp, a, a'⟩, ⟨p', hp', b, b'⟩, lt⟩ := bad
     obtain rfl : p = p' := by
       rcases lt_trichotomy p p' with h | h | h
       exacts [absurd ((mrk_lt a b).mp (hy.1.inc p' hp' p h)) (RCA0.irrefl _), h, absurd ((mrk_lt b a).mp (hy.1.inc p hp p' h)) (RCA0.irrefl _)]
-    exact sig_least (P := fun p => p < len y ∧ IsM (ent y p) ∧ mv (ent c' p) < mv (ent c p)) (Sig0.sig1 (by bdd [Fn0.isM, Fn0.mv, Fn0.ent])) ⟨hp, ⟨j, a.lt, a⟩, by rw [a'.mv, b'.mv]; exact lt⟩
+    exact sig_least (P := fun p => p < len y ∧ IsM (ent y p) ∧ mrkVal (ent c' p) < mrkVal (ent c p)) (Sig0.sig1 (by bdd [Fn0.isM, Fn0.mv, Fn0.ent])) ⟨hp, ⟨j, a.lt, a⟩, by rw [a'.mv, b'.mv]; exact lt⟩
   have pm : p ≤ m := not_lt.mp fun h => mm p hp h ⟨j, a.lt, a⟩
   obtain ⟨f1, f2⟩ := hc.mark_facts l₀ l hy.1
   obtain ⟨g1, g2⟩ := hc'.mark_facts l₀ l hy.1

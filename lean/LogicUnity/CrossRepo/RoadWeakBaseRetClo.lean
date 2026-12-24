@@ -68,19 +68,19 @@ theorem woc_emb {D L D' L' : Set 𝔐.N} (l : Lin D L) (l' : Lin D' L') {g : �
     · rw [G1 e]; exact td_seed (gd s hs) h.2.2
   · rcases h.2.1 with e | ⟨s, -, e, hs⟩ <;> rcases h'.2.1 with e' | ⟨s', -, e', hs'⟩
     · rw [G0 e, G0 e']
-      rcases tl.mp q with q | q
+      rcases tl_iff.mp q with q | q
       · rw [e'] at q; exact absurd q (olt_zero _)
-      · exact tl.mpr (.inr q)
-    · rw [G0 e, G1 e']; exact tl.mpr (.inl (by rw [e, fst_pair]; exact zero_olt _))
-    · rcases tl.mp q with q | q
+      · exact tl_iff.mpr (.inr q)
+    · rw [G0 e, G1 e']; exact tl_iff.mpr (.inl (by rw [e, fst_pair]; exact zero_olt _))
+    · rcases tl_iff.mp q with q | q
       · rw [e'] at q; exact absurd q (olt_zero _)
       · exact absurd (e.symm.trans (q.1.trans e')) (succ_ne_zero _)
     · rw [G1 e, G1 e']
-      rcases tl.mp q with q | q
+      rcases tl_iff.mp q with q | q
       · rw [e, e'] at q
-        exact tl.mpr (.inl (by rw [fst_pair, fst_pair]; exact olt_succ.mpr (gm s s' hs hs' (olt_succ.mp q))))
+        exact tl_iff.mpr (.inl (by rw [fst_pair, fst_pair]; exact olt_succ.mpr (gm s s' hs hs' (olt_succ.mp q))))
       · obtain rfl : s = s' := succ_inj _ _ (e.symm.trans (q.1.trans e'))
-        exact tl.mpr (.inr (by rw [fst_pair, fst_pair, snd_pair, snd_pair]; exact ⟨rfl, q.2⟩))
+        exact tl_iff.mpr (.inr (by rw [fst_pair, fst_pair, snd_pair, snd_pair]; exact ⟨rfl, q.2⟩))
 
 /-- **Sums of the exponents.** -/
 theorem woc_add {m k : 𝔐.N} (Wm : WOc 𝔐 m) (Wk : WOc 𝔐 k) : WOc 𝔐 (m + k) := by
@@ -99,7 +99,7 @@ theorem woc_add {m k : 𝔐.N} (Wm : WOc 𝔐 m) (Wk : WOc 𝔐 k) : WOc 𝔐 (m
       · exact .inr ⟨⟨h.1, .inr ⟨s, s1, e, hs.1, hs.2, q⟩, h.2.2⟩, e ▸ succ_ne_zero s⟩
   · obtain ⟨y1, y2⟩ := hy
     obtain ⟨s, -, e, hs⟩ := y1.2.1.resolve_left y2
-    refine tl.mpr (.inl ?_)
+    refine tl_iff.mpr (.inl ?_)
     rw [e]
     rcases hx.2.1 with e' | ⟨s', -, e', hs'⟩ <;> rw [e']
     · exact zero_olt _
@@ -165,7 +165,7 @@ theorem woc_all : (∀ m, 0 < m → WOc 𝔐 m) ↔ WOcq 𝔐 := by
         · exact h2 r
     refine (W (fst (sb (fst t0) 1) + 1) (pos_iff_ne_zero.mpr (succ_ne_zero _))).nd ⟨F, f, fun n => ⟨(fd n).1, fun i hi => ?_, (fd n).2.2⟩, fs⟩
     have a := (fd n).2.1 i hi
-    refine ⟨a.1, a.2.1.imp id fun ⟨s, s1, e, hs⟩ => ⟨s, s1, e, e2 hs, (lt_succ_le _ _).mpr (not_lt.mp fun q => le n i hi (tl.mpr (.inl ?_)))⟩, a.2.2⟩
+    refine ⟨a.1, a.2.1.imp id fun ⟨s, s1, e, hs⟩ => ⟨s, s1, e, e2 hs, (lt_succ_le _ _).mpr (not_lt.mp fun q => le n i hi (tl_iff.mpr (.inl ?_)))⟩, a.2.2⟩
     rw [e]
     rcases ht0.2.1 with z | ⟨s', -, z, -⟩ <;> rw [z]
     · exact zero_olt _

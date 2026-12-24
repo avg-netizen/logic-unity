@@ -58,11 +58,11 @@ theorem fir_std {A : Type} (c : A → standard.N) (f : ℕ → Option A) (g : st
 
 /-! ### The stream -/
 
-def ev : Event → standard.N
+def evc : Event → standard.N
   | .kid p => ekd (cm p)
   | .link l => elk (nn l)
 /-- The code of a list of events. -/
-def cv (s : Events) : standard.N := cl (s.map ev)
+def cv (s : Events) : standard.N := cl (s.map evc)
 
 section
 variable (R : Pat → Option Mixed) (La : Pat) (o : ℕ) (xs : List ℕ) (U : Pat)
@@ -120,7 +120,7 @@ theorem St_norm (R : Pat → Option Mixed) (La : Pat) (o n : ℕ) (xs : List ℕ
       have ni : ¬ xs.length + i < xs.length := by omega
       simp only [Function.comp, chE, if_neg ni, up_len, b, false_and, if_false]; rfl
 
-theorem ecn_std (e : Option Event) (y : Option Events) : ecn (oc ev e) (oc cv y) = oc cv (e.bind fun e => y.map (e :: ·)) := by
+theorem ecn_std (e : Option Event) (y : Option Events) : ecn (oc evc e) (oc cv y) = oc cv (e.bind fun e => y.map (e :: ·)) := by
   cases e with
   | none => exact if_pos (.inl rfl)
   | some e => cases y with
@@ -136,7 +136,7 @@ theorem kpc_std (xs : List ℕ) (U : Pat) (i : ℕ) : kpc (std t (ct La) (nn o))
 theorem kun_std (xs : List ℕ) (U : Pat) (i : ℕ) : kun (std t (ct La) (nn o)) (cw xs) (ct U) (nn i) =
     ct (TapeText.ren (TapeText.unrel (o - 4 + La.length)) (TapeText.ren (TapeText.dn o xs.sum) ((U.drop La.length).take i))) := by
   rw [kun, kpc_std, std]; simp only [fst_pair, snd_pair]; rw [nn_nu, nn_mns, ct_len, nn_add, tot_std, tdn_std, tunr_std]
-theorem evt_std {U : Pat} (ht : ∀ Q, ct Q ≤ ct U → ent t (ct Q) = oc cm (R Q)) (xs : List ℕ) (i : ℕ) : evt (std t (ct La) (nn o)) (cw xs) (ct U) (nn i) = oc ev (chE R La o xs U i) := by
+theorem evt_std {U : Pat} (ht : ∀ Q, ct Q ≤ ct U → ent t (ct Q) = oc cm (R Q)) (xs : List ℕ) (i : ℕ) : evt (std t (ct La) (nn o)) (cw xs) (ct U) (nn i) = oc evc (chE R La o xs U i) := by
   rw [evt, chE, cw_len', nn_mns, kfx_std, kun_std, kpc_std, ct_len, up_len]
   have s0 : fst (std t (ct La) (nn o)) = t := by rw [std, fst_pair]
   have s1 : fst (snd (std t (ct La) (nn o))) = ct La := by rw [std, snd_pair, fst_pair]
@@ -189,23 +189,23 @@ theorem pkK_std (s : Events) : pkK (cv s) = cl (s.map fun a => match a with | .k
   induction s with
   | nil => exact pkK_nil
   | cons a s h =>
-    rw [cv, List.map_cons, cl, pkK_cons, show cl (s.map ev) = cv s from rfl, h, List.map_cons, cl]
+    rw [cv, List.map_cons, cl, pkK_cons, show cl (s.map evc) = cv s from rfl, h, List.map_cons, cl]
     refine congrArg (fun x => cons x _) ?_
     cases a with
-    | kid p => rw [ev, ekd, hd_cons, tl_cons, if_neg one_ne]
-    | link l => rw [ev, elk, hd_cons, if_pos rfl]
+    | kid p => rw [evc, ekd, hd_cons, tl_cons, if_neg one_ne]
+    | link l => rw [evc, elk, hd_cons, if_pos rfl]
 theorem pkW_std (d : ℕ) (s : Events) (j : ℕ) : pkW (nn d) (nn j) (cv s) = cw (s.mapIdx fun i a => match a with | .kid _ => j + i | .link l => d + l) := by
   induction s generalizing j with
   | nil => exact pkW_nil _ _
   | cons a s h =>
-    rw [cv, List.map_cons, cl, pkW_cons, show cl (s.map ev) = cv s from rfl, List.mapIdx_cons, cw, nn_one, nn_add, h]
+    rw [cv, List.map_cons, cl, pkW_cons, show cl (s.map evc) = cv s from rfl, List.mapIdx_cons, cw, nn_one, nn_add, h]
     have e : (fun i a => match a with | Event.kid _ => j + 1 + i | .link l => d + l) = fun i a => match a with | Event.kid _ => j + (i + 1) | .link l => d + l := by
       funext i a; cases a <;> simp only []; omega
     rw [e]
     refine congrArg (fun x => cons x _) ?_
     cases a with
-    | kid p => rw [ev, ekd, hd_cons, if_neg one_ne]; rfl
-    | link l => rw [ev, elk, hd_cons, tl_cons, if_pos rfl]; rfl
+    | kid p => rw [evc, ekd, hd_cons, if_neg one_ne]; rfl
+    | link l => rw [evc, elk, hd_cons, tl_cons, if_pos rfl]; rfl
 theorem cv_len (s : Events) : leng (cv s) = nn s.length := by rw [cv, leng_std, List.length_map]; rfl
 theorem pak_std (p q : Mixed) (s : Events) : pak (cm p) (cm q) (cv s) =
     cm (.move p q s.length (fun i => match s[i] with | .kid p => p | .link _ => .seed) (s.mapIdx fun i a => match a with | .kid _ => i | .link l => s.length + l)) := by

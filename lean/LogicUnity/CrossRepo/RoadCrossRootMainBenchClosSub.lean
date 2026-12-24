@@ -96,32 +96,32 @@ theorem hull_differs (k : Bool) (w : Iterate.{u, v}) :
 /-! ### The closed sets of the minimal copies, as a program -/
 
 /-- The place of the point a of v in the hull. -/
-def pos (v : List (Tm ℕ)) (L : Tm ℕ) : ℕ := (hs v).findIdx fun K => decide (nrm K = nrm L)
+def posIn (v : List (Tm ℕ)) (L : Tm ℕ) : ℕ := (hs v).findIdx fun K => decide (nrm K = nrm L)
 
 /-- **The closed sets of the minimal copies of D**, with the places of the points of D. -/
-def cov (D : Dat) : List (Dat × List ℕ) := (minY D).map fun v => (typN (hs v), v.map (pos v))
+def cov (D : Dat) : List (Dat × List ℕ) := (minY D).map fun v => (typN (hs v), v.map (posIn v))
 
 theorem cov_primrec : Primrec cov := by
   have v : Primrec fun x : List (Tm ℕ) × Tm ℕ => x.1 := Primrec.fst
-  have ps : Primrec₂ pos := Primrec.list_findIdx (hs_primrec.comp v)
+  have ps : Primrec₂ posIn := Primrec.list_findIdx (hs_primrec.comp v)
     ((Primrec.eq.comp (nrm_pr.comp Primrec.snd) (nrm_pr.comp (Primrec.snd.comp Primrec.fst))).decide.to₂ :
       Primrec₂ fun (x : List (Tm ℕ) × Tm ℕ) (K : Tm ℕ) => decide (nrm K = nrm x.2))
-  have e : Primrec fun v : List (Tm ℕ) => ((typN (hs v), v.map (pos v)) : Dat × List ℕ) := (typN_primrec.comp hs_primrec).pair (Primrec.list_map Primrec.id ps)
+  have e : Primrec fun v : List (Tm ℕ) => ((typN (hs v), v.map (posIn v)) : Dat × List ℕ) := (typN_primrec.comp hs_primrec).pair (Primrec.list_map Primrec.id ps)
   exact Primrec.list_map minY_primrec (e.comp Primrec.snd).to₂
 
 section
 variable {θ : Cardinal.{u}} (r : θ.IsRegular) (h : ℵ₀ < θ)
 
-theorem pos_spec {v : List (Tm ℕ)} {L : Tm ℕ} (hL : L ∈ v) : ∃ l : pos v L < (hs v).length, hx r h v ⟨pos v L, l⟩ = pt r h L := by
+theorem pos_spec {v : List (Tm ℕ)} {L : Tm ℕ} (hL : L ∈ v) : ∃ l : posIn v L < (hs v).length, hx r h v ⟨posIn v L, l⟩ = pt r h L := by
   obtain ⟨i, hi⟩ := hx_cover r h hL
   have e : nrm (hs v)[i] = nrm L := (pt_eq_iff r h _ _).mp hi
-  have l : pos v L < (hs v).length := List.findIdx_lt_length_of_exists ⟨_, List.getElem_mem i.2, decide_eq_true e⟩
+  have l : posIn v L < (hs v).length := List.findIdx_lt_length_of_exists ⟨_, List.getElem_mem i.2, decide_eq_true e⟩
   have := List.findIdx_getElem (w := l)
   exact ⟨l, (pt_eq_iff r h _ _).mpr (of_decide_eq_true this)⟩
 
 /-- The places of the points of D. -/
 def sel {D : Dat} {v : List (Tm ℕ)} (len : v.length = D.1) (a : Fin D.1) : Fin (hs v).length :=
-  ⟨pos v (nmA v a), (pos_spec.{0} (isRegular_succ le_rfl) (Order.lt_succ ℵ₀) (v := v) (L := nmA v a) (by
+  ⟨posIn v (nmA v a), (pos_spec.{0} (isRegular_succ le_rfl) (Order.lt_succ ℵ₀) (v := v) (L := nmA v a) (by
     rw [nmA, List.getD_eq_getElem _ _ (len.symm ▸ a.2 : a.1 < v.length)]; exact List.getElem_mem _)).choose⟩
 
 theorem sel_spec {D : Dat} {v : List (Tm ℕ)} (len : v.length = D.1) : hx r h v ∘ sel len = pts r h D.1 v := funext fun a =>
@@ -246,8 +246,8 @@ theorem cp_gen (D : Dat) : CP true D ↔ ∃ v : List (Tm ℕ), D = typN (hs v) 
 def Part {A : Type*} {n m : ℕ} (s : List ℕ) (X : Fin m → A) (y : Fin n → A) : Prop := s.length = n ∧ ∀ a : Fin n, ∃ l : s.getD a 0 < m, y a = X ⟨_, l⟩
 
 theorem part_sel {A : Type*} {D : Dat} {v : List (Tm ℕ)} (len : v.length = D.1) (X : Fin (hs v).length → A) (y : Fin D.1 → A) :
-    Part (v.map (pos v)) X y ↔ y = X ∘ sel len := by
-  have e (a : Fin D.1) : (v.map (pos v)).getD a 0 = (sel len a).1 := by
+    Part (v.map (posIn v)) X y ↔ y = X ∘ sel len := by
+  have e (a : Fin D.1) : (v.map (posIn v)).getD a 0 = (sel len a).1 := by
     have ha : a.1 < v.length := by rw [len]; exact a.2
     simp [sel, nmA, ha]
   constructor

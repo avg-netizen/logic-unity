@@ -114,9 +114,9 @@ theorem woc_zero : WOc 𝔐 0 ↔ WO (Pw (Pw Set.univ (NLt 𝔐)) (LexL (NLt �
   have lt := td_lin (em_lin (𝔐 := 𝔐) 0)
   have z {t : 𝔐.N} (h : t ∈ TD (EM 𝔐 0)) : fst t = 0 := h.2.1.resolve_right fun ⟨_, _, _, h⟩ => not_lt_zero _ h.2
   constructor
-  · exact wo_emb lw lt (g := fun β => pair 0 β) (by rdd) (fun β h => ⟨by rw [fst_pair, snd_pair], .inl (fst_pair _ _), by rwa [snd_pair]⟩) fun β γ _ _ q => tl.mpr (.inr ⟨by rw [fst_pair, fst_pair], by rwa [snd_pair, snd_pair]⟩)
+  · exact wo_emb lw lt (g := fun β => pair 0 β) (by rdd) (fun β h => ⟨by rw [fst_pair, snd_pair], .inl (fst_pair _ _), by rwa [snd_pair]⟩) fun β γ _ _ q => tl_iff.mpr (.inr ⟨by rw [fst_pair, fst_pair], by rwa [snd_pair, snd_pair]⟩)
   · refine wo_emb lt lw (g := fun t => snd t) (by rdd) (fun t h => h.2.2) fun t t' h h' q => ?_
-    rcases tl.mp q with q | q
+    rcases tl_iff.mp q with q | q
     · rw [z h'] at q; exact absurd q (olt_zero _)
     · exact q.2
 

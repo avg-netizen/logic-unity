@@ -80,7 +80,7 @@ theorem copy_ren (hc : Cop L₀ D L y c) : ∀ p, p < len y → NR (SR y c) (MR 
       have ac : len (ent c a) = 1 := (hc.2.ind a ha).mp a1
       rcases q with ⟨q, -⟩ | ⟨-, -, q2, k', -, q3, q4, q5, q6⟩
       · exact absurd (q.symm.trans ac) zero_lt_one'.ne
-      have ap : a < p := back ha hp ((lexS_one a1 e1).mpr (tl.mpr (.inr ⟨a2, lexL.mpr (lexS_prefix z a3 a4)⟩)))
+      have ap : a < p := back ha hp ((lexS_one a1 e1).mpr (tl_iff.mpr (.inr ⟨a2, lexL.mpr (lexS_prefix z a3 a4)⟩)))
       have R := (ih a ap ha).first a1
       have J : MR y c j j' := ⟨m, hm, hj, hj'⟩
       obtain rfl := cut_unique (cut_PI kM R.2.2.2 J cut) q3
@@ -140,7 +140,7 @@ theorem occ_seed : ∀ p, p < len y → len (ent y p) = 1 → (∀ i, i < len (s
   rcases zero_or_succ (len (snd (ent (ent y p) 0))) with z | ⟨k, z⟩
   · exact ⟨fun i hi => absurd (z ▸ hi) (not_lt_zero i), p, hp, e1, rfl, z⟩
   obtain ⟨⟨a, ha, a1, a2, a3, a4⟩, m, hm, hj⟩ := hy.2.mul p hp e1 k (z ▸ lt_succ_self k) z
-  have ap : a < p := (hy.1.lt_iff (names_lin l₀) ha hp).mp (lexL.mpr ((lexS_one a1 e1).mpr (tl.mpr (.inr ⟨a2, lexL.mpr (lexS_prefix z a3 a4)⟩))))
+  have ap : a < p := (hy.1.lt_iff (names_lin l₀) ha hp).mp (lexL.mpr ((lexS_one a1 e1).mpr (tl_iff.mpr (.inr ⟨a2, lexL.mpr (lexS_prefix z a3 a4)⟩))))
   obtain ⟨h1, q, hq, h2, h3, h4⟩ := ih a ap ha a1
   refine ⟨fun i hi => ?_, q, hq, h2, h3.trans a2, h4⟩
   rcases (lt_succ _ _).mp (z ▸ hi) with h | rfl

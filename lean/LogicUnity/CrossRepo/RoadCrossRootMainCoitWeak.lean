@@ -11,7 +11,7 @@ decided. An answer decides them, so L_a[V] = L_a[V_a] for the union V of all ans
 
 * `exists_play`: if δ is a limit, each a < δ has at most |κ| elements, and `Answers κ δ`, then there is V with `NormalAt V κ δ`, the
   union of an increasing sequence of answers.
-* `exists_level`: if also δ is ample and has uncountable cofinality, then the iterates of (L_δ[V], ∈, V) along all well-orders are
+* `exists_level_ample`: if also δ is ample and has uncountable cofinality, then the iterates of (L_δ[V], ∈, V) along all well-orders are
   well-founded. The cofinality is used for this only: countably many sets in V are in one answer.
 * `level_iterate`: so the conclusion of `set_iterate` holds for this V.
 * `exists_ample_cof`: above each ordinal below κ⁺ there is an ample δ < κ⁺ of cofinality ω₁, for κ ≥ ω₁.
@@ -132,7 +132,7 @@ theorem exists_play (hδ : Order.IsSuccLimit δ) (small : ∀ a < δ, a.card ≤
   exact ⟨G, mono, dec, normalAt_play hδ mono dec⟩
 
 /-- **The level.** Ω is the part of A below c, with type κ; δ is the type of A. -/
-theorem exists_level (hE : Ample (typeLT A)) (small : ∀ a < typeLT A, a.card ≤ #(Iio c)) (inf : ℵ₀ ≤ #(Iio c))
+theorem exists_level_ample (hE : Ample (typeLT A)) (small : ∀ a < typeLT A, a.card ≤ #(Iio c)) (inf : ℵ₀ ≤ #(Iio c))
     (cof : ℵ₀ < (typeLT A).cof) (hyp : Answers (Iio c) (typeLT A)) :
     ∃ V : Set ZFSet.{u}, ∃ H : NormalAt V (place c) (typeLT A),
       ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I], WellFounded (SIter.mem hE H I) := by
@@ -154,7 +154,7 @@ theorem level_iterate (hE : Ample (typeLT A)) (small : ∀ a < typeLT A, a.card 
     ∃ V : Set ZFSet.{u}, ∃ H : NormalAt V (place c) (typeLT A), ∀ θ : Cardinal.{u}, θ.IsRegular → ℵ₀ < θ → #A < θ →
       ∃ E : Ordinal.{u}, Ample E ∧ typeLT A ≤ E ∧ θ.ord < E ∧
         ∃ e : SIter hE H (Stage θ) ≃ Lev (clubZ θ) E, IsoLev (Stage θ) θ E e := by
-  obtain ⟨V, H, wf⟩ := exists_level hE small inf cof hyp
+  obtain ⟨V, H, wf⟩ := exists_level_ample hE small inf cof hyp
   exact ⟨V, H, fun θ r h hA => Page.iterate_delta hE H r h hA (wf _)⟩
 
 end
@@ -226,7 +226,7 @@ theorem exists_level_card {κ : Cardinal.{u}} (h : ℵ₀ < κ) (hyp : ∀ δ < 
   have card : #(Iio c) = κ := by rw [← mk_congr e.toEquiv, mk_toType, card_ord]
   have hE : Ample (typeLT δ.ToType) := by rw [hδ]; exact am
   have small (a : Ordinal.{u}) (ha : a < (Order.succ κ).ord) : a.card ≤ κ := Order.lt_succ_iff.mp (lt_ord.mp ha)
-  obtain ⟨V, H, wf⟩ := exists_level (c := c) hE (fun a ha => by rw [card]; exact small a ((ha.trans_eq hδ).trans l')) (by rw [card]; exact h.le)
+  obtain ⟨V, H, wf⟩ := exists_level_ample (c := c) hE (fun a ha => by rw [card]; exact small a ((ha.trans_eq hδ).trans l')) (by rw [card]; exact h.le)
     (by rw [hδ, co]; exact aleph0_lt_aleph_one) (((hyp δ l').iso e).mono hδ.le)
   refine ⟨δ.ToType, _, inferInstance, c, hE, V, H, hc, hδ.trans_lt l', wf, fun θ rθ hθ => ?_⟩
   exact Page.iterate_delta hE H rθ (h.trans hθ) (by rw [mk_toType]; exact (small δ l').trans_lt hθ) (wf _)

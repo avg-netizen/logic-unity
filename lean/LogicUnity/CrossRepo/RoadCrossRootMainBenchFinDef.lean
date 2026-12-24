@@ -62,14 +62,14 @@ end
 
 /-! ### The level -/
 
-abbrev FPat : Type := {D : Dat // Good D}
+abbrev FinPat : Type := {D : Dat // Good D}
 
-instance : Primcodable FPat := Primcodable.subtype good_primrec
+instance : Primcodable FinPat := Primcodable.subtype good_primrec
 
 set_option linter.checkUnivs false in
 /-- **Patterns with order, sums and products by marks: finitely many relations.** -/
 noncomputable def fin : Level.{max (u+1) (v+1), max (u+1) v} where
-  Pat := FPat
+  Pat := FinPat
   size D := D.1.1
   size_comp := (Primrec.fst.comp Primrec.subtype_val).to_comp
   World := Iterate.{u, v}
@@ -78,13 +78,13 @@ noncomputable def fin : Level.{max (u+1) (v+1), max (u+1) v} where
   Emb w w' g := ∃ σ : w.I → w'.I, StrictMono σ ∧ ∀ L, g (pt w.reg w.unc L) = pt w'.reg w'.unc (L.map (ren σ))
 
 /-- The translation of a pattern. -/
-def toD (D : FPat) : DPat := ⟨tr D.1, tr_full D.2.1⟩
+def toD (D : FinPat) : DPat := ⟨tr D.1, tr_full D.2.1⟩
 
 theorem toD_primrec : Primrec toD := Primrec.subtype_mk (hp := isFull_primrec) (tr_primrec.comp (Primrec.subtype_val (hp := good_primrec)))
 
-theorem fin_occurs (w : Iterate.{u, v}) (D : FPat) : fin.Occurs D w ↔ decomp.Occurs (toD D) w := (least_tr w.reg w.unc (I := w.I) D.2).1
+theorem fin_occurs (w : Iterate.{u, v}) (D : FinPat) : fin.Occurs D w ↔ decomp.Occurs (toD D) w := (least_tr w.reg w.unc (I := w.I) D.2).1
 
-theorem fin_least (w : Iterate.{u, v}) (D : FPat) (x : Fin D.1.1 → (plus w.reg w.unc).Iter w.I) :
+theorem fin_least (w : Iterate.{u, v}) (D : FinPat) (x : Fin D.1.1 → (plus w.reg w.unc).Iter w.I) :
     fin.LeastCopy D w x ↔ decomp.LeastCopy (toD D) w x := (least_tr w.reg w.unc (I := w.I) D.2).2 x
 
 theorem fin_occ (w : Iterate.{u, v}) : fin.Occ w := by
@@ -94,7 +94,7 @@ theorem fin_occ (w : Iterate.{u, v}) : fin.Occ w := by
 /-- **One comparison of names for all worlds.** -/
 theorem fin_uniform : (fin.{u, v}).Uniform := by
   obtain ⟨t, ht, H⟩ := decomp_uniform.{u, v}
-  have nm : Computable fun p : FPat × ℕ => ((toD p.1, p.2) : DPat × ℕ) := (toD_primrec.to_comp.comp Computable.fst).pair Computable.snd
+  have nm : Computable fun p : FinPat × ℕ => ((toD p.1, p.2) : DPat × ℕ) := (toD_primrec.to_comp.comp Computable.fst).pair Computable.snd
   refine ⟨fun q => t ((toD q.1.1, q.1.2), (toD q.2.1, q.2.2)), ht.comp ((nm.comp Computable.fst).pair (nm.comp Computable.snd)), fun w p q hp hq => ?_⟩
   obtain ⟨c, d, hc, hd, e⟩ := H w (toD p) (toD q) ((fin_occurs w p).mp hp) ((fin_occurs w q).mp hq)
   exact ⟨c, d, (fin_least w p c).mpr hc, (fin_least w q d).mpr hd, e⟩
@@ -194,7 +194,7 @@ theorem dia_good {X : Fin n → (plus r h).Iter I} (F : Full (ty r h 0 X)) (n0 :
     · exact .inl m
 
 /-- **A map that carries copies of the new patterns to copies carries copies of decomposed patterns to copies.** -/
-theorem carry {g : (plus r h).Iter I → (plus r' h').Iter J} (H : ∀ (D : FPat) x, CopY r h D.1 x → CopY r' h' D.1 (g ∘ x)) (D : DPat)
+theorem carry {g : (plus r h).Iter I → (plus r' h').Iter J} (H : ∀ (D : FinPat) x, CopY r h D.1 x → CopY r' h' D.1 (g ∘ x)) (D : DPat)
     (x : Fin D.1.1 → (plus r h).Iter I) (hx : Cop r h (patx D.1) x) : Cop r' h' (patx D.1) (g ∘ x) := by
   obtain ⟨N, hN⟩ := exists_bound (patx D.1)
   choose L hL using fun a => all_named r h (x a)
@@ -297,9 +297,9 @@ theorem fin_lang : (fin.{u, v}).OfLang finLang := by
   let cc {A : Type} (f : A → ℕ) (s : Fin 8) (x : Fin 3 → A) : Cd := (s.val, f (x 0), f (x 1), f (x 2))
   have hi {n : ℕ} (s : Fin 8) (x : Fin 3 → Fin n) : In n (cc Fin.val s x) := ⟨(x 0).2, (x 1).2, (x 2).2⟩
   refine ⟨fun (w : Iterate.{u, v}) s (y : Fin 3 → (plus w.reg w.unc).Iter w.I) => yh w.reg w.unc y (cc Fin.val s id) (hi s id),
-    fun _ => True, fun (D : FPat) s (x : Fin 3 → Fin D.1.1) => (cc Fin.val s x, true) ∈ D.1.2,
-    fun (D : FPat) s (x : Fin 3 → Fin D.1.1) => (cc Fin.val s x, false) ∈ D.1.2,
-    fun (D : FPat) (w : Iterate.{u, v}) (c : Fin D.1.1 → (plus w.reg w.unc).Iter w.I) => ?_⟩
+    fun _ => True, fun (D : FinPat) s (x : Fin 3 → Fin D.1.1) => (cc Fin.val s x, true) ∈ D.1.2,
+    fun (D : FinPat) s (x : Fin 3 → Fin D.1.1) => (cc Fin.val s x, false) ∈ D.1.2,
+    fun (D : FinPat) (w : Iterate.{u, v}) (c : Fin D.1.1 → (plus w.reg w.unc).Iter w.I) => ?_⟩
   have key {n : ℕ} (c : Fin n → (plus w.reg w.unc).Iter w.I) (s : Fin 8) (x : Fin 3 → Fin n) :
       yh w.reg w.unc (c ∘ x) (cc Fin.val s id) (hi s id) ↔ yh w.reg w.unc c (cc Fin.val s x) (hi s x) := by
     by_cases l : s.val < 5

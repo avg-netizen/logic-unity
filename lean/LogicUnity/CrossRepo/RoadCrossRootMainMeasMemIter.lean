@@ -46,7 +46,7 @@ theorem lev_insert {a : Ordinal.{u}} {x y : ZFSet.{u}} (hx : x ∈ Lev V a) (hy 
   exact this ▸ hs
 
 /-- Separation for sets, with one parameter. -/
-theorem lev_sep (hE : Ample (typeLT A)) (c : A) {B p : ZFSet.{u}} (hB : B ∈ Lev V (typeLT A)) (hp : p ∈ Lev V (typeLT A))
+theorem iter_lev_sep (hE : Ample (typeLT A)) (c : A) {B p : ZFSet.{u}} (hB : B ∈ Lev V (typeLT A)) (hp : p ∈ Lev V (typeLT A))
     {R : ∀ S : Str.{u+1}, (Fin 2 → S.M) → Prop} (hR : Bd 2 R) : ∃ g ∈ Lev V (typeLT A), ∀ z, z ∈ g ↔ z ∈ B ∧ R (ZV V) ![p, z] := by
   obtain ⟨g, hg, k⟩ := sfun_sep (c := c) (n := 0) (k := 1) hE (F := fun _ _ => p) (fun _ => sfun_const₀ hE hp) (sfun_const₀ hE hB) hR
   refine ⟨g Fin.elim0, hg.into _, fun z => (k _ z).trans (and_congr_right fun _ => iff_of_eq (congrArg (R (ZV V)) ?_))⟩
@@ -55,7 +55,7 @@ theorem lev_sep (hE : Ample (typeLT A)) (c : A) {B p : ZFSet.{u}} (hB : B ∈ Le
 variable (hE : Ample (typeLT A)) (H : NormalAt V (place c) (typeLT A))
 include hE H
 
-theorem kap_big : (place c).toZFSet ∈ V := by
+theorem iter_kap_big : (place c).toZFSet ∈ V := by
   rcases H.ultra _ (lev_kap hE) (fun _ h => h) with h | h
   · exact h
   · refine (H.empty ?_).elim
@@ -77,7 +77,7 @@ theorem kap_nomax {a : Ordinal.{u}} (h : a < place c) : Order.succ a < place c :
 theorem kap_pos : 0 < place c := by
   by_contra h
   have h0 : place c = 0 := le_antisymm (not_lt.mp h) zero_le
-  have := kap_big hE H
+  have := iter_kap_big hE H
   rw [h0] at this
   refine H.empty ?_
   convert this using 1
@@ -89,7 +89,7 @@ theorem kap_pos : 0 < place c := by
 /-- No ordinal below κ is in V. -/
 theorem ord_small {a : Ordinal.{u}} (h : a < place c) : a.toZFSet ∉ V := fun k => by
   have la : a.toZFSet ∈ Lev V (typeLT A) := (ord_mem _ _).mpr (h.trans (typein_lt_type _ c))
-  obtain ⟨g, hg, e⟩ := lev_sep (V := V) hE c (lev_kap hE) la (R := fun S x => S.E (x 0) (x 1)) (Bd.mem ⟨0, fun _ _ => rfl⟩ ⟨1, fun _ _ => rfl⟩)
+  obtain ⟨g, hg, e⟩ := iter_lev_sep (V := V) hE c (lev_kap hE) la (R := fun S x => S.E (x 0) (x 1)) (Bd.mem ⟨0, fun _ _ => rfl⟩ ⟨1, fun _ _ => rfl⟩)
   have eg : g = ZFSet.sep (fun x => a.toZFSet ∈ x) (place c).toZFSet := by
     ext z; rw [e, ZFSet.mem_sep]; exact Iff.rfl
   have := H.inter _ la _ hg k (eg ▸ H.tail a h)
@@ -108,12 +108,12 @@ theorem big_del {x y : ZFSet.{u}} (hx : x ∈ Lev V (typeLT A)) (kx : x ∈ V) (
   rcases H.ultra g hg fun z hz => H.sub x kx ((e z).mp hz).1 with h | h
   · exact h
   -- x without g is at most {a}
-  obtain ⟨t, ht, et⟩ := lev_sep (V := V) hE c (lev_kap hE) ly (R := fun S x => S.E (x 0) (x 1)) (Bd.mem ⟨0, fun _ _ => rfl⟩ ⟨1, fun _ _ => rfl⟩)
+  obtain ⟨t, ht, et⟩ := iter_lev_sep (V := V) hE c (lev_kap hE) ly (R := fun S x => S.E (x 0) (x 1)) (Bd.mem ⟨0, fun _ _ => rfl⟩ ⟨1, fun _ _ => rfl⟩)
   have eg : t = ZFSet.sep (fun x => a.toZFSet ∈ x) (place c).toZFSet := by
     ext z; rw [et, ZFSet.mem_sep]; exact Iff.rfl
-  obtain ⟨d, hd, ed⟩ := lev_sep (V := V) hE c (lev_kap hE) hg (R := fun S x => ¬ S.E (x 1) (x 0)) (Bd.mem ⟨1, fun _ _ => rfl⟩ ⟨0, fun _ _ => rfl⟩).not
+  obtain ⟨d, hd, ed⟩ := iter_lev_sep (V := V) hE c (lev_kap hE) hg (R := fun S x => ¬ S.E (x 1) (x 0)) (Bd.mem ⟨1, fun _ _ => rfl⟩ ⟨0, fun _ _ => rfl⟩).not
   have e' : d = (place c).toZFSet \ g := by ext z; rw [ed, ZFSet.mem_sdiff]; exact Iff.rfl
-  obtain ⟨w, hw, ew⟩ := lev_sep (V := V) hE c hx hg (R := fun S x => ¬ S.E (x 1) (x 0)) (Bd.mem ⟨1, fun _ _ => rfl⟩ ⟨0, fun _ _ => rfl⟩).not
+  obtain ⟨w, hw, ew⟩ := iter_lev_sep (V := V) hE c hx hg (R := fun S x => ¬ S.E (x 1) (x 0)) (Bd.mem ⟨1, fun _ _ => rfl⟩ ⟨0, fun _ _ => rfl⟩).not
   have hw' : w ∈ V := by
     have := H.inter _ hx _ hd kx (e' ▸ h)
     convert this using 1
@@ -201,7 +201,7 @@ theorem siter_rich : Rich (siterS hE H I) I (fun x => SIter.mem hE H I x (SIter.
     obtain ⟨n, α, f, hf, e⟩ := sname_common hV hE hm ![F.1, G.1] (Fin.cases F.2 (Fin.cases G.2 fun i => i.elim0))
     exact ⟨n, α, f 0, f 1, hf 0, hf 1, congrArg _ (Subtype.ext (e 0)), congrArg _ (Subtype.ext (e 1))⟩
   refine ⟨fun n x => ?_, ?_, ?_, ?_, ?_, pt_kap hE H, fun i j => pt_lt hE H, fun i => (pt_lim hE H i).1, fun i x y hx _ hy => ?_, fun a b => ?_,
-    fun p z hp hz => ?_, fun p hp hk => ?_, ⟨SIter.kap hE H I, (cst_big hE H _).mpr (kap_big hE H), fun z => Iff.rfl⟩, fun p y hp hy => ?_⟩
+    fun p z hp hz => ?_, fun p hp hk => ?_, ⟨SIter.kap hE H I, (cst_big hE H _).mpr (iter_kap_big hE H), fun z => Iff.rfl⟩, fun p y hp hy => ?_⟩
   · -- no cycles
     classical
     choose F e using fun k => exists_cl hE H (x k)

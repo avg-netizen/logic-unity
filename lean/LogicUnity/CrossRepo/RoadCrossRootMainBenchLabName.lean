@@ -351,9 +351,9 @@ end
 
 /-- **Finitely many decomposed patterns do not give all copies**, in any world: for the pattern with one point and no fact, of which every point is a copy, some
 point is not a value of the given places. -/
-theorem not_exhausted (w : Iterate.{u, v}) (R : List (Σ E : FPat, Fin E.1.1)) : ∃ p : (plus w.reg w.unc).Iter w.I, lab.Copy (1, []) w (fun _ => p) ∧
+theorem not_exhausted (w : Iterate.{u, v}) (R : List (Σ E : FinPat, Fin E.1.1)) : ∃ p : (plus w.reg w.unc).Iter w.I, lab.Copy (1, []) w (fun _ => p) ∧
     ∀ E ∈ R, ∀ X, fin.Copy E.1 w X → X E.2 ≠ p := by
-  choose m hm using fun E : (Σ E : FPat, Fin E.1.1) => built_nt w.reg w.unc (I := w.I) (((isFull_iff _).mp E.1.2.1).1 E.2)
+  choose m hm using fun E : (Σ E : FinPat, Fin E.1.1) => built_nt w.reg w.unc (I := w.I) (((isFull_iff _).mp E.1.2.1).1 E.2)
   refine ⟨nt w.reg w.unc ((R.map m).foldr max 0 + 1), fun _ hf => absurd hf List.not_mem_nil, fun E hE X hX e => ?_⟩
   have := hm E X hX _ e
   have := le_foldr_max (List.mem_map_of_mem (f := m) hE)
@@ -378,7 +378,7 @@ theorem lab_limits :
       ∀ (w : Iterate.{u, v}) (x : Fin D.1 → (plus w.reg w.unc).Iter w.I), lab.Copy D w x → x i = pt w.reg w.unc (con L w.I)) ∧
     (∀ (w w' : Iterate.{u, v}) (g : (plus w.reg w.unc).Iter w.I → (plus w'.reg w'.unc).Iter w'.I), lab.Carries w w' g →
       ∀ L : List (List ℕ), g (pt w.reg w.unc (con L w.I)) = pt w'.reg w'.unc (con L w'.I)) ∧
-    ∀ (w : Iterate.{u, v}) (R : List (Σ E : FPat, Fin E.1.1)), ∃ p : (plus w.reg w.unc).Iter w.I, lab.Copy (1, []) w (fun _ => p) ∧
+    ∀ (w : Iterate.{u, v}) (R : List (Σ E : FinPat, Fin E.1.1)), ∃ p : (plus w.reg w.unc).Iter w.I, lab.Copy (1, []) w (fun _ => p) ∧
       ∀ E ∈ R, ∀ X, fin.Copy E.1 w X → X E.2 ≠ p := by
   refine ⟨fun w => ?_, lab_const, fun w w' g H L => lab_fixes H L, not_exhausted⟩
   obtain ⟨c, n⟩ := typ_no_least w.reg w.unc (I := w.I)

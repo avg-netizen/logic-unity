@@ -284,7 +284,7 @@ end
 /-! ### The level `lab` -/
 
 /-- The references of `names_forgotten`: the points of D are the points 1, …, n. -/
-def refL (D : Dat) : List (FPat × List ℕ) := (packed good_primrec (rfn D)).map fun Q => (Q, (List.range D.1).map Nat.succ)
+def refL (D : Dat) : List (FinPat × List ℕ) := (packed good_primrec (rfn D)).map fun Q => (Q, (List.range D.1).map Nat.succ)
 
 theorem refL_primrec : Primrec refL :=
   Primrec.list_map ((packed_primrec good_primrec).comp rfn_primrec) (Primrec.snd.pair (Primrec.list_map (Primrec.list_range.comp (Primrec.fst.comp Primrec.fst)) (Primrec.succ.comp Primrec.snd)))
@@ -301,7 +301,7 @@ theorem proj_succ {X : Type u} {D E : Dat} (l : D.1 + 1 ≤ E.1) (c : Fin E.1 �
 
 /-- **`fin` refines `lab`**, from `names_forgotten` and `exhaust_iff`. -/
 theorem lab_refines (w : Iterate.{u, v}) : Refines (N := fin) (R := lab) refL w w (RelEmbedding.refl _) := by
-  have mem {D : Dat} {q : FPat × List ℕ} (hq : q ∈ refL D) : q.1.1 ∈ rfn D ∧ q.2 = (List.range D.1).map Nat.succ := by
+  have mem {D : Dat} {q : FinPat × List ℕ} (hq : q ∈ refL D) : q.1.1 ∈ rfn D ∧ q.2 = (List.range D.1).map Nat.succ := by
     obtain ⟨Q, hQ, rfl⟩ := List.mem_map.mp hq
     exact ⟨(mem_packed _ (fun E hE => ((names_forgotten.{u, v} D).1 E hE).1) Q).mp hQ, rfl⟩
   refine (Refines.exhaust_iff (lab_front w).below (fun D q hq => ?_) fun D q hq c d hc k => ?_).mpr fun D d m => ?_
@@ -317,8 +317,8 @@ theorem lab_refines (w : Iterate.{u, v}) : Refines (N := fin) (R := lab) refL w 
     exact ⟨(⟨E, ((names_forgotten.{u, v} D).1 E hE).1⟩, _), List.mem_map_of_mem ((mem_packed good_primrec (fun E hE => ((names_forgotten.{u, v} D).1 E hE).1) _).mpr hE), X, hX.1, (proj_succ l X _).mpr rfl⟩
 
 /-- **Exhausting all copies would be too much**: no finite list of references to `fin` gives all copies of the pattern with one point as projections. -/
-theorem not_exact (w : Iterate.{u, v}) (l : List (FPat × List ℕ)) : ∃ d, lab.Copy (1, []) w d ∧ ∀ q ∈ l, ∀ c, fin.Copy q.1 w c → ¬ Proj id q.2 c d := by
-  let R : List (Σ E : FPat, Fin E.1.1) := l.filterMap fun q => (q.2[0]?).bind fun i => if h : i < q.1.1.1 then some ⟨q.1, i, h⟩ else none
+theorem not_exact (w : Iterate.{u, v}) (l : List (FinPat × List ℕ)) : ∃ d, lab.Copy (1, []) w d ∧ ∀ q ∈ l, ∀ c, fin.Copy q.1 w c → ¬ Proj id q.2 c d := by
+  let R : List (Σ E : FinPat, Fin E.1.1) := l.filterMap fun q => (q.2[0]?).bind fun i => if h : i < q.1.1.1 then some ⟨q.1, i, h⟩ else none
   obtain ⟨p, hp, H⟩ := not_exhausted w R
   refine ⟨fun _ => p, hp, fun q hq c hc k => ?_⟩
   obtain ⟨i, e, k⟩ := k.2 ⟨0, Nat.one_pos⟩
