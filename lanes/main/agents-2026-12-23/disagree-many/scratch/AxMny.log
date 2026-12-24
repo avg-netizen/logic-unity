@@ -1,0 +1,44 @@
+206 declarations, other axioms: []
+'LogicUnity.CrossRepo.MainCoitPart.Mny.disagree_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.Mny.fn_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.Mny.exists_enum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.Mny.hull_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.Mny.hull_sol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.Mny.hull_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.Mny.seq_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.Mny.seq_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.Mny.disagree_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.Mny.disagree_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.Mny.disagree_cof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.Mny.disagree_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.Mny.plus_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.Mny.family_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.PlainMeas.plus_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.PlainMeas.disagree_plus_l' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.PlainMeas.disagree_kappa' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.PlainMeas.relations_enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.PlainMeas.family_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.PlainMeas.disagree_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+@disagree_plus : ∀ {Ω : Type u_1} [inst : LinearOrder Ω] [inst_1 : WellFoundedLT Ω]
+  (U : LogicUnity.CrossRepo.SubtleOmega.NormalMeasure Ω),
+  ∃ W d y,
+    (∀
+        i <
+          LogicUnity.CrossRepo.MainCoitPart.Mny.plusL (LogicUnity.CrossRepo.MainCoitPart.Sam.fam U)
+            (Ordinal.type fun x1 x2 => x1 < x2),
+        LogicUnity.CrossRepo.MainCoitPart.Mix.Bad U (W i) (d i) (y i)) ∧
+      ∀ (i j : Ordinal.{u_1}),
+        i < j →
+          j <
+              LogicUnity.CrossRepo.MainCoitPart.Mny.plusL (LogicUnity.CrossRepo.MainCoitPart.Sam.fam U)
+                (Ordinal.type fun x1 x2 => x1 < x2) →
+            LogicUnity.CrossRepo.MainCoitPart.Dis.Dgr (W i) (d i) (W j) (d j) (y i)
+@disagree_card : ∀ {Ω : Type u_1} [inst : LinearOrder Ω] [inst_1 : WellFoundedLT Ω]
+  (U : LogicUnity.CrossRepo.SubtleOmega.NormalMeasure Ω),
+  ∃ W d y,
+    (∀ (i : Ω), LogicUnity.CrossRepo.MainCoitPart.Mix.Bad U (W i) (d i) (y i)) ∧
+      ∀ (i j : Ω), i < j → LogicUnity.CrossRepo.MainCoitPart.Dis.Dgr (W i) (d i) (W j) (d j) (y i)
+'LogicUnity.CrossRepo.MainCoitPart.Mny.plus_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.Mny.subsets_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.Mny.family_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.PlainMeas.family_card' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,14 @@
+bigrun: exit 0, peak 6083 MB
+leanchecker RoadCrossRootMainCoitMnyBound RoadCrossRootMainCoitMnyRec: exit 0
+bigrun: exit 0, peak 3611 MB
+leanchecker RoadCrossRootMainCoitMnyEnum RoadCrossRootMainCoitMnyHull: exit 0
+bigrun: exit 0, peak 2447 MB
+leanchecker RoadCrossRootMainCoitMnyPlus RoadCrossRootMainCoitMnyMain: exit 0
+bigrun: exit 0, peak 436 MB
+leanchecker RoadCrossRootMainCoitMnyMore RoadCrossRootMainCoitMnyPlain: exit 0
+bigrun: exit 0, peak 3256 MB
+leanchecker RoadCrossRootMainCoitMnyPlainProof: exit 0
+bigrun: exit 0, peak 355 MB
+leanchecker RoadCrossRootMainCoitMnyExact RoadCrossRootMainCoitMnyPlain: exit 0
+bigrun: exit 0, peak 3258 MB
+leanchecker RoadCrossRootMainCoitMnyPlainProof: exit 0
