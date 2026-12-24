@@ -1,6 +1,6 @@
-"""Each old text of NOTE.md, section 5, occurs exactly once in the committed file."""
+"""Each old text of NOTE.md, section 8 (section 5 was checked before its texts were entered), occurs exactly once in the committed file."""
 import re,subprocess
-t=open('../NOTE.md').read().split('## 5.')[1].split('## 6.')[0]
+t=open('../NOTE.md').read().split('## 8.')[1]
 f=None
 for m in re.finditer(r'\*\*([\w/.-]+\.md)\.?\*\*|Old:\n\n> (.*)',t):
     if m[1]: f=m[1].rstrip('.')
