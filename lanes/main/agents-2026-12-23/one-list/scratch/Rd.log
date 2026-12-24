@@ -1,0 +1,16 @@
+def LogicUnity.CrossRepo.MainBench.Level.LeastCopy.{a, b} : (L : Level) →
+  (p : L.Pat) → (w : L.World) → (Fin (L.size p) → L.Pt w) → Prop :=
+fun L p w c => L.Copy p w c ∧ ∀ (d : Fin (L.size p) → L.Pt w), L.Copy p w d → c ≤ d
+def LogicUnity.CrossRepo.WeakBase.Omc.LeastM.{u} : {𝔐 : Model} → [RCA0 𝔐] → Set 𝔐.N → Set 𝔐.N → 𝔐.N → 𝔐.N → Prop :=
+fun {𝔐} [RCA0 𝔐] D L y c =>
+  Omc.CopM D L y c ∧ ∀ (c' : 𝔐.N), Omc.CopM D L y c' → ∀ p < len y, ¬LexS (Res.FL L) (ent c' p) (ent c p)
+def LogicUnity.CrossRepo.WeakBase.LeastB.{u} : {𝔐 : Model} → [RCA0 𝔐] → Set 𝔐.N → Set 𝔐.N → 𝔐.N → 𝔐.N → 𝔐.N → Prop :=
+fun {𝔐} [RCA0 𝔐] D L B y c => CopB D L B y c ∧ ∀ (c' : 𝔐.N), CopB D L B y c' → ∀ p < len y, ¬LexS L (ent c' p) (ent c p)
+def LogicUnity.CrossRepo.WeakBase.Omr.Nam : Set ℕ →
+  Set ℕ → (ℕ → Ordinal.{0}) → {α : Ordinal.{0}} → {m : ℕ} → ℕ → (Fin m → ↑(Iio α)) → Prop :=
+fun D L φ {α} {m} s ρ => Res.Pts D L m s ∧ ∀ (a : Fin m), Std.ev φ (Std.en s ↑a) = ↑(ρ a)
+def LogicUnity.CrossRepo.WeakBase.Res.Pts.{u} : {𝔐 : Model} → [RCA0 𝔐] → Set 𝔐.N → Set 𝔐.N → 𝔐.N → 𝔐.N → Prop :=
+fun {𝔐} [RCA0 𝔐] D L m s => IsSeq s ∧ len s = m ∧ ∀ i < m, ent s i ∈ Pw D L
+'LogicUnity.CrossRepo.WeakBase.Lst.leastM_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Lst.leastB_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rd EXIT 0
