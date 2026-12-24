@@ -1,0 +1,70 @@
+384 declarations, axioms: [Quot.sound, Classical.choice, propext]
+@ins_tF : ∀ {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [inst : LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {α : Type} {s : 𝔐.N}
+  {e e' : α → ℕ → 𝔐.N} {n : ℕ} (φ : LogicUnity.CrossRepo.UsualPa.LA.BoundedFormula α n) {b b' : Fin n → ℕ → 𝔐.N}
+  {d : ℕ},
+  (∀ (a : α) (j : ℕ),
+      d ≤ j → LogicUnity.CrossRepo.WeakBase.Gtz.ins s (LogicUnity.CrossRepo.WeakBase.Gtz.L j) (e a (j + 1)) = e' a j) →
+    (∀ (i : Fin n) (j : ℕ),
+        d ≤ j →
+          LogicUnity.CrossRepo.WeakBase.Gtz.ins s (LogicUnity.CrossRepo.WeakBase.Gtz.L j) (b i (j + 1)) = b' i j) →
+      LogicUnity.CrossRepo.WeakBase.Gtz.ins s (LogicUnity.CrossRepo.WeakBase.Gtz.L d) (tF e b (d + 1) φ) =
+          tF e' b' d φ ∧
+        LogicUnity.CrossRepo.WeakBase.Gtz.ins s (LogicUnity.CrossRepo.WeakBase.Gtz.L d)
+            (LogicUnity.CrossRepo.WeakBase.Gtz.ng (tF e b (d + 1) φ)) =
+          LogicUnity.CrossRepo.WeakBase.Gtz.ng (tF e' b' d φ)
+@tF_subst : ∀ {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [inst : LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {α β : Type}
+  (e : β → ℕ → 𝔐.N) (g : α → LogicUnity.CrossRepo.UsualPa.LA.Term β) {n : ℕ}
+  (φ : LogicUnity.CrossRepo.UsualPa.LA.BoundedFormula α n) {b : Fin n → ℕ → 𝔐.N} {d : ℕ},
+  tF e b d (φ.subst g) = tF (fun a j => tT (fun x => e x j) (g a)) b d φ
+@tF_relabel : ∀ {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [inst : LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {α β : Type}
+  (e : β → ℕ → 𝔐.N) {n : ℕ} (g : α → β ⊕ Fin n) {k : ℕ} (φ : LogicUnity.CrossRepo.UsualPa.LA.BoundedFormula α k)
+  {b : Fin (n + k) → ℕ → 𝔐.N} {d : ℕ},
+  tF e b d (FirstOrder.Language.BoundedFormula.relabel g φ) =
+    tF (fun a => Sum.elim e (fun i => b (Fin.castAdd k i)) (g a)) (fun i => b (Fin.natAdd n i)) d φ
+@tF_toFormula : ∀ {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [inst : LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {α : Type}
+  (e : α → ℕ → 𝔐.N) {n : ℕ} (φ : LogicUnity.CrossRepo.UsualPa.LA.BoundedFormula α n) {b : Fin n → ℕ → 𝔐.N}
+  {b₀ : Fin 0 → ℕ → 𝔐.N} {d : ℕ}, tF (Sum.elim e b) b₀ d φ.toFormula = tF e b d φ
+@ins_op : ∀ {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [inst : LogicUnity.CrossRepo.WeakBase.RCA0 𝔐]
+  (φ : LogicUnity.CrossRepo.UsualPa.Form1) (c : 𝔐.N),
+  LogicUnity.CrossRepo.WeakBase.Gtz.ins c 0 (op φ) = cl φ c ∧
+    LogicUnity.CrossRepo.WeakBase.Gtz.ins c 0 (LogicUnity.CrossRepo.WeakBase.Gtz.ng (op φ)) =
+      LogicUnity.CrossRepo.WeakBase.Gtz.ng (cl φ c)
+@co_inst : ∀ {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [inst : LogicUnity.CrossRepo.WeakBase.RCA0 𝔐]
+  (φ : LogicUnity.CrossRepo.UsualPa.Form1) (t : LogicUnity.CrossRepo.UsualPa.LA.Term ℕ),
+  co (LogicUnity.CrossRepo.UsualPa.inst φ t) = cl φ (ct t)
+@cl_next : ∀ {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [inst : LogicUnity.CrossRepo.WeakBase.RCA0 𝔐]
+  (φ : LogicUnity.CrossRepo.UsualPa.Form1) (c : 𝔐.N),
+  cl (LogicUnity.CrossRepo.UsualPa.next φ) c = cl φ (LogicUnity.CrossRepo.WeakBase.Gtz.Sc c)
+@ng_ng_tF : ∀ {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [inst : LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {α : Type}
+  {e : α → ℕ → 𝔐.N} {n : ℕ} (φ : LogicUnity.CrossRepo.UsualPa.LA.BoundedFormula α n) {b : Fin n → ℕ → 𝔐.N} {d : ℕ},
+  LogicUnity.CrossRepo.WeakBase.Gtz.ng (LogicUnity.CrossRepo.WeakBase.Gtz.ng (tF e b d φ)) = tF e b d φ
+@idn : ∀ {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [inst : LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {n : ℕ}
+  (φ : LogicUnity.CrossRepo.UsualPa.LA.BoundedFormula ℕ n) {b : Fin n → 𝔐.N},
+  (∀ (i : Fin n), Cd (b i)) →
+    Dv {tF e0 (fun i x => b i) 0 φ, LogicUnity.CrossRepo.WeakBase.Gtz.ng (tF e0 (fun i x => b i) 0 φ)}
+@pa_dv : ∀ {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [inst : LogicUnity.CrossRepo.WeakBase.RCA0 𝔐]
+  {φ : LogicUnity.CrossRepo.UsualPa.Form}, LogicUnity.CrossRepo.UsualPa.PA φ → Dv {co φ}
+@pa_pat : ∀ {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [inst : LogicUnity.CrossRepo.WeakBase.RCA0 𝔐]
+  {φ : LogicUnity.CrossRepo.UsualPa.Form},
+  LogicUnity.CrossRepo.UsualPa.PA φ →
+    ∃ d,
+      LogicUnity.CrossRepo.WeakBase.Gtz.Der d ∧
+        ∀ (X : 𝔐.N), LogicUnity.CrossRepo.WeakBase.Gtz.Mem X (LogicUnity.CrossRepo.WeakBase.Gtz.need d) → X = co φ
+@pa_bot_pat : ∀ {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [inst : LogicUnity.CrossRepo.WeakBase.RCA0 𝔐],
+  LogicUnity.CrossRepo.UsualPa.PA ⊥ →
+    ∃ d, LogicUnity.CrossRepo.WeakBase.Gtz.Der d ∧ LogicUnity.CrossRepo.WeakBase.Gtz.need d = 0
+@der_true : ∀ {d : Q},
+  LogicUnity.CrossRepo.WeakBase.Gtz.Der d →
+    ∀ (v : Q → ℕ), ∃ X, LogicUnity.CrossRepo.WeakBase.Gtz.Mem X (LogicUnity.CrossRepo.WeakBase.Gtz.need d) ∧ Tr v β0 X
+tr_co : ∀ (v : Q → ℕ) (φ : LogicUnity.CrossRepo.UsualPa.Form),
+  Tr v β0 (co φ) ↔ FirstOrder.Language.Formula.Realize φ fun a => v (LogicUnity.CrossRepo.WeakBase.Gtz.L a)
+@co_true : ∀ {φ : LogicUnity.CrossRepo.UsualPa.Form} {d : Q},
+  LogicUnity.CrossRepo.WeakBase.Gtz.Der d →
+    (∀ (X : LogicUnity.CrossRepo.WeakBase.standard.N),
+        LogicUnity.CrossRepo.WeakBase.Gtz.Mem X (LogicUnity.CrossRepo.WeakBase.Gtz.need d) → X = co φ) →
+      ∀ (w : ℕ → ℕ), FirstOrder.Language.Formula.Realize φ w
+'LogicUnity.CrossRepo.WeakBase.Gtz.Std.pa_pat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Gtz.Std.pa_bot_pat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Gtz.Std.co_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.UsualPa.PA.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ax EXIT 0
