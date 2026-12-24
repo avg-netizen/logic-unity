@@ -1,0 +1,12 @@
+bigrun: exit 0, peak 1721 MB
+leanchecker RoadWeakBaseRcmTree RoadWeakBaseRcmRead: exit 0
+bigrun: exit 0, peak 2211 MB
+leanchecker RoadWeakBaseRcmLink RoadWeakBaseRcmRow: exit 0
+bigrun: exit 0, peak 2031 MB
+leanchecker RoadWeakBaseRcmWord RoadWeakBaseRcmKid: exit 0
+bigrun: exit 0, peak 1918 MB
+leanchecker RoadWeakBaseRcmBlk RoadWeakBaseRcmMain: exit 0
+bigrun: exit 0, peak 1718 MB
+leanchecker RoadWeakBaseRcmRel RoadWeakBaseRcmMap: exit 0
+bigrun: exit 0, peak 3265 MB
+leanchecker RoadWeakBaseRcmGood: exit 0

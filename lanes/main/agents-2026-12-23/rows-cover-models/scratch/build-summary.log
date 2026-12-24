@@ -1,0 +1,14 @@
+✔ [5880/5890] Built LogicUnity.CrossRepo.RoadWeakBaseRcmTree (5.1s)
+✔ [5881/5890] Built LogicUnity.CrossRepo.RoadWeakBaseRcmRead (8.5s)
+⚠ [5882/5890] Built LogicUnity.CrossRepo.RoadWeakBaseRcmLink (18s)
+warning: LogicUnity/CrossRepo/RoadWeakBaseRcmLink.lean:32:22: unused name: _
+✔ [5883/5890] Built LogicUnity.CrossRepo.RoadWeakBaseRcmRow (15s)
+✔ [5884/5890] Built LogicUnity.CrossRepo.RoadWeakBaseRcmWord (3.8s)
+✔ [5885/5890] Built LogicUnity.CrossRepo.RoadWeakBaseRcmKid (13s)
+✔ [5886/5890] Built LogicUnity.CrossRepo.RoadWeakBaseRcmBlk (7.8s)
+✔ [5887/5890] Built LogicUnity.CrossRepo.RoadWeakBaseRcmMain (7.2s)
+✔ [5888/5890] Built LogicUnity.CrossRepo.RoadWeakBaseRcmRel (3.5s)
+✔ [5889/5890] Built LogicUnity.CrossRepo.RoadWeakBaseRcmMap (10s)
+✔ [5890/5890] Built LogicUnity.CrossRepo.RoadWeakBaseRcmGood (2.4s)
+Build completed successfully (5890 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 522660 kB
