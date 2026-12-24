@@ -35,7 +35,7 @@ So computability of the list does not need the calculus. What the calculus adds 
 
 **The program cannot be run.** `sols` goes through all tuples of the search space. Already for one variable the bound for the lengths is at least 100^(2^511)/10, a number with more than 10^150 digits (`lb_ge`, `scratch/Bd5.lean`) [Lean, scratch]. This is no error, but "a program lists" should not be read as a usable program.
 
-**Small systems.** I solved them by hand, then proved three of them from the definitions (`scratch/Ord5.lean`) [Lean, scratch], and ran the library's own test `IsCp` and order `Le` on a small set of names in place of the search space (`scratch/Run5.lean`, `Run6.lean`) [computation]. All answers agree.
+**Small systems.** I solved them by hand, then proved two of them from the definitions (`scratch/Ord5.lean`) [Lean, scratch], and ran the library's own test `IsCp` and order `Le` on a small set of names in place of the search space (`scratch/Run5.lean`, `Run6.lean`) [computation]. All answers agree.
 
 | System | Minimal solutions | How |
 |---|---|---|
