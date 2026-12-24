@@ -97,6 +97,7 @@ Known relations between these principles: IΣ⁰₂ implies BΣ⁰₂ and WO(ω^
 - Both patterns have least copies in RCA₀, so F is asked only where it must be right.
 - So from the comparing function F the set {t < n : infinitely many elements lie below b_t} is Π⁰₁ in F, and it exists by bounded Σ⁰₁ comprehension. Its least element is the least t with φ(t).
 - *Occurrence*: "k exponents strictly between b_(t−1) and b_t" occurs iff the gap has k elements. The same argument.
+  **This is not complete as it stands** (added 24 December, `nam-occurrence`): F must be asked about the datum of that pattern also when the gap has fewer than k elements, and then no tuple exists from which to read it. The datum has to be computed over a larger well-order with the same β, in which every gap is infinite. Complete proof, in Lean for every model of RCA₀: `../nam-occurrence/NOTE.md`, `occ_iff`.
 
 **Row 7.** Without S: the least copy of a chain of m steps shows the first m elements of X; with X = `Rng f` this gives the range of f. For ω·ξ take Y = `Rng f` and fixed points. For β + ξ: β = ω^b with b above `Rng f` (points below β), or with b below `Rng f` (points above). So knowing the first ω elements of X does not help here, unlike for `clos`: one needs the first elements above each b.
 
