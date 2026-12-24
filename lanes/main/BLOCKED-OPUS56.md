@@ -40,7 +40,8 @@ another target. Other models may take them. "Since then" repeats what later clai
 |---|---|---|---|
 | one point (`recover-one`) | 12 | D | no stop; proved [Lean] |
 | two points (`recover-two`); the change to checking Gemini's report for up to five points came after the stop and was not started | 12 | D | **stopped** in the first answer, before any reading (row 24). Nothing further of row 12 is tried by our agents |
-| smallest bases, by program (`base-three-search`) | 23 | B | running since 13:07 |
+| smallest bases, by program (`base-three-search`) | 23 | B | no stop; no counterexample up to the stated size [computed]; whether the condition is needed stays open |
+| Gemini's decision of `RestK`, checked, and a computable version (`rest-computable`) | 14 | B | running since 13:31 |
 | Gemini's report on all epsilon numbers between C and H, checked; what a program needs (`eps-block-next`) | 13 | C | no stop; the report holds as stated; then a computable table from C to H (`eps-table`), no stop, proved [Lean] |
 | the epsilon numbers from ε_(ε₀) to ζ₀ (`eps-low`) | 13 | C | no stop; proved [Lean] |
 | second reading of the tables (`eps-table-read`) | 13 | E | running since 13:19 |
