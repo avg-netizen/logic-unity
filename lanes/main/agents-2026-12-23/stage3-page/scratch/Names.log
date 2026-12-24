@@ -1,5 +1,7 @@
 LogicUnity.CrossRepo.PlainMeas.all_levels : LogicUnity.CrossRepo.PlainMeas.AllLevels
 'LogicUnity.CrossRepo.PlainMeas.all_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity.CrossRepo.PlainMeas.measurable_iff : LogicUnity.CrossRepo.PlainMeas.MeasurableIff
+'LogicUnity.CrossRepo.PlainMeas.measurable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 LogicUnity.CrossRepo.PlainMeas.normal_up : LogicUnity.CrossRepo.PlainMeas.NormalUp
 'LogicUnity.CrossRepo.PlainMeas.normal_up' depends on axioms: [propext, Classical.choice, Quot.sound]
 LogicUnity.CrossRepo.PlainMeas.one_measure_plus : LogicUnity.CrossRepo.PlainMeas.OneMeasurePlus
@@ -436,6 +438,12 @@ LogicUnity.CrossRepo.MainBench.pcl_rep : (∀ (w : LogicUnity.CrossRepo.MainBenc
 'LogicUnity.CrossRepo.MainBench.pcl_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
 LogicUnity.CrossRepo.MainBench.pcl_passes : LogicUnity.CrossRepo.MainBench.pcl.Passes
 'LogicUnity.CrossRepo.MainBench.pcl_passes' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LogicUnity.CrossRepo.MainMeasFrl.move_iff : ∀ {θ θ' : Cardinal.{u_1}} (r : θ.IsRegular) (h : Cardinal.aleph0 < θ)
+  (r' : θ'.IsRegular) (h' : Cardinal.aleph0 < θ') {I : Type u_2} {J : Type u_3} [inst : LinearOrder I]
+  [inst_1 : LinearOrder J]
+  (g : (LogicUnity.CrossRepo.MainMeasFin.times r h).Iter I → (LogicUnity.CrossRepo.MainMeasFin.times r' h').Iter J),
+  LogicUnity.CrossRepo.MainMeasFrl.Three r h r' h' g ↔ LogicUnity.CrossRepo.MainMeasFrl.Move r h r' h' g
+'LogicUnity.CrossRepo.MainMeasFrl.move_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 @LogicUnity.CrossRepo.MainMeasOt.Nor.iter : {X : Type u_2} →
   [inst : LinearOrder X] →
     {θ : Cardinal.{u_1}} →
@@ -530,6 +538,61 @@ LogicUnity.CrossRepo.MainCoitPart.undecidable : ∃ R,
                         (LogicUnity.CrossRepo.MainCoitPart.qp n) x →
                       (t n = true ↔ x (n + 2) = LogicUnity.CrossRepo.MainCoitPart.numI hE H I 0)
 'LogicUnity.CrossRepo.MainCoitPart.undecidable' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity.CrossRepo.MainBench.core_real : ∀ (D : LogicUnity.CrossRepo.MainMeasPat.Dat),
+  LogicUnity.CrossRepo.MainBench.Ax D →
+    LogicUnity.CrossRepo.MainMeasClos.typN (LogicUnity.CrossRepo.MainBench.nmL D) = D
+'LogicUnity.CrossRepo.MainBench.core_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity.CrossRepo.MainBench.core_least : ∀ (D : LogicUnity.CrossRepo.MainMeasPat.Dat),
+  LogicUnity.CrossRepo.MainBench.Ax D →
+    ∀ (w : List (LogicUnity.CrossRepo.MainMeasSum.Tm ℕ)),
+      LogicUnity.CrossRepo.MainMeasClos.typN w = D →
+        ∀ p < D.1,
+          LogicUnity.CrossRepo.MainMeasSum.cmp (LogicUnity.CrossRepo.MainMeasPat.nmA w p)
+              (LogicUnity.CrossRepo.MainMeasPat.nmA (LogicUnity.CrossRepo.MainBench.nmL D) p) =
+            false
+'LogicUnity.CrossRepo.MainBench.core_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity.CrossRepo.MainBench.every_order : ∀ (X Y : Type u_1) [inst : LinearOrder X] [inst_1 : LinearOrder Y],
+  (∀ (S : Set (LogicUnity.CrossRepo.MainMeasOt.Nor X)),
+      S.Finite ∧ LogicUnity.CrossRepo.MainMeasStr.ClN S ↔
+        ∃ D, LogicUnity.CrossRepo.MainBench.Ax D ∧ ∃ x, LogicUnity.CrossRepo.MainMeasStr.CopN D x ∧ Set.range x = S) ∧
+    (∀ (D E : LogicUnity.CrossRepo.MainMeasPat.Dat),
+        LogicUnity.CrossRepo.MainBench.Ax D →
+          LogicUnity.CrossRepo.MainBench.Ax E →
+            ∀ (x : Fin D.1 → LogicUnity.CrossRepo.MainMeasOt.Nor X)
+              (y : Fin E.1 → LogicUnity.CrossRepo.MainMeasOt.Nor X),
+              LogicUnity.CrossRepo.MainMeasStr.CopN D x →
+                LogicUnity.CrossRepo.MainMeasStr.CopN E y → Set.range x = Set.range y → D = E) ∧
+      (∀ (D : LogicUnity.CrossRepo.MainMeasPat.Dat),
+          LogicUnity.CrossRepo.MainBench.Ax D →
+            ((∃ x, LogicUnity.CrossRepo.MainMeasStr.CopN D x) ↔
+              ↑(LogicUnity.CrossRepo.MainBench.sdN D) ≤ ENat.card X)) ∧
+        ∀ (g : LogicUnity.CrossRepo.MainMeasOt.Nor X → LogicUnity.CrossRepo.MainMeasOt.Nor Y),
+          (∀ (D : LogicUnity.CrossRepo.MainMeasPat.Dat),
+              LogicUnity.CrossRepo.MainBench.Ax D →
+                ∀ (x : Fin D.1 → LogicUnity.CrossRepo.MainMeasOt.Nor X),
+                  LogicUnity.CrossRepo.MainMeasStr.CopN D x → LogicUnity.CrossRepo.MainMeasStr.CopN D (g ∘ x)) ↔
+            ∃ σ,
+              StrictMono σ ∧
+                ∀ (L : LogicUnity.CrossRepo.MainMeasOt.Nor X), g L = LogicUnity.CrossRepo.MainMeasStr.Nor.map σ L
+'LogicUnity.CrossRepo.MainBench.every_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity.CrossRepo.MainBench.good_order : (∀ (X : Type u_1) [inst : LinearOrder X],
+    (∀ (D : LogicUnity.CrossRepo.MainMeasPat.Dat),
+        LogicUnity.CrossRepo.MainBench.Ax D →
+          (∃ x, LogicUnity.CrossRepo.MainMeasStr.CopN D x) → ∃ c, LogicUnity.CrossRepo.MainMeasStr.LeaN D c) ↔
+      LogicUnity.CrossRepo.MainMeasStr.Good X) ∧
+  ∃ t,
+    Primrec t ∧
+      ∀ (X : Type u_1) [inst : LinearOrder X],
+        LogicUnity.CrossRepo.MainMeasStr.Good X →
+          ∀ (D E : LogicUnity.CrossRepo.MainMeasPat.Dat),
+            LogicUnity.CrossRepo.MainBench.Ax D →
+              LogicUnity.CrossRepo.MainBench.Ax E →
+                ∀ (c : Fin D.1 → LogicUnity.CrossRepo.MainMeasOt.Nor X)
+                  (d : Fin E.1 → LogicUnity.CrossRepo.MainMeasOt.Nor X),
+                  LogicUnity.CrossRepo.MainMeasStr.LeaN D c →
+                    LogicUnity.CrossRepo.MainMeasStr.LeaN E d →
+                      ∀ (i : Fin D.1) (j : Fin E.1), t ((D, ↑i), E, ↑j) = true ↔ c i ≤ d j
+'LogicUnity.CrossRepo.MainBench.good_order' depends on axioms: [propext, Classical.choice, Quot.sound]
 @LogicUnity.CrossRepo.MainMeasBoth.gen_least : ∀ {θ : Cardinal.{u_1}} (r : θ.IsRegular) (h : Cardinal.aleph0 < θ)
   {α : Ordinal.{u_2}} [Nonempty ↑(Set.Iio α)] {D : LogicUnity.CrossRepo.MainMeasMov.Data} {e : List ℕ},
   LogicUnity.CrossRepo.MainMeasBoth.Gaps D e →
@@ -554,3 +617,14 @@ LogicUnity.CrossRepo.MainCoitPart.undecidable : ∃ R,
                           (fun i => ⟨LogicUnity.CrossRepo.MainMeasBoth.pl e ↑i, ⋯⟩) a ≤
                         z a
 'LogicUnity.CrossRepo.MainMeasBoth.gen_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity.CrossRepo.PlainMeas.levels_agree : LogicUnity.CrossRepo.PlainMeas.LevelsAgree
+'LogicUnity.CrossRepo.PlainMeas.levels_agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity.CrossRepo.PlainMeas.one_measure_J : LogicUnity.CrossRepo.PlainMeas.OneMeasureJ
+'LogicUnity.CrossRepo.PlainMeas.one_measure_J' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity.CrossRepo.PlainMeas.condensation_J : LogicUnity.CrossRepo.PlainMeas.CondensationJ
+'LogicUnity.CrossRepo.PlainMeas.condensation_J' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LogicUnity.CrossRepo.PlainMeas.levels_differ : ∀ {d : Ordinal.{u_1}},
+  0 < d →
+    Ordinal.omega0 * d = d →
+      LogicUnity.CrossRepo.PlainMeas.J ∅ (d + Ordinal.omega0) ≠ LogicUnity.CrossRepo.PlainMeas.L ∅ (d + Ordinal.omega0)
+'LogicUnity.CrossRepo.PlainMeas.levels_differ' depends on axioms: [propext, Classical.choice, Quot.sound]

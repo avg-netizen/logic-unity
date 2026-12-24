@@ -12,6 +12,8 @@ import LogicUnity.CrossRepo.RoadCrossRootMainBenchOrder
 import LogicUnity.CrossRepo.RoadCrossRootMainBenchPclDef
 import LogicUnity.CrossRepo.RoadCrossRootMainBenchPrdConst
 import LogicUnity.CrossRepo.RoadCrossRootMainBenchPrdDef
+import LogicUnity.CrossRepo.RoadCrossRootMainBenchStrCore
+import LogicUnity.CrossRepo.RoadCrossRootMainBenchStrTab
 import LogicUnity.CrossRepo.RoadCrossRootMainCoitElemFail
 import LogicUnity.CrossRepo.RoadCrossRootMainCoitSamDiag
 import LogicUnity.CrossRepo.RoadCrossRootMainCoitSamUnif
@@ -25,6 +27,7 @@ import LogicUnity.CrossRepo.RoadCrossRootMainMeasCalcMove
 import LogicUnity.CrossRepo.RoadCrossRootMainMeasClosDef
 import LogicUnity.CrossRepo.RoadCrossRootMainMeasClosPat
 import LogicUnity.CrossRepo.RoadCrossRootMainMeasFinName
+import LogicUnity.CrossRepo.RoadCrossRootMainMeasFrlMaps
 import LogicUnity.CrossRepo.RoadCrossRootMainMeasMemUndec
 import LogicUnity.CrossRepo.RoadCrossRootMainMeasMovNat
 import LogicUnity.CrossRepo.RoadCrossRootMainMeasOtName
@@ -36,6 +39,10 @@ import LogicUnity.CrossRepo.RoadCrossRootMainMeasSumName
 import LogicUnity.CrossRepo.RoadCrossRootMainMeasSumOrder
 import LogicUnity.CrossRepo.RoadCrossRootMainPlainIterProof
 import LogicUnity.CrossRepo.RoadCrossRootMainPlainIterUnique
+import LogicUnity.CrossRepo.RoadCrossRootMainPlainJJump
+import LogicUnity.CrossRepo.RoadCrossRootMainPlainJLev
+import LogicUnity.CrossRepo.RoadCrossRootMainPlainJMeas
+import LogicUnity.CrossRepo.RoadCrossRootMainPlainJThm
 import LogicUnity.CrossRepo.RoadCrossRootMainPlainMeasBase
 import LogicUnity.CrossRepo.RoadCrossRootMainPlainMeasProof
 import LogicUnity.CrossRepo.RoadCrossRootMainPlainMoreProof
@@ -44,6 +51,8 @@ import LogicUnity.CrossRepo.RoadCrossRootMainPlainMoreProof
 
 #check @LogicUnity.CrossRepo.PlainMeas.all_levels
 #print axioms LogicUnity.CrossRepo.PlainMeas.all_levels
+#check @LogicUnity.CrossRepo.PlainMeas.measurable_iff
+#print axioms LogicUnity.CrossRepo.PlainMeas.measurable_iff
 #check @LogicUnity.CrossRepo.PlainMeas.normal_up
 #print axioms LogicUnity.CrossRepo.PlainMeas.normal_up
 #check @LogicUnity.CrossRepo.PlainMeas.one_measure_plus
@@ -188,6 +197,8 @@ import LogicUnity.CrossRepo.RoadCrossRootMainPlainMoreProof
 #print axioms LogicUnity.CrossRepo.MainBench.pcl_rep
 #check @LogicUnity.CrossRepo.MainBench.pcl_passes
 #print axioms LogicUnity.CrossRepo.MainBench.pcl_passes
+#check @LogicUnity.CrossRepo.MainMeasFrl.move_iff
+#print axioms LogicUnity.CrossRepo.MainMeasFrl.move_iff
 #check @LogicUnity.CrossRepo.MainMeasOt.Nor.iter
 #print axioms LogicUnity.CrossRepo.MainMeasOt.Nor.iter
 #check @LogicUnity.CrossRepo.MainMeasOt.wf_iff
@@ -210,5 +221,21 @@ import LogicUnity.CrossRepo.RoadCrossRootMainPlainMoreProof
 #print axioms LogicUnity.CrossRepo.MainMeasBoth.follows_iff
 #check @LogicUnity.CrossRepo.MainCoitPart.undecidable
 #print axioms LogicUnity.CrossRepo.MainCoitPart.undecidable
+#check @LogicUnity.CrossRepo.MainBench.core_real
+#print axioms LogicUnity.CrossRepo.MainBench.core_real
+#check @LogicUnity.CrossRepo.MainBench.core_least
+#print axioms LogicUnity.CrossRepo.MainBench.core_least
+#check @LogicUnity.CrossRepo.MainBench.every_order
+#print axioms LogicUnity.CrossRepo.MainBench.every_order
+#check @LogicUnity.CrossRepo.MainBench.good_order
+#print axioms LogicUnity.CrossRepo.MainBench.good_order
 #check @LogicUnity.CrossRepo.MainMeasBoth.gen_least
 #print axioms LogicUnity.CrossRepo.MainMeasBoth.gen_least
+#check @LogicUnity.CrossRepo.PlainMeas.levels_agree
+#print axioms LogicUnity.CrossRepo.PlainMeas.levels_agree
+#check @LogicUnity.CrossRepo.PlainMeas.one_measure_J
+#print axioms LogicUnity.CrossRepo.PlainMeas.one_measure_J
+#check @LogicUnity.CrossRepo.PlainMeas.condensation_J
+#print axioms LogicUnity.CrossRepo.PlainMeas.condensation_J
+#check @LogicUnity.CrossRepo.PlainMeas.levels_differ
+#print axioms LogicUnity.CrossRepo.PlainMeas.levels_differ

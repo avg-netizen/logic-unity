@@ -69,3 +69,11 @@ LogicUnity.CrossRepo.MainBench.pcl_free : ∀ (w : LogicUnity.CrossRepo.MainBenc
         ∀ (g : LogicUnity.CrossRepo.MainBench.pcl.Pt w → LogicUnity.CrossRepo.MainBench.pcl.Pt w),
           LogicUnity.CrossRepo.MainBench.pcl.Emb w w g → x ≠ g ∘ c
 'LogicUnity.CrossRepo.MainBench.pcl_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity.CrossRepo.MainBench.frl_passes : LogicUnity.CrossRepo.MainBench.frl.Passes
+'LogicUnity.CrossRepo.MainBench.frl_passes' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity.CrossRepo.MainBench.frl_seedless : ∀ (D : LogicUnity.CrossRepo.MainBench.FPat) (a : ℕ),
+  ∃ M,
+    ∀ (w : LogicUnity.CrossRepo.MainBench.Iterate),
+      LogicUnity.CrossRepo.MainMeasPrd.ptx ⋯ ⋯ (LogicUnity.CrossRepo.MainMeasFrl.nmF w.I (↑D) a) =
+        LogicUnity.CrossRepo.MainMeasPrd.ptx ⋯ ⋯ (LogicUnity.CrossRepo.MainBench.cx M w.I)
+'LogicUnity.CrossRepo.MainBench.frl_seedless' depends on axioms: [propext, Classical.choice, Quot.sound]

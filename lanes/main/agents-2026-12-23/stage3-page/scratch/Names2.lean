@@ -1,3 +1,4 @@
+import LogicUnity.CrossRepo.RoadCrossRootMainBenchFrlDef
 import LogicUnity.CrossRepo.RoadCrossRootMainBenchPclSub
 import LogicUnity.CrossRepo.RoadCrossRootMainCoitGameIdeal
 import LogicUnity.CrossRepo.RoadCrossRootMainCoitWeak
@@ -12,3 +13,7 @@ import LogicUnity.CrossRepo.RoadCrossRootMainCoitWeak
 #print axioms LogicUnity.CrossRepo.MainBench.pcl_rigid
 #check @LogicUnity.CrossRepo.MainBench.pcl_free
 #print axioms LogicUnity.CrossRepo.MainBench.pcl_free
+#check @LogicUnity.CrossRepo.MainBench.frl_passes
+#print axioms LogicUnity.CrossRepo.MainBench.frl_passes
+#check @LogicUnity.CrossRepo.MainBench.frl_seedless
+#print axioms LogicUnity.CrossRepo.MainBench.frl_seedless

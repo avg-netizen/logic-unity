@@ -17,10 +17,11 @@ State of 23 December 2026, written for people who work on it. In words: `EXPOSIT
 ## Levels L_δ[V] (`CoitLev*`, `CoitInn*`, `CoitStep*`, `CoitDir*`, `CoitCond*`, `CoitAgree*`)
 
 - The main theorems from plain definitions: `PlainMeas` (9 statements), `PlainMore` (10), proofs in `PlainMeasProof`, `PlainMoreProof`. The clauses of `IsIteration` determine the iterate for well-orders only; for a dense order without first element they also allow the constant system. For all linear orders use `IsIterateAt` (`PlainIter`): `iterates_exist_all`, `iterates_unique_all`.
+- J-levels after Schindler and Zeman, indexed by limit ordinals (definitions in `PlainJ`): `levels_agree` (J_δ[V] = L_δ[V] if ω·δ = δ; not known to be exact), `levels_differ` (at d + ω for V = ∅, ω·d = d > 0), `one_measure_J`, `condensation_J`. Measurable cardinals from mathlib's ultrafilters: `measurable_iff`; at ω `omega_differs` (*not audited*).
 - Stages of an iteration are levels (`stage`), the maps between them (`pi_fix`, `pi_kap`, `pred_iff`), iterating a stage (`stage_add`), agreement at a club of stages (`agree_club`), the measure of a stage is in no later stage (`pred_notin`).
 - Łoś's theorem for all formulas iff witnesses can be chosen by functions of the level (`los_all_iff`); for a cardinal δ > κ iff no cofinal function κ → δ is definable over the level (`card_unif_iff`); failure for some δ (`exists_bad`).
 - Closed δ that are not ample: `not_ample`, `same_sets_iff`, `exists_flip`.
-- Small levels: `small_level_exists`, `condensation_move`, `ptw_unique`; exact form `small_level_exact`, `no_extension`, `ptw_kap_unique` (*not audited*).
+- Small levels: `small_level_exists`, `condensation_move`, `ptw_unique`; exact form `small_level_exact`, `no_extension` (V normal at d is a hypothesis), `ptw_kap_unique`; `truth_mem`, `truth_not`. Disagreement: `Sam.levels_disagree`, `Sam.not_initial`, `Sam.levels_two`, `Sam.no_unif_level`.
 - Levels from games and ideals: `exists_level_card`, `level_iff`, `answers_iff_measure`, `exists_level_ideal`, `measure_of_dense`.
 
 ## Calculi (`MeasCalc*`, `MeasSum*`, `MeasPat*`, `MeasExp*`, `MeasNf*`, `MeasFin*`, `MeasLab*`, `MeasClos*`, `MeasClax*`, `MeasPrd*`, `MeasOt*`, `Bench*`)
@@ -29,14 +30,16 @@ State of 23 December 2026, written for people who work on it. In words: `EXPOSIT
 - Which relations are needed: `each_needed`, `sums_needed`, `tim_needed`, `next_needed`, `four_iff`, `prd_need`; which restrictions: `open_next`, `omega_needed`.
 - Refinement of patterns: `names_forgotten`, `not_exhausted`, `front_iff`, `minimal_least`.
 - Programs without search for decomposed patterns: `direct_iff`, `nform_iff`, `finite_bound` (*not audited*).
+- Closed sets with products: `pcl_rep`, `pcl_passes`, `pcl_rigid`, `pcl_free`. With "x = ω" in place of "closed letter" (`Frl*`): `frl_rep`, `frl_passes`, `move_iff`, `frl_shift_fails`, `frl_seedless`, `frl_occurs`, `frl_not_rigid`; without a sign for ω `fro_not_least`, `fro_front` (*not audited*).
 - Order of the names: `Nor.iter`, `type_nor`, `principle_iff`, `one_iff`.
+- Closed sets over N(X) alone (`MeasStr*`, `BenchStr*`): `every_order`, `good_order`, `well_order`, `good_not_wf`, `int_not_good`, `no_least`; finite cores `core_real`, `core_least`, `core_mono`, `core_ren`, `core_rec`; constructions for the reversals `pig`, `blk_wf`, `rng_read`, `least_first`. The strength over RCA₀ is by hand (`closed-strength`, second reading in `stage3-page-2`).
 - Moving maps: `one_mover`, `not_along_nat`, `minCopies_iff`, `fill`; with sums, closed patterns only: `gen_least`, `gen_in` (*not audited*).
 - Inside M_I: order, sums and points on the image of κ (`sum_low`, `sum_agree`, `sum_agree_self`, `sum_recover`, `sum_named_agree`); order with limits and points (`coloured_points`, *not audited*). All good index orders agree with each other; a bad one does not agree with itself.
 - Membership: `undecidable`, `no_compare`, `free_iff`, `no_least`, `one_set`.
 
 ## Open
 
-- Two-sided strength, use in a proof, several measures.
+- Strength of the calculi other than `clos`, and formal proofs in RCA₀ for `clos`; use in a proof; several measures.
 - Levels below κ⁺ with the same κ can disagree (`Sam.levels_disagree`, `Sam.not_initial`, with the assumption that every subset of κ × κ is in some L_a[U]; without it by hand). Open: whether κ determines the levels with definable elements without `Unif` (`Unif` can fail, `Sam.no_unif_level`); elementary maps for cardinals δ with cof δ = cof κ; an example not taken from a normal measure on all subsets.
 - Occurrence and minimal copies for patterns with sums and moving maps; one theorem for calculi with functions of L_δ[V] (`lanes/main/BLOCKED-OPUS56.md`, entries 21 and 22; open to others).
 - Carlson's closure `Ca`: a list of axioms. Products: axioms for the closed patterns (`pcl`) in terms of the facts alone; so far the class is given by a program that reads names (`closed-products`).

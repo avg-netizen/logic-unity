@@ -19,12 +19,13 @@ for f in fs:
         m=re.match(r'(?:noncomputable )?(namespace|section|end)\b\s*(\S*)',l)
         if m:
             if m[1]=='end':
-                if ns: ns.pop()
+                t=ns.pop() if ns else ''
+                if m[2] and t.endswith('.'+m[2]): ns.append(t[:-len(m[2])-1])  # `end Jh` inside `namespace PlainMeas.Jh`
             else: ns.append(m[2] if m[1]=='namespace' else '')
         m=re.match(r'(?:@\[[^\]]*\] ?)?(?:noncomputable )?(?:theorem|lemma|def|structure|abbrev|inductive|instance) ([^\s:({\[]+)',l)
         if m: q='.'.join([x for x in ns if x]+[m[1]]);idx.setdefault(q.split('.')[-1],set()).add((q,m0))
-# two files, since `CoitWeak` and `CoitCtbCol` both declare `MainCoitPart.exists_level` and cannot be imported together; `BenchMove` and `BenchPclSub` both declare `MainBench.om`
-SEP={'RoadCrossRootMainCoitWeak','RoadCrossRootMainCoitGameIdeal','RoadCrossRootMainBenchPclSub'}
+# two files, since `CoitWeak` and `CoitCtbCol` both declare `MainCoitPart.exists_level` and cannot be imported together; `BenchMove` and `BenchPclSub` both declare `MainBench.om`, and `BenchFrlDef` imports the second
+SEP={'RoadCrossRootMainCoitWeak','RoadCrossRootMainCoitGameIdeal','RoadCrossRootMainBenchPclSub','RoadCrossRootMainBenchFrlDef'}
 got=[];bad=0
 for n,st in star.items():
     c=sorted(x for x in idx.get(n.split('.')[-1],()) if x[0].endswith('.'+PICK.get(n,n)) and (x[1]=='Extra')==st)
