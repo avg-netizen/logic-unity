@@ -7,7 +7,7 @@ The user: "please pause after each subagent completes five rounds." A round is o
 | A | plain-measure-2, done 19:46 | combined audit, part 1: the calculi, done 19:56 | page for readers, stage 3, done 20:01 | J-levels, done 20:33 | the page, and second reader for closed-strength, done 21:29; **five rounds, paused** |
 | B | closed-axioms, done 19:52 | shift-elementary, done 20:08 | closed-strength, done 20:33 | second reader for J-levels, plain iteration, index maps, done 21:28 | kernel recheck of the evening's modules (running) |
 | C | small-levels-2, done 19:53 | small-levels-3, done 20:12 | disagree-plain (running) | | |
-| D | closed-products, done 20:00 | free-letters, done 20:52 | seen-seeds (running) | | |
+| D | closed-products, done 20:00 | free-letters, done 20:52 | seen-seeds, done 21:38 | ordinal-systems (running) | |
 | E | additions to PROOF.md and the third reader's check of them, done 19:47 | combined audit, part 2, done 19:58 | Track A page corrected; iteration along all orders, done 20:09 | index-maps, done 20:22 | combined audit, part 3, done 20:33; **five rounds, paused** |
 
 To be placed in these rounds: the combined audit of everything marked "not audited", the kernel recheck of the new modules (round seven).
