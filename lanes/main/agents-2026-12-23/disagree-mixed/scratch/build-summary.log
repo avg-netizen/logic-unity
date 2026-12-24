@@ -1,0 +1,37 @@
+11:Build completed successfully (953 jobs).
+12:EXIT 0 ; PEAK anonymous memory of a descendant: 77728 kB
+3453:Build completed successfully (3781 jobs).
+3454:EXIT 0 ; PEAK anonymous memory of a descendant: 286904 kB
+3454:EXIT 0 ; PEAK anonymous memory of a descendant: 302076 kB
+3458:Build completed successfully (3781 jobs).
+3459:Build completed successfully (3783 jobs).
+3459:Build completed successfully (3785 jobs).
+3459:EXIT 0 ; PEAK anonymous memory of a descendant: 289696 kB
+3460:EXIT 0 ; PEAK anonymous memory of a descendant: 3024516 kB
+3460:EXIT 0 ; PEAK anonymous memory of a descendant: 304964 kB
+3465:Build completed successfully (3786 jobs).
+3466:EXIT 0 ; PEAK anonymous memory of a descendant: 340484 kB
+3482:Build completed successfully (3810 jobs).
+3483:EXIT 0 ; PEAK anonymous memory of a descendant: 230144 kB
+⚠ [3781/3781] Built LogicUnity.CrossRepo.RoadCrossRootMainCoitMixLim (2.3s)
+✔ [3781/3781] Built LogicUnity.CrossRepo.RoadCrossRootMainCoitMixRel (2.4s)
+✔ [3781/3781] Built LogicUnity.CrossRepo.RoadCrossRootMainCoitMixUp (2.4s)
+✔ [3783/3783] Built LogicUnity.CrossRepo.RoadCrossRootMainCoitMixLev (2.5s)
+✔ [3785/3785] Built LogicUnity.CrossRepo.RoadCrossRootMainCoitMixTwo (28s)
+⚠ [3786/3786] Built LogicUnity.CrossRepo.RoadCrossRootMainCoitMixKap (2.8s)
+✔ [3810/3810] Built LogicUnity.CrossRepo.RoadCrossRootMainPlainMixProof (1.0s)
+✔ [953/953] Built LogicUnity.CrossRepo.RoadCrossRootMainPlainMix (998ms)
+Build completed successfully (3781 jobs).
+Build completed successfully (3783 jobs).
+Build completed successfully (3785 jobs).
+Build completed successfully (3786 jobs).
+Build completed successfully (3810 jobs).
+Build completed successfully (953 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 230144 kB
+EXIT 0 ; PEAK anonymous memory of a descendant: 286904 kB
+EXIT 0 ; PEAK anonymous memory of a descendant: 289696 kB
+EXIT 0 ; PEAK anonymous memory of a descendant: 302076 kB
+EXIT 0 ; PEAK anonymous memory of a descendant: 3024516 kB
+EXIT 0 ; PEAK anonymous memory of a descendant: 304964 kB
+EXIT 0 ; PEAK anonymous memory of a descendant: 340484 kB
+EXIT 0 ; PEAK anonymous memory of a descendant: 77728 kB
