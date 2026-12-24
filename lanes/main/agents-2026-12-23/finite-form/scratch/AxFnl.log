@@ -1,0 +1,41 @@
+@slow : ∀ {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [inst : LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {G : 𝔐.N → 𝔐.N}
+  {k : 𝔐.N},
+  (LogicUnity.CrossRepo.WeakBase.Fn fun v => G (v 0)) →
+    (∀ (i : 𝔐.N), LogicUnity.CrossRepo.WeakBase.NF (G i)) →
+      (∀ (i : 𝔐.N), LogicUnity.CrossRepo.WeakBase.nLt (G (i + 1)) (G i)) →
+        (∀ (i : 𝔐.N), LogicUnity.CrossRepo.WeakBase.Fnf.lw (G i) ≤ hh k i) →
+          ∃ K B,
+            (LogicUnity.CrossRepo.WeakBase.Fn fun v => B (v 0)) ∧
+              (∀ (t : 𝔐.N), LogicUnity.CrossRepo.WeakBase.NF (B t)) ∧
+                (∀ (t : 𝔐.N), LogicUnity.CrossRepo.WeakBase.nLt (B (t + 1)) (B t)) ∧
+                  ∀ (t : 𝔐.N), LogicUnity.CrossRepo.WeakBase.Fnf.lw (B t) ≤ K + t
+@pat_of_flm : ∀ {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [inst : LogicUnity.CrossRepo.WeakBase.RCA0 𝔐],
+  Flm 𝔐 → ¬∃ d, LogicUnity.CrossRepo.WeakBase.Gtz.Der d ∧ LogicUnity.CrossRepo.WeakBase.Gtz.need d = 0
+def LogicUnity.CrossRepo.WeakBase.Fnl.Flm.{u} : (𝔐 : LogicUnity.CrossRepo.WeakBase.Model) →
+  [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] → Prop :=
+fun 𝔐 [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] =>
+  ∀ (k : 𝔐.N),
+    ∃ n,
+      ∀ (s : 𝔐.N),
+        (∀ i < n,
+            LogicUnity.CrossRepo.WeakBase.Ls (LogicUnity.CrossRepo.WeakBase.ent s i) ∧
+              LogicUnity.CrossRepo.WeakBase.Rcg (LogicUnity.CrossRepo.WeakBase.ent s i) ∧
+                LogicUnity.CrossRepo.WeakBase.leng (LogicUnity.CrossRepo.WeakBase.ent s i) ≤ k + i) →
+          ∃ i j,
+            i < j ∧
+              j < n ∧
+                LogicUnity.CrossRepo.WeakBase.Cov (LogicUnity.CrossRepo.WeakBase.ent s i)
+                  (LogicUnity.CrossRepo.WeakBase.ent s j)
+'LogicUnity.CrossRepo.WeakBase.Fnl.slow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Fnl.pat_of_flm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Fnl.flm_of_ffm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Fnl.ar_flm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Fnl.tru_flmArSent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Fnl.flmAr_patAr_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Fnl.flmAr_paAr_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Fnl.ffmAr_flmAr_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Fnl.ar_impFl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Fnl.flmArSent_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Fnl.flm_tapes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Fnl.ex_cov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Fnl.ex_two' depends on axioms: [propext, Classical.choice, Quot.sound]
