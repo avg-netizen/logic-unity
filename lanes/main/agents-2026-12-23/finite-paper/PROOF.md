@@ -28,7 +28,7 @@ We do not distinguish an object from its code. **The size of an object is its co
 
 **1.3 Lemma (recursion on a size).** Let h, S and |·| be p.r., S(x) the code of a finite set, and |y| < |x| for all y ∈ S(x). Then there is exactly one function F with F(x) = h(x, F↾S(x)) for all x, and it is p.r. (F↾S(x) is a finite function, given to h by its code.)
 *Proof.* Fix x. Let D₀ = {x} and D_{j+1} = ⋃{S(y) : y ∈ D_j}: a primitive recursion whose values are codes of finite sets. By induction on j all y ∈ D_j have |y| + j ≤ |x|, so D_{|x|+1} = ∅. Put N = |x|+1 and define tables t₀ = ∅, and for j < N let t_{j+1} be the function on D_{N−j−1} with t_{j+1}(y) = h(y, t_j↾S(y)); this makes sense, since S(y) ⊆ D_{N−j}, the domain of t_j. Let F(x) = t_N(x). This is p.r.
-Two tables, for starting points x and x′, agree wherever both are defined: strong induction on |y|, the formula "for all levels of the two constructions, both tables agree at y if they are defined there" is a test with parameters x, x′. So for y ∈ S(x) the table t_{N−1} of x has the value F(y), and F(x) = h(x, F↾S(x)). Two functions with this equation agree at x by strong induction on |x|. ∎
+Two tables, for starting points x and x′, agree wherever both are defined: strong induction on the size z, for the formula "for all y with |y| = z that occur in the two constructions, and for all levels, both tables agree at y if they are defined there"; it is a test with parameters x, x′, because only finitely many y and levels occur. So for y ∈ S(x) the table t_{N−1} of x has the value F(y), and F(x) = h(x, F↾S(x)). Two functions with this equation agree at x by strong induction on |x|. ∎
 The values of F may be as large as they like. The set S(x) must be computed from x alone; it may contain more arguments than h uses.
 
 **1.4 KT(Σ).** Σ has the constants a₀, a₁, a₂, a₃ and the ternary symbols b₀, b₁, b₂, b₃. *Trees* are the closed terms of Σ. s ⊴ t is the test
@@ -164,11 +164,13 @@ All functions of sections 2 to 5 are p.r., and so are their graphs as tests. The
 
 | Function | Arguments | Size | Calls |
 |---|---|---|---|
+| "x is an object of a given kind"; "a is in normal form"; "x is sorted" | the object | its code | its parts; the first two terms are compared by the order of notations or by cmp, which do not need these tests |
 | order of notations | (a,b) | a+b | (e,f), (r,s) |
 | a+b | a, for fixed b | a | r |
 | cmp on expressions and sums, together | a pair (u,v) of the same kind | u+v | moves: (y,y′), (y,v), (y′,u) for each part y of u and y′ of v (p, q, the atom of the first term of c), and (c,c′); sums: (atom, atom) of the first terms, (rest, rest) |
 | x ⊕ y | x, for fixed y | x | rest of x |
-| live, cnf, sel, items, sum_E, A_X, base letters | the script | its code | its parts |
+| live, cnf, sel, items, sum_E, base letters | the script | its code | its parts |
+| A_X(s) | (X,s) | s | (X, parts of s); for s = s′^t also ([],t) |
 | process | see 6.1 | | |
 | app x t (12.8) | as process, see 6.1 | | |
 | read d w | (d,w) | w | (d+1, rest of w) |
@@ -186,7 +188,7 @@ All functions of sections 2 to 5 are p.r., and so are their graphs as tests. The
 | D(m,k,P) | (m,k,P) | m | see 6.2 |
 | St(xs,V) | (xs,V) | V | see 6.3 |
 | lv, ord, Ex, Am, Src, val_n(x) (section 10) | the tree x, or (n,x) | x | parts; for b₃ the pair (n+1,x₃) |
-| legal; sk (12.6) | the source; the script | its code | its parts |
+| legal; sk, f·k (12.6) | the source; the script; the skeleton | its code | its parts |
 | printable at i, reduced (section 12) | (i,u), or u | u | parts, with the new stage j |
 
 **6.1 process.** The clause for s;t uses a value of the function as an argument, so 1.3 does not apply as it stands. Let items(nil) = [], items(say p) = [say p], items(s;t) = items(s) ++ items(t), items(s^a) = items(s) if a is dead and [s^a] if a is live. For x and an item u let step_i(x,u) be the clause of process for u; here u is some say p, or s^a with a live, and these clauses do not call process. *Define* process i x t as the result of applying step_i(·,u) to x for the items u of t, from left to right. This is a primitive recursion on the list. The clauses hold: for s;t because the items of s come first, then those of t; for a dead a because the items are those of s.
@@ -204,6 +206,7 @@ Inductions on the notation a, for all other notations, unless something else is 
 **7.1** The order is linear, and only equal notations are ≡. *Antisymmetry and transitivity:* induction on the sum of the codes; the first difference decides. ≡ means equal in all parts.
 
 **7.2** (a+b)+c = a+(b+c); 0+a = a = a+0; normal forms are closed under + and ⊙.
+ *Normal form:* for x in normal form so is ins(e,n,x), by its three cases (in the third the leading exponent of x is below e); so a+b is, by induction on a; and ω^{e+f} is.
  From the definition, by the cases for the leading exponent of x: ins(e,n,ins(f,m,x)) = ins(f,m,x) for e < f; ins(e,n,ins(e,m,x)) = ins(e,n+m,x). *Then* ins(e,n,x)+c = ins(e,n,x+c): for x = 0 this is the clause of +. For x = ω^g·m + r: if e < g, both sides are ins(g,m,r+c), by the first identity; if e = g, both are ins(e,n+m,r+c), by the second; if e > g, it is the clause of +. Associativity by induction on a: ((ω^e·n + r)+b)+c = ins(e,n,r+b)+c = ins(e,n,(r+b)+c). And a+0 = ins(e,n,r+0) = ins(e,n,r) = a, since r has a smaller leading exponent.
 
 **7.3** b ≤ a+b; a ≤ a+b; a < a+b if b ≠ 0; b ≤ c ⇒ a+b ≤ a+c; a ≤ b ⇒ a+c ≤ b+c.
@@ -221,7 +224,7 @@ Inductions on the notation a, for all other notations, unless something else is 
 
 **8.1** cmp(u,v) = −cmp(v,u). *Induction* on u+v, for expressions, terms and sums; the clauses are mirror images. So cmp(u,u) = ≡, and not u < v is the same as v ≤ u.
 
-**8.2** For a move u: s₁(u;x) ≠ > ⇒ s₂(u;x) = s₁(u;x) ⇒ s₃(u;x) ≠ >. And s₁ = < ⇒ s₂ = < ⇒ s₃ = <. *Proof.* If s₁ ≠ >, then p < x and s₁ = s₂. If s₂ ≠ >, then q < x and s₃ = s₂, or q ≡ x and c = [], and then s₃ = <. If s₂ = <, then q < x (for q ≡ x the value is ≡ or >), and s₃ = s₂.
+**8.2** For a move u: if s₁(u;x) ≠ >, then s₂(u;x) = s₁(u;x); if s₂(u;x) ≠ >, then s₃(u;x) ≠ >. And if s₁ = <, then s₂ = <; if s₂ = <, then s₃ = <. *Proof.* If s₁ ≠ >, then p < x and s₁ = s₂. If s₂ ≠ >, then q < x and s₃ = s₂, or q ≡ x and c = [], and then s₃ = <. If s₂ = <, then q < x (for q ≡ x the value is ≡ or >), and s₃ = s₂.
  The *parts* of a move ⟨n;p,q;c⟩ are p, q and a, if c has the first term (a,e) with an atom a. From the definition:
  (i) s₁(v;y) = < means: every part of v is < y.
  (ii) s₁(v;y) ≠ > means, for v = ⟨n′;p′,q′;c′⟩: p′ < y; and q′ < y, or q′ ≡ y and c′ = []; and in the case q′ < y, if c′ has a first atom a′: a′ < y, or a′ ≡ y and c′ = [(a′,0)]. In particular each part of v is ≤ y.
@@ -251,7 +254,7 @@ Inductions on the notation a, for all other notations, unless something else is 
  1. *key(v) < key(u).* Then cmp(u,v) = −s_i(v;u) for some i. Since u ≤ v, s_i(v;u) ≠ <, so s₁(v;u) ≠ < by 8.2, and by (i) there is a part y of v with u ≤ y. By 8.3 for (v,w), s₁(v;w) ≠ >, so y ≤ w by (ii). The hypothesis for u, y, w gives u ≤ w.
  2. *key(w) < key(v).* In the same way there is a part y of w with v ≤ y. The hypothesis for u, v, y gives u ≤ y. So s₁(w;u) ≠ < by (i), and by 8.3 not w < u.
  3. *Neither.* So n ≤ n′ ≤ n″. First, s₁(u;w) ≠ >: s₁(u;v) ≠ > by 8.3, so (ii) holds for u and v; with v ≤ w and the hypothesis (in the strict forms, for a part of u, v, w), (ii) holds for u and w: p < v ≤ w gives p < w. If q ≡ v and c = [], then q ≤ w, and s₂(u;w) is < or ≡. If q < v, then q < w; and a < v gives a < w, while a ≡ v and c = [(a,0)] give a ≤ w.
-  If n < n″: cmp(u,w) = s₁(u;w). If n = n″, all three stages are equal, and p ≤ p′ ≤ p″, so p ≤ p″. If p < p″: cmp(u,w) = s₂(u;w) ≠ > by 8.2. If p ≡ p″: then p ≡ p′ ≡ p″, and q ≤ q′ ≤ q″, so q ≤ q″. If q < q″: s₃(u;w) ≠ >. If q ≡ q″, all three are ≡, so c ≤ c′ ≤ c″, and c ≤ c″ by the hypothesis for sums.
+  If n < n″: cmp(u,w) = s₁(u;w). If n = n″, all three stages are equal, and p ≤ p′ ≤ p″, so p ≤ p″. If p < p″: cmp(u,w) = s₂(u;w) ≠ > by 8.2. If p ≡ p″: then p′ ≤ p″ ≤ p, so p ≡ p′ ≡ p″ (the hypothesis for p′, p″, p), and q ≤ q′ ≤ q″, so q ≤ q″. If q < q″: s₃(u;w) ≠ >. If q ≡ q″, all three are ≡ in the same way, so c ≤ c′ ≤ c″, and c ≤ c″ by the hypothesis for sums.
  *Sums.* If one is [], clear. Else the first terms are compared first: transitivity for them comes from the hypothesis for the atoms and from 7.1; if all first terms are ≡, use the hypothesis for the rests; if one of the two comparisons of first terms is strict, so is the third, by the strict forms. ∎
 
 So ≤ is a total preorder on expressions, on terms and on sums, and in all comparisons an object may be replaced by one that is ≡ to it.
@@ -263,13 +266,13 @@ So ≤ is a total preorder on expressions, on terms and on sums, and in all comp
 x, y, z are sums, t is the first term of y. Inductions are on x, for all other sums.
 
 **9.1** x = h::x′ sorted ⇒ x′ < x. If x′ = [], clear. Else its first term h′ is ≤ h; if h′ < h, clear; if h′ ≡ h, the hypothesis says that the rest of x′ is < x′.
-**9.2** x, y sorted ⇒ x⊕y and x⊙f are sorted. Hence sum_E(s) is sorted (induction on the script).
+**9.2** x, y sorted ⇒ x⊕y and x⊙f are sorted. (If not h < t, the first term of x′⊕y is that of x′ or t, and h is below neither.) Hence sum_E(s) is sorted (induction on the script).
 **9.3** x ≤ x⊕y. If x = [], or h < t for the first term h of x, then x ≤ y = x⊕y. Else the first terms are equal; the hypothesis for the rest.
 **9.4** y sorted ⇒ y ≤ x⊕y. First term h of x. If h < t, or x = []: equal. If h > t: clear. If h ≡ t: the rest y′ of y satisfies y′ < y ≤ x′⊕y, by 9.1 and the hypothesis.
 **9.5** x ≤ x′, y ≤ y′, y sorted ⇒ x⊕y ≤ x′⊕y′.
  *First x⊕y ≤ x′⊕y,* for y ≠ [], induction on x for all x′. x = []: 9.4. Else the first terms are h ≤ h′. If h < t: x⊕y = y ≤ x′⊕y by 9.4. If not h < t, then not h′ < t; h < h′ is clear, and for h ≡ h′ use the hypothesis for the rests.
- *Then x′⊕y ≤ x′⊕y′.* If y = []: 9.3. Else y′ ≠ [], with first terms t ≤ t′. Induction on x′, first term h: h < t: then h < t′, and the claim is y ≤ y′. Not h < t, but h < t′: the left side begins with h, the right side with t′. Not h < t′: the hypothesis for the rest.
-**9.6** (x⊕y)⊕z = x⊕(y⊕z), for all sums; (x⊙e)⊙f = x⊙(e+f). *First:* let y, z ≠ [] with first terms t, t₁. Induction on x, first term h (x = [] is clear). The first term of y⊕z is t if not t < t₁, and t₁ if t < t₁ (then y⊕z = z); so it is the larger of the two. If h < t: both sides are y⊕z. If not h < t, but h < t₁: then t < t₁, y⊕z = z, and both sides are z. Else both sides begin with h; the hypothesis. *Second:* 7.2.
+ *Then x′⊕y ≤ x′⊕y′.* If y = []: 9.3. Else y′ ≠ [], with first terms t ≤ t′. Induction on x′. x′ = []: the claim is y ≤ y′. Else let h be the first term of x′. h < t: then h < t′, and the claim is y ≤ y′. Not h < t, but h < t′: the left side begins with h, the right side with t′. Not h < t′: the hypothesis for the rest.
+**9.6** (x⊕y)⊕z = x⊕(y⊕z), for all sums; (x⊙e)⊙f = x⊙(e+f). *First:* for y = [] or z = [] both sides are the same by definition. Let y, z ≠ [] with first terms t, t₁. Induction on x, first term h (x = [] is clear). The first term of y⊕z is t if not t < t₁, and t₁ if t < t₁ (then y⊕z = z); so it is the larger of the two. If h < t: both sides are y⊕z. If not h < t, but h < t₁: then t < t₁, y⊕z = z, and both sides are z. Else both sides begin with h; the hypothesis. *Second:* 7.2.
 **9.7** x ≤ x⊙f; x ≤ y and f ≤ g ⇒ x⊙f ≤ y⊙g. For x ≠ [] let (o,e), (o′,e′) be the first terms of x and y; then o ≤ o′. If o < o′, clear. Let o ≡ o′, so e ≤ e′. If f = g = 0: clear. If f = 0 < g: e < e′+g by 7.3, so x < y⊙g. If f ≠ 0: then g ≠ 0 and e+f ≤ e′+g. The first claim is x⊙0 ≤ x⊙f.
 **9.8** sum_E(s) ≠ [] iff s is live. If |E| = |E′| and E[i] ≤ E′[i] for all i, then sum_E(s) ≤ sum_{E′}(s). (Only the first statement is used below.) Induction on the script; 9.5, 9.7.
 **9.9 (pure sums)** Let PB(x,a) mean: x = [] iff a = 0; and if x ≠ [], its first term is (none,e) with ω^e ≤ a.
@@ -315,7 +318,7 @@ Of canon, print and the parser only this was used: they are p.r. functions.
 
 **12.1** tidy(e) ≡ e, for expressions and sums. *Induction on e.* For a sum: the first atom, and the rest. For a move: the hypothesis and 8.6 in both directions give w ≡ e for the w of 4.1; and tidy(e) is w or something that is ≡ w.
 
-**12.2** An expression is *reduced* if no part ⟨n;p,q;c⟩ =: w of it (itself included) satisfies w ≡ q or w ≡ hd(c); a sum is reduced if its atoms are. **tidy(e) is reduced.** Induction on e: tidy(e) is tidy q, or an atom of tidy c (or the seed), or w itself; and w is taken only if neither w ≡ tidy q nor w ≡ hd(tidy c).
+**12.2** *Reduced* is defined by recursion: the seed is reduced; a move w = ⟨n;p,q;c⟩ is reduced if p, q and c are, and neither w ≡ q nor w ≡ hd(c); a sum is reduced if all its atoms are (not only the first, which alone is a "part" in the sense of 8.2). **tidy(e) is reduced.** Induction on e: tidy(e) is tidy q, or an atom of tidy c (or the seed), or w itself; and w is taken only if neither w ≡ tidy q nor w ≡ hd(tidy c).
 
 **12.3** **u, v reduced and u ≡ v ⇒ u = v,** for expressions and sums. *Induction on u, for all v.* Expressions: the seed is ≡ only to the seed. Let u = ⟨n;p,q;c⟩, v = ⟨n′;p′,q′;c′⟩. If a scan s_i(u;v) is ≡, then q ≡ v or hd(c) ≡ v, by 2.3; with u ≡ v this gives q ≡ u or hd(c) ≡ u, against "reduced". In the same way no scan s_i(v;u) is ≡. So cmp(u,v) = ≡ was given by the last clause: n = n′, p ≡ p′, q ≡ q′, c ≡ c′; the hypothesis. Sums: both are [], or the first terms are ≡, and so are the rests. ≡ of the first terms: both have no atom, or both have one, and these are ≡, so equal; the exponents are ≡, so equal by 7.1.
 
