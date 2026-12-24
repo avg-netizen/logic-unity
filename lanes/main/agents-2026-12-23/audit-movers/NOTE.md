@@ -17,7 +17,7 @@
 - The copied modules of closed-delta (`Los, Iter, Theta, Step, Stage, Seed, Maps, Tail, Diag`): statements read, proofs not. In the other modules of both lanes I read the definitions and statements, and the proofs only in part; there I rely on Lean.
 - The definitions below them (`NormalAt`, `IterOf`, `IsIter`, `Lev`) were checked by earlier audits; I read `NormalAt`, `IterOf`, `IsIter`, `levS`, `levZ`, `clubZ` again.
 - Whether the closure or the calculus is known from the literature. Whether a well-founded iterate can fail to be a level when ω·δ ≠ δ.
-- The text on low-delta that came into row ONE MEASURE meanwhile.
+- The lane mover-maps (`mmp`), which landed while I was reading; I read only the first half of its note. The text on low-delta that came into row ONE MEASURE meanwhile.
 
 ## 3. A: mover-rep
 
@@ -62,14 +62,14 @@ So by these conditions alone `mrp` cannot be told from the trail, one of the kno
 | closure justified on its own | **judgement.** For: no arithmetic in it, robust (`stop_self`), finite hulls. Against: `ClF` is as natural and gives other closed sets |
 | fixed beforehand | **cannot be seen**: closure and patterns are in one commit; the note says so itself |
 | the calculus represents all finite closed diagrams, with the intended copies | met (`mrp_rep`) |
-| a theorem on what restriction to finite observations preserves | met: `moves_pattern`, `min_parts` (existence, no program). Not kept: the closed set around a given copy (`hull_large`) |
+| a theorem on what restriction to finite observations preserves | met: `moves_pattern`, `min_parts` (existence). Not kept: the closed set around a given copy (`hull_large`) |
 | embeddings justified on their own | met with `scales_char`; **judgement** whether so narrow a class is wanted (along ω only translations) |
 | more than lying in a larger copy | met: a representation of the closed sets is proved, not only `Lies` |
-| comparison under iteration | not treated |
+| comparison under iteration | not treated in mover-rep; mover-maps says that the patterns see only the order of the indices (`iter_copy`; not checked here) |
 | strength bounds from both sides | open |
 | use in a proof | open |
 
-**For the user to decide:** (1) is `Cl` the right closure, or should `ClF` be examined too; (2) are embeddings accepted that exclude maps such as n ↦ 2n; (3) do patterns count that decide the maps but do not contain them. If all three are accepted, the second way itself is met and the three separate requirements are missing. So `mrp` does not pass the full completion test.
+**For the user to decide:** (1) is `Cl` the right closure, or should `ClF` be examined too; (2) are embeddings accepted that exclude maps such as n ↦ 2n; (3) do patterns count that decide the maps but do not contain them. For (3) see `mover-maps/NOTE.md`: the level `mmp`, whose patterns contain the maps, has the same copies, so (3) is a question of words. If all three are accepted, the second way itself is met; strength bounds and use in a proof are missing, and the comparison under iteration has no content from the measure. So `mrp` does not pass the full completion test.
 
 ## 4. B: closed-delta
 
@@ -90,15 +90,15 @@ ROADMAP.md, each old text occurs once.
 1. Old: "**From the maps between iterates alone one gets a closure:** for x < y add the first point to which x cannot move while y stays."
    New: "**From the increasing maps of the indices, which are the maps between iterates seen on the points κ_i, one gets a closure:** for x < y add the first point to which x cannot move while y stays. It is one of several natural choices; the points that are fixed with y give another one, with finite closed sets and no calculus so far (`audit-movers/scratch/Clo.lean`)."
 2. Old: "embeddings described without patterns (`scales_iff`), and one finite set of closed patterns for the minimal copies of any finite diagram of points and maps, movers going into longer orders (`min_parts`; no program yet)."
-   New: "embeddings described without patterns (`scales_iff`): the maps that keep and reflect which finite partial maps extend and take finite closed sets to closed sets (`scales_char`, same file; from ω to ω only n ↦ a + n), and for each finite diagram of points and maps one finite set of closed patterns for its minimal copies, movers going into longer orders (`min_parts`, existence; no program yet)."
+   New: "embeddings described without patterns (`scales_iff`): the maps that keep and reflect which finite partial maps extend and take finite closed sets to closed sets (`scales_char`, same file; from ω to ω only n ↦ a + n), and for each finite diagram of points and maps one finite set of closed patterns for its minimal copies, movers going into longer orders (`min_parts`, existence; a program for maps that must belong to movers is `min_program`, below)."
 3. Old: "**Along ω this says nothing about moving maps:** there a pattern is in the class iff"
    New: "**Along ω the level `closedMovers` says nothing about moving maps:** there a pattern is in its class iff"
 4. Old: "The worlds have order only and no measure. The embeddings are the maps that follow the shifts (`Follows`)"
    New: "The worlds of both levels have order only and no measure. The embeddings of `closedMovers` are the maps that follow the shifts (`Follows`)"
 5. Old: "and the agreement of stages (`agree`, `agree_club`), so ample δ are not needed there; well-founded iterates are a hypothesis throughout [Lean, not audited; `lanes/main/agents-2026-12-23/closed-delta/NOTE.md`]."
    New: "and the agreement of stages on a club (`agree_club`); if the maps into the two iterates along θ have the same values at all ordinals below δ and δ', which is a hypothesis, the levels and measures agree (`agree`). So ample δ are not needed there; well-founded iterates are a hypothesis throughout [Lean, second reader: `lanes/main/agents-2026-12-23/audit-movers/NOTE.md`; `lanes/main/agents-2026-12-23/closed-delta/NOTE.md`]."
-   Also old: "do not contain them [Lean, statements read by the main thread, not audited; `lanes/main/agents-2026-12-23/mover-rep/NOTE.md`]."
-   New: "do not contain them [Lean, second reader: `lanes/main/agents-2026-12-23/audit-movers/NOTE.md`; `lanes/main/agents-2026-12-23/mover-rep/NOTE.md`]."
+   Also old: "and along ω they say nothing. [Lean, statements read by the main thread, not audited; `lanes/main/agents-2026-12-23/mover-rep/NOTE.md`]."
+   New: "and along ω there is one kind of pattern for each size (`along_om`) [Lean, second reader: `lanes/main/agents-2026-12-23/audit-movers/NOTE.md`; `lanes/main/agents-2026-12-23/mover-rep/NOTE.md`]."
 
 `closed-delta/NOTE.md`:
 
