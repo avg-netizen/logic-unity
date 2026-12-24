@@ -40,7 +40,7 @@ Plain statements (`RoadCrossRootMainCoitMnyPlain`, definitions and statements on
    A formula with one tuple as parameter defines each of its elements, so the truth relation T of M gives a function in L[V] from κ onto its subsets of κ (`hull_sol`, `exists_enum`, `hull_list`).
 2. s_i = the set of the subsets of κ in the hull of ⟨s_j : j < i⟩ and two constants. This recursion is definable over a level that contains T, so all initial parts are in L[V] (`fn_mem`). For i < μ they are in M (`fs_low`).
 3. For i < μ all sets in the s_j, j < i, are rows of one relation R in L[V] (`seq_cover`): take a function h ∈ L[V] from κ onto i and the hull of (⟨s_j⟩, h). Each j is in it, so s_j, so a list of s_j, so its rows. By 1 this hull has a list.
-   This is the only place where i < μ is used.
+   This is the only place where i < μ is needed; elsewhere i < κ⁺ is enough.
 4. By elementarity a list S of V ∩ ⋃ s_j is in the hull for i (`seq_list`). Let P be the set of the traces used in `disagree_list`, with S. P is in the hull too, and its elements have rank < κ.
    `disagree_bound`: the set y on which some small W disagrees with V, all rows of S large, can be found in L_d[V], d the least long ordinal with P ∈ L_d[V]. By `hull_level` (condensation; P does not move) y is in the hull, so y_i ∈ s_i (`seq_step`).
 5. For j < i the set κ \ y_j is in V and in s_j, so it is a row of S, so it is in W_i, and y_j is not.
@@ -56,7 +56,7 @@ Ten modules, official builds EXIT 0 (`scratch/build-summary.log`). Axioms: 206 d
 ## Suggested text for ROADMAP.md
 
 In place of "There are infinitely many such levels, pairwise in disagreement (`disagree_infinite`), and κ⁺ many if each relation on κ is in L[U] (`disagree_succ`)" and of "Open: uncountably many from U alone":
-Let μ be κ⁺ of L[U]. From U alone there are |μ| many such levels, pairwise in disagreement (`disagree_plus`), so always κ many, uncountably many (`DisagreeKappa`), and κ⁺ many if μ = κ⁺ (`DisagreeFull`); this follows if each relation on κ is in L[U] (`RelationsEnough`). For families in which the i-th level disagrees with U and with all later levels on one set, |μ| is the largest number (`FamilyCard`) [Lean, not audited; `lanes/main/agents-2026-12-23/disagree-many/NOTE.md`]. Open: κ⁺ many if μ < κ⁺; then the set on which two levels disagree must depend on both of them.
+Let μ be κ⁺ of L[U]. From U alone there are |μ| many such levels, pairwise in disagreement (`disagree_plus`), so always κ many, uncountably many (`DisagreeKappa`), and κ⁺ many if μ = κ⁺ (`DisagreeFull`); this follows if each relation on κ is in L[U] (`RelationsEnough`). For families in which the i-th level disagrees with U and with all later levels on one set, |μ| is the largest number (`FamilyCard`) [Lean, not audited; `lanes/main/agents-2026-12-23/disagree-many/NOTE.md`]. Open: κ⁺ many if μ < κ⁺; then the i-th level cannot disagree with all later ones on one set y_i in L[U]; sets y_i outside L[U], and sets that depend on both levels, are not excluded.
 
 ## Next target
 
