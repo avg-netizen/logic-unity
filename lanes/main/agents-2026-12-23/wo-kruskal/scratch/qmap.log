@@ -1,0 +1,9 @@
+small expressions 31839 used 1500
+all pairs 2250000 embedded, false: (64143, 0)
+changed pairs 72000 embedded, false: (32269, 0, None)
+control mark = c (65102, 0) (32840, 0)
+control seed = c (71799, 1899) (32323, 9)
+
+real	0m57.172s
+user	0m55.387s
+sys	0m1.680s

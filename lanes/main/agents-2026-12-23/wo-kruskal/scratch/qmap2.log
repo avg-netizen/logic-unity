@@ -1,0 +1,12 @@
+all pairs 2250000 embedded, false: (65000, 0)
+exponents 692224 (38200, 0)
+seed 2 changed pairs 72000 embedded, false: (31340, 0, None)
+seed 3 changed pairs 72000 embedded, false: (31188, 0, None)
+seed 4 changed pairs 72000 embedded, false: (31210, 0, None)
+control seed = c (74754, 2376) (31265, 5)
+control absolute stages (73505, 0) (31372, 59)
+control move and sum of one form (66104, 492) (31347, 2)
+
+real	1m37.103s
+user	1m34.747s
+sys	0m2.232s
