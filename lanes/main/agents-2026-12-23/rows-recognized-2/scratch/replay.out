@@ -11,3 +11,6 @@ exit 0
 bigrun: exit 0, peak 3818 MB
 exit 0
 Wqo: bigrun: exit 0, peak 3930 MB
+Map: bigrun: exit 0, peak 3792 MB
+Prog: bigrun: exit 0, peak 3891 MB
+Tape: bigrun: exit 0, peak 3947 MB
