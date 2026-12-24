@@ -113,6 +113,7 @@ Known relations between these principles: IΣ⁰₂ implies BΣ⁰₂ and WO(ω^
 **Row 11.** For ω·ξ, m-tuples of points below ω^ω are again all of different types (`mul_types` for any m). A sequence of tuples that descends lexicographically has no term ≤ a later one. The lexicographic order of the m-tuples below ω^ω is ω^(ω·m). Without S use m + 1 points; the last one, ω^N + … + ω^0, makes all exponents occur. For β + ξ, BΣ⁰₂ comes from row 5, applied to the property "has the given type".
 - **Precision** (added 24 December, `../restriction-models/NOTE.md`): in the argument without S the N has to depend on the term of the sequence, since the first term bounds the exponents only at its first place. The argument then holds.
 - **Now in Lean** without S and for ω·ξ, for all m of the model (added 24 December): `../restriction-all/NOTE.md`, `rea_iff`, `reaM_iff`. **For β + ξ the gap is closed by hand**: equivalent to BΣ⁰₂ + WO(ω^(ω²)). The table of row 6, and with it IΣ⁰₂, is not needed for the upper bound; the upper bound of row 10 becomes the same.
+- **β + ξ is now in Lean, too** (added 24 December): `../restriction-beta/NOTE.md`, `reb_iff`: BΣ⁰₂ + WO(ω^(ω²)) for all β and all m. For row 10, by hand there: the same for each standard m ≥ 2, WO(ω^ω) for m = 1.
 
 ## 6. Lean
 

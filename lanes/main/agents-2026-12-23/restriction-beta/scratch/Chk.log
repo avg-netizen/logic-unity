@@ -1,0 +1,26 @@
+'LogicUnity.CrossRepo.WeakBase.Reb.typB_ex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Reb.typB_uniq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Reb.typB_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Reb.propB_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Reb.typInB_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Reb.typB_ren' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Reb.tauB_ex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Reb.num_ex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Reb.cano_fn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Reb.cano_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Reb.goodE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Reb.reb_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Reb.lea_of_reb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Reb.woq_of_reb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Reb.reb_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Syn.tru_reb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Syn.reb_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+def LogicUnity.CrossRepo.WeakBase.Reb.RebAt.{u} : {𝔐 : Model} → [RCA0 𝔐] → Set 𝔐.N → Set 𝔐.N → 𝔐.N → 𝔐.N → Prop :=
+fun {𝔐} [RCA0 𝔐] D L B m =>
+  ∀ Θ ∈ 𝔐.sets,
+    ∃ T,
+      (∀ a < len T, ent T a ∈ Θ) ∧
+        (∀ (ρ : 𝔐.N), MinB D L B m Θ ρ ↔ ∃ a < len T, LeaT D L B m (ent T a) ρ) ∧
+          ∀ (s : 𝔐.N), Pts D L m s → TypInB D L B Θ s → ∃ a < len T, ∃ ρ, LeaT D L B m (ent T a) ρ ∧ Abv L m ρ s
+def LogicUnity.CrossRepo.WeakBase.Reb.RebB.{u} : (𝔐 : Model) → [RCA0 𝔐] → Prop :=
+fun 𝔐 [RCA0 𝔐] => ∀ (D L : Set 𝔐.N), WO D L → ∀ B ∈ Pw D L, ∀ (m : 𝔐.N), RebAt D L B m
