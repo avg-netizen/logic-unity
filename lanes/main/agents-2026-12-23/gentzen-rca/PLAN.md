@@ -1,4 +1,4 @@
-# gentzen-rca: plan (stage a). No Lean yet
+# gentzen-rca: plan (stage a), written before the Lean part
 
 24 December 2026, Claude (Opus 5.6), subagent.
 
@@ -11,6 +11,8 @@
 * The step lemma also says: the principal formula and the witness of an ∃-step are closed; every free variable of a formula in need₁(d) is free in d. For induction it uses γ < ω^γ.
 * Der demands that no bound variable is loose and that 0 is the only constant. The program checks neither.
 * *Change in the Lean version:* no substitution into derivations. A closed tree is a derivation of PAT together with an assignment of numbers to its free variables; the formulas are evaluated under the assignment. need₁ of such a leaf = the values of the formulas in need(d), without the false closed literals. So Der₁ is not needed as a second notion, and closedness holds by construction.
+* *The reduction in Lean* is not one function that returns trees, but two: `hdr T` (kind, formula, witness) and `ch m T` (the premise number m, with the number as an argument). For ∀ only the leaf that is this premise gets the value m for a. If every leaf got it, the lemma would be false: a cut can be pulled over a ∀ whose other side uses the same variable with another value (E's warning). Test in this form: `scratch/proto-env.py`, `proto-env.out`: 73,549 steps, 3,228 of them cuts, no failure; with the value at every leaf the test fails at once.
+* Status: G1 to G5 are done in Lean (`NOTE.md`). G6 was given to E, G7 to B. The sentence "nothing here is proved in Lean" in section 0 is the state of the plan.
 
 ## 0. Open or weak
 1. Nothing here is proved in Lean. The step lemma (section 3) is proved by hand, by cases, and tested by a program on 18,823 random steps.
