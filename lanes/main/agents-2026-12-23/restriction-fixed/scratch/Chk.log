@@ -1,0 +1,37 @@
+'LogicUnity.CrossRepo.WeakBase.Ref.e2_wo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Ref.typ_rel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Ref.fil_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Ref.fil_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Ref.woq_of_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Ref.bnd_of_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Ref.rebM_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Ref.woo_of_reb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Ref.typ_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Ref.least_pt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Ref.reb_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Ref.rebM_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Ref.lea_init' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Ref.lea_bd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Ref.goodF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Ref.reb_fix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Ref.rebF_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Ref.typB_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Ref.srv_ini' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Ref.no_common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Syn.tru_rf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Syn.tru_rfF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Syn.rf_one_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Syn.rf_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Syn.rt_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Syn.rf_reb_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Syn.rfF_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+def LogicUnity.CrossRepo.WeakBase.Ref.RebM.{u} : (𝔐 : Model) → [RCA0 𝔐] → 𝔐.N → Prop :=
+fun 𝔐 [RCA0 𝔐] m => ∀ (D L : Set 𝔐.N), WO D L → ∀ B ∈ Pw D L, RebAt D L B m
+def LogicUnity.CrossRepo.WeakBase.Ref.RebF.{u} : (𝔐 : Model) → [RCA0 𝔐] → 𝔐.N → 𝔐.N → Prop :=
+fun 𝔐 [RCA0 𝔐] m n => ∀ (D L : Set 𝔐.N), WO D L → ∀ B ∈ Pw D L, len B ≤ n → RebAt D L B m
+def LogicUnity.CrossRepo.WeakBase.Ref.Srv.{u} : {𝔐 : Model} →
+  [RCA0 𝔐] → Set 𝔐.N → Set 𝔐.N → 𝔐.N → 𝔐.N → Set 𝔐.N → 𝔐.N → Prop :=
+fun {𝔐} [RCA0 𝔐] D L B m Θ T =>
+  (∀ a < len T, ent T a ∈ Θ) ∧
+    (∀ (ρ : 𝔐.N), MinB D L B m Θ ρ ↔ ∃ a < len T, LeaT D L B m (ent T a) ρ) ∧
+      ∀ (s : 𝔐.N), Pts D L m s → TypInB D L B Θ s → ∃ a < len T, ∃ ρ, LeaT D L B m (ent T a) ρ ∧ Abv L m ρ s
