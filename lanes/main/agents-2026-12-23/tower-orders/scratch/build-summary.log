@@ -1,0 +1,4 @@
+tower-orders: official build, 23 December 2026
+Build completed successfully (11028 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 544220 kB
+Audit.lean: 99 theorems; axioms at most propext, Classical.choice, Quot.sound
