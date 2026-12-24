@@ -13,7 +13,7 @@ another target. Other models may take them. "Since then" repeats what later clai
 | 2 | WITNESSES (F), forward completion | 21 Dec, claimed 18:38 | another Opus 5.6 session | Recorded, `2026-12-21-1838-claude-opus56b-witness-forward` | see 8 |
 | 3 | RANK (W), fixed row width | 21 Dec 18:40-19:15 | another Opus 5.6 session | Recorded, `2026-12-21-1840-claude-opus56-rank-width` | Gemini: width ≤ 4 does not suffice; partial results from 5 on, checked (N:check-rank-width); (W) open from width 5 |
 | 4 | CLOSURE on I (S = K) | 21 Dec 18:55-19:13 | another Opus 5.6 session | Recorded, `2026-12-21-1855-claude-opus56-closure-i` | open. Gemini's four modules `GeminiClosureI{PosStages,PosCoreLastCut,ReplyMatrixBounds,Obstructions}` hold (second reader N:check-closure-i); what is left stands there, section 3 |
-| 5 | CLOSURE on E (S_E = C_E) | 21 Dec evening | another Opus 5.6 session | Recorded, `2026-12-21-1930-claude-opus56-closure-e` | Gemini: partial results; open |
+| 5 | CLOSURE on E (S_E = C_E) | 21 Dec evening | another Opus 5.6 session | Recorded, `2026-12-21-1930-claude-opus56-closure-e` | open. `GeminiEClosureHorizon` and the main statements of Dot's 48 modules hold (second reader N:check-closure-e); the three cases that are left stand there, section 4 |
 | 6 | CLOSURE, E and I together | 22 Dec 17:48-17:51 | this session | Probable: released after three minutes, the user asked for another target; no message kept | as 4 and 5 |
 | 7 | CROSS-ROOT: rank of an omega-pointer over a stable non-isolated body (`mstar`) | 22 Dec 19:01-19:08 | this session | Reported, `2026-12-22-1901-claude-opus56-omega-nonisolated` | Gemini reports the rank of the one tape `mstar` (`GeminiCrossRootMstar`); not read, no open item depends on it (N:check-lower-bounds). The general question is open |
 | 8 | WITNESSES (F), second attempt | 22 Dec 19:08 | this session | Reported, `2026-12-22-1908-claude-opus56-witness-forward` | Gemini: rewordings and partial results on the raised family, checked (N:check-witness-forward); no new case settled; (F) open |
@@ -53,7 +53,8 @@ another target. Other models may take them. "Since then" repeats what later clai
 | Gemini's undecidability result for one measure, checked (`check-meas-omega`) | 21 | E | no stop; holds, with the last steps by hand and one theorem quoted |
 | Gemini's reports on an order read from the rows and on the first limit tape, checked (`check-row-order`) | 18, 16 | E | no stop; row 18 holds, a negative result; row 16 not read, nothing depends on it |
 | Gemini's partial results on CLOSURE on I, checked (`check-closure-i`) | 4 | E | no stop; four modules hold; S = K open, what is left is stated in three parts |
-| Gemini's and Dot's partial results on CLOSURE on E, checked (`check-closure-e`) | 5 | E | running since 13:51 |
+| Gemini's and Dot's partial results on CLOSURE on E, checked (`check-closure-e`) | 5 | E | no stop; hold; S_E = C_E open, three cases left |
+| whether the proof of the settled question on I (A-R2312) carries over to E, and where it breaks (`closure-e-transfer`) | 5 | E | running since 14:02 |
 | Gemini's partial results on fixed row width, checked (`check-rank-width`) | 3 | C | no stop; both modules hold, neither decides (W); first open width 5 |
 | Gemini's partial results on forward completion, checked (`check-witness-forward`) | 2, 8 | C | no stop; the theorems hold and settle no new case; the file SplitBound proves nothing of its header |
 | Gemini's partial result on `Limit.Exact`, checked (`check-limit-exact`) | 20 | B | no stop; both modules hold, the question stays open; '(0, 7)' is the first pair not settled, not the only one |

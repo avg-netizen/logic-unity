@@ -34,13 +34,13 @@ Result of a check: *holds as stated*, *holds, but says less* (with the right wor
 | 20 | `GeminiTrackALimitExact`, `…2` | partial, `Limit.Exact` stays open. **Checked 24 December, N:check-limit-exact: the Lean statements hold as stated, under total F (`Leveled`); the memos say more.** (0, 7) is the first pair that is not settled; from 9 on nearly every n is left too. The 'finite-table barrier' has content for n < 4 only. A third round (claim of 23 December, 20:03) gave no result |
 | 21, half | `GeminiMeasBothOmega` | occurrence along ω is undecidable and no program gives the complete list of minimal copies; the last steps are by hand and cite the MRDP theorem. Checked, holds in this form (N:check-meas-omega) |
 
-**Closure, rank, witnesses (rows 2 to 6 and 8), from `explore-1/A.md`, list (b), where the full wording and what to look at stand:** `GeminiEClosureHorizon`. (Checked: `GeminiClosureI{PosStages,PosCoreLastCut,ReplyMatrixBounds,Obstructions}` hold; S = K stays open; 'unconditional' there does not mean without hypotheses, N:check-closure-i.) By their authors' own account all four targets stay open.
+**Closure, rank, witnesses (rows 2 to 6 and 8), from `explore-1/A.md`, list (b), where the full wording and what to look at stand:** none left on row 5. (Checked: `GeminiEClosureHorizon` holds; it assumes a gap S < C and excludes no case; S = C stays open, N:check-closure-e. `GeminiClosureI{PosStages,PosCoreLastCut,ReplyMatrixBounds,Obstructions}` hold; S = K stays open; 'unconditional' there does not mean without hypotheses, N:check-closure-i.) By their authors' own account all four targets stay open.
 
 **Checked 24 December, N:check-witness-forward:** `GeminiWitnessForwardWindow` and `GeminiWitnessForwardFirstFork` hold, for the raised family and under `Leveled`; they settle no new case of (F), and "cannot clear a window" is about one way of lifting. `GeminiWitnessForwardSplitBound` is an unfinished file: the three results of its header are not in it, its only theorem is a repetition.
 
 **Checked 24 December, N:check-rank-width:** `GeminiRankWidthFiveContinuation` holds as stated, and no rank occurs in it. `GeminiRankWidthAllNarrowClosure` holds; the part on R was known (A-R2047), the version at fixed width n ≥ 6 is new, the alternatives at width 5 say less than the header. Neither decides (W) at any width; the first open width is 5.
 
-**Dot's results that import Gemini modules** are provisional for the same reason: the 69 modules on I (24 December, not filed) and the 48 on E.
+**Dot's results that import Gemini modules** are provisional for the same reason: the 69 modules on I (24 December, not filed). The main statements of the 48 on E are checked and hold; the final chain there uses nothing of Gemini's (N:check-closure-e).
 
 ## 3. Drafted texts that wait
 
