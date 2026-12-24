@@ -1,0 +1,5 @@
+'LogicUnity.CrossRepo.ReadThird.unary_iff' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.ReadThird.my_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.ReadThird.back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.ReadThird.one_back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.ReadThird.narrow_20' depends on axioms: [propext, Classical.choice, Quot.sound]
