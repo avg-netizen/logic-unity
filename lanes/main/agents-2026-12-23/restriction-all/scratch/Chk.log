@@ -1,0 +1,21 @@
+'LogicUnity.CrossRepo.WeakBase.Rea.e2_wo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Rea.all_of_ca' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Rea.box_no' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Rea.good_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Rea.good_allM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Rea.rea_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Rea.reaM_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Syn.tru_rea' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Syn.tru_reaM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Syn.tru_owq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Syn.rea_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Syn.reaM_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Syn.rea_reaM_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+def LogicUnity.CrossRepo.WeakBase.Rea.Tpl.{u} : {𝔐 : Model} → [RCA0 𝔐] → 𝔐.N → 𝔐.N → 𝔐.N → Prop :=
+fun {𝔐} [RCA0 𝔐] m d κ =>
+  IsSeq κ ∧
+    len κ = m + 1 ∧
+      (∀ u < m, Blk d u (ent κ u)) ∧ IsSeq (ent κ m) ∧ len (ent κ m) = d + 1 ∧ ∀ i < d + 1, ent (ent κ m) i + i = d
+def LogicUnity.CrossRepo.WeakBase.Rea.WOq.{u} : (𝔐 : Model) → [RCA0 𝔐] → Prop :=
+fun 𝔐 [RCA0 𝔐] => WO (Pw (E2 𝔐) (L2 𝔐)) (LexL (L2 𝔐))
+Chk EXIT 0 in 2 s
