@@ -1,0 +1,15 @@
+@Uni.asc_code : ∀ {𝔐 : Model} [inst : RCA0 𝔐] (n : 𝔐.N),
+  Cod (prt (Uni.asc n)) ∧ cLt (prt (Uni.asc n)) (prt (Uni.asc (n + 1)))
+Uni.tru_rcdSent : ∀ (𝔐 : Model) [inst : RCA0 𝔐],
+  Syn.Tru 𝔐 Uni.rcdSent ↔
+    ¬∃ F, ∃ (f : IsFun F), (∀ (n : 𝔐.N), Cod (f.val n)) ∧ ∀ (n : 𝔐.N), cLt (f.val n) (f.val (n + 1))
+Uni.rcdSent_not : Syn.Prv Syn.RCA (Syn.Fml.not Uni.rcdSent)
+@Rco.tree_rows : ∀ {𝔐 : Model} [inst : RCA0 𝔐] {p q k : 𝔐.N}, Leg p → Leg q → RR k p = RR k q → Rco.ts p = Rco.ts q
+@Rco.tre_fun : ∀ {𝔐 : Model} [inst : RCA0 𝔐] {k U t t' : 𝔐.N}, Rco.Tre k U t → Rco.Tre k U t' → t = t'
+@Rco.cov_tre : ∀ {𝔐 : Model} [inst : RCA0 𝔐] {U V : 𝔐.N}, Ls U → Ls V → Rcg U → Rcg V → (Cov U V ↔ Rco.TCov U V)
+@Rco.tcov_clash : ∀ {𝔐 : Model} [inst : RCA0 𝔐] {U V : 𝔐.N}, Ls U → Ls V → Rcg U → Rcg V → Rco.TCov U V → ¬cLt V U
+@Rco.tcov_good : ∀ {𝔐 : Model} [inst : RCA0 𝔐], KT 𝔐 sig4 sig4 → GoodPairs {U | Ls U ∧ Rcg U} Rco.TCov
+'LogicUnity.CrossRepo.WeakBase.Uni.rcdSent_not' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Rco.tree_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Rco.tcov_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Rco.tcov_clash' depends on axioms: [propext, Classical.choice, Quot.sound]
