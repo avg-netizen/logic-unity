@@ -48,8 +48,8 @@ and pass to isomorphic structures; along well-orders the old notion is unique.
 ## Not covered
 
 - Existence for a structure S₀ that is not such a level, and agreement of the two definitions for it. There S₀ may lack functions, and Łoś can fail.
-- The isomorphism is unique only among those that respect the points. j alone does not fix the points: along ℚ a shift of ℚ should give an automorphism that fixes j and moves all points [hand].
-- That κ_a is the critical point of the map S_a → S_b is not stated here.
+- The isomorphism is unique only among those that respect the points. j alone does not fix the points: along ℚ the shift by 1 gives an automorphism that fixes j and moves all points (`rational_shift` in `index-maps`, [Lean]).
+- That κ_a is the critical point of the map S_a → S_b is not stated here; see `CriticalPoint` in `index-maps`.
 - Whether one of the clauses follows from the others was not examined.
 - Well-foundedness: only for well-orders, by `LevelIteratesWellFounded` and `IteratesAgree`.
 

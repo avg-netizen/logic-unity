@@ -1,0 +1,9 @@
+tools/build.sh, 2026-12-23: RoadCrossRootMainPlainIdx, ...PlainIdxMap, ...PlainIdxLimit, ...PlainIdxLevel, ...PlainIdxProof
+✔ [3788/3792] Built LogicUnity.CrossRepo.RoadCrossRootMainPlainIdx (1.5s)
+✔ [3789/3792] Built LogicUnity.CrossRepo.RoadCrossRootMainPlainIdxMap (3.1s)
+✔ [3790/3792] Built LogicUnity.CrossRepo.RoadCrossRootMainPlainIdxLevel (3.1s)
+✔ [3791/3792] Built LogicUnity.CrossRepo.RoadCrossRootMainPlainIdxLimit (3.4s)
+✔ [3792/3792] Built LogicUnity.CrossRepo.RoadCrossRootMainPlainIdxProof (3.0s)
+Build completed successfully (3792 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 273628 kB
+Ax.lean: 16 theorems, axioms among propext, Classical.choice, Quot.sound; EXIT 0
