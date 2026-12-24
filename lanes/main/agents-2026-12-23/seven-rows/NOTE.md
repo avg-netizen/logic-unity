@@ -20,7 +20,7 @@ The last row (3,4,7,8) says: take the power a^a, where a is the rank of what sta
 
 So the missing step is: *going back over rule 5 inside a block that is then used as a part.* [Lean: `cube_only_tape`]
 
-The calls do not repair this. Rule 5 leads from the tape in two steps to a tape with 9 rows under rule 4; it rewrites the copy of B at the end, and the first B, with its row (4,5,6,7), stays as it is. All three tapes are outside `OrdA`. [Lean: `seven_down`]
+The calls do not repair this. Rule 5 leads from the tape in two steps to a tape with 9 rows under rule 4; here both calls change only what stands after the sixth row, so the first B, with its row (4,5,6,7), stays as it is. All three tapes are outside `OrdA`. [Lean: `seven_down`]
 
 ## 2. Rank and name
 

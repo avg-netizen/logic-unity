@@ -10,7 +10,7 @@ import LogicUnity.CrossRepo.RoadCrossRootPlainMainProof
 * **Why outside.** `sevenT` is the self-power of the block `cubeU` (rank ω³). The *tape* over `cubeU` is in `OrdA`, because a call by rule 5 leads to a block of
   the class; but `cubeU` itself is no *block* of `OrdA` (`cube_only_tape`), and self-powers are formed from blocks only.
 * **`seven_down`**: rule 5 leads from `sevenT` in two steps to a tape with 9 rows under rule 4; all three are outside `OrdA`. In the last one the unread row
-  (4,5,6,7) of the left factor is still there: rule 5 rewrites the end of a tape only.
+  (4,5,6,7) of the left factor is still there: here both calls leave the first six rows as they are.
 
 Used: `sevenT_spec`, `cubeU_block` (`OpsReachEx`), all ours; nothing of Gemini or Dot.
 -/
