@@ -1,0 +1,17 @@
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/audit-rep/scratch/AudRes.lean:354:22: warning: 'change 1 < D.1' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/audit-rep/scratch/AudRes.lean:357:22: warning: 'change 1 < D.1' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/audit-rep/scratch/AudRes.lean:303:44: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'LogicUnity.CrossRepo.MainBenchMrp.spk_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainBenchMrp.gen_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainBenchMrp.restr_not_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainBenchMrp.types_miss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainBenchMrp.mul_news' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainBenchMrp.add_news' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainBenchMrp.add_no_news' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainBenchMrp.add_own' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,8 @@
+RoadCrossRootMainBenchNrpDef: exit 0, peak 3309 MB, 7 s, 01:13
+RoadCrossRootMainBenchNrpMin: exit 0, peak 3310 MB, 6 s, 01:13
+RoadCrossRootMainBenchNrpAdd: exit 0, peak 3311 MB, 16 s, 01:13
+RoadCrossRootMainBenchNrpMul: exit 0, peak 3310 MB, 6 s, 01:13
+RoadCrossRootMainBenchNrpExt: exit 0, peak 3303 MB, 6 s, 01:13
+RoadCrossRootMainBenchCfxCeil: exit 0, peak 2959 MB, 6 s, 01:13
+RoadCrossRootMainBenchEnxCeil: exit 0, peak 3305 MB, 6 s, 01:13
+END 01:13: 7 modules exit 0, 0 other
