@@ -26,7 +26,7 @@ Result of a check: *holds as stated*, *holds, but says less* (with the right wor
 | 11 | filed 23 December | partial: a lower bound for the charts of every Mixed tape. For the shortest one it is not attained (`RoadMixedLeastSix.floor_not_admitted`, our own proof; a draft by Gemini that does not compile had stated it first) |
 | 12 | `GeminiRecoverUnrelatedMovers`, `…2` | partial: unrelated movers have equal finite atlases up to n = 5 |
 | 13 | `GeminiCrossRootEpsBlocks` | every epsilon number between C and H is the rank of a block (`blocksAbove`); no computable version. **Checked 24 December, N:eps-block-next: holds as stated, literally `BlocksAbove`, no over-claim; texts entered** |
-| 14 | `GeminiCrossRootRestDecide3` | a `DecidablePred`; the target asks for `Computable`, so at most a part |
+| 14 | `GeminiCrossRootRestDecide3` | a `DecidablePred` without hypotheses, with compiled code, so a decision in principle; statement read by N:rest-computable. `RestDecided` asks for `Computable`: not proved; a draft that does not build is kept. It gives nothing for the names targets |
 | 15 | claim of 24 December, 03:10 | second part done; `ThirdJoint` only reduced to one case |
 | 16 | claim of 23 December, 14:48 | done |
 | 17 | `GeminiCrossRootCompareGap` (`…2` proves the same) | `CompareA` and `CompareC` refuted, for the two given programs only |
