@@ -1,0 +1,10 @@
+ind | end sequent ['a=a'] | notation ω^(2) | rank bound 0
+all | end sequent ['∀x x=x'] | notation ω^(2) + 1 | rank bound 0
+ex | end sequent ['S0=S0', '∃x x≠x'] | notation 2 | rank bound 0
+cut | end sequent ['S0=S0'] | notation ω^(2) + 4 | rank bound 1
+0 | R(⟨cut⟩) | ω^(ω^(2) + 4) | rank bound 0 | end sequent ['1=1'] | last rule: repetition 
+1 | R(Cut[∀x x=x](⟨∀⟩ ; ⟨∃⟩)) | ω^(ω^(2) + 3) | rank bound 0 | end sequent ['1=1'] | last rule: repetition 
+2 | Cut[1=1](R(Cut[∀x x=x](⟨ind, a:=1⟩ ; ⟨∃⟩)) ; R(Cut[∀x x=x](⟨∀⟩ ; ⟨axiom{S0=S0, S0≠S0}⟩))) | ω^(ω^(2) + 2)·2 | rank bound 0 | end sequent ['1=1'] | last rule: repetition 
+3 | Cut[1=1](R(Cut[∀x x=x](Cut[0=0](⟨axiom{0=0}, a:=1⟩ ; ⟨axiom{Sa=Sa}, a:=0⟩) ; ⟨∃⟩)) ; R(Cut[∀x x=x](⟨∀⟩ ; ⟨axiom{S0=S0, S0≠S0}⟩))) | ω^(ω^(2) + 2) + ω^(4) | rank bound 0 | end sequent ['1=1'] | last rule: repetition 
+4 | Cut[1=1](R(Cut[∀x x=x](⟨axiom{Sa=Sa}, a:=0⟩ ; ⟨∃⟩)) ; R(Cut[∀x x=x](⟨∀⟩ ; ⟨axiom{S0=S0, S0≠S0}⟩))) | ω^(ω^(2) + 2) + ω^(3) | rank bound 0 | end sequent ['1=1'] | last rule: repetition 
+5 | R(Cut[∀x x=x](⟨∀⟩ ; ⟨axiom{S0=S0, S0≠S0}⟩)) | ω^(ω^(2) + 2) | rank bound 0 | end sequent ['1=1'] | last rule: axiom 1=1
