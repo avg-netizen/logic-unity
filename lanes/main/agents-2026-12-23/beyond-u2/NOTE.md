@@ -37,11 +37,11 @@ What A says when it is finished: RCA₀ proves that `phiSent` (so also `ndSent`,
 
 After A the next is B, then C. A and B share no work except the sum on all notations.
 
-The segment must be **fixed in the rule** (a closed notation N, the same for the whole derivation). Induction along the whole order is not covered, and cannot be by this method: the notation of the derivation would be above all notations.
+The segment must be **fixed in the rule**: each use of the rule names one notation N, which does not depend on a variable. Induction along the whole order is not covered, and cannot be by this method: the notation of the derivation would be above all notations.
 
 ## 3. The reduction for A, on paper [hand]
 
-*Language.* One more function symbol χ (label 19): χ(s,t) = 1 if s, t are notations and s ≺ t, else 0. "s ≺ t" is χ(s,t) = S0. The literals stay equations, so truth of closed literals does not change. The axioms of the usual system for χ are the recursion clauses of the comparison `cV`, true for all numbers; as axioms they enter like those for + and ·.
+*Language.* One more function symbol χ (label 19): χ(s,t) = 1 if s, t are notations and s ≺ t, else 0. "s ≺ t" is χ(s,t) = S0. The literals stay equations, so truth of closed literals does not change. The axioms of the usual system for χ are the recursion clauses of the comparison `cV`, true for all numbers; in Lean they would enter through the list V.
 
 *Rule.* From Γ, ¬∀y(y≺a → A(y)), A(a), with a neither in Γ nor in A, infer Γ, ¬(t≺N), A(t). N is a closed notation.
 
