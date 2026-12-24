@@ -212,7 +212,7 @@ For k + i the descent is made slower [`slow`]. In place of the one notation aᵢ
 - No bound for n, and nothing about how fast n grows with k.
 - No converse: it is not shown that the finite form follows from "PAT has no derivation of the empty sequent", nor that the form with k + i implies the one with 2^(k^(i+1)).
 - That the finite form is true is proved on the usual numbers, in Lean, not in RCA₀. Nothing is said here about whether RCA₀ derives it, nor about its strength.
-- In this sentence the parser and covering are written out by formulas with further quantifiers over numbers. RCA₀ derives that it is equivalent to a sentence "for all k there is w" over a part with bounded quantifiers only; w bounds n together with a witness [`flm_pi2_prv`, `flmPi2_shape` in `RoadWeakBasePitSen.lean`; no second reader yet]. Whether a simpler form exists is not said.
+- In this sentence the parser and covering are written out by formulas with further quantifiers over numbers. RCA₀ derives that it is equivalent to a sentence "for all k there is w" over a part with bounded quantifiers only; w bounds n together with a witness [`flm_pi2_prv`, `flmPi2_shape` in `RoadWeakBasePitCov.lean`; no second reader yet]. Whether a simpler form exists is not said.
 - The number of rows is bounded, not the size of the code of a tape.
 
 ## 3. Closed sets of points of one measure
