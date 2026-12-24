@@ -1,0 +1,12 @@
+all terms of size <= 9 243 not canonical 0
+all pairs, embedded, false, missed (59049, 2910, 0, 0)
+random terms 3848 not canonical 0
+with k_e 3010 not canonical 0
+  pairs of the first 1500, embedded, false, missed (T_e embeds, J_e does not) (2250000, 46051, 0, 7369)
+tree formulas fail 0
+control, old f with word [0]: not canonical 73 of 243
+control, h(x,y): canonical 1830 of 3600 ; canonical iff x>=y: True
+exponent trees: distinct 5 embedded pairs [(0, 1), (0, 2), (0, 3), (0, 4), (0, 5), (1, 3), (1, 4), (1, 5), (2, 4), (3, 1), (3, 4), (3, 5)]
+f with a label inside z: embedded True (terms: not embedded, since the outer label is smaller and the inner f has c in place of g c)
+h by cases : source trees embedded True terms False canonical True True
+h f first : source trees embedded True terms False canonical True True

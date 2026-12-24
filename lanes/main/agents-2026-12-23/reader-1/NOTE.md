@@ -1,6 +1,6 @@
-# reader-1: second readings of `RoadWeakBaseGtzAri`, `gentzen-coded`, `kruskal-case` and `finite-form`
+# reader-1: second readings of `RoadWeakBaseGtzAri`, `gentzen-coded`, `kruskal-case`, `finite-form`, and the canonical codes alone
 
-24 December 2026, Claude (Opus 5.6), subagent. One note for the whole round; it grows with the next modules. Sections 1 to 6: first part; section 7: `kruskal-case`; section 9: `finite-form`. Marks: [Lean], [hand], [computed], [recalled].
+24 December 2026, Claude (Opus 5.6), subagent. One note for the whole round; it grows with the next modules. Sections 1 to 6: first part; section 7: `kruskal-case`; section 9: `finite-form`; sections 11 to 13: `paArSent`, the canonical codes alone, the bound k + i. Marks: [Lean], [hand], [computed], [recalled].
 
 ## 1. Errors, weak points, missing things, first
 
@@ -237,3 +237,92 @@ New:
 New:
 
 > (6) done: a finite form of the covering principle with the bound 2^(k^(i+1)) for the number of rows of the tape number i, as a sentence without a set variable, from which RCA₀ derives that PAT, and the usual Peano arithmetic on codes, have no contradiction (component 5; `ffmAr_patAr_prv`, `ffmAr_pa_prv` [Lean; N:finite-form, second reader N:reader-1]); it is true on ℕ (`ffmArSent_nat`), by compactness, without a bound for n; the other direction is not claimed;
+
+## 11. `RoadWeakBaseFnfPa` (257d867)
+
+**No error found.** `paArSent` says in every model of RCA₀ "there is no d with `HDer d` and `fml d = Fa`", so exactly what `paSent` says (`same`). It is a formula of the type of number theory without a clause for sets, and so is `ffmArSent ⟹ paArSent` (`pa_num`, `imp_num`). `pa_ar_prv`, `ffmAr_paAr_prv`, `nd_paAr_prv` and `paArSent_nat` have no hypothesis (`closed`) [Lean, `scratch/AudPa.lean`, 0 errors, 0 warnings, three standard axioms]. `HDer` and `fml` are the notions of `gentzen-coded` themselves; what they say was checked in section 3 (`th_iff`). The formulas of the single functions (`dnxt`, `dHf`, `dfml`, `dHDer`) were read by their types.
+
+## 12. The canonical codes alone (`kruskal-case/CANONICAL.md`, aedda34; `RoadWeakBaseKcn{Src,Sen}`, 8257fd5)
+
+**No error found.** Remarks, all on texts:
+
+1. CANONICAL.md, "Which old sources are canonical?": the condition "(and the value is not ≡ x)" for h never matters. By 8.4 c ≤ [(u,0)], and [(x,0),(y,0)] is above [(x,0)]; so u is never ≡ x. Canonical iff x ≥ y in value, for canonical x, y (3,600 pairs, no exception).
+2. CANONICAL.md, symbols k_e: "k_e ≤ k_e′ iff the exponent trees embed" is the order of the class, chosen there. It is not the order of the sources: for an exponent such as ω^ω the first place under b₁ is b₀(X, J_e, a₀), where J_e consists of a₀ only, and J_e must embed as well. So there are pairs of terms s ≤ t whose trees do not embed (7,369 among 2,250,000 pairs). This does not harm the claim, which needs only the other direction; that one holds [hand; computed]. If the k_e are written in Lean, the tree formula needs J_e.
+3. CANONICAL.md still says "once this is written in the models"; it is written now.
+4. "Needed" in the proposed texts means: it follows from the covering principle for canonical codes. For the well-order of the canonical codes nothing follows; C's texts say so.
+
+**The map f(x,y,z) ↦ move γx γy [γz] [0,1]** [hand, before the Lean text was there].
+- *Canonical.* The value is ⟨n;p,q;[(z,1)]⟩. It is not ≡ q, since its sum is not empty, and not ≡ z, since [(z,1)] is above [(z,0)] (8.4). So tidy keeps it. The word of the exponent 1 is [0], so the word of the sum is [0,1]. For g one needs that the value of raise γx at stage n is that of γx at stage n + 1, with at least that stage at the root; the page says this in passing, Lean proves it (`rea_step`, `J_val`, for all stages n).
+- *No false embedding.* The root of a value is b₂ or b₃; a value inside b₁(Z,a₁,a₀) is inside Z; f into c would need a value inside a₂. Induction on the second term. The same steps are in `Z_refl`.
+
+**Own program** [computed, `scratch/canon.py`, `canon.log`]: value, comparator, tidy, words, real written from PROOF.md, sections 2 to 4, without the program of the page.
+- All 243 terms over c, g, f of size at most 9 are canonical. All 59,049 pairs: 2,910 embedded, 0 false, 0 missed. 3,848 random terms of size up to 40: all canonical.
+- With k_e, six exponents: 3,010 terms, all canonical; 2,250,000 pairs, 46,051 embedded, 0 false.
+- The tree formulas of the page hold for all these terms (for k_e with J_e, see remark 2).
+- Controls: the old f with the word [0] is found not canonical for 73 of the 243 terms. The false embeddings that the page gives for a label on f, for h by cases and for h with f(x,y,·) first are found again. The third try ("two such sums") I did not repeat.
+
+**The Lean text**, both modules read in full.
+- `covcSent` speaks of the codes U with `prs U ≠ 0` and `prt (srcT U) = U`, with the `Cov` of `covSent` (`covc_unf`).
+- `covc_good_tgf` takes the function t ↦ prt (J t). `prt` prints the canonical source, so `J_can` is really used: with it the tree that is compared is that of J t.
+- `gfSent` on ℕ, restated with my own type of terms with three constructors and an embedding defined by recursion: in each sequence of terms some earlier one is embedded in a later one (`gf_nat`) [Lean, `scratch/AudKcn.lean`, 0 errors, 0 warnings, three standard axioms].
+- `covc_gf_prv`, `covc_cf_prv`, `nt_covc_prv`, `covc_between` and `gfSent_nat` have no hypothesis. No arrow back is stated, and the headings say so.
+
+**Not checked.** C's build and kernel replay were not repeated (his log: exit 0). The section "Equivalence" of the page gives reasons why some maps fail, not a proof that none exists; it says so itself.
+
+## 13. The bound k + i (`finite-form/NOTE.md`, section 5) [hand]
+
+`RoadWeakBaseFnl*` is not committed yet; I read the hand argument in advance. **No error found.**
+- Letters: ℓ(ω²) = 3 and ℓ(ω·p + q) = 2p + q. With ℓ(2+e) ≤ ℓ(e) + 2 each term of ω²·a has at most 3 times the letters of the term of a. The map a ↦ ω²·a keeps the order and the normal form, because e ↦ 2 + e is strictly increasing.
+- The left side of the second inequality of the invariant is unchanged by both kinds of steps; I computed both.
+- Change of block: 6hᵢ₊₁ + 3hᵢ ≤ K + t gives room for 3hᵢ₊₁ + 2hᵢ₊₁ at t + 1. The new start: with y = k^(i+1) ≥ 4, 2^y ≥ y² ≥ k·y, so 2^(hᵢ) ≥ hᵢ₊₁, and hᵢ₊₁·(hᵢ + 6) ≥ 6hᵢ₊₁ + 6 because hᵢ ≥ 16.
+- To watch in Lean: k ≥ 4 must be arranged (the bound grows with k, so a larger k is harmless), and q = K + t + 1 − 3hᵢ − 2(p−1) is a subtraction that must not be cut off at 0; the first inequality gives that.
+
+## 14. Suggested texts for sections 11 and 12
+
+**ROADMAP.md.** Old:
+
+> (`covc_between`, no second reader yet)
+
+New:
+
+> (`covc_between`, second reader N:reader-1)
+
+Old:
+
+> second reader N:reader-1, except for `paArSent`; the bound k + i
+
+New:
+
+> second reader N:reader-1; the bound k + i
+
+**ROADMAP-DETAILS.md.** Old:
+
+> second reader N:reader-1, except for `paArSent`.
+
+New:
+
+> second reader N:reader-1.
+
+Old:
+
+> (`covc_between`, `gf_std`) [Lean, no second reader yet; N:kruskal-case]
+
+New:
+
+> (`covc_between`, `gf_std`) [Lean; N:kruskal-case, second reader N:reader-1]
+
+The next one is a correction: after the new sentences on the canonical codes "the smaller class" can be read as the terms over c, g, f, and that would be wrong. Old:
+
+> In ℕ the smaller class is given by two forbidden terms:
+
+New:
+
+> In ℕ the class of `ntSent` is given by two forbidden terms:
+
+**lanes/main/weak-base/EXPOSITION.md.** Old:
+
+> `covc_between` in `RoadWeakBaseKcnSen.lean`; no second reader yet]
+
+New:
+
+> `covc_between` in `RoadWeakBaseKcnSen.lean`]

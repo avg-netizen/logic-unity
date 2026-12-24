@@ -1,0 +1,4 @@
+'AudPa.pa_num' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AudPa.imp_num' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AudPa.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AudPa.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
