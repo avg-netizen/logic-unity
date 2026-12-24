@@ -262,7 +262,7 @@ Three programs look for names over such bases. Every answer is a name of the ran
 
 "Open" and "not known" refer to this project, not to the literature. Where a point has an exact form, it is written as a statement in Lean, without a proof, in `RoadCrossRootMainOpen` and `RoadCrossRootWqoOpen`; these names are given after the word "statement". A program is there a partial recursive function (`Partrec` of mathlib).
 
-- **The main question.** Is there a program that takes a tape alone, halts whenever the tape is valid with a rank below H, and then returns a name of the rank? Statement: `MainQuestion`, also `Plain.PlainMain.MainQuestion`. Without "partial recursive" the answer would be yes for a trivial reason [`names_trivial`]. For the named tapes, among them all tapes of `OrdK`, there is such a program [`names_named`, `names_ordK`].
+- **The main question.** Is there a program that takes a tape alone, halts whenever the tape is valid with a rank below H, and then returns a name of the rank? Statement: `MainQuestion`, also `Plain.PlainMain.MainQuestion`. Without "partial recursive" the answer would be yes for a trivial reason [`names_trivial`]. There is such a program for all tapes of `OrdK`, and for a larger class `NamedC tabS` that also has certain products and powers [`names_named`, `names_ordK`, second reader N:read-names]. On any tape at all, if this program halts, the name is right [`names_right`]; on some tapes of `OrdC` it does not halt.
 - **Tapes without a rank.** Are there valid tapes without a rank? If there is a normal measure, as on a measurable cardinal, there are none [`allRanked_measure`]; without such a hypothesis this is open. A *normal measure* is here an ultrafilter on a well-order that contains every final segment {x : x > a} and is closed under countable and under diagonal intersections; that one exists is a large cardinal hypothesis. Statements: `AllRanked`, `RankTest`.
 - **One root.** Is there a test for the exact condition of section 5, or a comparison that is right and always answers, at every root? Have the two tapes with five rows a rank, without a hypothesis?
 - **Calls by rule 4.** Do they lead out of `OrdK` or `OrdC`? For the other five classes the answer is yes (section 4).
@@ -299,7 +299,7 @@ also after any rows have been appended to it. On a valid tape this is the same [
 | Tapes of `OrdA` have ranks, all below H (4) | `ClassRanked` | [`Wide.OrdA.low`] |
 | The ranks of `OrdK`, `OrdC`, `OrdA` are the ordinals below H (4) | `RanksAll` | [`ordK_ranks`, `ordC_ranks`, `ordA_ranks`] |
 | The ordinals below H are those with a name (4) | `NamesAll` | [`named_iff`] |
-| A program names the ranks of `OrdK` (4) | `NamesKnown` | [`names_ordK`] |
+| A program names the ranks of `OrdK`, and is never wrong on any tape (4) | `NamesKnown` | [`names_ordK`, `names_right`] |
 | Tests for the five classes that halt on ranked tapes (4) | `TestsKnown` | [`ordP_test`, `ordK_test`, `ordC_test`, `ordW_test`, `ordA_test`] |
 | Comparison of ranks, and where it answers (4) | `CompareKnown` | [`compare_ranks`] |
 | Canonical tapes of the recursive class (2) | `CanonKnown`, `CanonRank` | [`canonical_total`, `canonical_sound`, `canonical_unique`] |
