@@ -163,7 +163,7 @@ Without a map, that is, for S(ξ) = ξ, and for ω·ξ over ω + Y one list serv
 
 RCA₀ proves neither of the two well-orders *(standard)*.
 
-For β + ξ the list may depend on the well-order and on β. In general it cannot be the same for all well-orders, even for one name β and one point [`Ref.no_common`; read by `audit-combined-17`]; in the example the name stands for two different ordinals. For the usual numbers one list serves for all well-orders in which β names the same ordinal, and the three theorems follow there from the one on ordinals [`Lsn.rebB_lists`, `Lsn.rebB_nat`, `Lsn.resM_nat`, `Lsn.resB_nat`; read by `audit-combined-21`]. The strength is:
+For β + ξ the list may depend on the well-order and on β. In general it cannot be the same for all well-orders, even for one name β and one point [`Ref.no_common`; read by `audit-combined-17`]; in the example the name stands for two different ordinals. What counts is the number of terms of β, which of them are equal, and how many elements the well-order has below the least exponent of β and between neighbouring ones: if BΣ⁰₂ holds and these agree, one list serves *(hand, `look-std`, no second reader)*. For the usual numbers one list serves for all well-orders in which β names the same ordinal, and the three theorems follow there from the one on ordinals [`Lsn.rebB_lists`, `Lsn.rebB_nat`, `Lsn.resM_nat`, `Lsn.resB_nat`; read by `audit-combined-21`]. The strength is:
 
 | Number m of points, and β | Equivalent to | In every model | Derivable | Read by |
 |---|---|---|---|---|
