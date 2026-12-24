@@ -92,7 +92,7 @@ Lake's lines "repository … has local changes" for mathlib and its companions c
 
 - **The main question:** a program for all valid tapes with a rank below H, `MainQuestion`.
 - Has every valid tape a rank? Yes, if there is a normal measure; otherwise not known.
-- Does the comparison of ranks answer for all pairs of tapes of the two largest classes, `OrdC` and `OrdA`?
+- Is there a program that compares the ranks of all pairs of tapes of the two largest classes, `OrdC` and `OrdA`? The two programs given here do not answer for all pairs (`GeminiCrossRootCompareGap.not_compareC`, `not_compareA`, by Gemini, second reader N:check-compare-gap).
 - Some valid tapes with four rows are known to be outside all these classes, for example `(0,1,2)(0,1,2,3)(2,3,4)(0,1,2,3,4,5)/3`. This one has rank 0 (that it has a rank: `RawShortRanked.short_prefix_ranked`; the value: `GeminiCrossRootFourRanked.out4_rank_zero`, by Gemini, second reader N:check-gemini-1).
 
 The list with exact statements is section 7 of the exposition. For the theorems of the library by subject, go on with [`README.md`](README.md).

@@ -29,7 +29,7 @@ Result of a check: *holds as stated*, *holds, but says less* (with the right wor
 | 14 | `GeminiCrossRootRestDecide3` | a `DecidablePred` without hypotheses, with compiled code, so a decision in principle; statement read by N:rest-computable. `RestDecided` asks for `Computable`: not proved; a draft that does not build is kept. It gives nothing for the names targets |
 | 15 | claim of 24 December, 03:10 | second part done; `ThirdJoint` only reduced to one case |
 | 16 | claim of 23 December, 14:48 | done |
-| 17 | `GeminiCrossRootCompareGap` (`…2` proves the same) | `CompareA` and `CompareC` refuted, for the two given programs only |
+| 17 | `GeminiCrossRootCompareGap` (`…2` proves the same) | `CompareA` and `CompareC` refuted, for the two given programs only. Checked, holds (N:check-compare-gap); the larger comparison `cmpExt` is not checked |
 | 18 | claim of 23 December, 15:06 | done |
 | 20 | filed 23 December | partial: the smallest open pair is (0, 7) |
 | 21, half | `GeminiMeasBothOmega` | occurrence along ω is undecidable and no program lists the minimal copies; the last step cites the MRDP theorem |
