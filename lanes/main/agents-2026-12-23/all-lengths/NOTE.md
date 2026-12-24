@@ -5,7 +5,7 @@ Grades: [Lean] is in a library module, [hand] is argued here only, [open] is not
 
 **Answer for δ = κ + ω: a theorem.** A well-founded iterate of L_{κ+ω}[V], with functions in L_{κ+ω}[V], is a level L_{κ'+ω}[V'], and the one of length θ is L_{θ+ω}[C_θ]. [Lean]
 **Answer for all lengths: the same holds for every limit δ > κ.** The condition ω·δ = δ is not needed, for iterates, comparison, stages of stages or agreement. No step fails for the levels L_δ[V] as we define them, so the
-J-levels are not needed. For successors δ there is no ultrapower at all. [Lean]
+J-levels are not needed. For successors δ no structure is the ultrapower of L_δ[V] with functions in L_δ[V], 0 < κ < δ. [Lean]
 
 ## 1. Weak or missing, first
 
@@ -15,7 +15,8 @@ J-levels are not needed. For successors δ there is no ultrapower at all. [Lean]
 - **`agree` keeps its hypothesis** that the two maps into the iterates of length θ have the same values at the ordinals below δ and δ'. `agree_club` does not have it.
 - **Not carried over to limits with ω·δ ≠ δ**: collapses of parts (`condensation_low`, `condensation_normal`) and two critical points at lengths ≥ κ⁺ (`level_two_plus`). [open]
 - **Much of the text is a copy.** `Name`, `Los`, `Iter`, `Theta`, `Step`, `Stage`, `Seed`, `Maps`, `Tail`, `Agree`, `Diag` were made by scripts (`scratch/mk*.py`) from the `CoitCld*` modules, parts of `Rel`, `Dir`, `Omega`, `Choice` too.
-  New mathematics is in `Base`, `Tru`, `Cert`, `Img`, and the names in `Choice`. The theorems for ω·δ = δ are special cases now; the old modules are not changed.
+  New mathematics is in `Base`, `Tru`, `Cert`, `Img`, and the names in `Choice`. The theorems for ω·δ = δ on existence, well-foundedness, comparison, stages of stages and agreement are special cases now.
+  `ultrapower_level`, `ultrapower_theta` and `theta_closed` are not: the old ones also give ω·δ' = δ', or δ' closed. The old modules are not changed and still needed.
 - `closed_ultrapower_level` is proved from the old module `CoitCldMain`, not from the new ones.
 - Not audited by another agent.
 
@@ -27,7 +28,7 @@ In L_δ[V], δ a limit, sets are closed under pairs, but not under recursions of
 |---|---|---|
 | truth in E ∈ L_a[V] | sequences of every finite length, up to L_{a+ω}[V] | an assignment is a set of pairs (i, x), so its rank does not grow with the formula. One b < δ has all assignments and a partial truth relation for every formula, for all E ∈ L_a[V] (`cert_unif`) |
 | "y is a definable subset of E" | certificates in L_γ[V], γ = ω·ω·(d+1) | certificates in one L_b[V], b < δ (`crt_sound`, `crt_at`, `crt_unif`) |
-| {L_β[V] : β < d} ∈ L_δ[V] | recursion below γ | induction on d: for a limit d the set is defined over L_d[V] by the certificates, so it is in L_{d+2}[V] (`exists_Y`) |
+| {L_β[V] : β < d} ∈ L_δ[V] | recursion below γ | induction on d: for a limit d the set is defined over L_d[V] by the certificates, so it is in L_δ[V] for each limit δ > d (`exists_Y`) |
 | functions of L_δ[V] | formulas over limits b < δ | `Bq`, `BF`: a relation that has, for each a < δ, one bounded formula for L_a[V] with parameters in some L_b[V], b < δ |
 
 The rest is as in `closed-delta`: names from finite sets of ordinals (`od_all`), one formula almost everywhere since ω < κ (`lg_omega`), choice almost everywhere (`choice_ae`), Łoś.
@@ -81,7 +82,7 @@ Library forms, namespace `…MainCoitPart.Dir.Ale`: `ultrapower_level`, `ultrapo
 
 Stage 3, second cell. Old: "If ω·δ = δ > κ, well-founded iterates are levels again, and two of the same length θ, θ regular and above |δ| and |δ′|, are comparable [Lean, second reader N:audit-movers, N:closed-delta]."
 New: "For every limit δ > κ, well-founded iterates of L_δ[V] are levels again, and two of the same length θ, θ regular, uncountable and above δ and δ′, are comparable [Lean, N:all-lengths, not audited; for ω·δ = δ second reader N:audit-movers].
-For successors δ there are no ultrapowers." Last cell: remove "Limits δ with ω·δ ≠ δ;".
+For successors δ there is no ultrapower with functions in L_δ[V]." Last cell: remove "Limits δ with ω·δ ≠ δ;".
 
 Row ONE MEASURE (a), second cell. Old: "Proved if ω·δ = δ (stage 3). For these δ also collapses, and two critical points"
 New: "Proved for all limits δ (stage 3), with stages of stages and agreement at a club of stages; table in N:all-lengths. For ω·δ = δ also collapses, and two critical points". Last cell. Old: "the theorem for limits δ with ω·δ ≠ δ, or a reason

@@ -4,7 +4,7 @@ import LogicUnity.CrossRepo.RoadCrossRootMainCoitMixUp
 /-!
 # Small levels at almost all ξ < κ have a limit at κ
 
-`exists_lim`: U is a normal measure on all subsets of κ, and for almost all ξ < κ there is given a small level L_{d ξ}[W ξ] at ξ. Then there is a small level L_d'[W'] at κ, their limit:
+`exists_lim`: U is a normal measure on all subsets of κ, and for almost all ξ < κ there is given a small level L_{d ξ}[W ξ] at ξ with `LongC ξ (d ξ)`, so that d ξ is a limit of ordinals e > ξ with ω^e = e. Then there is a small level L_d'[W'] at κ, their limit:
 if t ξ ⊆ ξ is in L_{d ξ}[W ξ] for almost all ξ, then the set y of the b < κ with b ∈ t ξ for almost all ξ is in L_d'[W'], and y ∈ W' iff t ξ ∈ W ξ for almost all ξ.
 -/
 

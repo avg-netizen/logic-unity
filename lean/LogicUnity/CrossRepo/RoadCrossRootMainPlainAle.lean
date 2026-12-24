@@ -36,7 +36,8 @@ def LimitUltrapowerLevel : Prop := ∀ (κ δ : Ordinal.{u}) (V : Set ZFSet.{u})
     ∃ (κ' δ' : Ordinal.{u}) (V' : Set ZFSet.{u}), Order.IsSuccLimit δ' ∧ δ ≤ δ' ∧ κ' < δ' ∧ NormalFor V' κ' δ' ∧ (δ = κ + ω → δ' = κ' + ω) ∧
       ∃ i : N.M → (lev V' δ').M, IsIso i ∧ (i (j K)).1 = κ'.toZFSet
 
-/-- **The form δ = ω^(ω^a), a > 0, is kept.** (For limits a this is `UltrapowerLevel`.) These are the δ > ω that are closed under multiplication. -/
+/-- **The form δ = ω^(ω^a), a > 0, is kept.** These are the δ > ω that are closed under multiplication.
+`UltrapowerLevel` says more for limits a: a' is a limit too, and κ goes to κ'. -/
 def ClosedUltrapowerLevel : Prop := ∀ (κ a δ : Ordinal.{u}) (V : Set ZFSet.{u}), 0 < a → δ = ω ^ (ω ^ a) → NormalFor V κ δ →
   ∀ K : (lev V δ).M, K.1 = κ.toZFSet → ∀ (W : Type u) [LinearOrder W] [WellFoundedLT W] (N : Str.{u+1}) (j : (lev V δ).M → N.M), IsIterate K W N j → WellFounded N.E →
     ∃ (κ' a' δ' : Ordinal.{u}) (V' : Set ZFSet.{u}), 0 < a' ∧ δ' = ω ^ (ω ^ a') ∧ δ ≤ δ' ∧ κ' < δ' ∧ NormalFor V' κ' δ' ∧ ∃ i : N.M → (lev V' δ').M, IsIso i

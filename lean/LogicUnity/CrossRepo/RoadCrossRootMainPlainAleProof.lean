@@ -256,7 +256,9 @@ theorem succ_no_ultrapower : SuccNoUltrapower.{u} := by
   rw [Ordinal.rank_toZFSet] at r1
   exact absurd (r1.trans_le (Order.lt_succ_iff.mp r2)) (lt_irrefl _)
 
-/-! ### The earlier statements are special cases -/
+/-! ### Existence, well-foundedness and comparison: the earlier statements are special cases
+
+This does not hold for `UltrapowerLevel` and `UltrapowerTheta`: they also give δ' = ω^(ω^a') with a limit a'. -/
 
 theorem opow_limit {a : Ordinal.{u}} (ha : Order.IsSuccLimit a) : Order.IsSuccLimit (ω ^ (ω ^ a) : Ordinal.{u}) := (MainCoitPart.closed_opow.mpr ⟨a, ha.bot_lt, rfl⟩).isLimit
 

@@ -19,7 +19,6 @@ import LogicUnity.CrossRepo.RoadCrossRootMainBenchPrdDef
 import LogicUnity.CrossRepo.RoadCrossRootMainBenchStrCore
 import LogicUnity.CrossRepo.RoadCrossRootMainBenchStrTab
 import LogicUnity.CrossRepo.RoadCrossRootMainCoitBndPlain
-import LogicUnity.CrossRepo.RoadCrossRootMainCoitCldStep
 import LogicUnity.CrossRepo.RoadCrossRootMainCoitCrdCard
 import LogicUnity.CrossRepo.RoadCrossRootMainCoitCrdHold
 import LogicUnity.CrossRepo.RoadCrossRootMainCoitDisCtb
@@ -49,6 +48,7 @@ import LogicUnity.CrossRepo.RoadCrossRootMainMeasPrdFour
 import LogicUnity.CrossRepo.RoadCrossRootMainMeasSumComp
 import LogicUnity.CrossRepo.RoadCrossRootMainMeasSumName
 import LogicUnity.CrossRepo.RoadCrossRootMainMeasSumOrder
+import LogicUnity.CrossRepo.RoadCrossRootMainPlainAleProof
 import LogicUnity.CrossRepo.RoadCrossRootMainPlainIterProof
 import LogicUnity.CrossRepo.RoadCrossRootMainPlainIterUnique
 import LogicUnity.CrossRepo.RoadCrossRootMainPlainJJump
@@ -99,12 +99,16 @@ import LogicUnity.CrossRepo.RoadCrossRootMainPlainMoreProof
 #print axioms LogicUnity.CrossRepo.MainCoitPart.Dir.Cld.Low.level_two_plus
 #check @LogicUnity.CrossRepo.MainCoitPart.Dir.Cld.Low.short_fails
 #print axioms LogicUnity.CrossRepo.MainCoitPart.Dir.Cld.Low.short_fails
-#check @LogicUnity.CrossRepo.MainCoitPart.Dir.Cld.ultrapower_level
-#print axioms LogicUnity.CrossRepo.MainCoitPart.Dir.Cld.ultrapower_level
-#check @LogicUnity.CrossRepo.MainCoitPart.Dir.Cld.ultrapower_theta
-#print axioms LogicUnity.CrossRepo.MainCoitPart.Dir.Cld.ultrapower_theta
-#check @LogicUnity.CrossRepo.MainCoitPart.Dir.Cld.compare_theta
-#print axioms LogicUnity.CrossRepo.MainCoitPart.Dir.Cld.compare_theta
+#check @LogicUnity.CrossRepo.PlainMeas.limit_iterates_exist
+#print axioms LogicUnity.CrossRepo.PlainMeas.limit_iterates_exist
+#check @LogicUnity.CrossRepo.PlainMeas.limit_ultrapower_level
+#print axioms LogicUnity.CrossRepo.PlainMeas.limit_ultrapower_level
+#check @LogicUnity.CrossRepo.PlainMeas.limit_ultrapower_theta
+#print axioms LogicUnity.CrossRepo.PlainMeas.limit_ultrapower_theta
+#check @LogicUnity.CrossRepo.PlainMeas.limit_compare_theta
+#print axioms LogicUnity.CrossRepo.PlainMeas.limit_compare_theta
+#check @LogicUnity.CrossRepo.PlainMeas.limit_agree_club
+#print axioms LogicUnity.CrossRepo.PlainMeas.limit_agree_club
 #check @LogicUnity.CrossRepo.MainCoitPart.map_sigma
 #print axioms LogicUnity.CrossRepo.MainCoitPart.map_sigma
 #check @LogicUnity.CrossRepo.PlainMeas.maps_elementary_card
