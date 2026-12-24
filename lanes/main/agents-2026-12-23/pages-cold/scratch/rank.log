@@ -1,0 +1,28 @@
+two rows 0  stem 1
+P rule 4
+ m 0 rows 3 rank 1 
+ m 1 rows 4 rank 2 (0,1,2,4,5)/2
+ m 2 rows 6 rank 4 (0,1,2,4,5)/2 (0,1,2,5,6)/2 (0,1,2,6,7)/2
+ m 3 rows 10 rank 8 (0,1,2,4,5)/2 (0,1,2,5,6)/2 (0,1,2,6,7)/2 (0,1,2,7,8)/2 (0,1,2,8,9)/2 (0,1,2,9,10)/2 (0,1,2,10,11)/2
+ m 4 rows 18 rank 16 
+ m 5 rows 34 rank 32 
+ m 6 rows 66 rank 64 
+rule 2: 2 0
+rule 2: 2 1
+rule 5: 5 copy (0,1,3,4,5)/2 result (0,1,2,3,4,5)/3 (0,1,2,3,4,5,6)/3
+Qi copy 1 (0,1,2,4,5)/2
+Qi, two copies and one completion: agree
+tapes on the way 14840 with a long odd row after rule 5 672 all valid
+blocks [8, 0, 16, 21]
+seed: 8 rows agree
+base step (3,4,j,j+1)(0,1,2,j,j+1,j+2)/3
+move s s () (): 24 rows agree, valid
+word 0: 45 rows agree
+word 01: 46 rows agree
+  word () sum in x (exponents of omega): []
+  word 0 sum in x (exponents of omega): [()]
+  word 00 sum in x (exponents of omega): see below
+  word 01 sum in x (exponents of omega): [((), 1, ())]
+  word 010 sum in x (exponents of omega): see below
+  word 011 sum in x (exponents of omega): [((), 2, ())]
+  word 012 sum in x (exponents of omega): [(((), 1, ()), 1, ())]

@@ -1,0 +1,11 @@
+numbers of crit u_i (12 = at least 12): [0, 1, 2, 4, 12, 12, 12]
+j   on 0,1,2: [1, 2, 4]   j.j on 0,1: [0, 2]
+u_0..u_3 on 3: [8, 6, 5, 3]   u_0,u_1,u_2 on 0: [1, 0, 0]
+two omissions on mark 0: 2 2   reuse: 2 2
+u_0(0)= 1  u_0(2)= 4
+support of mark 0 : [0]
+support of mark 3 : [0, 1, 2]
+A_1: 2 o 2 = [2]; A_2: 2 o 2 = [2]; A_3: 6 o 6 = [6]; A_4: 14 o 14 = [14]; coherent: True
+j: 0->1,1->2,2->4: [1, 2, 4]
+words with critical point 0, 0->2, 1->4: they send 2 to {12} (12 = at least 12)
+words with 0->1, 1->2 send 2 to {4, 5, 6, 7, 8, 9, 10, 11, 12}
