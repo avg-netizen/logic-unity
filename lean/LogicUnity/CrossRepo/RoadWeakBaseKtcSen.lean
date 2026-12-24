@@ -5,12 +5,13 @@ import LogicUnity.CrossRepo.RoadWeakBaseSocTree
 # WEAK BASE, the case of Kruskal's theorem, part 5: the sentences, and derivations in RCA₀
 
 Terms over the symbols c (constant), g (one place), h and k (two places), f (three places). Each sentence says that each sequence of terms of a class has t_i embedded in t_j for some i < j.
-* `fuSent`: all terms. **`ntSent`**: the terms in which the second place of k contains neither g nor f. `foSent`: the terms without k. `oneSent`: the terms over c and f only.
+* `fuSent`: all terms. **`ntSent`**: the terms in which the second place of k contains neither g nor f. `foSent`: the terms without k. `cfSent`: the terms over c and f only.
 * **`cov_nt_prv`: RCA₀ derives `covSent ⟺ ntSent`**, where `covSent` (`RoadWeakBaseLinCod`) is the covering principle for recognized tapes.
-* So RCA₀ derives ktSent ⟹ fuSent ⟹ covSent ⟹ foSent ⟹ oneSent (`kt_fu_prv`, `fu_cov_prv`, `cov_fo_prv`, `fo_one_prv`), and `nt_cod_prv`: ntSent ⟹ the canonical codes are a well-order.
+* So RCA₀ derives ktSent ⟹ fuSent ⟹ covSent ⟹ foSent ⟹ cfSent (`kt_fu_prv`, `fu_cov_prv`, `cov_fo_prv`, `fo_cf_prv`), and `nt_cod_prv`: ntSent ⟹ the canonical codes are a well-order.
 * **`nomap_prv`**: RCA₀ derives that, if the covering principle holds, no function maps all terms to terms of `ntSent` without false embeddings.
-* `one_iff`, `fo_iff`, `nt_iff`, `lab_iff`, `fu_iff`: what the classes are, in each model. On ℕ: `KTm`, `KTm.Le` are the terms and their embedding as inductive types; `le_std`, `nt_std`: the sentence `ntSent` in ℕ speaks about them. `ntSent_nat`: it is true in ℕ.
-Neighbour that RCA₀ refutes: `eqtSent_not`, the statement for `oneSent` with equality in place of the embedding.
+* `no_map_tr`: the same for all trees of Σ, as a theorem in every model.
+* `cf_iff`, `fo_iff`, `nt_iff`, `lab_iff`, `fu_iff`: what the classes are, in each model. On ℕ: `KTm`, `KTm.Le` are the terms and their embedding as inductive types; `le_std`, `nt_std`: the sentence `ntSent` in ℕ speaks about them. `ntSent_nat`: it is true in ℕ.
+Neighbour that RCA₀ refutes: `eqtSent_not`, the statement for `cfSent` with equality in place of the embedding.
 -/
 
 namespace LogicUnity.CrossRepo.WeakBase.Uni
@@ -33,12 +34,12 @@ theorem sig_isF : Sig0 𝔐 fun v : Fin 1 → 𝔐.N => IsF (v 0) := by unfold I
 def NoK (j : 𝔐.N) : Prop := ¬ j = 1
 theorem sig_noK : Sig0 𝔐 fun v : Fin 1 → 𝔐.N => NoK (v 0) := by unfold NoK; rdd
 /-- **The terms over one constant and one symbol with three places.** -/
-def One (t : 𝔐.N) : Prop := Cx IsF All t
+def Cf (t : 𝔐.N) : Prop := Cx IsF All t
 /-- **The terms over c, g, h, f.** -/
 def Fou (t : 𝔐.N) : Prop := Cx NoK All t
 
 variable {t : 𝔐.N}
-theorem one_iff : One t ↔ t = cc ∨ ∃ x y z, t = ff x y z ∧ One x ∧ One y ∧ One z := by
+theorem cf_iff : Cf t ↔ t = cc ∨ ∃ x y z, t = ff x y z ∧ Cf x ∧ Cf y ∧ Cf z := by
   obtain ⟨-, n2, -, n4, -, n6⟩ := lab_ne (𝔐 := 𝔐)
   constructor
   · intro h
@@ -77,7 +78,7 @@ theorem fu_iff : Fu t ↔ t = cc ∨ (∃ x y, t = hh x y ∧ Fu x ∧ Fu y) ∨
     exacts [.inl h, .inr (.inl h), .inr (.inr (.inl ⟨x, y, e, h⟩)), .inr (.inr (.inr (.inl h))), .inr (.inr (.inr (.inr h)))]
   · rintro (rfl | ⟨x, y, rfl, h⟩ | ⟨x, y, rfl, h⟩ | ⟨x, y, z, rfl, h⟩ | ⟨x, rfl, h⟩)
     exacts [cx_cc sig_all sig_all, (cx_hh sig_all sig_all).mpr ⟨trivial, h⟩, (cx_kk sig_all sig_all).mpr ⟨trivial, trivial, h⟩, (cx_ff sig_all sig_all).mpr ⟨trivial, h⟩, (cx_gg sig_all sig_all).mpr ⟨trivial, h⟩]
-theorem one_fo (h : One t) : Fou t := cx_mono sig_isF sig_all sig_noK sig_all (fun j (h : j = 1 + 1) => show ¬ j = 1 by rw [h]; exact two_ne.2) (fun _ h => h) h
+theorem cf_fo (h : Cf t) : Fou t := cx_mono sig_isF sig_all sig_noK sig_all (fun j (h : j = 1 + 1) => show ¬ j = 1 by rw [h]; exact two_ne.2) (fun _ h => h) h
 theorem fo_nt (h : Fou t) : Nt t := by
   refine strong1 (R := fun t => Fou t → Nt t) (by rdd [(sig_cx sig_noK sig_all).ap1, sig_nt.ap1]) (fun t ih h => ?_) t h
   rcases fo_iff.mp h with rfl | ⟨x, rfl, a⟩ | ⟨x, y, rfl, a, b⟩ | ⟨x, y, z, rfl, a, b, c⟩
@@ -102,6 +103,9 @@ theorem fu_tr (h : Fu t) : Tr sig4 sig4 t := by
 omit [RCA0 𝔐] in
 /-- A smaller class. -/
 theorem good_sub {S T : 𝔐.N → Prop} {E : 𝔐.N → 𝔐.N → Prop} (w : GoodPairs {x | T x} E) (h : ∀ x, S x → T x) : GoodPairs {x | S x} E := fun F f dom => w F f fun n => h _ (dom n)
+/-- **If the covering principle holds, no function of the model maps all trees of Σ to `Nt` without false embeddings.** So KT(Σ) is not obtained from the principle by a map of trees that reflects the embedding. -/
+theorem no_map_tr (w : GoodPairs {U : 𝔐.N | Rcg U} Cov) : ¬ ∃ F : Set 𝔐.N, ∃ f : IsFun F, (∀ x, Tr sig4 sig4 x → Nt (f.val x)) ∧ ∀ x x', Tr sig4 sig4 x → Tr sig4 sig4 x' → Emb (f.val x) (f.val x') → Emb x x' :=
+  no_map sig_tr sig_emb (cov_iff_nt.mp w) (fun _ h => fu_tr (nt_fu h)) (fu_tr kg_fu) fun _ => kg_far
 end
 
 /-! ### Their formulas -/
@@ -115,22 +119,22 @@ def dCx {A P : ∀ (𝔐 : Model.{0}) [RCA0 𝔐], 𝔐.N → Prop} (hA : ∀ (�
       by_cases e : t = 0
       · subst e; simp [atom, fun j x y z : 𝔐.N => (node_ne (j := j) (x := x) (y := y) (z := z)).symm, (cons_ne _ _).symm]
       · rw [h _ (t1_lt e), h _ (t2_lt e), h _ (t3_lt e)]
-def dAll : Df (n := 1) (k := 0) fun 𝔐 _ v _ => All (v 0 : 𝔐.N) := Df.tru
+def dAny : Df (n := 1) (k := 0) fun 𝔐 _ v _ => All (v 0 : 𝔐.N) := Df.tru
 def dLow : Df (n := 1) (k := 0) fun 𝔐 _ v _ => Low (v 0 : 𝔐.N) := by unfold Low; dff
 def dIsF : Df (n := 1) (k := 0) fun 𝔐 _ v _ => IsF (v 0 : 𝔐.N) := by unfold IsF; dff
 def dNoK : Df (n := 1) (k := 0) fun 𝔐 _ v _ => NoK (v 0 : 𝔐.N) := by unfold NoK; dff
-def dLab : Df (n := 1) (k := 0) fun 𝔐 _ v _ => Lab (v 0 : 𝔐.N) := dCx (fun _ _ => sig_low) (fun _ _ => sig_all) dLow dAll
-def dNt : Df (n := 1) (k := 0) fun 𝔐 _ v _ => Nt (v 0 : 𝔐.N) := dCx (fun _ _ => sig_all) (fun _ _ => sig_lab) dAll dLab
-def dFu : Df (n := 1) (k := 0) fun 𝔐 _ v _ => Fu (v 0 : 𝔐.N) := dCx (fun _ _ => sig_all) (fun _ _ => sig_all) dAll dAll
-def dOne : Df (n := 1) (k := 0) fun 𝔐 _ v _ => One (v 0 : 𝔐.N) := dCx (fun _ _ => sig_isF) (fun _ _ => sig_all) dIsF dAll
-def dFou : Df (n := 1) (k := 0) fun 𝔐 _ v _ => Fou (v 0 : 𝔐.N) := dCx (fun _ _ => sig_noK) (fun _ _ => sig_all) dNoK dAll
+def dLab : Df (n := 1) (k := 0) fun 𝔐 _ v _ => Lab (v 0 : 𝔐.N) := dCx (fun _ _ => sig_low) (fun _ _ => sig_all) dLow dAny
+def dNt : Df (n := 1) (k := 0) fun 𝔐 _ v _ => Nt (v 0 : 𝔐.N) := dCx (fun _ _ => sig_all) (fun _ _ => sig_lab) dAny dLab
+def dFu : Df (n := 1) (k := 0) fun 𝔐 _ v _ => Fu (v 0 : 𝔐.N) := dCx (fun _ _ => sig_all) (fun _ _ => sig_all) dAny dAny
+def dCf : Df (n := 1) (k := 0) fun 𝔐 _ v _ => Cf (v 0 : 𝔐.N) := dCx (fun _ _ => sig_isF) (fun _ _ => sig_all) dIsF dAny
+def dFou : Df (n := 1) (k := 0) fun 𝔐 _ v _ => Fou (v 0 : 𝔐.N) := dCx (fun _ _ => sig_noK) (fun _ _ => sig_all) dNoK dAny
 
 /-! ### The sentences -/
 
 def dGnt : Df (n := 0) (k := 0) fun 𝔐 _ _ _ => GoodPairs {t : 𝔐.N | Nt t} Emb := .good (P := fun _ _ t => Nt t) dNt dEmb
 def dGfu : Df (n := 0) (k := 0) fun 𝔐 _ _ _ => GoodPairs {t : 𝔐.N | Fu t} Emb := .good (P := fun _ _ t => Fu t) dFu dEmb
 def dGfo : Df (n := 0) (k := 0) fun 𝔐 _ _ _ => GoodPairs {t : 𝔐.N | Fou t} Emb := .good (P := fun _ _ t => Fou t) dFou dEmb
-def dGone : Df (n := 0) (k := 0) fun 𝔐 _ _ _ => GoodPairs {t : 𝔐.N | One t} Emb := .good (P := fun _ _ t => One t) dOne dEmb
+def dGcf : Df (n := 0) (k := 0) fun 𝔐 _ _ _ => GoodPairs {t : 𝔐.N | Cf t} Emb := .good (P := fun _ _ t => Cf t) dCf dEmb
 /-- **Kruskal's theorem for the terms over c, g, h, k, f in which the second place of k contains neither g nor f.** -/
 def ntSent : Sentence := dGnt.φ
 /-- Kruskal's theorem for all terms over c, g, h, k, f. -/
@@ -138,13 +142,13 @@ def fuSent : Sentence := dGfu.φ
 /-- Kruskal's theorem for the terms over c, g, h, f. -/
 def foSent : Sentence := dGfo.φ
 /-- Kruskal's theorem for the terms over one constant and one symbol with three places. -/
-def oneSent : Sentence := dGone.φ
+def cfSent : Sentence := dGcf.φ
 /-- **What `ntSent` says in a model of RCA₀.** -/
 theorem tru_ntSent (𝔐 : Model.{0}) [RCA0 𝔐] : Tru 𝔐 ntSent ↔ GoodPairs {t : 𝔐.N | Nt t} Emb := dGnt.tru_iff 𝔐
 theorem tru_fuSent (𝔐 : Model.{0}) [RCA0 𝔐] : Tru 𝔐 fuSent ↔ GoodPairs {t : 𝔐.N | Fu t} Emb := dGfu.tru_iff 𝔐
 theorem tru_foSent (𝔐 : Model.{0}) [RCA0 𝔐] : Tru 𝔐 foSent ↔ GoodPairs {t : 𝔐.N | Fou t} Emb := dGfo.tru_iff 𝔐
-/-- What `oneSent` says in a model of RCA₀. -/
-theorem tru_oneSent (𝔐 : Model.{0}) [RCA0 𝔐] : Tru 𝔐 oneSent ↔ GoodPairs {t : 𝔐.N | One t} Emb := dGone.tru_iff 𝔐
+/-- What `cfSent` says in a model of RCA₀. -/
+theorem tru_cfSent (𝔐 : Model.{0}) [RCA0 𝔐] : Tru 𝔐 cfSent ↔ GoodPairs {t : 𝔐.N | Cf t} Emb := dGcf.tru_iff 𝔐
 
 /-- **RCA₀ derives: the covering principle for recognized tapes holds iff Kruskal's theorem holds for the terms over c, g, h, k, f in which the second place of k contains neither g nor f.** -/
 theorem cov_nt_prv : Prv RCA (covSent ⟺ ntSent) := (dCovGood.iff dGnt).prv fun _ _ => cov_iff_nt
@@ -154,9 +158,9 @@ theorem kt_fu_prv : Prv RCA (ktSent ⟹ fuSent) := prv_imp dKt dGfu fun _ _ w =>
 theorem fu_cov_prv : Prv RCA (fuSent ⟹ covSent) := prv_imp dGfu dCovGood fun _ _ w => good_cov (good_sub w fun _ => nt_fu)
 /-- **RCA₀ derives: the covering principle implies Kruskal's theorem for the terms over one constant and symbols with 1, 2 and 3 places.** -/
 theorem cov_fo_prv : Prv RCA (covSent ⟹ foSent) := prv_imp dCovGood dGfo fun _ _ w => good_sub (cov_iff_nt.mp w) fun _ => fo_nt
-theorem fo_one_prv : Prv RCA (foSent ⟹ oneSent) := prv_imp dGfo dGone fun _ _ w => good_sub w fun _ => one_fo
+theorem fo_cf_prv : Prv RCA (foSent ⟹ cfSent) := prv_imp dGfo dGcf fun _ _ w => good_sub w fun _ => cf_fo
 /-- **RCA₀ derives: the covering principle implies Kruskal's theorem for the terms over one constant and one symbol with three places.** -/
-theorem cov_one_prv : Prv RCA (covSent ⟹ oneSent) := prv_imp dCovGood dGone fun _ _ w => good_sub (cov_iff_nt.mp w) fun _ h => fo_nt (one_fo h)
+theorem cov_cf_prv : Prv RCA (covSent ⟹ cfSent) := prv_imp dCovGood dGcf fun _ _ w => good_sub (cov_iff_nt.mp w) fun _ h => fo_nt (cf_fo h)
 /-- RCA₀ derives: `ntSent` implies that no sequence of canonical codes descends. -/
 theorem nt_nd_prv : Prv RCA (ntSent ⟹ ndSent) := prv_imp dGnt dNd fun 𝔐 _ w => by
   have := no_descent_of_good (good_sub (S := fun U : 𝔐.N => Cod U) (good_cov w) fun _ h => rcg_of_cod h)
@@ -184,11 +188,11 @@ theorem nomap_prv : Prv RCA (covSent ⟹ ∼mapSent) := prv_imp dCovGood dMap.no
 
 /-! ### A neighbour that is refuted -/
 
-def dEqt : Df (n := 0) (k := 0) fun 𝔐 _ _ _ => GoodPairs {t : 𝔐.N | One t} fun s t => s = t := .good (P := fun _ _ t => One t) (E := fun _ _ s t => s = t) dOne (.eqF (.var 0) (.var 1))
+def dEqt : Df (n := 0) (k := 0) fun 𝔐 _ _ _ => GoodPairs {t : 𝔐.N | Cf t} fun s t => s = t := .good (P := fun _ _ t => Cf t) (E := fun _ _ s t => s = t) dCf (.eqF (.var 0) (.var 1))
 def eqtSent : Sentence := dEqt.φ
 /-- **With equality in place of the embedding the statement for one constant and one symbol is refuted in RCA₀.** -/
 theorem eqtSent_not : Prv RCA (∼eqtSent) := dEqt.not.prv fun 𝔐 _ w => by
-  obtain ⟨F, f, f0, fs⟩ := rec_ex (𝔐 := 𝔐) (R := fun _ x x' => x' = ff x x x) (by unfold ff; tdd) (P := One) (sig_cx sig_isF sig_all) (a := cc) (one_iff.mpr (.inl rfl)) fun _ x h => ⟨_, one_iff.mpr (.inr ⟨x, x, x, rfl, h, h, h⟩), rfl⟩
+  obtain ⟨F, f, f0, fs⟩ := rec_ex (𝔐 := 𝔐) (R := fun _ x x' => x' = ff x x x) (by unfold ff; tdd) (P := Cf) (sig_cx sig_isF sig_all) (a := cc) (cf_iff.mpr (.inl rfl)) fun _ x h => ⟨_, cf_iff.mpr (.inr ⟨x, x, x, rfl, h, h, h⟩), rfl⟩
   have hf : Fn fun v : Fin 1 → 𝔐.N => f.val (v 0) := ⟨(IsFun.graph f (.var 1) (.var 0)).of_iff fun _ => eq_comm⟩
   have up : ∀ j i, i < j → f.val i < f.val j := by
     refine strong2 (by rdd [hf.app1]) fun j ih i l => ?_
@@ -358,10 +362,10 @@ theorem nt_std : Tru standard ntSent ↔ ∀ s : ℕ → KTm, (∀ n, Ok (s n)) 
     choose s o e using fun n => (nt_cod_std _).mp (d n)
     obtain ⟨i, j, l, k⟩ := w s o
     exact ⟨i, j, l, by rw [← e i, ← e j]; exact le_std.mpr k⟩
-/-- `fuSent`, `ntSent`, `foSent`, `oneSent` are true in ℕ. -/
-theorem ntSent_nat : Tru standard fuSent ∧ Tru standard ntSent ∧ Tru standard foSent ∧ Tru standard oneSent := by
+/-- `fuSent`, `ntSent`, `foSent`, `cfSent` are true in ℕ. -/
+theorem ntSent_nat : Tru standard fuSent ∧ Tru standard ntSent ∧ Tru standard foSent ∧ Tru standard cfSent := by
   have w : GoodPairs {t : standard.N | Fu t} Emb := good_sub kt_nat fun _ => fu_tr
-  exact ⟨(tru_fuSent _).mpr w, (tru_ntSent _).mpr (good_sub w fun _ => nt_fu), (tru_foSent _).mpr (good_sub w fun _ h => nt_fu (fo_nt h)), (tru_oneSent _).mpr (good_sub w fun _ h => nt_fu (fo_nt (one_fo h)))⟩
+  exact ⟨(tru_fuSent _).mpr w, (tru_ntSent _).mpr (good_sub w fun _ => nt_fu), (tru_foSent _).mpr (good_sub w fun _ h => nt_fu (fo_nt h)), (tru_cfSent _).mpr (good_sub w fun _ h => nt_fu (fo_nt (cf_fo h)))⟩
 
 end
 end LogicUnity.CrossRepo.WeakBase.Uni
