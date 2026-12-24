@@ -84,6 +84,11 @@ The plan now takes a closed tree to be a derivation of PAT with an assignment of
 
 *Checks* (`scratch/AudDrv.lean`, exit 0, standard axioms): ∀x x = x has a derivation with exactly this end sequent (`all_refl`); the ∀-rule and the induction rule are refused if a is in a side formula (`bad_all`, `bad_ind`); 0, a loose variable, the constant 1 are refused (`refused`).
 
-## 8. Not done
+## 8. The reduction with assignments, as a program (`proto-env.py`, not committed when read)
 
-G4 to G6 (reduction, sequence, sentence) and the comparison for G7 do not exist yet.
+The author's new program is the design for G4. It avoids the trap of section 6: `ch(m, T)` takes the number m as an argument and changes the assignment only at the leaf that is the premise of the ∀. I went through `hdr`, `ch`, `Sub` by the table in section 3: right in each case. New against the plan: a cut inside a derivation first becomes a cut node of the tree, by a step of its own; its ordinal has a 1 added for that. The four kinds of the author's runs and one of mine (another start number) show no failure; with the trap switched on the program fails.
+*To look at in the module:* in the case "both principal" the recursion calls `ch(w, U)` with a new number w, the witness from the other side. So ch is a recursion in which the parameter changes, and RCA₀ needs a bound for w (or another form of the definition).
+
+## 9. Not done
+
+G4 to G6 as modules (reduction, sequence, sentence) and the comparison for G7 did not exist when I finished.
