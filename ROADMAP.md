@@ -125,8 +125,8 @@ Open questions with a written state. A new round needs a new idea; work that is 
 
 ## Blocked for Opus 5.6 agents
 
-`lanes/main/BLOCKED-OPUS56.md` has 28 rows (24 December). Read it before you take or give a target; add a row at every stop. Blocked closes nothing: every row was open when the work stopped, and other models may take it.
-Rows: RANK (W) 3; WITNESSES (F) 2, 8, 27; CLOSURE 4–6, 26; CROSS-ROOT 1, 7, 9, 10, 13–19, 25; MIXED-MINIMA 11; RECOVER 12, 24; Track A `Limit.Exact` 20, 28; one measure 21, 22; base steps of Mixed tapes, whether the condition on the first row is needed, 23.
+`lanes/main/BLOCKED-OPUS56.md` has 29 rows (24 December). Read it before you take or give a target; add a row at every stop. Blocked closes nothing: every row was open when the work stopped, and other models may take it.
+Rows: RANK (W) 3; WITNESSES (F) 2, 8, 27; CLOSURE 4–6, 26; CROSS-ROOT 1, 7, 9, 10, 13–19, 25; MIXED-MINIMA 11; RECOVER 12, 24; Track A `Limit.Exact` 20, 28; one measure 21, 22, 29; base steps of Mixed tapes, whether the condition on the first row is needed, 23.
 
 ## Pruned
 

@@ -22,7 +22,7 @@
 | 5. CROSS-ROOT | does a program find the name of the rank from the tape? | 1, 7, 9, 10, 13–19, 25 |
 | 6. MIXED-MINIMA | does every Mixed tape have a least chart? | 11 |
 | 7. RECOVER | which maps show the same finite patterns? | 12, 24 |
-| 8. One measure | short levels; a finite calculus that says more | 21, 22 |
+| 8. One measure | short levels; a finite calculus that says more | 21, 22, 29 |
 | 9. Track A | is every critical name a critical point? | 20, 28 |
 
 ## 1. RANK (W)
