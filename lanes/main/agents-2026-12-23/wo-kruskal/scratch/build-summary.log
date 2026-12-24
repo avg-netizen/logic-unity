@@ -1,0 +1,11 @@
+1952:info: LogicUnity/CrossRepo/WideBareBandBuild.lean:170:0: 'LogicUnity.CrossRepo.WideBareBandBuild.band_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+1953:info: LogicUnity/CrossRepo/WideBareBandBuild.lean:171:0: 'LogicUnity.CrossRepo.WideBareBandBuild.append_packed_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+1954:info: LogicUnity/CrossRepo/WideBareBandBuild.lean:172:0: 'LogicUnity.CrossRepo.WideBareBandBuild.append_layout' depends on axioms: [propext, Classical.choice, Quot.sound]
+27636:✔ [5929/5930] Built LogicUnity.CrossRepo.RoadWeakBaseWoKruskalMap (5.9s)
+27637:ℹ [5930/5930] Built LogicUnity.CrossRepo.RoadWeakBaseWoKruskalSen (2.5s)
+27638:info: LogicUnity/CrossRepo/RoadWeakBaseWoKruskalSen.lean:55:0: 'LogicUnity.CrossRepo.WeakBase.Uni.gf_nd_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+27639:info: LogicUnity/CrossRepo/RoadWeakBaseWoKruskalSen.lean:56:0: 'LogicUnity.CrossRepo.WeakBase.Uni.gf_cod_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+27640:info: LogicUnity/CrossRepo/RoadWeakBaseWoKruskalSen.lean:57:0: 'LogicUnity.CrossRepo.WeakBase.Uni.wo_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+27641:info: LogicUnity/CrossRepo/RoadWeakBaseWoKruskalSen.lean:58:0: 'LogicUnity.CrossRepo.WeakBase.Uni.gf_eps_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+27642:Build completed successfully (5930 jobs).
+27643:EXIT 0 ; PEAK anonymous memory of a descendant: 398432 kB
