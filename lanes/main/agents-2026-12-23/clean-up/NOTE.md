@@ -59,3 +59,7 @@ Not found by this search: a wrong name that some other constant happens to have,
 ## 5. Suggested text
 
 **lanes/main/weak-base/EXPOSITION.md**, line 5. Old: `because the modules of the two groups use some names twice and cannot be imported together.` New: `because until 24 December the modules of the two groups used some names twice; now all can be imported together.`
+
+## Addition (main thread)
+
+Kernel replay of the 35 renamed modules after the renaming: exit 0 for all (`scratch/replay-renamed.log`).
