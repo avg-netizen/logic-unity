@@ -130,7 +130,7 @@ RCA₀ is the usual weak base theory of reverse mathematics: computable sets, an
 | Steps (a), (b), (c) and linearity for the ordinary numbers, without ranks of tapes [`covers_iff_emb`, `covers_clash_free`, `before_trans_free`, `before_linear`] | Lean | `audit-10`, `audit-mixed` |
 | In every model of RCA₀, and as sentences, base ε | Lean | `audit-finite-1`, `audit-finite-2`, `audit-final`; row by row in `weak-base/EXPOSITION.md` |
 | Trees of rows [`tree_rows`, `cov_tre`]; ⊑ | Lean | `audit-combined-9`; `audit-combined-13` |
-| Every base | *(hand)*, and Lean | `audit-combined-16` (the paper proof, and an earlier version in Lean with one more condition); the present statements in Lean: nobody |
+| Every base | *(hand)*, and Lean | `audit-combined-16` (the paper proof, and an earlier version in Lean with one more condition), `audit-combined-20` (the present statements in Lean) |
 
 **Is KT(Σ) the right hypothesis?** It follows in RCA₀ from Kruskal's theorem for trees with at most three children at each node and labels from a well-quasi-order [`Kru.kt_of_ktl`]. That theorem is equivalent over RCA₀ to "if X is a well-order, so is ϑ(Ω³·X)" *(source: Buriola and Weiermann, arXiv 2511.11196v2, Theorem 3.1; its proof was not checked here)*. This is an upper bound, and probably a generous one. Nobody has shown that KT(Σ) follows from the well-ordering of the canonical tapes, nor what KT(Σ) is equivalent to.
 
