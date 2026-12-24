@@ -100,7 +100,7 @@ S = K needs a failure excluded in all three. No failure is known to occur.
 | 2. a movement from x to a larger y, with u fixed, both below m, and a roof above m | open |
 | 3. sources of pins, all reaching m, accumulate at a point between u and m | open |
 
-These are necessary conditions for S_E < C_E, not sufficient ones. S_E = C_E needs all three excluded.
+These are necessary conditions for S_E < C_E, not sufficient ones. A sufficient condition for S_E = C_E: *walls*, points past which certain rows can be moved freely, come arbitrarily close to S_E (`stageOne_eq_coreLimit_of_cofinal_walls`, our own, no second reader yet); whether they do is open. S_E = C_E needs all three excluded.
 
 **Read first.** N:check-closure-e, sections 1 and 4; [`claude-2026-12-22/E-RESIDUAL.md`](claude-2026-12-22/E-RESIDUAL.md).
 

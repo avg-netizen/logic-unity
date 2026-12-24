@@ -55,7 +55,8 @@ another target. Other models may take them. "Since then" repeats what later clai
 | Gemini's partial results on CLOSURE on I, checked (`check-closure-i`) | 4 | E | no stop; four modules hold; S = K open, what is left is stated in three parts |
 | Gemini's and Dot's partial results on CLOSURE on E, checked (`check-closure-e`) | 5 | E | no stop; hold; S_E = C_E open, three cases left |
 | whether the proof of the settled question on I (A-R2312) carries over to E, and where it breaks (`closure-e-transfer`) | 5 | E | no stop; it does not: putting the low pins of mixed rows back is not proved on E, and that is equivalent to S = C |
-| one row with two fixed low pins, statement (L) of A-R1604 (`closure-e-two-pins`) | 5 | E | running since 14:06 |
+| one row with two fixed low pins, statement (L) of A-R1604 (`closure-e-two-pins`) | 5 | E | no stop; proved except if the new second pin lies between the old ones with no wall above it; walls cofinal below S would give S = C, open |
+| how far walls reach: is there one above ε₀·ω+2, does one give the next (`closure-e-walls`) | 5 | E | running since 14:14 |
 | Gemini's partial results on fixed row width, checked (`check-rank-width`) | 3 | C | no stop; both modules hold, neither decides (W); first open width 5 |
 | Gemini's partial results on forward completion, checked (`check-witness-forward`) | 2, 8 | C | no stop; the theorems hold and settle no new case; the file SplitBound proves nothing of its header |
 | Gemini's partial result on `Limit.Exact`, checked (`check-limit-exact`) | 20 | B | no stop; both modules hold, the question stays open; '(0, 7)' is the first pair not settled, not the only one |
