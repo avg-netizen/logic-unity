@@ -1,0 +1,5 @@
+pairs 20000, different answers 0 , calls above 2|u||v| 0 , largest quotient calls/(|u||v|) for |u|,|v| > 3: (13, 9, 5)
+  u with itself, left (|u|, calls): [(3, 4), (5, 7), (7, 10), (9, 13), (11, 16), (13, 19), (15, 22), (17, 25), (19, 28), (21, 31)]
+  u with itself, right (|u|, calls): [(3, 4), (5, 7), (7, 10), (9, 13), (11, 16), (13, 19), (15, 22), (17, 25), (19, 28), (21, 31)]
+  u with itself, kid (|u|, calls): [(5, 6), (9, 11), (13, 16), (17, 21), (21, 26), (25, 31), (29, 36), (33, 41), (37, 46), (41, 51)]
+  u with itself, both (|u|, calls): [(7, 8), (19, 22), (43, 50)]

@@ -1,0 +1,8 @@
+bigrun: exit 0, peak 4839 MB
+leanchecker RoadMixedCostChain RoadMixedCostSize: exit 0
+bigrun: exit 0, peak 4669 MB
+leanchecker RoadMixedCostCompare RoadMixedCostScript: exit 0
+bigrun: exit 0, peak 5015 MB
+leanchecker RoadMixedCostShare RoadMixedCostParse: exit 0
+bigrun: exit 0, peak 5159 MB
+leanchecker RoadMixedCostScript RoadMixedCostShare: exit 0

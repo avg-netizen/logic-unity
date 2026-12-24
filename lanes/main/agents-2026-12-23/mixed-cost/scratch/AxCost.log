@@ -1,0 +1,85 @@
+332 declarations, other axioms: []
+'LogicUnity.CrossRepo.RoadMixedCost.rows_len' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadMixedCost.canonical_tape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadMixedCost.canonical_shortest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadMixedCost.rewrite_len' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadMixedCost.rewrite_len_eps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadMixedCost.src_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadMixedCost.expr_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadMixedCost.form_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadMixedCost.calls_cmp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadMixedCost.calls_tidy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadMixedCost.script_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadMixedCost.fam_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadMixedCost.fam_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadMixedCost.read_subs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadMixedCost.read_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadMixedCost.segs_len' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.RoadMixedCost.move_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadMixedCost.descend_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+@canonical_tape : ∀ {T : ℕ → LogicUnity.TrackA.Raw.Pat} {p : LogicUnity.CrossRepo.PointerCover.Stack.Mixed},
+  LogicUnity.CrossRepo.BOPath.Above.Product.Segment T →
+    p.legal →
+      List.length
+          (LogicUnity.CrossRepo.PointerCover.Stack.Mixed.tape T
+            (LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.canonical p)) ≤
+        List.length (LogicUnity.CrossRepo.PointerCover.Stack.Mixed.tape T p)
+@canonical_shortest : ∀ {T : ℕ → LogicUnity.TrackA.Raw.Pat} {p : LogicUnity.CrossRepo.PointerCover.Stack.Mixed}
+  {F : LogicUnity.CrossRepo.PointerCover.Stack.K → LogicUnity.CrossRepo.PointerCover.Stack.K}
+  {q : LogicUnity.CrossRepo.PointerCover.Stack.Mixed},
+  LogicUnity.CrossRepo.BOPath.Above.Product.Jumps T F →
+    p.legal →
+      q.legal →
+        LogicUnity.CrossRepo.PointerCover.Stack.Mixed.rank F p =
+            LogicUnity.CrossRepo.PointerCover.Stack.Mixed.rank F q →
+          List.length
+              (LogicUnity.CrossRepo.PointerCover.Stack.Mixed.tape T
+                (LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.canonical p)) ≤
+            List.length (LogicUnity.CrossRepo.PointerCover.Stack.Mixed.tape T q)
+@rewrite_len_eps : ∀ {U V : LogicUnity.TrackA.Raw.Pat},
+  LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.rewriteTape (LogicUnity.CrossRepo.BOPath.Above.Product.epsStep 5)
+        (LogicUnity.CrossRepo.BOPath.Above.Product.epsStep 5) U =
+      some V →
+    List.length V ≤ List.length U
+@src_size : ∀ {T : ℕ → LogicUnity.TrackA.Raw.Pat} {p : LogicUnity.CrossRepo.PointerCover.Stack.Mixed}
+  {U : LogicUnity.TrackA.Raw.Pat},
+  LogicUnity.CrossRepo.BOPath.Above.Product.Segment T →
+    LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Parse.decode (T 5) U = some p → ssz p ≤ List.length U
+@expr_size : ∀ {T : ℕ → LogicUnity.TrackA.Raw.Pat} {p : LogicUnity.CrossRepo.PointerCover.Stack.Mixed},
+  LogicUnity.CrossRepo.BOPath.Above.Product.Segment T →
+    p.legal →
+      esz (LogicUnity.CrossRepo.PointerCover.Stack.Mixed.toExpr 0 p) ≤
+        List.length (LogicUnity.CrossRepo.PointerCover.Stack.Mixed.rows T p)
+@calls_cmp : ∀ {T : ℕ → LogicUnity.TrackA.Raw.Pat} {p q : LogicUnity.CrossRepo.PointerCover.Stack.Mixed},
+  LogicUnity.CrossRepo.BOPath.Above.Product.Segment T →
+    p.legal →
+      q.legal →
+        nE
+            ((LogicUnity.CrossRepo.PointerCover.Stack.Mixed.toExpr 0 p).wt +
+                (LogicUnity.CrossRepo.PointerCover.Stack.Mixed.toExpr 0 q).wt +
+              1)
+            (LogicUnity.CrossRepo.PointerCover.Stack.Mixed.toExpr 0 p)
+            (LogicUnity.CrossRepo.PointerCover.Stack.Mixed.toExpr 0 q) ≤
+          2 * List.length (LogicUnity.CrossRepo.PointerCover.Stack.Mixed.rows T p) *
+            List.length (LogicUnity.CrossRepo.PointerCover.Stack.Mixed.rows T q)
+@calls_tidy : ∀ {T : ℕ → LogicUnity.TrackA.Raw.Pat} {p : LogicUnity.CrossRepo.PointerCover.Stack.Mixed},
+  LogicUnity.CrossRepo.BOPath.Above.Product.Segment T →
+    p.legal →
+      nT (LogicUnity.CrossRepo.PointerCover.Stack.Mixed.toExpr 0 p) ≤
+        List.length (LogicUnity.CrossRepo.PointerCover.Stack.Mixed.rows T p) *
+          (2 +
+            4 * List.length (LogicUnity.CrossRepo.PointerCover.Stack.Mixed.rows T p) *
+              List.length (LogicUnity.CrossRepo.PointerCover.Stack.Mixed.rows T p))
+script_size : ∀ (c : ℕ), sz (LogicUnity.CrossRepo.PointerCover.Stack.Script.read 1 (W (c + 1))) + 5 = 2 ^ (c + 4)
+read_subs : ∀ (u : List ℕ) (i : ℕ),
+  (subs (LogicUnity.CrossRepo.PointerCover.Stack.Script.read i u)).card ≤ 3 * u.length ^ 2 + u.length + 1
+read_val : ∀ (u : List ℕ) (i : ℕ),
+  (∀ (k : ℕ) (h : k < u.length), u[k] < i + k) → Vb u.length (LogicUnity.CrossRepo.PointerCover.Stack.Script.read i u)
+@move_local : ∀ {T : ℕ → LogicUnity.TrackA.Raw.Pat} {R S : LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Parse.Reader}
+  {U P : LogicUnity.TrackA.Raw.Pat},
+  LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Parse.Sound T R →
+    (∀ Q ∈ segs U, R Q = S Q) →
+      P ∈ segs U →
+        LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Parse.readMove T R P =
+          LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Parse.readMove T S P
+(72, 56, some 56)

@@ -1,0 +1,12 @@
+leaves 1 order (0,) words 5913 canonical longer: 0 largest script: [(1, 1, 1), (2, 3, 2), (3, 7, 6), (4, 13, 10), (5, 21, 14), (6, 31, 16), (7, 49, 20)]
+   word of the largest script (49, 20, (0, 1, 2, 3, 4, 5, 3))
+leaves 2 order (0, 1) words 5912 canonical longer: 0 largest script: [(1, 1, 1), (2, 3, 2), (3, 7, 6), (4, 13, 10), (5, 21, 14), (6, 31, 16)]
+leaves 2 order (1, 0) words 5912 canonical longer: 0 largest script: [(1, 1, 1), (2, 3, 2), (3, 7, 6), (4, 13, 10), (5, 21, 14), (6, 31, 16)]
+   word of the largest script (31, 16, (0, 2, 3, 4, 5, 3))
+leaves 3 order (0, 1, 2) words 2955 canonical longer: 0 largest script: [(1, 1, 1), (2, 3, 2), (3, 7, 6), (4, 13, 10), (5, 21, 14)]
+leaves 3 order (0, 2, 1) words 2955 canonical longer: 0 largest script: [(1, 1, 1), (2, 3, 2), (3, 7, 6), (4, 13, 10), (5, 21, 14)]
+leaves 3 order (1, 0, 2) words 2955 canonical longer: 0 largest script: [(1, 1, 1), (2, 3, 2), (3, 7, 6), (4, 13, 10), (5, 21, 14)]
+leaves 3 order (1, 2, 0) words 2955 canonical longer: 0 largest script: [(1, 1, 1), (2, 3, 2), (3, 7, 6), (4, 13, 10), (5, 21, 14)]
+leaves 3 order (2, 0, 1) words 2955 canonical longer: 0 largest script: [(1, 1, 1), (2, 3, 2), (3, 7, 6), (4, 13, 10), (5, 21, 14)]
+leaves 3 order (2, 1, 0) words 2955 canonical longer: 0 largest script: [(1, 1, 1), (2, 3, 2), (3, 7, 6), (4, 13, 10), (5, 21, 14)]
+   word of the largest script (21, 14, (0, 3, 4, 5, 6))
