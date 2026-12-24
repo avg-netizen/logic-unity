@@ -1,0 +1,4 @@
+I reflects: pairs/embedded A,B,C,D [308496, 28023, 230640, 27665, 230640, 5226, 172800, 12033] bad 0 []
+control plain 32160 bad 165 ('A', (1, 'S', (1, 'S', 'S', ()), ()), (1, 'S', 'S', (((1, 'S', 'S', ()), ()),)))
+control noh 46364 bad 6408 ('A', (2, 'S', 'S', ()), (1, 'S', 'S', ()))
+V {'steps': 9027, 'lost': 0, 'notdown': 0, 'equal': 0, 'stages': {0, 1, 2}, 'maxsize': 2995}
