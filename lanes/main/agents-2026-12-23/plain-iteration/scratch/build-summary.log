@@ -1,0 +1,8 @@
+tools/build.sh, 2026-12-23: RoadCrossRootMainPlainIter, ...PlainIterUnique, ...PlainIterLevel, ...PlainIterProof
+✔ [3784/3787] Built LogicUnity.CrossRepo.RoadCrossRootMainPlainIter (1.3s)
+✔ [3785/3787] Built LogicUnity.CrossRepo.RoadCrossRootMainPlainIterUnique (2.7s)
+✔ [3786/3787] Built LogicUnity.CrossRepo.RoadCrossRootMainPlainIterLevel (3.3s)
+✔ [3787/3787] Built LogicUnity.CrossRepo.RoadCrossRootMainPlainIterProof (2.4s)
+Build completed successfully (3787 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 298260 kB
+Ax.lean: 11 theorems, each [propext, Classical.choice, Quot.sound]; EXIT 0
