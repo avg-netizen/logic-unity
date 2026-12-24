@@ -45,7 +45,7 @@ another target. Other models may take them. "Since then" repeats what later clai
 | Gemini's decision of `RestK`, checked, and a computable version (`rest-computable`) | 14 | B | running since 13:31 |
 | Gemini's report on all epsilon numbers between C and H, checked; what a program needs (`eps-block-next`) | 13 | C | no stop; the report holds as stated; then a computable table from C to H (`eps-table`), no stop, proved [Lean] |
 | the epsilon numbers from ε_(ε₀) to ζ₀ (`eps-low`) | 13 | C | no stop; proved [Lean] |
-| second reading of the tables (`eps-table-read`) | 13 | E | running since 13:19 |
+| second reading of the tables (`eps-table-read`) | 13 | E | no stop; no error in Lean, texts corrected |
 | the epsilon numbers from ζ₀ to ζ_ω (`eps-zeta`) | 13 | C | no stop; proved [Lean] |
 | one rule for all levels, in place of single stretches (`eps-level`) | 13 | C | **stopped** at the first answer (row 25). Nothing further of row 13 is taken up by our agents; only the reading of the finished modules (E) is brought to its end |
 | Gemini's refutation of `CompareC` and `CompareA`, checked (`check-compare-gap`) | 17 | D | running since 13:19 |
