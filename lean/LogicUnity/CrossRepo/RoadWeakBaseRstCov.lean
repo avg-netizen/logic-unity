@@ -9,7 +9,7 @@ import LogicUnity.CrossRepo.RoadWeakBaseFinLin
 * The finite form: for ONE sequence of the model and ONE pair i < j; if a tree of U_i embeds into the tree of U_j, then U_{n+1} ≺ U_n fails for some n with i ≤ n < j. No KT(Σ), and nothing is assumed about the numbers U_n.
   **`break_src`**: the trees of the sources src U, as in the paper proof; `break_cov`: the same for covering; both use (8), through `cLt_iff`. `break_can`: the trees of can(src U); without (8).
 * `no_descent_of_cov`: the chain as the paper proof writes it, over covering and L2. The statement is that of `no_descent_codes`, whose proof is shorter.
-* `cod_prt`: print(p) is a canonical code IF the parser is defined at it and returns a source with the value of p. Whether this holds for every legal p of every model is open here; on ℕ it does (`RoadWeakBaseRstStd`).
+* `cod_prt`: print(p) is a canonical code IF the parser is defined at it and returns a source with the value of p. That print(p) is a canonical code for every legal p of every model is proved later: `cod_print` in `RoadWeakBaseUrdCode`.
 -/
 
 universe u
@@ -70,7 +70,7 @@ theorem no_descent_of_cov (w : KT 𝔐 sig4 sig4) : NoDescent {U : 𝔐.N | Cod 
 
 /-! ### Printed tapes: a reduction only -/
 
-/-- **print(p) is a canonical code if the parser reads it as a source ≡ p.** Both hypotheses are what is missing in the models: print(p) is recognized, and tapes with the same rows have sources with the same value. -/
+/-- **print(p) is a canonical code if the parser reads it as a source ≡ p.** The two hypotheses: print(p) is recognized, and tapes with the same rows have sources with the same value. Without them: `cod_print` in `RoadWeakBaseUrdCode`. -/
 theorem cod_prt {p : 𝔐.N} (h : Leg p) (a : Rcg (prt p)) (e : cE (cp 0 (srcT (prt p))) (cp 0 p) = .eq) : Cod (prt p) :=
   ⟨a, prt_congr (can_unique (srcT_leg _) h e)⟩
 

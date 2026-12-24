@@ -29,7 +29,7 @@ above. `four_far`: a triple 4 ↦ s ↦ t whose middle is the end of a triple 2 
 t ≥ 2^(2^2059). `gain_columns`, `gain_lower`: in every admitted chart of the gain limit,
 256 ≤ x4, 2^(2^2059) ≤ x5, tower (C2 8) ≤ x6, tower (C2 16) ≤ x7, tower (C2 32) ≤ x8 and
 tower (C2 128) ≤ x9. `gain_least_of_admitted`: if the chart `floorChart` of these bounds
-is admitted, it is the least chart of the gain limit. Whether it is admitted is not decided.
+is admitted, it is the least chart of the gain limit. It is not admitted: `floor_not_admitted` in `RoadMixedLeastSix`.
 
 The column-3 statements `four_ge`, `four_orbit_ge`, `gain_quads`, `gain_counts` (2^2048 at
 the fifth address) were found first; the column-4 statements are stronger and replace them.
@@ -631,7 +631,7 @@ theorem gain_floor {ys : List ℕ} (a : Admitted BOGainLimit.gainLimit ys) :
     (.cons ((Nat.le_add_left _ _).trans k₈) .nil)))))))))
 
 /-- If the chart of the lower bounds is admitted, it is the least chart of the gain limit.
-Whether it is admitted is open. -/
+It is not admitted (`floor_not_admitted` in `RoadMixedLeastSix`), so the hypothesis is false. -/
 theorem gain_least_of_admitted (h : Admitted BOGainLimit.gainLimit floorChart) :
     Least BOGainLimit.gainLimit floorChart :=
   ⟨h,fun _ a => gain_floor a⟩

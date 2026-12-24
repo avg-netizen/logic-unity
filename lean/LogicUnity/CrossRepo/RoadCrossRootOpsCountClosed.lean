@@ -4,7 +4,7 @@ import LogicUnity.CrossRepo.RoadCrossRootOpsNormLaw
 # CROSS-ROOT: under which operations the classes of tapes are closed
 
 The classes are the seven of `class_map`: `TreeIn` (recursive), `OrdZ`, `OrdP`, `OrdW`, `OrdK`, `OrdC`, `OrdA`.
-* **`class_closed`**: the table `ans` of classes against operations, every answer proved. Open (`none`): the calls by rule 5 for all classes, and by rule 4 for `OrdK` and `OrdC`.
+* **`class_closed`**: the table `ans` of classes against operations, every answer proved. Without an answer here (`none`): the calls by rule 5 for all classes, and by rule 4 for `OrdK` and `OrdC`. For rule 5 the answer is yes (`trans_in`, `class_closed5` in `RoadCrossRootOpsCountFive`); open are the two for rule 4.
 * `gen_iff`: all classes but the recursive one are made in the same way (`Gen`) from leaves: clear tapes, tapes of the chain cones, tapes over blocks.
   `call_iff`, `call_iff_k`: the open cells only depend on the calls of tapes over blocks.
 * `cone_parts`: both parts of a proper isolated sum in a chain cone are in chain cones. `parts_in`: the same for every class.
@@ -836,7 +836,7 @@ def Op.Closed (C : Pat → Prop) : Op → Prop
   | .comp => ∀ P, C P → C (completed P)
   | .sum => ∀ U D, C U → C (base++D) → Stable U → Isolated D → C (inflate U D)
   | .parts => ∀ U D, C (inflate U D) → D ≠ [] → 2 < U.length → Valid U → Stable U → Valid (base++D) → Isolated D → C U ∧ C (base++D)
-/-- The answers; `none`: open. -/
+/-- The answers; `none`: no answer in this file. Rule 5 is answered in `RoadCrossRootOpsCountFive` (table `ans5`). -/
 def ans : Cla → Op → Option Bool
   | _, .del | _, .succ | _, .parts => some true
   | _, .first => some false

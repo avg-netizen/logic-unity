@@ -9,7 +9,7 @@ import LogicUnity.CrossRepo.RoadWeakBaseGtzSen
 * **`patArSent`**, **`ar_pat`**: the sentence, and that it has no set variable; **`tru_patArSent`**: what it says in every model of RCA₀, the same as `patSent`.
 * **`pat_ar_prv`**: RCA₀ derives that the two sentences are equivalent. **`eps_patAr_prv`, `nd_patAr_prv`**: RCA₀ derives `epsSent ⟹ patArSent` and `ndSent ⟹ patArSent`.
 
-Not proved: a bound on the quantifiers of `patArSent`. It is arithmetical; that it is of the form Π⁰₁ is not claimed.
+Not proved: a bound on the quantifiers of `patArSent` itself. It is arithmetical; that it is of the form Π⁰₁ is not claimed. RCA₀ derives that it is equivalent to a sentence ∀x θ with bounded θ: `pat_pi1_prv`, `patPi1_shape` in `RoadWeakBasePitSen`.
 -/
 
 namespace LogicUnity.CrossRepo.WeakBase.Gtz

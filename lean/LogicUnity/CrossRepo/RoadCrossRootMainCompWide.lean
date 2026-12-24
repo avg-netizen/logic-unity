@@ -7,7 +7,7 @@ What `RoadCrossRootMainComp` left out. `Computable`, `Partrec`, `ComputablePred`
 
 * `leafA_computable`, **`ordA_test`**: one partial recursive test for `OrdA`; it halts on every valid tape with a rank, and its answer is never wrong, on any tape. `ordA_answers`: it answers yes and it answers no. The same for `OrdW` and `OrdP`.
 * `wide_computable`, `blkA_computable`, `leafC_computable`: the blocks themselves are decided on every list of rows, by total computable tests.
-* `cmpC_computable`, `cmpJ_computable`, **`compare_ranks`**: one partial recursive comparison of ranks. An answer is always right, and it says that both tapes have ranks. The domain is described exactly; `compare_pairs` lists the known classes in it. That all pairs of `OrdC` or of `OrdA` are in the domain is open (`Open.CompareC`, `Open.CompareA`).
+* `cmpC_computable`, `cmpJ_computable`, **`compare_ranks`**: one partial recursive comparison of ranks. An answer is always right, and it says that both tapes have ranks. The domain is described exactly; `compare_pairs` lists the known classes in it. Not all pairs of `OrdC` or of `OrdA` are in the domain (`Open.CompareC` and `Open.CompareA` are refuted by `not_compareC`, `not_compareA` in `GeminiCrossRootCompareGap`, by Gemini, second reader N:check-compare-gap).
 
 The theorems on ranks are those of `RoadCrossRootWqoYall`, `RoadCrossRootWqoXcls` and `RoadCrossRootOpsMeet`; new is only that the programs are computable. `RoadCrossRootMainCompWidePlain` has the equal forms without tables and without proofs in the terms, `RoadCrossRootMainCompWideType` the encodings.
 -/

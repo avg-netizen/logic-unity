@@ -53,7 +53,7 @@ theorem wider_embedding : (∀ u v : CNam, u.ord < coreBound → v.ord < coreBou
     ∀ u v w : CNam, u.ord < coreBound → v.ord < coreBound → w.ord < coreBound → liftC u v → liftC v w → liftC u w :=
   ⟨fun _ _ a b => liftC_ord a b,fun _ a => liftC_refl a,fun _ _ a b => liftC_antisymm a b,fun _ _ _ a b c => liftC_trans a b c⟩
 
-/-- **A conditional statement**: the wider embedding is a well-quasi-order on the names below `C` if `Nest.GapLaw` holds, a statement on finite ordered trees with labelled edges. This project has no proof of `GapLaw`. -/
+/-- **A conditional statement**: the wider embedding is a well-quasi-order on the names below `C` if `Nest.GapLaw` holds, a statement on finite ordered trees with labelled edges. `GapLaw` is proved in a module that is not imported here: `gap_law_holds` in `RoadCrossRootWqoGapMap`. -/
 theorem wider_embedding_wqo (H : Nest.GapLaw) : WellQuasiOrdered fun u v : {u : CNam // u.ord < coreBound} => liftC u.1 v.1 := lift_names H
 end
 

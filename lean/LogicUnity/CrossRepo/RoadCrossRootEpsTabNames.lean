@@ -74,7 +74,7 @@ theorem gap_leaf {a : O} (hi : ε_ a < height εF) : ∃ U, LeafC U ∧ Block U 
   obtain ⟨n,U,b,_,r⟩ := GeminiCrossRootEpsBlocks.eps_block_in_cone epsilon_jump (omega0_opow_epsilon a) hi
   exact ⟨U,.cone ⟨b.linked,n,r⟩,b⟩
 
-/-- **What is left for `NamesC` on this way**: a computable table for the epsilon numbers from `ε_(ε₀)` on and below C. -/
+/-- **What is left for `NamesC` on this way**: a computable table for the epsilon numbers from `ε_(ε₀)` on and below C. (Below ζ_ω there is one now; what is left then: `namesC_of_zetaOm_gap` in `RoadCrossRootEpsZetaNames`.) -/
 theorem namesC_of_gap (h : ∃ B : ℕ → Pat, Computable B ∧ AtomsOk epsStep B ∧
     ∀ a, ε_ (ε₀) ≤ ε_ a → ε_ a < coreBound → ∃ k, Block (B k) (ε_ a)) : NamesC := by
   obtain ⟨B,c,ok,all⟩ := h

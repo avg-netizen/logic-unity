@@ -17,7 +17,7 @@ import LogicUnity.CrossRepo.RoadWeakBaseNamSbd
 
 **`full_prv`**: `RCA` derives `fullSent`, the conjunction of these eight and `levelSent`.
 
-Proved in every model, but not contained: a copy with given seeds (`closed_of_ax`), one function to all least copies along ω (`can_fun`), patterns without a least copy along ω (`no_least_all`). Not proved in the models: minimal copies of patterns that are not closed, the order type of the names; points of iterates do not occur. Programs appear only as sets of the model.
+Contained in `wholeSent` of `RoadWeakBaseClrSen`: copies with given seeds, minimal copies of patterns that are not closed, the order of the names. Proved in every model, but not contained here: a copy with given seeds (`closed_of_ax`), one function to all least copies along ω (`can_fun`), patterns without a least copy along ω (`no_least_all`). Points of iterates do not occur. Programs appear only as sets of the model.
 -/
 
 universe u

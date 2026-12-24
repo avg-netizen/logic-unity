@@ -1,6 +1,6 @@
 # The modules of CROSS-ROOT: what each one proves, and what rests on it
 
-Made by a program (`lanes/main/agents-2026-12-23/library-map/scratch/make.sh`) from the compiled files at commit b936995, 23 December 15:30; the lines in words and the guesses in section 3 are written by hand. 825 modules `LogicUnity.CrossRepo.RoadCrossRoot…`, 233763 lines, 15890 theorems. The prefix `RoadCrossRoot` is left out below.
+Made by a program (`lanes/main/agents-2026-12-23/library-map/scratch/make.sh`) from the compiled files at commit b936995, 23 December 15:30; the lines in words and the guesses in section 3 are written by hand. 825 modules `LogicUnity.CrossRepo.RoadCrossRoot…`, 233763 lines, 15890 theorems. The prefix `RoadCrossRoot` is left out below. The other modules `Road*.lean`, those of the other tracks and the later ones, have one line each in section 5, made by another program.
 
 New here? Read [START-HERE.md](START-HERE.md) and [EXPOSITION.md](EXPOSITION.md) first; they explain the words tape, row, call, rank, chain, and the classes. Then section 2.1 below.
 
@@ -1126,3 +1126,867 @@ The modules have 1389 imports. 258 are repeated: another import of the same modu
 | `WqoMark` | `PureLow` | 16 | 16 |
 
 Each of the ten was compiled once without the import, without an error. Nothing was changed: later modules may get something through these imports, so a change needs a build of all that rests on them.
+
+## 5. The other modules, all tracks
+
+Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. This section lists the 833 other modules `Road*.lean`, one line each: the title in the head of the file and the first theorem or definition named there. It is made by `lanes/main/agents-2026-12-23/clean-up-2/scratch/modules.py`; what rests on these modules is not computed. "+" means: added after 24 December, 11:27. Whose draft or operations a module uses is said for the modules with "+", and for a few others, where the head of the file or a note says it; some modules of the last part, from before 22 December, may be by other agents. For what is by Gemini or Dot among the *imports*, see the heads of the root files `RoadRoot*.lean`; these build whole tracks and are not listed here.
+
+### 5.1 CROSS-ROOT without one measure and Track A (25)
+
+- **`EpsLow`** + A table of blocks for the epsilon numbers below ζ₀. `zetaTab_all` *(on a draft by Gemini; blocks by Dot)*
+- **`EpsLowNames`** + The table below ζ₀ is computable; what the joined table gives. `zetaTab_computable`
+- **`EpsNext`** + The first epsilon number above C. `next_least`
+- **`EpsTab`** + A table of blocks for the epsilon numbers from C on (the table). `aboveCoreTab_ok` *(on a draft by Gemini)*
+- **`EpsTabAll`** + A table of blocks for the epsilon numbers from C on (every number is reached). `aboveCoreTab_complete` *(on a draft by Gemini)*
+- **`EpsTabComp`** + The table of blocks from C on is computable. `epsTab_computable`
+- **`EpsTabNames`** + What the table from C on gives for names. `tabU_spec`
+- **`EpsZeta`** + A table of blocks for the epsilon numbers from ζ₀ up to ζ_ω. `zblk_rank` *(blocks built with operations by Dot)*
+- **`EpsZetaNames`** + The table from ζ₀ up to ζ_ω is computable; the joined table. `zetaOmTab_spec`
+- **`LeastFour`** + The ranks of the valid tapes with at most four rows; 5 is the least number of rows for ε₀. `four_ranks`
+- **`LeastFourTri`** + A class of tapes with rows of five entries, all with a rank. `Tri.ranked`
+- **`MainOrdParCopy`** Minimal solutions over fixed seeds are minimal copies.
+- **`MainOrdParDef`** Systems with parameters. `pullN`
+- **`MainOrdParMain`** Systems with parameters: solvability does not depend on them. `solvP_iff`
+- **`MainOrdParPress`** Pressing exponents with fixed points.
+- **`MainOrdSysBridge`** The bridge: names are ordinals, with their own order, + and ·ω^(ω^j). `cmp_ord`
+- **`MainOrdSysCopy`** Systems are patterns.
+- **`MainOrdSysDef`** Finite systems of facts about unknown ordinals.
+- **`MainOrdSysDefin`** x·ω^(ω^j) is definable from + alone.
+- **`MainOrdSysMain`** The minimal solutions of a system, listed. `minSol_iff`
+- **`MainOrdSysPress`** Finitely many exponents pressed below ω^(J+1).
+- **`MainOrdSysProg`** The programs, and how good the bound is. `sols_primrec`
+- **`MainOrdSysPull`** A solvable system has a solution below ω^(ω^(J+1)).
+- **`MainStageThreeGame`** The filter game: easy cases, and what the one strategy says. `one_step`
+- **`MainStageThreePat`** Stage 3: what decomposed patterns keep. `copies_iff`
+
+### 5.2 One measure: iterates and levels (167)
+
+- **`MainCoitAgreeCollapse`** Closed parts of the hierarchy and their collapse. `small_number`
+- **`MainCoitAgreeDiag`** The measure of a stage is not in a later stage. `diag_core`
+- **`MainCoitAgreeFix`** The embedding into the iterate, and ordinals that it does not move. `jp_small`
+- **`MainCoitAgreeNormal`** Two normal measures on κ.
+- **`MainCoitAgreeTail`** Critical points and the measures at limit stages. `iso_id`
+- **`MainCoitAgreeUnique`** One measure for one κ. `measure_unique`
+- **`MainCoitAleAgree`** Agreement of two structures whose maps agree, for each limit δ. `agree`
+- **`MainCoitAleBase`** Relations and functions given by bounded formulas with parameters in L_δ[V], for each limit δ. `BF`
+- **`MainCoitAleCert`** The truth relation of an element of L_δ[V] is in L_δ[V], for each limit δ.
+- **`MainCoitAleChoice`** Choice almost everywhere, for each limit δ.
+- **`MainCoitAleDiag`** The measure of a stage is not in a later stage, for each limit δ. `pred_in`
+- **`MainCoitAleDir`** The iterates of (L_δ[V], ∈, V) from the functions in L_δ[V], for each limit δ.
+- **`MainCoitAleImg`** Sets of levels, and transitive images of L_δ[V], for each limit δ. `image_normal`
+- **`MainCoitAleIter`** Well-founded iterates are levels, for each limit δ. `iterate_map`
+- **`MainCoitAleLos`** Iterates of L_δ[V] and Łoś's theorem, for each limit δ.
+- **`MainCoitAleMaps`** The maps between the stages, for each limit δ. `kap_lt`
+- **`MainCoitAleName`** Every element of L_d[V] is definable over L_e[V] from finitely many ordinals below d and the set of the levels.
+- **`MainCoitAleOmega`** A function with values below ω is constant almost everywhere, for each limit δ.
+- **`MainCoitAleRel`** The functions and relations on κ that are elements of L_δ[V], for each limit δ.
+- **`MainCoitAleSeed`** Elements below the points, and traces, for each limit δ.
+- **`MainCoitAleStage`** Stages of stages, for each limit δ. `iterOf_add`
+- **`MainCoitAleStep`** The iterates are iterated ultrapowers, for each limit δ. `ultrapower_theta`
+- **`MainCoitAleTail`** Agreement of the stages of two structures on a club, for each limit δ.
+- **`MainCoitAleTheta`** Comparison of two structures L_δ[V], for each limit δ. `theta_compare`
+- **`MainCoitAleTru`** Truth of a set E, with assignments of bounded rank. `exists_fr`
+- **`MainCoitBndHull`** A part of L_δ[V] with κ names, and its collapse.
+- **`MainCoitBndMain`** From which length on levels at κ agree with a measure. `two_below`
+- **`MainCoitBndPlain`** From which length on small levels agree with a measure: plain statements. `same_length_below`
+- **`MainCoitBndPlus`** The first ordinal that is not an image of κ in L[V]. `small_plus`
+- **`MainCoitClaMul`** κ is closed under multiplication. `kap_closed`
+- **`MainCoitClaOne`** κ + ω ≤ κ⁺ of L[V] for each infinite κ.
+- **`MainCoitCldAgree`** Agreement of two structures whose maps agree, for ω·δ = δ. `agree`
+- **`MainCoitCldChoice`** Choice almost everywhere, for ω·δ = δ.
+- **`MainCoitCldDiag`** The measure of a stage is not in a later stage, for ω·δ = δ. `pred_in`
+- **`MainCoitCldExample`** Examples: a closed δ that is not a limit of closed ordinals, and a δ that is not closed.
+- **`MainCoitCldImg`** The image of L_δ[V] is a level, for ω·δ = δ. `image_normal`
+- **`MainCoitCldIter`** Well-founded iterates are levels, for ω·δ = δ.
+- **`MainCoitCldLos`** Iterates of L_δ[V] and Łoś's theorem, for ω·δ = δ.
+- **`MainCoitCldMain`** Iterated ultrapowers of (L_δ[V], ∈, V) for closed δ. `theta_closed`
+- **`MainCoitCldMaps`** The maps between the stages, for ω·δ = δ. `kap_lt`
+- **`MainCoitCldMul`** If δ is closed, the image is closed.
+- **`MainCoitCldName`** Every element of L_d[V] is definable from finitely many ordinals below d and the set of the levels.
+- **`MainCoitCldOmega`** A function with values below ω is constant almost everywhere.
+- **`MainCoitCldOrd`** Ordinals δ with ω·δ = δ, and an order of the finite sets of ordinals.
+- **`MainCoitCldSeed`** Elements below the points, and traces, for ω·δ = δ.
+- **`MainCoitCldStage`** Stages of stages, for ω·δ = δ. `iterOf_add`
+- **`MainCoitCldStep`** The iterates are iterated ultrapowers, for ω·δ = δ. `ultrapower_theta`
+- **`MainCoitCldTail`** Agreement of the stages of two structures on a club, for ω·δ = δ.
+- **`MainCoitCldTheta`** Comparison of two structures L_δ[V], for ω·δ = δ. `theta_compare`
+- **`MainCoitCldUnif`** One formula for all nice sets, and maps that keep bounded formulas.
+- **`MainCoitCondCol`** Condensation. `condensation`
+- **`MainCoitCondElem`** For which δ the maps are elementary. `low_const`
+- **`MainCoitCondNum`** Subsets of a level appear before the next cardinal. `small_part`
+- **`MainCoitCondRec`** One formula that recognises the levels.
+- **`MainCoitCondUnif`** Łoś's theorem for all formulas: the exact condition.
+- **`MainCoitCondUniq`** Uniqueness and short levels. `unique_plus`
+- **`MainCoitCrdCard`** Cardinals at which Łoś's theorem fails. `aleph_fails`
+- **`MainCoitCrdDiag`** Functions κ → M that are definable over M. `choose_one`
+- **`MainCoitCrdElem`** No Łoś theorem, no elementary map. `cst_elem_iff`
+- **`MainCoitCrdEnum`** The enumeration of a definable set of ordinals. `seg_mem`
+- **`MainCoitCrdHold`** When Łoś's theorem holds at a cardinal, and the exact conditions. `reg_los`
+- **`MainCoitCrdLater`** After the first step there is no definable unbounded function.
+- **`MainCoitCrdRefl`** A singular cardinal δ of the same cofinality as κ where Łoś's theorem holds.
+- **`MainCoitCrdStage`** After the first step all maps are elementary. `stage_height`
+- **`MainCoitCrdUlt`** Truth in the first iterate, in terms of M.
+- **`MainCoitCtbCol`** Condensation when κ moves. `exists_level`
+- **`MainCoitCtbDef`** Definable elements. `dfS_elm`
+- **`MainCoitCtbElem`** Elementary parts and uniform formulas.
+- **`MainCoitCtbExample`** The example, from one hypothesis.
+- **`MainCoitCtbFull`** Small levels from a normal measure on all subsets. `not_countable`
+- **`MainCoitCtbIter`** Iterates of a small level. `exists_into`
+- **`MainCoitCtbNorm`** Normality goes down.
+- **`MainCoitCtbUnif`** Łoś's theorem for all formulas goes down. `names_theory`
+- **`MainCoitCtbUniq`** Two small levels. `ptw_mem`
+- **`MainCoitDirImg`** A transitive image of L_δ[V] is again a level. `image_normal`
+- **`MainCoitDirIter`** A well-founded iterate of L_δ[V] is a level L_δ'[V'].
+- **`MainCoitDirLos`** The iterates of (L_δ[V], ∈, V) from the functions in L_δ[V], for closed limits δ of closed ordinals.
+- **`MainCoitDirName`** The function from names to sets, and choice in L_δ[V], without numbers.
+- **`MainCoitDirRel`** The functions and relations on κ that are elements of L_δ[V].
+- **`MainCoitDirSem`** A transitive set with truth and names for D contains L_D[V].
+- **`MainCoitDirStep`** The iterates are iterated ultrapowers, δ a closed limit of closed ordinals.
+- **`MainCoitDirTheta`** Comparison of two structures L_δ[V], δ a closed limit of closed ordinals. `theta_compare`
+- **`MainCoitDirTruth`** Truth in the levels below D as an element of L_δ[N], without numbers.
+- **`MainCoitDirUd`** Statements about a transitive set, and maps that keep bounded formulas.
+- **`MainCoitDisAe`** Almost all ξ < κ are closed.
+- **`MainCoitDisCtb`** Disagreement for small and for countable levels. `levels_disagree_ae`
+- **`MainCoitDisFirst`** The first level at which two families differ. `first_same`
+- **`MainCoitDisForm`** The traces of the levels at the ordinals below κ.
+- **`MainCoitDisLev`** The level at ξ, and its uniqueness. `trace_iff`
+- **`MainCoitDisMain`** Small levels disagree at almost all ξ, without an assumption on L[U]. `disagree_ae`
+- **`MainCoitDisPart`** The definable part over a set of parameters, from the truth relation.
+- **`MainCoitDisRank`** The rank function of a level, as a set.
+- **`MainCoitDisSet`** The set of the traces.
+- **`MainCoitElemCert`** "Closed limit of closed ordinals" by a certificate.
+- **`MainCoitElemEnum`** Enumerations of definable classes of ordinals are elements of the levels.
+- **`MainCoitElemFail`** An ample δ for which the maps are not elementary. `sent_true`
+- **`MainCoitElemLos`** Łoś's theorem for all formulas. `map_elem`
+- **`MainCoitElemRefl`** Reflection gives Łoś's theorem for all formulas. `refl_regular`
+- **`MainCoitGapCalc`** Relations between sets that are definable in L[V]. `Ev`
+- **`MainCoitGapCol`** From a good node to a small level.
+- **`MainCoitGapDis`** Good nodes that disagree.
+- **`MainCoitGapHul`** Hulls as a relation in L[V].
+- **`MainCoitGapLen`** The exact length κ⁺ of L[V]. `long_plus`
+- **`MainCoitGapMain`** A small level of length ≥ κ⁺ of L[U] that disagrees with U, in the case of countable cofinality. `gap_level`
+- **`MainCoitGapPlain`** A disagreement at the length κ⁺ of L[V]: plain statements.
+- **`MainCoitGapRnk`** Two recursions in L[V]. `exists_ord`
+- **`MainCoitGapTree`** Good points. `Dn`
+- **`MainCoitKapChain`** Well-foundedness is absolute for L_δ[V].
+- **`MainCoitKapGap`** No measure between two critical points.
+- **`MainCoitKapInner`** An inner sequence of names with trees is not descending.
+- **`MainCoitKapLevel`** How large the outer level must be. `level_two_kappas`
+- **`MainCoitKapMark`** An ordinal between two critical points as a least element.
+- **`MainCoitKapName`** Each name has a tree in L_δ[V].
+- **`MainCoitKapRec`** Recursion inside L_δ[V], and descending sequences.
+- **`MainCoitKapSmall`** Any lengths: the subsets of κ are comparable.
+- **`MainCoitKapStage`** Two structures with one measure on κ ≤ κ'. `two_kappas_explicit`
+- **`MainCoitKapTree`** Names with trees of measure one.
+- **`MainCoitKapWell`** The iterates of L_δ[V] are well-founded for a measure that is normal only inside.
+- **`MainCoitLalBoth`** Two structures on κ ≤ κ', for all limit lengths from κ⁺ on. `level_two_plus`
+- **`MainCoitLalCond`** Condensation for every limit δ.
+- **`MainCoitLalFull`** One bounded formula that recognises levels, for each limit δ > ω.
+- **`MainCoitLalLen`** One measure, two lengths, both limits. `kp_same`
+- **`MainCoitLalNormal`** Condensation of a level with a normal measure, for each limit δ > κ.
+- **`MainCoitLimAmple`** The two hierarchies have the same sets below δ exactly for ample δ. `limC_fails`
+- **`MainCoitLimMeasure`** Normal measures over L_δ[V] for a closed limit δ.
+- **`MainCoitLimPair`** Closed ordinals are the ordinals ω^(ω^a), and ample ordinals are the epsilon numbers.
+- **`MainCoitLimSlow`** The hierarchy T is slow between closed ordinals.
+- **`MainCoitLowBoth`** Two measures, κ ≤ κ', lengths from κ⁺ on. `short_fails`
+- **`MainCoitLowCond`** Condensation for all δ with ω·δ = δ. `same_measure`
+- **`MainCoitLowDom`** A function above all functions of a short level.
+- **`MainCoitLowFirst`** The first image of κ depends on the length. `no_stage`
+- **`MainCoitLowFull`** One bounded formula that recognises levels.
+- **`MainCoitLowLen`** One measure, two lengths. `kp_same`
+- **`MainCoitLowNormal`** Condensation of a level with a normal measure. `same_iff`
+- **`MainCoitLowTwo`** Two structures on κ ≤ κ': any lengths, and lengths from κ⁺ on. `two_plus`
+- **`MainCoitMixKap`** Small levels at κ that disagree with the measure. `disagree_list`
+- **`MainCoitMixLev`** Small levels at almost all ξ < κ have a limit at κ.
+- **`MainCoitMixLim`** The limit of the levels at ξ, for almost all ξ < κ. `press'`
+- **`MainCoitMixRel`** Disagreement among the small levels that contain given large sets.
+- **`MainCoitMixTwo`** Two small levels at ξ that contain a given list and disagree.
+- **`MainCoitMixUp`** Properties of levels that go up along elementary maps, and three lemmas on levels.
+- **`MainCoitMnyBound`** Where the disagreement is found.
+- **`MainCoitMnyEnum`** The sets of rank < κ, listed inside L[V].
+- **`MainCoitMnyExact`** The number is exact for families of this kind.
+- **`MainCoitMnyHull`** Hulls of κ-many elements, listed inside L[V]. `hull_wit`
+- **`MainCoitMnyMain`** As many small levels as κ⁺ of L[V] has elements. `disagree_card`
+- **`MainCoitMnyMore`** When κ⁺ of L[V] is κ⁺, and how many there can be. `plus_full`
+- **`MainCoitMnyPlain`** One measure: how many small levels at κ disagree. `DisagreeKappa`
+- **`MainCoitMnyPlainProof`** The statements of `RoadCrossRootMainCoitMnyPlain` are theorems.
+- **`MainCoitMnyPlus`** The ordinal κ⁺ of L[V], and the constants of the recursion. `kap_lt_plus`
+- **`MainCoitMnyRec`** Recursion inside the levels.
+- **`MainCoitSamDiag`** Two small levels with the same κ need not be comparable. `not_initial`
+- **`MainCoitSamHull`** Small levels at almost every ordinal below κ.
+- **`MainCoitSamTwo`** Two levels generated over all ordinals below κ.
+- **`MainCoitSamUnif`** A level with names in which witnesses cannot be chosen.
+- **`MainCoitStageAdd`** Iterating a stage further. `iterOf_add`
+- **`MainCoitStageComp`** Comparison of stages. `stage_ultrapower`
+- **`MainCoitStageDen`** The iterate along any order is a level: the sets of the functions. `stV`
+- **`MainCoitStageMaps`** The maps between the stages. `pt_col`
+- **`MainCoitStageMove`** The iterate along any order is a level: names and formulas.
+- **`MainCoitStageNormal`** The image of the measure is a normal measure.
+- **`MainCoitTruExample`** The whole picture for a small level. `no_map_below`
+- **`MainCoitTruGen`** The least generator. `part_sub`
+- **`MainCoitTruMap`** A map from ω onto κ in L_{d+2}[V]. `exists_thin`
+- **`MainCoitTruPg`** Programs for formulas, with codes. `cor_iff`
+- **`MainCoitTruSame`** Levels with a finite generator and the same κ. `not_shorter`
+- **`MainCoitTruSet`** The truth relation of L_d[V], as a set. `truth_mem`
+
+### 5.3 One measure: measures and their names (98)
+
+- **`MainMeasAbsRank`** Functions for ranks above the successor cardinal of `#Ω`. `Canon.add`
+- **`MainMeasAbsRefl`** One name for all measures above `W`: it reflects to the segments, and so it can fail. `Absolute.reflect`
+- **`MainMeasAbsSet`** One name for all measures above `W`: what a set can do, and what is needed. `one_set`
+- **`MainMeasBothBench`** Closed patterns with movers pass the whole benchmark test. `closed_primrec`
+- **`MainMeasBothFill`** Every copy of a pattern with movers lies in a copy of a closed one.
+- **`MainMeasBothGap`** Patterns with movers whose least copy is forced. `gap_ge`
+- **`MainMeasBothPat`** Patterns with order, sums and moving maps. `gen_copy`
+- **`MainMeasClaxDef`** Conditions for the patterns of closed sets. `last_glue`
+- **`MainMeasClaxReal`** A structure that satisfies the conditions is a closed set. `nu`
+- **`MainMeasClosDef`** Closed finite sets of points. `Cl`
+- **`MainMeasClosPat`** The patterns of closed sets. `typ_unique`
+- **`MainMeasColGreedy`** Names of greedy copies. `greedy_least`
+- **`MainMeasColGrid`** Limit ordinals and points: names in closed form.
+- **`MainMeasColIter`** Limit ordinals and points in the iterates.
+- **`MainMeasColLevel`** The level of the iterates with order, limits and points. `kmap`
+- **`MainMeasColMain`** Order, limits and points in the iterates of one measure: the results.
+- **`MainMeasColName`** Names in closed form; the condition on the sets.
+- **`MainMeasColRec`** Which facts are missing for recovery. `kmap_sc`
+- **`MainMeasColSet`** A set that is harmless without the points. `shift_lev`
+- **`MainMeasFinColl`** Taking one power out of all exponents.
+- **`MainMeasFinCopy`** The patterns with products and their translation have the same least copies.
+- **`MainMeasFinEx`** Examples for the patterns with finitely many relations.
+- **`MainMeasFinGap`** Finite sets of ordinals with similar gaps. `Near.block`
+- **`MainMeasFinMul`** The club filter decides the relations of order, addition and multiplication. `mulDecided`
+- **`MainMeasFinName`** Names in the iterates of order, addition and multiplication. `uniform`
+- **`MainMeasFinNeed`** What the new relations mean, and that they are needed. `mark_iff`
+- **`MainMeasFinPat`** Finitely many relations: products with a point as the second factor.
+- **`MainMeasFinProg`** The conditions for a pattern and the translation are programs.
+- **`MainMeasFrlDef`** Closed sets with free letters. `Cl.cf`
+- **`MainMeasFrlGreedy`** The first choice of exponents.
+- **`MainMeasFrlLeast`** Without a sign for ω there are no least copies. `no_least`
+- **`MainMeasFrlMaps`** The maps that carry copies to copies, without the relation "closed letter". `move_exists`
+- **`MainMeasFrlPat`** Patterns with free letters, their copies and their least copies. `LF`
+- **`MainMeasFrlProg`** The programs for the patterns with free letters.
+- **`MainMeasFrlRel`** Relations, tests on names, and the exponent of a letter.
+- **`MainMeasFrlRep`** The patterns represent the finite closed sets with free letters. `copF_closed`
+- **`MainMeasInCol`** Sums over coloured indecomposable elements. `sums_rule`
+- **`MainMeasInGrid`** Names of indecomposable elements.
+- **`MainMeasInIter`** Addition inside the iterates.
+- **`MainMeasInLev`** The level of the iterates with order, sums, indecomposable elements and points. `sum_least`
+- **`MainMeasInLow`** Patterns without points do not see the iteration. `sum_plus`
+- **`MainMeasInMul`** Multiplication by ω from the left.
+- **`MainMeasInOm`** x ↦ ω·x in the iterates.
+- **`MainMeasInPat`** Patterns with order, sums, indecomposable points and points.
+- **`MainMeasInRec`** Recovery for the calculus with sums and points. `kom_carries`
+- **`MainMeasInSet`** Addition below κ is a set of L_δ[V].
+- **`MainMeasInSum`** Decomposed patterns in ordered sums. `isum_lt_iff`
+- **`MainMeasInSys`** Two systems.
+- **`MainMeasInX`** A set from L_δ[V] together with addition and the points. `x_grid`
+- **`MainMeasLabMin`** Minimal copies of arbitrary patterns in the finite language. `press`
+- **`MainMeasLabProg`** A program for the minimal copies of arbitrary patterns in the finite language. `TstY`
+- **`MainMeasLabWorld`** Minimal copies along other well-orders. `low_inf`
+- **`MainMeasMemFree`** Patterns without quantifiers: which diagrams occur. `dia_iff`
+- **`MainMeasMemIter`** Patterns without quantifiers in the iterates. `free_transfer`
+- **`MainMeasMemRep`** Computable functions in bounded formulas about sets.
+- **`MainMeasMemSet`** Order with a set in the iterates. `iter_occ`
+- **`MainMeasMemUndec`** Patterns with bounded facts: occurrence and comparison are undecidable. `undecidable`
+- **`MainMeasMemWord`** Order with finitely many sets: coloured words. `words_occ`
+- **`MainMeasNfEx`** Examples for the direct program.
+- **`MainMeasNfForm`** Finite orders, normal patterns, and the comparison in all worlds. `finite_sharp`
+- **`MainMeasNfName`** Names of exponents, and sums of seeds as patterns of sums. `od`
+- **`MainMeasNfOrd`** Systems of conditions on exponents: the greedy solution. `grd_sol`
+- **`MainMeasNfProg`** A direct program for the least copy of a decomposed pattern.
+- **`MainMeasNfRight`** The direct program is right. `cand_right`
+- **`MainMeasOtName`** The order of the names of the calculus with order, sums and marks. `cmp_nor`
+- **`MainMeasOtPow`** ω^A for a linear order A, on lists. `Pw.map`
+- **`MainMeasOtProg`** Embeddings between N(X) and powers of ω over X, by programs on lists. `down`
+- **`MainMeasPclDef`** Closed finite sets of points for order, sums and products. `hull`
+- **`MainMeasPclName`** Normal names of points of the iterates of (order, +, ·). `ptx_nx`
+- **`MainMeasPclPat`** The patterns of closed sets for order, sums and products. `read`
+- **`MainMeasPclProg`** The programs for the patterns of closed sets.
+- **`MainMeasPclRel`** The seven relations on names, and moving the closed letters. `tsx_G`
+- **`MainMeasPclRep`** The patterns represent the finite closed sets. `copy_closed`
+- **`MainMeasPrdCmp`** Order, addition and multiplication: a program that compares, adds and multiplies names. `addx`
+- **`MainMeasPrdCopy`** Copies of the patterns, and their least copies. `pair`
+- **`MainMeasPrdDbl`** A function of ordinals that keeps order and products, but not sums.
+- **`MainMeasPrdEx`** Least copies: when the pointwise minimum is a copy.
+- **`MainMeasPrdFact`** The relations of the points, on names. `indA_iff`
+- **`MainMeasPrdFour`** Four relations are enough for recovery.
+- **`MainMeasPrdMin`** The numbers of the marks in a minimal copy. `first`
+- **`MainMeasPrdNeed`** None of the four relations can be left out.
+- **`MainMeasPrdPat`** Patterns with order, sums, products and powers by marks. `wrd`
+- **`MainMeasPrdProg`** The patterns, their translation and their least copies are primitive recursive.
+- **`MainMeasPrdRec`** Which maps carry copies to copies. `ren_lt`
+- **`MainMeasPrdTerm`** Taking one of the first letters out.
+- **`MainMeasPrdTr`** The letters of a copy are a copy of the translation. `to_tr`
+- **`MainMeasSdsGreedy`** The first choice of exponents, with new beginnings. `greedy'`
+- **`MainMeasSdsPat`** Patterns with "same seed", their copies and their least copies. `read_copy`
+- **`MainMeasSdsProg`** The programs for the patterns with "same seed".
+- **`MainMeasSdsRel`** "The same seed" on points. `sm_let`
+- **`MainMeasSdsRep`** Least copies, occurrence and representation, with "same seed". `names_copyS`
+- **`MainMeasSheDef`** Existential formulas in the iterates of (order, addition). `gapF`
+- **`MainMeasStrCopy`** The copies of a pattern of a closed set, along an arbitrary linear order. `eq_all`
+- **`MainMeasStrName`** The level of closed sets over the names alone. `Nor.add`
+- **`MainMeasStrSeq`** Descending sequences of copies. `tup_pat`
+- **`MainMeasStrVal`** The first elements of a well-order, as one sequence. `rng_wf`
+- **`MainMeasTermIter`** Moving indices up, for the iterates of a measure with a predicate. `inner_choice`
+- **`MainMeasTermShift`** Moving indices up moves the points up. `no_drop`
+
+### 5.4 One measure: patterns and the completion test (105)
+
+- **`MainBenchBysIts`** What the points of the iterates can say. `red`
+- **`MainBenchBysMap`** Reflection by maps between iterates. `rfHier`
+- **`MainBenchBysRefl`** The reflection relations of stage 0 do not break up into sizes of steps. `row_one_not_steps`
+- **`MainBenchBysSee`** Where the measure is seen on the points, and where not. `pt_mem_cst`
+- **`MainBenchBysTest`** Which relations between ordinals factor through sizes of steps?. `Steps.first`
+- **`MainBenchCfxBoth`** The level of the sets that are closed in both ways. `mrb_few`
+- **`MainBenchCfxCeil`** What order and moving maps can see at most. `ceiling_scales`
+- **`MainBenchCfxDef`** The second closure for moving maps: the points that are fixed with y. `clF_hull`
+- **`MainBenchCfxMin`** Minimal copies. `clF_min`
+- **`MainBenchCfxNo`** No least copies for the second closure.
+- **`MainBenchClaxDef`** The patterns of closed sets, given by a list of conditions. `wkl_not`
+- **`MainBenchClosDef`** The level of closed sets. `clos_common`
+- **`MainBenchClosSub`** What closed sets say about their subsets. `clos_sub`
+- **`MainBenchContDef`** Conditions against names as patterns. `names_out`
+- **`MainBenchContExp`** Constants in the level of decomposed names. `const_named`
+- **`MainBenchContMov`** What `closedMovers` says along ω. `closed_om`
+- **`MainBenchContStage`** The structures of the game meet the hypotheses of the agreement theorems.
+- **`MainBenchContTab`** Which known levels meet the conditions B and F. `closedMovers_not_types`
+- **`MainBenchCttDef`** Do the maps of a level carry information of their own?. `News.own`
+- **`MainBenchCttNamed`** The two conditions for levels with a named map. `still`
+- **`MainBenchCttTab`** The two conditions on the levels of movers.
+- **`MainBenchCttTrick`** A level without content that meets every condition. `blk_passes`
+- **`MainBenchCttZero`** The two conditions for stage 0. `zero_none`
+- **`MainBenchElfBase`** Sums of powers, for the step from exponents to points. `ClA`
+- **`MainBenchElfCal`** Calculi of finite closed sets of ordinals with a ceiling. `Cal.passes`
+- **`MainBenchElfCmp`** The step against the known levels.
+- **`MainBenchElfCst`** A calculus of closed sets with constants. `any_ceiling`
+- **`MainBenchElfIter`** Iterating the step: hereditary Cantor normal forms. `tower_ceiling`
+- **`MainBenchElfLift`** The step from exponents to points. `lift_closed`
+- **`MainBenchElfSuc`** Order with marks for successors and limits.
+- **`MainBenchEnxCeil`** Representation, and the new ceiling. `min_partsN`
+- **`MainBenchEnxDef`** A closure from moving maps that sees the next exponent.
+- **`MainBenchEnxLevel`** The level of the closed sets with the next exponent. `enx_few`
+- **`MainBenchEnxNum`** Exponents ω·a + b. `exists_replaceN`
+- **`MainBenchEnxPat`** Patterns with marks for the next exponent, and their least copies. `embN_iff`
+- **`MainBenchExpDef`** Decomposed patterns with addition and the maps x ↦ x·ω^(ω^j) pass the test. `decomp_passes`
+- **`MainBenchExpLang`** Decomposed patterns with a bound for the numbers j.
+- **`MainBenchFinConst`** Points without a seed are constants of the finite language.
+- **`MainBenchFinDef`** A level of a finite language with order, addition and products that passes the test.
+- **`MainBenchForgetDef`** Forgetting names: a level with names over a raw level. `Refines.front_passes`
+- **`MainBenchForgetExp`** Forgetting names, for one measure. `allx_refines`
+- **`MainBenchForgetIff`** Forgetting names: how much the theorem says, and which parts pass. `Refines.more`
+- **`MainBenchFrlDef`** The level of closed sets with free letters. `frl_recover`
+- **`MainBenchFrlRaw`** The patterns without a sign for ω: no least copies, but the second score.
+- **`MainBenchFrlSub`** What the patterns with free letters say, and what they do not. `frl_seed_copy`
+- **`MainBenchLabDef`** The finite language with all patterns. `lab_occ`
+- **`MainBenchLabName`** From decomposed patterns to all patterns. `built_nt`
+- **`MainBenchMfrCut`** Every copy of a pattern with movers lies above a small one. `keep`
+- **`MainBenchMfrEx`** The minimal copies change with the ordinal.
+- **`MainBenchMfrFront`** Patterns with moving maps have the second score along every infinite ordinal. `movers_front_all`
+- **`MainBenchMfrProg`** The minimal copies along every ordinal, by one program. `cop_iff`
+- **`MainBenchMmpAct`** How the named maps act. `act_least`
+- **`MainBenchMmpIter`** The calculus `mrp` along the iterates of one measure. `stage_points`
+- **`MainBenchMmpMap`** Patterns that contain maps.
+- **`MainBenchMmpProg`** A program for the minimal copies of a diagram of points and maps.
+- **`MainBenchMmsHul`** Which finite sets have a finite closed superset.
+- **`MainBenchMmsMap`** How far a point can go with maps that respect ω·ξ. `bld`
+- **`MainBenchMmsNo`** Stops made with the maps that respect ω·ξ: no finite hulls. `fixed_mem`
+- **`MainBenchMmsRep`** The new closed sets and the calculus `rep S`, S = ω·ξ.
+- **`MainBenchMrpDef`** Moving maps along a well-order: two relations and a closure that are defined from the maps. `cl_tuple`
+- **`MainBenchMrpLevel`** The level of the finite closed sets for moving maps. `mrp_rep`
+- **`MainBenchMrpOld`** The intended structure, and the older level of closed patterns with movers.
+- **`MainBenchMrpPat`** The calculus of finite closed structures, by laws. `laws_real`
+- **`MainBenchMrpSub`** What restriction to finite sets of points and maps preserves. `emb_moves`
+- **`MainBenchNitBase`** Four facts about the level with one named map. `famF`
+- **`MainBenchNitLev`** A named map along the iterates of one level. `aleIts`
+- **`MainBenchNitSys`** A named map along iterates: what holds for every system of iterates. `takes_iff`
+- **`MainBenchNitTwo`** A named map along the iterates of two levels. `two_theta`
+- **`MainBenchNmvExt`** What the named map says, closed sets, and a map without least copies.
+- **`MainBenchNmvIff`** Comparison needs a computable rule. `nmv_compare_iff`
+- **`MainBenchNmvInf`** Systems with infinite exponents. `solo_least`
+- **`MainBenchNmvLevel`** Levels with one named map for all worlds. `fam_agree_iff`
+- **`MainBenchNmvLift`** Movers given by a rule on exponents. `mv_add`
+- **`MainBenchNmvRed`** Copies as solutions.
+- **`MainBenchNmvRule`** The movers with a rule on exponents. `nmv_agree`
+- **`MainBenchNmvSys`** Systems of exponents. `sol_least`
+- **`MainBenchNrpAdd`** Programs for the closed sets, and ξ ↦ β + ξ for every β. `prog_uniform`
+- **`MainBenchNrpDef`** The representation theorem for one named map. `clS_up`
+- **`MainBenchNrpExt`** What the closure contains, the embeddings, and limits. `clS_floor_add`
+- **`MainBenchNrpGen`** The level `rep S`: restriction to arbitrary finite observations, and what S adds.
+- **`MainBenchNrpMin`** Least copies of closed sets, and restriction to finitely many points. `Val`
+- **`MainBenchNrpMul`** The closed sets of ξ ↦ ω·ξ. `mul_passes`
+- **`MainBenchNstCopy`** What the copies for ξ ↦ β + ξ and ξ ↦ ω·ξ show. `add_type`
+- **`MainBenchNstMap`** One named map on names over an arbitrary linear order, and two well-orders. `shift_ini`
+- **`MainBenchPclDef`** The level of closed sets with order, sums and products. `pcl_common`
+- **`MainBenchPclSub`** What the patterns of closed sets with products say, and what they do not. `pcl_free`
+- **`MainBenchPrdConst`** What the level `prd` does not show. `prd_const`
+- **`MainBenchPrdDef`** A level with order, addition and multiplication that passes the test. `prd_passes`
+- **`MainBenchRpcAbs`** Closed sets are the sets in which nothing changes its meaning. `abs_iff`
+- **`MainBenchRpcDet`** With a named map: is a closed tuple determined?. `Named`
+- **`MainBenchRpcIts`** The patterns of closed sets along iterates. `above_below`
+- **`MainBenchRpcMov`** The first point that x cannot reach, with maps that respect S. `emb_all`
+- **`MainBenchRpcTwo`** A second closure.
+- **`MainBenchRpcTyp`** What the embeddings can do with a tuple, and its type. `cut_largest`
+- **`MainBenchSdsDef`** The level of closed sets with free letters and "same seed". `sds_count`
+- **`MainBenchSdsSub`** What "same seed" adds, and what it does not. `same_new`
+- **`MainBenchSheArith`** Arithmetic inside the iterates. `df_plus`
+- **`MainBenchSheDef`** What the patterns of closed sets decide. `ex_mono`
+- **`MainBenchSheFull`** All first-order formulas: what one point can store. `code`
+- **`MainBenchStrCore`** The arithmetical cores of the level of closed sets.
+- **`MainBenchStrTab`** Which parts of the level hold for which orders. `every_order`
+- **`MainBenchUipDir`** A partition property of ordinals with sums and products, proved from Cantor normal forms.
+- **`MainBenchUipLev`** The partition property of the points, proved with the calculus of closed sets.
+- **`MainBenchUipNo`** Without the products the partition property fails.
+- **`MainBenchUipRam`** Ramsey's theorem for finite tuples of natural numbers.
+
+### 5.5 Statements from plain definitions (35)
+
+- **`MainPlainAle`** One measure: iterates of L_δ[V] for every limit δ, as statements from the same plain definitions. `LimitIteratesExist`
+- **`MainPlainAleProof`** The statements of `RoadCrossRootMainPlainAle` are theorems.
+- **`MainPlainCla`** One measure: the form of κ, and short levels, as statements from the same plain definitions. `KappaForm`
+- **`MainPlainClaProof`** The statements of `RoadCrossRootMainPlainCla` are theorems.
+- **`MainPlainDis`** One measure: small levels need not agree. `AgreeFromPlus`
+- **`MainPlainDisProof`** The statements of `RoadCrossRootMainPlainDis` are theorems.
+- **`MainPlainIdx`** One measure: maps of the index order, critical points, well-foundedness, from plain definitions. `IndexMaps`
+- **`MainPlainIdxLevel`** Maps, critical points and formulas for the iterates of the library.
+- **`MainPlainIdxLimit`** Iterates along finite orders give iterates along all orders.
+- **`MainPlainIdxMap`** Maps of the index order, for every structure S₀.
+- **`MainPlainIdxProof`** The statements of `RoadCrossRootMainPlainIdx` for levels are theorems.
+- **`MainPlainIter`** One measure: iterated ultrapowers along every linear order, from plain definitions.
+- **`MainPlainIterLevel`** The iterates of the library are iterates by the plain definition. `dsys_at`
+- **`MainPlainIterProof`** The statements of `RoadCrossRootMainPlainIter` are theorems.
+- **`MainPlainIterUnique`** Uniqueness of iterates along every linear order.
+- **`MainPlainJ`** The levels J_α[V] and measurable cardinals: definitions and statements. `Rud`
+- **`MainPlainJCert`** Certificates for the values of terms.
+- **`MainPlainJForm`** Formulas as terms. `fd_sub`
+- **`MainPlainJJump`** One step of the levels J, and why ω·δ = δ is needed. `BZ.sub`
+- **`MainPlainJLev`** J_δ[V] = L_δ[V] if ω·δ = δ.
+- **`MainPlainJMeas`** Normal measures on all subsets and measurable cardinals.
+- **`MainPlainJRec`** Recursion inside a hierarchy. `Good`
+- **`MainPlainJTerm`** Terms for the rudimentary functions. `fr_trans`
+- **`MainPlainJThm`** Uniqueness from κ⁺ and condensation for the levels J.
+- **`MainPlainLal`** One measure: parts of a level, and two critical points, for every limit δ, as statements from the same plain definitions. `LimitCondensation`
+- **`MainPlainLalProof`** The statements of `RoadCrossRootMainPlainLal` are theorems.
+- **`MainPlainLong`** Well-founded iterates from κ⁺ of L[V] on. `wf_long`
+- **`MainPlainMeas`** One measure: the main theorems as statements, from plain definitions. `Fml`
+- **`MainPlainMeasBase`** The plain definitions agree with those of the library. `L_eq`
+- **`MainPlainMeasProof`** The statements of `RoadCrossRootMainPlainMeas` are theorems.
+- **`MainPlainMix`** One measure: small levels at κ itself, and the measure. `DisagreeAt`
+- **`MainPlainMixProof`** The statements of `RoadCrossRootMainPlainMix` are theorems.
+- **`MainPlainMore`** One measure: further theorems as statements, from the same plain definitions. `NormalUp`
+- **`MainPlainMoreBase`** Bridges for `RoadCrossRootMainPlainMore`. `bd_to`
+- **`MainPlainMoreProof`** The statements of `RoadCrossRootMainPlainMore` are theorems.
+
+### 5.6 Track A (14)
+
+- **`MainTrackPair`** How the two points of an R₂-pair can move. `lower_moves`
+- **`MainTrackPairBlock`** Moving a block up, with a wall that reaches only to the end of the block.
+- **`MainTrackPairStay`** An action that moves only the upper points of R₂-pairs.
+- **`MainTrackTorFamily`** The family over all linear orders from the tower rule. `towerOrd_frame`
+- **`MainTrackTorFind`** The diagram of a name that moves, without search.
+- **`MainTrackTorLocate`** A program that finds the diagram of a name. `codeOf`
+- **`MainTrackTorNames`** Names over all linear orders from the tower rule. `Site.one`
+- **`MainTrackTorValue`** The plan read off a pattern gives the name.
+- **`MainTrackTwo`** Moving a block up, for both relations. `move_iff`
+- **`MainTrackTwoMove`** Actions on patterns that move pairs in the relation R₂. `every_moves`
+- **`MainTrackTwrAction`** The values of the diagrams: the rule gives the towered action.
+- **`MainTrackTwrHeight`** Patterns without long chains of R₂ below the end of a chain. `low_iff`
+- **`MainTrackTwrProgram`** A program for the rule. `run_read`
+- **`MainTrackTwrRule`** The rule on finite diagrams for the towered action. `Tower.map_id`
+
+### 5.7 RCA₀ and stronger theories (WEAK BASE) (297)
+
+- **`RoadWeakBaseBasOrd`** Tapes over any base step, part 3: the order of the canonical tapes, in every model of RCA₀. `tp_lin`
+- **`RoadWeakBaseBasRead`** Tapes over any base step, part 2: unique reading over the step S, in every model of RCA₀. `unique_reading`
+- **`RoadWeakBaseBasRow`** Tapes over any base step, part 1: the rows of a source, in every model of RCA₀. `prt_eps`
+- **`RoadWeakBaseBatBnd`** Tapes over any base step, part 4: a reader, and the set of the canonical tapes, in every model of RCA₀. `can_le`
+- **`RoadWeakBaseBatOrd`** Tapes over any base step without a condition on the rows, part 3: the order of the canonical tapes, in every model of RCA₀. `tp_lin`
+- **`RoadWeakBaseBatRead`** Tapes over any base step without a condition on the rows, part 2: unique reading, in every model of RCA₀. `nb_all`
+- **`RoadWeakBaseBatRow`** Tapes over any base step without a condition on the rows, part 1: the rows of a source, in every model of RCA₀. `gt_Tb`
+- **`RoadWeakBaseBatSen`** Tapes over any base step, part 5: one sentence for every base step. `stpLinSent`
+- **`RoadWeakBaseBatStd`** Tapes over any base step, part 6: the base steps of the library, on ℕ. `RR_stB`
+- **`RoadWeakBaseChain`** The frame of the finite proof in every model of RCA₀. `descends`
+- **`RoadWeakBaseClnNat`** On the usual numbers `ResC m` is the theorem on the finite list of types. `srv_true`
+- **`RoadWeakBaseClnOrd`** The level of closed sets: one finite list of types for every property given by types. `clos_list`
+- **`RoadWeakBaseClosCopy`** Copies of closed tuples of names, in every model of RCA₀. `Same`
+- **`RoadWeakBaseClosFirst`** The first m elements of a well-order, for each m and as one function. `ca_of_first`
+- **`RoadWeakBaseClosLeast`** Least copies of closed patterns in every model of RCA₀. `least_seeds`
+- **`RoadWeakBaseClosMain`** One function to all least copies is ACA₀, in every model of RCA₀. `ClosFun`
+- **`RoadWeakBaseClosName`** The order of the names over a linear order of a model. `LexS`
+- **`RoadWeakBaseClosRec`** Recursion, ACA₀, well-orders in every model of RCA₀. `rec_fun`
+- **`RoadWeakBaseClosRen`** A copy is determined by its seeds and marks, in every model of RCA₀. `copy_ren`
+- **`RoadWeakBaseClosSeq`** Finite sequences in every model of RCA₀. `exists_seq`
+- **`RoadWeakBaseClosStd`** In the model ℕ the coded names are the names.
+- **`RoadWeakBaseClosTrue`** In the model ℕ the coded level is the level of closed sets.
+- **`RoadWeakBaseClrAny`** Patterns that are not closed: what needs ACA₀, in every model of RCA₀. `any_iff`
+- **`RoadWeakBaseClrBlk`** One term less often, in nonincreasing lists. `del_lt`
+- **`RoadWeakBaseClrDio`** Smaller numbers with the same sums and the same order, in every model of RCA₀. `shrink_num`
+- **`RoadWeakBaseClrHul`** The closed set of short names is small, in every model of RCA₀. `hull_of`
+- **`RoadWeakBaseClrMin`** Minimal copies of patterns that are not closed, in every model of RCA₀. `min_ex`
+- **`RoadWeakBaseClrOrd`** The order of the names by recursion on the linear order, in every model of RCA₀. `ord_succ`
+- **`RoadWeakBaseClrRed`** Short lists with the same order and the same sums, in every model of RCA₀. `red_ex`
+- **`RoadWeakBaseClrSee`** The copy with given seeds, in every model of RCA₀. `seed_least`
+- **`RoadWeakBaseClrSen`** Given seeds, patterns that are not closed, and the order of the names, as one sentence derivable in RCA₀. `rest_prv`
+- **`RoadWeakBaseClrSho`** Short names with the same relations, in every model of RCA₀. `short_ex`
+- **`RoadWeakBaseCltAx`** The list of conditions for closed sets, in every model of RCA₀.
+- **`RoadWeakBaseCltCmp`** One comparison for all orders, in every model of RCA₀. `cmp_names`
+- **`RoadWeakBaseCltDat`** Patterns as finite data, in every model of RCA₀. `Axm`
+- **`RoadWeakBaseCltGood`** Good orders, no least element, and the rest of the agreement on ℕ. `good_iff_least`
+- **`RoadWeakBaseCltHull`** Every finite set of names lies in a closed one, in every model of RCA₀. `sort_ex`
+- **`RoadWeakBaseCltLaw`** The laws of sums and products of names, in every model of RCA₀.
+- **`RoadWeakBaseCltMin`** Minimal elements of sets of copies, and BΣ⁰₂. `min_iff`
+- **`RoadWeakBaseCltMore`** Two additions on closed sets in models of RCA₀. `ca_iff_closD`
+- **`RoadWeakBaseCltOcc`** Uniqueness and occurrence of patterns, in every model of RCA₀. `iso_names`
+- **`RoadWeakBaseCltOrd`** "N(X) is a well-order for every well-order X" is ACA₀, in every model of RCA₀. `wo_iff`
+- **`RoadWeakBaseCltReal`** Every structure that satisfies the list is realized, in every model of RCA₀. `Mu`
+- **`RoadWeakBaseCltRec`** The shifts are recovered, in every model of RCA₀. `rec_names`
+- **`RoadWeakBaseCltTrue`** In the model ℕ the formalized level is the known one. `copD_true`
+- **`RoadWeakBaseCvbCov`** Covering over any base step, part 2: covering, the order, good pairs, in every model of RCA₀. `cvr_tap`
+- **`RoadWeakBaseCvbSen`** Covering over any base step, part 3: one sentence for every base step. `stpTreeSent`
+- **`RoadWeakBaseCvbTree`** Covering over any base step, part 1: the rows determine the tree, and equal rows do not depend on the step, in every model of RCA₀. `tree_rows`
+- **`RoadWeakBaseDrvCmp`** The completeness theorem for derivations in second-order arithmetic. `complete`
+- **`RoadWeakBaseDrvDef`** Derivations in second-order arithmetic, and soundness. `Drv.sound`
+- **`RoadWeakBaseDrvRca`** Derivability in RCA₀. `rca_prv`
+- **`RoadWeakBaseFinBound`** Finite objects: the recursion of the parser (section 3, item 5 of the paper proof), its form and its bounds. `rec_fuel`
+- **`RoadWeakBaseFinCanon`** Finite objects: the canonical source, in every model of RCA₀ (section 2, "Tidy, print", first part). `rec_stage`
+- **`RoadWeakBaseFinCanonStd`** Finite objects: on ℕ the coded canonical source is the one of the chain. `can_std`
+- **`RoadWeakBaseFinChain`** The principle KT(Σ) excludes descending sequences of sources, in every model of RCA₀ (section 10 of the paper proof). `no_descent_src`
+- **`RoadWeakBaseFinCmp`** Finite objects: the comparator in every model of RCA₀.
+- **`RoadWeakBaseFinCover`** Finite objects: an embedding of the trees does not lower the value, in every model of RCA₀ (section 7 of the paper proof). `sr_sh`
+- **`RoadWeakBaseFinLin`** Finite objects: the canonical form keeps the value, and the order of the codes is linear, in every model of RCA₀ (sections 8 and 9 of the paper proof). `rea_eq`
+- **`RoadWeakBaseFinLinStd`** Finite objects: the theorem in the model ℕ is the statement of the chain.
+- **`RoadWeakBaseFinNota`** Finite objects: the notations below ε₀ in every model of RCA₀ (section 4 of the paper proof). `ad`
+- **`RoadWeakBaseFinOrd`** Finite objects: the comparator is a total preorder, in every model of RCA₀ (L1). `cE_T3`
+- **`RoadWeakBaseFinRec`** Finite objects: recursion on codes in every model of RCA₀. `rec_size`
+- **`RoadWeakBaseFinScript`** Finite objects: lists, sums and scripts in every model of RCA₀ (sections 2 and 3 of the paper proof). `rec_one`
+- **`RoadWeakBaseFinSource`** Finite objects: sources, their expressions and trees, in every model of RCA₀ (sections 2 and 3 of the paper proof).
+- **`RoadWeakBaseFinSourceStd`** Finite objects: on ℕ the coded functions on notations, scripts and sources are those of the chain. `cp_std`
+- **`RoadWeakBaseFinStd`** Finite objects: on ℕ the coded comparator is the comparator of the chain.
+- **`RoadWeakBaseFinSum`** Finite objects: the operations on sums in every model of RCA₀ (section 6 of the paper proof).
+- **`RoadWeakBaseFinTidy`** Finite objects: tidy keeps the value, and equivalent tidy expressions are equal, in every model of RCA₀ (sections 8a and 9 of the paper proof). `tid_eq`
+- **`RoadWeakBaseFinTree`** Finite objects: trees as codes, the embedding relation, KT(Σ).
+- **`RoadWeakBaseFnfAri`** The finite form of covering as a sentence without a set variable. `ffmArSent`
+- **`RoadWeakBaseFnfArl`** Formulas without set variables: lists, scripts, sources, the tree of a source, the embedding.
+- **`RoadWeakBaseFnfArp`** Formulas without set variables: the parser, recognized tapes, covering.
+- **`RoadWeakBaseFnfArr`** One formula without a set variable for all models of RCA₀. `AfF.rec1`
+- **`RoadWeakBaseFnfArw`** Formulas without set variables: rows, bases, the rows of a source.
+- **`RoadWeakBaseFnfMain`** The finite form of covering excludes a derivation of the empty sequent, in every model of RCA₀. `pat_of_ffm`
+- **`RoadWeakBaseFnfPa`** "the usual Peano arithmetic does not derive ⊥" without a set variable. `paArSent`
+- **`RoadWeakBaseFnfPow`** Powers, and a bound for the values of terms, in every model of RCA₀. `ev_le`
+- **`RoadWeakBaseFnfSen`** The finite form of covering as a sentence, and RCA₀ derives that it excludes a derivation of the empty sequent. `ffmSent`
+- **`RoadWeakBaseFnfStd`** The finite form of covering is true on ℕ. `ffmB_nat`
+- **`RoadWeakBaseFnfTape`** The number of rows of the tape of a notation below ε₀, in every model of RCA₀. `lw_ns`
+- **`RoadWeakBaseFnfTree`** The system PAT: the size of the trees in the reduction, in every model of RCA₀. `step_wg`
+- **`RoadWeakBaseFnlMain`** The finite form of covering with at most k + i rows, in every model of RCA₀. `pat_of_flm`
+- **`RoadWeakBaseFnlSen`** The finite form of covering with at most k + i rows, as a sentence without a set variable. `flmArSent`
+- **`RoadWeakBaseFnlSlow`** Slowing down a descent of notations below ε₀, in every model of RCA₀. `cN_sf`
+- **`RoadWeakBaseFnlStd`** The finite form with k + i rows for the tapes of the library, and an example. `flm_tapes`
+- **`RoadWeakBaseForParse`** Print, the parser and the canonical codes by one formula in all models of RCA₀. `dfPrs`
+- **`RoadWeakBaseForRow`** Rows, bases and the rows of a source by one formula in all models of RCA₀.
+- **`RoadWeakBaseFosCan`** One formula for all models: words, tidy, real, the canonical source. `dcan`
+- **`RoadWeakBaseFosList`** One formula for all models: lists.
+- **`RoadWeakBaseFosNot`** One formula for all models: notations, the comparator, the operations on sums.
+- **`RoadWeakBaseFosScr`** One formula for all models: scripts, read, sources, the order of sources. `dsLt`
+- **`RoadWeakBaseGtsDrv`** + The system S with set variables and its derivations as codes, in every model of RCA₀. `Der`
+- **`RoadWeakBaseGtsDv`** + The system S: derived rules, and A, ¬A for every formula, inside every model of RCA₀. `Dv`
+- **`RoadWeakBaseGtsFml`** + The system S with set variables: which numbers are formulas, and their values, in every model of RCA₀. `Fm`
+- **`RoadWeakBaseGtsHilDrv`** + Derivations of the usual second-order arithmetic with comprehension axioms, as codes, and their translation to S, inside every model of RCA₀. `hder_bot`
+- **`RoadWeakBaseGtsHilFm`** + The formulas of the usual second-order arithmetic (set variables, no set terms) as codes, in every model of RCA₀. `Hf`
+- **`RoadWeakBaseGtsHilSen`** + "the usual second-order arithmetic with comprehension axioms does not derive ⊥" as a sentence of second-order arithmetic. `nd_u2_prv`
+- **`RoadWeakBaseGtsRed`** + The system S with set variables: the reduction, in every model of RCA₀. `s_of_gam`
+- **`RoadWeakBaseGtsSen`** + "S has no derivation of the empty sequent" as a sentence of second-order arithmetic. `nd_s_prv`
+- **`RoadWeakBaseGtsStd`** + S and the usual system on ℕ: what is derived is true for all sets of numbers. `der_true`
+- **`RoadWeakBaseGtsSum`** + The natural sum and two functions on the notations with the binary Veblen function, in every model of RCA₀. `vn_vs`
+- **`RoadWeakBaseGtsTre`** + The system S: closed trees, their end sequents and notations, in every model of RCA₀. `vn_dO`
+- **`RoadWeakBaseGtsTrm`** + The system S with set variables: terms and formulas as codes, in every model of RCA₀. `Cm`
+- **`RoadWeakBaseGtzAri`** "PAT has no derivation of the empty sequent" as an arithmetical sentence. `patArSent`
+- **`RoadWeakBaseGtzCtl`** The system PAT: controls for the definition of a derivation, in every model of RCA₀. `free_empty`
+- **`RoadWeakBaseGtzDrv`** The system PAT and its derivations as codes, in every model of RCA₀. `der_ax`
+- **`RoadWeakBaseGtzHilDrv`** Derivations of the usual Peano arithmetic as codes, and their translation to PAT, inside every model of RCA₀. `hder_ax`
+- **`RoadWeakBaseGtzHilFm`** The formulas of the usual Peano arithmetic as codes, in every model of RCA₀. `hf_fa`
+- **`RoadWeakBaseGtzHilIdn`** A, ¬A for every formula code of PAT, inside every model of RCA₀. `ex_ind`
+- **`RoadWeakBaseGtzHilSen`** "the usual Peano arithmetic does not derive ⊥" as a sentence of second-order arithmetic. `paSent`
+- **`RoadWeakBaseGtzHilStd`** The coded system and the usual Peano arithmetic on mathlib's formulas. `pa_hder`
+- **`RoadWeakBaseGtzRed`** The system PAT: the reduction, in every model of RCA₀. `step`
+- **`RoadWeakBaseGtzSen`** "PAT has no derivation of the empty sequent" as a sentence of second-order arithmetic. `patSent`
+- **`RoadWeakBaseGtzStdPa`** What the usual Peano arithmetic derives, PAT derives. `pa_pat`
+- **`RoadWeakBaseGtzStdRef`** The usual Peano arithmetic, written without a look at the text of `gentzen-rca` for G7.
+- **`RoadWeakBaseGtzStdTr`** PAT: the formulas of the usual Peano arithmetic as codes of PAT. `co_inst`
+- **`RoadWeakBaseGtzStdTru`** PAT on ℕ: what is derived is true. `der_true`
+- **`RoadWeakBaseGtzSum`** The system PAT: the natural sum of the notations below ε₀, in every model of RCA₀. `nadd_lt_left`
+- **`RoadWeakBaseGtzTre`** The system PAT: closed trees, their end sequents and notations, in every model of RCA₀. `in_nfls`
+- **`RoadWeakBaseGtzTrm`** The system PAT: terms and formulas as codes, in every model of RCA₀. `sub_ex`
+- **`RoadWeakBaseHndAca`** ACA₀ at the level with one named map. `pw_iff`
+- **`RoadWeakBaseHndFst`** One infinite order whose first ω elements are given as a sequence. `lea_iff_fst`
+- **`RoadWeakBaseHndMin`** Minimal elements of sets of copies, for a fixed number of places. `min_fix`
+- **`RoadWeakBaseHndNam`** The map ξ ↦ β + ξ for β with a fixed number of terms. `lea_fix`
+- **`RoadWeakBaseHndPla`** Minimal elements of sets of copies in ω^X are IΣ⁰₂, not BΣ⁰₂. `minB_iff`
+- **`RoadWeakBaseHndSen`** The remarks on strength as sentences derivable in RCA₀. `fst_prv`
+- **`RoadWeakBaseInduct`** Π⁰₁ induction, least numbers, bounding, coded functions.
+- **`RoadWeakBaseKcnSen`** The case of Kruskal's theorem for canonical codes, part 2: the sentences, and derivations in RCA₀. `covc_gf_prv`
+- **`RoadWeakBaseKcnSrc`** The case of Kruskal's theorem for canonical codes, part 1: canonical sources for the terms over c, g, f, in every model of RCA₀. `J_can`
+- **`RoadWeakBaseKpiAx`** + Π¹₁-CA₀ as a set of sentences. `PI1`
+- **`RoadWeakBaseKpiCap`** + ACA₀ derives that covering implies its finite form. `sb_RR`
+- **`RoadWeakBaseKpiFfm`** + Covering and its finite form as sentences. `cov_ffm_aca`
+- **`RoadWeakBaseKpiMain`** + Π¹₁-CA₀ derives KT(Σ), the well-order of the canonical codes and the covering of recognized tapes. `pi1_kt`
+- **`RoadWeakBaseKpiMin`** + The minimal bad sequence, in every model of Π¹₁-CA₀. `leftmost`
+- **`RoadWeakBaseKpiNat`** + KT(Σ), the well-order of the codes, covering and its finite forms are true on ℕ, by soundness. `kt_true`
+- **`RoadWeakBaseKpiThin`** + Thinning a sequence with arithmetical comprehension. `thin`
+- **`RoadWeakBaseKrsMain`** The chain KT_ℓ(3) ⇒ KT(Σ) ⇒ well-order in RCA₀, with all meanings written out. `ktl_main`
+- **`RoadWeakBaseKrsSent`** KT_ℓ(3) as one sentence, and RCA₀ derives: KT_ℓ(3) implies KT(Σ) and the well-order. `ktlX`
+- **`RoadWeakBaseKruKt`** Kruskal's theorem for branching degree at most three, KT(Σ), and the canonical codes. `kt_of_ktl`
+- **`RoadWeakBaseKruStd`** Kruskal's theorem with labels on the standard numbers.
+- **`RoadWeakBaseKruTree`** Ordered trees with labels in a quasi-order, their embedding, and the principle of Kruskal for a bounded branching degree. `kem_printed`
+- **`RoadWeakBaseKtcLow`** The case of Kruskal's theorem, part 4: from recognized tapes to terms, in every model of RCA₀. `G_leg`
+- **`RoadWeakBaseKtcSen`** The case of Kruskal's theorem, part 5: the sentences, and derivations in RCA₀. `ntSent`
+- **`RoadWeakBaseKtcTree`** The case of Kruskal's theorem, part 1: small signatures, and trees of sources as terms of a small signature, in every model of RCA₀. `Nt`
+- **`RoadWeakBaseKtcUp`** The case of Kruskal's theorem, part 2: from terms to recognized tapes, in every model of RCA₀. `D_refl`
+- **`RoadWeakBaseKtcWord`** The case of Kruskal's theorem, part 3: words that write a label into an exponent, in every model of RCA₀. `rd_Bw`
+- **`RoadWeakBaseLgsStd`** On ℕ the legal sources of the models are the legal sources of the library. `lg_bij`
+- **`RoadWeakBaseLinCod`** RCA₀ derives: KT(Σ) implies that the canonical codes are a well-order. `codSent`
+- **`RoadWeakBaseLinDfn`** One formula for a relation or a function given in all models of RCA₀. `Df.rec1`
+- **`RoadWeakBaseLinKt`** KT(Σ) as a short formula. `ktX`
+- **`RoadWeakBaseLinSrc`** RCA₀ derives: KT(Σ) implies that no sequence of sources descends. `srcSent`
+- **`RoadWeakBaseLinTree`** Trees, the embedding and KT(Σ) as formulas; from formulas to a derivation in RCA₀. `prv_imp`
+- **`RoadWeakBaseLoeMap`** The notations below ε₀ go into the canonical codes, in every model of RCA₀. `eps_nd_src`
+- **`RoadWeakBaseLoeSen`** RCA₀ derives: if no sequence of canonical codes descends, then no sequence of notations below ε₀ descends. `nd_eps_prv`
+- **`RoadWeakBaseLoeStd`** On ℕ the notations are exactly the Cantor normal forms below ε₀. `eps_type`
+- **`RoadWeakBaseLokStd`** On ℕ "look the same" of the models is `Same` of the level `rep S`. `look_core`
+- **`RoadWeakBaseLopNot`** Notations with the ternary Veblen function go into the canonical codes, in every model of RCA₀. `cC_sV`
+- **`RoadWeakBaseLopSen`** RCA₀ derives: if no sequence of canonical codes descends, then no sequence of notations below φ(1,0,0,0) descends, and none below Γ₀. `nd_phi_prv`
+- **`RoadWeakBaseLopStd`** On ℕ the notations with the ternary Veblen function have the order type φ(1,0,0,0), those with the binary function Γ₀. `phi_type`
+- **`RoadWeakBaseLsnLie`** `Lies` and `Few` in the models, for ω·ξ and for ξ ↦ β + ξ. `LookM`
+- **`RoadWeakBaseLsnList`** The restriction theorem of the models on ℕ from `closed_parts`, with the finite lists. `list_core`
+- **`RoadWeakBaseLsnPat`** The patterns for ξ ↦ β + ξ are one set of the model. `cut_ex`
+- **`RoadWeakBaseLsnSen`** The set of patterns for ξ ↦ β + ξ, `Lies` and `Few`, as sentences derivable in RCA₀. `repS_prv`
+- **`RoadWeakBaseLstStd`** On ℕ least copies of closed tuples are the least copies of `rep S`, for ω·ξ and for ξ ↦ β + ξ. `copM_level`
+- **`RoadWeakBaseMain`** The result in one theorem, and the check on ℕ. `rca_main`
+- **`RoadWeakBaseMifFun`** Lists of minimal copies by one function, in every model of RCA₀. `idx_fun`
+- **`RoadWeakBaseMifList`** Each pattern has finitely many minimal copies, in every model of RCA₀. `min_list`
+- **`RoadWeakBaseMifSen`** Finitely many minimal copies, as sentences derivable in RCA₀. `finX_prv`
+- **`RoadWeakBaseMifStd`** Minimal copies and the order of the names, in the model ℕ. `minD_true`
+- **`RoadWeakBaseModel`** Models of RCA₀, nonstandard ones included. `Model`
+- **`RoadWeakBaseNamCmp`** One function that compares the least copies for ξ ↦ β + ξ gives IΣ⁰₂. `isig_of_cmp`
+- **`RoadWeakBaseNamLea`** Least copies for ξ ↦ β + ξ are BΣ⁰₂. `lea_iff`
+- **`RoadWeakBaseNamLow`** Least copies for ξ ↦ β + ξ give BΣ⁰₂. `bnd_of_lea`
+- **`RoadWeakBaseNamMul`** The map ω·ξ on all names over every infinite well-order gives ACA₀. `ca_iff_mul`
+- **`RoadWeakBaseNamRel`** The level with one named map ξ ↦ β + ξ inside a model of RCA₀. `ClosedB`
+- **`RoadWeakBaseNamSbd`** Tools for the converse, from IΣ⁰₂ to one comparing set. `sbd`
+- **`RoadWeakBaseNamStd`** On ℕ the level with β + ξ in a model is the level `rep (β + ·)`. `closedB_true`
+- **`RoadWeakBaseNamTab`** One set compares the least copies for ξ ↦ β + ξ iff IΣ⁰₂. `cmp_iff`
+- **`RoadWeakBaseNtyIso`** The names with sums and marks as an order ω^Y. `nm_eq`
+- **`RoadWeakBaseNtyOm`** The restriction table for closed sets, with well-orders of the form ω^Y only. `lam_iso`
+- **`RoadWeakBaseNtySen`** The form of the names, and the restriction table for closed sets, as sentences derivable in RCA₀. `eq_prv`
+- **`RoadWeakBaseOccCls`** Finite closed supersets for ξ ↦ β + ξ, in every model of RCA₀. `closed_sup`
+- **`RoadWeakBaseOccCmp`** Comparison of least copies for patterns given as abstract data; the data on ℕ. `cmpP_iff`
+- **`RoadWeakBaseOccDat`** Patterns of the level with ξ ↦ β + ξ as abstract data, in every model of RCA₀. `dat_iff`
+- **`RoadWeakBaseOccLow`** One set that decides occurrence for ξ ↦ β + ξ gives IΣ⁰₂, in every model of RCA₀. `isig_of_occ`
+- **`RoadWeakBaseOccSen`** Occurrence and closed supersets for ξ ↦ β + ξ, as sentences derivable in RCA₀. `occB_prv`
+- **`RoadWeakBaseOccUp`** One set decides occurrence for ξ ↦ β + ξ iff IΣ⁰₂, in every model of RCA₀. `occ_iff`
+- **`RoadWeakBaseOmcBel`** Occurrence below a name, for the map ω·ξ over ω + Y. `occ_below`
+- **`RoadWeakBaseOmcDat`** Copies for the map ω·ξ over ω + Y, and one function for the canonical tuple of each datum. `cop_iff`
+- **`RoadWeakBaseOmcMin`** Minimal elements for the level with the map ω·ξ are IΣ⁰₂. `minM_iff`
+- **`RoadWeakBaseOmcNam`** The level with the map ω·ξ over ω + Y in every model of RCA₀. `lea_mul`
+- **`RoadWeakBaseOmcRec`** Maps between names that keep all patterns come from increasing maps of the orders. `rec_mul`
+- **`RoadWeakBaseOmcSen`** The level with the map ω·ξ over ω + Y, as sentences derivable in RCA₀. `supM_prv`
+- **`RoadWeakBaseOmega`** ℕ with the computable sets is a model of RCA₀.
+- **`RoadWeakBaseOmrAca`** One function to all least copies, for the map ω·ξ over ω + Y. `leaFM_iff_fst`
+- **`RoadWeakBaseOmrIso`** Representation and isomorphism in every model of RCA₀, for both maps. `isoB_iff`
+- **`RoadWeakBaseOmrRep`** Recovery and the restriction theorem on ℕ, against `rep S`, for ω·ξ and for ξ ↦ β + ξ. `keepM_true`
+- **`RoadWeakBaseOmrSen`** One function to all least copies, isomorphism and representation, as sentences derivable in RCA₀. `leaFM_prv`
+- **`RoadWeakBaseOmrStd`** On ℕ the level with ω·ξ over ω + Y is the level `rep (ω · ·)`. `closedM_true`
+- **`RoadWeakBaseOmrSys`** Names against the level `rep S` on ℕ, once for both maps. `keep_core`
+- **`RoadWeakBaseOnlGap`** ξ ↦ β + ξ: which patterns have a copy depends on the gaps between the exponents of β. `has_of_gaps`
+- **`RoadWeakBaseOnlMap`** ξ ↦ β + ξ: least tuples that contain β, in two worlds. `typB_two`
+- **`RoadWeakBaseOnlSen`** ξ ↦ β + ξ: when one list serves two worlds, as sentences derivable in RCA₀. `same_prv`
+- **`RoadWeakBaseOnlSrv`** ξ ↦ β + ξ: worlds with the same patterns have the same lists. `ord_iff`
+- **`RoadWeakBaseOnlStd`** On ℕ, `Lies` and `Few` of the models against `Level.Lies` and `Level.Few` of `rep S`. `cop_dat`
+- **`RoadWeakBaseOnlTwo`** ξ ↦ β + ξ: exactly when one list serves two worlds. `srv_top`
+- **`RoadWeakBasePitArl`** + Decidable relations: lists, scripts, sources, the tree of a source, the embedding.
+- **`RoadWeakBasePitArp`** + Decidable relations: the parser, recognized tapes, covering.
+- **`RoadWeakBasePitArr`** + Decidable relations, one bounded formula for all models of RCA₀. `PfF.rec1`
+- **`RoadWeakBasePitArw`** + Decidable relations: rows, bases, the rows of a source.
+- **`RoadWeakBasePitCov`** + The finite forms of covering as sentences ∀k ∃n θ with bounded θ. `flmPi2`
+- **`RoadWeakBasePitFin`** + A bound for the finite sequences of tapes, in every model of RCA₀. `le_rp`
+- **`RoadWeakBasePitPat`** + "d is a derivation of PAT" and "d is a derivation of the usual Peano arithmetic" are decidable. `aDer`
+- **`RoadWeakBasePitSen`** + The two consistency sentences as ∀x θ with bounded θ, and the four sentences together. `flmPi2_patPi1_prv`
+- **`RoadWeakBaseRcmBlk`** Covering by the rows, part 7: all kid blocks, in every model of RCA₀. `blks`
+- **`RoadWeakBaseRcmGood`** Covering by the rows, part 11: the theorems for canonical codes, in every model of RCA₀. `rcv_clash`
+- **`RoadWeakBaseRcmKid`** Covering by the rows, part 6: one kid block, in every model of RCA₀. `Blk.rd`
+- **`RoadWeakBaseRcmLink`** Covering by the rows, part 3: the links of a notation, in every model of RCA₀. `lw_read`
+- **`RoadWeakBaseRcmMain`** Covering by the rows, part 8: the tree is read from the rows of a source, in every model of RCA₀. `rea_good`
+- **`RoadWeakBaseRcmMap`** Covering by the rows, part 10: map of row positions ⇔ embedding of the trees, in every model of RCA₀. `map_of_emb`
+- **`RoadWeakBaseRcmRead`** Covering by the rows, part 2: the tree read from the rows by pointers, in every model of RCA₀. `Reg.read`
+- **`RoadWeakBaseRcmRel`** Covering by the rows, part 9: the relation, a map of row positions, in every model of RCA₀. `Slot`
+- **`RoadWeakBaseRcmRow`** Covering by the rows, part 4: copies of rows, and the rows of L, in every model of RCA₀. `IsL`
+- **`RoadWeakBaseRcmTree`** Covering by the rows, part 1: the tree of an expression, and its value, in every model of RCA₀. `gt`
+- **`RoadWeakBaseRcmWord`** Covering by the rows, part 5: the rows of a word, letter by letter, in every model of RCA₀. `word_kid`
+- **`RoadWeakBaseRcoCov`** The tree of a reading, part 3: covering is a relation between the rows, in every model of RCA₀. `cov_tre`
+- **`RoadWeakBaseRcoForm`** The tree of a reading, part 1: renaming the letters of a word changes the script of the word only by the renaming, in every model of RCA₀. `sx_rd`
+- **`RoadWeakBaseRcoRev`** With the order of the canonical codes reversed, the statement on descent is refuted in RCA₀.
+- **`RoadWeakBaseRcoTree`** The tree of a reading, part 2: the tree of a tape is a function of its rows, in every model of RCA₀. `tree_rows`
+- **`RoadWeakBaseReaBox`** The argument with boxes, for any measure. `box_no`
+- **`RoadWeakBaseReaLow`** The restriction theorem for all numbers of points gives WO(ω^(ω²)), in every model of RCA₀. `rea_low`
+- **`RoadWeakBaseReaSen`** The restriction theorem for all numbers of points, as sentences derivable in RCA₀. `rea_prv`
+- **`RoadWeakBaseReaUp`** WO(ω^(ω²)) gives the restriction theorem for all numbers of points, in every model of RCA₀. `good_all`
+- **`RoadWeakBaseRebLow`** The restriction theorem for ξ ↦ β + ξ is BΣ⁰₂ together with WO(ω^(ω²)), in every model of RCA₀. `reb_iff`
+- **`RoadWeakBaseRebNum`** Canonical tuples for ξ ↦ β + ξ. `cano_low`
+- **`RoadWeakBaseRebSen`** The restriction theorem for ξ ↦ β + ξ as a sentence. `reb_prv`
+- **`RoadWeakBaseRebTyp`** The restriction theorem for ξ ↦ β + ξ as a statement in a model of RCA₀, and types of points. `typB_ex`
+- **`RoadWeakBaseRebUp`** BΣ⁰₂ and WO(ω^(ω²)) give the restriction theorem for ξ ↦ β + ξ. `reb_up`
+- **`RoadWeakBaseRefDep`** ξ ↦ β + ξ: how the finite list depends on the well-order. `srv_ini`
+- **`RoadWeakBaseRefFix`** ξ ↦ β + ξ, a standard number m of points and a standard number of terms of β. `reb_fix`
+- **`RoadWeakBaseRefLow`** ξ ↦ β + ξ, all β, a fixed number m of points: the lower bounds. `woq_of_two`
+- **`RoadWeakBaseRefOne`** ξ ↦ β + ξ, all β, one point. `typ_one`
+- **`RoadWeakBaseRefPad`** Filled names below ω^(ω²), and what the type of points with β among them shows. `fil_lt`
+- **`RoadWeakBaseRefSen`** The restriction theorem for ξ ↦ β + ξ and a fixed number of points, as sentences. `rf_one_prv`
+- **`RoadWeakBaseResDic`** If ω^ω is a well-order, sequences of k-tuples of names below ω^ω have good pairs, for each standard k. `dickson`
+- **`RoadWeakBaseResLow`** The restriction theorem without named maps gives WO(ω^ω), in every model of RCA₀. `res_low`
+- **`RoadWeakBaseResMul`** Types of finite sets of points for the level with the map ω·ξ, over ω + Y, in every model of RCA₀. `mul_map`
+- **`RoadWeakBaseResMulSen`** The restriction theorem for the level with ω·ξ, as sentences derivable in RCA₀. `resM_prv`
+- **`RoadWeakBaseResMulUp`** The restriction theorem for the level with ω·ξ, over ω + Y, is WO(ω^ω) for each standard number of points. `resM_iff`
+- **`RoadWeakBaseResSen`** The restriction theorem without named maps, as sentences derivable in RCA₀. `res_prv`
+- **`RoadWeakBaseResTyp`** Types of finite sets of points, for the level without named maps, in every model of RCA₀. `can_uniq`
+- **`RoadWeakBaseResUp`** The restriction theorem without named maps from WO(ω^ω), in every model of RCA₀. `res_of_good`
+- **`RoadWeakBaseRetBox`** A well-order of names with marks gives good pairs for tuples of names, in every model of RCA₀. `goodC`
+- **`RoadWeakBaseRetClo`** The restriction theorem for the closed sets of names with sums and marks, for each number of points. `retC_iff`
+- **`RoadWeakBaseRetCse`** The restriction theorem for the closed sets of names with sums and marks, as sentences derivable in RCA₀. `retC_prv`
+- **`RoadWeakBaseRetDep`** ξ ↦ β + ξ: the finite list depends on β, already over the well-order ω. `no_common_base`
+- **`RoadWeakBaseRetFix`** ξ ↦ β + ξ, β with a standard number of terms, and one number m of points of the model. `retF_iff`
+- **`RoadWeakBaseRetLow`** Canonical tuples of names with marks, and the raised parts of a name over ω·m, in every model of RCA₀. `lowC_core`
+- **`RoadWeakBaseRetMrg`** Merging two names, and the parts of a name over a product, in every model of RCA₀. `mrg_lt`
+- **`RoadWeakBaseRetMul`** The restriction theorem for the level with ω·ξ and one number m of points, in every model of RCA₀. `retM_iff`
+- **`RoadWeakBaseRetNam`** Good pairs give the restriction theorem for the closed sets of names with sums and marks. `resC_of_good`
+- **`RoadWeakBaseRetOne`** The restriction theorem without named maps for one number m of points, in every model of RCA₀. `ret_iff`
+- **`RoadWeakBaseRetSen`** The restriction theorem for one number m of points, as sentences derivable in RCA₀. `ret_prv`
+- **`RoadWeakBaseRetTyp`** The restriction theorem at the level of the closed sets of names with sums and marks. `tyc_ex`
+- **`RoadWeakBaseRetWo`** Well-orders of names over sums of orders. `sum_wo`
+- **`RoadWeakBaseRstCov`** Covering of tapes and the finite form of the chain, in every model of RCA₀ (section 10 of the paper proof). `cov_good`
+- **`RoadWeakBaseRstMore`** Finite objects: two additions to section 10. `cod_seed`
+- **`RoadWeakBaseRstStd`** Printed tapes on the standard numbers.
+- **`RoadWeakBaseSenClo`** The rest of the level of closed sets as sentences, derivable in RCA₀. `full_prv`
+- **`RoadWeakBaseSenNam`** The strength of the level with one named map, as sentences derivable in RCA₀. `lea_prv`
+- **`RoadWeakBaseSklApp`** Finite objects: process, append and concatenated words, in every model of RCA₀ (section 8, third part). `sm_proc`
+- **`RoadWeakBaseSklBase`** Finite objects: scripts and their base letters, in every model of RCA₀ (section 8, first part). `oc_proc`
+- **`RoadWeakBaseSklSkel`** Finite objects: skeletons and renaming, in every model of RCA₀ (section 8, second part). `oc_rd`
+- **`RoadWeakBaseSklWord`** Finite objects: the words of notations and of sums, in every model of RCA₀ (section 8, fourth part). `cf_join`
+- **`RoadWeakBaseSocKrs`** The two forms of KT_ℓ(3) as sentences, and RCA₀ derives that they are equivalent.
+- **`RoadWeakBaseSocKru`** Kruskal's theorem with labels, for the printed embedding and for the one of the remark. `wqo_mk`
+- **`RoadWeakBaseSocSrc`** Legal sources and canonical codes, as sentences that RCA₀ derives. `src_code_prv`
+- **`RoadWeakBaseSocTree`** The rows determine the tree, covering, and descent from covering, as sentences. `treeSent`
+- **`RoadWeakBaseSynClos`** Closed sets, data and copies as formulas.
+- **`RoadWeakBaseSynDef`** The language of second-order arithmetic, and RCA₀ as a set of sentences. `RCA`
+- **`RoadWeakBaseSynExt`** A readable layer over the language, and its translation. `sat_tr`
+- **`RoadWeakBaseSynLevel`** The level of closed sets, for names, as one sentence that is true in every model of RCA₀. `level_sentence`
+- **`RoadWeakBaseSynMain`** Least and minimal copies as sentences; ACA₀ and BΣ⁰₂. `clos_sentence`
+- **`RoadWeakBaseSynPar`** `Sig0` is the class of the bounded formulas with parameters. `sig0_iff`
+- **`RoadWeakBaseSynWo`** "N(X) is a well-order for every well-order X" as a sentence, equivalent to ACA₀ over RCA₀. `aca_range`
+- **`RoadWeakBaseTapLegal`** Finite objects: what the parser returns is legal; canonical codes, in every model of RCA₀ (sections 2 "Codes", 8 "Legality"). `prs_leg`
+- **`RoadWeakBaseTapParse`** Finite objects: the parser, in every model of RCA₀ (section 2 "Parser", section 3, items 5 and 9 of the paper proof). `fn_prs`
+- **`RoadWeakBaseTapRow`** Finite objects: tapes, renamings, bases, rows and print, in every model of RCA₀ (sections 2 and 3 of the paper proof). `wr`
+- **`RoadWeakBaseTapStdParse`** Finite objects: on ℕ the coded parser is the parser of the library, and the canonical codes are the type `QiCode`. `prs_std`
+- **`RoadWeakBaseTapStdRow`** Finite objects: on ℕ the coded rows and the coded print are those of the library. `RR_std`
+- **`RoadWeakBaseTapText`** The tape side of the finite proof as written in the paper text, compared with the library (standard numbers only). `parse_t`
+- **`RoadWeakBaseUrdCode`** Unique reading, part 6: print(p) is a canonical code, for every legal source p of every model of RCA₀. `parse_value`
+- **`RoadWeakBaseUrdList`** Unique reading, part 1: lists, rows and their first entries, in every model of RCA₀.
+- **`RoadWeakBaseUrdParse`** Unique reading, part 5: the parser reads each tape R_k(p), and returns a source with the same rows, in every model of RCA₀ (Theorem A, section 6 of the proof). `DD_sound`
+- **`RoadWeakBaseUrdRead`** Unique reading, part 4: legal sources with the same rows have the same value, in every model of RCA₀ (sections 1 to 5 of the proof). `unique_reading`
+- **`RoadWeakBaseUrdRow`** Unique reading, part 2: the first entries in the rows of a source, in every model of RCA₀ (section 1 of the proof). `fr_RR`
+- **`RoadWeakBaseUrdSum`** Unique reading, part 3: the sum of a word depends only on its links and on the values that its letters name (U.7), in every model of RCA₀. `sum_eq`
+
+### 5.8 Mixed (53)
+
+- **`RoadMixedCostChain`** MIXED, COST 1: the sum written by a word is not longer than the word. `Pay.process`
+- **`RoadMixedCostCompare`** MIXED, COST 3: the comparison makes at most quadratically many calls. `nE_le`
+- **`RoadMixedCostParse`** MIXED, COST 5: the parser is only called on segments of the tape. `move_local`
+- **`RoadMixedCostScript`** MIXED, COST 4: the script of a word can be exponentially large.
+- **`RoadMixedCostShare`** MIXED, COST 6: with equal parts shared the script of a word is small. `read_ac`
+- **`RoadMixedCostSize`** MIXED, COST 2: the canonical tape is never longer. `el_expr`
+- **`RoadMixedDseCharts`** Charts of tapes: do they determine their points, and which points do they reach. `raise_top`
+- **`RoadMixedDseClo`** Closed sets of critical names: the definition, and what holds without work. `Clo.copy`
+- **`RoadMixedDseDia`** Complete row diagrams, with no closure. `dia_types`
+- **`RoadMixedDsePts`** Charts on arbitrary points of an embedding algebra.
+- **`RoadMixedDseTab`** Rows on critical names below 8, by kernel reduction.
+- **`RoadMixedFastEval`** MIXED, FAST 4: evaluation of words without copies of the exponents.
+- **`RoadMixedFastExpr`** MIXED, FAST 5: from a source to its expression.
+- **`RoadMixedFastParse`** MIXED, FAST 3: a parser with a table and a counter.
+- **`RoadMixedFastRows`** MIXED, FAST 1: where a payload ends. `rows_clean`
+- **`RoadMixedFastTape`** MIXED, FAST 6: canonical tapes and comparison of tapes in polynomial time.
+- **`RoadMixedFastWord`** MIXED, FAST 2: the parser without a search for lengths. `wordD`
+- **`RoadMixedItc`** Copies of tapes among critical names, along iterations. `copy_iff`
+- **`RoadMixedLeastSix`** + The shortest Mixed tape, and the first address of a least chart that is not known. `shortest_iff` *(two statements first written in a draft by Gemini, the proofs are separate)*
+- **`RoadMixedMinimaAnchor`** Anchor 2: every triple from 2 through a middle at least 4 ends at or above 256.
+- **`RoadMixedMinimaLeftover`** Every chart of the stem ends at 256 or above.
+- **`RoadMixedMinimaParser`** Least charts of recognized Mixed tapes: the first five addresses.
+- **`RoadMixedMinimaResidualColumns`** Addresses 5 onward of the gain limit: lower bounds from Dougherty's columns. `Chain.count`
+- **`RoadMixedMinimaStem`** The first five addresses of every tape built on the Mixed stem.
+- **`RoadMixedPage`** Theorems for the page on Mixed. `mixed_named` *(some theorems copied from lane files by Astra)*
+- **`RoadMixedRecogCan`** Recognized Mixed tapes, part 13: on canonical tapes F* is the old forest. `ct_cM`
+- **`RoadMixedRecogForest`** Recognized Mixed tapes, part 2: forests with marked exponent items, and the comparison of sums. `iv_le`
+- **`RoadMixedRecogMain`** Recognized Mixed tapes, part 12: F* is read from the rows of the tape. `readS_tp`
+- **`RoadMixedRecogMap`** Recognized Mixed tapes, part 6: maps of rows with exponent items are maps of forests. `maps_iff`
+- **`RoadMixedRecogNot`** The kept rows of a recognized Mixed tape do not fix its value. `same_read`
+- **`RoadMixedRecogProg`** Recognized Mixed tapes, part 7: a program for maps with exponent items. `remS_iff`
+- **`RoadMixedRecogRead`** Recognized Mixed tapes, part 9: the forest F* read from the rows of a tape. `asm_eq`
+- **`RoadMixedRecogRows`** Recognized Mixed tapes, part 10: the rows of a legal source, described by label, named place and first entry. `rows_cr`
+- **`RoadMixedRecogRun`** Recognized Mixed tapes, part 11: the machine of the reader on the described rows. `run_cr`
+- **`RoadMixedRecogTape`** Recognized Mixed tapes, part 8: the theorems on tapes. `not_less`
+- **`RoadMixedRecogThmA`** Recognized Mixed tapes, part 4: the forest of a source, and Theorem A on forests. `le_of_inc`
+- **`RoadMixedRecogValue`** Recognized Mixed tapes, part 3: the values of sources as ordinals, only through their order. `ph_read`
+- **`RoadMixedRecogWord`** Recognized Mixed tapes, part 1: the word of a piece as a term in which each event occurs once. `dv_read`
+- **`RoadMixedRecogWqo`** Recognized Mixed tapes, part 5: Theorem B on forests. `inc_of_gap`
+- **`RoadMixedRowsCopy`** Covering of canonical Mixed tapes by a map of row positions, part 8: the rows of a canonical source are the described ones.
+- **`RoadMixedRowsDef`** Covering of canonical Mixed tapes by a map of row positions, part 1: the definition. `Sec`
+- **`RoadMixedRowsForest`** Covering of canonical Mixed tapes by a map of row positions, part 2: labelled ordered forests.
+- **`RoadMixedRowsKruskal`** Covering of canonical Mixed tapes by a map of row positions, part 4: Theorem 2 on forests. `inc_of_emb`
+- **`RoadMixedRowsLabel`** Covering of canonical Mixed tapes by a map of row positions, part 7: the labels of the described rows are the ones that the reader finds. `ok_ct`
+- **`RoadMixedRowsMain`** Covering of canonical Mixed tapes by a map of row positions, part 9: the theorems for the canonical codes. `read_code`
+- **`RoadMixedRowsMap`** Covering of canonical Mixed tapes by a map of row positions, part 5: maps of positions are maps of forests. `map_iff`
+- **`RoadMixedRowsProg`** Covering of canonical Mixed tapes by a map of row positions, part 10: a program. `rem_iff`
+- **`RoadMixedRowsRun`** Covering of canonical Mixed tapes by a map of row positions, part 6: Lemma S, the reader on described rows. `run_ct`
+- **`RoadMixedRowsValue`** Covering of canonical Mixed tapes by a map of row positions, part 3: the forest of an expression, and Theorem 1 on forests. `le_of_inc`
+- **`RoadMixedSetBeg`** Mixed sets, part 4: beginnings, and why no condition place by place describes the Mixed sets. `beginning`
+- **`RoadMixedSetDef`** Mixed sets, part 2: the definition, and what it depends on. `mixedSet_same`
+- **`RoadMixedSetFit`** Mixed sets, part 3: a chart does not show its tape. `outside`
+- **`RoadMixedSetLink`** Mixed sets, part 1: rows that follow from rows. `link`
+
+### 5.9 Other rows of the roadmap (39)
+
+- **`RoadELeast`** Parameter closure of `E` through least realizations: what the route needs, and where the second hypothesis can fail. `core_iff_low`
+- **`RoadFiniteProofAudNota`** FINITE PROOF: arithmetic of the notations below ε₀ by induction on notations.
+- **`RoadFiniteProofAudOrder`** FINITE PROOF: the canonical order is a strict linear order, without ranks.
+- **`RoadFiniteProofAudScope`** FINITE PROOF: the chain in Lean without tape ranks.
+- **`RoadFiniteProofCmpFacts`** FINITE PROOF, comparator facts through ranks.
+- **`RoadFiniteProofOrder`** FINITE PROOF (Part 1): Purely syntactic, `Ordinal`-free order core. *(by agy; does not compile, nothing may import it)*
+- **`RoadFiniteProofReduce`** FINITE PROOF: the two reductions as explicit maps of sequences.
+- **`RoadFiniteProofSec`** FINITE PROOF, second reading: recursive predicates, and a fold in place of a nested recursion. `ex`
+- **`RoadFiniteProofUpChain`** FINITE PROOF, upper bound: the covering of recognized tapes is a pullback of the tree embedding.
+- **`RoadFiniteProofUpType`** FINITE PROOF, lower end: the order type of the canonical order is above ε₀.
+- **`RoadRankAChain`** One limit row closes any copy chain of sound tail changes.
+- **`RoadRankADiagonal`** RANK (a): the Mixed height `H` is attained, so `R ≠ H`.
+- **`RoadRankBDecide`** RANK (b): the display calibration is a question about row width. `calibrated_iff`
+- **`RoadRankBNarrow`** Narrow tapes lie below the first point of every display.
+- **`RoadRankCForest`** RANK (c): the forest law. `forest_sound`
+- **`RoadRankCIterate`** The forest law as one hierarchy indexed by ordinals.
+- **`RoadRankCSix`** RANK (W) at row length 6: what the forest law yields. `tower_on`
+- **`RoadRecoverApply`** RECOVER: application does not change the finite patterns of a mover. `app_reflects`
+- **`RoadRecoverApplyFactors`** RECOVER: the finite patterns of a mover are those of its reduced mover. `along_observes`
+- **`RoadRecoverOne`** + RECOVER, one point: every two movers show the same patterns on one arbitrary point. `one_invariant`
+- **`RoadRecoverPattern`** RECOVER: which generated actions show the same finite patterns. `named_invariant`
+- **`RoadRecoverRank`** RECOVER at limit ranks: movers of two different ranks. `cross_rank`
+- **`RoadStem256`** The triple 2 ↦ 4 ↦ 256.
+- **`RoadStem256Base`** Rows of sixteen numerals from one saturated orbit.
+- **`RoadStem256Levels`** The four base levels 0, 4, 8, 12 and the numeral 15.
+- **`RoadWilkenSvo`** Agreement at all indices below the small Veblen ordinal.
+- **`RoadWilkenSvoNative`** The first native parameter and the wall at a finite-arity Veblen value with small index.
+- **`RoadWilkenSvoRepaired`** The repaired wall at a finite-arity Veblen value, and the list version of the residual test.
+- **`RoadWitnessReduce`** WITNESSES: from tapes to rows. `row_complete`
+- **`RoadWitnessReduceValid`** WITNESSES: every full completion of a valid tape is a `Step`.
+- **`RoadWitnessRigid`** WITNESSES, forward half: two laws for the witnesses of a row at a fixed height.
+- **`RoadmapAudit3`** Exchange 3 Audit Theorems (`lanes/astra/R-roadmap/COMMENT-3.md`). `ImageMover.double_complete` *(theorems by Astra)*
+- **`RoadmapCone`** Two tests for a proposed rank interpretation. `fan_spec`
+- **`RoadmapDiagonal`** Finite overhead for arbitrary valid tapes. `overhead`
+- **`RoadmapHeight`** Which lengths L have, for each n, n points in the relation of order 2: exactly those ≥ C. `rich_iff`
+- **`RoadmapOffset`** A flat tape for the seed and the tape of its successor: both valid and stable, with their ranks. `next`
+- **`RoadmapPins`** Preserve all old points of a competitor simultaneously, even if some of its later coordinates escape the pure order-two core. `keep`
+- **`RoadmapStep`** What the one-step inequality in REPLY actually tests. `test_iff`
+- **`RoadmapTriples`** Extra universal laws for canonical ternary reflection. `fixedPair`

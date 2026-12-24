@@ -5,7 +5,7 @@ import LogicUnity.CrossRepo.RoadCrossRootWqoEex
 
 Continues `RoadCrossRootMainOpen` for `u[n] = CNam.fs u n` (see there for the word **OPEN**). `N = 2^(n+1)`, `ζ_i = zet i` the fixed points of `a ↦ ε_a`, `C = coreBound`.
 
-* OPEN: `SuccAll`, `BasesBelow`, `FixedBelow`. `BasesBelow.succ`: bases below C give the rule at successors below C.
+* OPEN: `SuccAll`, `BasesBelow`, `FixedBelow`. Below φ(ω,0) all three hold: `succ_rule_below_phi_omega`, `bases_below_phi_omega`, `fixed_rule_below_phi_omega` in `GeminiCrossRootFreeBaseVeblen`, by Gemini, second reader N:check-gemini-3; what is open is from φ(ω,0) on. `BasesBelow.succ`: bases below C give the rule at successors below C.
 * **`fs_zeta`**, **`fs_fixed_three`**: the sequences at the first three fixed points of `a ↦ ε_a`.
 * **`core_entries`**: every entry of the sequence at C lies from `ζ_2` on and below C and is no rank of `OrdW`. A formula for the entries is not known; "a formula" has no exact form here, so there is no definition for it.
 * **`no_base_core`**: a base in the sense of `FreeBase` does not exist at C, so bases can only be asked for below C.
@@ -25,9 +25,9 @@ variable {P Q Z : Pat} {x y z : O} {n m k : ℕ} {u v w : CNam}
 
 /-- The rule at successors for the indices of `K`: `ε_(y+1)[n]` is a tower of `2^(n+1)+1` powers of ω with top `ε_y·2`. -/
 def SuccRule (K : O → Prop) : Prop := ∀ y, K y → ∀ (u : CNam) (n : ℕ), u.ord = ε_ (y+1) → (CNam.fs u n).ord = tw (2^(n+1)+1) (ε_ y*2)
-/-- **OPEN**: it holds at every index. -/
+/-- **OPEN**: it holds at every index. Known below φ(ω,0), see the head. -/
 def SuccAll : Prop := SuccRule fun _ => True
-/-- **OPEN: a base at every fixed point of `a ↦ ε_a` below C.** -/
+/-- **OPEN: a base at every fixed point of `a ↦ ε_a` below C.** Known below φ(ω,0), see the head. -/
 def BasesBelow : Prop := ∀ z : O, ε_ z = z → z < coreBound → ∃ Z, FreeBase Z z
 
 /-- **Known**: bases at the first two fixed points. -/
@@ -142,7 +142,7 @@ theorem closed_out : ¬ InCone (stem++closeAt Calc.rootZero (feedTwo (slot Calc.
 
 /-- The same rule for the fixed points `ζ_(i+1)` with `K i`. -/
 def FixedRule (K : O → Prop) : Prop := ∀ i, K i → ∀ (u : CNam) (n : ℕ), u.ord = zet (i+1) → (CNam.fs u n).ord = ε_ (stair (zet i) (2^(n+1)))
-/-- **OPEN**: it holds at all fixed points `ζ_(i+1)` below C. -/
+/-- **OPEN**: it holds at all fixed points `ζ_(i+1)` below C. Known below φ(ω,0), see the head. -/
 def FixedBelow : Prop := FixedRule fun i => zet (i+1) < coreBound
 theorem fixed_known : FixedRule fun i => i = 0 ∨ i = 1 := by
   rintro _ (rfl|rfl) u n e

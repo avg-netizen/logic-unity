@@ -8,7 +8,7 @@ import LogicUnity.CrossRepo.PointerCoverParseBound
 
 * **`shortest_iff`**: over every base, exactly one Mixed tape has at most eight rows, five beyond the stem: the seed `BOGainLimit.gainLimit`. `parsed_shortest`: the same for the parser; `seed_rank`: its rank. `next_rows`: every other one has at least 22 rows plus the rows of a base step.
 * **`six_iff`**: behind the first five addresses [0,1,2,4,256] a sixth address t passes the test exactly if `Triple 4 256 t`: some word has critical index 4 and sends 4 to 256 and 256 to t. No hypothesis.
-* **`gain_six`**: under `Leveled`, a least chart of the seed begins [0,1,2,4,256,v], where v is the least t with `Triple 4 256 t`; v ≥ 2^(2^2059), and no chart of the seed has a smaller sixth address.
+* **`gain_six`**: under `Leveled`, if the seed has a least chart, this begins [0,1,2,4,256,v], where v is the least t with `Triple 4 256 t`; v ≥ 2^(2^2059); and then no chart of the seed has a sixth address below v. Without a least chart the last part is not proved.
 * **`gain_seven`**: in every admitted chart of the seed the seventh address is at least tower (C2 16). **`floor_not_admitted`**: so `floorChart` of `RoadMixedMinimaResidualColumns`, whose seventh address is tower (C2 8), is not admitted, and `gain_least_of_admitted` there has a false hypothesis. No hypothesis is used.
   These two statements were first written down in a draft by Gemini (claim 2026-12-23-2032, `GeminiMixedMinimaFloorRefutation`), which does not compile; the proofs here are separate.
 

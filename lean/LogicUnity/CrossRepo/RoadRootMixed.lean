@@ -1,14 +1,14 @@
 import LogicUnity.CrossRepo.RoadMixedDsePts
 import LogicUnity.CrossRepo.RoadMixedFastTape
 import LogicUnity.CrossRepo.RoadMixedItc
-import LogicUnity.CrossRepo.RoadMixedMinimaResidualColumns
+import LogicUnity.CrossRepo.RoadMixedLeastSix
 import LogicUnity.CrossRepo.RoadMixedPage
 import LogicUnity.CrossRepo.RoadMixedRecogCan
 import LogicUnity.CrossRepo.RoadMixedSetBeg
 /-!
 # Root file: Mixed (`lanes/main/mixed/EXPOSITION.md`)
 
-Imports the 7 end modules of the track and proves nothing: whoever builds this file builds all 52 modules of the track, 3919 modules of the project in all (40 of WeakBase, 56 of OneMeasure, 483 of CrossRoot among them).
+Imports the 7 end modules of the track and proves nothing: whoever builds this file builds all 53 modules of the track, 3920 modules of the project in all (40 of WeakBase, 56 of OneMeasure, 483 of CrossRoot among them).
 Written by `lanes/main/agents-2026-12-23/check-gemini-3/scratch/roots.py`; run it again when a module is added. An end module is one that no other module of the track imports.
 
 **By other agents.** No module by Gemini or Dot is named here; these come in through others. To come in means that a module is imported, not that a result of the track rests on it, and building it is no reading of its statements.

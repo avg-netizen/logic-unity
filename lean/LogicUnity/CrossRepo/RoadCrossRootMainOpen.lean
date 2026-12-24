@@ -4,7 +4,7 @@ import LogicUnity.CrossRepo.SubtleOmegaMeasurable
 /-!
 # CROSS-ROOT: the open points as exact statements
 
-Section 7 of `lanes/main/cross-root/EXPOSITION.md` lists what is not known. Here each point that has an exact form is a definition of type `Prop`. The word **OPEN** in a docstring says that this project has neither a proof nor a refutation. Nothing in this file proves or refutes one, and nothing is assumed: the theorems only say which statement implies which, and which cases are known.
+Section 7 of `lanes/main/cross-root/EXPOSITION.md` lists what is not known. Here each point that has an exact form is a definition of type `Prop`. The word **OPEN** in a docstring says that this project has neither a proof nor a refutation. Where a later module has settled a point, wholly or in part, the docstring says so and names the theorem (state of 24 December 2026). Nothing in this file proves or refutes one, and nothing is assumed: the theorems only say which statement implies which, and which cases are known.
 
 A program is a partial recursive function, `Partrec` of mathlib. The programs of the library are Lean functions with a budget; `run` makes a partial function of such a program, and `run_partrec`, `run_onto` say that `run` of the computable ones gives exactly the partial recursive functions. Known cases are stated here for `run` of the program. That the programs are `Computable` is proved in `RoadCrossRootMainComp`, which imports this file: there `names_named : Names (NamedC tabS)` and `names_ordK : Names OrdK`.
 
@@ -134,7 +134,7 @@ theorem ranked_three : RankedOn fun P => P.length ≤ 3 := fun P l v => ranked_o
 
 /-! ## 3. Tapes outside the classes -/
 
-/-- **OPEN**: the four valid tapes with four rows outside `OrdA` have ranks. -/
+/-- The four valid tapes with four rows outside `OrdA` have ranks. **Proved** later: `GeminiCrossRootFourRanked.fourRanked`, by Gemini, second reader N:check-gemini-1; they have rank 0. See also `four_ranks` in `RoadCrossRootLeastFour`. -/
 def FourRanked : Prop := RankedOn fun P => P ∈ Count.out4
 /-- **OPEN**: among the valid tapes with four rows these four are the only ones outside `OrdA`. -/
 def FourExact : Prop := ∀ P, Valid P → P.length = 4 → (¬ Wide.OrdA P ↔ P ∈ Count.out4)
@@ -169,9 +169,9 @@ theorem fourExact_iff : FourExact ↔ ∀ P ∈ Count.long4++Count.open4, Wide.O
 
 /-- The comparison `cmpC` answers for all pairs of tapes of `K`. -/
 def CompareOn (K : Pat → Prop) : Prop := ∀ P Q, K P → K Q → ∃ f, (cmpC tabS f P Q).isSome = true
-/-- **OPEN**: it answers for all pairs of tapes of `OrdC`. -/
+/-- It answers for all pairs of tapes of `OrdC`. **Refuted** later: `GeminiCrossRootCompareGap.not_compareC`, by Gemini, second reader N:check-compare-gap. So a theorem with this hypothesis says nothing, as `compareC_implies_namesC` in `GeminiCrossRootNamesBridge`. The refutation is about this program with the table `tabS`; whether another program compares all pairs is the same question as `NamesC` (`namesC_iff_comparesOn` there), and open. -/
 def CompareC : Prop := CompareOn OrdC
-/-- **OPEN**: the comparison `cmpJ` answers for all pairs of tapes of `OrdA`. -/
+/-- The comparison `cmpJ` answers for all pairs of tapes of `OrdA`. **Refuted** later: `GeminiCrossRootCompareGap.not_compareA`, by Gemini, second reader N:check-compare-gap. So `compareA_implies_namesA` and `compareA_implies_names_ordW` in `GeminiCrossRootNamesBridge` have a false hypothesis. For other programs see `CompareC`; the question is `NamesA`. -/
 def CompareA : Prop := ∀ P Q, Wide.OrdA P → Wide.OrdA Q → ∃ f, (Wide.cmpJ tabS f P Q).isSome = true
 
 /-- **Known**: `OrdP`, and the tapes with a name (so `OrdK`). -/
@@ -180,7 +180,7 @@ theorem compare_named : CompareOn (NamedC tabS) := fun _ _ p q => (cmpC_iff tabS
 theorem compare_ordK : CompareOn OrdK := fun P Q p q => compare_named P Q p.named q.named
 /-- **Known**: `cmpJ` answers for all pairs of tapes of `OrdW`. -/
 theorem compare_ordW (p : Wide.OrdW P) (q : Wide.OrdW Q) : ∃ f, (Wide.cmpJ tabS f P Q).isSome = true := Wide.cmpJ_iff.mpr (.inl ⟨p,q⟩)
-/-- What is left: a tape without a name against one without a term, and no tape with both between them. -/
+/-- What `CompareC` needs beyond the known cases: a tape without a name against one without a term, and no tape with both between them. This fails, see `CompareC`. -/
 theorem compareC_iff : CompareC ↔ ∀ P Q, OrdC P → OrdC Q → (HasN tabS P ∧ HasN tabS Q) ∨ (HasT P ∧ HasT Q) ∨ MidT tabS P Q ∨ MidT tabS Q P :=
   forall₄_congr fun _ _ _ _ => cmpC_iff tabS_ok
 
@@ -188,7 +188,7 @@ theorem compareC_iff : CompareC ↔ ∀ P Q, OrdC P → OrdC Q → (HasN tabS P 
 
 /-- A computable test decides `RestK` on the valid tapes of `K` with a rank. -/
 def RestTest (K : Pat → Prop) : Prop := ∃ f : Pat → Bool, Computable f ∧ ∀ P, K P → Valid P → Ranked P → (f P = true ↔ RestK P)
-/-- **OPEN**: a computable test decides `RestK` on the valid tapes with a rank. -/
+/-- **OPEN**: a computable test decides `RestK` on the valid tapes with a rank. (A program in Lean that decides `RestK` for all tapes is `GeminiCrossRootRestDecide3.decRestK`, by Gemini, statement read by N:rest-computable; that it is `Computable` is not proved.) -/
 def RestDecided : Prop := RestTest fun _ => True
 /-- **Known**, by definition of `RestK`: on the tapes that do not fall under rule 4 the answer is no. -/
 theorem rest_known : RestTest fun P => Raw.case P ≠ .limit := ⟨fun _ => false,Computable.const false,fun _ c _ _ => ⟨(fun h => Bool.noConfusion h),fun h => absurd h.1 c⟩⟩
@@ -199,7 +199,7 @@ theorem rest_some : ∃ P, RestK P := ⟨_,innT_rest⟩
 
 /-- Every epsilon number of `K` is the rank of a block. -/
 def EpsBlocks (K : O → Prop) : Prop := ∀ a, K (ε_ a) → ∃ U, Block U (ε_ a)
-/-- **OPEN**: every epsilon number from C on and below H is the rank of a block. -/
+/-- Every epsilon number from C on and below H is the rank of a block. **Proved** later: `GeminiCrossRootEpsBlocks.blocksAbove`, by Gemini, second reader N:eps-block-next. A computable list of such blocks: `epsTab_spec` in `RoadCrossRootEpsTabComp`. -/
 def BlocksAbove : Prop := EpsBlocks fun e => coreBound ≤ e ∧ e < height εF
 /-- **Known**: the ranks of the well-formed descriptions. -/
 theorem blocks_desc : EpsBlocks fun e => ∃ D : Desc, D.Ok ∧ D.rank = e := fun _ ⟨_,ok,e⟩ => ⟨_,e ▸ (tapeW_reads ok).block⟩
@@ -244,9 +244,9 @@ theorem least_cone (u : CNam) : Least (fun P => ∃ i, Reaches (family epsStep i
   obtain ⟨⟨c,r,l⟩,h⟩ := Main.rows_least_name u
   exact ⟨⟨_,c,r,l⟩,by rintro _ ⟨P,⟨i,w⟩,s,rfl⟩; exact h i P w s⟩
 
-/-- **OPEN**: 5 is the least number of rows for the rank `ε₀`, among all valid tapes. -/
+/-- 5 is the least number of rows for the rank `ε₀`, among all valid tapes. **Proved** later: `leastEps0` in `RoadCrossRootLeastFour`. -/
 def LeastEps0 : Prop := Least Valid ε₀ 5
-/-- **OPEN**: 5 is the least number for `ε₀` in the joint class. -/
+/-- 5 is the least number for `ε₀` in the joint class. **Proved** later: `jointEps0` in `RoadCrossRootLeastFour`. -/
 def JointEps0 : Prop := Least OrdZ ε₀ 5
 theorem leastEps0_iff : LeastEps0 ↔ ∀ P, Valid P → P.length ≤ 4 → ¬ HasRankRaw P ε₀ :=
   ⟨fun h P v l r => by have := h.2 ⟨P,v,r,rfl⟩; omega,

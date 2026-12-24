@@ -5,9 +5,12 @@ import LogicUnity.CrossRepo.RoadCrossRootComposeRCompare
 import LogicUnity.CrossRepo.RoadCrossRootComposeREntry
 import LogicUnity.CrossRepo.RoadCrossRootComposeRRun
 import LogicUnity.CrossRepo.RoadCrossRootDigitsRun
+import LogicUnity.CrossRepo.RoadCrossRootEpsNext
+import LogicUnity.CrossRepo.RoadCrossRootEpsZetaNames
 import LogicUnity.CrossRepo.RoadCrossRootFastWalk
 import LogicUnity.CrossRepo.RoadCrossRootGenIff
 import LogicUnity.CrossRepo.RoadCrossRootLeafEx
+import LogicUnity.CrossRepo.RoadCrossRootLeastFour
 import LogicUnity.CrossRepo.RoadCrossRootMainOrdParMain
 import LogicUnity.CrossRepo.RoadCrossRootMainOrdSysDefin
 import LogicUnity.CrossRepo.RoadCrossRootMainStage
@@ -42,11 +45,11 @@ import LogicUnity.CrossRepo.RoadCrossRootWqoVrow
 /-!
 # Root file: CROSS-ROOT (`lanes/main/cross-root/EXPOSITION.md`), without the modules of Track A and of one measure
 
-Imports the 41 end modules of the track and proves nothing: whoever builds this file builds all 697 modules of the track, 5013 modules of the project in all (4 of Mixed, 98 of OneMeasure among them).
+Imports the 44 end modules of the track and proves nothing: whoever builds this file builds all 708 modules of the track, 5028 modules of the project in all (4 of Mixed, 98 of OneMeasure among them).
 Written by `lanes/main/agents-2026-12-23/check-gemini-3/scratch/roots.py`; run it again when a module is added. An end module is one that no other module of the track imports.
 
 **By other agents.** No module by Gemini or Dot is named here; these come in through others. To come in means that a module is imported, not that a result of the track rests on it, and building it is no reading of its statements.
-* Gemini, by the name of the module: none.
+* Gemini, by the name of the module: `GeminiCrossRootEpsBlocks`, `GeminiCrossRootNamesBridge`.
 * Gemini, by the author line of a note (`tracks/A-reflection-algebra/notes`), 116; a lower bound:
 AlgebraGappedShift AnswerCoreFirstChainThreshold AppFiniteCriticalAction AppFiniteLimitTransport AppFiniteMTransport AppFiniteSourceSupply
 AppMovingJumpValuation AppSingleLevelPathBudget AppSingleLevelQiEvaluator CarlsonRankedBetaCalculus CoiterateSmallMeasures CompilerUniformJump
@@ -68,6 +71,6 @@ RnSigmaRefutation RnSmallVeblenOrdinal RnWilken2018Independence SubtlePlainGamma
 UnitForestCofinalBound UnitForestNumericCalls UnitForestNumericComparator UnitForestNumericNormalization UnitForestReifier
 UnitNotationCompilerPowOmega WeakbaseOrdinalFreeHelpers WeakbaseRca0Audit WilkenBridgeFullBelowBHO WilkenBridgeRelativeFirstBand
 WilkenBridgeRelativeGammaZero WilkenBridgeRelativeSvoAndLvo
-* Dot, 420, by the first word: DotWilken* 246, DotCone* 37, DotRelative* 35, DotLink* 26, DotCross* 21, DotCompiler* 17, DotAnswer* 10, DotSecond* 9, DotBuchholz* 8, DotDouble* 6, DotBetween* 2, DotMeasure* 2, DotJoint* 1.
+* Dot, 421, by the first word: DotWilken* 246, DotCone* 37, DotRelative* 35, DotLink* 26, DotCross* 22, DotCompiler* 17, DotAnswer* 10, DotSecond* 9, DotBuchholz* 8, DotDouble* 6, DotBetween* 2, DotMeasure* 2, DotJoint* 1.
 Full lists: `through.txt` beside the program.
 -/
