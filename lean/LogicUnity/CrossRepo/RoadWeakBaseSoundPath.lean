@@ -62,7 +62,7 @@ theorem ev_code (ρ Y : 𝔐.N) : ev ρ Y + 1 ≤ pw (mx ρ + (1 + 1)) (pw c16 Y
   -- a node whose parts are bounded
   have key {Y l u v x y : 𝔐.N} (Y0 : Y ≠ 0) (hx : x < Y) (hy : y < Y) (hl : l ≤ Y) (hu : u + 1 ≤ pw (mx ρ + (1 + 1)) (pw c16 x + pw c16 y)) (hv : v + 1 ≤ pw (mx ρ + (1 + 1)) (pw c16 y)) :
       ndN l u v + 1 ≤ pw (mx ρ + (1 + 1)) (pw c16 Y) :=
-    (ndN_pw B ((E x).trans le_self_add) (E y) (one_le Y0) ((add_le_add_left hl 1).trans (lt_pw B Y)) hu hv).trans (pw_le B1 (fit hx hy))
+    (ndN_pw B ((E x).trans le_self_add) (E y) (Gtz.one_le Y0) ((add_le_add_left hl 1).trans (lt_pw B Y)) hu hv).trans (pw_le B1 (fit hx hy))
   -- the nodes built by `mk`
   have mkb {Y x y a b : 𝔐.N} (Y0 : Y ≠ 0) (hx : x < Y) (hy : y < Y) (ha : a + 1 ≤ pw (mx ρ + (1 + 1)) (pw c16 x)) (hb : b + 1 ≤ pw (mx ρ + (1 + 1)) (pw c16 y)) :
       Gtz.mk (hd Y) a b + 1 ≤ pw (mx ρ + (1 + 1)) (pw c16 Y) := by
@@ -156,13 +156,15 @@ theorem pick_ex {P : 𝔐.N → 𝔐.N → Prop} (hP : Sig0 𝔐 fun v : Fin 2 �
 
 /-! ### Sets of false formulas -/
 
-/-- **A set of false formulas**, with a bound S for the numbers that were put in. -/
-structure Safe (W : 𝔐.N → 𝔐.N → Prop) : Prop where
-  sig : Sig0 𝔐 fun v : Fin 2 → 𝔐.N => W (v 0) (v 1)
+/-- The conditions on a set of false formulas, with a bound S for the numbers that were put in. -/
+structure Cls (W : 𝔐.N → 𝔐.N → Prop) : Prop where
   mono {S S' X : 𝔐.N} : S ≤ S' → W S X → W S' X
   ntru {S X : 𝔐.N} : W S X → ¬ Tru X
   cj {S P : 𝔐.N} : W S P → Cj P → ∃ m, m ≤ P ∧ W (S + m) (Sub P m)
   dj {S P : 𝔐.N} : W S P → Dj P → ∀ m, W (S + m) (Sub P m)
+/-- **A set of false formulas.** -/
+structure Safe (W : 𝔐.N → 𝔐.N → Prop) : Prop extends Cls W where
+  sig : Sig0 𝔐 fun v : Fin 2 → 𝔐.N => W (v 0) (v 1)
 
 /-- **The descent along false formulas.** -/
 theorem safe_desc {W : 𝔐.N → 𝔐.N → Prop} (w : Safe W) {d : 𝔐.N} (hd : Der d) (h0 : ∀ Y, Mem Y (need d) → W 0 (ev 0 Y)) :
