@@ -1,0 +1,30 @@
+T_0: 16 rows
+0,1,2/1 0,1,2,3/1 0,1,2,3,4/2 0,1,2,3,4,5/3 3,4,5,6/1 3,4,5,6,7/2
+0,1,2/1 0,1,2,3/1 0,1,2,3,4/2 0,1,2,3,4,5/3 3,4,5,6/1 0,1,2,5,6,7/3
+0,1,2/1 0,1,2,3/1 0,1,2,3,4/2 0,1,2,3,4,5/3 3,4,5,6/1 3,4,6,7/1
+0,1,2/1 0,1,2,3/1 0,1,2,3,4/2 0,1,2,3,4,5/3 3,4,5,6/1 0,1,2,4,6,7/3 4,6,7,8/1
+0,1,2/1 0,1,2,3/1 0,1,2,3,4/2 0,1,2,3,4,5/3 3,4,5,6/1 0,1,2,4,6,7/3 0,1,2,6,7,8/3
+0,1,2/1 0,1,2,3/1 0,1,2,3,4/2 0,1,2,3,4,5/3 3,4,5,6/1 0,1,2,4,6,7/3 0,1,2,4,7,8/3
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.ReadSeven.walk' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.ReadSeven.mine_name' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.ReadSeven.mine_low' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.ReadSeven.cubeW_in' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.ReadSeven.would_be' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.ReadSeven.suffices_one' does not depend on any axioms
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.ReadSeven.same_over' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.ReadSeven.same_ops' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.ReadSeven.cube_back' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
