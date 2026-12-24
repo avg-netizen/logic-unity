@@ -42,7 +42,7 @@ Read: `GeminiRankWidthFiveContinuation`, `GeminiRankWidthAllNarrowClosure`; from
 ## 4. What is left of (W)
 
 - **First open width: 5.** Neither "width 5 reaches U" nor "it does not" is proved. A yes at 5 would settle (W); a no at 5 would leave every n ≥ 6.
-- **Shape, at width 5.** By reported results whose statements I read but whose proofs I did not: a tape of positive rank has a row (0,1,2,x,y) (`GeminiRankNoSuccCollapse`), and a tape of infinite rank has a row of length 5 with step at least 1 (`rank_lt_omega_of_noGenStep5`). What is open are the tapes with both; the starters of rank ≥ C are among them.
+- **Shape, at width 5.** By reported results whose statements I read but whose proofs I did not: a tape of positive rank has a row (0,1,2,x,y) (`GeminiRankNoSuccCollapse`), and a tape of infinite rank has a row of length 5 (in a valid tape its step is always 2, so this adds nothing to the first condition; N:width-five-small) (`rank_lt_omega_of_noGenStep5`). What is open are the tapes with both; the starters of rank ≥ C are among them.
 - **Does something in the repository cover it? I found nothing.** Looked at: all theorems of the RANK modules whose statement line names `narrowSup`, `narrowRanks` or `Reaches`, and all theorems on rows of length ≤ 5.
   - `RawShortRanked.short_prefix_ranked`: rows before the last of length ≤ 4 only; that is the settled part.
   - `RawSeatedRoots`, `AstraA8.FiveFrontier`: width 5, but about whether a rank exists, for special classes; no bound.
