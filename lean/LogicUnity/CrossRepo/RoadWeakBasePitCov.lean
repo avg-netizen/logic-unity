@@ -3,7 +3,7 @@ import LogicUnity.CrossRepo.RoadWeakBasePitFin
 import LogicUnity.CrossRepo.RoadWeakBaseFnlSen
 
 /-!
-# WEAK BASE: the finite forms of covering as sentences ∀k ∃n θ with bounded θ
+# WEAK BASE: the finite forms of covering as sentences ∀k ∃w θ with bounded θ
 
 * **`flmDec`**, **`ffmDec`**: the relation D(k, n), "each sequence of n tapes within the bound on the rows has a good pair" (`Good`; the bound is k + i, or 2^(k^(i+1)), for the tape number i), is in the class `Pf`: D and ¬D are each ∃x θ with bounded θ, without set variables and with one θ for all models of RCA₀.
 * **`flmPi2`**, **`ffmPi2`**: sentences of the form ∀k ∃w θ; **`flmPi2_shape`**, `ffmPi2_shape`: θ is bounded (`Bdd`) and has no set variable, free (its type) or bound (`Bdd`).

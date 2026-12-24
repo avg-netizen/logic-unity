@@ -13,8 +13,9 @@ escapes there. `last_cut_row` puts this together with the first failing step abo
 `last_cut_row_of_stageJump_eq` is the case where S is reached by no positive stage from below, and there
 the third kind of head does not occur.
 
-Used: `stageJump`, `closedHead_of_noncore_posNext_two_lt` (Gemini), `terminal_above_core`,
-`proper_core_forces_head_core`, `bound_strictly_before_core` (Dot).
+Used: `stageJump` with `stageJump_eq_stageOneI_iff`, `posCoreI_lt_stageJump`,
+`closedHead_of_noncore_posNext_two_lt`, `classI_leastFailParam_purely_negative` (Gemini);
+`terminal_above_core`, `bound_strictly_before_core`, `fact_head_reach`, `global_reach_iff` (Dot).
 -/
 
 namespace LogicUnity.CrossRepo.RoadClosureICore

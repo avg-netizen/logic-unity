@@ -7,8 +7,9 @@ This does not decide `S = K`. Let S be a positive core, F finite, and g a signed
 from S on, late below S. Let `low g` be the identity below S and g from S on. A row over F whose sign
 changes under `low g` has its head below S, and the head is a positive core, or a point from which S is
 two positive stages away (`changed_head`). In class I (`stageJump` = S) only the first is possible.
-Hence with a last cut a, `S = K` holds iff for every finite F from a on some late signed copy g keeps the
-rows whose head is a positive core below S (`eq_iff_core_heads_kept`); and if S < K, one row over the
+Hence with a last cut a, `S = K` holds iff for every finite F from a on and every t < S some signed copy g
+of the points of F from S on, to places between t and S, keeps under `low g` the sign of all rows over F
+whose head is a positive core below S (`eq_iff_core_heads_kept`); and if S < K, one row over the
 failing F, with head a positive core in [a, S), changes for copies g arbitrarily late (`core_head_row`).
 
 Used: `bound_strictly_before_core`, `fact_head_reach` (Dot); `stageJump_eq_stageOneI_iff` (Gemini). The

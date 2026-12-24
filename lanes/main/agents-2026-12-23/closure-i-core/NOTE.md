@@ -9,7 +9,7 @@
 * The gained row is not tied to the first failing step b: it need not contain b, and whether it can be chosen with a point in [b, S) is open.
 * It is not compared with the row of `LastObstruction` that changes when a copy is used only from c on. Those are signed copies fixing the points below b; here they are positive copies fixing the points below S.
 * The case of a head at S or later (all points of the row from S on) is not analysed.
-* The proof uses three theorems of Dot and three of Gemini (list below). The Gemini module was read by E today (`check-closure-i`); Dot's two modules are in the library and build, and I read the proofs of the theorems used, not the rest.
+* The proof uses four theorems of Dot and four of Gemini (list below). The Gemini module was read by E today (`check-closure-i`); Dot's two modules are in the library and build, and I read the proofs of the theorems used, not the rest.
 
 ## What was there already
 
@@ -46,7 +46,7 @@ In plain words: in this case a failure is one false fact that becomes true as la
 3. So the row is ys followed by one point q from S on. It is false at q, hence at S (`terminal_above_core`, Dot), but true at late ends below S. So the head is not closed at S, and a request escapes. If `posNext (posNext p)` were below S the head would be closed (`closedHead_of_noncore_posNext_two_lt`, Gemini). In class I two stages always stay below S.
 4. For the case itself: the first failing step and its F are `LastCut.least_step` and `LastCut.step_arrays` (ours).
 
-From Gemini: `posCoreI_lt_stageJump`, `closedHead_of_noncore_posNext_two_lt`, `classI_leastFailParam_purely_negative`. From Dot: the three named above.
+From Gemini: `stageJump_eq_stageOneI_iff`, `posCoreI_lt_stageJump`, `closedHead_of_noncore_posNext_two_lt`, `classI_leastFailParam_purely_negative`. From Dot: the three named above and `global_reach_iff`.
 
 ## Checks
 
