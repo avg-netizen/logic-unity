@@ -1,0 +1,7 @@
+✔ [4084/4088] Built LogicUnity.CrossRepo.RoadCrossRootMainMeasSdsGreedy (2.8s)
+✔ [4085/4088] Built LogicUnity.CrossRepo.RoadCrossRootMainMeasSdsRel (4.4s)
+✔ [4086/4088] Built LogicUnity.CrossRepo.RoadCrossRootMainMeasSdsPat (4.4s)
+✔ [4087/4088] Built LogicUnity.CrossRepo.RoadCrossRootMainMeasSdsRep (2.6s)
+✔ [4088/4088] Built LogicUnity.CrossRepo.RoadCrossRootMainMeasSdsProg (2.1s)
+Build completed successfully (4088 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 357268 kB
