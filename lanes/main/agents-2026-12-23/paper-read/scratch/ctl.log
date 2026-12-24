@@ -1,0 +1,9 @@
+12.11: 19723 cases, no exception
+8.3 with "< v" for value equiv      44874 cases,    20 counterexamples
+9.4 without "y sorted"              60000 cases,   369 counterexamples
+12.3 without "reduced"               3762 cases,     9 counterexamples
+9.1 without "sorted"                27932 cases, 12976 counterexamples
+9.5 without "y sorted"              16308 cases,     1 counterexamples
+8.6 without q <= q'                  6409 cases,   509 counterexamples
+10.8 the wrong way round               12 cases,     7 counterexamples
+10.6: 155335 embeddings (936 different trees), 10.7: 119153 embeddings (1002 different trees), no exception
