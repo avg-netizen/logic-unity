@@ -1,6 +1,6 @@
-# reader-1: second readings of `RoadWeakBaseGtzAri`, `gentzen-coded` and `kruskal-case`
+# reader-1: second readings of `RoadWeakBaseGtzAri`, `gentzen-coded`, `kruskal-case` and `finite-form`
 
-24 December 2026, Claude (Opus 5.6), subagent. One note for the whole round; it grows with the next modules. Sections 1 to 6: first part; section 7: `kruskal-case`. Marks: [Lean], [hand], [computed], [recalled].
+24 December 2026, Claude (Opus 5.6), subagent. One note for the whole round; it grows with the next modules. Sections 1 to 6: first part; section 7: `kruskal-case`; section 9: `finite-form`. Marks: [Lean], [hand], [computed], [recalled].
 
 ## 1. Errors, weak points, missing things, first
 
@@ -9,7 +9,7 @@
 Weak or missing:
 
 1. **RCA₀ page, section 2, "Which induction RCA₀ needs"** says "Only induction over numbers, for statements "for all m and X, …"". This was right for the reduction. Since `gentzen-coded` the same section also claims `Hil.eps_pa_prv`, and that proof uses the other form, "there is e with …", together with Σ⁰₁ collection (`Hil.ex_ind`). RCA₀ has both, so nothing is wrong with the theorem. Text in section 5.
-2. **For A and C: "recognized" needs the word "list".** `Rcg U` says only `prs U ≠ 0`. The theorems that lead back from a recognized U to its source, `rcg_rows` (U is Stem ++ R₀ of its source) and `ts_srcT`, also assume `Ls U` (U is a proper list). Without `Ls` neither the count "finitely many recognized tapes with a given number of rows" (`finite-form`) nor the step from N to the principle by way of `ts` (`kruskal-case`) follows from what is in the library. Put `Ls U` into the statement, as `tcov_good` does, or prove `Rcg U → Ls U` first. I did not decide whether that implication holds. *Later:* for `kruskal-case` this is settled without `Ls` (section 7); for `finite-form` it stays a point to look at.
+2. **For A and C: "recognized" needs the word "list".** `Rcg U` says only `prs U ≠ 0`. The theorems that lead back from a recognized U to its source, `rcg_rows` (U is Stem ++ R₀ of its source) and `ts_srcT`, also assume `Ls U` (U is a proper list). Without `Ls` neither the count "finitely many recognized tapes with a given number of rows" (`finite-form`) nor the step from N to the principle by way of `ts` (`kruskal-case`) follows from what is in the library. Put `Ls U` into the statement, as `tcov_good` does, or prove `Rcg U → Ls U` first. I did not decide whether that implication holds. *Later:* for `kruskal-case` this is settled without `Ls` (section 7); for `finite-form` too: `Ls` is part of the statement (section 9).
 3. The list of axioms of the usual system is still from memory. It agrees with what I remember of Kleene's postulates [recalled]; the book was not opened.
 4. `pa_iff` is for ℕ only, and the converses are not proved. B's note says so.
 
@@ -197,3 +197,43 @@ New:
 New:
 
 > nor that KT(Σ) implies KT_ℓ(3). For the covering of all recognized tapes, canonical or not, both directions are known: RCA₀ derives that it is equivalent to Kruskal's theorem for the terms over a constant c and symbols g, h, k, f with 1, 2, 2, 3 places in which the second place of k contains neither g nor f [`cov_nt_prv` in `RoadWeakBaseKtcSen.lean`; read by `reader-1`]. Whether this principle implies KT(Σ) is open.
+
+## 9. `finite-form` (`RoadWeakBaseFnf*`, 8eac21c and 18762f5, eleven modules)
+
+**No error found.** Weak or missing:
+
+1. There is no NOTE.md of `finite-form` yet, and ROADMAP, DETAILS and LOG do not mention the result. So only module headings and PLAN.md could be compared with the theorems. The headings say what is proved.
+2. PLAN.md gives k = 2d + 4 + c. In Lean k is d + d + 3 + (d + dg d + c), where c is the number of rows of the tape of 0 (`small_desc`, `pat_of_ffm`). Harmless, because the statement is for all k; a note should give the number of the Lean text.
+3. Any page that reports the result should say three things: the proof on ℕ is by compactness and gives no bound for n; only the direction from the finite form to "no derivation" is proved; `Ls` is a condition of its own in the statement, and whether `Rcg U` implies it is still not decided.
+
+**The statement** (`Ffm`). For each k there is n such that for each number s: if for all i < n the entry i of s is a list, is recognized, and has at most 2^(k^(i+1)) rows, then for some i < j < n the entry i is covered by the entry j. "Covered" is the `Cov` of `covSent` and of `cov_good`. Unfolded in Lean down to `prs`, `sh`, `srcT` and `Emb` (`ffm_unf`) [Lean, `scratch/AudFnf.lean`].
+
+**The sentence without a set variable** (`ffmArSent`).
+- `Af` is a structure with three fields: the formula, its meaning in every model of RCA₀, and `Ar` = true. So no rule can produce a formula without both proofs. With the reading of `Ar` from section 2: `ffmArSent`, and the implication `ffmArSent ⟹ patArSent`, are formulas of the type of number theory that has no clause for sets (`ffm_num`, `imp_num`) [Lean].
+- Recursion (`AfF.rec1`, by `tab_iff`): "there is a finite table s with an entry at x, and each entry of s satisfies the clause in every table that extends s". Both directions are proved in the model. The bound B for the arguments of the calls occurs only in the proof, not in the formula, as the heading says.
+- The formulas in `Fnf.Num` have the names of those in `RoadWeakBaseForParse`, but they are formulas for the same functions `prs`, `RR`, `sh`, …, not for copies of them; the type of each one says so. That the two sentences agree is `ffm_ar_prv`.
+
+**From the finite form to "no derivation"** (`pat_of_ffm`), read in full.
+- The measures of a tree: the largest code of a derivation at a leaf (`lD`), the largest number in an assignment at a leaf (`lR`), and the weight (`wg`). One step adds at most V·D to the weight, V = (R+2)^D, if the last rule is no repetition, and gives at most 2·(wg T + V·D + 1) in all cases (`step_wg`). `two_step` is the arithmetic of one step: from a bound 2^a to a bound 2^(k·a), for k ≥ 2D + 3; I went through its estimate line by line. `seq_wg` is the induction with it. This agrees with my hand check of the plan (section 4).
+- Rows of the tape of a notation a: a constant plus `lw a` (`leng_eT`). `epsS_eq` settles the point that I had left open in section 4: the letter 0 stands only at the front of the word, so the kid is copied once.
+- The contradiction: the tapes of the first n notations satisfy the bound, and an earlier one covered by a later one contradicts the descent (`cov_clash`, `clt_eT`).
+
+**The sentences.** `ffmAr_patAr_prv`, `ffmAr_pat_prv`, `ffmAr_pa_prv` and `ffm_ar_prv` are derivations from RCA₀ without a hypothesis; `ffmArSent_nat` is truth on ℕ without a hypothesis (`closed`) [Lean]. The conclusion `paSent` is written with set variables; the heading says so.
+
+**Truth on ℕ.** `rcg_finite`: finitely many recognized lists with a given number of rows; here `Ls` is used. `ffmB_nat`: the same statement for every bound B : ℕ → ℕ in place of 2^(k^(i+1)).
+
+**Control** (`unbounded_not`): without the bound on the rows the statement is false in every model of RCA₀. So the bound is needed, and the statement is not true for a trivial reason.
+
+**Axioms.** All theorems named here that `AudFnf.lean` prints, only the three standard ones. A's kernel replay (`finite-form/scratch/replay.log`): 11 modules, exit 0; I did not repeat it.
+
+**Not checked.** The formulas of the single functions in `FnfArl`, `FnfArw`, `FnfArp` were read by statement (their types fix the meaning), not by proof. The number of quantifiers of `ffmArSent` was not determined; the module claims nothing about it. No statement is made here on strength, independence or novelty.
+
+## 10. Suggested text for `finite-form`
+
+**ROADMAP.md.** Old:
+
+> (6) a finite form of the covering principle with a fixed growth bound, from which RCA₀ derives that PAT has no contradiction (component 5);
+
+New:
+
+> (6) done: a finite form of the covering principle with the bound 2^(k^(i+1)) for the number of rows of the tape number i, as a sentence without a set variable, from which RCA₀ derives that PAT, and the usual Peano arithmetic on codes, have no contradiction (component 5; `ffmAr_patAr_prv`, `ffmAr_pa_prv` [Lean; N:finite-form, second reader N:reader-1]); it is true on ℕ (`ffmArSent_nat`), by compactness, without a bound for n; the other direction is not claimed;

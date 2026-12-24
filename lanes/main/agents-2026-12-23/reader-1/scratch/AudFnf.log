@@ -1,0 +1,6 @@
+'AudFnf.ffm_num' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AudFnf.imp_num' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AudFnf.ffm_unf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AudFnf.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Fnf.pat_of_ffm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Fnf.unbounded_not' depends on axioms: [propext, Classical.choice, Quot.sound]
