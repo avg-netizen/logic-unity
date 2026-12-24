@@ -52,4 +52,6 @@ I give no percentage. The open items cannot be measured against each other, and 
 
 **On 6** I differ from the roadmap, which recommends the trial. The trial could refute the proposed language and commits you to nothing. But by your rule it is no reason to move effort, and on critical points alone two measures give only orders with two colours [hand]. If you want to enter that regime for its own sake, answer "trial".
 
+**On 7, added later on 24 December by the main thread:** a second reader (`audit-combined-6`) found that a level whose map is only a colour can meet `Own`, and that the answer depends on which relations are listed as "without maps". The main thread now recommends **no**: leave decision 7 as it is, and say of `mmp` directly that it does not count as a level with moving maps.
+
 **On 8:** the closure was fixed before the proofs, but its justification was found afterwards and contains a choice. Decision 7 asks for a justification fixed beforehand. An agent is now testing a more natural closure for one of the maps, so the question may come back.
