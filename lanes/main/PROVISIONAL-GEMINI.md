@@ -1,0 +1,41 @@
+# Provisional: results reported by Gemini, not checked
+
+**Rule (user, 24 December 2026):** some agents found that Gemini over-claims. No statement that rests on a Gemini result goes onto a page or into `ROADMAP.md` or `ROADMAP-DETAILS.md` until an agent has actually checked the work. Until then it stands only here. "Builds" is not "checked": Lean checks the proof of the statement in the file, not that this statement is the target, that its hypotheses are met, or that the summary says the same.
+
+**To check a row:** (1) read the main statement with all its definitions and hypotheses; (2) compare it with the target as the roadmap states it; (3) print the axioms and build it; (4) test it for being empty (hypotheses that nothing meets, a definition that makes it trivial); (5) say in words what is really proved. The checker is not Gemini. Rows of `BLOCKED-OPUS56.md` cannot be checked by our Opus 5.6 agents; they need another model or a person.
+
+Result of a check: *holds as stated*, *holds, but says less* (with the right words), or *does not hold*. Only then the text moves to its page, with the checker's name.
+
+## 1. Can be checked by our agents
+
+| Module (`GeminiCrossRoot…`) | Reported claim | Would change | Checked |
+|---|---|---|---|
+| `FourRanked` | every valid tape whose rows before the last have length at most 4 has rank 0 or 1; so `Open.FourRanked` holds | START-HERE, EXPOSITION section 7 of `cross-root`; first step for `LeastEps0` | no; C assigned |
+| `NamesBridge` | `MainQuestion`, `NamesC`, `NamesA` are each equivalent to a partial recursive comparison on their class; `NamesC` follows from computable product and power on names | the central CROSS-ROOT row | no; C assigned |
+| `FreeBaseVeblen` | `BasesBelow`, `FixedBelow`, `SuccAll` for the cases below φ(ω,0) | list of open statements | no |
+
+## 2. Need a checker who is not one of ours (blocked rows; status only)
+
+| Row | Module | Reported claim |
+|---|---|---|
+| 7 | (claim of 23 December, 15:05) | done |
+| 9, part | `GeminiCrossRootUninscribedSteps` | uninscribed steps done |
+| 10 | `GeminiCrossRootTwoCuts` | done |
+| 11 | filed 23 December | partial: a lower bound for the charts of every Mixed tape |
+| 12 | `GeminiRecoverUnrelatedMovers`, `…2` | partial: unrelated movers have equal finite atlases up to n = 5 |
+| 13 | `GeminiCrossRootEpsBlocks` | every epsilon number between C and H is the rank of a block (`blocksAbove`); no computable version |
+| 14 | `GeminiCrossRootRestDecide3` | a `DecidablePred`; the target asks for `Computable`, so at most a part |
+| 15 | claim of 24 December, 03:10 | second part done; `ThirdJoint` only reduced to one case |
+| 16 | claim of 23 December, 14:48 | done |
+| 17 | `GeminiCrossRootCompareGap` (`…2` proves the same) | `CompareA` and `CompareC` refuted, for the two given programs only |
+| 18 | claim of 23 December, 15:06 | done |
+| 20 | filed 23 December | partial: the smallest open pair is (0, 7) |
+| 21, half | `GeminiMeasBothOmega` | occurrence along ω is undecidable and no program lists the minimal copies; the last step cites the MRDP theorem |
+
+## 3. Drafted texts that wait
+
+The exact old and new wordings are in `agents-2026-12-23/explore-1/C.md`, section 3 (all seven texts and the table), and `explore-1/D.md`, section 3 (points 2 to 5, and the reports in point 6). None of them has been entered.
+
+## 4. Statements already on our pages that rest on Gemini results
+
+To be listed by the readings of A and B.
