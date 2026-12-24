@@ -1,5 +1,7 @@
 # Logic Unity and the I-1 programme, 19 December 2026
 
+> **Out of date since 21 December 2026** (B = O = W = C is proved, H is attained outside Mixed). For Mixed read `lanes/main/mixed/EXPOSITION.md`. The text below is unchanged.
+
 Assessment through A-R1622, including local work after Git HEAD `7ab9510`. The [programme](../../../I1-PROGRAMME.md) defines success. The [roadmap](../../../ROADMAP.md) sets priorities. This assessment proposes review points and leaves those priorities unchanged.
 
 ## Judgment
