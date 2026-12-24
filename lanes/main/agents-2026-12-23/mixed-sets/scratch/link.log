@@ -1,0 +1,18 @@
+(0, 1, 1) rows 47 last ((0, 1, 2, 25, 47, 48), 3) pieces 1151
+(0, 1, 2) rows 47 last ((0, 1, 2, 46, 47, 48), 3) pieces 1150
+(0, 0, 1) rows 67 last ((0, 1, 2, 25, 67, 68), 3) pieces 1690
+(0, 0, 2) rows 67 last ((0, 1, 2, 46, 67, 68), 3) pieces 1690
+(0, 1, 0, 1) rows 68 last ((0, 1, 2, 25, 68, 69), 3) pieces 1711
+(0, 1, 0, 2) rows 68 last ((0, 1, 2, 46, 68, 69), 3) pieces 1701
+(0, 1, 0, 3) rows 68 last ((0, 1, 2, 47, 68, 69), 3) pieces 1711
+first rows of the second kid in 0,0: [((3, 4, 46, 47), 1), ((0, 1, 2, 46, 47, 48), 3), ((3, 4, 46, 48, 49), 2)]
+charts of (0, 1, 1) are charts of (0, 1, 2) : False | rows that differ [47] | value order -1
+charts of (0, 1, 2) are charts of (0, 1, 1) : True | rows that differ [47] | value order 1
+charts of (0, 0, 1) are charts of (0, 0, 2) : False | rows that differ [67] | value order 0
+charts of (0, 0, 2) are charts of (0, 0, 1) : False | rows that differ [67] | value order 0
+charts of (0, 1, 0, 1) are charts of (0, 1, 0, 2) : False | rows that differ [68] | value order -1
+charts of (0, 1, 0, 1) are charts of (0, 1, 0, 3) : False | rows that differ [68] | value order 1
+charts of (0, 1, 0, 2) are charts of (0, 1, 0, 1) : False | rows that differ [68] | value order 1
+charts of (0, 1, 0, 2) are charts of (0, 1, 0, 3) : False | rows that differ [68] | value order 1
+charts of (0, 1, 0, 3) are charts of (0, 1, 0, 1) : False | rows that differ [68] | value order -1
+charts of (0, 1, 0, 3) are charts of (0, 1, 0, 2) : False | rows that differ [68] | value order -1
