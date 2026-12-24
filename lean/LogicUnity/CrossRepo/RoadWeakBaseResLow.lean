@@ -169,6 +169,21 @@ theorem self_least {m r κ t s : 𝔐.N} (h : Can m r κ) (k : Typ Set.univ (NLt
 
 /-! ### The lower bound -/
 
+/-- **An injective function of the model has a subsequence whose values are a set of the model.** -/
+theorem thin {σ : 𝔐.N → 𝔐.N} (hσ : Fn fun w : Fin 1 → 𝔐.N => σ (w 0)) (inj : ∀ i j, i < j → ¬ σ j = σ i) : ∃ h : 𝔐.N → 𝔐.N, (∀ j i, i < j → h i < h j) ∧ (∀ x, x ≤ σ (h x)) ∧ {t | ∃ x, x < t + 1 ∧ t = σ (h x)} ∈ 𝔐.sets := by
+  have late (n b : 𝔐.N) : ∃ n', n < n' ∧ b < σ n' := by
+    by_contra c
+    have c (i : 𝔐.N) : σ (n + 1 + i) < b + 1 := (lt_succ_le _ _).mpr (not_lt.mp fun q => c ⟨n + 1 + i, (lt_succ_self n).trans_le le_self_add, q⟩)
+    obtain ⟨-, -, s⟩ := mkS_spec (g := fun i => σ (n + 1 + i)) (by rdd [hσ.app1]) (b + 1 + 1)
+    have := inj_le (r := mkS (b + 1 + 1) fun i => σ (n + 1 + i)) (a := b + 1 + 1) (b := b + 1) (fun i hi => by rw [s i hi]; exact c i) fun i hi j hj e => by
+      rw [s i hi, s j hj] at e
+      rcases lt_trichotomy i j with q | q | q
+      exacts [absurd e.symm (inj _ _ (add_lt_add_right q _)), q, absurd e (inj _ _ (add_lt_add_right q _))]
+    exact RCA0.irrefl _ ((lt_succ_self _).trans_le this)
+  obtain ⟨h, hh, -, hs⟩ := rec_fn (R := fun _ y y' => y < y' ∧ σ y < σ y') (by rdd [hσ.app1]) (P := fun y => y = y) (by rdd) (a := 0) rfl fun _ y _ => by
+    obtain ⟨y', a, b⟩ := late y (σ y); exact ⟨y', rfl, a, b⟩
+  exact ⟨h, mono hh fun n => (hs n).2.1, induction _ (Sig0.sig1 (by rdd [hσ.app1, hh.app1])) _root_.zero_le fun x ih => (succ_le _ _).mpr (ih.trans_lt (hs x).2.2), set0 (by rdd [hσ.app1, hh.app1])⟩
+
 /-- **The restriction theorem for some number m ≠ 0 of points gives WO(ω^ω).** -/
 theorem res_low {m : 𝔐.N} (hm : m ≠ 0) (R : ResB 𝔐 m) : WOo 𝔐 := by
   have l := nlt_lin (𝔐 := 𝔐)
@@ -225,25 +240,7 @@ theorem res_low {m : 𝔐.N} (hm : m ≠ 0) (R : ResB 𝔐 m) : WOo 𝔐 := by
     have : g j = g i := by rw [← κe j 0 m0, this, κe i 0 m0]
     exact L.irr _ (gs i).pw (lexL.mpr (this ▸ gm j i q))
   have hσ : Fn fun w : Fin 1 → 𝔐.N => τ (κ (w 0)) := hτ.app1 hκ
-  have hσ' {n : ℕ} {a : (Fin n → 𝔐.N) → 𝔐.N} (ha : Fn a) : Fn fun v => τ (κ (a v)) := Fn.app1 (F := fun x => τ (κ x)) hσ ha
-  -- later types with larger codes
-  have late (n b : 𝔐.N) : ∃ n', n < n' ∧ b < τ (κ n') := by
-    by_contra c
-    have c (i : 𝔐.N) : τ (κ (n + 1 + i)) < b + 1 := (lt_succ_le _ _).mpr (not_lt.mp fun q => c ⟨n + 1 + i, (lt_succ_self n).trans_le le_self_add, q⟩)
-    obtain ⟨-, -, s⟩ := mkS_spec (g := fun i => τ (κ (n + 1 + i))) (by rdd [hσ']) (b + 1 + 1)
-    have := inj_le (r := mkS (b + 1 + 1) fun i => τ (κ (n + 1 + i))) (a := b + 1 + 1) (b := b + 1) (fun i hi => by rw [s i hi]; exact c i) fun i hi j hj e => by
-      rw [s i hi, s j hj] at e
-      rcases lt_trichotomy i j with q | q | q
-      exacts [absurd e.symm (inj (add_lt_add_right q _)), q, absurd e (inj (add_lt_add_right q _))]
-    exact RCA0.irrefl _ ((lt_succ_self _).trans_le this)
-  obtain ⟨h, hh, -, hs⟩ := rec_fn (R := fun _ y y' => y < y' ∧ τ (κ y) < τ (κ y')) (by rdd [hσ']) (P := fun y => y = y) (by rdd) (a := 0) rfl fun _ y _ => by
-    obtain ⟨y', a, b⟩ := late y (τ (κ y)); exact ⟨y', rfl, a, b⟩
-  have hhm := mono hh fun n => (hs n).2.1
-  have hu : Fn fun w : Fin 1 → 𝔐.N => τ (κ (h (w 0))) := hσ' hh
-  have hu' {n : ℕ} {a : (Fin n → 𝔐.N) → 𝔐.N} (ha : Fn a) : Fn fun v => τ (κ (h (a v))) := Fn.app1 (F := fun x => τ (κ (h x))) hu ha
-  have big : ∀ x, x ≤ τ (κ (h x)) := induction _ (Sig0.sig1 (by rdd [hu'])) _root_.zero_le fun x ih => (succ_le _ _).mpr (ih.trans_lt (hs x).2.2)
-  -- the set of the types
-  have hΘ : {t | ∃ x, x < t + 1 ∧ t = τ (κ (h x))} ∈ 𝔐.sets := set0 (by rdd [hu'])
+  obtain ⟨h, hhm, big, hΘ⟩ := thin hσ fun _ _ => inj
   obtain ⟨T, T1, T2⟩ := R _ hΘ
   obtain ⟨-, T3⟩ := T2 Set.univ (NLt 𝔐) nat_wo
   obtain ⟨a, ha, ρ, r1, r2⟩ := T3 (κ (h (T + 1))) (κc _).1 ⟨_, ⟨T + 1, (lt_succ_le _ _).mpr (big _), rfl⟩, ts _⟩

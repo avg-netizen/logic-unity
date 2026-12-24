@@ -1,0 +1,20 @@
+import LogicUnity.CrossRepo.RoadWeakBaseResMulSen
+open LogicUnity.CrossRepo.WeakBase LogicUnity.CrossRepo.WeakBase.Res
+#print axioms res_of_good
+#print axioms res_iff
+#print axioms mul_map
+#print axioms typM_ex
+#print axioms typM_uniq
+#print axioms typM_inv
+#print axioms canM_uniq
+#print axioms propM_iff
+#print axioms goodM
+#print axioms resM_of_good
+#print axioms resM_iff
+#print axioms resM_resB
+#print axioms Syn.tru_res
+#print axioms Syn.tru_owo
+#print axioms Syn.res_prv
+#print axioms Syn.tru_resM
+#print axioms Syn.resM_prv
+#print axioms Syn.resM_resB_prv

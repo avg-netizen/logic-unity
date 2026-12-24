@@ -36,9 +36,8 @@ variable (𝔐) in
 /-- **The restriction theorem for m points, without named maps, in the model.** -/
 def ResB (m : 𝔐.N) : Prop := ∀ Θ : Set 𝔐.N, Θ ∈ 𝔐.sets → ∃ T : 𝔐.N, (∀ a, a < len T → ent T a ∈ Θ) ∧ ∀ D L : Set 𝔐.N, WO D L →
   (∀ ρ, MinP D L m Θ ρ ↔ ∃ a, a < len T ∧ Lea D L m (ent T a) ρ) ∧ ∀ s, Pts D L m s → TypIn D L Θ s → ∃ a, a < len T ∧ ∃ ρ, Lea D L m (ent T a) ρ ∧ Abv L m ρ s
-variable (𝔐) in
-/-- Each sequence of the model of m-tuples of names below ω^ω has a good pair. -/
-def GoodP (m : 𝔐.N) : Prop := ∀ κ : 𝔐.N → 𝔐.N, Fn (fun w : Fin 1 → 𝔐.N => κ (w 0)) → (∀ n, Pts Set.univ (NLt 𝔐) m (κ n)) → ∃ i j, i < j ∧ Abv (NLt 𝔐) m (κ i) (κ j)
+/-- Each sequence of the model of m-tuples of names over (D, L) has a good pair. -/
+def GoodP (D L : Set 𝔐.N) (m : 𝔐.N) : Prop := ∀ κ : 𝔐.N → 𝔐.N, Fn (fun w : Fin 1 → 𝔐.N => κ (w 0)) → (∀ n, Pts D L m (κ n)) → ∃ i j, i < j ∧ Abv L m (κ i) (κ j)
 
 /-- The hypothesis of the theorem on paper: Φ depends only on the datum of a closed tuple around the points and on their places in it. -/
 def Inv (m : 𝔐.N) (Φ : Set 𝔐.N → Set 𝔐.N → 𝔐.N → Prop) : Prop := ∀ (D L D' L' : Set 𝔐.N) (P y y' s s' σ : 𝔐.N), Lin D L → Lin D' L' → ClosedB D L 0 y → ClosedB D' L' 0 y' → DatB D L 0 P y → DatB D' L' 0 P y' →
@@ -203,25 +202,25 @@ theorem tau_ex (m : 𝔐.N) : ∃ τ : 𝔐.N → 𝔐.N, Fn (fun v : Fin 1 → 
   have k1 := (closed_iff l pw_nil).mpr k1
   exact ⟨snd (g κ), (hull_iff l h.1).mpr ⟨k1, k2, k3⟩, h2, (e _ k1.tup.dom _).mpr h3, h4⟩
 
-/-! ### Finitely many minimal canonical tuples -/
+/-! ### Finitely many minimal tuples, over any linear order -/
 
 section
-variable {m : 𝔐.N} {C : 𝔐.N → Prop} (hC : Sig0 𝔐 fun v : Fin 1 → 𝔐.N => C (v 0)) (sub : ∀ κ, C κ → Pts Set.univ (NLt 𝔐) m κ)
-include hC sub
+variable {D L : Set 𝔐.N} (l : Lin D L) {m : 𝔐.N} {C : 𝔐.N → Prop} (hC : Sig0 𝔐 fun v : Fin 1 → 𝔐.N => C (v 0)) (sub : ∀ κ, C κ → Pts D L m κ)
+include l hC sub
 
-theorem basis (G : GoodP 𝔐 m) : ∃ b, ∀ κ, C κ → ∃ κ', κ' ≤ b ∧ C κ' ∧ Abv (NLt 𝔐) m κ' κ := by
+theorem basis (G : GoodP D L m) : ∃ b, ∀ κ, C κ → ∃ κ', κ' ≤ b ∧ C κ' ∧ Abv L m κ' κ := by
   by_contra c
-  have c (b : 𝔐.N) : ∃ κ, C κ ∧ ∀ κ', κ' < b + 1 → C κ' → ¬ Abv (NLt 𝔐) m κ' κ := by
+  have c (b : 𝔐.N) : ∃ κ, C κ ∧ ∀ κ', κ' < b + 1 → C κ' → ¬ Abv L m κ' κ := by
     by_contra d
     refine c ⟨b, fun κ h => ?_⟩
     by_contra e
     exact d ⟨κ, h, fun κ' h1 h2 h3 => e ⟨κ', (lt_succ_le _ _).mp h1, h2, h3⟩⟩
   obtain ⟨a, ha, -⟩ := c 0
-  have ab := abv_sig2 (nlt_lin (𝔐 := 𝔐)) m
-  obtain ⟨g, hg, -, gs⟩ := rec_fn (R := fun _ b κ => ∀ κ', κ' < b + 1 → C κ' → ¬ Abv (NLt 𝔐) m κ' κ) (by bdd [hC.app1, ab.app2]) hC ha fun _ b _ => c b
+  have ab := abv_sig2 l m
+  obtain ⟨g, hg, -, gs⟩ := rec_fn (R := fun _ b κ => ∀ κ', κ' < b + 1 → C κ' → ¬ Abv L m κ' κ) (by bdd [hC.app1, ab.app2]) hC ha fun _ b _ => c b
   have up (n : 𝔐.N) : g n < g (n + 1) := by
     by_contra q
-    exact (gs n).2 _ ((lt_succ_le _ _).mpr (not_lt.mp q)) (gs (n + 1)).1 (abv_refl nlt_lin (sub _ (gs (n + 1)).1))
+    exact (gs n).2 _ ((lt_succ_le _ _).mpr (not_lt.mp q)) (gs (n + 1)).1 (abv_refl l (sub _ (gs (n + 1)).1))
   have mo := mono hg up
   obtain ⟨i, j, ij, h⟩ := G g hg fun n => sub _ (gs n).1
   obtain ⟨j, rfl⟩ := (zero_or_succ j).resolve_left fun e => not_lt_zero i (e ▸ ij)
@@ -230,15 +229,14 @@ theorem basis (G : GoodP 𝔐 m) : ∃ b, ∀ κ, C κ → ∃ κ', κ' ≤ b �
   exacts [(mo j i q).le, le_rfl]
 
 /-- κ is minimal in C. -/
-def MinC (m : 𝔐.N) (C : 𝔐.N → Prop) (κ : 𝔐.N) : Prop := C κ ∧ ∀ κ', C κ' → Abv (NLt 𝔐) m κ' κ → κ' = κ
+def MinC (L : Set 𝔐.N) (m : 𝔐.N) (C : 𝔐.N → Prop) (κ : 𝔐.N) : Prop := C κ ∧ ∀ κ', C κ' → Abv L m κ' κ → κ' = κ
 
-theorem min_below {b : 𝔐.N} (hb : ∀ κ, C κ → ∃ κ', κ' ≤ b ∧ C κ' ∧ Abv (NLt 𝔐) m κ' κ) {κ : 𝔐.N} (h : C κ) : ∃ c, MinC m C c ∧ Abv (NLt 𝔐) m c κ := by
-  have l := nlt_lin (𝔐 := 𝔐)
+theorem min_below {b : 𝔐.N} (hb : ∀ κ, C κ → ∃ κ', κ' ≤ b ∧ C κ' ∧ Abv L m κ' κ) {κ : 𝔐.N} (h : C κ) : ∃ c, MinC L m C c ∧ Abv L m c κ := by
   by_contra no
   have ab := abv_sig2 l m
   obtain ⟨a, a1, a2, a3⟩ := hb κ h
-  obtain ⟨g, hg, -, gs⟩ := rec_fn (R := fun _ y y' => Abv (NLt 𝔐) m y' y ∧ ¬ y' = y) (by bdd [ab.app2]) (P := fun y => y ≤ b ∧ C y ∧ Abv (NLt 𝔐) m y κ) (by bdd [hC.app1, ab.app2]) ⟨a1, a2, a3⟩ fun _ y ⟨_, y2, y3⟩ => by
-    have : ∃ z, C z ∧ Abv (NLt 𝔐) m z y ∧ ¬ z = y := by
+  obtain ⟨g, hg, -, gs⟩ := rec_fn (R := fun _ y y' => Abv L m y' y ∧ ¬ y' = y) (by bdd [ab.app2]) (P := fun y => y ≤ b ∧ C y ∧ Abv L m y κ) (by bdd [hC.app1, ab.app2]) ⟨a1, a2, a3⟩ fun _ y ⟨_, y2, y3⟩ => by
+    have : ∃ z, C z ∧ Abv L m z y ∧ ¬ z = y := by
       by_contra q
       exact no ⟨y, ⟨y2, fun z h1 h2 => by by_contra h3; exact q ⟨z, h1, h2, h3⟩⟩, y3⟩
     obtain ⟨z, z1, z2, z3⟩ := this
@@ -246,8 +244,8 @@ theorem min_below {b : 𝔐.N} (hb : ∀ κ, C κ → ∃ κ', κ' ≤ b ∧ C �
     have xy := abv_tr l (sub _ x2) (sub _ z1) (sub _ y2) x3 z2
     exact ⟨x, ⟨x1, x2, abv_tr l (sub _ x2) (sub _ y2) (sub _ h) xy y3⟩, xy, fun e => z3 (abv_anti l (sub _ z1) (sub _ y2) z2 (e ▸ x3))⟩
   have S (n : 𝔐.N) := sub _ (gs n).1.2.1
-  have key : ∀ j i, i < j → Abv (NLt 𝔐) m (g j) (g i) ∧ ¬ g j = g i := by
-    refine indF (P := fun j => ∀ i, i < j → Abv (NLt 𝔐) m (g j) (g i) ∧ ¬ g j = g i) (by rdd [ab.ap2, hg.app1]) (fun i hi => absurd hi (not_lt_zero i)) fun j ih i hi => ?_
+  have key : ∀ j i, i < j → Abv L m (g j) (g i) ∧ ¬ g j = g i := by
+    refine indF (P := fun j => ∀ i, i < j → Abv L m (g j) (g i) ∧ ¬ g j = g i) (by rdd [ab.ap2, hg.app1]) (fun i hi => absurd hi (not_lt_zero i)) fun j ih i hi => ?_
     rcases (lt_succ _ _).mp hi with q | rfl
     · obtain ⟨p1, p2⟩ := ih i q
       exact ⟨abv_tr l (S _) (S _) (S _) (gs j).2.1 p1, fun e => p2 (abv_anti l (S _) (S _) p1 (e ▸ (gs j).2.1))⟩
@@ -259,13 +257,12 @@ theorem min_below {b : 𝔐.N} (hb : ∀ κ, C κ → ∃ κ', κ' ≤ b ∧ C �
     exacts [absurd e.symm (key j i q).2, q, absurd e (key i j q).2]
   exact RCA0.irrefl _ ((lt_succ_self _).trans_le this)
 
-theorem min_sig {b : 𝔐.N} (hb : ∀ κ, C κ → ∃ κ', κ' ≤ b ∧ C κ' ∧ Abv (NLt 𝔐) m κ' κ) : (∀ κ, MinC m C κ → κ < b + 1) ∧ Sig0 𝔐 fun v : Fin 1 → 𝔐.N => MinC m C (v 0) := by
-  have l := nlt_lin (𝔐 := 𝔐)
+theorem min_sig {b : 𝔐.N} (hb : ∀ κ, C κ → ∃ κ', κ' ≤ b ∧ C κ' ∧ Abv L m κ' κ) : (∀ κ, MinC L m C κ → κ < b + 1) ∧ Sig0 𝔐 fun v : Fin 1 → 𝔐.N => MinC L m C (v 0) := by
   have ab := abv_sig2 l m
   refine ⟨fun κ h => ?_, ?_⟩
   · obtain ⟨κ', h1, h2, h3⟩ := hb κ h.1
     exact (lt_succ_le _ _).mpr (h.2 κ' h2 h3 ▸ h1)
-  · refine (show Sig0 𝔐 fun v : Fin 1 → 𝔐.N => C (v 0) ∧ ∀ κ', κ' < b + 1 → C κ' → Abv (NLt 𝔐) m κ' (v 0) → κ' = v 0 by bdd [hC.app1, ab.app2]).of_iff fun v => ?_
+  · refine (show Sig0 𝔐 fun v : Fin 1 → 𝔐.N => C (v 0) ∧ ∀ κ', κ' < b + 1 → C κ' → Abv L m κ' (v 0) → κ' = v 0 by bdd [hC.app1, ab.app2]).of_iff fun v => ?_
     refine and_congr_right fun c0 => ⟨fun h κ' _ => h κ', fun h κ' h1 h2 => ?_⟩
     obtain ⟨x, x1, x2, x3⟩ := hb κ' h1
     have e := h x ((lt_succ_le _ _).mpr x1) x2 (abv_tr l (sub _ x2) (sub _ h1) (sub _ c0) x3 h2)
@@ -275,7 +272,7 @@ end
 /-! ### The restriction theorem -/
 
 /-- **Good pairs give the restriction theorem**, for each m of the model. -/
-theorem res_of_good {m : 𝔐.N} (G : GoodP 𝔐 m) : ResB 𝔐 m := by
+theorem res_of_good {m : 𝔐.N} (G : GoodP Set.univ (NLt 𝔐) m) : ResB 𝔐 m := by
   intro Θ hΘ
   have ln := nlt_lin (𝔐 := 𝔐)
   obtain ⟨τ, hτ, τs⟩ := tau_ex m
@@ -285,25 +282,25 @@ theorem res_of_good {m : 𝔐.N} (G : GoodP 𝔐 m) : ResB 𝔐 m := by
     have h2 : Sig0 𝔐 fun v : Fin 1 → 𝔐.N => v 0 ∈ Θ := Fn0.memF hΘ (.var 0)
     simp only [C]; rdd [h1.app1, h2.ap1, hτ.app1]
   have sub (κ : 𝔐.N) (h : C κ) : Pts Set.univ (NLt 𝔐) m κ := by obtain ⟨⟨r, -, h⟩, -⟩ := h; exact h.1
-  obtain ⟨b, hb⟩ := basis hC sub G
-  obtain ⟨bd, hM⟩ := min_sig hC sub hb
+  obtain ⟨b, hb⟩ := basis ln hC sub G
+  obtain ⟨bd, hM⟩ := min_sig ln hC sub hb
   obtain ⟨N, -, hN⟩ := sort_ex ln hM (fun _ _ => Set.mem_univ _) (b + 1)
   have hf : Fn fun v : Fin 1 → 𝔐.N => τ (ent N (v 0)) := by rdd [hτ.app1]
   obtain ⟨-, T1, T2⟩ := mkS_spec (g := fun a => τ (ent N a)) hf (len N)
   generalize mkS (len N) (fun a => τ (ent N a)) = T at T1 T2
-  have ofT {a : 𝔐.N} (ha : a < len T) : ∃ c, MinC m C c ∧ ent T a = τ c := ⟨_, ((hN _).mp ⟨a, T1 ▸ ha, rfl⟩).2, T2 a (T1 ▸ ha)⟩
-  have toT {c : 𝔐.N} (h : MinC m C c) : ∃ a, a < len T ∧ ent T a = τ c := by
+  have ofT {a : 𝔐.N} (ha : a < len T) : ∃ c, MinC (NLt 𝔐) m C c ∧ ent T a = τ c := ⟨_, ((hN _).mp ⟨a, T1 ▸ ha, rfl⟩).2, T2 a (T1 ▸ ha)⟩
+  have toT {c : 𝔐.N} (h : MinC (NLt 𝔐) m C c) : ∃ a, a < len T ∧ ent T a = τ c := by
     obtain ⟨a, ha, e⟩ := (hN c).mpr ⟨bd c h, h⟩
     exact ⟨a, T1 ▸ ha, by rw [T2 a ha, e]⟩
   have inT {a : 𝔐.N} (ha : a < len T) : ent T a ∈ Θ := by obtain ⟨c, h, e⟩ := ofT ha; rw [e]; exact h.1.2
   refine ⟨T, fun a ha => inT ha, fun D L w => ?_⟩
   have l := w.toLin
   -- a minimal canonical tuple and a tuple below s
-  have low {s : 𝔐.N} (hs : Pts D L m s) (ts : TypIn D L Θ s) : ∃ c r u ρ, MinC m C c ∧ Can m r c ∧ LeastTup D L r u ∧ Pts D L m ρ ∧ Img m u c ρ ∧ Abv L m ρ s := by
+  have low {s : 𝔐.N} (hs : Pts D L m s) (ts : TypIn D L Θ s) : ∃ c r u ρ, MinC (NLt 𝔐) m C c ∧ Can m r c ∧ LeastTup D L r u ∧ Pts D L m ρ ∧ Img m u c ρ ∧ Abv L m ρ s := by
     obtain ⟨t, t1, t2⟩ := ts
     obtain ⟨e, κ, e1, e2, e3⟩ := can_ex l hs
     have hκ : C κ := ⟨e2.cn, typ_uniq ln ((can_typ l hs e1 e2.1 e3).mp t2) (τs κ e2.cn) ▸ t1⟩
-    obtain ⟨c, c1, c2⟩ := min_below hC sub hb hκ
+    obtain ⟨c, c1, c2⟩ := min_below ln hC sub hb hκ
     obtain ⟨r, -, hr⟩ := c1.1.1
     obtain ⟨u, ρ, h1, h2, h3, h4⟩ := low_ex w hr e1 e2 hs e3 c2
     exact ⟨c, r, u, ρ, c1, hr, h1, h2, h3, h4⟩
