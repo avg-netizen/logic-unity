@@ -1,0 +1,41 @@
+normal_up : NormalUp
+one_measure_plus : OneMeasurePlus
+condensation : Condensation
+level_iterates_exist : LevelIteratesExist
+level_iterates_wf : LevelIteratesWellFounded
+ultrapower_level : UltrapowerLevel
+ultrapower_theta : UltrapowerTheta
+compare_theta : CompareTheta
+small_level : SmallLevel
+maps_elementary_card : MapsElementaryCard
+one_measure_of_plus : OneMeasurePlus → OneMeasure
+one_measure_level_of_plus : OneMeasurePlus → OneMeasureLevel
+comparison_of_theta : CompareTheta → Comparison
+maps_elementary_of_card : MapsElementaryCard → MapsElementary
+@no_normal_countable : ∀ {κ : Ordinal.{u_1}}, κ.card ≤ Cardinal.aleph0 → ∀ (V : Set ZFSet.{u_1}), ¬NormalAll V κ
+'LogicUnity.CrossRepo.PlainMeas.normal_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.PlainMeas.one_measure_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.PlainMeas.condensation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.PlainMeas.level_iterates_exist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.PlainMeas.level_iterates_wf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.PlainMeas.ultrapower_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.PlainMeas.ultrapower_theta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.PlainMeas.compare_theta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.PlainMeas.small_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.PlainMeas.maps_elementary_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.PlainMeas.one_measure_of_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.PlainMeas.one_measure_level_of_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.PlainMeas.comparison_of_theta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.PlainMeas.maps_elementary_of_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.PlainMeas.no_normal_countable' depends on axioms: [propext, Classical.choice, Quot.sound]
+@tails_countable : ∀ {κ δ : Ordinal.{u_1}} {V : Set ZFSet.{u_1}},
+  κ.card ≤ Cardinal.aleph0 → 0 < κ → NormalFor V κ δ → ∃ G, (∀ (n : ℕ), G n ∈ V) ∧ ∀ (z : ZFSet.{u_1}), ∃ n, z ∉ G n
+'LogicUnity.CrossRepo.PlainMeas.tails_countable' depends on axioms: [propext, Classical.choice, Quot.sound]
+@normalAll_ofZ : ∀ {A : Type u_1} [inst : LinearOrder A] [inst_1 : WellFoundedLT A] {c : A}
+  (U : LogicUnity.CrossRepo.SubtleOmega.NormalMeasure ↑(Set.Iio c)),
+  NormalAll (LogicUnity.CrossRepo.MainCoitPart.ofZ U) (LogicUnity.CrossRepo.MainCoitPart.place c)
+'LogicUnity.CrossRepo.PlainMeas.normalAll_ofZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+same_of_plus : OneMeasurePlus →
+  ∀ {κ δ δ' : Ordinal.{u_1}} {V V' : Set ZFSet.{u_1}},
+    (Order.succ κ.card).ord ≤ δ → (Order.succ κ.card).ord ≤ δ' → NormalFor V κ δ → NormalFor V' κ δ' → Same κ V V' δ δ'
+'LogicUnity.CrossRepo.PlainMeas.same_of_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
