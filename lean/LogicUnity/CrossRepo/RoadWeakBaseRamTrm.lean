@@ -6,7 +6,7 @@ import LogicUnity.CrossRepo.RoadWeakBaseRamSum
 
 The language of `RoadWeakBaseGtsTrm` with one more function symbol: `Ch s t` (label 19). Its value is 1 if the values of s and t are notations and the first is smaller, else 0 (`chi`, `mk_C`, `chi_one`). So "s ≺ t" is the
 equation `Lt' s t` = (Ch s t = S 0), and the literals stay equations.
-* `mk`: a node, where S t, s + t, s·t, Ch s t of constants is replaced by its value. `Tm k t`: the terms. `ev_tm` is in `RoadWeakBaseRamFml`.
+* `mk`: a node, where S t, s + t, s·t, Ch s t of constants is replaced by its value. `Tm k t`: the terms; there is a constant for each number. `ev_tm` is in `RoadWeakBaseRamFml`.
 * The rest is as in that file, with the same names: `ins b t k x`, `rep b v k x`, `ng`, `sh`, `fr` and their laws.
 -/
 
@@ -52,8 +52,8 @@ theorem mk_cases (l x y : 𝔐.N) : (∃ c, mk l x y = cst c ∧ (l = L 3 ∨ l 
   exacts [.inl ⟨_, rfl, .inl h1.1⟩, .inl ⟨_, rfl, .inr (.inl h2.1)⟩, .inl ⟨_, rfl, .inr (.inr (.inl h3.1))⟩, .inl ⟨_, rfl, .inr (.inr (.inr h4.1))⟩, .inr rfl]
 end
 theorem tm_ex : ∃ R : 𝔐.N → 𝔐.N → Prop, Sig0 𝔐 (fun v : Fin 2 → 𝔐.N => R (v 0) (v 1)) ∧ ∀ k t, R k t ↔
-    t = cst 0 ∨ t = fv (p1 t) ∨ (t = bv (p1 t) ∧ p1 t < k) ∨ (t = Sc (p1 t) ∧ R k (p1 t)) ∨ ((t = Ad (p1 t) (p2 t) ∨ t = Mu (p1 t) (p2 t) ∨ t = Ch (p1 t) (p2 t)) ∧ R k (p1 t) ∧ R k (p2 t)) := by
-  obtain ⟨R, hR, e⟩ := rel_ex (𝔐 := 𝔐) (T := fun _ k t s => t = cst 0 ∨ t = fv (p1 t) ∨ (t = bv (p1 t) ∧ p1 t < k) ∨ (t = Sc (p1 t) ∧ ent s (pair 0 (pair k (p1 t))) = 1) ∨
+    t = cst (p1 t) ∨ t = fv (p1 t) ∨ (t = bv (p1 t) ∧ p1 t < k) ∨ (t = Sc (p1 t) ∧ R k (p1 t)) ∨ ((t = Ad (p1 t) (p2 t) ∨ t = Mu (p1 t) (p2 t) ∨ t = Ch (p1 t) (p2 t)) ∧ R k (p1 t) ∧ R k (p2 t)) := by
+  obtain ⟨R, hR, e⟩ := rel_ex (𝔐 := 𝔐) (T := fun _ k t s => t = cst (p1 t) ∨ t = fv (p1 t) ∨ (t = bv (p1 t) ∧ p1 t < k) ∨ (t = Sc (p1 t) ∧ ent s (pair 0 (pair k (p1 t))) = 1) ∨
     ((t = Ad (p1 t) (p2 t) ∨ t = Mu (p1 t) (p2 t) ∨ t = Ch (p1 t) (p2 t)) ∧ ent s (pair 0 (pair k (p1 t))) = 1 ∧ ent s (pair 0 (pair k (p2 t))) = 1)) (by gdd)
   refine ⟨fun k t => R 0 k t, hR.ap3 (.const 0) (.var 0) (.var 1), fun k t => ?_⟩
   obtain ⟨s, h, val⟩ := e 0 k t
@@ -61,14 +61,15 @@ theorem tm_ex : ∃ R : 𝔐.N → 𝔐.N → Prop, Sig0 𝔐 (fun v : Fin 2 →
   by_cases t0 : t = 0
   · subst t0; simp [eq_comm (a := (0 : 𝔐.N))]
   rw [val _ _ le_self_add (p1_lt t0), val _ _ le_self_add (p2_lt t0)]
-/-- **t is a term of S + TI** with bound variables below k. -/
+/-- **t is a term of S + TI** with bound variables below k. There is a constant for each number, not only for 0. -/
 def Tm (k t : 𝔐.N) : Prop := tm_ex.choose k t
 theorem sig_tm : Sig0 𝔐 fun v : Fin 2 → 𝔐.N => Tm (v 0) (v 1) := tm_ex.choose_spec.1
-theorem tm_iff {k t : 𝔐.N} : Tm k t ↔ t = cst 0 ∨ t = fv (p1 t) ∨ (t = bv (p1 t) ∧ p1 t < k) ∨ (t = Sc (p1 t) ∧ Tm k (p1 t)) ∨
+theorem tm_iff {k t : 𝔐.N} : Tm k t ↔ t = cst (p1 t) ∨ t = fv (p1 t) ∨ (t = bv (p1 t) ∧ p1 t < k) ∨ (t = Sc (p1 t) ∧ Tm k (p1 t)) ∨
     ((t = Ad (p1 t) (p2 t) ∨ t = Mu (p1 t) (p2 t) ∨ t = Ch (p1 t) (p2 t)) ∧ Tm k (p1 t) ∧ Tm k (p2 t)) := tm_ex.choose_spec.2 k t
 section
 variable {k a s t : 𝔐.N}
-@[simp] theorem tm_zero : Tm k (cst 0) := tm_iff.mpr (.inl rfl)
+@[simp] theorem tm_cst : Tm k (cst a) := tm_iff.mpr (.inl (by simp))
+theorem tm_zero : Tm k (cst (0 : 𝔐.N)) := tm_cst
 @[simp] theorem tm_fv : Tm k (fv a) := tm_iff.mpr (by simp)
 @[simp] theorem tm_bv : Tm k (bv a) ↔ a < k := by rw [tm_iff]; simp
 @[simp] theorem tm_Sc : Tm k (Sc t) ↔ Tm k t := by rw [tm_iff]; simp
