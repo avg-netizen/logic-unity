@@ -1,0 +1,10 @@
+bigrun: exit 0, peak 3299 MB
+Def EXIT 0
+bigrun: exit 0, peak 4602 MB
+No EXIT 0
+bigrun: exit 0, peak 3300 MB
+Both EXIT 0
+bigrun: exit 0, peak 3301 MB
+Ceil EXIT 0
+bigrun: exit 0, peak 3302 MB
+Min EXIT 0

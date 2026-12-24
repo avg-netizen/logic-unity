@@ -1,0 +1,2 @@
+coarse (np.int64(30), [0, 3, 5, 11, 16, 24, 26, 28, 30], [0, 3, 5, 11, 16, 23, 25, 27, 29], [(np.int64(0), np.int64(3), np.int64(5), np.int64(11), np.int64(16), np.int64(24), np.int64(26), np.int64(28), np.int64(30)), (np.int64(0), np.int64(4), np.int64(5), np.int64(11), np.int64(16), np.int64(23), np.int64(25), np.int64(27), np.int64(29))])
+done 9 30 3000
