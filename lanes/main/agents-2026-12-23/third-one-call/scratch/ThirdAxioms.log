@@ -1,0 +1,26 @@
+@class_call : ∀ {P Q : LogicUnity.TrackA.Raw.Pat},
+  LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.TreeIn Q →
+    LogicUnity.CrossRepo.RawBLPWellFormed.Valid P →
+      LogicUnity.CrossRepo.RoadCrossRoot.Calc.Unary P Q → List.length Q + 7 ≤ 3 * List.length P
+@one_call : ∀ {f : NONote},
+  LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Att (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Desc.low f) →
+    ∀ {P Q : LogicUnity.TrackA.Raw.Pat},
+      LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.TreeIn Q →
+        LogicUnity.CrossRepo.RawBLPWellFormed.Valid P →
+          LogicUnity.CrossRepo.RoadCrossRoot.Calc.Unary P Q →
+            LogicUnity.TrackA.Raw.HasRankRaw P f.repr.epsilon →
+              6 + LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.wN LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.eC ↑f + 7 ≤
+                3 * List.length P
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Third.class_rows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Third.class_call' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Third.one_call' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Third.narrow_call' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Third.third_of_narrow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
