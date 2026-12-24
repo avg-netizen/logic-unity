@@ -1,0 +1,4 @@
+'LogicUnity.CrossRepo.MainBench.junk_no' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainBench.clw_passes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainBench.clw_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainBench.clw_occurs' depends on axioms: [propext, Classical.choice, Quot.sound]

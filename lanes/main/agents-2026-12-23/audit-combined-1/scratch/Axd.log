@@ -1,0 +1,9 @@
+[(2, true), (3, true), (3, true), (3, true), (4, true), (5, true)]
+[(2, 64, 0), (3, 216, 0), (3, 216, 0), (3, 216, 0)]
+'LogicUnity.CrossRepo.MainBench.axp_iff' does not depend on any axioms
+'LogicUnity.CrossRepo.MainMeasClax.axs_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainBench.ax_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainBench.ax_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainBench.axl_passes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainBench.wkl_passes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainBench.wkl_occurs' depends on axioms: [propext, Classical.choice, Quot.sound]
