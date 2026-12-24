@@ -1,0 +1,16 @@
+'LogicUnity.CrossRepo.ClosureETransfer.cut_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.ClosureETransfer.mixed_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.ClosureETransfer.free_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.ClosureETransfer.one_pin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.ClosureEStraddle.stageOne_eq_coreLimit_iff_straddle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.JointPinsOpusRestart.stageOne_eq_coreLimit_of_relCut' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.JointPinsLowerCutAlgebra.lowerCut_eps0_mul_omega_add_three_mul_omega' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ImageCoreCofinalLift.positive_stage_eq_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
