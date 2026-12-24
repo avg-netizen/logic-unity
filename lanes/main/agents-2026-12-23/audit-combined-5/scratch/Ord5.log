@@ -1,0 +1,36 @@
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/audit-combined-5/scratch/Ord5.lean:51:140: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/audit-combined-5/scratch/Ord5.lean:51:185: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/audit-combined-5/scratch/Ord5.lean:51:95: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/audit-combined-5/scratch/Ord5.lean:51:185: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/audit-combined-5/scratch/Ord5.lean:51:95: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/audit-combined-5/scratch/Ord5.lean:51:140: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+'LogicUnity.CrossRepo.OrdPar.ex_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.OrdPar.ex_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.OrdPar.ex_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.OrdPar.ex_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.OrdPar.ex_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.OrdSys.minSol_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.OrdSys.pull_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.OrdSys.bound_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.OrdSys.mul_def' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.OrdSys.solv_primrec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.OrdSys.ord_onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.OrdSys.ord_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.OrdSys.ord_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.OrdPar.minP_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.OrdPar.solvP_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.OrdPar.good_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.OrdPar.club_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.OrdPar.club_max' depends on axioms: [propext, Classical.choice, Quot.sound]
