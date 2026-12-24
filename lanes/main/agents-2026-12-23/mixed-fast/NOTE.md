@@ -143,3 +143,9 @@ New: programs for all three that count their steps, at most a polynomial of degr
 Old: recognition, comparison and canonical tape are polynomial in the number of rows for programs with tables [hand, on `move_local`, `read_subs`, `read_val`];
 
 New: **recognition, comparison and canonical tape are computed by programs that carry a step counter, equal to the library's functions on all inputs, with at most a polynomial of degree 6 in the number of rows (`decodeFast_eq`, `decodeFast_cost`, `compareFast_eq`, `compareFast_cost`, `rewriteFast_eq`, `rewriteFast_cost`)** [Lean, `RoadMixedFast*`, not audited, `lanes/main/agents-2026-12-23/mixed-fast/NOTE.md`; one step is one pass over a row, no machine model];
+
+## Corrections after the second reading (`audit-combined-14`, 24 December)
+
+* `exprF` charges d for the d children, but the parser keeps them in a list, so the look-ups cost about d²/2. For sources of the parser the charge of the script in the same clause covers this (at least d(d−1)/2) [hand, by that reader]. For other sources it is not covered.
+* "At most 12 passes for one step" is not a safe constant: that reader counts 9 to 18 for `raiseBlock`. Right is "up to a small fixed factor".
+* Not counted, and not named above: hashing all keys again when the table grows.
