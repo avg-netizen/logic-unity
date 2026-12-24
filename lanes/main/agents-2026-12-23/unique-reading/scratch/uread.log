@@ -1,0 +1,4 @@
+sources 13535 (older test 9131 ); pairs (source, level) with at most 1500 rows 25229 ; different tapes 12009
+tapes with several (source, level) 1223 ; with different values 0 ; with different readings 0
+pack changes rows or value: 0 ; a row (0,.,.,3,..) after row 0: 0
+all readings listed for 1241 tapes with at most 170 rows; number of readings: {1: 1241} ; not the reading of the source: 0 ; time 281
