@@ -1,0 +1,5 @@
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [6509/6509] Built LogicUnity.CrossRepo.RoadCrossRootLeastFour (3.9s)
+Build completed successfully (6509 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 481572 kB

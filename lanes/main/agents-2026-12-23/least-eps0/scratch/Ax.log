@@ -1,0 +1,17 @@
+leastEps0 : Open.LeastEps0
+@four_ranks : ∀ {P : LogicUnity.TrackA.Raw.Pat},
+  LogicUnity.CrossRepo.RawBLPWellFormed.Valid P → List.length P ≤ 4 → ∃ α ∈ ranks4, LogicUnity.TrackA.Raw.HasRankRaw P α
+@Tri.ranked : ∀ {P : LogicUnity.TrackA.Raw.Pat},
+  LogicUnity.CrossRepo.RawBLPWellFormed.Valid P → Tri P → LogicUnity.CrossRepo.RawMacroLeaves.Ranked P
+@Tri.rank_one : ∀ {P : LogicUnity.TrackA.Raw.Pat},
+  LogicUnity.CrossRepo.RawBLPWellFormed.Valid P →
+    Tri P → P[2]? = some ([0, 1, 2, 3, 4], 2) → LogicUnity.TrackA.Raw.HasRankRaw P 1
+'LogicUnity.CrossRepo.RoadCrossRoot.LeastFour.leastEps0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.LeastFour.jointEps0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.LeastFour.four_ranks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.LeastFour.four_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.LeastFour.four_ranked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.LeastFour.rank_245' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.LeastFour.Tri.ranked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.LeastFour.Tri.rank_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.LeastFour.rank_low' depends on axioms: [propext, Classical.choice, Quot.sound]
