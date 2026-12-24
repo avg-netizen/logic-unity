@@ -272,7 +272,7 @@ Three programs look for names over such bases. Every answer is a name of the ran
 - **Epsilon numbers.** Those from ε_(ε₀) on and below C are not ranks of the recursive class, nor of `OrdW` [`class_ranks`, `gap_core`]. They are ranks of valid tapes [`named_iff`]. Is every epsilon number between C and H the rank of a block in the sense of appendix E? Statement: `BlocksAbove`.
 - **Fundamental sequences.** For the fixed points ζ_0 and ζ_(i+1) of a ↦ ε_a below φ(ω,0), and for φ(ω,0) itself, there is a formula for x[n] [`fs_fixed_three`; `GeminiCrossRootFreeBaseVeblen.fixed_rule_below_phi_omega`, `fs_phi_omega`, by Gemini, second reader N:check-gemini-3], appendix F. For C none is known, nor for the ζ_(i+1) from φ(ω,0) on. Statements: `FixedBelow`; for indices between fixed points `BasesBelow` and `SuccAll`.
 - **Running time.** For the larger classes no bounds are known. Statements, on the depth of the search for `OrdZ`: `DepthByRows`, `DepthByTape`. If every valid tape has a rank, both have the answer yes, by a search and without a closed form [`depth_ranked`].
-- **Least length.** The least number of rows among *all* valid tapes of a given rank is not known, not even for ε₀; appendix B.8 has a lower bound for some ranks. Statements: `LeastAll`, `LeastJoint`, `LeastEps0`, `JointEps0`, and `ThirdAll`, `ThirdJoint` for the lower bound.
+- **Least length.** For ε₀ the least number of rows among *all* valid tapes is 5 [`LeastFour.leastEps0`; no second reader yet]; for other epsilon numbers it is not known, and no program for it is known; appendix B.8 has a lower bound for some ranks. Statements: `LeastAll`, `LeastJoint`, and `ThirdAll`, `ThirdJoint` for the lower bound.
 
 # Appendices
 
