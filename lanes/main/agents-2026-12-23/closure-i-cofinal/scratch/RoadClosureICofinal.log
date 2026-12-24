@@ -1,0 +1,12 @@
+'LogicUnity.CrossRepo.RoadClosureICofinal.eq_iff_heads_kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadClosureICofinal.changed_iff_broken' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadClosureICofinal.changed_gains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadClosureICofinal.late_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadClosureICofinal.Broken.head' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadClosureICofinal.gap_iff_broken' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadClosureICofinal.interior_iff_broken' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadClosureICofinal.eq_iff_every_late_copy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
