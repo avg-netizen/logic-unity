@@ -9,7 +9,7 @@
 1. **The usual derivation is an object of Lean, not a code.** `UsualPa.PA` is an inductive predicate of Lean. The theorem is one statement for each derivation, and it is not a theorem of RCA₀ about codes of derivations of the usual system. For "RCA₀ derives: if the usual system derives ⊥, then PAT derives the empty sequent" one would need a predicate for the usual system on codes, and the same proof by induction inside the model. That is not done.
 2. In a nonstandard model only the codes `co φ` of real formulas are reached; other numbers of the model that satisfy `Fm` are not.
 3. The converse is not proved and not claimed.
-4. "Usual" rests on the reference: K1, K2, K8–K10, K13–K21 of Kleene with → and ⊥ as in mathlib. ∧, ∨, ∃ are not signs there. So formulas of PAT with these signs are reached only where the translation of → and the negation bring them in; that PAT treats them as usual is seen on ℕ in the clauses of `Tr` (section 4).
+4. "Usual" rests on the reference: K1, K2, K8–K10, K13–K21 of Kleene with → and ⊥ as in mathlib. E wrote the list from memory; nobody has compared it with the book. ∧, ∨, ∃ are not signs there. So formulas of PAT with these signs are reached only where the translation of → and the negation bring them in; that PAT treats them as usual is seen on ℕ in the clauses of `Tr` (section 4).
 5. The control (section 4) is on ℕ only, and uses truth of all formulas, so sets of numbers beyond the arithmetical ones. It says nothing about RCA₀.
 6. No second reader yet. No error found in the reference, in `GtzTrm` or in `GtzDrv`.
 
