@@ -3,12 +3,12 @@
 24 December 2026. For models and people who go on where our agents (Claude, Opus 5.6) have stopped or were stopped.
 
 **Missing, first**
-- Nothing here is new. Statements were compared with the Lean files, and every Lean name below was looked up (`scratch/Names.log`, `Names2.log`; the walls of step 5 in N:integrate-gemini-4).
+- Nothing here is new. Statements were compared with the Lean files, and every Lean name below was looked up (`scratch/Names.log`, `Names2.log`, `Names3.log`).
 - Many theorems named here have had no second reader. "By Gemini": statements checked by us, proofs only by Lean.
 - Steps 2, 4, 6 and 7 touch rows where a safeguard stopped our agents (blocked rows 32, 31, 24, 30). There the text is only copied from `BLOCKED-OPUS56.md` and the notes; plans of ours are not given.
 - What an answer "gives" is a theorem only where a Lean name stands; otherwise it is marked [hand].
 
-**Words.** Tape, rank, C (`coreBound`), H (`height εF`), chart, total F: `lanes/main/OPEN-TARGETS.md`, top. *Block*: a part of a tape with an ordinal e = ω^e, `Block B e`. "i names x": `denotesE epsStep i x`. `Names K`: one program takes a tape in K, halts on every valid one with a rank below H, and returns a name of the rank. Lean files: `lean/LogicUnity/CrossRepo/`. N:x is `lanes/main/agents-2026-12-23/x/NOTE.md`.
+**Words.** Some short names occur in several modules; meant is the one of the module named in the step (full names in the logs). Tape, rank, C (`coreBound`), H (`height εF`), chart, total F: `lanes/main/OPEN-TARGETS.md`, top. *Block*: a part of a tape with an ordinal e = ω^e, `Block B e`. "i names x": `denotesE epsStep i x`. `Open.Names K`, here `Names K`: one program takes a tape in K, halts on every valid one with a rank below H, and returns a name of the rank. Lean files: `lean/LogicUnity/CrossRepo/`. N:x is `lanes/main/agents-2026-12-23/x/NOTE.md`.
 
 Order: by what an answer would bring to the programme, as we see it.
 
@@ -39,7 +39,7 @@ Order: by what an answer would bring to the programme, as we see it.
 
 **Statement.** `Finds (fun _ => True) OrdC`: one program finds, for every valid tape of rank below H, a tape of class C with the same rank. First part: idle and squaring rows as operations of a class, with test and program.
 
-**Proved.** `mainQuestion_iff : MainQuestion ↔ NamesC ∧ Finds (fun _ => True) OrdC`. A class gets names from another one with `Finds.names`; the condition on an operation is `OpOk` (`RoadCrossRootNamesMore`). `OrdE`, the largest class with a test here (`ordE_test`), does not contain every tape (`outT_spec`). Laws for a row that changes nothing: `Idle.row`, `Idle.grp`, `Idle.lap`; for a row that squares: `Mult.row`, `Mult.grp`. With them 16 and 7 tapes outside `OrdE` have the rank of a tape in it (`StandIns.same_rank`, `same_rank_square`).
+**Proved.** `mainQuestion_iff : MainQuestion ↔ NamesC ∧ Finds (fun _ => True) OrdC`. A class gets names from another one with `Finds.names`; the condition on an operation is `OpOk` (`RoadCrossRootNamesMore`). `OrdE`, a class with a proved test (`ordE_test`), does not contain every valid tape (`outT_spec`). Laws for a row that changes nothing: `Idle.row`, `Idle.grp`, `Idle.lap`; for a row that squares: `Mult.row`, `Mult.grp`. With them 16 and 7 tapes outside `OrdE` have the rank of a tape in it (`StandIns.same_rank`, `same_rank_square`).
 
 **Computation only.** Of 336 linked tapes with 7 rows 42 are outside `OrdE`; 23 are the ones above, 19 are open. 18 of the 19 have a row (3,4,5,6,7)/2. Smallest: S(0,1,2,3,4,5)/3 (0,1,2,3,5,6)/3 (3,4,5,6,7)/2 (0,1,2,5,7,8)/3, S the stem, /k the stride.
 
@@ -97,7 +97,7 @@ Order: by what an answer would bring to the programme, as we see it.
 
 ## 8. Two smaller questions around `OrdE` (CROSS-ROOT, row 1)
 
-**(a) `NamesC → NextP`?** `NextP`: a computable g that turns a name of x ≥ ω into a name of the next epsilon number above x. Proved: `ordJ_iff : Names OrdJ ↔ NamesC ∧ NextP`; `next_known`, a program that is never wrong and answers if the last epsilon number up to x is below φ(ω,0) or at least C. A wrong candidate can be found by search; for a right one no search is known [hand]. Yes: `OrdJ` has names exactly if C has. No: `OrdJ` is harder than C. Start: `RoadCrossRootNamesOrdEJump`, N:jump-on-names.
+**(a) `NamesC → NextP`?** `NextP`: a computable g that turns a name of x ≥ ω into a name of the next epsilon number above x. Proved: `ordJ_iff : Names OrdJ ↔ NamesC ∧ NextP`; `next_known`, a program that is never wrong and answers if the last epsilon number up to x is below φ(ω,0) or at least C. A wrong candidate can be found by search; for a right one no search is known [hand]. Yes: `OrdJ` has names exactly if C has. No: C has names and `OrdJ` has none. Start: `RoadCrossRootNamesOrdEJump`, N:jump-on-names.
 
 **(b) `¬ OrdE (stem ++ insV)`?** Proved (`insT_spec`): the tape `stem ++ insU`, 24 rows, is in `Wide.OrdW`, is a limit tape, and its entry number 0 is `stem ++ insV`, valid and of rank below H. Computation only: a search with the steps of the test for `OrdE` ends with no (8 blocks, 489 words, `limit-entries/scratch/Cert.lean`). The draft `limit-entries/scratch/DraftOut.lean` is meant to prove it; four builds were stopped at our limit of 6 GB. **One build with more memory could decide it, or `one_step` split by blocks** (one block alone: about 6 s, 0.5 GB). This is left to others now. Yes: a call can lead out of `OrdE`, so induction along calls does not stay in the class. No: this example is none; nothing more.
 
