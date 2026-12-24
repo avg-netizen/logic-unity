@@ -39,7 +39,7 @@ sel_i(s) keeps the base letters equal to i and replaces the others by nil; sel_{
 process i x t eliminates the letter i: process i x nil = x; process i x (say p) = x^(say 0) if p = i, else x;say p; process i x (s;t) = process i (process i x s) t; process i x (s^a), a dead: process i x s; a live, with b = sel_i s, c = sel_{≠i} s: (x;c)^(b^a) if b is live, else x;c^a.
 read d [] = nil, read d (p::w) = process d (say p) (read (d+1) w).
 
-**Expressions and sums.** Expression: seed | ⟨n; p, q; c⟩ with a stage n, expressions p, q and a sum c. Sum: a finite list of terms (o,e), o = none or an expression (*atom*), e a notation. Weight: wt seed = 1, wt⟨n;p,q;c⟩ = 1 + wt p + wt q + wt c; a term counts 1 plus the weight of its atom. The head expression hd(c) of a sum is its first atom, or seed if there is none.
+**Expressions and sums.** Expression: seed | ⟨n; p, q; c⟩ with a stage n, expressions p, q and a sum c. Sum: a finite list of terms (o,e), o = none or an expression (*atom*), e a notation. Weight: wt seed = 1, wt⟨n;p,q;c⟩ = 1 + wt p + wt q + wt c; a term counts 1 plus the weight of its atom. The head expression hd(c) of a sum is the atom of its first term, or seed if c is empty or its first term has no atom.
 
 **Comparator** cmp, with values <, ≡, >. −r is the reversed value. Terms: none is below each atom; (none,e), (none,f) compare as e, f; (a,e), (b,f) compare as a, b, and if a ≡ b as e, f. Sums: lexicographic, [] least. Seed is below each move. For u = ⟨n;p,q;c⟩ and any x define the scans
 - s₃(u;x) = cmp(c, [(x,0)]);
