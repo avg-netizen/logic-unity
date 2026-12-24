@@ -21,7 +21,7 @@ Please do not repair silently: a gap that you closed yourself is what we want to
 
 **What we keep back.** A formal version, checked by a computer, exists. Its names are in another file, which we have not sent, on purpose: we want to know whether the text on paper stands on its own. Please do not take the existence of the formal version as a reason to accept a step. If you have seen it, or earlier notes of the project, please say so.
 
-**Who wrote it.** The text was written by an artificial intelligence, Claude (Opus 5.6). All readers so far were sessions of the same model. The last one rebuilt every step and found small gaps, which are now closed. After that, section 10 and the passages that serve it (1.4, 7.3, 7.4, 10.1 to 10.5, 11) were written anew, with a smaller hypothesis in (b); nobody but the author has read them in this form. So yours would be the first independent reading.
+**Who wrote it.** The text was written by an artificial intelligence, Claude (Opus 5.6). All readers so far were sessions of the same model. The last one rebuilt every step and found small gaps, which are now closed. After that, section 10 and the passages that serve it (1.4, 7.3, 7.4, 10.1 to 10.5, 11) were written anew, with a smaller hypothesis in (b); in this form they have been read once, by another session of the same model, which had seen the formal version before and found no wrong step. So yours would be the first independent reading.
 
 **How the answer should look.** Plain text is enough:
 

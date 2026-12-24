@@ -9,9 +9,9 @@ For comparison only. The modules `RoadWeakBase…` prove these statements in eve
 | Step | Lean | Module |
 |---|---|---|
 | 1.3 | `rec_size`, `rec_unique` | `FinRec` |
-| 1.4 | `Emb`, `emb_atom`, `emb_node` (there for trees over the older signature Σ); `Tgf`, `tgf_iff` for the trees over c, g, f, and `gfSent` for KT(c,g,f); (2): `gi_gi` | `FinTree`, `KcnSrc`, `KcnSen`, `WoKruskalMap` |
+| 1.4 | `Emb`, `emb_atom`, `emb_node` (there for trees over the older signature Σ); `Tgf`, `tgf_iff` for the trees over c, g, f, and `gfSent` for KT(c,g,f); (1): only the cases that are used, `gg_NU`, `gg_EE`, `QQ_EE`; (2): `gi_gi` | `FinTree`, `KcnSrc`, `KcnSen`, `WoKruskalMap` |
 | 2.1 to 2.3 | `ad_om`, `ins`, `mp`, `cN_def`, `cE_def`, `cC_def`, `s3_eq` | `FinNota`, `FinCmp`, `FinOrd` |
-| 2.4, 3 | `sadd`, `smul`, `lv`, `sl`, `sn`, `cf`, `proc`, `rd`, `sm`, `cp_def` | `FinScript`, `FinSource` |
+| 2.4, 3 | `sadd`, `smul`, `lv`, `sl`, `sn`, `cf`, `proc`, `rd`, `sm`, `cp_def` | `FinScript`, `FinSource`, `FinCover` |
 | 4 | `tid_mv`, `wjoin`, `wtg`, `pwW_om`, `digs_tm`, `rea_mv`, `can` | `FinCanon` |
 | 5.1 to 5.3 | `eact_rel`, `eact_up`, `eact_unr`, `eact_dn`, `Bl`, `dbl`, `Tb_zero`, `Tb_succ`, `Lb`, `RR_seed`, `RR_rai`, `RR_mov`, `wr_cons`, `prt` | `TapRow` |
 | 5.4 | `prs`, `DD_def`, `dst`, `Mv`, `mvO`, `mvI`, `St_nil`, `St_def`, `evt`, `wid`, `pak` | `TapParse` |
@@ -31,7 +31,7 @@ For comparison only. The modules `RoadWeakBase…` prove these statements in eve
 | 9.3 | `sadd_assoc`, `smul_smul` | `FinSum` |
 | 10.1 | ν, ε, g^a, τ, σ: `NU`, `EE`, `gi`, `QQ`, `QS`; `gg_NU`, `gg_EE`, `QQ_EE` | `WoKruskalMap` |
 | 10.2 | (1) `om_NU`, `NU_le`; (2) `EE_refl`; (3) has no counterpart, see below | `WoKruskalMap` |
-| 10.3 | `HP`, `HS`, `hp_cp`, for legal sources | `FinLin` |
+| 10.3 | `HP`, `HS`, `hp_cp`, for legal sources | `FinTidy`, `FinLin` |
 | 10.4 | the four statements: `Rf`; the step: `rf_step`; `rf_all`, `QQ_refl` | `WoKruskalMap` |
 | 10.5 | `Qs`, `Qs_refl`, for legal sources; the trees are over c, g, f: `tgf_QQ` | `WoKruskalMap` |
 | 11 | `no_descent_of_gf`, `nd_of_gf` | `WoKruskalSen` |
@@ -48,7 +48,7 @@ For comparison only. The modules `RoadWeakBase…` prove these statements in eve
 | Theorem | (a) `cod_lin`; (b) `gf_nd_prv`; both: `gf_cod_prv` | `FinLin`, `WoKruskalSen` |
 | 14.1 | `can_eq`, `cLt_iff`; the last sentence: `Qs_refl` | `FinLin`, `WoKruskalMap` |
 
-**Where text and Lean differ in section 10.** The text treats every source, so a sum may have terms without an atom; this is why 10.2 (3) is there, and why part (b) needs nothing from sections 12 and 13. In Lean the map is treated for legal sources, whose sums have an atom in every term (`HS`). The theorem is the same, since src U is always legal (`srcT_leg`). For terms without an atom the statements of 10.2 (3) and 10.4 are [hand], with a test by program (`../gf-everywhere/NOTE.md`).
+**Where text and Lean differ in section 10.** The text treats every source, so a sum may have terms without an atom; this is why 10.2 (3) is there, and why part (b) needs nothing from sections 12 and 13. In Lean the map is treated for legal sources, whose sums have an atom in every term (`HS`). The theorem is the same, since src U is always legal (`srcT_leg`). For terms without an atom the statements of 10.2 (3) and 10.4 are [hand], with tests by two programs (`../gf-everywhere/NOTE.md`, `../read-section-10/NOTE.md`).
 
 **The form with KT(Σ)**, in the text until 24 December, afternoon: `KT`, `sh_def`, `cover_mono` (`FinTree`, `FinCover`), `no_descent_cod` (`FinChain`), `kt_wo` (`FinLin`). KT(Σ) gives KT(c,g,f): `kt_gf_prv` (`GfSen`).
 

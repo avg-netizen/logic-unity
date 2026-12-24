@@ -338,7 +338,7 @@ This section maps each expression to a tree, so that an embedding of the trees d
  (C) σ_i(s) ⊴ τ_j(v) ⇒ s ≤ [(v,0)];
  (D) σ_i(s) ⊴ σ_j(t) ⇒ s ≤ t.
 
- *One induction for all four, on the object at the right side* (v or t), *for all u, s, i, j.* The seed is ≤ each expression, and [] is ≤ each sum; so in (A) let u be a move, and in (C), (D) let s = (o,e)::r. Then f occurs in the tree at the left side; in (B) g occurs in it. In all comparisons 8.5 is used without mention.
+ *One induction for all four, on the object at the right side* (v or t), *for all u, s, i, j.* In the form of 1.2 the formula for a number x is: for all u, s, i, j as in the lemma, (A) and (C) hold with v = x if x is an expression orderly at j, and (B) and (D) hold with t = x if x is a sum orderly at j. After the quantifiers this is a test (section 6). The hypothesis is used only for the parts p′, q′, c′ of v, and o′, r′ of t. The seed is ≤ each expression, and [] is ≤ each sum; so in (A) let u be a move, and in (C), (D) let s = (o,e)::r. Then f occurs in the tree at the left side; in (B) g occurs in it. In all comparisons 8.5 is used without mention.
 
  *v = seed.* τ_j(v) = g(c) contains no f; by 1.4 (1) there is nothing to show.
 
@@ -417,7 +417,7 @@ Of canon, print and the parser only this was used: they are p.r. functions.
 ## 14. Two facts that are not part of the theorem
 
 **14.1** For legal p: canon(p)⟨0⟩ ≡ p⟨0⟩, by 13.3 and 12.1. So for canonical codes U ≺ V ⇔ (src U)⟨0⟩ < (src V)⟨0⟩. And if τ₀((src U)⟨0⟩) ⊴ τ₀((src V)⟨0⟩), then not V ≺ U, by 10.5.
-**14.2** *One pair is enough for one break.* If i < j and t_i ⊴ t_j for the trees t_n = τ₀(canon(src U_n)⟨0⟩), then U_{n+1} ≺ U_n fails for some n with i ≤ n < j. This is the argument of section 11, without KT(c,g,f).
+**14.2** *One pair is enough for one break.* Let U_0, …, U_j be canonical codes. If i < j and t_i ⊴ t_j for the trees t_n = τ₀(canon(src U_n)⟨0⟩), then U_{n+1} ≺ U_n fails for some n with i ≤ n < j. This is the argument of section 11, without KT(c,g,f).
 
 ## 15. Where a reader should be most careful
 
@@ -427,7 +427,7 @@ Of canon, print and the parser only this was used: they are p.r. functions.
 3. **6.2 and 6.3:** the arguments of the parser are found during the run. Check that every one of them is ≤ P, and that every choice in the stream uses at least one row.
 4. **8.3:** transitivity is not available there. Check that every comparison used is an instance of the hypothesis, of 8.1, or of the definition of the scans.
 5. **8.5, case 3:** the strict forms are used for triples with a smaller sum.
-6. **10.4:** the four statements are proved together, by one induction on the right side. In (A) check that k ≤ n′: here it matters that the stages are counted from the stage around (with n symbols g instead of n∸i the statement is false [computation]). In (B), third component, "sorted" is used. In (D), second component, only terms without an atom can occur (10.2 (3)).
+6. **10.4:** the four statements are proved together, by one induction on the right side. In (A) check that k ≤ n′: here it matters that the stages are counted from the stage around (with n symbols g instead of n∸i the statement is false: take s = seed, e = ⟨1; s,s; []⟩, u = ⟨2; s,s; []⟩, v = ⟨1; s,e; []⟩, and X = f(g(c),g(c),c); then g(g(X)) ⊴ g(f(g(c),g(X),c)), but v < u). The assumption i ≤ j is needed too: for u = e, i = 1 and v = ⟨0; s,s; []⟩, j = 0 both trees are X, but v < u. In (B), third component, "sorted" is used. In (D), second component, only terms without an atom can occur (10.2 (3)).
 7. **12.6 (1), (2):** the letters i and j correspond only for the base letters that occur; f is fixed during the induction, but d and j change.
 8. **12.3** is for objects with one code each (1.1). With a coding in which different numbers stand for the same expression it is false.
 9. In 13.3 it is essential that tidy keeps "sorted"; that is where 12.1 is used.
@@ -449,7 +449,7 @@ The older text is `lanes/main/agents-2026-12-23/finite-proof-second/PROOF.md` (2
 8. s₃ is defined by its cases, and s₃(u;x) = cmp(c,[(x,0)]) is a remark; so the recursion of cmp visibly calls only parts.
 9. The monotone laws for a+b, a⊙f, x⊕y and x⊙f are gone; no step needs them now.
 10. Left out: the remark on Kruskal's theorem for branching ≤ 3 at the end of section 10 of the older text. It is not needed for the theorem. It rests on a cited source [source read in part, hand].
-11. **The hypothesis is smaller, and section 10 is new.** The older text, and this one until the afternoon of 24 December, assumed KT(Σ), Kruskal's theorem for four constants and four symbols b₀, …, b₃ with three places; it gave each source a tree over Σ and each such tree a value. Now each expression has a tree over c, g, f. KT(Σ) implies KT(c,g,f): read c as one of the constants, g(x) as b₁(x,c,c) and f as b₀; if two trees over c, g, f, read in this way, are embedded over Σ, they are embedded as they stand (induction on the right side). Whether KT(c,g,f) implies KT(Σ) is not said here. The idea of the map is from the project's lane `next-needs-3`, the present form from `wo-kruskal`. This form of section 10 has had no reader but its author.
+11. **The hypothesis is smaller, and section 10 is new.** The older text, and this one until the afternoon of 24 December, assumed KT(Σ), Kruskal's theorem for four constants and four symbols b₀, …, b₃ with three places; it gave each source a tree over Σ and each such tree a value. Now each expression has a tree over c, g, f. KT(Σ) implies KT(c,g,f): read c as one of the constants, g(x) as b₁(x,c,c) and f as b₀; if two trees over c, g, f, read in this way, are embedded over Σ, they are embedded as they stand (induction on the right side; c is embedded in every tree over c, g, f). Whether KT(c,g,f) implies KT(Σ) is not said here. The idea of the map is from the project's lane `next-needs-3`, the present form from `wo-kruskal`. This form of section 10 has been read once, by another session of the same model, which had seen the formal version before; it found no wrong step (`../read-section-10/NOTE.md`).
 
 ## 18. Instructions for an independent reader
 
