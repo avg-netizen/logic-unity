@@ -1,0 +1,4 @@
+bigrun: exit 0, peak 3556 MB
+leanchecker RoadCrossRootMainBenchMmsNo RoadCrossRootMainBenchMmsMap: exit 0
+bigrun: exit 0, peak 3690 MB
+leanchecker RoadCrossRootMainBenchMmsHul RoadCrossRootMainBenchMmsRep: exit 0
