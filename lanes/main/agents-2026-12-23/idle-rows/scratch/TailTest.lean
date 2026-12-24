@@ -903,7 +903,7 @@ theorem leafP_right (k : ℕ) (P : Pat) (b : Bool) (h : leafP Wide.blkAQ k P = s
   next c =>
   split at h
   next e =>
-    obtain ⟨a,h,rfl⟩ := Option.map_eq_some_iff.mp h
+    obtain ⟨a,e1,rfl⟩ := Option.map_eq_some_iff.mp h
     cases a with
     | some W => exact leafX_iff.mpr (.inr ⟨_,e,_,(yes_right (fun _ => Wide.blkA_iff) k).1 e1⟩)
     | none =>
