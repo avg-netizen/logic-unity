@@ -79,3 +79,31 @@ new:
 
 new:
 > `lanes/main/agents-2026-12-23/unique-reading/PROOF.md` [hand], `NOTE-tapes.md` there) [Lean, second reader of proof and statements `lanes/main/agents-2026-12-23/audit-unique/NOTE.md`]
+
+## The page `lanes/main/weak-base/EXPOSITION.md`
+
+One page with every result over RCA₀ up to this night (Mixed and Kruskal; closed sets; one named map), also those that came in while it was written: `clos-rest`, `min-finite`, `restriction-models`, `rows-cover`, `audit-combined-7`, `audit-combined-8`.
+
+- Every theorem named on it was checked in Lean: `scratch/PageA.lean`, `scratch/PageB.lean`, written from the page by `scratch/mkpage.py`: 31 and 48 names, exit 0, at most the three standard axioms. Two files, because `RoadWeakBaseClosName` and `RoadWeakBaseFinTree` both define `WeakBase.tl`, so the modules of the two groups cannot be imported together.
+- The wording of the statements was compared with the Lean statements for the main rows; for the parts of the long sentences it follows the heads of the modules and the notes of their second readers.
+- Two additions to the head of `RoadWeakBaseMain` stand in its section 7 (`sig4`, `nat_true`).
+- *(standard)* marks three facts from memory: IΣ⁰₂ gives BΣ⁰₂, ACA₀ gives both, RCA₀ does not prove that ω^ω is a well-order.
+- The page has no second reader.
+
+**ROADMAP.md**, old (once):
+> as a statement this says nothing new, only its proof does. In words: `lanes/main/mixed/EXPOSITION.md`, section 5.
+
+new:
+> as a statement this says nothing new, only its proof does. In words: `lanes/main/mixed/EXPOSITION.md`, section 5. All results over RCA₀ (Mixed, Kruskal, closed sets, one named map), with what each needs and who has read it: `lanes/main/weak-base/EXPOSITION.md`.
+
+**ROADMAP.md**, old (once):
+> Not in it: points of iterates. Order with moving maps: see the table above.
+
+new:
+> Not in it: points of iterates. In words: `lanes/main/weak-base/EXPOSITION.md`, section 3. Order with moving maps: see the table above.
+
+**lanes/main/mixed/EXPOSITION.md**, old (once):
+> Note: `unique-reading/NOTE-tapes.md`, proof: `unique-reading/PROOF.md` | Lean | no second reader yet |
+
+new:
+> Note: `unique-reading/NOTE-tapes.md`, proof: `unique-reading/PROOF.md` | Lean | proof and statements: `audit-unique`, no error found; a session of the same model |

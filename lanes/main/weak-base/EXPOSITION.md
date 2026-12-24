@@ -1,0 +1,137 @@
+# What the weak theory RCA₀ proves about tapes, trees and names
+
+For a mathematician who has heard of Kruskal's theorem and of Gödel's completeness theorem. State of 24 December 2026.
+
+A name in brackets is a theorem in Lean, in a module `lean/LogicUnity/CrossRepo/RoadWeakBase*.lean`. *(Hand)* marks an argument that Lean has not checked, *(source)* a quoted theorem, *(standard)* a textbook fact quoted from memory. A dagger † marks a theorem whose statement has had no second reader. All authors and all readers were sessions of one language model, Claude Opus 5.6; no outside reader has gone through any of this. The files `PageA.lean` (sections 1 and 2) and `PageB.lean` (sections 3 and 4) in `lanes/main/agents-2026-12-23/audit-unique/scratch/` print the statement and the axioms of every name on this page; they are two, because the modules of the two groups use some names twice and cannot be imported together.
+
+## 0. In short
+
+The project has a language of finite tables (*Mixed*), and calculi of finite sets of ordinals. Theorems about them are usually proved with ordinals. The question here is how little is needed.
+
+**Answer for Mixed.** Let KT(Σ) be Kruskal's theorem for one fixed finite list of symbols. The weak theory RCA₀ proves: if KT(Σ) holds, the canonical tapes are well-ordered. It proves without KT(Σ) that they are linearly ordered (section 2).
+
+**Answer for the calculus of closed sets.** The theorems that make it a calculus (representation, occurrence, least copies, comparison, agreement, recovery) are provable in RCA₀, for names. Some statements beside it need more, and it is known exactly how much (section 3).
+
+**Answer for the calculus with one named map.** Some of its theorems need more than RCA₀, and for these it is known exactly how much (section 4).
+
+No statement says how strong KT(Σ) is, and no derivation is written down (sections 5 and 6).
+
+## 1. What the words mean
+
+**RCA₀** is the usual weak base theory of *reverse mathematics*. It speaks about natural numbers and sets of natural numbers. Its axioms are the elementary rules for 0, 1, +, · and <; induction for statements "there is a number x with θ", where θ has bounded quantifiers only; and the existence of those sets that can be defined both by a statement "there is x with …" and by one "for all x …". Roughly: sets given by a program, relative to given sets, and simple induction. In Lean this is a list of sentences, `RCA`.
+
+**Stronger principles.** Each is taken over RCA₀:
+
+- **BΣ⁰₂**: if for each x < a there is a y with φ(x, y), then one bound serves for all these y; φ is of the form "for all z, …".
+- **IΣ⁰₂**: induction for statements "there is y such that for all z …". It implies BΣ⁰₂ *(standard)*.
+- **ACA₀**: every set defined by quantifiers over numbers exists. It implies both *(standard)*.
+
+"Equivalent to ACA₀" means: RCA₀ proves that the statement and the principle imply each other. So whatever proves the statement over RCA₀ also proves ACA₀; the same for the other two.
+
+**Models.** A model of RCA₀ is a world of "numbers" and "sets of numbers" in which these axioms hold. The usual numbers with all sets are one model. In others there are, after 0, 1, 2, …, further "nonstandard" numbers, larger than all of these, and few sets. There are tapes of nonstandard length there, and "the program stops" or "by induction" is worth only what the axioms give. *In every model of RCA₀* means: in all these worlds, with all notions read inside the world. "Sequence" then means a sequence that is a set of the world, and "well-order" means a linear order in which no such sequence descends.
+
+**From models to derivations.** By the completeness theorem a sentence that is true in every model of RCA₀ has a derivation from the axioms. This theorem is proved in Lean for the language of RCA₀ and a calculus of twelve rules [`Syn.prv_iff`], and the models of the list `RCA` are the models of RCA₀ in the sense above [`Syn.rca_iff`]. So a proof has three steps: prove the statement in an arbitrary model; write it as one sentence of the language, with a proof that in each model the sentence says what it should; apply the theorem. Below, *derivable* always means: Lean proves that such a derivation exists. **No derivation is written down**, and the proof that one exists uses much more than RCA₀.
+
+## 2. Mixed and Kruskal's theorem
+
+**The objects.** A *source* is a term of the language Mixed; it has a value, a finite expression, and values are compared by a program. *Printing* a source gives a *tape*, a finite table of numbers: the source is first brought into a canonical form, then written out. A *parser* reads tapes. A *canonical tape* is one that the parser recognizes and that is printed again unchanged. The canonical tapes are ordered by the values of their sources. (What Mixed is for: `lanes/main/mixed/EXPOSITION.md`. Everything here is for its simplest base, ε.)
+
+**KT(Σ).** Terms are built from four constants and four symbols with three arguments each. A term embeds in t if it embeds in an argument of t, or if both begin with the same symbol and the arguments embed one by one; a constant embeds in itself. KT(Σ) says: each infinite sequence of terms has i < j such that the term number i embeds in the term number j. This is a case of Kruskal's theorem, so it is true.
+
+**KT_ℓ(3)** is a general form: if in a quasi-order Q each sequence has i < j with qᵢ ≤ qⱼ (Q is a *wqo*), the same holds for finite ordered trees with labels in Q and at most three children at each node *(statement and definitions from G. Buriola and A. Weiermann, arXiv 2511.11196v2, Theorem 1.1 and Definitions 1.1 to 1.6)*.
+
+| In words | Lean, in every model | As one sentence, derivable in RCA₀ | Read by |
+|---|---|---|---|
+| The canonical tapes are linearly ordered; no hypothesis | `cod_lin` | yes, `Uni.lin_prv` | `audit-finite-2`, `audit-final` |
+| **KT(Σ) implies that the canonical tapes are a well-order** | `kt_wo` | yes, `Uni.kt_cod_prv` | `audit-finite-2`, `audit-final` |
+| The two above in one theorem, with the meaning of the sentences written out | | `Uni.rca_main` | `kruskal-sentence` |
+| KT(Σ) implies that no sequence of sources descends in value | `no_descent_src` | yes, `Uni.kt_src_prv` | `audit-method` |
+| KT(Σ) implies: in each sequence of recognized tapes a later one covers an earlier one (its term embeds) | `cov_good` | yes, `Uni.kt_cov_prv` | sentence: `audit-final`; definitions: `kruskal-link` |
+| If each sequence of canonical tapes has such a pair, no sequence of them descends; no KT(Σ) | `no_descent_of_good`† | not written as a sentence | nobody |
+| KT_ℓ(3) implies KT(Σ), and so the well-order | `Kru.kt_of_ktl`, `Kru.wo_of_ktl` | yes, `Uni.ktl_main` | `audit-kruskal`; the sentences: `audit-combined-7` |
+| KT(Σ) implies KT_ℓ(3) for one label | `Kru.one_of_kt` | yes, `Uni.kt_one_prv` | `audit-kruskal`; the sentence: `audit-combined-7` |
+| Two sources with the same printed rows have the same value | `Urd.unique_reading` | not written as a sentence | `audit-unique` |
+| Each printed tape is canonical, and there are no other canonical tapes | `Urd.cod_print`, `Urd.cod_iff` | not written as a sentence | `audit-unique` |
+| Whether one recognized tape covers another depends only on their rows | `Rco.cov_tre`† | not written as a sentence | nobody |
+
+All of these need only RCA₀. The last three are not used for the others.
+
+**Controls.** That a sentence is derivable is of interest only if it says the right thing. In the usual numbers KT(Σ), the terms, the embedding, the canonical tapes and their order are the ones of the library, which was built before and without RCA₀ [`Std.kt_std`, `Std.nat_main`]. Neighbouring sentences are refuted by RCA₀: "no sequence of sources ascends" [`Uni.revSent_not`], "no sequence of canonical tapes F has F(n+1) ≤ F(n) for all n" [`Uni.eqSent_not`], and KT_ℓ(3) without the hypothesis that Q is a wqo [`Uni.allSent_not`].
+
+**On paper.** The same argument is written out as an ordinary proof over RCA₀ *(hand)*: a short text for an outside reader in `lanes/main/agents-2026-12-23/finite-paper/PROOF.md`, not read by an outside reader yet; the fact on reading in `unique-reading/PROOF.md`.
+
+## 3. Closed sets of points of one measure
+
+**The objects.** Iterating one normal measure along a linear order X gives points, and sums of points. Each has a *name*: a finite sum of terms x·ω^β and ω^β, with x in X and β < ω^ω. Only the names occur here; no measure does. N(X) is the set of the names with its order. A finite set of names is *closed* if it contains, with each name, certain parts of it. A *pattern* is a finite table of facts about places; its *copies* over X are tuples of names for which the facts are right. (Definitions and purpose: `lanes/main/stage-3/EXPOSITION.md`, section 2.)
+
+**The calculus itself needs only RCA₀.** Four sentences are derivable; `Mif.every_prv`† is all four in one.
+
+*The level, seven parts* [`Syn.level_prv`; read by `audit-sentences`, the notions by `audit-models`]. For names over linear orders:
+
+- each finite set of names lies in a copy of a pattern [`rep_names`, `hull`];
+- a tuple is a copy of at most one pattern [`uniq_names`];
+- a pattern has a copy over X if and only if X has an increasing tuple as long as the number of its seeds [`occ_names`];
+- over a well-order each pattern with a copy has a least one [`leaD_ex`];
+- one set compares the points of all least copies, for all orders at once [`cmp_names`];
+- two orders agree on these comparisons [`agree_names`];
+- a function between names keeps the copies of all patterns if and only if it comes from an increasing function of the orders [`rec_names`].
+
+*The longer sentence* [`Syn.full_prv`; read by `audit-sentences-2`] has these seven parts and eight more, among them: a tuple of names is closed if and only if it is a copy of a pattern (the representation theorem); every pattern with a copy has a least copy over X exactly if X is good, that is, if X has an increasing tuple of m elements, it has a least one [`good_iff_least`]; the patterns that occur form a set.
+
+*The rest* [`Clr.rest_prv`; read by `audit-combined-8`]: a closed pattern has a least copy among those with given seeds [`Clr.seed_least`]; for a pattern that need not come from a closed set, below each copy over a well-order there is a minimal one [`Clr.min_ex`]; and N(X) is described by recursion on X: N(∅) is ω^(ω^ω), a new greatest element of X multiplies by N(∅), and if X is not empty and has no greatest element, N(X) is the union of its initial parts [`Clr.ord_zero`, `Clr.ord_succ`, `Clr.ord_lim`]. That these clauses fix the order type is proved for ordinals, not in the models.
+
+*Finiteness* [`Mif.finX_prv`†]: over a well-order each pattern, closed or not, has only finitely many minimal copies, at most b(n) for n places [`Mif.min_list`†].
+
+**Some statements beside the calculus need more.** Each row is an equivalence, proved in every model and derivable in RCA₀ as one sentence [read by `audit-models` and `audit-sentences`, the last row by `audit-combined-8`]. ACA₀ and BΣ⁰₂ stand there as one sentence each, not as a list of axioms; over RCA₀ this is the same [`Syn.wo_prv_aca`, `Syn.bs2_coll`].
+
+| Statement | Equivalent to | In every model | Derivable |
+|---|---|---|---|
+| For every well-order X, N(X) is a well-order | ACA₀ | `wo_iff` | `Syn.wo_prv` |
+| Over every well-order one function gives the least copies of all closed patterns | ACA₀ | `ca_iff_clos`, `More.ca_iff_closD` | `Syn.clos_prv` |
+| Over every well-order each nonempty set of copies of a pattern has a minimal element, for closed patterns | BΣ⁰₂ | `min_iff` | `Syn.min_prv` |
+| The same for all patterns | ACA₀ | `Clr.any_iff` | `Clr.any_prv` |
+
+So this calculus is weak: it says something about notations, not about measures.
+
+## 4. The level with one named map
+
+**The objects.** The names are now finite sums of powers ω^e, e from a linear order X; the world is ω^X. There is one map S on the names, S(ξ) = ω·ξ, or S(ξ) = β + ξ for a name β. A finite set is *closed* if it contains 0, the stops between its points, and with a value S(x) also x; copies must respect order, 0, the sizes of steps, and S. The maps are given by arithmetic on names. That this agrees with the definition by moving maps is proved for the usual numbers only [`Std.closedB_true`, `Std.copB_true`].
+
+| Statement | Needs | In every model | Derivable | Read by |
+|---|---|---|---|---|
+| For β + ξ, over every linear order: each finite list of names lies in a least closed set | RCA₀ | `least_sup` | yes, `Syn.supB_prv` | `audit-combined-7` |
+| For every infinite well-order X the map ω·ξ exists on the names | equivalent to ACA₀ | `ca_iff_mul` | yes, `Syn.mul_prv` | `sentences-2`, `audit-sentences-2` |
+| For β + ξ, all β and all well-orders: each closed tuple has a least copy | equivalent to BΣ⁰₂ | `lea_iff` | yes, `Syn.lea_prv` | the same |
+| For each well-order and each β one set compares the points of all least copies of closed tuples | equivalent to IΣ⁰₂ | `cmp_iff` | yes, `Syn.cmp_prv` | the same |
+| For each well-order and each β one set decides which patterns, given as abstract tables, occur | equivalent to IΣ⁰₂ | `occ_iff` | yes, `Syn.occB_prv` | `audit-combined-7` |
+| The comparison above for patterns given as abstract tables | equivalent to IΣ⁰₂ | `cmpP_iff` | yes, `Syn.cmpP_prv` | `audit-combined-7` |
+
+The reason for BΣ⁰₂ and IΣ⁰₂ is that β may have a nonstandard number of terms. For β with a fixed number of terms RCA₀ is enough, and ω·ξ adds nothing if the worlds are given so that the map exists on the names *(both hand, `named-strength`)*.
+
+**The restriction theorem** reduces other patterns to closed sets. It says that each property of m points which depends only on a closed set around them has finitely many minimal tuples, given by one finite list for all worlds; in a model, a property is a *set* of types of tuples. For each ordinary number m ≥ 1 it is equivalent to "ω^ω is a well-order", without a named map and for ω·ξ over orders ω + Y [`Res.res_iff`†, `Res.resM_iff`†; as sentences, one for each m, `Syn.res_prv`†, `Syn.resM_prv`†]. This is more than RCA₀ proves *(standard)*. For all m at once, and for β + ξ, there are only bounds *(hand, `named-strength`)*.
+
+## 5. How far "derivable" goes
+
+- A derivation exists; nobody has seen one, and there is no bound for its length. The proof of existence is a proof in Lean with classical logic and choice (axioms propext, Classical.choice, Quot.sound; no large cardinal).
+- That a sentence says the right thing is a theorem about each model, but its right side uses definitions, and these a reader has to read. For `Uni.rca_main` the list is in `lanes/main/agents-2026-12-23/audit-final/NOTE.md`, section 4: 241 declarations, 545 lines. The comparison with the usual numbers does not replace this reading: two definitions can agree on all usual numbers and differ at a nonstandard one.
+- The sentences are written in a readable language with pairs and lists, and translated by a function that is proved correct in every model. KT(Σ) has 252 atomic formulas, connectives and quantifiers before the translation and 4057 after it, KT_ℓ(3) 322 and 9362; the first sentence of section 3 has more than eight million symbols after it, terms included *(computation)*.
+
+## 6. What is not claimed
+
+- **The strength of KT(Σ)** is not known here. It is only a hypothesis that is enough.
+- **The strength of KT_ℓ(3)** is quoted, not checked: over RCA₀ it is equivalent to "if X is a well-order, so is ϑ(Ω³·X)" *(source: Theorem 3.1 of the paper named above)*.
+- **No reverse direction** in section 2: it is not shown that the well-order of the canonical tapes implies KT(Σ), nor that KT(Σ) implies KT_ℓ(3).
+- **No independence** and no consistency strength: it is not claimed that RCA₀ does not prove the well-order of the canonical tapes, or that KT(Σ) is needed for it.
+- **Moving maps:** for the calculi whose patterns speak about maps that move points, nothing is proved over RCA₀, except for the arithmetical form of the one named map in section 4.
+- **Nothing about measures, embeddings or large cardinals** follows. The objects are finite tables and names.
+
+## 7. Where to start
+
+1. *To see what is proved for Mixed:* `RoadWeakBaseMain.lean`, about 90 lines, `rca_main` and `nat_main`. Two additions to its head: the number `sig4` in the statement is 4 = 1+1+1+1, so `Tr sig4 sig4` means the terms of Σ; and `nat_true` compares two of the three sentences with the library (KT(Σ) and the well-order), while for the linear order it says only that the sentence is true.
+2. *To see one sentence:* `ktX` in `RoadWeakBaseLinKt.lean`, a formula of a few lines. Then `ktlX` in `RoadWeakBaseKrsSent.lean`.
+3. *The base:* `RoadWeakBaseModel.lean` (models), `RoadWeakBaseSynDef.lean` (formulas, axioms), `RoadWeakBaseDrvDef.lean` (the calculus).
+4. *The argument for Mixed in ordinary mathematics:* `finite-paper/PROOF.md`; its section 18 has instructions for an independent reader. Such a reading is what is missing most.
+5. *Closed sets:* `RoadWeakBaseSynLevel.lean`, `RoadWeakBaseSenClo.lean`, `RoadWeakBaseClrSen.lean`, `RoadWeakBaseMifSen.lean`; notes `clos-models-2`, `formal-sentence`, `completeness`, `clos-rest`, `min-finite`.
+6. *One named map:* `RoadWeakBaseSenNam.lean`, `RoadWeakBaseOccSen.lean`; notes `named-strength`, `named-models`, `sentences-2`, `nam-occurrence`, `restriction-models`.
+
+A note named `x` is the folder `lanes/main/agents-2026-12-23/x`.

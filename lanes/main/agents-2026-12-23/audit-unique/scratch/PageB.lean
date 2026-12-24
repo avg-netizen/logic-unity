@@ -1,0 +1,108 @@
+import LogicUnity.CrossRepo.RoadWeakBaseOccCmp
+import LogicUnity.CrossRepo.RoadWeakBaseOccSen
+import LogicUnity.CrossRepo.RoadWeakBaseSenClo
+import LogicUnity.CrossRepo.RoadWeakBaseSenNam
+import LogicUnity.CrossRepo.RoadWeakBaseNamStd
+import LogicUnity.CrossRepo.RoadWeakBaseResSen
+import LogicUnity.CrossRepo.RoadWeakBaseResMulSen
+import LogicUnity.CrossRepo.RoadWeakBaseClrSen
+import LogicUnity.CrossRepo.RoadWeakBaseMifSen
+import LogicUnity.CrossRepo.RoadWeakBaseDrvRca
+/-! written by `mkpage.py`: the names on the page `lanes/main/weak-base/EXPOSITION.md` -/
+open LogicUnity.CrossRepo
+#check @WeakBase.Mif.every_prv
+#print axioms WeakBase.Mif.every_prv
+#check @WeakBase.Syn.level_prv
+#print axioms WeakBase.Syn.level_prv
+#check @WeakBase.rep_names
+#print axioms WeakBase.rep_names
+#check @WeakBase.uniq_names
+#print axioms WeakBase.uniq_names
+#check @WeakBase.occ_names
+#print axioms WeakBase.occ_names
+#check @WeakBase.leaD_ex
+#print axioms WeakBase.leaD_ex
+#check @WeakBase.cmp_names
+#print axioms WeakBase.cmp_names
+#check @WeakBase.agree_names
+#print axioms WeakBase.agree_names
+#check @WeakBase.rec_names
+#print axioms WeakBase.rec_names
+#check @WeakBase.Syn.full_prv
+#print axioms WeakBase.Syn.full_prv
+#check @WeakBase.good_iff_least
+#print axioms WeakBase.good_iff_least
+#check @WeakBase.Clr.rest_prv
+#print axioms WeakBase.Clr.rest_prv
+#check @WeakBase.Clr.seed_least
+#print axioms WeakBase.Clr.seed_least
+#check @WeakBase.Clr.min_ex
+#print axioms WeakBase.Clr.min_ex
+#check @WeakBase.Clr.ord_zero
+#print axioms WeakBase.Clr.ord_zero
+#check @WeakBase.Clr.ord_succ
+#print axioms WeakBase.Clr.ord_succ
+#check @WeakBase.Clr.ord_lim
+#print axioms WeakBase.Clr.ord_lim
+#check @WeakBase.Mif.finX_prv
+#print axioms WeakBase.Mif.finX_prv
+#check @WeakBase.Mif.min_list
+#print axioms WeakBase.Mif.min_list
+#check @WeakBase.Syn.wo_prv_aca
+#print axioms WeakBase.Syn.wo_prv_aca
+#check @WeakBase.Syn.bs2_coll
+#print axioms WeakBase.Syn.bs2_coll
+#check @WeakBase.wo_iff
+#print axioms WeakBase.wo_iff
+#check @WeakBase.Syn.wo_prv
+#print axioms WeakBase.Syn.wo_prv
+#check @WeakBase.ca_iff_clos
+#print axioms WeakBase.ca_iff_clos
+#check @WeakBase.More.ca_iff_closD
+#print axioms WeakBase.More.ca_iff_closD
+#check @WeakBase.Syn.clos_prv
+#print axioms WeakBase.Syn.clos_prv
+#check @WeakBase.min_iff
+#print axioms WeakBase.min_iff
+#check @WeakBase.Syn.min_prv
+#print axioms WeakBase.Syn.min_prv
+#check @WeakBase.Clr.any_iff
+#print axioms WeakBase.Clr.any_iff
+#check @WeakBase.Clr.any_prv
+#print axioms WeakBase.Clr.any_prv
+#check @WeakBase.Std.closedB_true
+#print axioms WeakBase.Std.closedB_true
+#check @WeakBase.Std.copB_true
+#print axioms WeakBase.Std.copB_true
+#check @WeakBase.least_sup
+#print axioms WeakBase.least_sup
+#check @WeakBase.Syn.supB_prv
+#print axioms WeakBase.Syn.supB_prv
+#check @WeakBase.ca_iff_mul
+#print axioms WeakBase.ca_iff_mul
+#check @WeakBase.Syn.mul_prv
+#print axioms WeakBase.Syn.mul_prv
+#check @WeakBase.lea_iff
+#print axioms WeakBase.lea_iff
+#check @WeakBase.Syn.lea_prv
+#print axioms WeakBase.Syn.lea_prv
+#check @WeakBase.cmp_iff
+#print axioms WeakBase.cmp_iff
+#check @WeakBase.Syn.cmp_prv
+#print axioms WeakBase.Syn.cmp_prv
+#check @WeakBase.occ_iff
+#print axioms WeakBase.occ_iff
+#check @WeakBase.Syn.occB_prv
+#print axioms WeakBase.Syn.occB_prv
+#check @WeakBase.cmpP_iff
+#print axioms WeakBase.cmpP_iff
+#check @WeakBase.Syn.cmpP_prv
+#print axioms WeakBase.Syn.cmpP_prv
+#check @WeakBase.Res.res_iff
+#print axioms WeakBase.Res.res_iff
+#check @WeakBase.Res.resM_iff
+#print axioms WeakBase.Res.resM_iff
+#check @WeakBase.Syn.res_prv
+#print axioms WeakBase.Syn.res_prv
+#check @WeakBase.Syn.resM_prv
+#print axioms WeakBase.Syn.resM_prv
