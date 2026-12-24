@@ -29,7 +29,7 @@ For (a, b) = (6, 11) and (7, 10) all facts are the same. A copy below both would
 
 What is left is the second-best: **finitely many minimal copies, one list for all worlds** (`clF_min`), and they are parts of least copies of `mrb`.
 
-Search [computation]: among random sets ω·k, facts about movers only, the only failure found has 9 points: k = 0, 3, 5, 11, 16, 24, 26, 28, 30 and 0, 4, 5, 11, 16, 23, 25, 27, 29. In the samples with 6 to 8, 10 and 12 points there was none (300 to 12,400 random sets for each size). For all comparisons of distances the samples showed no failure along ω^2 (up to 12 points); whether there is one there is open. The search is `scratch/ilp.py`, the set above `scratch/blocks.py`.
+Search [computation]: among random sets ω·k, facts about movers only, the only failure found has 9 points: k = 0, 3, 5, 11, 16, 24, 26, 28, 30 and 0, 4, 5, 11, 16, 23, 25, 27, 29. In the samples with 6 to 8, 10 and 12 points there was none (800 to 12,400 random sets for each size). For all comparisons of distances the samples showed no failure along ω^2 (up to 12 points); whether there is one there is open. The search is `scratch/ilp.py`, the set above `scratch/blocks.py`.
 
 ## 3. Is there more than weak orders? (question 2)
 
