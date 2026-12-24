@@ -91,7 +91,7 @@ Grades: [Lean] is in a library module, [computation] was run, [hand] is argued h
 4. **The decision procedure for `Ax` in Lean goes through `CP`** (`ax_primrec`). That the list can be checked directly is clear, because all quantifiers run over the places [hand]; no such program was written or run.
 5. **Occurrence has little content.** After the list only a count is left, and along an infinite well-order nothing. This is a theorem about how simple the structure is, and no sign of strength.
 6. Whether the conditions are independent of each other was not examined. Some may follow from others.
-7. Only `Cl`. For `Ca` the last cut need not lie in the set (in {0, 1, 2, ω, ω+2} the last cut of ω+2 is ω+1 and 1, and ω+1 is missing), so conditions 2, 6, 10 and 11 fail as they stand. It does not come for free.
+7. Only `Cl`. For `Ca` the last cut need not lie in the set (in {0, 1, 2, ω, ω+2} the last cut of ω+2 is ω+1 and 1, and ω+1 is missing), so conditions 2 and 11 fail as they stand [hand]. It does not come for free.
 8. 0 and 1 are demanded. No functions F, no moving maps, no strength, no use in a proof.
 
 ## D. The proof
@@ -115,13 +115,13 @@ Grades: [Lean] is in a library module, [computation] was run, [hand] is argued h
 - In `wkl` occurrence is a real question, and it is decided by a criterion on the pattern (`wkl_occurs`). But the criterion is the list itself plus the same count. The additional patterns have no copy anywhere, for example the one in which every fact is called true (`wkl_not`). They add no copies and spoil "every pattern is a closed set".
 - `wkl` is useful as a check: it shows that the test does not depend on putting occurrence into the class. `mid_passes` says this for every primitive recursive class between the two.
 
-**4. Is a finite list possible?** Yes. `Axs` is a finite list of first-order conditions on the finite ordered structure, with z and o definable. The recursion in the order, the sums and the products needs no axiom scheme, because each condition leads back to the next smaller part inside the structure. Marks far apart are no obstacle: the relations only tell whether two marks are consecutive, so a gap can always be realized by leaving out one mark. The list contains "for all there is" conditions (2, 5, 11). A list of purely universal conditions is impossible for closed sets, because a part of a closed set need not be closed [hand; compare `clos_not_omit`].
+**4. Is a finite list possible?** Yes. `Axs` is a finite list of first-order conditions on the finite ordered structure, with z and o definable. The recursion in the order, the sums and the products needs no axiom scheme, because each condition leads back to the next smaller part inside the structure. Marks far apart are no obstacle: the relations only tell whether two marks are consecutive, so a gap can always be realized by leaving out one mark. The list contains "for all there is" conditions (2, 5, 11). A list of purely universal conditions is impossible for closed sets, because a part of a closed set need not be closed, even if it keeps 0 and 1: {0, 1, ω, ω+1} is closed, {0, 1, ω+1} is not [hand; compare `clos_not_omit`].
 
 **5. For decision 7.** Proposed sentence: "The class is now independently specified: `Ax` is a finite list of first-order conditions on a finite structure, its definition mentions no ordinal, no name and no copy, and `ax_rep` proves that it describes exactly the finite closed sets." The first part was checked: the definition `Ax` uses, of this project, only `Dat`, `Cd`, `Tr`, `Fs`, `Fmt`, `fsD`, `Axs` (`scratch/Ax.log`) [computation].
 
 What a sceptical reader would still object:
 - The list was read off the normal form (weak point 1). An axiomatization that somebody finds natural without knowing the points would be more convincing.
-- Four of the eight relations are there to make it work (weak point 2).
+- Five of the eight relations ("closed", "= 1", "indecomposable", "mark", "consecutive") are predicates read off the points; they are not defined from order, sum and product (weak point 2).
 - The theorem shows that the calculus is simple. In a calculus with strength the corresponding question, which finite structures occur, is the hard part; here a first-order list answers it.
 - Everything is for order, sums and marks. Nothing follows for moving maps.
 
