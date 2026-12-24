@@ -60,7 +60,7 @@ Each old passage occurs once in its file (`grep -oF`). Reader: N:check-witness-f
 
 **ROADMAP-DETAILS.md, WITNESSES, "Open".** "Not audited" is out of date: the authors' joint audit covers A-R2442 to 2457 (`CheckWitnessRound.log`, 49 modules), A-R2440 and 2441 have their own (`CheckDyadic.log`).
 Old: ``(A-R2423–2439; A-R2440–2457 committed in `4424105`, not audited; `lanes/main/full-i1-2026-12-20/WITNESSES.md`) proves it for one family of steps and for part of a second, and gives an equivalent comparison for the rest of the second; no counterexample.``
-New: ``(A-R2423–2457, commit `4424105`, audited by its authors; `lanes/main/full-i1-2026-12-20/WITNESSES.md`) proves it for one family of steps and for part of a second, the raised family with parameters q, d, n: for n < 4d, and for n < 8d unless one triple exists. For the rest of the second it gives an equivalent comparison (`all_layouts`; statements read by N:check-witness-forward). One failure there would refute (F), a proof would settle that family only. The Gemini modules of 23 December reword and narrow this comparison and settle no further case. No counterexample.``
+New: ``(A-R2423–2439; A-R2440–2457 committed in `4424105`; audited by their authors; `lanes/main/full-i1-2026-12-20/WITNESSES.md`) proves it for one family of steps and for part of a second, the raised family with parameters q, d, n: for n < 4d, and for n < 8d unless one triple exists. For the rest of the second it gives an equivalent comparison (`all_layouts`; statements read by N:check-witness-forward). One failure there would refute (F), a proof would settle that family only. The Gemini modules of 23 December reword and narrow this comparison and settle no further case. No counterexample.``
 
 **BLOCKED-OPUS56.md, row 8.**
 Old: `Gemini: partial results; no claim seen that settles (F)`
@@ -82,4 +82,4 @@ For the clean-up: the header of `GeminiWitnessForwardSplitBound.lean` should say
 
 ## 6. Checks
 
-`scratch/ReadForward.lean`: exit 0, axioms propext, Classical.choice, Quot.sound; it also prints all constants of `…SplitBound`. `leanchecker` on the three modules: exit 0 (`scratch/kernel.log`). Proofs were left to Lean, except those of `…Window` §§1, 3, 4 and the section on lifts in `…FirstFork`, which I read. No library file, no repair, no attempt on the open comparison. No safeguard notice.
+`scratch/ReadForward.lean`: exit 0, axioms propext, Classical.choice, Quot.sound; it also prints all constants of `…SplitBound`. `leanchecker` on the three modules: exit 0 (`scratch/kernel.log`). Proofs were left to Lean, except those I read: in `…Window` `contest_iff_maxGood` and most of §§3 and 4, in `…FirstFork` the two last sections (the obstruction, and the first fork at the top of a window). No library file, no repair, no attempt on the open comparison. No safeguard notice.
