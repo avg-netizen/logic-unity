@@ -11,6 +11,12 @@ import LogicUnity.CrossRepo.RoadWeakBaseHndSen
 import LogicUnity.CrossRepo.RoadWeakBaseHndNam
 import LogicUnity.CrossRepo.RoadWeakBaseHndPla
 import LogicUnity.CrossRepo.RoadWeakBaseHndAca
+import LogicUnity.CrossRepo.RoadWeakBaseOmcSen
+import LogicUnity.CrossRepo.RoadWeakBaseOmcRec
+import LogicUnity.CrossRepo.RoadWeakBaseOmcMin
+import LogicUnity.CrossRepo.RoadWeakBaseOmcBel
+import LogicUnity.CrossRepo.RoadWeakBaseRebLow
+import LogicUnity.CrossRepo.RoadWeakBaseRebSen
 /-! written by `mkpage.py`: the names on the page `lanes/main/weak-base/EXPOSITION.md` -/
 open LogicUnity.CrossRepo
 #check @WeakBase.Mif.every_prv
@@ -113,12 +119,38 @@ open LogicUnity.CrossRepo
 #print axioms WeakBase.Hnd.pw_iff
 #check @WeakBase.Hnd.pw_prv
 #print axioms WeakBase.Hnd.pw_prv
+#check @WeakBase.Omc.sup_ex
+#print axioms WeakBase.Omc.sup_ex
+#check @WeakBase.Omc.supM_prv
+#print axioms WeakBase.Omc.supM_prv
+#check @WeakBase.Omc.all_mul
+#print axioms WeakBase.Omc.all_mul
+#check @WeakBase.Omc.leaM_prv
+#print axioms WeakBase.Omc.leaM_prv
+#check @WeakBase.Omc.cmpPM_prv
+#print axioms WeakBase.Omc.cmpPM_prv
+#check @WeakBase.Omc.occM_prv
+#print axioms WeakBase.Omc.occM_prv
+#check @WeakBase.Omc.minM_iff
+#print axioms WeakBase.Omc.minM_iff
+#check @WeakBase.Omc.minM_prv
+#print axioms WeakBase.Omc.minM_prv
+#check @WeakBase.Omc.rec_mul
+#print axioms WeakBase.Omc.rec_mul
+#check @WeakBase.Omc.rec_add
+#print axioms WeakBase.Omc.rec_add
+#check @WeakBase.Omc.recM_prv
+#print axioms WeakBase.Omc.recM_prv
+#check @WeakBase.Omc.recB_prv
+#print axioms WeakBase.Omc.recB_prv
 #check @WeakBase.Hnd.all_fix
 #print axioms WeakBase.Hnd.all_fix
 #check @WeakBase.Hnd.min0_iff
 #print axioms WeakBase.Hnd.min0_iff
 #check @WeakBase.Hnd.minB_fix
 #print axioms WeakBase.Hnd.minB_fix
+#check @WeakBase.Omc.cmp_all
+#print axioms WeakBase.Omc.cmp_all
 #check @WeakBase.Res.res_iff
 #print axioms WeakBase.Res.res_iff
 #check @WeakBase.Res.resM_iff
@@ -135,3 +167,7 @@ open LogicUnity.CrossRepo
 #print axioms WeakBase.Syn.rea_prv
 #check @WeakBase.Syn.reaM_prv
 #print axioms WeakBase.Syn.reaM_prv
+#check @WeakBase.Reb.reb_iff
+#print axioms WeakBase.Reb.reb_iff
+#check @WeakBase.Syn.reb_prv
+#print axioms WeakBase.Syn.reb_prv

@@ -4,6 +4,7 @@ import LogicUnity.CrossRepo.RoadWeakBaseRstMore
 import LogicUnity.CrossRepo.RoadWeakBaseRcoCov
 import LogicUnity.CrossRepo.RoadWeakBaseSocTree
 import LogicUnity.CrossRepo.RoadWeakBaseSocKrs
+import LogicUnity.CrossRepo.RoadWeakBaseBasOrd
 /-! written by `mkpage.py`: the names on the page `lanes/main/weak-base/EXPOSITION.md` -/
 open LogicUnity.CrossRepo
 #check @WeakBase.Syn.prv_iff
@@ -70,6 +71,12 @@ open LogicUnity.CrossRepo
 #print axioms WeakBase.Uni.tree_prv
 #check @WeakBase.Uni.ctr_prv
 #print axioms WeakBase.Uni.ctr_prv
+#check @WeakBase.Bas.tp_lin
+#print axioms WeakBase.Bas.tp_lin
+#check @WeakBase.Bas.tp_wo
+#print axioms WeakBase.Bas.tp_wo
+#check @WeakBase.Bas.tp_eps
+#print axioms WeakBase.Bas.tp_eps
 #check @WeakBase.Kru.ktl_iff
 #print axioms WeakBase.Kru.ktl_iff
 #check @WeakBase.Uni.ktl_remark_prv
@@ -94,3 +101,5 @@ open LogicUnity.CrossRepo
 #print axioms WeakBase.Uni.ktlX
 #check @WeakBase.sig4
 #print axioms WeakBase.sig4
+#check @WeakBase.Bas.change
+#print axioms WeakBase.Bas.change
