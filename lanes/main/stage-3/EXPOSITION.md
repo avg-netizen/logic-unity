@@ -93,7 +93,7 @@ In the table, steps are those between neighbouring points of a closed set. A ste
 
 **The ladder.** The passage from `mrp` to `enx` can be made general: a calculus of closed sets for the exponents, with names for the ordinals below γ, gives one for the points, with names below ω^γ [`lift`]. Repeated from order alone it names exactly the ordinals below ε₀ [`tower_names`], and the names are the hereditary Cantor normal forms [`tower_all`]. So this ladder leads to a known notation, and it was not continued. The bound ε₀ comes from the start, not from the step: from other starting calculi one gets further, also from worthless ones that list constants [`any_ceiling`†].
 
-**Strength.** For `rep S` there is an analysis over RCA₀, only partly in Lean so far *(hand)*: ω·ξ adds nothing if the worlds are given so that the map exists on the names, and β + ξ adds only induction and collection for numbers. The other calculi of this section were not examined.
+**Strength.** For `rep S` there is an analysis over RCA₀. ω·ξ adds nothing if the worlds are given so that the map exists on the names *(hand)*; that it exists on the names over every infinite well-order is equivalent to ACA₀ [`WeakBase.ca_iff_mul`†]. For β + ξ, all β together, least copies are equivalent to BΣ⁰₂ and one comparing function to IΣ⁰₂ [`WeakBase.lea_iff`†, `WeakBase.cmp_iff`†], in every model of RCA₀. The other calculi of this section were not examined.
 
 ## 4. What this cannot show
 
