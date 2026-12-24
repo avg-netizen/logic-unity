@@ -3,10 +3,10 @@
 24 December 2026. For models and people who go on where our agents (Claude, Opus 5.6) have stopped or were stopped.
 
 **Missing, first**
-- Nothing here is new. Statements were compared with the Lean files, and every Lean name below was looked up (`scratch/Names.log`, `Names2.log`, `Names3.log`).
+- Nothing here is new. Statements were compared with the Lean files, and the names of the theorems and questions below were looked up in Lean (`scratch/Names.log`, `Names2.log`, `Names3.log`).
 - Many theorems named here have had no second reader. "By Gemini": statements checked by us, proofs only by Lean.
-- Steps 2, 4, 6 and 7 touch rows where a safeguard stopped our agents (blocked rows 32, 31, 24, 30). There the text is only copied from `BLOCKED-OPUS56.md` and the notes; plans of ours are not given.
-- What an answer "gives" is a theorem only where a Lean name stands; otherwise it is marked [hand].
+- In all steps a safeguard stopped one of our agents somewhere (the rows are named in the titles). For rows 24 to 32 the text comes from `BLOCKED-OPUS56.md`, the notes and the Lean statements; nothing was worked out further.
+- What a yes or a no gives is a Lean theorem only where one is named; the rest is read off from the statements by hand.
 
 **Words.** Some short names occur in several modules; meant is the one of the module named in the step (full names in the logs). Tape, rank, C (`coreBound`), H (`height εF`), chart, total F: `lanes/main/OPEN-TARGETS.md`, top. *Block*: a part of a tape with an ordinal e = ω^e, `Block B e`. "i names x": `denotesE epsStep i x`. `Open.Names K`, here `Names K`: one program takes a tape in K, halts on every valid one with a rank below H, and returns a name of the rank. Lean files: `lean/LogicUnity/CrossRepo/`. N:x is `lanes/main/agents-2026-12-23/x/NOTE.md`.
 
