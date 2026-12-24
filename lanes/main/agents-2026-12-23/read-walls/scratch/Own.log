@@ -1,0 +1,5 @@
+'LogicUnity.CrossRepo.ReadWalls.mine_stuck' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.ReadWalls.held_cofinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.ReadWalls.mine_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.ReadWalls.mine_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.ReadWalls.same_points' depends on axioms: [propext, Classical.choice, Quot.sound]

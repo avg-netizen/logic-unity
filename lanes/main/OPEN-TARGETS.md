@@ -100,7 +100,7 @@ S = K needs a failure excluded in all three; part 2 must not occur at all. No fa
 | 2. a movement from x to a larger y, with u fixed, both below m, and a roof above m | open |
 | 3. sources of pins, all reaching m, accumulate at a point between u and m | open |
 
-These are necessary conditions for S_E < C_E, not sufficient ones. A sufficient condition for S_E = C_E: *walls*, points p such that no row with a roof above p moves an entry at or below p (and one more condition), come arbitrarily close to S_E (`stageOne_eq_coreLimit_of_cofinal_walls`, our own, checked N:read-two-pins); whether they do is open. Every wall gives larger ones; what is open is the step at a limit of walls (`wall_add`, `gap_stuck`, our own, no second reader yet). To prove S_E = C_E it is enough to exclude all three in the setting of `left_three`; case 1 taken alone does occur, under a normal measure (`strict_pin_occurs`, N:check-closure-e).
+These are necessary conditions for S_E < C_E, not sufficient ones. A sufficient condition for S_E = C_E: *walls*, points p such that no row with a roof above p moves an entry at or below p (and one more condition), come arbitrarily close to S_E (`stageOne_eq_coreLimit_of_cofinal_walls`, our own, checked N:read-two-pins); whether they do is open. The point after a wall is a wall; what is open is the step at a limit of walls (`wall_succ`, `gap_stuck`, our own, checked N:read-walls). To prove S_E = C_E it is enough to exclude all three in the setting of `left_three`; case 1 taken alone does occur, under a normal measure (`strict_pin_occurs`, N:check-closure-e).
 
 **Read first.** N:check-closure-e, sections 1 and 4; [`claude-2026-12-22/E-RESIDUAL.md`](claude-2026-12-22/E-RESIDUAL.md).
 
