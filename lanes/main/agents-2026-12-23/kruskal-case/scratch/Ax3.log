@@ -1,0 +1,9 @@
+'LogicUnity.CrossRepo.WeakBase.Uni.cov_nt_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Uni.fu_cov_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Uni.cov_one_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Uni.nomap_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Uni.eqtSent_not' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Uni.nt_std' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Uni.ntSent_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Uni.nt_cod_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+Uni.cov_nt_prv : Syn.Prv Syn.RCA (Syn.Fml.iff Uni.covSent Uni.ntSent)
