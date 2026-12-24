@@ -11,6 +11,7 @@ import LogicUnity.CrossRepo.GeminiRankWidthAllNarrowClosure
 * `six_above`: so this supremum is a rank at width 6, and at width 6 the supremum of the ranks is larger by at least ω, over all valid tapes by at least ε₀.
 * `above_iff`: `above` has a rank exactly if the limit tape at the end of its run has one, and it is the same.
 * `five_above`: if `above` has a rank, the supremum at width 5 is larger than that of the starters by at least ω.
+* `link_ranked`: if `above` has a rank, then so has `link`, which has seven rows: `floor` and after it S(2,3,4,5) from its third row on. No theorem was found that gives `link` a rank.
 * `above_of_available`: with displays of every finite size it has a rank.
 -/
 namespace LogicUnity.CrossRepo.RoadRank.AboveStarts
@@ -87,11 +88,47 @@ theorem five_above (r : HasRankRaw above α) : nativeStartSup ≤ α ∧ nativeS
   have h : nativeStartSup ≤ α := Ordinal.iSup_le fun k => FiveRows.above_all r k
   ⟨h,(add_le_add_left h ω).trans (narrowRanks_add_omega_le le_rfl ⟨above,above_valid,above_stable,by decide,r⟩)⟩
 
+/-! ## A smaller open tape -/
+
+/-- One call and a cut keep the existence of a rank. -/
+theorem step_ranked {T : Pat} (m k : ℕ) (h : rawStep P m = some Q) (v : Valid Q) (s : Stable Q) (two : 2 ≤ k) (fit : k ≤ Q.length) (e : Q.take k = T) (r : Ranked P) : Ranked T := by
+  subst e
+  obtain ⟨α,a⟩ := r
+  obtain ⟨β,_,b⟩ := RawRankCutCertificates.rank_below_reaches a (.single ⟨m,h⟩ : RawLiteralReach.Reaches P Q)
+  obtain ⟨γ,_,c⟩ := RawRankCutCertificates.rank_below_reaches b (RawStablePrefixAccess.complete_prefix_reached v s ⟨β,b⟩ two fit)
+  exact ⟨γ,c⟩
+
+/-- S(2,3,4,5)(0,1,2,4,5,6)/3(0,1,2,6,7)(2,6,7,8): `floor`, and after it the rows of S(2,3,4,5) from the third on, moved by 3. -/
+def link : Pat := floor ++ [([0,1,2,6,7],2),([2,6,7,8],1)]
+
+/-- If `above` has a rank, so has `link`. The class theorems tried give no rank to `link`. -/
+theorem link_ranked (r : Ranked above) : Ranked link := by
+  have a : Ranked (floor ++ [([0,1,2,3,4,5,6,7],4)]) := step_ranked 0 6
+    (Q := floor ++ [([0,1,2,3,4,5,6,7],4),([0,1,2,3,4,5,6,7,8],4)]) (by decide) (valid_iff_syntax.mpr (by decide)) (stable_of_local (by decide)) (by decide) (by decide) (by decide) r
+  have b : Ranked (floor ++ [([4,5,6,7],1)]) := step_ranked 0 6
+    (Q := floor ++ [([4,5,6,7],1)]) (by decide) (valid_iff_syntax.mpr (by decide)) (stable_of_local (by decide)) (by decide) (by decide) (by decide) a
+  have c : Ranked (floor ++ [([0,1,2,5,6,7],3)]) := step_ranked 0 6
+    (Q := floor ++ [([0,1,2,5,6,7],3)]) (by decide) (valid_iff_syntax.mpr (by decide)) (stable_of_local (by decide)) (by decide) (by decide) (by decide) b
+  have d : Ranked (floor ++ [([0,1,2,4,6,7],3)]) := step_ranked 0 6 (Q := floor ++ [([0,1,2,4,6,7],3)])
+    (node_step (Y := floor) (a := 5) (valid_iff_syntax.mpr (by decide)) (by decide) (by decide) 0)
+    (valid_iff_syntax.mpr (by decide)) (stable_of_local (by decide)) (by decide) (by decide) (by decide) c
+  have e : Ranked (floor ++ [([2,3,6,7],1)]) := step_ranked 0 6 (Q := floor ++ [([2,3,6,7],1),([0,1,2,6,7,8],3)])
+    (node_step (Y := floor) (a := 4) (valid_iff_syntax.mpr (by decide)) (by decide) (by decide) 0)
+    (valid_iff_syntax.mpr (by decide)) (stable_of_local (by decide)) (by decide) (by decide) (by decide) d
+  have f : Ranked (floor ++ [([0,1,2,3,6,7],3)]) := step_ranked 0 6
+    (Q := floor ++ [([0,1,2,3,6,7],3),([0,1,2,3,6,7,8],3),([3,6,8,9],1),([0,1,3,8,9,10],3)]) (by decide)
+    (valid_iff_syntax.mpr (by decide)) (stable_of_local (by decide)) (by decide) (by decide) (by decide) e
+  exact step_ranked 0 7 (Q := link ++ [([0,1,2,7,8,9],3)])
+    (node_step (Y := floor) (a := 3) (valid_iff_syntax.mpr (by decide)) (by decide) (by decide) 0)
+    (valid_iff_syntax.mpr (by decide)) (stable_of_local (by decide)) (by decide) (by decide) (by decide) f
+
 /-- With displays of every finite size, `above` has a rank. -/
 theorem above_of_available (t : BOPath.Interval.Bare.Available) : Ranked above := ClaudeRank2Sum.ranked_of_available t above_valid
 
 #print axioms floor_rank
 #print axioms six_above
+#print axioms above_iff
 #print axioms five_above
+#print axioms link_ranked
 #print axioms above_of_available
 end LogicUnity.CrossRepo.RoadRank.AboveStarts

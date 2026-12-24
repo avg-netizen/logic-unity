@@ -1,0 +1,7 @@
+class test 0 False False False
+class test 1 False False False
+class test 2 False False False
+class test 3 False False False
+tapes with 4 and 5 rows [108, 3623] reaching F: 2
+   0,1,2,3,4/2 2,3,4,5/1 2,3,4,5,6/2 (1, '', '', '')
+   0,1,2,3,4/2 2,3,4,5/1 0,1,2,4,5,6/3 (0, '', '', '')
