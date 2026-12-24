@@ -12,7 +12,7 @@ Result of a check: *holds as stated*, *holds, but says less* (with the right wor
 |---|---|---|---|
 | `FourRanked` | every valid tape whose rows before the last have length at most 4 has rank 0 or 1; so `Open.FourRanked` holds | START-HERE, EXPOSITION section 7 of `cross-root`; first step for `LeastEps0` | no; C assigned |
 | `NamesBridge` | `MainQuestion`, `NamesC`, `NamesA` are each equivalent to a partial recursive comparison on their class; `NamesC` follows from computable product and power on names | the central CROSS-ROOT row | no; C assigned |
-| `FreeBaseVeblen` | `BasesBelow`, `FixedBelow`, `SuccAll` for the cases below φ(ω,0) | list of open statements | no |
+| `FreeBaseVeblen` | `BasesBelow`, `FixedBelow`, `SuccAll` for the cases below φ(ω,0) | list of open statements | no; B assigned |
 
 ## 2. Need a checker who is not one of ours (blocked rows; status only)
 
@@ -42,7 +42,11 @@ The exact old and new wordings are in `agents-2026-12-23/explore-1/C.md`, sectio
 
 ## 4. Statements already on our pages that rest on Gemini results
 
-From A's reading (B's search of all pages is still running):
+The files that cite such results now say so at their head; the lines themselves are unchanged. All places with line: `agents-2026-12-23/explore-1/scratch-B/gemini-places.txt`; what rests on them: `explore-1/B.md`, section 2. The five EXPOSITION pages cite no Gemini note or module, and no proof of the main results over RCA₀ uses one (`rca_main`, `kt_cod_prv`, `cov_nt_prv`, `nd_pat_prv`, `nd_pa_prv`, `flmAr_paAr_prv`, `ktl_nat`).
+
+To be read next, since the most rests on them: the definitions and headers of `PointerCoverExactCompare` (A-R2285), `RnCategoricity`, `PointerCoverBetaCalculus` (A-R2313): D assigned.
+
+From A's reading:
 
 - `ROADMAP-DETAILS.md`, FINITE PROOF: `wo_of_tree_wqo_free` rests on `GeminiFiniteProof{L1,L2,S2,Wired}`. Read by two of our audits (`audit-mixed`, `finite-proof-audit`); one found the header of `…Wired` wrong in one point.
 - By Antigravity, not Gemini, and not covered by the user's words, but without a recorded second reader: A-R2375 (DETAILS, CLOSURE), A-R2313 (the ranked β-calculus: ROADMAP 2b, DETAILS, Mixed page), A-R2285 (DETAILS 2b).

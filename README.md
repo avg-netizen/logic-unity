@@ -2,7 +2,7 @@
 
 > **I-1 vocabulary (2026-12-14, user):** "general I-1" / "the general I-1 programme" means Carlson's original patterns-of-embeddings programme, not the Lean predicate `general_i1` (rank existence for Qi's patterns, one narrow component). Read [`I1-PROGRAMME.md`](I1-PROGRAMME.md) first.
 
-Private. Opened 2026-12-09.
+Private. Opened 2026-12-09. **Current state and targets: [`ROADMAP.md`](ROADMAP.md).** The rounds below end on 14 December 2026.
 
 ## I-1 · R_n correspondence: coded minima and a stronger gap · 2026-12-14
 
