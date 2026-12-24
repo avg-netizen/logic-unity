@@ -1,6 +1,6 @@
 # Start here: one hour with the tapes
 
-For a mathematician who knows ordinals and a little computability, and nothing of this project. State of 23 December 2026.
+For a mathematician who knows ordinals and a little computability, and nothing of this project. State of 24 December 2026.
 
 **The question.** A *tape* is a finite list of rows of numbers. A valid tape can have an ordinal as its *rank*, defined by a transfinite recursion with five rules. Is there a program that finds the rank, where there is one, from the tape? This is open.
 What is proved: programs for several classes of tapes, and finite names, with a program that compares them, for all ordinals below an ordinal H. The ranks in the largest classes are exactly the ordinals below H.
@@ -92,7 +92,7 @@ Lake's lines "repository … has local changes" for mathlib and its companions c
 
 - **The main question:** a program for all valid tapes with a rank below H, `MainQuestion`.
 - Has every valid tape a rank? Yes, if there is a normal measure; otherwise not known.
-- Is there a program that compares the ranks of all pairs of tapes of the two largest classes, `OrdC` and `OrdA`? The two programs given here do not answer for all pairs (`GeminiCrossRootCompareGap.not_compareC`, `not_compareA`, by Gemini, second reader N:check-compare-gap).
-- Some valid tapes with four rows are known to be outside all these classes, for example `(0,1,2)(0,1,2,3)(2,3,4)(0,1,2,3,4,5)/3`. This one has rank 0 (that it has a rank: `RawShortRanked.short_prefix_ranked`; the value: `GeminiCrossRootFourRanked.out4_rank_zero`, by Gemini, second reader N:check-gemini-1).
+- The same question for single classes: known for `OrdK`, open for `OrdC` and the classes above it. Table: end of section 4 of the exposition. Section 7 there names two things that together would answer the main question with yes.
+- Which small tapes are outside all these classes? Four with four rows are, for example `(0,1,2)(0,1,2,3)(2,3,4)(0,1,2,3,4,5)/3`; they have rank 0 (`GeminiCrossRootFourRanked.out4_rank_zero`, by Gemini, second reader N:check-gemini-1).
 
 The list with exact statements is section 7 of the exposition. For the theorems of the library by subject, go on with [`README.md`](README.md).
