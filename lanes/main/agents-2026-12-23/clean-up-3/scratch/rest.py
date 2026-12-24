@@ -2,7 +2,7 @@
 import re,sys,os,subprocess,json,collections
 os.chdir('/home/other/storage/projects/palace2/projects/logic-unity'); D='lean/LogicUnity/CrossRepo/'
 OUT={'RoadFiniteProofOrder':'does not compile'}
-X=['GeminiClosureEFirstLimit','GeminiClosureELimitWalls','GeminiClosureILastCutHeads','GeminiRecoverTwoPoints','GeminiWitnessForwardFirstCase','GeminiWitnessForwardSplitBoundComplete']   # filed results by Gemini, statements checked by one of ours, that no module of ours imports (added 24 December, integrate-gemini-2 and -3)
+X=['GeminiClosureEFirstLimit','GeminiClosureELimitWalls','GeminiClosureEWallTower','GeminiClosureILastCutHeads','GeminiRecoverTwoPoints','GeminiWitnessForwardFirstCase','GeminiWitnessForwardSplitBoundComplete']   # filed results by Gemini, statements checked by one of ours, that no module of ours imports (added 24 December, integrate-gemini-2 to -4)
 mods={}
 for p in subprocess.run(['git','ls-tree','-r','--name-only','HEAD','lean/LogicUnity'],capture_output=True,text=True,check=True).stdout.split('\n'):
     if p.endswith('.lean'): mods[p[5:-5].replace('/','.')]=re.findall(r'^(?:public )?import (LogicUnity\.\S+)',open(p,errors='replace').read(),re.M)

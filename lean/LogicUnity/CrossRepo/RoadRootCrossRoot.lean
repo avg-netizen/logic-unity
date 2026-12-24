@@ -23,7 +23,7 @@ import LogicUnity.CrossRepo.RoadCrossRootMainStageThreeIter
 import LogicUnity.CrossRepo.RoadCrossRootMainStageThreeLev
 import LogicUnity.CrossRepo.RoadCrossRootMainStageThreePat
 import LogicUnity.CrossRepo.RoadCrossRootMixEx
-import LogicUnity.CrossRepo.RoadCrossRootNamesOrdELaw
+import LogicUnity.CrossRepo.RoadCrossRootNamesOrdEJump
 import LogicUnity.CrossRepo.RoadCrossRootNamesPhiOm
 import LogicUnity.CrossRepo.RoadCrossRootOpsCountNf
 import LogicUnity.CrossRepo.RoadCrossRootOpsCountNine
@@ -41,25 +41,27 @@ import LogicUnity.CrossRepo.RoadCrossRootPlainWitOld
 import LogicUnity.CrossRepo.RoadCrossRootPlainWitRun
 import LogicUnity.CrossRepo.RoadCrossRootPlainWitSlow
 import LogicUnity.CrossRepo.RoadCrossRootSameShort
+import LogicUnity.CrossRepo.RoadCrossRootStandInsSquare
 import LogicUnity.CrossRepo.RoadCrossRootThirdCallRows
 import LogicUnity.CrossRepo.RoadCrossRootToolMain
 import LogicUnity.CrossRepo.RoadCrossRootTreeGapRows
 import LogicUnity.CrossRepo.RoadCrossRootWalkNameQRun
+import LogicUnity.CrossRepo.RoadCrossRootWqoEOrd
 import LogicUnity.CrossRepo.RoadCrossRootWqoEgap
 import LogicUnity.CrossRepo.RoadCrossRootWqoOpen
 import LogicUnity.CrossRepo.RoadCrossRootWqoPlay
 import LogicUnity.CrossRepo.RoadCrossRootWqoVrow
 import LogicUnity.CrossRepo.GeminiCrossRootOmegaNonIsolated
 import LogicUnity.CrossRepo.GeminiCrossRootRestDecided
-import LogicUnity.CrossRepo.GeminiCrossRootRowOrderMonotone
+import LogicUnity.CrossRepo.GeminiCrossRootThirdCallSevenLean
 /-!
 # Root file: CROSS-ROOT (`lanes/main/cross-root/EXPOSITION.md`), without the modules of Track A and of one measure
 
-Imports the 51 end modules of the track and proves nothing: whoever builds this file builds all 730 modules of the track, 5088 modules of the project in all (4 of Mixed, 98 of OneMeasure among them).
+Imports the 53 end modules of the track and proves nothing: whoever builds this file builds all 738 modules of the track, 5097 modules of the project in all (4 of Mixed, 98 of OneMeasure among them).
 Written by `lanes/main/agents-2026-12-23/check-gemini-3/scratch/roots.py`; run it again when a module is added. An end module is one that no other module of the track imports.
 
-**By other agents.** Imported by name, as results of their own: `GeminiCrossRootOmegaNonIsolated`, `GeminiCrossRootRestDecided`, `GeminiCrossRootRowOrderMonotone` (by Gemini, statements checked by us; no module of ours uses them). All others by Gemini or Dot come in through modules of ours. To come in means that a module is imported, not that a result of the track rests on it, and building it is no reading of its statements.
-* Gemini, by the name of the module: `GeminiCrossRootEpsBlocks`, `GeminiCrossRootEpsLevel`, `GeminiCrossRootFreeBaseVeblen`, `GeminiCrossRootNamesBridge`, `GeminiCrossRootOmegaNonIsolated`, `GeminiCrossRootRestDecide`, `GeminiCrossRootRestDecide2`, `GeminiCrossRootRestDecided`, `GeminiCrossRootRowOrder`, `GeminiCrossRootRowOrderMonotone`.
+**By other agents.** Imported by name, as results of their own: `GeminiCrossRootOmegaNonIsolated`, `GeminiCrossRootRestDecided`, `GeminiCrossRootThirdCallSevenLean` (by Gemini, statements checked by us; no module of ours uses them). All others by Gemini or Dot come in through modules of ours. To come in means that a module is imported, not that a result of the track rests on it, and building it is no reading of its statements.
+* Gemini, by the name of the module: `GeminiCrossRootEpsBlocks`, `GeminiCrossRootEpsLevel`, `GeminiCrossRootFreeBaseVeblen`, `GeminiCrossRootNamesBridge`, `GeminiCrossRootOmegaNonIsolated`, `GeminiCrossRootRestDecide`, `GeminiCrossRootRestDecide2`, `GeminiCrossRootRestDecided`, `GeminiCrossRootRowOrder`, `GeminiCrossRootRowOrderMonotone`, `GeminiCrossRootThirdCallSevenLean`.
 * Gemini, by the author line of a note (`tracks/A-reflection-algebra/notes`), 116; a lower bound:
 AlgebraGappedShift AnswerCoreFirstChainThreshold AppFiniteCriticalAction AppFiniteLimitTransport AppFiniteMTransport AppFiniteSourceSupply
 AppMovingJumpValuation AppSingleLevelPathBudget AppSingleLevelQiEvaluator CarlsonRankedBetaCalculus CoiterateSmallMeasures CompilerUniformJump

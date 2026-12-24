@@ -1129,9 +1129,9 @@ Each of the ten was compiled once without the import, without an error. Nothing 
 
 ## 5. The other modules, all tracks
 
-Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. This section lists the 886 other modules `Road*.lean`, one line each: the title in the head of the file and the first theorem or definition named there. It is made by `lanes/main/agents-2026-12-23/clean-up-4/scratch/modules.py`; what rests on these modules is not computed. "+" means: added after 24 December, 11:27. Whose draft or operations a module uses is said for the modules with "+", and for a few others, where the head of the file or a note says it; some modules of the last part, from before 22 December, may be by other agents. For what is by Gemini or Dot among the *imports*, see the heads of the root files `RoadRoot*.lean`; these build whole tracks, `RoadRootRest` the modules outside the five tracks, and are not listed here.
+Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. This section lists the 894 other modules `Road*.lean`, one line each: the title in the head of the file and the first theorem or definition named there. It is made by `lanes/main/agents-2026-12-23/clean-up-4/scratch/modules.py`; what rests on these modules is not computed. "+" means: added after 24 December, 11:27. Whose draft or operations a module uses is said for the modules with "+", and for a few others, where the head of the file or a note says it; some modules of the last part, from before 22 December, may be by other agents. For what is by Gemini or Dot among the *imports*, see the heads of the root files `RoadRoot*.lean`; these build whole tracks, `RoadRootRest` the modules outside the five tracks, and are not listed here.
 
-### 5.1 CROSS-ROOT without one measure and Track A (47)
+### 5.1 CROSS-ROOT without one measure and Track A (55)
 
 - **`BackBlocks`** + Blocks that go back over a call by rule 5. `BlkX.block`
 - **`BackBlocksCls`** + The class `OrdB`, with blocks that go back over rule 5. `inB_halts`
@@ -1171,6 +1171,8 @@ Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. T
 - **`NamesMore`** + Names under operations: the general theorem. `OpOk.cls`
 - **`NamesMoreB`** + From names for `OrdC` to names for `OrdB`, and for every class that is built in the same way. `namesB_iff_namesC`
 - **`NamesMoreMain`** + What the main question asks beyond the classes. `names_iff_finds`
+- **`NamesOrdE`** + Names for the class `OrdE`. `ordE_iff`
+- **`NamesOrdEJump`** + The epsilon steps on names. `ordJ_iff`
 - **`NamesOrdELaw`** + Closed forms for the closing rows after words of steps. `cap_law`
 - **`NamesPhiOm`** + The table below φ(ω,0) and the class `OrdA`. `namesA_of_phiOm_gap`
 - **`OrdETest`** + A test for the blocks with closing rows after words of steps. `tst_in`
@@ -1178,8 +1180,14 @@ Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. T
 - **`OrdETestOut`** + Tapes outside `OrdE`. `outT_spec`
 - **`OutsideFour`** + Words of steps after any block, and their closing rows. `Law.cap`
 - **`SevenRows`** + The tape with seven rows outside `OrdA` has a name, and why it is outside. `seven_name`
+- **`StandIns`** + Tapes with idle rows have the ranks of tapes without them, 1: the laws. `Weak.mul`
+- **`StandInsIdle`** + Tapes with idle rows have the ranks of tapes without them, 2: idle rows. `WStep.close`
+- **`StandInsList`** + Tapes with idle rows have the ranks of tapes without them, 3: sixteen tapes with seven rows. `same_rank`
+- **`StandInsSquare`** + Rows that square a factor, and closing rows over them. `Mult`
 - **`ThirdCall`** + One call into the recursive class, the count. `M_grows`
 - **`ThirdCallRows`** + One call into the recursive class, flat or not. `one_call`
+- **`WqoEGen`** + A well-quasi-order on terms with words, and when it is monotone for the values. `tl_wqo`
+- **`WqoEOrd`** + A decidable well-quasi-order on `OrdE` (and `OrdB`), monotone for the rank. `covE_wqo`
 
 ### 5.2 One measure: iterates and levels (167)
 
@@ -2044,17 +2052,19 @@ Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. T
 - **`RoadmapStep`** What the one-step inequality in REPLY actually tests. `test_iff`
 - **`RoadmapTriples`** Extra universal laws for canonical ternary reflection. `fixedPair`
 
-### 5.10 Results by Gemini, filed on 24 December after 14:47 (16)
+### 5.10 Results by Gemini, filed on 24 December after 14:47 (18)
 
-Statements checked by one of our sessions (N:integrate-gemini-1, -2, -3); the proofs by Lean. Earlier files `Gemini*` are not listed here.
+Statements checked by one of our sessions (N:integrate-gemini-1, -2, -3, -4); the proofs by Lean. Earlier files `Gemini*` are not listed here.
 
 - **`GeminiClosureEFirstLimit`** CLOSURE on E: the first limit of walls that the older laws do not pass is no wall; where the next wall is. `next_wall_eq_l_add_D` *(row 26, N:integrate-gemini-1)*
 - **`GeminiClosureELimitWalls`** CLOSURE on E: the same step after every (ε₀·ω²)·n, and that it breaks down at ε₀·ω³. `not_wall_lOm_le_add_D` *(row 5, N:integrate-gemini-2)*
+- **`GeminiClosureEWallTower`** CLOSURE on E: the next wall after every ε₀·ω^(k+2), and that nothing from ε₀·ω^ω to below ε₀·ω^ω+ε₀·ω+ω is guarded. `not_wall_LT_lt_WT` *(row 5, N:integrate-gemini-4)*
 - **`GeminiClosureILastCutHeads`** CLOSURE on I: the last cut with S a positive core, which facts a copy has to keep. `posCore_lastCut_eq_iff_kept` *(row 4, N:integrate-gemini-3)*
 - **`GeminiCrossRootEpsLevel`** Names up to φ(ω,0), a computable table of blocks. `names_tabPhiOm` *(row 25, N:integrate-gemini-1)*
 - **`GeminiCrossRootOmegaNonIsolated`** The rank of ω-pointers over certain bodies that are not isolated. *(row 7, N:integrate-gemini-2)*
 - **`GeminiCrossRootRestDecided`** `RestK` and `OrdR` are decided by a program. *(row 14, N:integrate-gemini-1)*
 - **`GeminiCrossRootRowOrderMonotone`** A well-quasi-order on `OrdA` along which the rank is monotone. *(row 18, N:integrate-gemini-2)*
+- **`GeminiCrossRootThirdCallSevenLean`** No tape of the recursive class has a row of more than 6 entries; the bound L+16 ≤ 3p for one call, from L = 22 on. `treeIn_le_six` *(row 15, N:integrate-gemini-4)*
 - **`GeminiMeasLongOrders`** One measure: one moving map with sums along longer orders. `one_mover_long_orders_equiv` *(row 21, N:integrate-gemini-2)*
 - **`GeminiMeasSmallClassAudit`** One measure: single steps of the program for one moving map; the theorem itself stays by hand. *(row 29, N:integrate-gemini-2)*
 - **`GeminiMeasThreeMovers`** One measure: three moving maps with sums, the reduction. `compile3_iff_nat` *(row 21, N:integrate-gemini-2)*

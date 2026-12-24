@@ -39,14 +39,16 @@ Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. T
 for i,(n,_) in enumerate(SEC):
     if G[i]: o.append(f'### 5.{len([x for x in range(i+1) if G[x]])} {n} ({len(G[i])})\n\n'+'\n'.join(G[i])+'\n')
 
-# Filed results by Gemini, statements checked by one of ours (notes integrate-gemini-1, -2, -3), filed since clean-up-3; lines by hand.
+# Filed results by Gemini, statements checked by one of ours (notes integrate-gemini-1 to -4), filed since clean-up-3; lines by hand.
 GEM=[('GeminiClosureEFirstLimit','CLOSURE on E: the first limit of walls that the older laws do not pass is no wall; where the next wall is','next_wall_eq_l_add_D','row 26','1'),
 ('GeminiClosureELimitWalls','CLOSURE on E: the same step after every (ε₀·ω²)·n, and that it breaks down at ε₀·ω³','not_wall_lOm_le_add_D','row 5','2'),
+('GeminiClosureEWallTower','CLOSURE on E: the next wall after every ε₀·ω^(k+2), and that nothing from ε₀·ω^ω to below ε₀·ω^ω+ε₀·ω+ω is guarded','not_wall_LT_lt_WT','row 5','4'),
 ('GeminiClosureILastCutHeads','CLOSURE on I: the last cut with S a positive core, which facts a copy has to keep','posCore_lastCut_eq_iff_kept','row 4','3'),
 ('GeminiCrossRootEpsLevel','Names up to φ(ω,0), a computable table of blocks','names_tabPhiOm','row 25','1'),
 ('GeminiCrossRootOmegaNonIsolated','The rank of ω-pointers over certain bodies that are not isolated',None,'row 7','2'),
 ('GeminiCrossRootRestDecided','`RestK` and `OrdR` are decided by a program',None,'row 14','1'),
 ('GeminiCrossRootRowOrderMonotone','A well-quasi-order on `OrdA` along which the rank is monotone',None,'row 18','2'),
+('GeminiCrossRootThirdCallSevenLean','No tape of the recursive class has a row of more than 6 entries; the bound L+16 ≤ 3p for one call, from L = 22 on','treeIn_le_six','row 15','4'),
 ('GeminiMeasLongOrders','One measure: one moving map with sums along longer orders','one_mover_long_orders_equiv','row 21','2'),
 ('GeminiMeasSmallClassAudit','One measure: single steps of the program for one moving map; the theorem itself stays by hand',None,'row 29','2'),
 ('GeminiMeasThreeMovers','One measure: three moving maps with sums, the reduction','compile3_iff_nat','row 21','2'),
@@ -57,7 +59,7 @@ GEM=[('GeminiClosureEFirstLimit','CLOSURE on E: the first limit of walls that th
 ('GeminiWitnessForwardFirstCase','WITNESSES (F): the raised family at n = 4d, first cases','not_triple_16_256_65536','row 8','3'),
 ('GeminiWitnessForwardSplitBoundComplete','WITNESSES (F): the three results that `GeminiWitnessForwardSplitBound` left unproved',None,'row 8','3')]
 for f,_,th,_,_ in GEM: assert f in fs and (th is None or re.search(r'theorem (\S*\.)?'+th+r'(?!\w)',open(D+f+'.lean').read())),(f,th)
-o.append(f"### 5.{sum(1 for x in range(len(SEC)) if G[x])+1} Results by Gemini, filed on 24 December after 14:47 ({len(GEM)})\n\nStatements checked by one of our sessions (N:integrate-gemini-1, -2, -3); the proofs by Lean. Earlier files `Gemini*` are not listed here.\n\n"+'\n'.join(f"- **`{f}`** {ti}."+(f' `{th}`' if th else '')+f' *({r}, N:integrate-gemini-{n})*' for f,ti,th,r,n in GEM)+'\n')
+o.append(f"### 5.{sum(1 for x in range(len(SEC)) if G[x])+1} Results by Gemini, filed on 24 December after 14:47 ({len(GEM)})\n\nStatements checked by one of our sessions (N:integrate-gemini-1, -2, -3, -4); the proofs by Lean. Earlier files `Gemini*` are not listed here.\n\n"+'\n'.join(f"- **`{f}`** {ti}."+(f' `{th}`' if th else '')+f' *({r}, N:integrate-gemini-{n})*' for f,ti,th,r,n in GEM)+'\n')
 txt='\n'.join(o)
 print(len(miss),'modules; new',sum(f in new for f in miss),'; no title',nt,'; without a theorem',sum('`' not in l.split('**')[2] for v in G.values() for l in v),{SEC[i][0]:len(G[i]) for i in G}, len(txt))
 if 'write' in sys.argv: open(MF,'w').write(txt)
