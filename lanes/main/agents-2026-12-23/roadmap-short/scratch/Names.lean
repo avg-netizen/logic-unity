@@ -16,7 +16,6 @@ import LogicUnity.CrossRepo.RoadCrossRootMainBenchOrder
 import LogicUnity.CrossRepo.RoadCrossRootMainBenchPclDef
 import LogicUnity.CrossRepo.RoadCrossRootMainBenchPrdConst
 import LogicUnity.CrossRepo.RoadCrossRootMainBenchPrdDef
-import LogicUnity.CrossRepo.RoadCrossRootMainBenchStrCore
 import LogicUnity.CrossRepo.RoadCrossRootMainBenchStrTab
 import LogicUnity.CrossRepo.RoadCrossRootMainCoitBndPlain
 import LogicUnity.CrossRepo.RoadCrossRootMainCoitCrdCard
@@ -59,6 +58,12 @@ import LogicUnity.CrossRepo.RoadCrossRootMainPlainLalProof
 import LogicUnity.CrossRepo.RoadCrossRootMainPlainMeasBase
 import LogicUnity.CrossRepo.RoadCrossRootMainPlainMeasProof
 import LogicUnity.CrossRepo.RoadCrossRootMainPlainMoreProof
+import LogicUnity.CrossRepo.RoadWeakBaseClosMain
+import LogicUnity.CrossRepo.RoadWeakBaseCltCmp
+import LogicUnity.CrossRepo.RoadWeakBaseCltMin
+import LogicUnity.CrossRepo.RoadWeakBaseCltOcc
+import LogicUnity.CrossRepo.RoadWeakBaseCltOrd
+import LogicUnity.CrossRepo.RoadWeakBaseCltRec
 
 /-! Written by `names.py`: type and axioms of the names in brackets in `lanes/main/stage-3/EXPOSITION.md`, in the order of the page. -/
 
@@ -260,6 +265,8 @@ import LogicUnity.CrossRepo.RoadCrossRootMainPlainMoreProof
 #print axioms LogicUnity.CrossRepo.MainMeasOt.down
 #check @LogicUnity.CrossRepo.MainMeasOt.up
 #print axioms LogicUnity.CrossRepo.MainMeasOt.up
+#check @LogicUnity.CrossRepo.WeakBase.wo_iff
+#print axioms LogicUnity.CrossRepo.WeakBase.wo_iff
 #check @LogicUnity.CrossRepo.MainMeasCalc.not_along_nat
 #print axioms LogicUnity.CrossRepo.MainMeasCalc.not_along_nat
 #check @LogicUnity.CrossRepo.MainMeasMov.one_mover
@@ -278,14 +285,26 @@ import LogicUnity.CrossRepo.RoadCrossRootMainPlainMoreProof
 #print axioms LogicUnity.CrossRepo.MainBenchMrp.moves_pattern
 #check @LogicUnity.CrossRepo.MainCoitPart.undecidable
 #print axioms LogicUnity.CrossRepo.MainCoitPart.undecidable
-#check @LogicUnity.CrossRepo.MainBench.core_real
-#print axioms LogicUnity.CrossRepo.MainBench.core_real
-#check @LogicUnity.CrossRepo.MainBench.core_least
-#print axioms LogicUnity.CrossRepo.MainBench.core_least
+#check @LogicUnity.CrossRepo.WeakBase.rep_names
+#print axioms LogicUnity.CrossRepo.WeakBase.rep_names
+#check @LogicUnity.CrossRepo.WeakBase.occ_names
+#print axioms LogicUnity.CrossRepo.WeakBase.occ_names
+#check @LogicUnity.CrossRepo.WeakBase.leaD_ex
+#print axioms LogicUnity.CrossRepo.WeakBase.leaD_ex
+#check @LogicUnity.CrossRepo.WeakBase.cmp_names
+#print axioms LogicUnity.CrossRepo.WeakBase.cmp_names
+#check @LogicUnity.CrossRepo.WeakBase.agree_names
+#print axioms LogicUnity.CrossRepo.WeakBase.agree_names
+#check @LogicUnity.CrossRepo.WeakBase.rec_names
+#print axioms LogicUnity.CrossRepo.WeakBase.rec_names
 #check @LogicUnity.CrossRepo.MainBench.every_order
 #print axioms LogicUnity.CrossRepo.MainBench.every_order
 #check @LogicUnity.CrossRepo.MainBench.good_order
 #print axioms LogicUnity.CrossRepo.MainBench.good_order
+#check @LogicUnity.CrossRepo.WeakBase.ca_iff_clos
+#print axioms LogicUnity.CrossRepo.WeakBase.ca_iff_clos
+#check @LogicUnity.CrossRepo.WeakBase.min_iff
+#print axioms LogicUnity.CrossRepo.WeakBase.min_iff
 #check @LogicUnity.CrossRepo.MainMeasBoth.gen_least
 #print axioms LogicUnity.CrossRepo.MainMeasBoth.gen_least
 #check @LogicUnity.CrossRepo.PlainMeas.short_to_measure
