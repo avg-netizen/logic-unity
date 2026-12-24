@@ -1,0 +1,1691 @@
+=== Bat.Lib.ofSeg_T: 1
+LogicUnity.CrossRepo.WeakBase.Bat.Lib.ofSeg_T {T : ℕ → LogicUnity.TrackA.Raw.Pat} (s : LogicUnity.CrossRepo.BOPath.Above.Product.Segment T) (j : ℕ) (hj : 4 < j) :
+  (LogicUnity.CrossRepo.WeakBase.Bat.Lib.ofSeg s).T (LogicUnity.CrossRepo.WeakBase.Std.nn j) = LogicUnity.CrossRepo.WeakBase.Std.ct (T j)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Bat.Lib.prt_stB: 1
+LogicUnity.CrossRepo.WeakBase.Bat.Lib.prt_stB {B : LogicUnity.TrackA.Raw.Pat} {h : ∃ r R, B = r :: R ∧ List.headD r.1 0 = 3} (p : LogicUnity.CrossRepo.PointerCover.Stack.Mixed) :
+  LogicUnity.CrossRepo.WeakBase.Bat.prt (LogicUnity.CrossRepo.WeakBase.Bat.Lib.stB B h) (LogicUnity.CrossRepo.WeakBase.Std.cm p) =
+    LogicUnity.CrossRepo.WeakBase.Std.ct (LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.emitTape B p)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Bat.change: 1
+LogicUnity.CrossRepo.WeakBase.Bat.change.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {p q : 𝔐.N} (S S' : LogicUnity.CrossRepo.WeakBase.Bat.Base 𝔐)
+  (h : LogicUnity.CrossRepo.WeakBase.Leg p) (k : LogicUnity.CrossRepo.WeakBase.Leg q) :
+  (LogicUnity.CrossRepo.WeakBase.Bat.prt S p = LogicUnity.CrossRepo.WeakBase.Bat.prt S q ↔ LogicUnity.CrossRepo.WeakBase.Bat.prt S' p = LogicUnity.CrossRepo.WeakBase.Bat.prt S' q) ∧
+    (LogicUnity.CrossRepo.WeakBase.Bat.tLt S (LogicUnity.CrossRepo.WeakBase.Bat.prt S p) (LogicUnity.CrossRepo.WeakBase.Bat.prt S q) ↔
+      LogicUnity.CrossRepo.WeakBase.Bat.tLt S' (LogicUnity.CrossRepo.WeakBase.Bat.prt S' p) (LogicUnity.CrossRepo.WeakBase.Bat.prt S' q))
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Bat.prt_iff: 1
+LogicUnity.CrossRepo.WeakBase.Bat.prt_iff.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {p q : 𝔐.N} {S : LogicUnity.CrossRepo.WeakBase.Bat.Base 𝔐}
+  (h : LogicUnity.CrossRepo.WeakBase.Leg p) (k : LogicUnity.CrossRepo.WeakBase.Leg q) :
+  LogicUnity.CrossRepo.WeakBase.Bat.prt S p = LogicUnity.CrossRepo.WeakBase.Bat.prt S q ↔
+    LogicUnity.CrossRepo.WeakBase.cE (LogicUnity.CrossRepo.WeakBase.cp 0 p) (LogicUnity.CrossRepo.WeakBase.cp 0 q) = Ordering.eq
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Bat.tp_Lin: 1
+LogicUnity.CrossRepo.WeakBase.Bat.tp_Lin.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] (S : LogicUnity.CrossRepo.WeakBase.Bat.Base 𝔐) :
+  LogicUnity.CrossRepo.WeakBase.Lin {U | LogicUnity.CrossRepo.WeakBase.Bat.Tp S U} (LogicUnity.CrossRepo.WeakBase.relSet (LogicUnity.CrossRepo.WeakBase.Bat.tLt S))
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Bat.tp_WO: 1
+LogicUnity.CrossRepo.WeakBase.Bat.tp_WO.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐]
+  (w : LogicUnity.CrossRepo.WeakBase.KT 𝔐 LogicUnity.CrossRepo.WeakBase.sig4 LogicUnity.CrossRepo.WeakBase.sig4) (S : LogicUnity.CrossRepo.WeakBase.Bat.Base 𝔐) :
+  LogicUnity.CrossRepo.WeakBase.WO {U | LogicUnity.CrossRepo.WeakBase.Bat.Tp S U} (LogicUnity.CrossRepo.WeakBase.relSet (LogicUnity.CrossRepo.WeakBase.Bat.tLt S))
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Bat.tp_eps: 1
+LogicUnity.CrossRepo.WeakBase.Bat.tp_eps.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {U V : 𝔐.N} :
+  (LogicUnity.CrossRepo.WeakBase.Bat.Tp (LogicUnity.CrossRepo.WeakBase.Bat.eps 𝔐) U ↔ LogicUnity.CrossRepo.WeakBase.Cod U) ∧
+    (LogicUnity.CrossRepo.WeakBase.Cod U →
+      LogicUnity.CrossRepo.WeakBase.Cod V → (LogicUnity.CrossRepo.WeakBase.Bat.tLt (LogicUnity.CrossRepo.WeakBase.Bat.eps 𝔐) U V ↔ LogicUnity.CrossRepo.WeakBase.cLt U V))
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Bat.tp_iff: 1
+LogicUnity.CrossRepo.WeakBase.Bat.tp_iff.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {U : 𝔐.N} (S : LogicUnity.CrossRepo.WeakBase.Bat.Base 𝔐) :
+  LogicUnity.CrossRepo.WeakBase.Bat.Tp S U ↔ LogicUnity.CrossRepo.WeakBase.Bat.prt S (LogicUnity.CrossRepo.WeakBase.Bat.rdS S U) = U
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Bat.tp_set: 1
+LogicUnity.CrossRepo.WeakBase.Bat.tp_set.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] (S : LogicUnity.CrossRepo.WeakBase.Bat.Base 𝔐) :
+  {U | LogicUnity.CrossRepo.WeakBase.Bat.Tp S U} ∈ 𝔐.sets ∧ LogicUnity.CrossRepo.WeakBase.relSet (LogicUnity.CrossRepo.WeakBase.Bat.tLt S) ∈ 𝔐.sets
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Cln.resC_exact: 1
+LogicUnity.CrossRepo.WeakBase.Cln.resC_exact {m : ℕ} (Θ A : Set ℕ) :
+  ((∀ (D L : Set ℕ), LogicUnity.CrossRepo.WeakBase.WO D L → LogicUnity.CrossRepo.WeakBase.Cln.SrvN D L m Θ A) ↔
+      LogicUnity.CrossRepo.WeakBase.Cln.SrvN Set.univ (LogicUnity.CrossRepo.WeakBase.NLt LogicUnity.CrossRepo.WeakBase.standard) m Θ A) ∧
+    (LogicUnity.CrossRepo.WeakBase.Cln.SrvN Set.univ (LogicUnity.CrossRepo.WeakBase.NLt LogicUnity.CrossRepo.WeakBase.standard) m Θ A ↔
+      ∀ (w : LogicUnity.CrossRepo.MainBench.Iterate), LogicUnity.CrossRepo.MainBench.Cln.Srv ⋯ ⋯ w.I (LogicUnity.CrossRepo.WeakBase.Cln.Im m Θ) (LogicUnity.CrossRepo.WeakBase.Cln.Im m A))
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Cln.resC_iff: 1
+LogicUnity.CrossRepo.WeakBase.Cln.resC_iff (m : ℕ) :
+  LogicUnity.CrossRepo.WeakBase.Ret.ResC LogicUnity.CrossRepo.WeakBase.standard m ↔
+    ∀ (Θ : Set (LogicUnity.CrossRepo.MainBench.Cln.Ty m)), ∃ T, T.Finite ∧ T ⊆ Θ ∧ ∀ (w : LogicUnity.CrossRepo.MainBench.Iterate), LogicUnity.CrossRepo.MainBench.Cln.Srv ⋯ ⋯ w.I Θ T
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Cln.resC_nat: 1
+LogicUnity.CrossRepo.WeakBase.Cln.resC_nat (m : ℕ) : LogicUnity.CrossRepo.WeakBase.Ret.ResC LogicUnity.CrossRepo.WeakBase.standard m
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Clr.any_iff: 1
+LogicUnity.CrossRepo.WeakBase.Clr.any_iff.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] :
+  LogicUnity.CrossRepo.WeakBase.Clr.AnyMin 𝔐 ↔ LogicUnity.CrossRepo.WeakBase.SigmaCA 𝔐
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Clr.any_prv: 1
+LogicUnity.CrossRepo.WeakBase.Clr.any_prv :
+  LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA
+    (LogicUnity.CrossRepo.WeakBase.Syn.tr (LogicUnity.CrossRepo.WeakBase.Syn.rangeX.iff LogicUnity.CrossRepo.WeakBase.Clr.anyX))
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Clr.min_ex: 1
+LogicUnity.CrossRepo.WeakBase.Clr.min_ex.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {D' L : Set 𝔐.N} (w : LogicUnity.CrossRepo.WeakBase.WO D' L) {D c : 𝔐.N}
+  (n0 : 0 < LogicUnity.CrossRepo.WeakBase.fst D) (hc : LogicUnity.CrossRepo.WeakBase.CopD D' L D c) :
+  ∃ d,
+    LogicUnity.CrossRepo.WeakBase.Clr.MinD D' L D d ∧
+      ∀ p < LogicUnity.CrossRepo.WeakBase.fst D,
+        ¬LogicUnity.CrossRepo.WeakBase.Less (LogicUnity.CrossRepo.WeakBase.NmL L) (LogicUnity.CrossRepo.WeakBase.ent c p) (LogicUnity.CrossRepo.WeakBase.ent d p)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Clr.ord_lim: 1
+LogicUnity.CrossRepo.WeakBase.Clr.ord_lim.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {D L : Set 𝔐.N} (l : LogicUnity.CrossRepo.WeakBase.Lin D L)
+  (no : ∀ x ∈ D, ∃ y ∈ D, LogicUnity.CrossRepo.WeakBase.Less L x y) (ne : ∃ x, x ∈ D) {x : 𝔐.N} (hx : x ∈ LogicUnity.CrossRepo.WeakBase.NmD D L) :
+  ∃ s ∈ D, x ∈ LogicUnity.CrossRepo.WeakBase.NmD {a | a ∈ D ∧ LogicUnity.CrossRepo.WeakBase.Less L a s} L
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Clr.ord_succ: 1
+LogicUnity.CrossRepo.WeakBase.Clr.ord_succ.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {D L : Set 𝔐.N} (l : LogicUnity.CrossRepo.WeakBase.Lin D L) {z : 𝔐.N}
+  (hz : z ∈ D) (top : ∀ x ∈ D, ¬LogicUnity.CrossRepo.WeakBase.Less L z x) :
+  ∃ F,
+    LogicUnity.CrossRepo.WeakBase.Clr.Iso (LogicUnity.CrossRepo.WeakBase.NmD D L) (LogicUnity.CrossRepo.WeakBase.NmL L)
+      (LogicUnity.CrossRepo.WeakBase.Clr.PrD (LogicUnity.CrossRepo.WeakBase.NmD ∅ L) (LogicUnity.CrossRepo.WeakBase.NmD {a | a ∈ D ∧ ¬a = z} L))
+      (LogicUnity.CrossRepo.WeakBase.Clr.PrL (LogicUnity.CrossRepo.WeakBase.NmL L) (LogicUnity.CrossRepo.WeakBase.NmL L)) F
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Clr.ord_zero: 1
+LogicUnity.CrossRepo.WeakBase.Clr.ord_zero.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] (L : Set 𝔐.N) :
+  ∃ F,
+    LogicUnity.CrossRepo.WeakBase.Clr.Iso (LogicUnity.CrossRepo.WeakBase.NmD ∅ L) (LogicUnity.CrossRepo.WeakBase.NmL L)
+      (LogicUnity.CrossRepo.WeakBase.Pw (LogicUnity.CrossRepo.WeakBase.Pw Set.univ (LogicUnity.CrossRepo.WeakBase.NLt 𝔐)) (LogicUnity.CrossRepo.WeakBase.LexL (LogicUnity.CrossRepo.WeakBase.NLt 𝔐)))
+      (LogicUnity.CrossRepo.WeakBase.LexL (LogicUnity.CrossRepo.WeakBase.LexL (LogicUnity.CrossRepo.WeakBase.NLt 𝔐))) F
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Clr.rest_prv: 1
+LogicUnity.CrossRepo.WeakBase.Clr.rest_prv : LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA LogicUnity.CrossRepo.WeakBase.Clr.restSent
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Clr.seed_least: 1
+LogicUnity.CrossRepo.WeakBase.Clr.seed_least.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {D' L : Set 𝔐.N} (l : LogicUnity.CrossRepo.WeakBase.Lin D' L)
+  {D m e t : 𝔐.N} (A : LogicUnity.CrossRepo.WeakBase.AxD D) (he : LogicUnity.CrossRepo.WeakBase.SdL D m e) (T : LogicUnity.CrossRepo.WeakBase.Tup D' L m t) :
+  ∃ c,
+    LogicUnity.CrossRepo.WeakBase.Clr.SdC D' L D m e t c ∧
+      ∀ (c' : 𝔐.N),
+        LogicUnity.CrossRepo.WeakBase.Clr.SdC D' L D m e t c' →
+          ∀ p < LogicUnity.CrossRepo.WeakBase.fst D,
+            ¬LogicUnity.CrossRepo.WeakBase.Less (LogicUnity.CrossRepo.WeakBase.NmL L) (LogicUnity.CrossRepo.WeakBase.ent c' p) (LogicUnity.CrossRepo.WeakBase.ent c p)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Cvb.cvr_change: 1
+LogicUnity.CrossRepo.WeakBase.Cvb.cvr_change.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {p q : 𝔐.N} (S S' : LogicUnity.CrossRepo.WeakBase.Bat.Base 𝔐)
+  (h : LogicUnity.CrossRepo.WeakBase.Leg p) (k : LogicUnity.CrossRepo.WeakBase.Leg q) :
+  LogicUnity.CrossRepo.WeakBase.Cvb.Cvr S (LogicUnity.CrossRepo.WeakBase.Cvb.tap S p) (LogicUnity.CrossRepo.WeakBase.Cvb.tap S q) ↔
+    LogicUnity.CrossRepo.WeakBase.Cvb.Cvr S' (LogicUnity.CrossRepo.WeakBase.Cvb.tap S' p) (LogicUnity.CrossRepo.WeakBase.Cvb.tap S' q)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Cvb.cvr_clash: 1
+LogicUnity.CrossRepo.WeakBase.Cvb.cvr_clash.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {U V : 𝔐.N} {S : LogicUnity.CrossRepo.WeakBase.Bat.Base 𝔐}
+  (h : LogicUnity.CrossRepo.WeakBase.Cvb.Cvr S U V) : ¬LogicUnity.CrossRepo.WeakBase.Cvb.rLt S V U
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Cvb.cvr_good: 1
+LogicUnity.CrossRepo.WeakBase.Cvb.cvr_good.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐]
+  (w : LogicUnity.CrossRepo.WeakBase.KT 𝔐 LogicUnity.CrossRepo.WeakBase.sig4 LogicUnity.CrossRepo.WeakBase.sig4) (S : LogicUnity.CrossRepo.WeakBase.Bat.Base 𝔐) :
+  LogicUnity.CrossRepo.WeakBase.GoodPairs {U | LogicUnity.CrossRepo.WeakBase.Cvb.Rc S U} (LogicUnity.CrossRepo.WeakBase.Cvb.Cvr S)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Cvb.cvr_tap: 1
+LogicUnity.CrossRepo.WeakBase.Cvb.cvr_tap.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {p q : 𝔐.N} {S : LogicUnity.CrossRepo.WeakBase.Bat.Base 𝔐}
+  (h : LogicUnity.CrossRepo.WeakBase.Leg p) (k : LogicUnity.CrossRepo.WeakBase.Leg q) :
+  LogicUnity.CrossRepo.WeakBase.Cvb.Cvr S (LogicUnity.CrossRepo.WeakBase.Cvb.tap S p) (LogicUnity.CrossRepo.WeakBase.Cvb.tap S q) ↔
+    LogicUnity.CrossRepo.WeakBase.Emb (LogicUnity.CrossRepo.WeakBase.Rco.ts p) (LogicUnity.CrossRepo.WeakBase.Rco.ts q)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Cvb.tree_rows: 1
+LogicUnity.CrossRepo.WeakBase.Cvb.tree_rows.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {p q k : 𝔐.N} {S : LogicUnity.CrossRepo.WeakBase.Bat.Base 𝔐}
+  (hp : LogicUnity.CrossRepo.WeakBase.Leg p) (hq : LogicUnity.CrossRepo.WeakBase.Leg q) (h : LogicUnity.CrossRepo.WeakBase.Bat.RR S k p = LogicUnity.CrossRepo.WeakBase.Bat.RR S k q) :
+  LogicUnity.CrossRepo.WeakBase.Rco.ts p = LogicUnity.CrossRepo.WeakBase.Rco.ts q
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Gts.Hil.HDer: 1
+LogicUnity.CrossRepo.WeakBase.Gts.Hil.HDer.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] (d : 𝔐.N) : Prop
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Gts.Hil.hder_der: 1
+LogicUnity.CrossRepo.WeakBase.Gts.Hil.hder_der.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {d : 𝔐.N} (h : LogicUnity.CrossRepo.WeakBase.Gts.Hil.HDer d) :
+  ∃ e,
+    LogicUnity.CrossRepo.WeakBase.Gts.Der e ∧
+      ∀ (X : 𝔐.N), LogicUnity.CrossRepo.WeakBase.Gtz.Mem X (LogicUnity.CrossRepo.WeakBase.Gts.need e) → X = LogicUnity.CrossRepo.WeakBase.Gts.Hil.tr (LogicUnity.CrossRepo.WeakBase.Gts.Hil.fml d)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Gts.Hil.nd_u2_prv: 1
+LogicUnity.CrossRepo.WeakBase.Gts.Hil.nd_u2_prv :
+  LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA
+    (LogicUnity.CrossRepo.WeakBase.Syn.Fml.imp LogicUnity.CrossRepo.WeakBase.Uni.ndSent LogicUnity.CrossRepo.WeakBase.Gts.Hil.u2Sent)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Gts.Std.hder_true: 1
+LogicUnity.CrossRepo.WeakBase.Gts.Std.hder_true {d : LogicUnity.CrossRepo.WeakBase.Gtz.Std.Q} (h : LogicUnity.CrossRepo.WeakBase.Gts.Hil.HDer d) (v : LogicUnity.CrossRepo.WeakBase.Gtz.Std.Q → ℕ)
+  (V : LogicUnity.CrossRepo.WeakBase.Gtz.Std.Q → Set ℕ) :
+  LogicUnity.CrossRepo.WeakBase.Gts.Std.Th v V LogicUnity.CrossRepo.WeakBase.Gtz.Std.β0 LogicUnity.CrossRepo.WeakBase.Gts.Std.γ0 (LogicUnity.CrossRepo.WeakBase.Gts.Hil.fml d)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Gts.looseSSent_not: 1
+LogicUnity.CrossRepo.WeakBase.Gts.looseSSent_not :
+  LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA (LogicUnity.CrossRepo.WeakBase.Syn.Fml.not LogicUnity.CrossRepo.WeakBase.Gts.looseSSent)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Gts.nd_s_prv: 1
+LogicUnity.CrossRepo.WeakBase.Gts.nd_s_prv :
+  LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA
+    (LogicUnity.CrossRepo.WeakBase.Syn.Fml.imp LogicUnity.CrossRepo.WeakBase.Uni.ndSent LogicUnity.CrossRepo.WeakBase.Gts.sSent)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Hil.HDer: 2
+LogicUnity.CrossRepo.WeakBase.Gtz.Hil.HDer.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] (d : 𝔐.N) : Prop
+  axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity.CrossRepo.WeakBase.Gts.Hil.HDer.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] (d : 𝔐.N) : Prop
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Hil.eps_pa_prv: 1
+LogicUnity.CrossRepo.WeakBase.Gtz.Hil.eps_pa_prv :
+  LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA
+    (LogicUnity.CrossRepo.WeakBase.Syn.Fml.imp LogicUnity.CrossRepo.WeakBase.Uni.epsSent LogicUnity.CrossRepo.WeakBase.Gtz.Hil.paSent)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Hil.ex_ind: 1
+LogicUnity.CrossRepo.WeakBase.Gtz.Hil.ex_ind.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {R : 𝔐.N → 𝔐.N → 𝔐.N → Prop}
+  (h : LogicUnity.CrossRepo.WeakBase.Sig0 𝔐 fun v => R (v 0) (v 1) (v 2)) (C : 𝔐.N) (s : ∀ (x : 𝔐.N), (∀ y < x, ∀ (k : 𝔐.N), k + y ≤ C → ∃ e, R y k e) → ∀ (k : 𝔐.N), k + x ≤ C → ∃ e, R x k e)
+  (x k : 𝔐.N) (l : k + x ≤ C) : ∃ e, R x k e
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Hil.hder_der: 2
+LogicUnity.CrossRepo.WeakBase.Gtz.Hil.hder_der.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {d : 𝔐.N} (h : LogicUnity.CrossRepo.WeakBase.Gtz.Hil.HDer d) :
+  ∃ e,
+    LogicUnity.CrossRepo.WeakBase.Gtz.Der e ∧
+      ∀ (X : 𝔐.N), LogicUnity.CrossRepo.WeakBase.Gtz.Mem X (LogicUnity.CrossRepo.WeakBase.Gtz.need e) → X = LogicUnity.CrossRepo.WeakBase.Gtz.Hil.tr (LogicUnity.CrossRepo.WeakBase.Gtz.Hil.fml d)
+  axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity.CrossRepo.WeakBase.Gts.Hil.hder_der.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {d : 𝔐.N} (h : LogicUnity.CrossRepo.WeakBase.Gts.Hil.HDer d) :
+  ∃ e,
+    LogicUnity.CrossRepo.WeakBase.Gts.Der e ∧
+      ∀ (X : 𝔐.N), LogicUnity.CrossRepo.WeakBase.Gtz.Mem X (LogicUnity.CrossRepo.WeakBase.Gts.need e) → X = LogicUnity.CrossRepo.WeakBase.Gts.Hil.tr (LogicUnity.CrossRepo.WeakBase.Gts.Hil.fml d)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Hil.nd_pa_prv: 1
+LogicUnity.CrossRepo.WeakBase.Gtz.Hil.nd_pa_prv :
+  LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA
+    (LogicUnity.CrossRepo.WeakBase.Syn.Fml.imp LogicUnity.CrossRepo.WeakBase.Uni.ndSent LogicUnity.CrossRepo.WeakBase.Gtz.Hil.paSent)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Hil.pa_iff: 1
+LogicUnity.CrossRepo.WeakBase.Gtz.Hil.pa_iff (φ : LogicUnity.CrossRepo.UsualPa.Form) :
+  LogicUnity.CrossRepo.UsualPa.PA φ ↔ ∃ d, LogicUnity.CrossRepo.WeakBase.Gtz.Hil.HDer d ∧ LogicUnity.CrossRepo.WeakBase.Gtz.Hil.fml d = LogicUnity.CrossRepo.WeakBase.Gtz.Hil.rc φ
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Hnd.all_fix: 1
+LogicUnity.CrossRepo.WeakBase.Hnd.all_fix.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] (k : ℕ) {D L : Set 𝔐.N} (w : LogicUnity.CrossRepo.WeakBase.WO D L)
+  {B : 𝔐.N} (hB : B ∈ LogicUnity.CrossRepo.WeakBase.Pw D L) (hk : LogicUnity.CrossRepo.WeakBase.len B = ↑k) :
+  LogicUnity.CrossRepo.WeakBase.Hnd.LeaAt D L B ∧ LogicUnity.CrossRepo.WeakBase.Hnd.CmpAt D L B ∧ LogicUnity.CrossRepo.WeakBase.Hnd.OccAt D L B ∧ LogicUnity.CrossRepo.WeakBase.Hnd.CmpPAt D L B
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Hnd.leaFB_iff: 1
+LogicUnity.CrossRepo.WeakBase.Hnd.leaFB_iff.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] :
+  (∀ (D L : Set 𝔐.N), LogicUnity.CrossRepo.WeakBase.WO D L → ∀ B ∈ LogicUnity.CrossRepo.WeakBase.Pw D L, LogicUnity.CrossRepo.WeakBase.Hnd.LeaFB D L B) ↔ LogicUnity.CrossRepo.WeakBase.SigmaCA 𝔐
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Hnd.leaF_prv: 1
+LogicUnity.CrossRepo.WeakBase.Hnd.leaF_prv :
+  LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA
+    (LogicUnity.CrossRepo.WeakBase.Syn.tr (LogicUnity.CrossRepo.WeakBase.Syn.rangeX.iff LogicUnity.CrossRepo.WeakBase.Hnd.leaFX))
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Hnd.min0_iff: 1
+LogicUnity.CrossRepo.WeakBase.Hnd.min0_iff.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] :
+  (∀ (D L : Set 𝔐.N), LogicUnity.CrossRepo.WeakBase.WO D L → LogicUnity.CrossRepo.WeakBase.Hnd.MinAtB D L 0) ↔ LogicUnity.CrossRepo.WeakBase.ISig2 𝔐
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Hnd.minB_fix: 1
+LogicUnity.CrossRepo.WeakBase.Hnd.minB_fix.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] (n : ℕ) {D L : Set 𝔐.N} (w : LogicUnity.CrossRepo.WeakBase.WO D L)
+  {B : 𝔐.N} (hB : B ∈ LogicUnity.CrossRepo.WeakBase.Pw D L) {y : 𝔐.N} (hy : LogicUnity.CrossRepo.WeakBase.ClosedB D L B y) (hn : LogicUnity.CrossRepo.WeakBase.len y = ↑n) {C : Set 𝔐.N}
+  (hC : C ∈ 𝔐.sets) (ne : ∃ c, c ∈ C) (sub : ∀ c ∈ C, LogicUnity.CrossRepo.WeakBase.CopB D L B y c) :
+  ∃ c ∈ C, ∀ c' ∈ C, (∀ p < LogicUnity.CrossRepo.WeakBase.len y, ¬LogicUnity.CrossRepo.WeakBase.LexS L (LogicUnity.CrossRepo.WeakBase.ent c p) (LogicUnity.CrossRepo.WeakBase.ent c' p)) → c' = c
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Hnd.minB_iff: 1
+LogicUnity.CrossRepo.WeakBase.Hnd.minB_iff.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] :
+  LogicUnity.CrossRepo.WeakBase.Hnd.MinB 𝔐 ↔ LogicUnity.CrossRepo.WeakBase.ISig2 𝔐
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Hnd.minB_prv: 1
+LogicUnity.CrossRepo.WeakBase.Hnd.minB_prv :
+  LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA
+    (LogicUnity.CrossRepo.WeakBase.Syn.Fml.iff LogicUnity.CrossRepo.WeakBase.Syn.isigSent (LogicUnity.CrossRepo.WeakBase.Syn.tr LogicUnity.CrossRepo.WeakBase.Hnd.minBX))
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Hnd.pw_iff: 1
+LogicUnity.CrossRepo.WeakBase.Hnd.pw_iff.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] :
+  (∀ (D L : Set 𝔐.N), LogicUnity.CrossRepo.WeakBase.WO D L → LogicUnity.CrossRepo.WeakBase.WO (LogicUnity.CrossRepo.WeakBase.Pw D L) (LogicUnity.CrossRepo.WeakBase.LexL L)) ↔
+    LogicUnity.CrossRepo.WeakBase.SigmaCA 𝔐
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Hnd.pw_prv: 1
+LogicUnity.CrossRepo.WeakBase.Hnd.pw_prv :
+  LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA
+    (LogicUnity.CrossRepo.WeakBase.Syn.tr (LogicUnity.CrossRepo.WeakBase.Syn.rangeX.iff LogicUnity.CrossRepo.WeakBase.Hnd.pwX))
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Kpi.pi1_aca: 1
+LogicUnity.CrossRepo.WeakBase.Kpi.pi1_aca.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} (h : LogicUnity.CrossRepo.WeakBase.Syn.Mod 𝔐 LogicUnity.CrossRepo.WeakBase.Kpi.PI1) :
+  LogicUnity.CrossRepo.WeakBase.Syn.Mod 𝔐 LogicUnity.CrossRepo.WeakBase.Syn.ACA
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Kru.kt_of_ktl: 1
+LogicUnity.CrossRepo.WeakBase.Kru.kt_of_ktl.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {P Q e : 𝔐.N}
+  (h : LogicUnity.CrossRepo.WeakBase.Kru.KTl 𝔐 e LogicUnity.CrossRepo.WeakBase.Kru.three) : LogicUnity.CrossRepo.WeakBase.KT 𝔐 P Q
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Kru.ktl_iff: 1
+LogicUnity.CrossRepo.WeakBase.Kru.ktl_iff.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] (e n : 𝔐.N) :
+  LogicUnity.CrossRepo.WeakBase.Kru.KTl 𝔐 e n ↔ LogicUnity.CrossRepo.WeakBase.Kru.KTl 𝔐 0 n
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Kru.one_of_kt: 1
+LogicUnity.CrossRepo.WeakBase.Kru.one_of_kt.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐]
+  (w : LogicUnity.CrossRepo.WeakBase.KT 𝔐 LogicUnity.CrossRepo.WeakBase.sig4 LogicUnity.CrossRepo.WeakBase.sig4) (e : 𝔐.N) :
+  LogicUnity.CrossRepo.WeakBase.Kru.Kfin 𝔐 e LogicUnity.CrossRepo.WeakBase.Kru.three 1
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Kru.wo_of_ktl: 1
+LogicUnity.CrossRepo.WeakBase.Kru.wo_of_ktl.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {e : 𝔐.N}
+  (h : LogicUnity.CrossRepo.WeakBase.Kru.KTl 𝔐 e LogicUnity.CrossRepo.WeakBase.Kru.three) :
+  LogicUnity.CrossRepo.WeakBase.WO {U | LogicUnity.CrossRepo.WeakBase.Cod U} (LogicUnity.CrossRepo.WeakBase.relSet fun U V => LogicUnity.CrossRepo.WeakBase.cLt U V)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Lsn.fewB_prv: 1
+LogicUnity.CrossRepo.WeakBase.Lsn.fewB_prv : LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA (LogicUnity.CrossRepo.WeakBase.Syn.tr LogicUnity.CrossRepo.WeakBase.Lsn.fewBX)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Lsn.fewM_prv: 1
+LogicUnity.CrossRepo.WeakBase.Lsn.fewM_prv : LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA (LogicUnity.CrossRepo.WeakBase.Syn.tr LogicUnity.CrossRepo.WeakBase.Lsn.fewMX)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Lsn.few_add: 1
+LogicUnity.CrossRepo.WeakBase.Lsn.few_add.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] (n : 𝔐.N) :
+  ∃ T,
+    LogicUnity.CrossRepo.WeakBase.IsSeq T ∧
+      ∀ (P : 𝔐.N),
+        (∃ a < LogicUnity.CrossRepo.WeakBase.len T, LogicUnity.CrossRepo.WeakBase.ent T a = P) ↔
+          ∃ D L,
+            LogicUnity.CrossRepo.WeakBase.Lin D L ∧
+              ∃ B y, B ∈ LogicUnity.CrossRepo.WeakBase.Pw D L ∧ LogicUnity.CrossRepo.WeakBase.ClosedB D L B y ∧ LogicUnity.CrossRepo.WeakBase.DatB D L B P y ∧ LogicUnity.CrossRepo.WeakBase.len y = n
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Lsn.few_mul: 1
+LogicUnity.CrossRepo.WeakBase.Lsn.few_mul.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] (n : 𝔐.N) :
+  ∃ T,
+    LogicUnity.CrossRepo.WeakBase.IsSeq T ∧
+      ∀ (P : 𝔐.N),
+        (∃ a < LogicUnity.CrossRepo.WeakBase.len T, LogicUnity.CrossRepo.WeakBase.ent T a = P) ↔
+          ∃ D L, LogicUnity.CrossRepo.WeakBase.Lin D L ∧ ∃ y, LogicUnity.CrossRepo.WeakBase.Res.ClosedM D L y ∧ LogicUnity.CrossRepo.WeakBase.Res.DatM D L P y ∧ LogicUnity.CrossRepo.WeakBase.len y = n
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Lsn.liesB_prv: 1
+LogicUnity.CrossRepo.WeakBase.Lsn.liesB_prv :
+  LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA (LogicUnity.CrossRepo.WeakBase.Syn.tr LogicUnity.CrossRepo.WeakBase.Lsn.liesBX)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Lsn.liesM_prv: 1
+LogicUnity.CrossRepo.WeakBase.Lsn.liesM_prv :
+  LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA (LogicUnity.CrossRepo.WeakBase.Syn.tr LogicUnity.CrossRepo.WeakBase.Lsn.liesMX)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Lsn.lies_add: 1
+LogicUnity.CrossRepo.WeakBase.Lsn.lies_add.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {D L : Set 𝔐.N} (l : LogicUnity.CrossRepo.WeakBase.Lin D L) {B s : 𝔐.N}
+  (hB : B ∈ LogicUnity.CrossRepo.WeakBase.Pw D L) (hs : ∀ i < LogicUnity.CrossRepo.WeakBase.len s, LogicUnity.CrossRepo.WeakBase.ent s i ∈ LogicUnity.CrossRepo.WeakBase.Pw D L) :
+  ∃ P y σ,
+    (LogicUnity.CrossRepo.WeakBase.ClosedB D L B y ∧ LogicUnity.CrossRepo.WeakBase.DatB D L B P y ∧ LogicUnity.CrossRepo.WeakBase.Res.Plc y s σ) ∧
+      ∀ (D' L' : Set 𝔐.N),
+        LogicUnity.CrossRepo.WeakBase.Lin D' L' →
+          ∀ (B' y' : 𝔐.N),
+            B' ∈ LogicUnity.CrossRepo.WeakBase.Pw D' L' →
+              LogicUnity.CrossRepo.WeakBase.ClosedB D' L' B' y' → LogicUnity.CrossRepo.WeakBase.DatB D' L' B' P y' → LogicUnity.CrossRepo.WeakBase.Lsn.LookB D L B D' L' B' y y'
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Lsn.lies_mul: 1
+LogicUnity.CrossRepo.WeakBase.Lsn.lies_mul.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {D L : Set 𝔐.N} (l : LogicUnity.CrossRepo.WeakBase.Lin D L) {s : 𝔐.N}
+  (hs :
+    ∀ i < LogicUnity.CrossRepo.WeakBase.len s,
+      LogicUnity.CrossRepo.WeakBase.ent s i ∈ LogicUnity.CrossRepo.WeakBase.Pw (LogicUnity.CrossRepo.WeakBase.Res.FD D) (LogicUnity.CrossRepo.WeakBase.Res.FL L)) :
+  ∃ P y σ,
+    (LogicUnity.CrossRepo.WeakBase.Res.ClosedM D L y ∧ LogicUnity.CrossRepo.WeakBase.Res.DatM D L P y ∧ LogicUnity.CrossRepo.WeakBase.Res.Plc y s σ) ∧
+      ∀ (D' L' : Set 𝔐.N),
+        LogicUnity.CrossRepo.WeakBase.Lin D' L' →
+          ∀ (y' : 𝔐.N), LogicUnity.CrossRepo.WeakBase.Res.ClosedM D' L' y' → LogicUnity.CrossRepo.WeakBase.Res.DatM D' L' P y' → LogicUnity.CrossRepo.WeakBase.Lsn.LookM D L D' L' y y'
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Lsn.rebB_lists: 1
+LogicUnity.CrossRepo.WeakBase.Lsn.rebB_lists (β : Ordinal.{0}) {m : ℕ} (hm : 0 < m) (Θ : Set ℕ) :
+  ∃ Φ T,
+    LogicUnity.CrossRepo.WeakBase.Omr.Sys.InvS (fun x => β + x) m Φ ∧
+      LogicUnity.CrossRepo.WeakBase.Lsn.Conc (fun x => β + x) m Φ T ∧
+        (LogicUnity.CrossRepo.WeakBase.Lsn.Lst (LogicUnity.CrossRepo.WeakBase.Omr.sysB β) T).Finite ∧
+          LogicUnity.CrossRepo.WeakBase.Lsn.Lst (LogicUnity.CrossRepo.WeakBase.Omr.sysB β) T ⊆ Θ ∧
+            ∀ (D L : Set LogicUnity.CrossRepo.WeakBase.standard.N) (φ : ℕ → Ordinal.{0}) (κ : Ordinal.{0}) (B : LogicUnity.CrossRepo.WeakBase.standard.N),
+              LogicUnity.CrossRepo.WeakBase.Lin D L →
+                LogicUnity.CrossRepo.WeakBase.Std.Rk D L φ κ →
+                  B ∈ LogicUnity.CrossRepo.WeakBase.Pw D L →
+                    LogicUnity.CrossRepo.WeakBase.Std.ev φ B = β →
+                      (∀ (s : LogicUnity.CrossRepo.WeakBase.standard.N),
+                          LogicUnity.CrossRepo.WeakBase.Reb.MinB D L B m Θ s ↔
+                            ∃ t ∈ LogicUnity.CrossRepo.WeakBase.Lsn.Lst (LogicUnity.CrossRepo.WeakBase.Omr.sysB β) T, LogicUnity.CrossRepo.WeakBase.Reb.LeaT D L B m t s) ∧
+                        ∀ (s : LogicUnity.CrossRepo.WeakBase.standard.N),
+                          LogicUnity.CrossRepo.WeakBase.Res.Pts D L m s →
+                            LogicUnity.CrossRepo.WeakBase.Reb.TypInB D L B Θ s →
+                              ∃ t ∈ LogicUnity.CrossRepo.WeakBase.Lsn.Lst (LogicUnity.CrossRepo.WeakBase.Omr.sysB β) T,
+                                ∃ s', LogicUnity.CrossRepo.WeakBase.Reb.LeaT D L B m t s' ∧ LogicUnity.CrossRepo.WeakBase.Res.Abv L m s' s
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Lsn.rebB_nat: 1
+LogicUnity.CrossRepo.WeakBase.Lsn.rebB_nat : LogicUnity.CrossRepo.WeakBase.Reb.RebB LogicUnity.CrossRepo.WeakBase.standard
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Lsn.repS_prv: 1
+LogicUnity.CrossRepo.WeakBase.Lsn.repS_prv : LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA (LogicUnity.CrossRepo.WeakBase.Syn.tr LogicUnity.CrossRepo.WeakBase.Lsn.repSX)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Lsn.rep_all: 1
+LogicUnity.CrossRepo.WeakBase.Lsn.rep_all.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] :
+  ∃ O ∈ 𝔐.sets,
+    (∀ (P : 𝔐.N), P ∈ O ↔ LogicUnity.CrossRepo.WeakBase.Omr.PatB P) ∧
+      ∀ (D L : Set 𝔐.N),
+        LogicUnity.CrossRepo.WeakBase.Lin D L →
+          ∀ (B y : 𝔐.N),
+            B ∈ LogicUnity.CrossRepo.WeakBase.Pw D L →
+              LogicUnity.CrossRepo.WeakBase.Tup (LogicUnity.CrossRepo.WeakBase.Pw D L) (LogicUnity.CrossRepo.WeakBase.LexL L) (LogicUnity.CrossRepo.WeakBase.len y) y →
+                (LogicUnity.CrossRepo.WeakBase.ClosedB D L B y ↔ ∃ P ∈ O, LogicUnity.CrossRepo.WeakBase.DatB D L B P y)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Lsn.resB_nat: 1
+LogicUnity.CrossRepo.WeakBase.Lsn.resB_nat {m : ℕ} (hm : 0 < m) : LogicUnity.CrossRepo.WeakBase.Res.ResB LogicUnity.CrossRepo.WeakBase.standard m
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Lsn.resM_nat: 1
+LogicUnity.CrossRepo.WeakBase.Lsn.resM_nat {m : ℕ} (hm : 0 < m) : LogicUnity.CrossRepo.WeakBase.Res.ResM LogicUnity.CrossRepo.WeakBase.standard m
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Lst.leastB_true: 1
+LogicUnity.CrossRepo.WeakBase.Lst.leastB_true {D L : Set ℕ} {φ : ℕ → Ordinal.{0}} {κ : Ordinal.{0}} (l : LogicUnity.CrossRepo.WeakBase.Lin D L) (R : LogicUnity.CrossRepo.WeakBase.Std.Rk D L φ κ)
+  {B : ℕ} (hB : B ∈ LogicUnity.CrossRepo.WeakBase.Pw D L) {P : (LogicUnity.CrossRepo.MainBenchMrp.rep fun x => LogicUnity.CrossRepo.WeakBase.Std.ev φ B + x).Pat}
+  {a : Fin ((LogicUnity.CrossRepo.MainBenchMrp.rep fun x => LogicUnity.CrossRepo.WeakBase.Std.ev φ B + x).size P) → ↑(Set.Iio (Ordinal.omega0 ^ κ))} {y c : ℕ}
+  (hy : LogicUnity.CrossRepo.WeakBase.ClosedB D L B y) (ha : (LogicUnity.CrossRepo.MainBenchMrp.rep fun x => LogicUnity.CrossRepo.WeakBase.Std.ev φ B + x).Copy P (Ordinal.omega0 ^ κ) a)
+  (n : LogicUnity.CrossRepo.WeakBase.Omr.Nam D L φ y a) :
+  LogicUnity.CrossRepo.WeakBase.LeastB D L B y c ↔
+    ∃ d, (LogicUnity.CrossRepo.MainBenchMrp.rep fun x => LogicUnity.CrossRepo.WeakBase.Std.ev φ B + x).LeastCopy P (Ordinal.omega0 ^ κ) d ∧ LogicUnity.CrossRepo.WeakBase.Omr.Nam D L φ c d
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Lst.leastM_true: 1
+LogicUnity.CrossRepo.WeakBase.Lst.leastM_true {D L : Set ℕ} {φ : ℕ → Ordinal.{0}} {κ : Ordinal.{0}} (l : LogicUnity.CrossRepo.WeakBase.Lin D L) (R : LogicUnity.CrossRepo.WeakBase.Std.Rk D L φ κ)
+  {P : (LogicUnity.CrossRepo.MainBenchMrp.rep fun x => Ordinal.omega0 * x).Pat}
+  {a : Fin ((LogicUnity.CrossRepo.MainBenchMrp.rep fun x => Ordinal.omega0 * x).size P) → ↑(Set.Iio (Ordinal.omega0 ^ (Ordinal.omega0 + κ)))} {y c : ℕ}
+  (hy : LogicUnity.CrossRepo.WeakBase.Res.ClosedM D L y) (ha : (LogicUnity.CrossRepo.MainBenchMrp.rep fun x => Ordinal.omega0 * x).Copy P (Ordinal.omega0 ^ (Ordinal.omega0 + κ)) a)
+  (n : LogicUnity.CrossRepo.WeakBase.Omr.Nam (LogicUnity.CrossRepo.WeakBase.Res.FD D) (LogicUnity.CrossRepo.WeakBase.Res.FL L) (LogicUnity.CrossRepo.WeakBase.Omr.rks φ) y a) :
+  LogicUnity.CrossRepo.WeakBase.Omc.LeastM D L y c ↔
+    ∃ d,
+      (LogicUnity.CrossRepo.MainBenchMrp.rep fun x => Ordinal.omega0 * x).LeastCopy P (Ordinal.omega0 ^ (Ordinal.omega0 + κ)) d ∧
+        LogicUnity.CrossRepo.WeakBase.Omr.Nam (LogicUnity.CrossRepo.WeakBase.Res.FD D) (LogicUnity.CrossRepo.WeakBase.Res.FL L) (LogicUnity.CrossRepo.WeakBase.Omr.rks φ) c d
+  axioms: [propext, Classical.choice, Quot.sound]
+=== MainBench.Cln.clos_list: 1
+LogicUnity.CrossRepo.MainBench.Cln.clos_list.{u, v} {m : ℕ} (Θ : Set (LogicUnity.CrossRepo.MainBench.Cln.Ty m)) :
+  ∃ T, T.Finite ∧ T ⊆ Θ ∧ ∀ (w : LogicUnity.CrossRepo.MainBench.Iterate), LogicUnity.CrossRepo.MainBench.Cln.Srv ⋯ ⋯ w.I Θ T
+  axioms: [propext, Classical.choice, Quot.sound]
+=== MainBench.Cln.shifts_no: 1
+LogicUnity.CrossRepo.MainBench.Cln.shifts_no.{u, v} :
+  ∃ R,
+    (∀ (w w' : LogicUnity.CrossRepo.MainBench.Iterate) (σ : w.I → w'.I),
+        StrictMono σ → ∀ (x : Fin 1 → (LogicUnity.CrossRepo.MainMeasSum.plus ⋯ ⋯).Iter w.I), R w' (LogicUnity.CrossRepo.MainMeasLab.shf ⋯ ⋯ ⋯ ⋯ σ ∘ x) ↔ R w x) ∧
+      ∀ (w : LogicUnity.CrossRepo.MainBench.Iterate) (T : Set (LogicUnity.CrossRepo.MainBench.Cln.Ty 1)),
+        ¬∀ (x : Fin 1 → (LogicUnity.CrossRepo.MainMeasSum.plus ⋯ ⋯).Iter w.I), Minimal (R w) x ↔ ∃ q ∈ T, LogicUnity.CrossRepo.MainBench.Cln.LeaTy ⋯ ⋯ q x
+  axioms: [propext, Classical.choice, Quot.sound]
+=== MainBench.Cln.srv_all: 1
+LogicUnity.CrossRepo.MainBench.Cln.srv_all.{u, w} {θ θ' : Cardinal.{u}} (r : θ.IsRegular) (h : Cardinal.aleph0 < θ) (r' : θ'.IsRegular) (h' : Cardinal.aleph0 < θ') {J : Type w} [LinearOrder J] {m : ℕ}
+  [WellFoundedLT J] {Θ T : Set (LogicUnity.CrossRepo.MainBench.Cln.Ty m)} (H : LogicUnity.CrossRepo.MainBench.Cln.Srv r h ℕ Θ T) : LogicUnity.CrossRepo.MainBench.Cln.Srv r' h' J Θ T
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Mif.every_prv: 1
+LogicUnity.CrossRepo.WeakBase.Mif.every_prv : LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA LogicUnity.CrossRepo.WeakBase.Mif.everySent
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Mif.finX_prv: 1
+LogicUnity.CrossRepo.WeakBase.Mif.finX_prv : LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA LogicUnity.CrossRepo.WeakBase.Mif.finSent
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Mif.min_list: 1
+LogicUnity.CrossRepo.WeakBase.Mif.min_list.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {D' L : Set 𝔐.N} (l : LogicUnity.CrossRepo.WeakBase.Lin D' L)
+  (G : LogicUnity.CrossRepo.WeakBase.GoodO D' L) {D b : 𝔐.N} (n0 : 0 < LogicUnity.CrossRepo.WeakBase.fst D) (Bn : LogicUnity.CrossRepo.WeakBase.Clr.Bnd (LogicUnity.CrossRepo.WeakBase.fst D) b) :
+  ∃ s, LogicUnity.CrossRepo.WeakBase.IsSeq s ∧ LogicUnity.CrossRepo.WeakBase.len s ≤ b ∧ LogicUnity.CrossRepo.WeakBase.Mif.LisD D' L D s
+  axioms: [propext, Classical.choice, Quot.sound]
+=== More.ca_iff_closD: 1
+LogicUnity.CrossRepo.WeakBase.More.ca_iff_closD.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] :
+  LogicUnity.CrossRepo.WeakBase.SigmaCA 𝔐 ↔ LogicUnity.CrossRepo.WeakBase.More.ClosFunD 𝔐
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Nty.nm_eq: 1
+LogicUnity.CrossRepo.WeakBase.Nty.nm_eq.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] (D L : Set 𝔐.N) :
+  LogicUnity.CrossRepo.WeakBase.NmD D L =
+      LogicUnity.CrossRepo.WeakBase.Pw (LogicUnity.CrossRepo.WeakBase.Clr.PrD (LogicUnity.CrossRepo.WeakBase.Nty.OD D) (LogicUnity.CrossRepo.WeakBase.Nty.WD 𝔐))
+        (LogicUnity.CrossRepo.WeakBase.Clr.PrL (LogicUnity.CrossRepo.WeakBase.Nty.OL L) (LogicUnity.CrossRepo.WeakBase.Nty.WL 𝔐)) ∧
+    LogicUnity.CrossRepo.WeakBase.NmL L = LogicUnity.CrossRepo.WeakBase.LexL (LogicUnity.CrossRepo.WeakBase.Clr.PrL (LogicUnity.CrossRepo.WeakBase.Nty.OL L) (LogicUnity.CrossRepo.WeakBase.Nty.WL 𝔐))
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Nty.nm_nat: 1
+LogicUnity.CrossRepo.WeakBase.Nty.nm_nat.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] :
+  ∃ F,
+    LogicUnity.CrossRepo.WeakBase.Clr.Iso (LogicUnity.CrossRepo.WeakBase.NmD Set.univ (LogicUnity.CrossRepo.WeakBase.NLt 𝔐)) (LogicUnity.CrossRepo.WeakBase.NmL (LogicUnity.CrossRepo.WeakBase.NLt 𝔐))
+      (LogicUnity.CrossRepo.WeakBase.Pw (LogicUnity.CrossRepo.WeakBase.Nty.ΛD 𝔐) (LogicUnity.CrossRepo.WeakBase.Nty.ΛL 𝔐)) (LogicUnity.CrossRepo.WeakBase.LexL (LogicUnity.CrossRepo.WeakBase.Nty.ΛL 𝔐))
+      F
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Nty.nm_om: 1
+LogicUnity.CrossRepo.WeakBase.Nty.nm_om.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {m : 𝔐.N} (m0 : 0 < m) :
+  ∃ F,
+    LogicUnity.CrossRepo.WeakBase.Clr.Iso (LogicUnity.CrossRepo.WeakBase.NmD (LogicUnity.CrossRepo.WeakBase.Ret.EM 𝔐 m) (LogicUnity.CrossRepo.WeakBase.Rea.L2 𝔐))
+      (LogicUnity.CrossRepo.WeakBase.NmL (LogicUnity.CrossRepo.WeakBase.Rea.L2 𝔐))
+      (LogicUnity.CrossRepo.WeakBase.Pw (LogicUnity.CrossRepo.WeakBase.Clr.PrD (LogicUnity.CrossRepo.WeakBase.Nty.Bl 𝔐 m) (LogicUnity.CrossRepo.WeakBase.Nty.ΛD 𝔐))
+        (LogicUnity.CrossRepo.WeakBase.Clr.PrL (LogicUnity.CrossRepo.WeakBase.NLt 𝔐) (LogicUnity.CrossRepo.WeakBase.Nty.ΛL 𝔐)))
+      (LogicUnity.CrossRepo.WeakBase.LexL (LogicUnity.CrossRepo.WeakBase.Clr.PrL (LogicUnity.CrossRepo.WeakBase.NLt 𝔐) (LogicUnity.CrossRepo.WeakBase.Nty.ΛL 𝔐))) F
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Nty.nm_sq: 1
+LogicUnity.CrossRepo.WeakBase.Nty.nm_sq.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] :
+  ∃ F,
+    LogicUnity.CrossRepo.WeakBase.Clr.Iso (LogicUnity.CrossRepo.WeakBase.NmD (LogicUnity.CrossRepo.WeakBase.Rea.E2 𝔐) (LogicUnity.CrossRepo.WeakBase.Rea.L2 𝔐))
+      (LogicUnity.CrossRepo.WeakBase.NmL (LogicUnity.CrossRepo.WeakBase.Rea.L2 𝔐))
+      (LogicUnity.CrossRepo.WeakBase.Pw (LogicUnity.CrossRepo.WeakBase.Clr.PrD Set.univ (LogicUnity.CrossRepo.WeakBase.Nty.ΛD 𝔐))
+        (LogicUnity.CrossRepo.WeakBase.Clr.PrL (LogicUnity.CrossRepo.WeakBase.NLt 𝔐) (LogicUnity.CrossRepo.WeakBase.Nty.ΛL 𝔐)))
+      (LogicUnity.CrossRepo.WeakBase.LexL (LogicUnity.CrossRepo.WeakBase.Clr.PrL (LogicUnity.CrossRepo.WeakBase.NLt 𝔐) (LogicUnity.CrossRepo.WeakBase.Nty.ΛL 𝔐))) F
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Nty.resC_all: 1
+LogicUnity.CrossRepo.WeakBase.Nty.resC_all.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] :
+  (∀ (m : 𝔐.N), 0 < m → LogicUnity.CrossRepo.WeakBase.Ret.ResC 𝔐 m) ↔ LogicUnity.CrossRepo.WeakBase.Nty.WOa (LogicUnity.CrossRepo.WeakBase.Nty.ΛD 𝔐) (LogicUnity.CrossRepo.WeakBase.Nty.ΛL 𝔐)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Nty.resC_all_prv: 1
+LogicUnity.CrossRepo.WeakBase.Nty.resC_all_prv :
+  LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA (LogicUnity.CrossRepo.WeakBase.Syn.tr LogicUnity.CrossRepo.WeakBase.Nty.allX)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Nty.resC_iff: 1
+LogicUnity.CrossRepo.WeakBase.Nty.resC_iff.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {m : 𝔐.N} (m0 : 0 < m) :
+  LogicUnity.CrossRepo.WeakBase.Ret.ResC 𝔐 m ↔ LogicUnity.CrossRepo.WeakBase.Nty.WOt (LogicUnity.CrossRepo.WeakBase.Nty.ΛD 𝔐) (LogicUnity.CrossRepo.WeakBase.Nty.ΛL 𝔐) m
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Nty.resC_prv: 1
+LogicUnity.CrossRepo.WeakBase.Nty.resC_prv : LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA (LogicUnity.CrossRepo.WeakBase.Syn.tr LogicUnity.CrossRepo.WeakBase.Nty.resX)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Nty.resC_std: 1
+LogicUnity.CrossRepo.WeakBase.Nty.resC_std.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {m : ℕ} (hm : m ≠ 0) :
+  LogicUnity.CrossRepo.WeakBase.Ret.ResC 𝔐 ↑m ↔
+    LogicUnity.CrossRepo.WeakBase.WO (LogicUnity.CrossRepo.WeakBase.Pw (LogicUnity.CrossRepo.WeakBase.Nty.ΛD 𝔐) (LogicUnity.CrossRepo.WeakBase.Nty.ΛL 𝔐))
+      (LogicUnity.CrossRepo.WeakBase.LexL (LogicUnity.CrossRepo.WeakBase.Nty.ΛL 𝔐))
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Omc.all_mul: 1
+LogicUnity.CrossRepo.WeakBase.Omc.all_mul.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {D L : Set 𝔐.N} (w : LogicUnity.CrossRepo.WeakBase.WO D L) :
+  LogicUnity.CrossRepo.WeakBase.Omc.LeaAtM D L ∧ LogicUnity.CrossRepo.WeakBase.Omc.CmpAtM D L ∧ LogicUnity.CrossRepo.WeakBase.Omc.OccAtM D L ∧ LogicUnity.CrossRepo.WeakBase.Omc.CmpPAtM D L
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Omc.cmpPM_prv: 1
+LogicUnity.CrossRepo.WeakBase.Omc.cmpPM_prv :
+  LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA (LogicUnity.CrossRepo.WeakBase.Syn.tr LogicUnity.CrossRepo.WeakBase.Omc.cmpPMX)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Omc.cmp_all: 1
+LogicUnity.CrossRepo.WeakBase.Omc.cmp_all.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] :
+  ∃ F ∈ 𝔐.sets,
+    ∀ (D L : Set 𝔐.N),
+      LogicUnity.CrossRepo.WeakBase.WO D L →
+        ∀ (P Q c c' : 𝔐.N),
+          LogicUnity.CrossRepo.WeakBase.Omc.LeaPM D L P c →
+            LogicUnity.CrossRepo.WeakBase.Omc.LeaPM D L Q c' →
+              ∀ p < LogicUnity.CrossRepo.WeakBase.len c,
+                ∀ q < LogicUnity.CrossRepo.WeakBase.len c',
+                  LogicUnity.CrossRepo.WeakBase.RCA0.pair (LogicUnity.CrossRepo.WeakBase.RCA0.pair P p) (LogicUnity.CrossRepo.WeakBase.RCA0.pair Q q) ∈ F ↔
+                    LogicUnity.CrossRepo.WeakBase.LexS (LogicUnity.CrossRepo.WeakBase.Res.FL L) (LogicUnity.CrossRepo.WeakBase.ent c p) (LogicUnity.CrossRepo.WeakBase.ent c' q)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Omc.leaM_prv: 1
+LogicUnity.CrossRepo.WeakBase.Omc.leaM_prv : LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA (LogicUnity.CrossRepo.WeakBase.Syn.tr LogicUnity.CrossRepo.WeakBase.Omc.leaMX)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Omc.minM_iff: 1
+LogicUnity.CrossRepo.WeakBase.Omc.minM_iff.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] :
+  LogicUnity.CrossRepo.WeakBase.Omc.MinM 𝔐 ↔ LogicUnity.CrossRepo.WeakBase.ISig2 𝔐
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Omc.minM_prv: 1
+LogicUnity.CrossRepo.WeakBase.Omc.minM_prv :
+  LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA
+    (LogicUnity.CrossRepo.WeakBase.Syn.Fml.iff LogicUnity.CrossRepo.WeakBase.Syn.isigSent (LogicUnity.CrossRepo.WeakBase.Syn.tr LogicUnity.CrossRepo.WeakBase.Omc.minMX))
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Omc.occM_prv: 1
+LogicUnity.CrossRepo.WeakBase.Omc.occM_prv : LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA (LogicUnity.CrossRepo.WeakBase.Syn.tr LogicUnity.CrossRepo.WeakBase.Omc.occMX)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Omc.recB_prv: 1
+LogicUnity.CrossRepo.WeakBase.Omc.recB_prv : LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA (LogicUnity.CrossRepo.WeakBase.Syn.tr LogicUnity.CrossRepo.WeakBase.Omc.recBX)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Omc.recM_prv: 1
+LogicUnity.CrossRepo.WeakBase.Omc.recM_prv : LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA (LogicUnity.CrossRepo.WeakBase.Syn.tr LogicUnity.CrossRepo.WeakBase.Omc.recMX)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Omc.rec_add: 1
+LogicUnity.CrossRepo.WeakBase.Omc.rec_add.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {D L D' L' : Set 𝔐.N} (l : LogicUnity.CrossRepo.WeakBase.Lin D L)
+  (l' : LogicUnity.CrossRepo.WeakBase.Lin D' L') {B B' : 𝔐.N} (hB : B ∈ LogicUnity.CrossRepo.WeakBase.Pw D L) {G : Set 𝔐.N} (g : LogicUnity.CrossRepo.WeakBase.IsFun G) :
+  LogicUnity.CrossRepo.WeakBase.Omc.KeepB D L B D' L' B' g.val ↔
+    ∃ F,
+      ∃ (σ : LogicUnity.CrossRepo.WeakBase.IsFun F),
+        LogicUnity.CrossRepo.WeakBase.Inc D L D' L' σ ∧
+          (∀ x ∈ LogicUnity.CrossRepo.WeakBase.Pw D L, LogicUnity.CrossRepo.WeakBase.SeqR (LogicUnity.CrossRepo.WeakBase.Omc.Ap D σ) x (g.val x)) ∧
+            LogicUnity.CrossRepo.WeakBase.SeqR (LogicUnity.CrossRepo.WeakBase.Omc.Ap D σ) B B'
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Omc.rec_mul: 1
+LogicUnity.CrossRepo.WeakBase.Omc.rec_mul.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {D L D' L' : Set 𝔐.N} (l : LogicUnity.CrossRepo.WeakBase.Lin D L)
+  (l' : LogicUnity.CrossRepo.WeakBase.Lin D' L') {G : Set 𝔐.N} (g : LogicUnity.CrossRepo.WeakBase.IsFun G) :
+  LogicUnity.CrossRepo.WeakBase.Omc.KeepM D L D' L' g.val ↔
+    ∃ F,
+      ∃ (σ : LogicUnity.CrossRepo.WeakBase.IsFun F),
+        LogicUnity.CrossRepo.WeakBase.Inc D L D' L' σ ∧
+          ∀ x ∈ LogicUnity.CrossRepo.WeakBase.Pw (LogicUnity.CrossRepo.WeakBase.Res.FD D) (LogicUnity.CrossRepo.WeakBase.Res.FL L),
+            LogicUnity.CrossRepo.WeakBase.SeqR (LogicUnity.CrossRepo.WeakBase.Res.RM (LogicUnity.CrossRepo.WeakBase.Omc.Ap D σ)) x (g.val x)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Omc.supM_prv: 1
+LogicUnity.CrossRepo.WeakBase.Omc.supM_prv : LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA (LogicUnity.CrossRepo.WeakBase.Syn.tr LogicUnity.CrossRepo.WeakBase.Omc.supMX)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Omc.sup_ex: 1
+LogicUnity.CrossRepo.WeakBase.Omc.sup_ex.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {D L : Set 𝔐.N} (l : LogicUnity.CrossRepo.WeakBase.Lin D L) {s : 𝔐.N}
+  (hs :
+    ∀ i < LogicUnity.CrossRepo.WeakBase.len s,
+      LogicUnity.CrossRepo.WeakBase.ent s i ∈ LogicUnity.CrossRepo.WeakBase.Pw (LogicUnity.CrossRepo.WeakBase.Res.FD D) (LogicUnity.CrossRepo.WeakBase.Res.FL L)) :
+  ∃ y, LogicUnity.CrossRepo.WeakBase.Res.HullM D L s y
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Omr.closedM_true: 1
+LogicUnity.CrossRepo.WeakBase.Omr.closedM_true {D L : Set ℕ} {φ : ℕ → Ordinal.{0}} {κ : Ordinal.{0}} (l : LogicUnity.CrossRepo.WeakBase.Lin D L) (R : LogicUnity.CrossRepo.WeakBase.Std.Rk D L φ κ)
+  {y : ℕ}
+  (hy :
+    LogicUnity.CrossRepo.WeakBase.Tup (LogicUnity.CrossRepo.WeakBase.Pw (LogicUnity.CrossRepo.WeakBase.Res.FD D) (LogicUnity.CrossRepo.WeakBase.Res.FL L))
+      (LogicUnity.CrossRepo.WeakBase.LexL (LogicUnity.CrossRepo.WeakBase.Res.FL L)) (LogicUnity.CrossRepo.WeakBase.Std.ln y) y) :
+  LogicUnity.CrossRepo.WeakBase.Res.ClosedM D L y ↔
+    LogicUnity.CrossRepo.MainBenchMrp.ClS (fun x => Ordinal.omega0 * x) (LogicUnity.CrossRepo.WeakBase.Std.vs (LogicUnity.CrossRepo.WeakBase.Omr.rks φ) (Ordinal.omega0 + κ) y)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Omr.copM_true: 1
+LogicUnity.CrossRepo.WeakBase.Omr.copM_true {D L : Set ℕ} {φ : ℕ → Ordinal.{0}} {κ : Ordinal.{0}} (l : LogicUnity.CrossRepo.WeakBase.Lin D L) (R : LogicUnity.CrossRepo.WeakBase.Std.Rk D L φ κ)
+  {y c : ℕ} (hy : LogicUnity.CrossRepo.WeakBase.Res.ClosedM D L y) (hc : LogicUnity.CrossRepo.WeakBase.Res.ClosedM D L c) :
+  LogicUnity.CrossRepo.WeakBase.Omc.CopM D L y c ↔
+    LogicUnity.CrossRepo.MainBenchMrp.IsoS (fun x => Ordinal.omega0 * x) (LogicUnity.CrossRepo.WeakBase.Std.vs (LogicUnity.CrossRepo.WeakBase.Omr.rks φ) (Ordinal.omega0 + κ) y)
+      (LogicUnity.CrossRepo.WeakBase.Std.vs (LogicUnity.CrossRepo.WeakBase.Omr.rks φ) (Ordinal.omega0 + κ) c)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Omr.first_of_leaFM: 1
+LogicUnity.CrossRepo.WeakBase.Omr.first_of_leaFM.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {D L : Set 𝔐.N} (l : LogicUnity.CrossRepo.WeakBase.Lin D L)
+  (inf : LogicUnity.CrossRepo.WeakBase.Mif.InfO D L) (H : LogicUnity.CrossRepo.WeakBase.Omr.LeaFM D L) : LogicUnity.CrossRepo.WeakBase.Hnd.FstF D L
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Omr.isoB_iff: 1
+LogicUnity.CrossRepo.WeakBase.Omr.isoB_iff.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {D L D' L' : Set 𝔐.N} {B B' y c : 𝔐.N}
+  (l : LogicUnity.CrossRepo.WeakBase.Lin D L) (hB : B ∈ LogicUnity.CrossRepo.WeakBase.Pw D L) (hy : LogicUnity.CrossRepo.WeakBase.ClosedB D L B y)
+  (hc : LogicUnity.CrossRepo.WeakBase.ClosedB D' L' B' c) :
+  (∃ P, LogicUnity.CrossRepo.WeakBase.DatB D L B P y ∧ LogicUnity.CrossRepo.WeakBase.DatB D' L' B' P c) ↔ ∃ h, LogicUnity.CrossRepo.WeakBase.Omr.IsoB D L B D' L' B' y c h
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Omr.isoB_prv: 1
+LogicUnity.CrossRepo.WeakBase.Omr.isoB_prv : LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA (LogicUnity.CrossRepo.WeakBase.Syn.tr LogicUnity.CrossRepo.WeakBase.Omr.isoBX)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Omr.isoM_iff: 1
+LogicUnity.CrossRepo.WeakBase.Omr.isoM_iff.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {D L D' L' : Set 𝔐.N} {y c : 𝔐.N}
+  (l : LogicUnity.CrossRepo.WeakBase.Lin D L) (l' : LogicUnity.CrossRepo.WeakBase.Lin D' L') (hy : LogicUnity.CrossRepo.WeakBase.Res.ClosedM D L y)
+  (hc : LogicUnity.CrossRepo.WeakBase.Res.ClosedM D' L' c) :
+  (∃ P, LogicUnity.CrossRepo.WeakBase.Res.DatM D L P y ∧ LogicUnity.CrossRepo.WeakBase.Res.DatM D' L' P c) ↔ ∃ h, LogicUnity.CrossRepo.WeakBase.Omr.IsoM D L D' L' y c h
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Omr.isoM_prv: 1
+LogicUnity.CrossRepo.WeakBase.Omr.isoM_prv : LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA (LogicUnity.CrossRepo.WeakBase.Syn.tr LogicUnity.CrossRepo.WeakBase.Omr.isoMX)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Omr.keepB_emb: 1
+LogicUnity.CrossRepo.WeakBase.Omr.keepB_emb {D L D' L' : Set ℕ} {φ φ' : ℕ → Ordinal.{0}} {κ κ' : Ordinal.{0}} (l : LogicUnity.CrossRepo.WeakBase.Lin D L)
+  (R : LogicUnity.CrossRepo.WeakBase.Std.Rk D L φ κ) (l' : LogicUnity.CrossRepo.WeakBase.Lin D' L') (R' : LogicUnity.CrossRepo.WeakBase.Std.Rk D' L' φ' κ') {B B' : ℕ}
+  (hB : B ∈ LogicUnity.CrossRepo.WeakBase.Pw D L) (hB' : B' ∈ LogicUnity.CrossRepo.WeakBase.Pw D' L') (β : LogicUnity.CrossRepo.WeakBase.Std.ev φ' B' = LogicUnity.CrossRepo.WeakBase.Std.ev φ B)
+  {g : ℕ → ℕ} :
+  LogicUnity.CrossRepo.WeakBase.Omc.KeepB D L B D' L' B' g ↔
+    ∃ f,
+      (∀ (x : LogicUnity.CrossRepo.WeakBase.standard.N) (hx : x ∈ LogicUnity.CrossRepo.WeakBase.Pw D L),
+          g x ∈ LogicUnity.CrossRepo.WeakBase.Pw D' L' ∧ LogicUnity.CrossRepo.WeakBase.Std.ev φ' (g x) = ↑(f (LogicUnity.CrossRepo.WeakBase.Std.pt l R hx))) ∧
+        (LogicUnity.CrossRepo.MainBenchMrp.rep fun x => LogicUnity.CrossRepo.WeakBase.Std.ev φ B + x).Emb (Ordinal.omega0 ^ κ) (Ordinal.omega0 ^ κ') f
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Omr.keepM_emb: 1
+LogicUnity.CrossRepo.WeakBase.Omr.keepM_emb {D L D' L' : Set ℕ} {φ φ' : ℕ → Ordinal.{0}} {κ κ' : Ordinal.{0}} (l : LogicUnity.CrossRepo.WeakBase.Lin D L)
+  (R : LogicUnity.CrossRepo.WeakBase.Std.Rk D L φ κ) (l' : LogicUnity.CrossRepo.WeakBase.Lin D' L') (R' : LogicUnity.CrossRepo.WeakBase.Std.Rk D' L' φ' κ') {g : ℕ → ℕ} :
+  LogicUnity.CrossRepo.WeakBase.Omc.KeepM D L D' L' g ↔
+    ∃ f,
+      (∀ (x : LogicUnity.CrossRepo.WeakBase.standard.N) (hx : x ∈ LogicUnity.CrossRepo.WeakBase.Pw (LogicUnity.CrossRepo.WeakBase.Res.FD D) (LogicUnity.CrossRepo.WeakBase.Res.FL L)),
+          g x ∈ LogicUnity.CrossRepo.WeakBase.Pw (LogicUnity.CrossRepo.WeakBase.Res.FD D') (LogicUnity.CrossRepo.WeakBase.Res.FL L') ∧
+            LogicUnity.CrossRepo.WeakBase.Std.ev (LogicUnity.CrossRepo.WeakBase.Omr.rks φ') (g x) = ↑(f (LogicUnity.CrossRepo.WeakBase.Std.pt ⋯ ⋯ hx))) ∧
+        (LogicUnity.CrossRepo.MainBenchMrp.rep fun x => Ordinal.omega0 * x).Emb (Ordinal.omega0 ^ (Ordinal.omega0 + κ)) (Ordinal.omega0 ^ (Ordinal.omega0 + κ')) f
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Omr.leaFM_iff: 1
+LogicUnity.CrossRepo.WeakBase.Omr.leaFM_iff.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] :
+  (∀ (D L : Set 𝔐.N), LogicUnity.CrossRepo.WeakBase.WO D L → LogicUnity.CrossRepo.WeakBase.Omr.LeaFM D L) ↔ LogicUnity.CrossRepo.WeakBase.SigmaCA 𝔐
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Omr.leaFM_prv: 1
+LogicUnity.CrossRepo.WeakBase.Omr.leaFM_prv :
+  LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA
+    (LogicUnity.CrossRepo.WeakBase.Syn.tr (LogicUnity.CrossRepo.WeakBase.Syn.rangeX.iff LogicUnity.CrossRepo.WeakBase.Omr.leaFMX))
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Omr.repB_prv: 1
+LogicUnity.CrossRepo.WeakBase.Omr.repB_prv : LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA (LogicUnity.CrossRepo.WeakBase.Syn.tr LogicUnity.CrossRepo.WeakBase.Omr.repBX)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Omr.repM_prv: 1
+LogicUnity.CrossRepo.WeakBase.Omr.repM_prv : LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA (LogicUnity.CrossRepo.WeakBase.Syn.tr LogicUnity.CrossRepo.WeakBase.Omr.repMX)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Omr.rep_add: 1
+LogicUnity.CrossRepo.WeakBase.Omr.rep_add.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {D L : Set 𝔐.N} (l : LogicUnity.CrossRepo.WeakBase.Lin D L) {B y : 𝔐.N}
+  (hB : B ∈ LogicUnity.CrossRepo.WeakBase.Pw D L)
+  (hy : LogicUnity.CrossRepo.WeakBase.Tup (LogicUnity.CrossRepo.WeakBase.Pw D L) (LogicUnity.CrossRepo.WeakBase.LexL L) (LogicUnity.CrossRepo.WeakBase.len y) y) :
+  LogicUnity.CrossRepo.WeakBase.ClosedB D L B y ↔ ∃ P, LogicUnity.CrossRepo.WeakBase.Omr.PatB P ∧ LogicUnity.CrossRepo.WeakBase.DatB D L B P y
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Omr.rep_mul: 1
+LogicUnity.CrossRepo.WeakBase.Omr.rep_mul.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] :
+  ∃ O ∈ 𝔐.sets,
+    (∀ (P : 𝔐.N), P ∈ O ↔ LogicUnity.CrossRepo.WeakBase.Omc.OccM Set.univ (LogicUnity.CrossRepo.WeakBase.NLt 𝔐) P) ∧
+      ∀ (D L : Set 𝔐.N),
+        LogicUnity.CrossRepo.WeakBase.Lin D L →
+          ∀ (y : 𝔐.N),
+            LogicUnity.CrossRepo.WeakBase.Tup (LogicUnity.CrossRepo.WeakBase.Pw (LogicUnity.CrossRepo.WeakBase.Res.FD D) (LogicUnity.CrossRepo.WeakBase.Res.FL L))
+                (LogicUnity.CrossRepo.WeakBase.LexL (LogicUnity.CrossRepo.WeakBase.Res.FL L)) (LogicUnity.CrossRepo.WeakBase.len y) y →
+              (LogicUnity.CrossRepo.WeakBase.Res.ClosedM D L y ↔ ∃ P ∈ O, LogicUnity.CrossRepo.WeakBase.Res.DatM D L P y)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Onl.iff_prv: 1
+LogicUnity.CrossRepo.WeakBase.Onl.iff_prv :
+  LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA
+    ((LogicUnity.CrossRepo.WeakBase.Syn.Fml.and LogicUnity.CrossRepo.WeakBase.Syn.collSent LogicUnity.CrossRepo.WeakBase.Syn.owqSent).imp
+      (LogicUnity.CrossRepo.WeakBase.Syn.tr LogicUnity.CrossRepo.WeakBase.Onl.iffX))
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Onl.one_list_all: 1
+LogicUnity.CrossRepo.WeakBase.Onl.one_list_all.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {D L D' L' : Set 𝔐.N} {B B' : 𝔐.N}
+  (R : LogicUnity.CrossRepo.WeakBase.Reb.RebB 𝔐) (w : LogicUnity.CrossRepo.WeakBase.WO D L) (w' : LogicUnity.CrossRepo.WeakBase.WO D' L') (hB : B ∈ LogicUnity.CrossRepo.WeakBase.Pw D L)
+  (hB' : B' ∈ LogicUnity.CrossRepo.WeakBase.Pw D' L') (T : LogicUnity.CrossRepo.WeakBase.Onl.SamT B B') (low : LogicUnity.CrossRepo.WeakBase.Onl.LowG D L B D' L' B') (m : 𝔐.N) {Θ : Set 𝔐.N}
+  (hΘ : Θ ∈ 𝔐.sets) : ∃ T, LogicUnity.CrossRepo.WeakBase.Ref.Srv D L B m Θ T ∧ LogicUnity.CrossRepo.WeakBase.Ref.Srv D' L' B' m Θ T
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Onl.one_list_iff: 1
+LogicUnity.CrossRepo.WeakBase.Onl.one_list_iff.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {D L D' L' : Set 𝔐.N} {B B' : 𝔐.N}
+  (R : LogicUnity.CrossRepo.WeakBase.Reb.RebB 𝔐) (w : LogicUnity.CrossRepo.WeakBase.WO D L) (w' : LogicUnity.CrossRepo.WeakBase.WO D' L') (hB : B ∈ LogicUnity.CrossRepo.WeakBase.Pw D L)
+  (hB' : B' ∈ LogicUnity.CrossRepo.WeakBase.Pw D' L') (b0 : LogicUnity.CrossRepo.WeakBase.len B ≠ 0) (b0' : LogicUnity.CrossRepo.WeakBase.len B' ≠ 0)
+  (c : ∃ x, LogicUnity.CrossRepo.WeakBase.Onl.Gp D L B 0 x) (c' : ∃ x, LogicUnity.CrossRepo.WeakBase.Onl.Gp D' L' B' 0 x) :
+  LogicUnity.CrossRepo.WeakBase.Onl.Com2 D L B D' L' B' ↔ LogicUnity.CrossRepo.WeakBase.Onl.SamT B B' ∧ LogicUnity.CrossRepo.WeakBase.Onl.LowG D L B D' L' B'
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Pit.ffm_pi2_prv: 1
+LogicUnity.CrossRepo.WeakBase.Fnf.Pit.ffm_pi2_prv :
+  LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA
+    (LogicUnity.CrossRepo.WeakBase.Syn.Fml.iff LogicUnity.CrossRepo.WeakBase.Fnf.ffmArSent LogicUnity.CrossRepo.WeakBase.Fnf.Pit.ffmPi2)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Pit.flmPi2_shape: 1
+LogicUnity.CrossRepo.WeakBase.Fnf.Pit.flmPi2_shape : ∃ θ, LogicUnity.CrossRepo.WeakBase.Syn.Bdd θ ∧ LogicUnity.CrossRepo.WeakBase.Fnf.Pit.flmPi2 = θ.ex.all
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Pit.flm_pi2_prv: 1
+LogicUnity.CrossRepo.WeakBase.Fnf.Pit.flm_pi2_prv :
+  LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA
+    (LogicUnity.CrossRepo.WeakBase.Syn.Fml.iff LogicUnity.CrossRepo.WeakBase.Fnl.flmArSent LogicUnity.CrossRepo.WeakBase.Fnf.Pit.flmPi2)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Pit.pa_pi1_prv: 1
+LogicUnity.CrossRepo.WeakBase.Fnf.Pit.pa_pi1_prv :
+  LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA
+    (LogicUnity.CrossRepo.WeakBase.Syn.Fml.iff LogicUnity.CrossRepo.WeakBase.Fnf.paArSent LogicUnity.CrossRepo.WeakBase.Fnf.Pit.paPi1)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Pit.pat_pi1_prv: 1
+LogicUnity.CrossRepo.WeakBase.Fnf.Pit.pat_pi1_prv :
+  LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA
+    (LogicUnity.CrossRepo.WeakBase.Syn.Fml.iff LogicUnity.CrossRepo.WeakBase.Gtz.patArSent LogicUnity.CrossRepo.WeakBase.Fnf.Pit.patPi1)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== RCA: 1
+LogicUnity.CrossRepo.WeakBase.Syn.RCA : Set LogicUnity.CrossRepo.WeakBase.Syn.Sentence
+  axioms: [propext]
+=== Rcm.no_descent_of_rcv: 1
+LogicUnity.CrossRepo.WeakBase.Rcm.no_descent_of_rcv.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐]
+  (g : LogicUnity.CrossRepo.WeakBase.GoodPairs {U | LogicUnity.CrossRepo.WeakBase.Cod U} LogicUnity.CrossRepo.WeakBase.Rcm.RCv) :
+  LogicUnity.CrossRepo.WeakBase.NoDescent {U | LogicUnity.CrossRepo.WeakBase.Cod U} (LogicUnity.CrossRepo.WeakBase.relSet fun U V => LogicUnity.CrossRepo.WeakBase.cLt U V)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Rcm.rcv_good: 1
+LogicUnity.CrossRepo.WeakBase.Rcm.rcv_good.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐]
+  (w : LogicUnity.CrossRepo.WeakBase.KT 𝔐 LogicUnity.CrossRepo.WeakBase.sig4 LogicUnity.CrossRepo.WeakBase.sig4) :
+  LogicUnity.CrossRepo.WeakBase.GoodPairs {U | LogicUnity.CrossRepo.WeakBase.Cod U} LogicUnity.CrossRepo.WeakBase.Rcm.RCv
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Rco.cov_tre: 1
+LogicUnity.CrossRepo.WeakBase.Rco.cov_tre.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {U V : 𝔐.N} (lU : LogicUnity.CrossRepo.WeakBase.Ls U)
+  (lV : LogicUnity.CrossRepo.WeakBase.Ls V) (hU : LogicUnity.CrossRepo.WeakBase.Rcg U) (hV : LogicUnity.CrossRepo.WeakBase.Rcg V) :
+  LogicUnity.CrossRepo.WeakBase.Cov U V ↔ LogicUnity.CrossRepo.WeakBase.Rco.TCov U V
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Rco.tree_rows: 1
+LogicUnity.CrossRepo.WeakBase.Rco.tree_rows.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {p q k : 𝔐.N} (hp : LogicUnity.CrossRepo.WeakBase.Leg p)
+  (hq : LogicUnity.CrossRepo.WeakBase.Leg q) (h : LogicUnity.CrossRepo.WeakBase.RR k p = LogicUnity.CrossRepo.WeakBase.RR k q) :
+  LogicUnity.CrossRepo.WeakBase.Rco.ts p = LogicUnity.CrossRepo.WeakBase.Rco.ts q
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Rea.reaM_iff: 1
+LogicUnity.CrossRepo.WeakBase.Rea.reaM_iff.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] :
+  (∀ (m : 𝔐.N), LogicUnity.CrossRepo.WeakBase.Res.ResM 𝔐 m) ↔ LogicUnity.CrossRepo.WeakBase.Rea.WOq 𝔐
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Rea.rea_iff: 1
+LogicUnity.CrossRepo.WeakBase.Rea.rea_iff.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] :
+  (∀ (m : 𝔐.N), LogicUnity.CrossRepo.WeakBase.Res.ResB 𝔐 m) ↔ LogicUnity.CrossRepo.WeakBase.Rea.WOq 𝔐
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Reb.reb_iff: 1
+LogicUnity.CrossRepo.WeakBase.Reb.reb_iff.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] :
+  LogicUnity.CrossRepo.WeakBase.Reb.RebB 𝔐 ↔ LogicUnity.CrossRepo.WeakBase.BSig2 𝔐 ∧ LogicUnity.CrossRepo.WeakBase.Rea.WOq 𝔐
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Ref.no_common: 1
+LogicUnity.CrossRepo.WeakBase.Ref.no_common.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] :
+  ∃ D D' B Θ,
+    (LogicUnity.CrossRepo.WeakBase.WO D (LogicUnity.CrossRepo.WeakBase.NLt 𝔐) ∧ LogicUnity.CrossRepo.WeakBase.WO D' (LogicUnity.CrossRepo.WeakBase.NLt 𝔐)) ∧
+      (B ∈ LogicUnity.CrossRepo.WeakBase.Pw D (LogicUnity.CrossRepo.WeakBase.NLt 𝔐) ∧ B ∈ LogicUnity.CrossRepo.WeakBase.Pw D' (LogicUnity.CrossRepo.WeakBase.NLt 𝔐)) ∧
+        Θ ∈ 𝔐.sets ∧
+          ¬∃ T, LogicUnity.CrossRepo.WeakBase.Ref.Srv D (LogicUnity.CrossRepo.WeakBase.NLt 𝔐) B 1 Θ T ∧ LogicUnity.CrossRepo.WeakBase.Ref.Srv D' (LogicUnity.CrossRepo.WeakBase.NLt 𝔐) B 1 Θ T
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Ref.rebF_iff: 1
+LogicUnity.CrossRepo.WeakBase.Ref.rebF_iff.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {m : ℕ} (hm : m ≠ 0) (n : ℕ) :
+  LogicUnity.CrossRepo.WeakBase.Ref.RebF 𝔐 ↑m ↑n ↔ LogicUnity.CrossRepo.WeakBase.Res.WOo 𝔐
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Ref.rebM_iff: 1
+LogicUnity.CrossRepo.WeakBase.Ref.rebM_iff.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {m : 𝔐.N} (hm : 1 < m) :
+  LogicUnity.CrossRepo.WeakBase.Ref.RebM 𝔐 m ↔ LogicUnity.CrossRepo.WeakBase.BSig2 𝔐 ∧ LogicUnity.CrossRepo.WeakBase.Rea.WOq 𝔐
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Ref.rebM_one: 1
+LogicUnity.CrossRepo.WeakBase.Ref.rebM_one.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] :
+  LogicUnity.CrossRepo.WeakBase.Ref.RebM 𝔐 1 ↔ LogicUnity.CrossRepo.WeakBase.Res.WOo 𝔐
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Res.resM_iff: 1
+LogicUnity.CrossRepo.WeakBase.Res.resM_iff.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {m : ℕ} (hm : m ≠ 0) :
+  LogicUnity.CrossRepo.WeakBase.Res.ResM 𝔐 ↑m ↔
+    LogicUnity.CrossRepo.WeakBase.WO (LogicUnity.CrossRepo.WeakBase.Pw Set.univ (LogicUnity.CrossRepo.WeakBase.NLt 𝔐)) (LogicUnity.CrossRepo.WeakBase.LexL (LogicUnity.CrossRepo.WeakBase.NLt 𝔐))
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Res.res_iff: 1
+LogicUnity.CrossRepo.WeakBase.Res.res_iff.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {m : ℕ} (hm : m ≠ 0) :
+  LogicUnity.CrossRepo.WeakBase.Res.ResB 𝔐 ↑m ↔
+    LogicUnity.CrossRepo.WeakBase.WO (LogicUnity.CrossRepo.WeakBase.Pw Set.univ (LogicUnity.CrossRepo.WeakBase.NLt 𝔐)) (LogicUnity.CrossRepo.WeakBase.LexL (LogicUnity.CrossRepo.WeakBase.NLt 𝔐))
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Ret.no_common_base: 1
+LogicUnity.CrossRepo.WeakBase.Ret.no_common_base.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] :
+  ∃ B B' Θ,
+    ((B ∈ LogicUnity.CrossRepo.WeakBase.Pw Set.univ (LogicUnity.CrossRepo.WeakBase.NLt 𝔐) ∧ LogicUnity.CrossRepo.WeakBase.len B = 1) ∧
+        B' ∈ LogicUnity.CrossRepo.WeakBase.Pw Set.univ (LogicUnity.CrossRepo.WeakBase.NLt 𝔐) ∧ LogicUnity.CrossRepo.WeakBase.len B' = 1) ∧
+      Θ ∈ 𝔐.sets ∧
+        ¬∃ T,
+            LogicUnity.CrossRepo.WeakBase.Ref.Srv Set.univ (LogicUnity.CrossRepo.WeakBase.NLt 𝔐) B 1 Θ T ∧ LogicUnity.CrossRepo.WeakBase.Ref.Srv Set.univ (LogicUnity.CrossRepo.WeakBase.NLt 𝔐) B' 1 Θ T
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Ret.retC_all: 1
+LogicUnity.CrossRepo.WeakBase.Ret.retC_all.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] :
+  (∀ (m : 𝔐.N), 0 < m → LogicUnity.CrossRepo.WeakBase.Ret.ResC 𝔐 m) ↔ LogicUnity.CrossRepo.WeakBase.Ret.WOcq 𝔐
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Ret.retC_iff: 1
+LogicUnity.CrossRepo.WeakBase.Ret.retC_iff.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {m : 𝔐.N} (m0 : 0 < m) :
+  LogicUnity.CrossRepo.WeakBase.Ret.ResC 𝔐 m ↔ LogicUnity.CrossRepo.WeakBase.Ret.WOc 𝔐 m
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Ret.retC_std: 1
+LogicUnity.CrossRepo.WeakBase.Ret.retC_std.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {m : ℕ} (hm : m ≠ 0) :
+  LogicUnity.CrossRepo.WeakBase.Ret.ResC 𝔐 ↑m ↔ LogicUnity.CrossRepo.WeakBase.Ret.WOcs 𝔐
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Ret.retF_all: 1
+LogicUnity.CrossRepo.WeakBase.Ret.retF_all.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] (n : ℕ) :
+  (∀ (m : 𝔐.N), LogicUnity.CrossRepo.WeakBase.Ref.RebF 𝔐 m ↑n) ↔ LogicUnity.CrossRepo.WeakBase.Rea.WOq 𝔐
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Ret.retF_iff: 1
+LogicUnity.CrossRepo.WeakBase.Ret.retF_iff.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {m : 𝔐.N} (n : ℕ) :
+  LogicUnity.CrossRepo.WeakBase.Ref.RebF 𝔐 m ↑n ↔ LogicUnity.CrossRepo.WeakBase.Ret.WOm 𝔐 m
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Ret.retM_iff: 1
+LogicUnity.CrossRepo.WeakBase.Ret.retM_iff.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {m : 𝔐.N} :
+  LogicUnity.CrossRepo.WeakBase.Res.ResM 𝔐 m ↔ LogicUnity.CrossRepo.WeakBase.Ret.WOm 𝔐 m
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Ret.ret_iff: 1
+LogicUnity.CrossRepo.WeakBase.Ret.ret_iff.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {m : 𝔐.N} :
+  LogicUnity.CrossRepo.WeakBase.Res.ResB 𝔐 m ↔ LogicUnity.CrossRepo.WeakBase.Ret.WOm 𝔐 m
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Ret.wom_all: 1
+LogicUnity.CrossRepo.WeakBase.Ret.wom_all.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] :
+  (∀ (m : 𝔐.N), LogicUnity.CrossRepo.WeakBase.Ret.WOm 𝔐 m) ↔ LogicUnity.CrossRepo.WeakBase.Rea.WOq 𝔐
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Ret.wom_std: 1
+LogicUnity.CrossRepo.WeakBase.Ret.wom_std.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {m : ℕ} (hm : m ≠ 0) :
+  LogicUnity.CrossRepo.WeakBase.Ret.WOm 𝔐 ↑m ↔ LogicUnity.CrossRepo.WeakBase.Res.WOo 𝔐
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Segment: 5
+LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Segment (h b c : ℕ) :
+  LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Plan → ℕ → LogicUnity.TrackA.Raw.Pat → Prop
+  axioms: []
+LogicUnity.CrossRepo.Wilken2021W48IndexSegmentation.Segment : Type 1
+  axioms: [propext, Quot.sound]
+LogicUnity.CrossRepo.BOPath.Above.Product.Segment (T : ℕ → LogicUnity.TrackA.Raw.Pat) : Prop
+  axioms: []
+LogicUnity.CrossRepo.JointPinsRoom.Intervals.Segment : Type
+  axioms: []
+LogicUnity.CrossRepo.BOPath.Projection.Segment (P Q : LogicUnity.TrackA.Raw.Pat) (r : LogicUnity.TrackA.Raw.Row × ℕ) : Prop
+  axioms: [propext, Quot.sound]
+=== Std.closedB_true: 1
+LogicUnity.CrossRepo.WeakBase.Std.closedB_true {D L : Set ℕ} {φ : ℕ → Ordinal.{0}} {κ : Ordinal.{0}} (l : LogicUnity.CrossRepo.WeakBase.Lin D L) (R : LogicUnity.CrossRepo.WeakBase.Std.Rk D L φ κ)
+  {B y : ℕ} (hB : B ∈ LogicUnity.CrossRepo.WeakBase.Pw D L)
+  (hy : LogicUnity.CrossRepo.WeakBase.Tup (LogicUnity.CrossRepo.WeakBase.Pw D L) (LogicUnity.CrossRepo.WeakBase.LexL L) (LogicUnity.CrossRepo.WeakBase.Std.ln y) y) :
+  LogicUnity.CrossRepo.WeakBase.ClosedB D L B y ↔ LogicUnity.CrossRepo.MainBenchMrp.ClS (fun x => LogicUnity.CrossRepo.WeakBase.Std.ev φ B + x) (LogicUnity.CrossRepo.WeakBase.Std.vs φ κ y)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Std.copB_true: 1
+LogicUnity.CrossRepo.WeakBase.Std.copB_true {D L : Set ℕ} {φ : ℕ → Ordinal.{0}} {κ : Ordinal.{0}} (l : LogicUnity.CrossRepo.WeakBase.Lin D L) (R : LogicUnity.CrossRepo.WeakBase.Std.Rk D L φ κ)
+  {B y c : ℕ} (hB : B ∈ LogicUnity.CrossRepo.WeakBase.Pw D L) (hy : LogicUnity.CrossRepo.WeakBase.ClosedB D L B y) (hc : LogicUnity.CrossRepo.WeakBase.ClosedB D L B c)
+  (e : LogicUnity.CrossRepo.WeakBase.Std.ln c = LogicUnity.CrossRepo.WeakBase.Std.ln y) :
+  LogicUnity.CrossRepo.WeakBase.CopB D L B y c ↔
+    LogicUnity.CrossRepo.MainBenchMrp.IsoS (fun x => LogicUnity.CrossRepo.WeakBase.Std.ev φ B + x) (LogicUnity.CrossRepo.WeakBase.Std.vs φ κ y) (LogicUnity.CrossRepo.WeakBase.Std.vs φ κ c)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Std.der_true: 2
+LogicUnity.CrossRepo.WeakBase.Gtz.Std.der_true {d : LogicUnity.CrossRepo.WeakBase.Gtz.Std.Q} :
+  LogicUnity.CrossRepo.WeakBase.Gtz.Der d →
+    ∀ (v : LogicUnity.CrossRepo.WeakBase.Gtz.Std.Q → ℕ),
+      ∃ X, LogicUnity.CrossRepo.WeakBase.Gtz.Mem X (LogicUnity.CrossRepo.WeakBase.Gtz.need d) ∧ LogicUnity.CrossRepo.WeakBase.Gtz.Std.Tr v LogicUnity.CrossRepo.WeakBase.Gtz.Std.β0 X
+  axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity.CrossRepo.WeakBase.Gts.Std.der_true {d : LogicUnity.CrossRepo.WeakBase.Gtz.Std.Q} :
+  LogicUnity.CrossRepo.WeakBase.Gts.Der d →
+    ∀ (v : LogicUnity.CrossRepo.WeakBase.Gtz.Std.Q → ℕ) (V : LogicUnity.CrossRepo.WeakBase.Gtz.Std.Q → Set ℕ),
+      ∃ X,
+        LogicUnity.CrossRepo.WeakBase.Gtz.Mem X (LogicUnity.CrossRepo.WeakBase.Gts.need d) ∧
+          LogicUnity.CrossRepo.WeakBase.Gts.Std.Tr v V LogicUnity.CrossRepo.WeakBase.Gtz.Std.β0 LogicUnity.CrossRepo.WeakBase.Gts.Std.γ0 X
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Std.kt_std: 1
+LogicUnity.CrossRepo.WeakBase.Std.kt_std :
+  LogicUnity.CrossRepo.WeakBase.KT LogicUnity.CrossRepo.WeakBase.standard LogicUnity.CrossRepo.WeakBase.Std.four LogicUnity.CrossRepo.WeakBase.Std.four ↔
+    WellQuasiOrdered LogicUnity.CrossRepo.PointerCover.Stack.Four.Emb
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Std.nat_main: 1
+LogicUnity.CrossRepo.WeakBase.Std.nat_main :
+  (Function.Injective LogicUnity.CrossRepo.WeakBase.Std.cd ∧
+      (∀ (x : LogicUnity.CrossRepo.WeakBase.standard.N),
+          LogicUnity.CrossRepo.WeakBase.Tr LogicUnity.CrossRepo.WeakBase.sig4 LogicUnity.CrossRepo.WeakBase.sig4 x ↔ ∃ s, LogicUnity.CrossRepo.WeakBase.Std.cd s = x) ∧
+        ∀ (s t : LogicUnity.CrossRepo.PointerCover.Stack.Four), LogicUnity.CrossRepo.WeakBase.Emb (LogicUnity.CrossRepo.WeakBase.Std.cd s) (LogicUnity.CrossRepo.WeakBase.Std.cd t) ↔ s.Emb t) ∧
+    Function.Injective LogicUnity.CrossRepo.WeakBase.Std.ct ∧
+      (∀ (u : LogicUnity.CrossRepo.WeakBase.standard.N), LogicUnity.CrossRepo.WeakBase.Cod u ↔ ∃ U, LogicUnity.CrossRepo.WeakBase.Std.ct ↑U = u) ∧
+        ∀ (U V : LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.QiCode),
+          LogicUnity.CrossRepo.WeakBase.cLt (LogicUnity.CrossRepo.WeakBase.Std.ct ↑U) (LogicUnity.CrossRepo.WeakBase.Std.ct ↑V) ↔ LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.before U V
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Std.pa_pat: 1
+LogicUnity.CrossRepo.WeakBase.Gtz.Std.pa_pat.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {φ : LogicUnity.CrossRepo.UsualPa.Form}
+  (h : LogicUnity.CrossRepo.UsualPa.PA φ) :
+  ∃ d, LogicUnity.CrossRepo.WeakBase.Gtz.Der d ∧ ∀ (X : 𝔐.N), LogicUnity.CrossRepo.WeakBase.Gtz.Mem X (LogicUnity.CrossRepo.WeakBase.Gtz.need d) → X = LogicUnity.CrossRepo.WeakBase.Gtz.Std.co φ
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Std.tr_co: 1
+LogicUnity.CrossRepo.WeakBase.Gtz.Std.tr_co (v : LogicUnity.CrossRepo.WeakBase.Gtz.Std.Q → ℕ) (φ : LogicUnity.CrossRepo.UsualPa.Form) :
+  LogicUnity.CrossRepo.WeakBase.Gtz.Std.Tr v LogicUnity.CrossRepo.WeakBase.Gtz.Std.β0 (LogicUnity.CrossRepo.WeakBase.Gtz.Std.co φ) ↔
+    FirstOrder.Language.Formula.Realize φ fun a => v (LogicUnity.CrossRepo.WeakBase.Gtz.L a)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Syn.aca_range: 1
+LogicUnity.CrossRepo.WeakBase.Syn.aca_range.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} :
+  LogicUnity.CrossRepo.WeakBase.Syn.Mod 𝔐 LogicUnity.CrossRepo.WeakBase.Syn.ACA ↔
+    LogicUnity.CrossRepo.WeakBase.Syn.Mod 𝔐 (LogicUnity.CrossRepo.WeakBase.Syn.RCA ∪ {LogicUnity.CrossRepo.WeakBase.Syn.rangeSent})
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Syn.bs2_coll: 1
+LogicUnity.CrossRepo.WeakBase.Syn.bs2_coll.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} :
+  LogicUnity.CrossRepo.WeakBase.Syn.Mod 𝔐 LogicUnity.CrossRepo.WeakBase.Syn.BS2 ↔
+    LogicUnity.CrossRepo.WeakBase.Syn.Mod 𝔐 (LogicUnity.CrossRepo.WeakBase.Syn.RCA ∪ {LogicUnity.CrossRepo.WeakBase.Syn.collSent})
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Syn.clos_prv: 1
+LogicUnity.CrossRepo.WeakBase.Syn.clos_prv :
+  LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA
+    (LogicUnity.CrossRepo.WeakBase.Syn.Fml.iff LogicUnity.CrossRepo.WeakBase.Syn.rangeSent LogicUnity.CrossRepo.WeakBase.Syn.closSent)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Syn.cmpP_prv: 1
+LogicUnity.CrossRepo.WeakBase.Syn.cmpP_prv :
+  LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA
+    (LogicUnity.CrossRepo.WeakBase.Syn.Fml.iff LogicUnity.CrossRepo.WeakBase.Syn.isigSent LogicUnity.CrossRepo.WeakBase.Syn.cmpPSent)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Syn.cmp_prv: 1
+LogicUnity.CrossRepo.WeakBase.Syn.cmp_prv :
+  LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA
+    (LogicUnity.CrossRepo.WeakBase.Syn.Fml.iff LogicUnity.CrossRepo.WeakBase.Syn.isigSent LogicUnity.CrossRepo.WeakBase.Syn.cmpSent)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Syn.full_prv: 1
+LogicUnity.CrossRepo.WeakBase.Syn.full_prv : LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA LogicUnity.CrossRepo.WeakBase.Syn.fullSent
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Syn.is2_isig: 1
+LogicUnity.CrossRepo.WeakBase.Syn.is2_isig.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} :
+  LogicUnity.CrossRepo.WeakBase.Syn.Mod 𝔐 LogicUnity.CrossRepo.WeakBase.Syn.IS2 ↔
+    LogicUnity.CrossRepo.WeakBase.Syn.Mod 𝔐 (LogicUnity.CrossRepo.WeakBase.Syn.RCA ∪ {LogicUnity.CrossRepo.WeakBase.Syn.isigSent})
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Syn.lea_prv: 1
+LogicUnity.CrossRepo.WeakBase.Syn.lea_prv :
+  LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA
+    (LogicUnity.CrossRepo.WeakBase.Syn.Fml.iff LogicUnity.CrossRepo.WeakBase.Syn.collSent LogicUnity.CrossRepo.WeakBase.Syn.leaSent)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Syn.level_prv: 1
+LogicUnity.CrossRepo.WeakBase.Syn.level_prv : LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA LogicUnity.CrossRepo.WeakBase.Syn.levelSent
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Syn.min_prv: 1
+LogicUnity.CrossRepo.WeakBase.Syn.min_prv :
+  LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA
+    (LogicUnity.CrossRepo.WeakBase.Syn.Fml.iff LogicUnity.CrossRepo.WeakBase.Syn.collSent LogicUnity.CrossRepo.WeakBase.Syn.minSent)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Syn.mul_prv: 1
+LogicUnity.CrossRepo.WeakBase.Syn.mul_prv :
+  LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA
+    (LogicUnity.CrossRepo.WeakBase.Syn.Fml.iff LogicUnity.CrossRepo.WeakBase.Syn.rangeSent LogicUnity.CrossRepo.WeakBase.Syn.mulSent)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Syn.occB_prv: 1
+LogicUnity.CrossRepo.WeakBase.Syn.occB_prv :
+  LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA
+    (LogicUnity.CrossRepo.WeakBase.Syn.Fml.iff LogicUnity.CrossRepo.WeakBase.Syn.isigSent LogicUnity.CrossRepo.WeakBase.Syn.occBSent)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Syn.prv_iff: 1
+LogicUnity.CrossRepo.WeakBase.Syn.prv_iff.{u} {T : Set LogicUnity.CrossRepo.WeakBase.Syn.Sentence} {φ : LogicUnity.CrossRepo.WeakBase.Syn.Sentence} :
+  LogicUnity.CrossRepo.WeakBase.Syn.Prv T φ ↔ LogicUnity.CrossRepo.WeakBase.Syn.Ent T φ
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Syn.rca_iff: 1
+LogicUnity.CrossRepo.WeakBase.Syn.rca_iff.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} :
+  LogicUnity.CrossRepo.WeakBase.Syn.Mod 𝔐 LogicUnity.CrossRepo.WeakBase.Syn.RCA ↔ LogicUnity.CrossRepo.WeakBase.RCA0 𝔐
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Syn.reaM_prv: 1
+LogicUnity.CrossRepo.WeakBase.Syn.reaM_prv :
+  LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA
+    (LogicUnity.CrossRepo.WeakBase.Syn.Fml.iff LogicUnity.CrossRepo.WeakBase.Syn.owqSent LogicUnity.CrossRepo.WeakBase.Syn.reaMSent)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Syn.rea_prv: 1
+LogicUnity.CrossRepo.WeakBase.Syn.rea_prv :
+  LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA
+    (LogicUnity.CrossRepo.WeakBase.Syn.Fml.iff LogicUnity.CrossRepo.WeakBase.Syn.owqSent LogicUnity.CrossRepo.WeakBase.Syn.reaSent)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Syn.reb_prv: 1
+LogicUnity.CrossRepo.WeakBase.Syn.reb_prv :
+  LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA
+    (LogicUnity.CrossRepo.WeakBase.Syn.Fml.iff LogicUnity.CrossRepo.WeakBase.Syn.rebSent
+      (LogicUnity.CrossRepo.WeakBase.Syn.Fml.and LogicUnity.CrossRepo.WeakBase.Syn.collSent LogicUnity.CrossRepo.WeakBase.Syn.owqSent))
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Syn.resM_prv: 1
+LogicUnity.CrossRepo.WeakBase.Syn.resM_prv {m : ℕ} (hm : m ≠ 0) :
+  LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA
+    (LogicUnity.CrossRepo.WeakBase.Syn.Fml.iff LogicUnity.CrossRepo.WeakBase.Syn.owoSent (LogicUnity.CrossRepo.WeakBase.Syn.resMSent m))
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Syn.res_prv: 1
+LogicUnity.CrossRepo.WeakBase.Syn.res_prv {m : ℕ} (hm : m ≠ 0) :
+  LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA
+    (LogicUnity.CrossRepo.WeakBase.Syn.Fml.iff LogicUnity.CrossRepo.WeakBase.Syn.owoSent (LogicUnity.CrossRepo.WeakBase.Syn.resSent m))
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Syn.retC_prv: 1
+LogicUnity.CrossRepo.WeakBase.Syn.retC_prv : LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA LogicUnity.CrossRepo.WeakBase.Syn.retCSent
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Syn.retF_prv: 1
+LogicUnity.CrossRepo.WeakBase.Syn.retF_prv (n : ℕ) : LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA (LogicUnity.CrossRepo.WeakBase.Syn.retFSent n)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Syn.retM_prv: 1
+LogicUnity.CrossRepo.WeakBase.Syn.retM_prv : LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA LogicUnity.CrossRepo.WeakBase.Syn.retMSent
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Syn.ret_prv: 1
+LogicUnity.CrossRepo.WeakBase.Syn.ret_prv : LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA LogicUnity.CrossRepo.WeakBase.Syn.retSent
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Syn.rfF_prv: 1
+LogicUnity.CrossRepo.WeakBase.Syn.rfF_prv {m : ℕ} (hm : m ≠ 0) (n : ℕ) :
+  LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA
+    (LogicUnity.CrossRepo.WeakBase.Syn.Fml.iff (LogicUnity.CrossRepo.WeakBase.Syn.rfSentF m n) LogicUnity.CrossRepo.WeakBase.Syn.owoSent)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Syn.rf_one_prv: 1
+LogicUnity.CrossRepo.WeakBase.Syn.rf_one_prv :
+  LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA
+    (LogicUnity.CrossRepo.WeakBase.Syn.Fml.iff (LogicUnity.CrossRepo.WeakBase.Syn.rfSent 1) LogicUnity.CrossRepo.WeakBase.Syn.owoSent)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Syn.rf_prv: 1
+LogicUnity.CrossRepo.WeakBase.Syn.rf_prv {m : ℕ} (hm : 2 ≤ m) :
+  LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA
+    (LogicUnity.CrossRepo.WeakBase.Syn.Fml.iff (LogicUnity.CrossRepo.WeakBase.Syn.rfSent m)
+      (LogicUnity.CrossRepo.WeakBase.Syn.Fml.and LogicUnity.CrossRepo.WeakBase.Syn.collSent LogicUnity.CrossRepo.WeakBase.Syn.owqSent))
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Syn.supB_prv: 1
+LogicUnity.CrossRepo.WeakBase.Syn.supB_prv : LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA LogicUnity.CrossRepo.WeakBase.Syn.supBSent
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Syn.wo_prv: 1
+LogicUnity.CrossRepo.WeakBase.Syn.wo_prv :
+  LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA
+    (LogicUnity.CrossRepo.WeakBase.Syn.Fml.iff LogicUnity.CrossRepo.WeakBase.Syn.rangeSent LogicUnity.CrossRepo.WeakBase.Syn.woSent)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Uni.allSent_not: 1
+LogicUnity.CrossRepo.WeakBase.Uni.allSent_not :
+  LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA (LogicUnity.CrossRepo.WeakBase.Syn.Fml.not LogicUnity.CrossRepo.WeakBase.Uni.allSent)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Uni.cov_nd_prv: 1
+LogicUnity.CrossRepo.WeakBase.Uni.cov_nd_prv :
+  LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA
+    (LogicUnity.CrossRepo.WeakBase.Syn.Fml.imp LogicUnity.CrossRepo.WeakBase.Uni.covcSent LogicUnity.CrossRepo.WeakBase.Uni.ndSent)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Uni.ctr_prv: 1
+LogicUnity.CrossRepo.WeakBase.Uni.ctr_prv : LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA LogicUnity.CrossRepo.WeakBase.Uni.ctrSent
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Uni.eqSent_not: 1
+LogicUnity.CrossRepo.WeakBase.Uni.eqSent_not :
+  LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA (LogicUnity.CrossRepo.WeakBase.Syn.Fml.not LogicUnity.CrossRepo.WeakBase.Uni.eqSent)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Uni.idSent_not: 1
+LogicUnity.CrossRepo.WeakBase.Uni.idSent_not :
+  LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA (LogicUnity.CrossRepo.WeakBase.Syn.Fml.not LogicUnity.CrossRepo.WeakBase.Uni.idSent)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Uni.kt_cod_prv: 1
+LogicUnity.CrossRepo.WeakBase.Uni.kt_cod_prv :
+  LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA
+    (LogicUnity.CrossRepo.WeakBase.Syn.Fml.imp LogicUnity.CrossRepo.WeakBase.Uni.ktSent LogicUnity.CrossRepo.WeakBase.Uni.codSent)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Uni.kt_cov_prv: 1
+LogicUnity.CrossRepo.WeakBase.Uni.kt_cov_prv :
+  LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA
+    (LogicUnity.CrossRepo.WeakBase.Syn.Fml.imp LogicUnity.CrossRepo.WeakBase.Uni.ktSent LogicUnity.CrossRepo.WeakBase.Uni.covSent)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Uni.kt_one_prv: 1
+LogicUnity.CrossRepo.WeakBase.Uni.kt_one_prv :
+  LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA
+    (LogicUnity.CrossRepo.WeakBase.Syn.Fml.imp LogicUnity.CrossRepo.WeakBase.Uni.ktSent LogicUnity.CrossRepo.WeakBase.Uni.oneSent)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Uni.kt_src_prv: 1
+LogicUnity.CrossRepo.WeakBase.Uni.kt_src_prv :
+  LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA
+    (LogicUnity.CrossRepo.WeakBase.Syn.Fml.imp LogicUnity.CrossRepo.WeakBase.Uni.ktSent LogicUnity.CrossRepo.WeakBase.Uni.srcSent)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Uni.kt_stpGood_prv: 1
+LogicUnity.CrossRepo.WeakBase.Uni.kt_stpGood_prv :
+  LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA
+    (LogicUnity.CrossRepo.WeakBase.Syn.Fml.imp LogicUnity.CrossRepo.WeakBase.Uni.ktSent LogicUnity.CrossRepo.WeakBase.Uni.stpGoodSent)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Uni.kt_stpWO_prv: 1
+LogicUnity.CrossRepo.WeakBase.Uni.kt_stpWO_prv :
+  LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA
+    (LogicUnity.CrossRepo.WeakBase.Syn.Fml.imp LogicUnity.CrossRepo.WeakBase.Uni.ktSent LogicUnity.CrossRepo.WeakBase.Uni.stpWOSent)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Uni.ktl_main: 1
+LogicUnity.CrossRepo.WeakBase.Uni.ktl_main :
+  LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA
+      (LogicUnity.CrossRepo.WeakBase.Syn.Fml.imp LogicUnity.CrossRepo.WeakBase.Uni.ktlSent LogicUnity.CrossRepo.WeakBase.Uni.ktSent) ∧
+    LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA
+        (LogicUnity.CrossRepo.WeakBase.Syn.Fml.imp LogicUnity.CrossRepo.WeakBase.Uni.ktSent LogicUnity.CrossRepo.WeakBase.Uni.codSent) ∧
+      LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA
+          (LogicUnity.CrossRepo.WeakBase.Syn.Fml.imp LogicUnity.CrossRepo.WeakBase.Uni.ktSent LogicUnity.CrossRepo.WeakBase.Uni.oneSent) ∧
+        ∀ (𝔐 : LogicUnity.CrossRepo.WeakBase.Model) [inst : LogicUnity.CrossRepo.WeakBase.RCA0 𝔐],
+          (LogicUnity.CrossRepo.WeakBase.Syn.Tru 𝔐 LogicUnity.CrossRepo.WeakBase.Uni.ktlSent ↔
+              ∀ (Q : LogicUnity.CrossRepo.WeakBase.Kru.QO 𝔐),
+                (∀ H ∈ 𝔐.sets,
+                    (∀ (n : 𝔐.N), ∃! q, LogicUnity.CrossRepo.WeakBase.RCA0.pair n q ∈ H) →
+                      (∀ (n q : 𝔐.N), LogicUnity.CrossRepo.WeakBase.RCA0.pair n q ∈ H → q ∈ Q.D) →
+                        ∃ i j p q, i < j ∧ LogicUnity.CrossRepo.WeakBase.RCA0.pair i p ∈ H ∧ LogicUnity.CrossRepo.WeakBase.RCA0.pair j q ∈ H ∧ LogicUnity.CrossRepo.WeakBase.RCA0.pair p q ∈ Q.L) →
+                  ∀ G ∈ 𝔐.sets,
+                    (∀ (n : 𝔐.N), ∃! t, LogicUnity.CrossRepo.WeakBase.RCA0.pair n t ∈ G) →
+                      (∀ (n t : 𝔐.N), LogicUnity.CrossRepo.WeakBase.RCA0.pair n t ∈ G → LogicUnity.CrossRepo.WeakBase.Kru.Kt Q.D (1 + 1 + 1) t) →
+                        ∃ i j s t, i < j ∧ LogicUnity.CrossRepo.WeakBase.RCA0.pair i s ∈ G ∧ LogicUnity.CrossRepo.WeakBase.RCA0.pair j t ∈ G ∧ LogicUnity.CrossRepo.WeakBase.Kru.Kem Q 0 s t) ∧
+            (LogicUnity.CrossRepo.WeakBase.Syn.Tru 𝔐 LogicUnity.CrossRepo.WeakBase.Uni.ktSent ↔
+                ∀ G ∈ 𝔐.sets,
+                  (∀ (n : 𝔐.N), ∃! t, LogicUnity.CrossRepo.WeakBase.RCA0.pair n t ∈ G) →
+                    (∀ (n t : 𝔐.N), LogicUnity.CrossRepo.WeakBase.RCA0.pair n t ∈ G → LogicUnity.CrossRepo.WeakBase.Tr LogicUnity.CrossRepo.WeakBase.sig4 LogicUnity.CrossRepo.WeakBase.sig4 t) →
+                      ∃ i j s t, i < j ∧ LogicUnity.CrossRepo.WeakBase.RCA0.pair i s ∈ G ∧ LogicUnity.CrossRepo.WeakBase.RCA0.pair j t ∈ G ∧ LogicUnity.CrossRepo.WeakBase.Emb s t) ∧
+              (LogicUnity.CrossRepo.WeakBase.Syn.Tru 𝔐 LogicUnity.CrossRepo.WeakBase.Uni.codSent ↔
+                  ((∀ (U : 𝔐.N), LogicUnity.CrossRepo.WeakBase.Cod U → ¬LogicUnity.CrossRepo.WeakBase.cLt U U) ∧
+                      (∀ (U V W : 𝔐.N),
+                          LogicUnity.CrossRepo.WeakBase.Cod U →
+                            LogicUnity.CrossRepo.WeakBase.Cod V →
+                              LogicUnity.CrossRepo.WeakBase.Cod W → LogicUnity.CrossRepo.WeakBase.cLt U V → LogicUnity.CrossRepo.WeakBase.cLt V W → LogicUnity.CrossRepo.WeakBase.cLt U W) ∧
+                        ∀ (U V : 𝔐.N),
+                          LogicUnity.CrossRepo.WeakBase.Cod U → LogicUnity.CrossRepo.WeakBase.Cod V → LogicUnity.CrossRepo.WeakBase.cLt U V ∨ U = V ∨ LogicUnity.CrossRepo.WeakBase.cLt V U) ∧
+                    ¬∃ F ∈ 𝔐.sets,
+                        (∀ (n : 𝔐.N), ∃! U, LogicUnity.CrossRepo.WeakBase.RCA0.pair n U ∈ F) ∧
+                          (∀ (n U : 𝔐.N), LogicUnity.CrossRepo.WeakBase.RCA0.pair n U ∈ F → LogicUnity.CrossRepo.WeakBase.Cod U) ∧
+                            ∀ (n U V : 𝔐.N), LogicUnity.CrossRepo.WeakBase.RCA0.pair n U ∈ F → LogicUnity.CrossRepo.WeakBase.RCA0.pair (n + 1) V ∈ F → LogicUnity.CrossRepo.WeakBase.cLt V U) ∧
+                (LogicUnity.CrossRepo.WeakBase.Syn.Tru 𝔐 LogicUnity.CrossRepo.WeakBase.Uni.oneSent ↔
+                  ∀ (Q : LogicUnity.CrossRepo.WeakBase.Kru.QO 𝔐),
+                    (∀ (q : 𝔐.N), q ∈ Q.D ↔ q = 0) →
+                      (∀ (p q : 𝔐.N), LogicUnity.CrossRepo.WeakBase.RCA0.pair p q ∈ Q.L ↔ p = q) →
+                        ∀ G ∈ 𝔐.sets,
+                          (∀ (n : 𝔐.N), ∃! t, LogicUnity.CrossRepo.WeakBase.RCA0.pair n t ∈ G) →
+                            (∀ (n t : 𝔐.N), LogicUnity.CrossRepo.WeakBase.RCA0.pair n t ∈ G → LogicUnity.CrossRepo.WeakBase.Kru.Kt Q.D (1 + 1 + 1) t) →
+                              ∃ i j s t, i < j ∧ LogicUnity.CrossRepo.WeakBase.RCA0.pair i s ∈ G ∧ LogicUnity.CrossRepo.WeakBase.RCA0.pair j t ∈ G ∧ LogicUnity.CrossRepo.WeakBase.Kru.Kem Q 0 s t)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Uni.ktl_remark_prv: 1
+LogicUnity.CrossRepo.WeakBase.Uni.ktl_remark_prv :
+  LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA
+    (LogicUnity.CrossRepo.WeakBase.Syn.Fml.iff LogicUnity.CrossRepo.WeakBase.Uni.ktlYSent LogicUnity.CrossRepo.WeakBase.Uni.ktlSent)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Uni.lin_prv: 1
+LogicUnity.CrossRepo.WeakBase.Uni.lin_prv : LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA LogicUnity.CrossRepo.WeakBase.Uni.linSent
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Uni.ord_prv: 1
+LogicUnity.CrossRepo.WeakBase.Uni.ord_prv : LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA LogicUnity.CrossRepo.WeakBase.Uni.ordSent
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Uni.prt_eq: 1
+LogicUnity.CrossRepo.WeakBase.Uni.prt_eq {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {p q : 𝔐.N} (hp : LogicUnity.CrossRepo.WeakBase.Leg p)
+  (hq : LogicUnity.CrossRepo.WeakBase.Leg q) :
+  LogicUnity.CrossRepo.WeakBase.prt p = LogicUnity.CrossRepo.WeakBase.prt q ↔ ¬LogicUnity.CrossRepo.WeakBase.sLt p q ∧ ¬LogicUnity.CrossRepo.WeakBase.sLt q p
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Uni.prt_prv: 1
+LogicUnity.CrossRepo.WeakBase.Uni.prt_prv : LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA LogicUnity.CrossRepo.WeakBase.Uni.prtSent
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Uni.rca_main: 1
+LogicUnity.CrossRepo.WeakBase.Uni.rca_main :
+  LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA LogicUnity.CrossRepo.WeakBase.Uni.linSent ∧
+    LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA
+        (LogicUnity.CrossRepo.WeakBase.Syn.Fml.imp LogicUnity.CrossRepo.WeakBase.Uni.ktSent LogicUnity.CrossRepo.WeakBase.Uni.codSent) ∧
+      ∀ (𝔐 : LogicUnity.CrossRepo.WeakBase.Model) [inst : LogicUnity.CrossRepo.WeakBase.RCA0 𝔐],
+        (LogicUnity.CrossRepo.WeakBase.Syn.Tru 𝔐 LogicUnity.CrossRepo.WeakBase.Uni.ktSent ↔
+            ∀ G ∈ 𝔐.sets,
+              (∀ (n : 𝔐.N), ∃! t, LogicUnity.CrossRepo.WeakBase.RCA0.pair n t ∈ G) →
+                (∀ (n t : 𝔐.N), LogicUnity.CrossRepo.WeakBase.RCA0.pair n t ∈ G → LogicUnity.CrossRepo.WeakBase.Tr LogicUnity.CrossRepo.WeakBase.sig4 LogicUnity.CrossRepo.WeakBase.sig4 t) →
+                  ∃ i j s t, i < j ∧ LogicUnity.CrossRepo.WeakBase.RCA0.pair i s ∈ G ∧ LogicUnity.CrossRepo.WeakBase.RCA0.pair j t ∈ G ∧ LogicUnity.CrossRepo.WeakBase.Emb s t) ∧
+          (LogicUnity.CrossRepo.WeakBase.Syn.Tru 𝔐 LogicUnity.CrossRepo.WeakBase.Uni.linSent ↔
+              (∀ (U : 𝔐.N), LogicUnity.CrossRepo.WeakBase.Cod U → ¬LogicUnity.CrossRepo.WeakBase.cLt U U) ∧
+                (∀ (U V W : 𝔐.N),
+                    LogicUnity.CrossRepo.WeakBase.Cod U →
+                      LogicUnity.CrossRepo.WeakBase.Cod V →
+                        LogicUnity.CrossRepo.WeakBase.Cod W → LogicUnity.CrossRepo.WeakBase.cLt U V → LogicUnity.CrossRepo.WeakBase.cLt V W → LogicUnity.CrossRepo.WeakBase.cLt U W) ∧
+                  ∀ (U V : 𝔐.N), LogicUnity.CrossRepo.WeakBase.Cod U → LogicUnity.CrossRepo.WeakBase.Cod V → LogicUnity.CrossRepo.WeakBase.cLt U V ∨ U = V ∨ LogicUnity.CrossRepo.WeakBase.cLt V U) ∧
+            (LogicUnity.CrossRepo.WeakBase.Syn.Tru 𝔐 LogicUnity.CrossRepo.WeakBase.Uni.codSent ↔
+              LogicUnity.CrossRepo.WeakBase.Syn.Tru 𝔐 LogicUnity.CrossRepo.WeakBase.Uni.linSent ∧
+                ¬∃ F ∈ 𝔐.sets,
+                    (∀ (n : 𝔐.N), ∃! U, LogicUnity.CrossRepo.WeakBase.RCA0.pair n U ∈ F) ∧
+                      (∀ (n U : 𝔐.N), LogicUnity.CrossRepo.WeakBase.RCA0.pair n U ∈ F → LogicUnity.CrossRepo.WeakBase.Cod U) ∧
+                        ∀ (n U V : 𝔐.N), LogicUnity.CrossRepo.WeakBase.RCA0.pair n U ∈ F → LogicUnity.CrossRepo.WeakBase.RCA0.pair (n + 1) V ∈ F → LogicUnity.CrossRepo.WeakBase.cLt V U)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Uni.revSent_not: 1
+LogicUnity.CrossRepo.WeakBase.Uni.revSent_not :
+  LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA (LogicUnity.CrossRepo.WeakBase.Syn.Fml.not LogicUnity.CrossRepo.WeakBase.Uni.revSent)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Uni.src_code: 1
+LogicUnity.CrossRepo.WeakBase.Uni.src_code {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] :
+  (¬∃ F, ∃ (f : LogicUnity.CrossRepo.WeakBase.IsFun F), (∀ (n : 𝔐.N), LogicUnity.CrossRepo.WeakBase.Leg (f.val n)) ∧ ∀ (n : 𝔐.N), LogicUnity.CrossRepo.WeakBase.sLt (f.val (n + 1)) (f.val n)) ↔
+    ¬∃ F, ∃ (f : LogicUnity.CrossRepo.WeakBase.IsFun F), (∀ (n : 𝔐.N), LogicUnity.CrossRepo.WeakBase.Cod (f.val n)) ∧ ∀ (n : 𝔐.N), LogicUnity.CrossRepo.WeakBase.cLt (f.val (n + 1)) (f.val n)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Uni.src_code_prv: 1
+LogicUnity.CrossRepo.WeakBase.Uni.src_code_prv :
+  LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA
+    (LogicUnity.CrossRepo.WeakBase.Syn.Fml.iff LogicUnity.CrossRepo.WeakBase.Uni.lsrcSent LogicUnity.CrossRepo.WeakBase.Uni.ndSent)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Uni.stpChg_prv: 1
+LogicUnity.CrossRepo.WeakBase.Uni.stpChg_prv : LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA LogicUnity.CrossRepo.WeakBase.Uni.stpChgSent
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Uni.stpClash_prv: 1
+LogicUnity.CrossRepo.WeakBase.Uni.stpClash_prv : LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA LogicUnity.CrossRepo.WeakBase.Uni.stpClashSent
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Uni.stpCvr_prv: 1
+LogicUnity.CrossRepo.WeakBase.Uni.stpCvr_prv : LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA LogicUnity.CrossRepo.WeakBase.Uni.stpCvrSent
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Uni.stpLin_prv: 1
+LogicUnity.CrossRepo.WeakBase.Uni.stpLin_prv : LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA LogicUnity.CrossRepo.WeakBase.Uni.stpLinSent
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Uni.stpTree_prv: 1
+LogicUnity.CrossRepo.WeakBase.Uni.stpTree_prv : LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA LogicUnity.CrossRepo.WeakBase.Uni.stpTreeSent
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Uni.stpUni_prv: 1
+LogicUnity.CrossRepo.WeakBase.Uni.stpUni_prv : LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA LogicUnity.CrossRepo.WeakBase.Uni.stpUniSent
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Uni.tree_prv: 1
+LogicUnity.CrossRepo.WeakBase.Uni.tree_prv : LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA LogicUnity.CrossRepo.WeakBase.Uni.treeSent
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Uni.tru_stpWO: 1
+LogicUnity.CrossRepo.WeakBase.Uni.tru_stpWO (𝔐 : LogicUnity.CrossRepo.WeakBase.Model) [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] :
+  LogicUnity.CrossRepo.WeakBase.Syn.Tru 𝔐 LogicUnity.CrossRepo.WeakBase.Uni.stpWOSent ↔
+    ∀ (S : LogicUnity.CrossRepo.WeakBase.Bat.Base 𝔐),
+      LogicUnity.CrossRepo.WeakBase.WO {U | LogicUnity.CrossRepo.WeakBase.Bat.Tp S U} (LogicUnity.CrossRepo.WeakBase.relSet (LogicUnity.CrossRepo.WeakBase.Bat.tLt S))
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Uni.urd_prv: 1
+LogicUnity.CrossRepo.WeakBase.Uni.urd_prv : LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA LogicUnity.CrossRepo.WeakBase.Uni.urdSent
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Urd.cLt_print: 1
+LogicUnity.CrossRepo.WeakBase.Urd.cLt_print.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {p q : 𝔐.N} (h : LogicUnity.CrossRepo.WeakBase.Leg p)
+  (k : LogicUnity.CrossRepo.WeakBase.Leg q) : LogicUnity.CrossRepo.WeakBase.cLt (LogicUnity.CrossRepo.WeakBase.prt p) (LogicUnity.CrossRepo.WeakBase.prt q) ↔ LogicUnity.CrossRepo.WeakBase.sLt p q
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Urd.cod_iff: 1
+LogicUnity.CrossRepo.WeakBase.Urd.cod_iff.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {U : 𝔐.N} :
+  LogicUnity.CrossRepo.WeakBase.Cod U ↔ ∃ p, LogicUnity.CrossRepo.WeakBase.Leg p ∧ LogicUnity.CrossRepo.WeakBase.prt p = U
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Urd.cod_print: 1
+LogicUnity.CrossRepo.WeakBase.Urd.cod_print.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {p : 𝔐.N} (h : LogicUnity.CrossRepo.WeakBase.Leg p) :
+  LogicUnity.CrossRepo.WeakBase.Cod (LogicUnity.CrossRepo.WeakBase.prt p)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Urd.unique_reading: 1
+LogicUnity.CrossRepo.WeakBase.Urd.unique_reading.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {k l p q : 𝔐.N} (hp : LogicUnity.CrossRepo.WeakBase.Leg p)
+  (hq : LogicUnity.CrossRepo.WeakBase.Leg q) (h : LogicUnity.CrossRepo.WeakBase.RR k p = LogicUnity.CrossRepo.WeakBase.RR l q) :
+  LogicUnity.CrossRepo.WeakBase.cp k p = LogicUnity.CrossRepo.WeakBase.cp l q
+  axioms: [propext, Classical.choice, Quot.sound]
+=== UsualPa.PA: 1
+LogicUnity.CrossRepo.UsualPa.PA : LogicUnity.CrossRepo.UsualPa.Form → Prop
+  axioms: [propext, Classical.choice, Quot.sound]
+=== agree_names: 1
+LogicUnity.CrossRepo.WeakBase.agree_names.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {D₁ L₁ D₂ L₂ : Set 𝔐.N} (l₁ : LogicUnity.CrossRepo.WeakBase.Lin D₁ L₁)
+  (l₂ : LogicUnity.CrossRepo.WeakBase.Lin D₂ L₂) {D E c d c' d' : 𝔐.N} (A : LogicUnity.CrossRepo.WeakBase.AxD D) (B : LogicUnity.CrossRepo.WeakBase.AxD E)
+  (hc : LogicUnity.CrossRepo.WeakBase.LeaD D₁ L₁ D c) (hd : LogicUnity.CrossRepo.WeakBase.LeaD D₁ L₁ E d) (hc' : LogicUnity.CrossRepo.WeakBase.LeaD D₂ L₂ D c')
+  (hd' : LogicUnity.CrossRepo.WeakBase.LeaD D₂ L₂ E d') {i j : 𝔐.N} (hi : i < LogicUnity.CrossRepo.WeakBase.fst D) (hj : j < LogicUnity.CrossRepo.WeakBase.fst E) :
+  LogicUnity.CrossRepo.WeakBase.Less (LogicUnity.CrossRepo.WeakBase.NmL L₁) (LogicUnity.CrossRepo.WeakBase.ent d j) (LogicUnity.CrossRepo.WeakBase.ent c i) ↔
+    LogicUnity.CrossRepo.WeakBase.Less (LogicUnity.CrossRepo.WeakBase.NmL L₂) (LogicUnity.CrossRepo.WeakBase.ent d' j) (LogicUnity.CrossRepo.WeakBase.ent c' i)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== ar_flm: 1
+LogicUnity.CrossRepo.WeakBase.Fnl.ar_flm : LogicUnity.CrossRepo.WeakBase.Gtz.Ar LogicUnity.CrossRepo.WeakBase.Fnl.flmArSent = true
+  axioms: [propext, Classical.choice, Quot.sound]
+=== ar_impFl: 1
+LogicUnity.CrossRepo.WeakBase.Fnl.ar_impFl :
+  LogicUnity.CrossRepo.WeakBase.Gtz.Ar (LogicUnity.CrossRepo.WeakBase.Syn.Fml.imp LogicUnity.CrossRepo.WeakBase.Fnl.flmArSent LogicUnity.CrossRepo.WeakBase.Gtz.patArSent) = true ∧
+    LogicUnity.CrossRepo.WeakBase.Gtz.Ar (LogicUnity.CrossRepo.WeakBase.Syn.Fml.imp LogicUnity.CrossRepo.WeakBase.Fnl.flmArSent LogicUnity.CrossRepo.WeakBase.Fnf.paArSent) = true ∧
+      LogicUnity.CrossRepo.WeakBase.Gtz.Ar (LogicUnity.CrossRepo.WeakBase.Syn.Fml.imp LogicUnity.CrossRepo.WeakBase.Fnf.ffmArSent LogicUnity.CrossRepo.WeakBase.Fnl.flmArSent) = true
+  axioms: [propext, Classical.choice, Quot.sound]
+=== ar_pat: 1
+LogicUnity.CrossRepo.WeakBase.Gtz.ar_pat : LogicUnity.CrossRepo.WeakBase.Gtz.Ar LogicUnity.CrossRepo.WeakBase.Gtz.patArSent = true
+  axioms: [propext, Classical.choice, Quot.sound]
+=== ax_true: 4
+LogicUnity.CrossRepo.WeakBase.Gtz.ax_true.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {j s t u v ρ : 𝔐.N}
+  (h : LogicUnity.CrossRepo.WeakBase.Gtz.Der (LogicUnity.CrossRepo.WeakBase.Gtz.dAx j s t u v)) :
+  ∃ Y, LogicUnity.CrossRepo.WeakBase.Gtz.Mem Y (LogicUnity.CrossRepo.WeakBase.Gtz.axl j s t u v) ∧ LogicUnity.CrossRepo.WeakBase.Gtz.Tru (LogicUnity.CrossRepo.WeakBase.Gtz.ev ρ Y)
+  axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity.CrossRepo.WeakBase.Gts.ax_true.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {j s t u v ρ : 𝔐.N}
+  (h : LogicUnity.CrossRepo.WeakBase.Gts.Der (LogicUnity.CrossRepo.WeakBase.Gts.dAx j s t u v)) :
+  ∃ Y, LogicUnity.CrossRepo.WeakBase.Gtz.Mem Y (LogicUnity.CrossRepo.WeakBase.Gtz.axl j s t u v) ∧ LogicUnity.CrossRepo.WeakBase.Gtz.Tru (LogicUnity.CrossRepo.WeakBase.Gts.ev ρ Y)
+  axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity.CrossRepo.WeakBase.Gtz.Std.ax_true {j s t u w : LogicUnity.CrossRepo.WeakBase.Gtz.Std.Q} (h : LogicUnity.CrossRepo.WeakBase.Gtz.Ix j) (v : LogicUnity.CrossRepo.WeakBase.Gtz.Std.Q → ℕ) :
+  ∃ X, LogicUnity.CrossRepo.WeakBase.Gtz.Mem X (LogicUnity.CrossRepo.WeakBase.Gtz.axl j s t u w) ∧ LogicUnity.CrossRepo.WeakBase.Gtz.Std.Tr v LogicUnity.CrossRepo.WeakBase.Gtz.Std.β0 X
+  axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity.CrossRepo.WeakBase.Gts.Std.ax_true {j s t u w : LogicUnity.CrossRepo.WeakBase.Gtz.Std.Q} (h : LogicUnity.CrossRepo.WeakBase.Gtz.Ix j) (v : LogicUnity.CrossRepo.WeakBase.Gtz.Std.Q → ℕ)
+  (V : LogicUnity.CrossRepo.WeakBase.Gtz.Std.Q → Set ℕ) :
+  ∃ X,
+    LogicUnity.CrossRepo.WeakBase.Gtz.Mem X (LogicUnity.CrossRepo.WeakBase.Gtz.axl j s t u w) ∧
+      LogicUnity.CrossRepo.WeakBase.Gts.Std.Tr v V LogicUnity.CrossRepo.WeakBase.Gtz.Std.β0 LogicUnity.CrossRepo.WeakBase.Gts.Std.γ0 X
+  axioms: [propext, Classical.choice, Quot.sound]
+=== bounding: 1
+LogicUnity.CrossRepo.WeakBase.RCA0.bounding.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {R : 𝔐.N → 𝔐.N → Prop}
+  (h : LogicUnity.CrossRepo.WeakBase.Sig1 𝔐 fun v => R (v 1) (v 0)) (a : 𝔐.N) (t : ∀ x < a, ∃ y, R x y) : ∃ b, ∀ x < a, ∃ y < b, R x y
+  axioms: [propext, Classical.choice, Quot.sound]
+=== ca_iff_clos: 1
+LogicUnity.CrossRepo.WeakBase.ca_iff_clos.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] :
+  LogicUnity.CrossRepo.WeakBase.SigmaCA 𝔐 ↔ LogicUnity.CrossRepo.WeakBase.ClosFun 𝔐
+  axioms: [propext, Classical.choice, Quot.sound]
+=== ca_iff_mul: 1
+LogicUnity.CrossRepo.WeakBase.ca_iff_mul.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] :
+  LogicUnity.CrossRepo.WeakBase.SigmaCA 𝔐 ↔
+    ∀ (D L : Set 𝔐.N),
+      LogicUnity.CrossRepo.WeakBase.WO D L →
+        (∀ (m : 𝔐.N), ∃ e, LogicUnity.CrossRepo.WeakBase.Tup D L m e) → ∃ G, ∃ (g : LogicUnity.CrossRepo.WeakBase.IsFun G), LogicUnity.CrossRepo.WeakBase.MulF D L g.val
+  axioms: [propext, Classical.choice, Quot.sound]
+=== cmpP_iff: 1
+LogicUnity.CrossRepo.WeakBase.cmpP_iff.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] :
+  LogicUnity.CrossRepo.WeakBase.CmpP 𝔐 ↔ LogicUnity.CrossRepo.WeakBase.ISig2 𝔐
+  axioms: [propext, Classical.choice, Quot.sound]
+=== cmp_iff: 1
+LogicUnity.CrossRepo.WeakBase.cmp_iff.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] :
+  LogicUnity.CrossRepo.WeakBase.CmpB 𝔐 ↔ LogicUnity.CrossRepo.WeakBase.ISig2 𝔐
+  axioms: [propext, Classical.choice, Quot.sound]
+=== cmp_names: 1
+LogicUnity.CrossRepo.WeakBase.cmp_names.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {D' L : Set 𝔐.N} (l : LogicUnity.CrossRepo.WeakBase.Lin D' L)
+  {D E c d : 𝔐.N} (A : LogicUnity.CrossRepo.WeakBase.AxD D) (B : LogicUnity.CrossRepo.WeakBase.AxD E) (hc : LogicUnity.CrossRepo.WeakBase.LeaD D' L D c)
+  (hd : LogicUnity.CrossRepo.WeakBase.LeaD D' L E d) {i j : 𝔐.N} (hi : i < LogicUnity.CrossRepo.WeakBase.fst D) (hj : j < LogicUnity.CrossRepo.WeakBase.fst E) :
+  LogicUnity.CrossRepo.WeakBase.RCA0.pair (LogicUnity.CrossRepo.WeakBase.RCA0.pair D i) (LogicUnity.CrossRepo.WeakBase.RCA0.pair E j) ∈ LogicUnity.CrossRepo.WeakBase.CmpS 𝔐 ↔
+    ¬LogicUnity.CrossRepo.WeakBase.Less (LogicUnity.CrossRepo.WeakBase.NmL L) (LogicUnity.CrossRepo.WeakBase.ent d j) (LogicUnity.CrossRepo.WeakBase.ent c i)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== cod_lin: 1
+LogicUnity.CrossRepo.WeakBase.cod_lin.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] :
+  LogicUnity.CrossRepo.WeakBase.Lin {U | LogicUnity.CrossRepo.WeakBase.Cod U} (LogicUnity.CrossRepo.WeakBase.relSet fun U V => LogicUnity.CrossRepo.WeakBase.cLt U V)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== cov_flm_aca: 1
+LogicUnity.CrossRepo.WeakBase.Kpi.cov_flm_aca :
+  LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.ACA
+    (LogicUnity.CrossRepo.WeakBase.Syn.Fml.imp LogicUnity.CrossRepo.WeakBase.Uni.covSent LogicUnity.CrossRepo.WeakBase.Fnl.flmArSent)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== cov_good: 1
+LogicUnity.CrossRepo.WeakBase.cov_good.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐]
+  (w : LogicUnity.CrossRepo.WeakBase.KT 𝔐 LogicUnity.CrossRepo.WeakBase.sig4 LogicUnity.CrossRepo.WeakBase.sig4) :
+  LogicUnity.CrossRepo.WeakBase.GoodPairs {U | LogicUnity.CrossRepo.WeakBase.Rcg U} LogicUnity.CrossRepo.WeakBase.Cov
+  axioms: [propext, Classical.choice, Quot.sound]
+=== cov_nt_prv: 1
+LogicUnity.CrossRepo.WeakBase.Uni.cov_nt_prv :
+  LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA
+    (LogicUnity.CrossRepo.WeakBase.Syn.Fml.iff LogicUnity.CrossRepo.WeakBase.Uni.covSent LogicUnity.CrossRepo.WeakBase.Uni.ntSent)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== covc_between: 1
+LogicUnity.CrossRepo.WeakBase.Uni.covc_between :
+  LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA
+      (LogicUnity.CrossRepo.WeakBase.Syn.Fml.imp LogicUnity.CrossRepo.WeakBase.Uni.ktSent LogicUnity.CrossRepo.WeakBase.Uni.fuSent) ∧
+    LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA
+        (LogicUnity.CrossRepo.WeakBase.Syn.Fml.imp LogicUnity.CrossRepo.WeakBase.Uni.fuSent LogicUnity.CrossRepo.WeakBase.Uni.ntSent) ∧
+      LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA
+          (LogicUnity.CrossRepo.WeakBase.Syn.Fml.imp LogicUnity.CrossRepo.WeakBase.Uni.ntSent LogicUnity.CrossRepo.WeakBase.Uni.covcSent) ∧
+        LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA
+            (LogicUnity.CrossRepo.WeakBase.Syn.Fml.imp LogicUnity.CrossRepo.WeakBase.Uni.covcSent LogicUnity.CrossRepo.WeakBase.Uni.gfSent) ∧
+          LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA
+            (LogicUnity.CrossRepo.WeakBase.Syn.Fml.imp LogicUnity.CrossRepo.WeakBase.Uni.gfSent LogicUnity.CrossRepo.WeakBase.Uni.cfSent)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== covc_gf_prv: 1
+LogicUnity.CrossRepo.WeakBase.Uni.covc_gf_prv :
+  LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA
+    (LogicUnity.CrossRepo.WeakBase.Syn.Fml.imp LogicUnity.CrossRepo.WeakBase.Uni.covcSent LogicUnity.CrossRepo.WeakBase.Uni.gfSent)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== der_ax: 2
+LogicUnity.CrossRepo.WeakBase.Gtz.der_ax.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {j s t u v : 𝔐.N} :
+  LogicUnity.CrossRepo.WeakBase.Gtz.Der (LogicUnity.CrossRepo.WeakBase.Gtz.dAx j s t u v) ↔
+    LogicUnity.CrossRepo.WeakBase.Gtz.Ix j ∧
+      LogicUnity.CrossRepo.WeakBase.Gtz.Tm 0 s ∧ LogicUnity.CrossRepo.WeakBase.Gtz.Tm 0 t ∧ LogicUnity.CrossRepo.WeakBase.Gtz.Tm 0 u ∧ LogicUnity.CrossRepo.WeakBase.Gtz.Tm 0 v
+  axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity.CrossRepo.WeakBase.Gts.der_ax.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {j s t u v : 𝔐.N} :
+  LogicUnity.CrossRepo.WeakBase.Gts.Der (LogicUnity.CrossRepo.WeakBase.Gts.dAx j s t u v) ↔
+    LogicUnity.CrossRepo.WeakBase.Gtz.Ix j ∧
+      LogicUnity.CrossRepo.WeakBase.Gtz.Tm 0 s ∧ LogicUnity.CrossRepo.WeakBase.Gtz.Tm 0 t ∧ LogicUnity.CrossRepo.WeakBase.Gtz.Tm 0 u ∧ LogicUnity.CrossRepo.WeakBase.Gtz.Tm 0 v
+  axioms: [propext, Classical.choice, Quot.sound]
+=== der_cut: 2
+LogicUnity.CrossRepo.WeakBase.Gtz.der_cut.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {C d e : 𝔐.N} :
+  LogicUnity.CrossRepo.WeakBase.Gtz.Der (LogicUnity.CrossRepo.WeakBase.Gtz.dCut C d e) ↔
+    LogicUnity.CrossRepo.WeakBase.Gtz.Fm 0 C ∧ LogicUnity.CrossRepo.WeakBase.Gtz.Der d ∧ LogicUnity.CrossRepo.WeakBase.Gtz.Der e
+  axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity.CrossRepo.WeakBase.Gts.der_cut.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {C d e : 𝔐.N} :
+  LogicUnity.CrossRepo.WeakBase.Gts.Der (LogicUnity.CrossRepo.WeakBase.Gts.dCut C d e) ↔
+    LogicUnity.CrossRepo.WeakBase.Gts.Fm 0 0 C ∧ LogicUnity.CrossRepo.WeakBase.Gts.Der d ∧ LogicUnity.CrossRepo.WeakBase.Gts.Der e
+  axioms: [propext, Classical.choice, Quot.sound]
+=== eps_pat_prv: 1
+LogicUnity.CrossRepo.WeakBase.Gtz.eps_pat_prv :
+  LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA
+    (LogicUnity.CrossRepo.WeakBase.Syn.Fml.imp LogicUnity.CrossRepo.WeakBase.Uni.epsSent LogicUnity.CrossRepo.WeakBase.Gtz.patSent)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== ex_cov: 1
+LogicUnity.CrossRepo.WeakBase.Fnl.ex_cov :
+  LogicUnity.CrossRepo.RoadFiniteProof.Reduce.Covers LogicUnity.CrossRepo.WeakBase.Fnl.smallT LogicUnity.CrossRepo.WeakBase.Fnl.bigT ∧
+    ¬LogicUnity.CrossRepo.RoadFiniteProof.Reduce.Covers LogicUnity.CrossRepo.WeakBase.Fnl.bigT LogicUnity.CrossRepo.WeakBase.Fnl.smallT
+  axioms: [propext, Classical.choice, Quot.sound]
+=== ex_rows: 1
+LogicUnity.CrossRepo.WeakBase.Fnl.ex_rows :
+  List.length LogicUnity.CrossRepo.WeakBase.Fnl.smallT = 8 ∧
+    List.length LogicUnity.CrossRepo.WeakBase.Fnl.bigT = 24 ∧ LogicUnity.CrossRepo.WeakBase.Fnl.smallT <+: LogicUnity.CrossRepo.WeakBase.Fnl.bigT
+  axioms: [propext, Classical.choice, Quot.sound]
+=== ex_two: 1
+LogicUnity.CrossRepo.WeakBase.Fnl.ex_two :
+  ∃ f, (∀ i < 2, LogicUnity.CrossRepo.RoadFiniteProof.Reduce.Recognized (f i) ∧ List.length (f i) ≤ 24 + i) ∧ ¬∃ i j, i < j ∧ j < 2 ∧ LogicUnity.CrossRepo.RoadFiniteProof.Reduce.Covers (f i) (f j)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== ffmAr_flmAr_prv: 1
+LogicUnity.CrossRepo.WeakBase.Fnl.ffmAr_flmAr_prv :
+  LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA
+    (LogicUnity.CrossRepo.WeakBase.Syn.Fml.imp LogicUnity.CrossRepo.WeakBase.Fnf.ffmArSent LogicUnity.CrossRepo.WeakBase.Fnl.flmArSent)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== ffmAr_patAr_prv: 1
+LogicUnity.CrossRepo.WeakBase.Fnf.ffmAr_patAr_prv :
+  LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA
+    (LogicUnity.CrossRepo.WeakBase.Syn.Fml.imp LogicUnity.CrossRepo.WeakBase.Fnf.ffmArSent LogicUnity.CrossRepo.WeakBase.Gtz.patArSent)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== flmAr_paAr_prv: 1
+LogicUnity.CrossRepo.WeakBase.Fnl.flmAr_paAr_prv :
+  LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA
+    (LogicUnity.CrossRepo.WeakBase.Syn.Fml.imp LogicUnity.CrossRepo.WeakBase.Fnl.flmArSent LogicUnity.CrossRepo.WeakBase.Fnf.paArSent)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== flmAr_patAr_prv: 1
+LogicUnity.CrossRepo.WeakBase.Fnl.flmAr_patAr_prv :
+  LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA
+    (LogicUnity.CrossRepo.WeakBase.Syn.Fml.imp LogicUnity.CrossRepo.WeakBase.Fnl.flmArSent LogicUnity.CrossRepo.WeakBase.Gtz.patArSent)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== flm_of_ffm: 1
+LogicUnity.CrossRepo.WeakBase.Fnl.flm_of_ffm.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] (w : LogicUnity.CrossRepo.WeakBase.Fnf.Ffm 𝔐) :
+  LogicUnity.CrossRepo.WeakBase.Fnl.Flm 𝔐
+  axioms: [propext, Classical.choice, Quot.sound]
+=== flm_true: 1
+LogicUnity.CrossRepo.WeakBase.Kpi.flm_true : LogicUnity.CrossRepo.WeakBase.Syn.Tru LogicUnity.CrossRepo.WeakBase.standard LogicUnity.CrossRepo.WeakBase.Fnl.flmArSent
+  axioms: [propext, Classical.choice, Quot.sound]
+=== good_iff_least: 1
+LogicUnity.CrossRepo.WeakBase.good_iff_least.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {D' L : Set 𝔐.N} (l : LogicUnity.CrossRepo.WeakBase.Lin D' L) :
+  (∀ (D : 𝔐.N), LogicUnity.CrossRepo.WeakBase.AxD D → (∃ c, LogicUnity.CrossRepo.WeakBase.CopD D' L D c) → ∃ d, LogicUnity.CrossRepo.WeakBase.LeaD D' L D d) ↔ LogicUnity.CrossRepo.WeakBase.GoodO D' L
+  axioms: [propext, Classical.choice, Quot.sound]
+=== hull: 1
+LogicUnity.CrossRepo.WeakBase.hull.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {D L : Set 𝔐.N} (l : LogicUnity.CrossRepo.WeakBase.Lin D L) {v : 𝔐.N}
+  (hv : ∀ q < LogicUnity.CrossRepo.WeakBase.len v, LogicUnity.CrossRepo.WeakBase.ent v q ∈ LogicUnity.CrossRepo.WeakBase.NmD D L) :
+  ∃ y,
+    LogicUnity.CrossRepo.WeakBase.Pat D L y ∧
+      (∀ q < LogicUnity.CrossRepo.WeakBase.len v, ∃ p < LogicUnity.CrossRepo.WeakBase.len y, LogicUnity.CrossRepo.WeakBase.ent y p = LogicUnity.CrossRepo.WeakBase.ent v q) ∧
+        ∀ (p s : 𝔐.N),
+          p < LogicUnity.CrossRepo.WeakBase.len y →
+            LogicUnity.CrossRepo.WeakBase.SeedAt s (LogicUnity.CrossRepo.WeakBase.ent y p) →
+              ∃ q < LogicUnity.CrossRepo.WeakBase.len v,
+                ∃ i < LogicUnity.CrossRepo.WeakBase.len (LogicUnity.CrossRepo.WeakBase.ent v q),
+                  LogicUnity.CrossRepo.WeakBase.fst (LogicUnity.CrossRepo.WeakBase.ent (LogicUnity.CrossRepo.WeakBase.ent v q) i) = s + 1
+  axioms: [propext, Classical.choice, Quot.sound]
+=== in_nfls: 2
+LogicUnity.CrossRepo.WeakBase.Gtz.in_nfls.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {T X : 𝔐.N} :
+  LogicUnity.CrossRepo.WeakBase.Gtz.Gd T → LogicUnity.CrossRepo.WeakBase.Gtz.In T X → ¬LogicUnity.CrossRepo.WeakBase.Gtz.Fls X
+  axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity.CrossRepo.WeakBase.Gts.in_nfls.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {e : Bool} {T X : 𝔐.N} :
+  LogicUnity.CrossRepo.WeakBase.Gts.Gd e T → LogicUnity.CrossRepo.WeakBase.Gts.In T X → ¬LogicUnity.CrossRepo.WeakBase.Gtz.Fls X
+  axioms: [propext, Classical.choice, Quot.sound]
+=== ktX: 1
+LogicUnity.CrossRepo.WeakBase.Uni.ktX : LogicUnity.CrossRepo.WeakBase.Syn.Fml LogicUnity.CrossRepo.WeakBase.Syn.XTm 0 0
+  axioms: [propext]
+=== kt_wo: 1
+LogicUnity.CrossRepo.WeakBase.kt_wo.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐]
+  (w : LogicUnity.CrossRepo.WeakBase.KT 𝔐 LogicUnity.CrossRepo.WeakBase.sig4 LogicUnity.CrossRepo.WeakBase.sig4) :
+  LogicUnity.CrossRepo.WeakBase.WO {U | LogicUnity.CrossRepo.WeakBase.Cod U} (LogicUnity.CrossRepo.WeakBase.relSet fun U V => LogicUnity.CrossRepo.WeakBase.cLt U V)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== ktlX: 1
+LogicUnity.CrossRepo.WeakBase.Uni.ktlX : LogicUnity.CrossRepo.WeakBase.Syn.Fml LogicUnity.CrossRepo.WeakBase.Syn.XTm 0 0
+  axioms: [propext]
+=== leaD_ex: 1
+LogicUnity.CrossRepo.WeakBase.leaD_ex.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {D' L : Set 𝔐.N} (w : LogicUnity.CrossRepo.WeakBase.WO D' L) {D c : 𝔐.N}
+  (A : LogicUnity.CrossRepo.WeakBase.AxD D) (hc : LogicUnity.CrossRepo.WeakBase.CopD D' L D c) : ∃ d, LogicUnity.CrossRepo.WeakBase.LeaD D' L D d
+  axioms: [propext, Classical.choice, Quot.sound]
+=== lea_iff: 2
+LogicUnity.CrossRepo.WeakBase.lea_iff.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] :
+  LogicUnity.CrossRepo.WeakBase.LeaB 𝔐 ↔ LogicUnity.CrossRepo.WeakBase.BSig2 𝔐
+  axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity.CrossRepo.WeakBase.More.lea_iff.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {D' L : Set 𝔐.N} {D y c : 𝔐.N}
+  (h : LogicUnity.CrossRepo.WeakBase.CopD Set.univ (LogicUnity.CrossRepo.WeakBase.NLt 𝔐) D y) :
+  LogicUnity.CrossRepo.WeakBase.LeaD D' L D c ↔ LogicUnity.CrossRepo.WeakBase.LeastCop (LogicUnity.CrossRepo.WeakBase.NLt 𝔐) D' L y c
+  axioms: [propext, Classical.choice, Quot.sound]
+=== least_sup: 1
+LogicUnity.CrossRepo.WeakBase.least_sup.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {D L : Set 𝔐.N} (l : LogicUnity.CrossRepo.WeakBase.Lin D L) {B : 𝔐.N}
+  (hB : B ∈ LogicUnity.CrossRepo.WeakBase.Pw D L) {s : 𝔐.N} (hs : ∀ i < LogicUnity.CrossRepo.WeakBase.len s, LogicUnity.CrossRepo.WeakBase.ent s i ∈ LogicUnity.CrossRepo.WeakBase.Pw D L) :
+  ∃ y,
+    (LogicUnity.CrossRepo.WeakBase.ClosedB D L B y ∧
+        ∀ i < LogicUnity.CrossRepo.WeakBase.len s, ∃ p < LogicUnity.CrossRepo.WeakBase.len y, LogicUnity.CrossRepo.WeakBase.ent y p = LogicUnity.CrossRepo.WeakBase.ent s i) ∧
+      ∀ (y' : 𝔐.N),
+        LogicUnity.CrossRepo.WeakBase.ClosedB D L B y' →
+          (∀ i < LogicUnity.CrossRepo.WeakBase.len s, ∃ p < LogicUnity.CrossRepo.WeakBase.len y', LogicUnity.CrossRepo.WeakBase.ent y' p = LogicUnity.CrossRepo.WeakBase.ent s i) →
+            ∀ p < LogicUnity.CrossRepo.WeakBase.len y, ∃ q < LogicUnity.CrossRepo.WeakBase.len y', LogicUnity.CrossRepo.WeakBase.ent y' q = LogicUnity.CrossRepo.WeakBase.ent y p
+  axioms: [propext, Classical.choice, Quot.sound]
+=== looseSent_not: 1
+LogicUnity.CrossRepo.WeakBase.Gtz.looseSent_not :
+  LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA (LogicUnity.CrossRepo.WeakBase.Syn.Fml.not LogicUnity.CrossRepo.WeakBase.Gtz.looseSent)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== min_iff: 1
+LogicUnity.CrossRepo.WeakBase.min_iff.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] :
+  LogicUnity.CrossRepo.WeakBase.MinCop 𝔐 ↔ LogicUnity.CrossRepo.WeakBase.BSig2 𝔐
+  axioms: [propext, Classical.choice, Quot.sound]
+=== nat_main: 1
+LogicUnity.CrossRepo.WeakBase.Std.nat_main :
+  (Function.Injective LogicUnity.CrossRepo.WeakBase.Std.cd ∧
+      (∀ (x : LogicUnity.CrossRepo.WeakBase.standard.N),
+          LogicUnity.CrossRepo.WeakBase.Tr LogicUnity.CrossRepo.WeakBase.sig4 LogicUnity.CrossRepo.WeakBase.sig4 x ↔ ∃ s, LogicUnity.CrossRepo.WeakBase.Std.cd s = x) ∧
+        ∀ (s t : LogicUnity.CrossRepo.PointerCover.Stack.Four), LogicUnity.CrossRepo.WeakBase.Emb (LogicUnity.CrossRepo.WeakBase.Std.cd s) (LogicUnity.CrossRepo.WeakBase.Std.cd t) ↔ s.Emb t) ∧
+    Function.Injective LogicUnity.CrossRepo.WeakBase.Std.ct ∧
+      (∀ (u : LogicUnity.CrossRepo.WeakBase.standard.N), LogicUnity.CrossRepo.WeakBase.Cod u ↔ ∃ U, LogicUnity.CrossRepo.WeakBase.Std.ct ↑U = u) ∧
+        ∀ (U V : LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.QiCode),
+          LogicUnity.CrossRepo.WeakBase.cLt (LogicUnity.CrossRepo.WeakBase.Std.ct ↑U) (LogicUnity.CrossRepo.WeakBase.Std.ct ↑V) ↔ LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.before U V
+  axioms: [propext, Classical.choice, Quot.sound]
+=== nat_true: 1
+LogicUnity.CrossRepo.WeakBase.Std.nat_true :
+  (LogicUnity.CrossRepo.WeakBase.Syn.Tru LogicUnity.CrossRepo.WeakBase.standard LogicUnity.CrossRepo.WeakBase.Uni.ktSent ∧
+      LogicUnity.CrossRepo.WeakBase.Syn.Tru LogicUnity.CrossRepo.WeakBase.standard LogicUnity.CrossRepo.WeakBase.Uni.linSent ∧
+        LogicUnity.CrossRepo.WeakBase.Syn.Tru LogicUnity.CrossRepo.WeakBase.standard LogicUnity.CrossRepo.WeakBase.Uni.codSent) ∧
+    (LogicUnity.CrossRepo.WeakBase.Syn.Tru LogicUnity.CrossRepo.WeakBase.standard LogicUnity.CrossRepo.WeakBase.Uni.ktSent ↔ WellQuasiOrdered LogicUnity.CrossRepo.PointerCover.Stack.Four.Emb) ∧
+      (LogicUnity.CrossRepo.WeakBase.Syn.Tru LogicUnity.CrossRepo.WeakBase.standard LogicUnity.CrossRepo.WeakBase.Uni.codSent ↔
+        IsWellOrder LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.QiCode LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.before)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== nd_eps_prv: 1
+LogicUnity.CrossRepo.WeakBase.Uni.nd_eps_prv :
+  LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA
+    (LogicUnity.CrossRepo.WeakBase.Syn.Fml.imp LogicUnity.CrossRepo.WeakBase.Uni.ndSent LogicUnity.CrossRepo.WeakBase.Uni.epsSent)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== nd_gam_prv: 1
+LogicUnity.CrossRepo.WeakBase.Uni.nd_gam_prv :
+  LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA
+    (LogicUnity.CrossRepo.WeakBase.Syn.Fml.imp LogicUnity.CrossRepo.WeakBase.Uni.ndSent LogicUnity.CrossRepo.WeakBase.Uni.gamSent)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== nd_pat_prv: 1
+LogicUnity.CrossRepo.WeakBase.Gtz.nd_pat_prv :
+  LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA
+    (LogicUnity.CrossRepo.WeakBase.Syn.Fml.imp LogicUnity.CrossRepo.WeakBase.Uni.ndSent LogicUnity.CrossRepo.WeakBase.Gtz.patSent)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== nd_phi_prv: 1
+LogicUnity.CrossRepo.WeakBase.Uni.nd_phi_prv :
+  LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA
+    (LogicUnity.CrossRepo.WeakBase.Syn.Fml.imp LogicUnity.CrossRepo.WeakBase.Uni.ndSent LogicUnity.CrossRepo.WeakBase.Uni.phiSent)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== need_cut: 2
+LogicUnity.CrossRepo.WeakBase.Gtz.need_cut.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {X C d e : 𝔐.N} :
+  LogicUnity.CrossRepo.WeakBase.Gtz.Mem X (LogicUnity.CrossRepo.WeakBase.Gtz.need (LogicUnity.CrossRepo.WeakBase.Gtz.dCut C d e)) ↔
+    LogicUnity.CrossRepo.WeakBase.Gtz.Mem X (LogicUnity.CrossRepo.WeakBase.Gtz.need d) ∧ X ≠ C ∨
+      LogicUnity.CrossRepo.WeakBase.Gtz.Mem X (LogicUnity.CrossRepo.WeakBase.Gtz.need e) ∧ X ≠ LogicUnity.CrossRepo.WeakBase.Gtz.ng C
+  axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity.CrossRepo.WeakBase.Gts.need_cut.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {X C d e : 𝔐.N} :
+  LogicUnity.CrossRepo.WeakBase.Gtz.Mem X (LogicUnity.CrossRepo.WeakBase.Gts.need (LogicUnity.CrossRepo.WeakBase.Gts.dCut C d e)) ↔
+    LogicUnity.CrossRepo.WeakBase.Gtz.Mem X (LogicUnity.CrossRepo.WeakBase.Gts.need d) ∧ X ≠ C ∨
+      LogicUnity.CrossRepo.WeakBase.Gtz.Mem X (LogicUnity.CrossRepo.WeakBase.Gts.need e) ∧ X ≠ LogicUnity.CrossRepo.WeakBase.Gts.ng C
+  axioms: [propext, Classical.choice, Quot.sound]
+=== need_or: 2
+LogicUnity.CrossRepo.WeakBase.Gtz.need_or.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {X i A B d : 𝔐.N} :
+  LogicUnity.CrossRepo.WeakBase.Gtz.Mem X (LogicUnity.CrossRepo.WeakBase.Gtz.need (LogicUnity.CrossRepo.WeakBase.Gtz.dOr i A B d)) ↔
+    X = LogicUnity.CrossRepo.WeakBase.Gtz.Or' A B ∨ LogicUnity.CrossRepo.WeakBase.Gtz.Mem X (LogicUnity.CrossRepo.WeakBase.Gtz.need d) ∧ X ≠ if i = 0 then A else B
+  axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity.CrossRepo.WeakBase.Gts.need_or.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {X i A B d : 𝔐.N} :
+  LogicUnity.CrossRepo.WeakBase.Gtz.Mem X (LogicUnity.CrossRepo.WeakBase.Gts.need (LogicUnity.CrossRepo.WeakBase.Gts.dOr i A B d)) ↔
+    X = LogicUnity.CrossRepo.WeakBase.Gtz.Or' A B ∨ LogicUnity.CrossRepo.WeakBase.Gtz.Mem X (LogicUnity.CrossRepo.WeakBase.Gts.need d) ∧ X ≠ if i = 0 then A else B
+  axioms: [propext, Classical.choice, Quot.sound]
+=== no_descent_of_good: 1
+LogicUnity.CrossRepo.WeakBase.no_descent_of_good.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐]
+  (g : LogicUnity.CrossRepo.WeakBase.GoodPairs {U | LogicUnity.CrossRepo.WeakBase.Cod U} LogicUnity.CrossRepo.WeakBase.Cov) :
+  LogicUnity.CrossRepo.WeakBase.NoDescent {U | LogicUnity.CrossRepo.WeakBase.Cod U} (LogicUnity.CrossRepo.WeakBase.relSet fun U V => LogicUnity.CrossRepo.WeakBase.cLt U V)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== no_descent_src: 1
+LogicUnity.CrossRepo.WeakBase.no_descent_src.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐]
+  (w : LogicUnity.CrossRepo.WeakBase.KT 𝔐 LogicUnity.CrossRepo.WeakBase.sig4 LogicUnity.CrossRepo.WeakBase.sig4) :
+  ¬∃ F, ∃ (f : LogicUnity.CrossRepo.WeakBase.IsFun F), ∀ (n : 𝔐.N), LogicUnity.CrossRepo.WeakBase.sLt (f.val (n + 1)) (f.val n)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== occ_iff: 1
+LogicUnity.CrossRepo.WeakBase.occ_iff.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] :
+  LogicUnity.CrossRepo.WeakBase.OccF 𝔐 ↔ LogicUnity.CrossRepo.WeakBase.ISig2 𝔐
+  axioms: [propext, Classical.choice, Quot.sound]
+=== occ_names: 1
+LogicUnity.CrossRepo.WeakBase.occ_names.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {D' L : Set 𝔐.N} (l : LogicUnity.CrossRepo.WeakBase.Lin D' L) {D m : 𝔐.N}
+  (A : LogicUnity.CrossRepo.WeakBase.AxD D) (hm : LogicUnity.CrossRepo.WeakBase.SdN D m) : (∃ c, LogicUnity.CrossRepo.WeakBase.CopD D' L D c) ↔ ∃ e, LogicUnity.CrossRepo.WeakBase.Tup D' L m e
+  axioms: [propext, Classical.choice, Quot.sound]
+=== patSent: 1
+LogicUnity.CrossRepo.WeakBase.Gtz.patSent : LogicUnity.CrossRepo.WeakBase.Syn.Sentence
+  axioms: [propext, Classical.choice, Quot.sound]
+=== patSent_nat: 1
+LogicUnity.CrossRepo.WeakBase.Gtz.patSent_nat : LogicUnity.CrossRepo.WeakBase.Syn.Tru LogicUnity.CrossRepo.WeakBase.standard LogicUnity.CrossRepo.WeakBase.Gtz.patSent
+  axioms: [propext, Classical.choice, Quot.sound]
+=== pat_ar_prv: 1
+LogicUnity.CrossRepo.WeakBase.Gtz.pat_ar_prv :
+  LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA
+    (LogicUnity.CrossRepo.WeakBase.Syn.Fml.iff LogicUnity.CrossRepo.WeakBase.Gtz.patSent LogicUnity.CrossRepo.WeakBase.Gtz.patArSent)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== pat_of_eps: 1
+LogicUnity.CrossRepo.WeakBase.Gtz.pat_of_eps.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐]
+  (w : ¬∃ F, ∃ (f : LogicUnity.CrossRepo.WeakBase.IsFun F), (∀ (n : 𝔐.N), LogicUnity.CrossRepo.WeakBase.NF (f.val n)) ∧ ∀ (n : 𝔐.N), LogicUnity.CrossRepo.WeakBase.nLt (f.val (n + 1)) (f.val n)) :
+  ¬∃ d, LogicUnity.CrossRepo.WeakBase.Gtz.Der d ∧ LogicUnity.CrossRepo.WeakBase.Gtz.need d = 0
+  axioms: [propext, Classical.choice, Quot.sound]
+=== pat_of_ffm: 1
+LogicUnity.CrossRepo.WeakBase.Fnf.pat_of_ffm.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] (w : LogicUnity.CrossRepo.WeakBase.Fnf.Ffm 𝔐) :
+  ¬∃ d, LogicUnity.CrossRepo.WeakBase.Gtz.Der d ∧ LogicUnity.CrossRepo.WeakBase.Gtz.need d = 0
+  axioms: [propext, Classical.choice, Quot.sound]
+=== pat_of_flm: 1
+LogicUnity.CrossRepo.WeakBase.Fnl.pat_of_flm.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] (w : LogicUnity.CrossRepo.WeakBase.Fnl.Flm 𝔐) :
+  ¬∃ d, LogicUnity.CrossRepo.WeakBase.Gtz.Der d ∧ LogicUnity.CrossRepo.WeakBase.Gtz.need d = 0
+  axioms: [propext, Classical.choice, Quot.sound]
+=== pi1_cod: 1
+LogicUnity.CrossRepo.WeakBase.Kpi.pi1_cod : LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Kpi.PI1 LogicUnity.CrossRepo.WeakBase.Uni.codSent
+  axioms: [propext, Classical.choice, Quot.sound]
+=== pi1_cov: 1
+LogicUnity.CrossRepo.WeakBase.Kpi.pi1_cov : LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Kpi.PI1 LogicUnity.CrossRepo.WeakBase.Uni.covSent
+  axioms: [propext, Classical.choice, Quot.sound]
+=== pi1_flm: 1
+LogicUnity.CrossRepo.WeakBase.Kpi.pi1_flm : LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Kpi.PI1 LogicUnity.CrossRepo.WeakBase.Fnl.flmArSent
+  axioms: [propext, Classical.choice, Quot.sound]
+=== pi1_kt: 1
+LogicUnity.CrossRepo.WeakBase.Kpi.pi1_kt : LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Kpi.PI1 LogicUnity.CrossRepo.WeakBase.Uni.ktSent
+  axioms: [propext, Classical.choice, Quot.sound]
+=== rca_main: 1
+LogicUnity.CrossRepo.WeakBase.Uni.rca_main :
+  LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA LogicUnity.CrossRepo.WeakBase.Uni.linSent ∧
+    LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA
+        (LogicUnity.CrossRepo.WeakBase.Syn.Fml.imp LogicUnity.CrossRepo.WeakBase.Uni.ktSent LogicUnity.CrossRepo.WeakBase.Uni.codSent) ∧
+      ∀ (𝔐 : LogicUnity.CrossRepo.WeakBase.Model) [inst : LogicUnity.CrossRepo.WeakBase.RCA0 𝔐],
+        (LogicUnity.CrossRepo.WeakBase.Syn.Tru 𝔐 LogicUnity.CrossRepo.WeakBase.Uni.ktSent ↔
+            ∀ G ∈ 𝔐.sets,
+              (∀ (n : 𝔐.N), ∃! t, LogicUnity.CrossRepo.WeakBase.RCA0.pair n t ∈ G) →
+                (∀ (n t : 𝔐.N), LogicUnity.CrossRepo.WeakBase.RCA0.pair n t ∈ G → LogicUnity.CrossRepo.WeakBase.Tr LogicUnity.CrossRepo.WeakBase.sig4 LogicUnity.CrossRepo.WeakBase.sig4 t) →
+                  ∃ i j s t, i < j ∧ LogicUnity.CrossRepo.WeakBase.RCA0.pair i s ∈ G ∧ LogicUnity.CrossRepo.WeakBase.RCA0.pair j t ∈ G ∧ LogicUnity.CrossRepo.WeakBase.Emb s t) ∧
+          (LogicUnity.CrossRepo.WeakBase.Syn.Tru 𝔐 LogicUnity.CrossRepo.WeakBase.Uni.linSent ↔
+              (∀ (U : 𝔐.N), LogicUnity.CrossRepo.WeakBase.Cod U → ¬LogicUnity.CrossRepo.WeakBase.cLt U U) ∧
+                (∀ (U V W : 𝔐.N),
+                    LogicUnity.CrossRepo.WeakBase.Cod U →
+                      LogicUnity.CrossRepo.WeakBase.Cod V →
+                        LogicUnity.CrossRepo.WeakBase.Cod W → LogicUnity.CrossRepo.WeakBase.cLt U V → LogicUnity.CrossRepo.WeakBase.cLt V W → LogicUnity.CrossRepo.WeakBase.cLt U W) ∧
+                  ∀ (U V : 𝔐.N), LogicUnity.CrossRepo.WeakBase.Cod U → LogicUnity.CrossRepo.WeakBase.Cod V → LogicUnity.CrossRepo.WeakBase.cLt U V ∨ U = V ∨ LogicUnity.CrossRepo.WeakBase.cLt V U) ∧
+            (LogicUnity.CrossRepo.WeakBase.Syn.Tru 𝔐 LogicUnity.CrossRepo.WeakBase.Uni.codSent ↔
+              LogicUnity.CrossRepo.WeakBase.Syn.Tru 𝔐 LogicUnity.CrossRepo.WeakBase.Uni.linSent ∧
+                ¬∃ F ∈ 𝔐.sets,
+                    (∀ (n : 𝔐.N), ∃! U, LogicUnity.CrossRepo.WeakBase.RCA0.pair n U ∈ F) ∧
+                      (∀ (n U : 𝔐.N), LogicUnity.CrossRepo.WeakBase.RCA0.pair n U ∈ F → LogicUnity.CrossRepo.WeakBase.Cod U) ∧
+                        ∀ (n U V : 𝔐.N), LogicUnity.CrossRepo.WeakBase.RCA0.pair n U ∈ F → LogicUnity.CrossRepo.WeakBase.RCA0.pair (n + 1) V ∈ F → LogicUnity.CrossRepo.WeakBase.cLt V U)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== rcg_finite: 1
+LogicUnity.CrossRepo.WeakBase.Fnf.rcg_finite (N : ℕ) :
+  {U | LogicUnity.CrossRepo.WeakBase.Ls U ∧ LogicUnity.CrossRepo.WeakBase.Rcg U ∧ LogicUnity.CrossRepo.WeakBase.leng U ≤ LogicUnity.CrossRepo.WeakBase.Std.nn N}.Finite
+  axioms: [propext, Classical.choice, Quot.sound]
+=== rec_names: 1
+LogicUnity.CrossRepo.WeakBase.rec_names.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {D₁ L₁ D₂ L₂ : Set 𝔐.N} (l₁ : LogicUnity.CrossRepo.WeakBase.Lin D₁ L₁)
+  (l₂ : LogicUnity.CrossRepo.WeakBase.Lin D₂ L₂) {G : Set 𝔐.N} (g : LogicUnity.CrossRepo.WeakBase.IsFun G) :
+  LogicUnity.CrossRepo.WeakBase.KeepsD D₁ L₁ D₂ L₂ g ↔
+    ∃ F,
+      ∃ (σ : LogicUnity.CrossRepo.WeakBase.IsFun F), LogicUnity.CrossRepo.WeakBase.Inc D₁ L₁ D₂ L₂ σ ∧ ∀ x ∈ LogicUnity.CrossRepo.WeakBase.NmD D₁ L₁, LogicUnity.CrossRepo.WeakBase.Shf D₁ σ x (g.val x)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== rep_names: 1
+LogicUnity.CrossRepo.WeakBase.rep_names.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {D' L : Set 𝔐.N} (l : LogicUnity.CrossRepo.WeakBase.Lin D' L) {y : 𝔐.N}
+  (T : LogicUnity.CrossRepo.WeakBase.Tup (LogicUnity.CrossRepo.WeakBase.NmD D' L) (LogicUnity.CrossRepo.WeakBase.NmL L) (LogicUnity.CrossRepo.WeakBase.len y) y) :
+  LogicUnity.CrossRepo.WeakBase.Closed (LogicUnity.CrossRepo.WeakBase.len y) y ↔ ∃ D, LogicUnity.CrossRepo.WeakBase.AxD D ∧ LogicUnity.CrossRepo.WeakBase.CopD D' L D y
+  axioms: [propext, Classical.choice, Quot.sound]
+=== resC_zero: 0
+=== sig4: 1
+LogicUnity.CrossRepo.WeakBase.sig4.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} : 𝔐.N
+  axioms: []
+=== slow: 1
+LogicUnity.CrossRepo.WeakBase.Fnl.slow.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {G : 𝔐.N → 𝔐.N} {k : 𝔐.N}
+  (hG : LogicUnity.CrossRepo.WeakBase.Fn fun v => G (v 0)) (nf : ∀ (i : 𝔐.N), LogicUnity.CrossRepo.WeakBase.NF (G i)) (de : ∀ (i : 𝔐.N), LogicUnity.CrossRepo.WeakBase.nLt (G (i + 1)) (G i))
+  (sm : ∀ (i : 𝔐.N), LogicUnity.CrossRepo.WeakBase.Fnf.lw (G i) ≤ LogicUnity.CrossRepo.WeakBase.Fnl.hh k i) :
+  ∃ K B,
+    (LogicUnity.CrossRepo.WeakBase.Fn fun v => B (v 0)) ∧
+      (∀ (t : 𝔐.N), LogicUnity.CrossRepo.WeakBase.NF (B t)) ∧ (∀ (t : 𝔐.N), LogicUnity.CrossRepo.WeakBase.nLt (B (t + 1)) (B t)) ∧ ∀ (t : 𝔐.N), LogicUnity.CrossRepo.WeakBase.Fnf.lw (B t) ≤ K + t
+  axioms: [propext, Classical.choice, Quot.sound]
+=== small_desc: 1
+LogicUnity.CrossRepo.WeakBase.Fnf.small_desc.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {d : 𝔐.N} (hd : LogicUnity.CrossRepo.WeakBase.Gtz.Der d)
+  (h0 : LogicUnity.CrossRepo.WeakBase.Gtz.need d = 0) (c : 𝔐.N) :
+  ∃ k G,
+    (LogicUnity.CrossRepo.WeakBase.Fn fun v => G (v 0)) ∧
+      (∀ (i : 𝔐.N), LogicUnity.CrossRepo.WeakBase.NF (G i)) ∧
+        (∀ (i : 𝔐.N), LogicUnity.CrossRepo.WeakBase.nLt (G (i + 1)) (G i)) ∧
+          ∀ (i : 𝔐.N), LogicUnity.CrossRepo.WeakBase.Fnf.lw (G i) + c ≤ LogicUnity.CrossRepo.WeakBase.Fnf.pw (1 + 1) (LogicUnity.CrossRepo.WeakBase.Fnf.pw k (i + 1))
+  axioms: [propext, Classical.choice, Quot.sound]
+=== step: 9
+LogicUnity.CrossRepo.WeakBase.Syn.step (A : LogicUnity.CrossRepo.WeakBase.Syn.Stage) {n k : ℕ} (φ : LogicUnity.CrossRepo.WeakBase.Syn.Fml LogicUnity.CrossRepo.WeakBase.Syn.Tm n k) (σ : Fin n → ℕ)
+  (τ : Fin k → ℕ) : ∃ B, LogicUnity.CrossRepo.WeakBase.Syn.Ext A B ∧ A.N < B.N ∧ ((∀ (j : Fin n), σ j < A.N) → (∀ (j : Fin k), τ j < A.K) → LogicUnity.CrossRepo.WeakBase.Syn.Good B φ σ τ)
+  axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity.CrossRepo.WeakBase.LastR.step.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {D L : Set 𝔐.N} (l : LogicUnity.CrossRepo.WeakBase.Lin D L)
+  {p a b c d : 𝔐.N} (h : LogicUnity.CrossRepo.WeakBase.LastR p a b) (k : LogicUnity.CrossRepo.WeakBase.LastR a c d) (hp : p ∈ LogicUnity.CrossRepo.WeakBase.NmD D L) :
+  ¬LogicUnity.CrossRepo.WeakBase.Less (LogicUnity.CrossRepo.WeakBase.NmL L) d b
+  axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity.CrossRepo.WeakBase.FacR.step.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {D L : Set 𝔐.N} {p a x y j : 𝔐.N}
+  (h : LogicUnity.CrossRepo.WeakBase.FacR p x j) (k : LogicUnity.CrossRepo.WeakBase.FacR x y a) (hp : p ∈ LogicUnity.CrossRepo.WeakBase.NmD D L) : j ≤ a
+  axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity.CrossRepo.WeakBase.RS.Bd.step.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {R : LogicUnity.CrossRepo.WeakBase.RS 𝔐} (B : R.Bd) :
+  LogicUnity.CrossRepo.WeakBase.Sig0 𝔐 fun v => LogicUnity.CrossRepo.WeakBase.StepR R (v 0) (v 1) (v 2)
+  axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity.CrossRepo.WeakBase.Rcm.Blw.step.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {p y w T : 𝔐.N} {s : LogicUnity.CrossRepo.WeakBase.Rcm.Slot}
+  (h : LogicUnity.CrossRepo.WeakBase.Rcm.Ptr s T y p) (k : LogicUnity.CrossRepo.WeakBase.Rcm.Blw T p w) : LogicUnity.CrossRepo.WeakBase.Rcm.Blw T y w
+  axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity.CrossRepo.WeakBase.Gtz.step.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] (T m X : 𝔐.N) :
+  LogicUnity.CrossRepo.WeakBase.Gtz.Gd T →
+    LogicUnity.CrossRepo.WeakBase.Gtz.StH T ∧
+      (¬LogicUnity.CrossRepo.WeakBase.Gtz.kd T = LogicUnity.CrossRepo.WeakBase.Gtz.L 0 → LogicUnity.CrossRepo.WeakBase.Gtz.StC T m X (LogicUnity.CrossRepo.WeakBase.Gtz.ch m T))
+  axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity.CrossRepo.WeakBase.Gts.step.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {s : Bool} (T : 𝔐.N) :
+  LogicUnity.CrossRepo.WeakBase.Gts.Gd s T →
+    ∀ (m X : 𝔐.N),
+      LogicUnity.CrossRepo.WeakBase.Gts.StH s T ∧
+        (¬LogicUnity.CrossRepo.WeakBase.Gts.kd T = LogicUnity.CrossRepo.WeakBase.Gtz.L 0 → LogicUnity.CrossRepo.WeakBase.Gts.StC s T m X (LogicUnity.CrossRepo.WeakBase.Gts.ch m T))
+  axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity.CrossRepo.WeakBase.Ret.Mrg.step.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {E M : Set 𝔐.N} (l : LogicUnity.CrossRepo.WeakBase.Lin E M)
+  {x y w I : 𝔐.N} (h : LogicUnity.CrossRepo.WeakBase.Ret.Mrg M x y w I) {p : 𝔐.N} (hp : p < LogicUnity.CrossRepo.WeakBase.len x + LogicUnity.CrossRepo.WeakBase.len y) :
+  ∃ i j,
+    (p = i + j ∧ LogicUnity.CrossRepo.WeakBase.ent I p = i ∧ i ≤ LogicUnity.CrossRepo.WeakBase.len x ∧ j ≤ LogicUnity.CrossRepo.WeakBase.len y) ∧
+      (i < LogicUnity.CrossRepo.WeakBase.len x ∧
+          (LogicUnity.CrossRepo.WeakBase.len y ≤ j ∨ ¬LogicUnity.CrossRepo.WeakBase.Less M (LogicUnity.CrossRepo.WeakBase.ent x i) (LogicUnity.CrossRepo.WeakBase.ent y j)) ∧
+            LogicUnity.CrossRepo.WeakBase.ent I (p + 1) = i + 1 ∧ LogicUnity.CrossRepo.WeakBase.ent w p = LogicUnity.CrossRepo.WeakBase.ent x i ∨
+        j < LogicUnity.CrossRepo.WeakBase.len y ∧
+          (LogicUnity.CrossRepo.WeakBase.len x ≤ i ∨ LogicUnity.CrossRepo.WeakBase.Less M (LogicUnity.CrossRepo.WeakBase.ent x i) (LogicUnity.CrossRepo.WeakBase.ent y j)) ∧
+            LogicUnity.CrossRepo.WeakBase.ent I (p + 1) = i ∧ LogicUnity.CrossRepo.WeakBase.ent w p = LogicUnity.CrossRepo.WeakBase.ent y j)
+  axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity.CrossRepo.WeakBase.Onl.Bij.step.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {D L D' L' : Set 𝔐.N} {B B' n r r' u u' : 𝔐.N}
+  (l' : LogicUnity.CrossRepo.WeakBase.Lin D' L') (h : LogicUnity.CrossRepo.WeakBase.Onl.Bij D L B D' L' B' n r r') (g : LogicUnity.CrossRepo.WeakBase.Onl.Bij D L B D' L' B' n u u') {x a b : 𝔐.N}
+  (ha : LogicUnity.CrossRepo.WeakBase.Onl.Ex n r r' x a) (hb : LogicUnity.CrossRepo.WeakBase.Onl.Ex n u u' x b) (q : LogicUnity.CrossRepo.WeakBase.Less L' a b) :
+  ∃ v p, LogicUnity.CrossRepo.WeakBase.Onl.Ex n r r' v p ∧ LogicUnity.CrossRepo.WeakBase.Onl.Ex n u u' v a ∧ p ≠ a ∧ LogicUnity.CrossRepo.WeakBase.Less L v x
+  axioms: [propext, Classical.choice, Quot.sound]
+=== step_empty: 2
+LogicUnity.CrossRepo.WeakBase.Gtz.step_empty.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {T : 𝔐.N} (h : LogicUnity.CrossRepo.WeakBase.Gtz.Gd T)
+  (e : ∀ (X : 𝔐.N), ¬LogicUnity.CrossRepo.WeakBase.Gtz.In T X) (g : LogicUnity.CrossRepo.WeakBase.Gtz.tg T = 0) :
+  LogicUnity.CrossRepo.WeakBase.Gtz.Gd (LogicUnity.CrossRepo.WeakBase.Gtz.ch 0 T) ∧
+    (∀ (X : 𝔐.N), ¬LogicUnity.CrossRepo.WeakBase.Gtz.In (LogicUnity.CrossRepo.WeakBase.Gtz.ch 0 T) X) ∧
+      LogicUnity.CrossRepo.WeakBase.Gtz.tg (LogicUnity.CrossRepo.WeakBase.Gtz.ch 0 T) = 0 ∧
+        LogicUnity.CrossRepo.WeakBase.nLt (LogicUnity.CrossRepo.WeakBase.Gtz.tO (LogicUnity.CrossRepo.WeakBase.Gtz.ch 0 T)) (LogicUnity.CrossRepo.WeakBase.Gtz.tO T)
+  axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity.CrossRepo.WeakBase.Gts.step_empty.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {T : 𝔐.N} (h : LogicUnity.CrossRepo.WeakBase.Gts.Gd true T)
+  (e : ∀ (X : 𝔐.N), ¬LogicUnity.CrossRepo.WeakBase.Gts.In T X) (g : LogicUnity.CrossRepo.WeakBase.Gts.tb true T = 0) :
+  LogicUnity.CrossRepo.WeakBase.Gts.Gd true (LogicUnity.CrossRepo.WeakBase.Gts.ch 0 T) ∧
+    (∀ (X : 𝔐.N), ¬LogicUnity.CrossRepo.WeakBase.Gts.In (LogicUnity.CrossRepo.WeakBase.Gts.ch 0 T) X) ∧
+      LogicUnity.CrossRepo.WeakBase.Gts.tb true (LogicUnity.CrossRepo.WeakBase.Gts.ch 0 T) = 0 ∧
+        LogicUnity.CrossRepo.WeakBase.vLt (LogicUnity.CrossRepo.WeakBase.Gts.tO (LogicUnity.CrossRepo.WeakBase.Gts.ch 0 T)) (LogicUnity.CrossRepo.WeakBase.Gts.tO T)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== tru_flmArSent: 1
+LogicUnity.CrossRepo.WeakBase.Fnl.tru_flmArSent (𝔐 : LogicUnity.CrossRepo.WeakBase.Model) [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] :
+  LogicUnity.CrossRepo.WeakBase.Syn.Tru 𝔐 LogicUnity.CrossRepo.WeakBase.Fnl.flmArSent ↔
+    ∀ (k : 𝔐.N),
+      ∃ n,
+        ∀ (s : 𝔐.N),
+          (∀ i < n,
+              LogicUnity.CrossRepo.WeakBase.Ls (LogicUnity.CrossRepo.WeakBase.ent s i) ∧
+                LogicUnity.CrossRepo.WeakBase.Rcg (LogicUnity.CrossRepo.WeakBase.ent s i) ∧ LogicUnity.CrossRepo.WeakBase.leng (LogicUnity.CrossRepo.WeakBase.ent s i) ≤ k + i) →
+            ∃ i j, i < j ∧ j < n ∧ LogicUnity.CrossRepo.WeakBase.Cov (LogicUnity.CrossRepo.WeakBase.ent s i) (LogicUnity.CrossRepo.WeakBase.ent s j)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== tru_patSent: 1
+LogicUnity.CrossRepo.WeakBase.Gtz.tru_patSent (𝔐 : LogicUnity.CrossRepo.WeakBase.Model) [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] :
+  LogicUnity.CrossRepo.WeakBase.Syn.Tru 𝔐 LogicUnity.CrossRepo.WeakBase.Gtz.patSent ↔ ¬∃ d, LogicUnity.CrossRepo.WeakBase.Gtz.Der d ∧ LogicUnity.CrossRepo.WeakBase.Gtz.need d = 0
+  axioms: [propext, Classical.choice, Quot.sound]
+=== unbounded_not: 1
+LogicUnity.CrossRepo.WeakBase.Fnf.unbounded_not {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] :
+  ¬∃ n,
+      ∀ (s : 𝔐.N),
+        (∀ i < n, LogicUnity.CrossRepo.WeakBase.Ls (LogicUnity.CrossRepo.WeakBase.ent s i) ∧ LogicUnity.CrossRepo.WeakBase.Rcg (LogicUnity.CrossRepo.WeakBase.ent s i)) →
+          ∃ i j, i < j ∧ j < n ∧ LogicUnity.CrossRepo.WeakBase.Cov (LogicUnity.CrossRepo.WeakBase.ent s i) (LogicUnity.CrossRepo.WeakBase.ent s j)
+  axioms: [propext, Classical.choice, Quot.sound]
+=== uniq_names: 1
+LogicUnity.CrossRepo.WeakBase.uniq_names.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {D' L : Set 𝔐.N} (l : LogicUnity.CrossRepo.WeakBase.Lin D' L)
+  {D E x y : 𝔐.N} (hD : LogicUnity.CrossRepo.WeakBase.Fm D) (hE : LogicUnity.CrossRepo.WeakBase.Fm E) (hx : LogicUnity.CrossRepo.WeakBase.CopD D' L D x)
+  (hy : LogicUnity.CrossRepo.WeakBase.CopD D' L E y)
+  (e : ∀ (z : 𝔐.N), (∃ i < LogicUnity.CrossRepo.WeakBase.fst D, LogicUnity.CrossRepo.WeakBase.ent x i = z) ↔ ∃ i < LogicUnity.CrossRepo.WeakBase.fst E, LogicUnity.CrossRepo.WeakBase.ent y i = z) :
+  D = E ∧ x = y
+  axioms: [propext, Classical.choice, Quot.sound]
+=== wo_iff: 1
+LogicUnity.CrossRepo.WeakBase.wo_iff.{u} {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] :
+  (∀ (D L : Set 𝔐.N), LogicUnity.CrossRepo.WeakBase.WO D L → LogicUnity.CrossRepo.WeakBase.WO (LogicUnity.CrossRepo.WeakBase.NmD D L) (LogicUnity.CrossRepo.WeakBase.NmL L)) ↔
+    LogicUnity.CrossRepo.WeakBase.SigmaCA 𝔐
+  axioms: [propext, Classical.choice, Quot.sound]
+=== woc_zero: 0
+=== Pit.ffmPi2_shape: 1
+LogicUnity.CrossRepo.WeakBase.Fnf.Pit.ffmPi2_shape : ∃ θ, LogicUnity.CrossRepo.WeakBase.Syn.Bdd θ ∧ LogicUnity.CrossRepo.WeakBase.Fnf.Pit.ffmPi2 = θ.ex.all
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Pit.patPi1_shape: 1
+LogicUnity.CrossRepo.WeakBase.Fnf.Pit.patPi1_shape : ∃ θ, LogicUnity.CrossRepo.WeakBase.Syn.Bdd θ ∧ LogicUnity.CrossRepo.WeakBase.Fnf.Pit.patPi1 = θ.all
+  axioms: [propext, Classical.choice, Quot.sound]
+=== Pit.paPi1_shape: 1
+LogicUnity.CrossRepo.WeakBase.Fnf.Pit.paPi1_shape : ∃ θ, LogicUnity.CrossRepo.WeakBase.Syn.Bdd θ ∧ LogicUnity.CrossRepo.WeakBase.Fnf.Pit.paPi1 = θ.all
+  axioms: [propext, Classical.choice, Quot.sound]
+EXIT 0
