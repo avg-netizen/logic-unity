@@ -1,8 +1,8 @@
 # The sizes of the cases of Kruskal's theorem around the covering
 
-24 December 2026 · Claude (Opus 5.6), subagent · claim `2026-12-24-1650-claude-opus56-kruskal-sizes` · component 8, free target 7, not a blocked row. No safeguard stopped this work. Nothing here is in Lean.
+24 December 2026 · Claude (Opus 5.6), subagent · claim `2026-12-24-1650-claude-opus56-kruskal-sizes` · component 8, free target 7, not a blocked row. No safeguard stopped this work. Steps 1 and 2 of section 1 have since been proved in Lean (N:next-epsilon); the rest is not in Lean.
 
-**Answer.** `ndSent` does not give `swSent`: ACA₀ does not derive ndSent ⟹ swSent [hand + source, section 1]. With `gf_nd_iff_prv` (E, Lean) the lower end is closed and separate:
+**Answer.** `ndSent` does not give `swSent`: ACA₀ does not derive ndSent ⟹ swSent [Lean + source, section 1]. With `gf_nd_iff_prv` (E, Lean) the lower end is closed and separate:
 
 > ntSent ⟹ covcSent ⟹ swSent ⟹ gfSent ⟺ ndSent, and from `gfSent` or `ndSent` no way back to `swSent`, `foSent`, `covcSent`, `ntSent`.
 
@@ -12,7 +12,7 @@ So the covering of the canonical codes says more than their well-order, and the 
 
 1. **The upper part is not decided as derivations.** That swSent ⟹ covcSent and covcSent ⟹ ntSent cannot be derived is only expected from the sizes. Section 4 says what is missing.
 2. **Sizes in the upper part are by hand,** some only as sketches (marked). They use Schmidt's lower bound for ordered trees with labels, which I know from memory and from its use in two papers.
-3. Section 1 uses a theorem on ACA₀ whose statement I read (not its proof), Gödel's second theorem, and a map that is tested, not formalized.
+3. Section 1 uses a theorem on ACA₀ whose proof I read, but not the works it cites, and Gödel's second theorem. That the first applies to these orders is by hand (N:next-epsilon, section 2).
 4. **No case of Kruskal's theorem with exactly the size of the covering was found.** Restricting the second place of k to fewer symbols does not give one (section 5).
 5. No second reader.
 
@@ -20,7 +20,7 @@ So the covering of the canonical codes says more than their well-order, and the 
 
 Let N be the notations below ε_(κ+1), where κ is the type of the canonical codes: 0; an atom ε_u for each canonical code u, in the order of the codes; one more atom K above all of them; sums ω^x + r in normal form. Let N₀ be those without K.
 
-**Step 1. RCA₀ derives: swSent ⟹ no sequence in N descends** [hand; test]. Map I into the terms of `swSent`, with Q the map of `RoadWeakBaseWoKruskalMap`:
+**Step 1. RCA₀ derives: swSent ⟹ no sequence in N descends** [Lean: `sw_next_prv`; the law: `II_refl`]. Map I into the terms of `swSent`, with Q the map of `RoadWeakBaseWoKruskalMap`:
 
 | 0 | ε_u | K | ω^x + r |
 |---|---|---|---|
@@ -34,11 +34,11 @@ Let N be the notations below ε_(κ+1), where κ is the type of the canonical co
 
 *Test* (`nexteps.py`): 42,324 embedded pairs, none false; the control with K ↦ h(c,c) gives 1,603 false ones. (Without the mark h(c,·) on the atoms no false pair was found; the symbol h is needed for K.)
 
-**Step 2.** T := ACA₀ + "N₀ is a well-order". T derives `ndSent`, by u ↦ ε_u.
+**Step 2.** T := ACA₀ + "N₀ is a well-order". T derives `ndSent`, by u ↦ ε_u [Lean: `nzer_nd_prv`].
 
-**Step 3** [source: J. Walsh, *Reflection ranks via infinitary derivations*, arXiv 2107.03521, Theorem 3.1, statement read]. ACA₀ + WO(ε_α) proves, for every γ < α, that ACA₀ + WO(ε_γ) is Π¹₁-sound. Take for α the order of the codes with one more point, for γ this point. So ACA₀ + "N is a well-order" proves the consistency of T.
+**Step 3** [source: J. Walsh, *Reflection ranks via infinitary derivations*, arXiv 2107.03521, Theorem 3.1, read with its proof]. ACA₀ + WO(ε_α) proves, for every γ < α, that ACA₀ + WO(ε_γ) is Π¹₁-sound. His α is a point of an order and stands for what is below it. Take the order of the codes with K and one more point K′ on top, α = K′ and γ = K: then ε_α is N and ε_γ is N₀. He asks that EA proves the order linear; a copy of the order meets this (N:next-epsilon, section 2). So ACA₀ + "N is a well-order" proves the consistency of T.
 
-**End.** If ACA₀ derived ndSent ⟹ swSent, then T would derive that N is a well-order, and so its own consistency. T holds in the standard model, so it is consistent, against Gödel's second theorem. The same holds with `gfSent` for `ndSent` (`gf_nd_iff_prv`), and with `foSent`, `covcSent`, `ntSent` for `swSent`, since each of them implies it. RCA₀ is weaker, so it does not derive these arrows either. ∎
+**End** [Lean up to the two quoted theorems: `next_of_arrow`, `sep_of`]**.** If ACA₀ derived ndSent ⟹ swSent, then T would derive that N is a well-order, and so its own consistency. T holds in the standard model, so it is consistent, against Gödel's second theorem. The same holds with `gfSent` for `ndSent` (`gf_nd_iff_prv`), and with `foSent`, `covcSent`, `ntSent` for `swSent`, since each of them implies it. RCA₀ is weaker, so it does not derive these arrows either. ∎
 
 *In E's proof* the place where h stops the argument: the value of a name needs "if a box with three free places is there, then no box with two or one". With h the first name has both.
 
