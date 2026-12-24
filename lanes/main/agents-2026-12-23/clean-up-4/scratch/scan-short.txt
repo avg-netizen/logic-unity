@@ -1,0 +1,6 @@
+modules 18624 constants 963425 clashes 0 equal theorems twice 1441 missing 0
+bigrun: exit 0, peak 5068 MB
+TWICE LogicUnity.CrossRepo.WeakBase.pair_mono LogicUnity.CrossRepo.RoadWeakBaseFinBound LogicUnity.CrossRepo.RoadWeakBaseCltDat
+TWICE LogicUnity.CrossRepo.WeakBase.one_le_of LogicUnity.CrossRepo.RoadWeakBaseFinCanon LogicUnity.CrossRepo.RoadWeakBaseCltReal
+TWICE LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.slot4 LogicUnity.CrossRepo.RoadCrossRootUniqPat LogicUnity.CrossRepo.RoadCrossRootWqoForm
+TWICE LogicUnity.CrossRepo.MainCoitPart.kap_lim LogicUnity.CrossRepo.RoadCrossRootMainCoitCrdCard LogicUnity.CrossRepo.RoadCrossRootMainMeasInSet
