@@ -1,6 +1,6 @@
 # A well-order for the terms over c, g, h, f, with or without exchange in h
 
-24 December 2026 · Claude (Opus 5.6), subagent · [hand; tested by program: `scratch/circle.py`]
+24 December 2026 · Claude (Opus 5.6), subagent · [proved in Lean: `fo_mo_iff_prv`, `sw_mo_iff_prv`, `fo_sw_iff_prv` in `RoadWeakBaseSwapOrdSen.lean`; tested by program: `scratch/circle.py`]
 
 **Claim.** RCA₀ proves that these are equivalent: `foSent` (Kruskal's theorem for the terms over c, g x, h x y, f x y z), `swSent` (the same with the places of h exchangeable), and WO(M) for the system M below. References "F" are to `finite-paper/PROOF.md`. foSent ⟹ swSent is clear: an ordered embedding is one with exchange (`fo_sw_prv`).
 
@@ -74,6 +74,8 @@ Let z = g(c). The map I into the terms, and L for sums:
 ## 4. Over RCA₀
 
 M, cmp, I, L, S, W/t, V are primitive recursive. Lemma D is an induction for "for all u, s: test"; Lemmas A, B, C likewise. The two sequences of terms and of expressions exist by Δ⁰₁-comprehension. No bound on sizes is used.
+
+**In the Lean version** each symbol has three places, c in the ones it does not use; so the boxes of g and h hold the empty name ∅ there, and m(b) has V(∅) as further atoms. V(∅) is the least value (`V0_le`), so in case 2 a smaller A₂ is still empty (`A2_ge`).
 
 ## 5. What this does not say
 
