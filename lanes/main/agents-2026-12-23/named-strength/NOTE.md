@@ -108,8 +108,10 @@ Known relations between these principles: IΣ⁰₂ implies BΣ⁰₂ and WO(ω^
 
 **Row 10.** *ω·ξ, m = 1.* Below ω^ω each point has a type of its own, since each pattern has at most one copy there. So **every set of points below ω^ω is a property of types** (`mul_types`), and the theorem gives finitely many members below all members (`mul_finite`). For a descending sequence below ω^ω, whose members may be assumed to form a set, this is a contradiction.
 - *Without S.* The types only say which exponents are equal or larger. A descending sequence in ω^ω lies below some ω^n. Raise all coefficients of ω^0, …, ω^(n−1) by 1: the order stays, and all exponents below n occur, so each name is the least one of its type. For β + ξ use points below β.
+- **Now in Lean** for the columns without S and ω·ξ, in every model of RCA₀, for sets of types (added 24 December): `../restriction-models/NOTE.md`, `res_iff`, `resM_iff`. The steps on minimal tuples and on one list for all worlds, not stated in section 4, are proved there.
 
 **Row 11.** For ω·ξ, m-tuples of points below ω^ω are again all of different types (`mul_types` for any m). A sequence of tuples that descends lexicographically has no term ≤ a later one. The lexicographic order of the m-tuples below ω^ω is ω^(ω·m). Without S use m + 1 points; the last one, ω^N + … + ω^0, makes all exponents occur. For β + ξ, BΣ⁰₂ comes from row 5, applied to the property "has the given type".
+- **Precision** (added 24 December, `../restriction-models/NOTE.md`): in the argument without S the N has to depend on the term of the sequence, since the first term bounds the exponents only at its first place. The argument then holds.
 
 ## 6. Lean
 

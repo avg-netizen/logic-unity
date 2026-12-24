@@ -1,0 +1,4 @@
+RoadWeakBaseResDic
+RoadWeakBaseResTyp
+RoadWeakBaseResUp
+RoadWeakBaseResLow

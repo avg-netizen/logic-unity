@@ -1,0 +1,6 @@
+RoadWeakBaseResUp
+RoadWeakBaseResLow
+RoadWeakBaseResSen
+RoadWeakBaseResMul
+RoadWeakBaseResMulUp
+RoadWeakBaseResMulSen
