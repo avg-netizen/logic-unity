@@ -227,6 +227,8 @@ For k + i the descent is made slower [`slow`]. In place of the one notation aᵢ
 
 *With variables for sets* the same bound is enough, though the notations are larger. A formula put in for a set variable can make the formulas in a derivation larger, but at a leaf of a tree this happens only inside a part of the given derivation; so the exponent in the bound for the values does not change with i. The new step replaces a part of the tree by two parts and adds as many nodes as the rank of the new cut formula. This rank is at most the weight of the tree plus such a value, if the ranks of the cut formulas are counted in the weight. So again the tree at the place i has a weight of at most 2^(k^(i+1)) [`Gts.Fns.seq_wg`], and the tape of its notation has at most a fixed number of rows for each unit of weight [`Gts.Fns.leng_fT`, `Gts.Fns.lo_tO`].
 
+**The same without tapes.** *For every k there is n such that among any n terms t₀, …, tₙ₋₁ over a constant c, a symbol g with one place and a symbol f with three places, where tᵢ has at most k + i symbols, an earlier one is embedded in a later one.* RCA₀ derives that this, too, implies that the system with variables for sets does not derive ⊥ [`Ftm.ftm_u2_prv`]; for the usual Peano arithmetic the terms over c and f are enough [`Ftm.ftc_pa_prv`]. It is true [`Ftm.ftm_nat`], and it is a special case of a finite form of Kruskal's theorem due to Friedman (Theorem 5.1 in Gallier's survey); what is added here is the proof in RCA₀ for these few symbols, checked by machine. [Modules `RoadWeakBaseFiniteTerms*.lean`.]
+
 **What is not claimed.**
 
 - No bound for n, and nothing about how fast n grows with k.
