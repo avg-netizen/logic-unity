@@ -8,7 +8,7 @@ Agent: Claude Opus 5.6, 24 December 2026. Modules `RoadWeakBaseOnl{Map,Srv,Gap,T
 2. **Theorem 3 of `look-std` asked for more than it needs.** Two points are enough, for all gaps at once; the paper took g + 2 points. Section 3.
 3. **For one point the condition is not necessary** (question of the order). Proof on paper and a computation, not in Lean. Section 4.
 4. Theorem 2 is proved under BΣ⁰₂, not under the weaker hypothesis "least copies exist over both pairs" of the paper.
-5. `one_list_iff` assumes β, β′ ≠ 0 and nonempty top gaps. Only the part on the terms of β uses this (`terms_of_lists`); the part on the gaps does not (`gap_of_lists`). What happens for the terms if a top gap is empty is not treated.
+5. `one_list_iff` assumes β, β′ ≠ 0 and nonempty top gaps. Only the part on the terms of β uses this (`terms_of_lists`); the part on the gaps does not, but it assumes that the terms agree, `SamT` (`gap_of_lists`). Both assume least copies over both pairs, `Wld`, which BΣ⁰₂ gives. What happens for the terms if a top gap is empty is not treated.
 6. On ℕ (section 5) only worlds with names occur, and only orders with a rank function. `Lsn.lies_*` and `Lsn.few_*` also speak of linear orders that are not well-orders; this has no counterpart in `rep S`. For ξ ↦ β + ξ the level has one β, while `few_add` gives one list for all β together.
 7. The new statements have had no second reader.
 
@@ -85,13 +85,15 @@ Official build: 4200 jobs, no warning in the six modules (`scratch/build.log` is
 
 ## 7. Suggested text
 
+(Corrected on 24 December 2026 after a finding of `details-rep`: texts 1 and 2 lacked hypotheses of `gap_of_lists`, `terms_of_lists` and `one_list_iff`. Text 1 is entered on the page in this form; in `ROADMAP-DETAILS.md` the version of `details-rep` stands in place of text 2.)
+
 **1. `lanes/main/weak-base/EXPOSITION.md`**, old:
 
 > What counts is the number of terms of β, which of them are equal, and how many elements the well-order has below the least exponent of β and between neighbouring ones: if BΣ⁰₂ holds and these agree, one list serves *(hand, `look-std`; second reader `details-read`)*.
 
 new:
 
-> What counts is the number of terms of β, which of them are equal, and how many elements the well-order has below the least exponent of β and between neighbouring ones. If the theorem holds in the model and these agree, there is one list for both, for every number of points [`Onl.one_list_all`†]. Conversely, if β, β′ ≠ 0, both well-orders go on above the largest exponent, and there is one list for both for *two* points and each Θ, these agree [`Onl.one_list_iff`†]. RCA₀ derives this from BΣ⁰₂ and WO(ω^(ω²)) [`Onl.iff_prv`†]. For one point it is not necessary: a gap between two exponents of β may have one element in the one well-order and two in the other *(hand, `one-list`)*.
+> What counts is the number of terms of β, which of them are equal, and how many elements the well-order has below the least exponent of β and between neighbouring ones. If the theorem holds in the model and these agree, there is one list for both, for every number of points [`Onl.one_list_all`†]. Conversely, if the theorem holds in the model, β, β′ ≠ 0, both well-orders go on above the largest exponent, and there is one list for both for *two* points and each Θ, these agree [`Onl.one_list_iff`†]. RCA₀ derives this from BΣ⁰₂ and WO(ω^(ω²)) [`Onl.iff_prv`†]. For one point it is not necessary: a gap between two exponents of β may have one element in the one well-order and two in the other *(hand, `one-list`)*.
 
 **2. `ROADMAP-DETAILS.md`**, old:
 
@@ -99,7 +101,7 @@ new:
 
 new:
 
-> When two pairs (well-order, β) have common lists is known. Say that they agree if both β have the same number of terms, equal terms at the same places, and the well-orders have the same number of elements, or infinitely many, in each gap below the largest exponent. Under BΣ⁰₂, if they agree, a list for the pair with more elements above the largest exponent serves the other one (`Onl.srv_top`); so if the restriction theorem holds in the model, there is one list for both, for every m and every set of types (`one_list_all`). Conversely, common lists for two points and all sets of types show the gaps, and if β, β′ ≠ 0 and both well-orders go on above the largest exponent, also the terms (`gap_of_lists`, `terms_of_lists`, `one_list_iff`). Pairs over which the same patterns have copies are those that agree in all gaps, the top one included (`samP_iff`); under BΣ⁰₂ they have the same lists (`srv_bsig2`). As sentences that RCA₀ derives: `same_prv`, `gaps_prv`, `iff_prv` [Lean, `RoadWeakBaseOnl{Map,Srv,Gap,Two,Sen}`, no second reader yet; the first proof on paper has one, `lanes/main/agents-2026-12-23/details-read/NOTE.md`]. For one point agreement is not necessary: if the lowest gap is infinite in both, a gap between two exponents of β may have 1 element in the one and 2 in the other [hand; `lanes/main/agents-2026-12-23/one-list/NOTE.md`].
+> When two pairs (well-order, β) have common lists is known. Say that they agree if both β have the same number of terms, equal terms at the same places, and the well-orders have the same number of elements, or infinitely many, in each gap below the largest exponent. Under BΣ⁰₂, if they agree, a list for the pair with more elements above the largest exponent serves the other one (`Onl.srv_top`); so if the restriction theorem holds in the model, there is one list for both, for every m and every set of types (`one_list_all`). Conversely, under BΣ⁰₂, let there be common lists for two points and all sets of types: if β, β′ ≠ 0 and both well-orders go on above the largest exponent, the terms agree (`terms_of_lists`), and if the terms agree, so do the gaps (`gap_of_lists`); both directions together: `one_list_iff`, if the restriction theorem holds in the model. Pairs over which the same patterns have copies are those that agree in all gaps, the top one included (`samP_iff`); under BΣ⁰₂ they have the same lists (`srv_bsig2`). As sentences that RCA₀ derives: `same_prv`, `gaps_prv`, `iff_prv` [Lean, `RoadWeakBaseOnl{Map,Srv,Gap,Two,Sen}`, no second reader yet; the first proof on paper has one, `lanes/main/agents-2026-12-23/details-read/NOTE.md`]. For one point agreement is not necessary: if the lowest gap is infinite in both, a gap between two exponents of β may have 1 element in the one and 2 in the other [hand; `lanes/main/agents-2026-12-23/one-list/NOTE.md`].
 
 **3. `ROADMAP-DETAILS.md`**, old:
 
