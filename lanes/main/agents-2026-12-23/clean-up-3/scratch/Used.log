@@ -1,0 +1,13 @@
+GeminiClosureIPosCoreLastCut  LogicUnity.CrossRepo.GeminiClosureIPosCoreLastCut.stageJump  in [core_head_changes,
+ core_head_row,
+ eq_iff_core_heads_kept]
+GeminiClosureIPosCoreLastCut  LogicUnity.CrossRepo.GeminiClosureIPosCoreLastCut.classI_leastFailParam_purely_negative  in [core_head_row]
+DotIClosureRelativeReachBase  LogicUnity.CrossRepo.DotIClosureRelativeReach.core_of_reach_core  in [noncore_keeps]
+DotIClosureRelativeReachBase  LogicUnity.CrossRepo.DotIClosureRelativeReach.bound_strictly_before_core  in [noncore_keeps]
+RoadClosureICore  LogicUnity.CrossRepo.RoadClosureICore.GainedRow  in [core_head_row]
+RoadClosureICore  LogicUnity.CrossRepo.RoadClosureICore.last_cut_row  in [core_head_row]
+DotIClosureSignedSpliceDownReach  LogicUnity.CrossRepo.DotIClosureSignedSplice.fact_head_reach  in [noncore_keeps]
+GeminiClosureIPosCoreLastCut  LogicUnity.CrossRepo.GeminiClosureIPosCoreLastCut.stageJump_eq_stageOneI_iff  in [core_head_changes]
+GeminiClosureIPosCoreLastCut  LogicUnity.CrossRepo.GeminiClosureIPosCoreLastCut.posCoreI_stageOneI_iff_forall_posNext_le  in [core_head_changes]
+DotIClosureRelativeReachBase  LogicUnity.CrossRepo.DotIClosureRelativeReach.global_reach_iff  in [noncore_keeps]
+bigrun: exit 0, peak 3794 MB

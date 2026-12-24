@@ -35,6 +35,7 @@ import LogicUnity.CrossRepo.RoadCrossRootPlainWitOld
 import LogicUnity.CrossRepo.RoadCrossRootPlainWitRun
 import LogicUnity.CrossRepo.RoadCrossRootPlainWitSlow
 import LogicUnity.CrossRepo.RoadCrossRootSameShort
+import LogicUnity.CrossRepo.RoadCrossRootThirdCallRows
 import LogicUnity.CrossRepo.RoadCrossRootToolMain
 import LogicUnity.CrossRepo.RoadCrossRootTreeGapRows
 import LogicUnity.CrossRepo.RoadCrossRootWalkNameQRun
@@ -45,7 +46,7 @@ import LogicUnity.CrossRepo.RoadCrossRootWqoVrow
 /-!
 # Root file: CROSS-ROOT (`lanes/main/cross-root/EXPOSITION.md`), without the modules of Track A and of one measure
 
-Imports the 44 end modules of the track and proves nothing: whoever builds this file builds all 708 modules of the track, 5028 modules of the project in all (4 of Mixed, 98 of OneMeasure among them).
+Imports the 45 end modules of the track and proves nothing: whoever builds this file builds all 710 modules of the track, 5030 modules of the project in all (4 of Mixed, 98 of OneMeasure among them).
 Written by `lanes/main/agents-2026-12-23/check-gemini-3/scratch/roots.py`; run it again when a module is added. An end module is one that no other module of the track imports.
 
 **By other agents.** No module by Gemini or Dot is named here; these come in through others. To come in means that a module is imported, not that a result of the track rests on it, and building it is no reading of its statements.

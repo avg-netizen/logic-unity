@@ -12,8 +12,11 @@ of the points of F from S on, to places between t and S, keeps under `low g` the
 whose head is a positive core below S (`eq_iff_core_heads_kept`); and if S < K, one row over the
 failing F, with head a positive core in [a, S), changes for copies g arbitrarily late (`core_head_row`).
 
-Used: `bound_strictly_before_core`, `fact_head_reach` (Dot); `stageJump_eq_stageOneI_iff` (Gemini). The
-proof of `terminal_stable` is that of a private lemma in `GeminiClosureIPosCoreLastCut`.
+Used directly: `core_of_reach_core`, `bound_strictly_before_core`, `global_reach_iff`, `fact_head_reach`
+(Dot); `stageJump` with `stageJump_eq_stageOneI_iff`, `posCoreI_stageOneI_iff_forall_posNext_le`,
+`classI_leastFailParam_purely_negative` (Gemini; the last one only in `core_head_row`); and `last_cut_row`
+of `RoadClosureICore`. The proof of `terminal_stable` is that of a private lemma in
+`GeminiClosureIPosCoreLastCut`.
 -/
 
 namespace LogicUnity.CrossRepo.RoadClosureIHead

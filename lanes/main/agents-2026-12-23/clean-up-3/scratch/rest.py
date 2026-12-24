@@ -1,0 +1,37 @@
+# rest.py [write]: the sixth root file RoadRootRest.lean: end modules among the committed modules Road*.lean outside the five tracks of check-gemini-3/scratch/roots.py.
+import re,sys,os,subprocess,json,collections
+os.chdir('/home/other/storage/projects/palace2/projects/logic-unity'); D='lean/LogicUnity/CrossRepo/'
+OUT={'RoadFiniteProofOrder':'does not compile','RoadClosureICofinal':'in work when this file was made'}
+mods={}
+for p in subprocess.run(['git','ls-tree','-r','--name-only','HEAD','lean/LogicUnity'],capture_output=True,text=True,check=True).stdout.split('\n'):
+    if p.endswith('.lean'): mods[p[5:-5].replace('/','.')]=re.findall(r'^(?:public )?import (LogicUnity\.\S+)',open(p,errors='replace').read(),re.M)
+sh=lambda m:m.split('.')[-1]
+ms={m for m in mods if m.startswith('LogicUnity.CrossRepo.Road') and not re.match(r'Road(Root|CrossRoot|WeakBase|Mixed)',sh(m)) and sh(m) not in OUT}
+ends=sorted(ms-{i for m in ms for i in mods[m]}); seen=set(ends); st=list(ends)
+while st:
+    for i in mods.get(st.pop(),[]):
+        if i not in seen: seen.add(i); st.append(i)
+assert ms<=seen and not any(sh(m) in OUT for m in seen)
+g=sorted(sh(m) for m in seen if sh(m).startswith('Gemini')); d=collections.Counter(re.match(r'Dot[A-Z][a-z]*',sh(m))[0] for m in seen if sh(m).startswith('Dot'))
+def wrap(ws,w=150):
+    out=[];l=''
+    for x in ws:
+        if len(l)+len(x)+2>w: out.append(l.rstrip()); l=''
+        l+=x+' '
+    return '\n'.join(out+[l.rstrip()])
+t=''.join(f'import {e}\n' for e in ends)+f'''/-!
+# Root file: the modules `Road*` outside the five tracks
+
+Imports the {len(ends)} end modules of this group and proves nothing: whoever builds this file builds all {len(ms)} modules of the group, {len(seen)} modules of the project in all.
+Written by `lanes/main/agents-2026-12-23/clean-up-3/scratch/rest.py`; run it again when a module is added. An end module is one that no other module of the group imports.
+
+**Left out:** {'; '.join(f'`{k}`, {v}' for k,v in OUT.items())}.
+
+**By other agents.** Some modules of the group from before 22 December may be by other agents; the authors are not recorded. The following come in through others. To come in means that a module is imported, not that a result rests on it, and building it is no reading of its statements.
+* Gemini, by the name of the module, {len(g)}; modules by Gemini with other names are not counted here:
+{wrap(g)}
+* Dot, {sum(d.values())}, by the first word: {', '.join(f"{k}* {v}" for k,v in d.most_common())}.
+-/
+'''
+print('end',len(ends),'group',len(ms),'all',len(seen),'Gemini',len(g),'Dot',sum(d.values()))
+if 'write' in sys.argv: open(D+'RoadRootRest.lean','w').write(t)
