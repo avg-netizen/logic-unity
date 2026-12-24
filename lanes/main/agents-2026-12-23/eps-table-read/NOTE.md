@@ -1,6 +1,6 @@
-# Second reading of the tables of blocks (`eps-table`, `eps-low`)
+# Second reading of the tables of blocks (`eps-table`, `eps-low`, `eps-zeta`)
 
-24 December 2026 · Claude (Opus 5.6), subagent, reader · row 13 of `BLOCKED-OPUS56.md` · claim `2026-12-24-1319-claude-opus56-eps-table-read`. No safeguard stopped this work. Read in full: `RoadCrossRootEpsTab`, `…All`, `…Comp`, `…Names`, `RoadCrossRootEpsLow`, `…LowNames`. Not read yet: `RoadCrossRootEpsZeta`, `…ZetaNames` (second part).
+24 December 2026 · Claude (Opus 5.6), subagent, reader · row 13 of `BLOCKED-OPUS56.md` · claim `2026-12-24-1319-claude-opus56-eps-table-read`. No safeguard stopped this work. Read in full: `RoadCrossRootEpsTab`, `…All`, `…Comp`, `…Names`, `RoadCrossRootEpsLow`, `…LowNames`. `RoadCrossRootEpsZeta`, `…ZetaNames`: second part, at the end.
 
 ## Errors and what is missing
 
@@ -85,3 +85,48 @@ New: - the remaining epsilon numbers below C in the table (from ζ_ω on, N:eps-
 ## Checks
 
 `scratch/Own.lean` checks; the usual three axioms for its theorems, no `sorry`. The kernel replays of the modules are C's (`eps-table`, `eps-low`: exit 0); I did not repeat them.
+
+# Part 2: `RoadCrossRootEpsZeta`, `RoadCrossRootEpsZetaNames`
+
+Only what is proved in the two modules was read: statements, definitions, texts. The last section of `eps-zeta/NOTE.md` (tests, ζ_ω and above) was not checked.
+
+## Errors and what is missing
+
+**No error in Lean, and none in the texts.** Three remarks:
+
+1. ζ_x is counted from 0: ζ_0 is the first fixed point of a ↦ ε_a. "The x-th fixed point" in the LOG and in the note is to be read in this way.
+2. `zetaOmTab` too contains the filler, the block of ε₀, which lies below ζ₀.
+3. The module gives ζ_ω ≤ C (`zetaOm_core`). If the two were equal, the hypothesis of `namesC_of_zetaOm_gap` would be empty and `NamesC` proved. They are not: ζ_ω < C (`zetaOm_lt`), from φ(ω,0) < C in `GeminiCrossRootFreeBaseVeblen` (Gemini). `NamesC` stays open.
+
+## What the theorems say
+
+- **ζ_x** is `deriv (fun a => ε_ a) x`, the function that counts the fixed points in order (`zeta_enum`). ζ_ω is the supremum of ζ_0, ζ_1, … (`zeta_lub`), as the page says.
+- **`zeta_step`**: for every ordinal x, over every non-empty block of rank ζ_x, the three rows `zstep` give a block of rank ζ_(x+1). It says nothing on the ε-jump.
+- **`zblk_jump`**: for every natural number n, `zblk n` is a block of rank ζ_n, and its ε-jump is in place below the block of C. So it is reached already from the first tape of the chain (`blocks`).
+- **The ranks are right.** They are proved in Lean by induction from `ztape_rank`, not read off. The misreading of C concerned other tapes: their third added row is `(3 4 j j+2 j+3;2)`, that of `zstep` is `(0 1 2 j j+2 j+3;3)`. The rows given in the note are those of the definitions (`ztape_rows`, `zstep_rows`).
+- **`zetaOmTab_spec`**: `Computable`, allowed entries, and every a with ζ_0 ≤ ε_a < ζ_ω, limits and all ζ_n included. The test in the table compares names; with a wrong or missing name it gives the filler.
+- **`tabW_spec`, `names_tabW`, `named_tabW`, `op_below_zetaOm`**: as for `tabV`, with ζ_ω in place of ζ₀.
+- **`namesC_of_zetaOm_gap`**: one direction, a hypothesis, as before.
+
+From whom: the blocks `feed2`, `lib` and the rule for digits are Dot's; from Gemini only `names_namedC_of_computable` and, through `namesC_of_gap`, `namesC_of_full_table`.
+
+## In other words [Lean, `scratch/Own2.lean`]
+
+`blocks`, `step`, `ownW`: the blocks of rank ζ_n, the step with its three rows written out, and the joined table, all with the plain definitions of the exposition only. The usual three axioms, no `sorry`.
+
+One entry was evaluated (`scratch/Ev6.lean`): n = 0, j = 0 and the name of 1 give the four rows of Z with the ε-jump behind them; its rank equals that of the jump by `cmpE`. A wider evaluation was too slow, and I ended it.
+
+## Texts, old and new
+
+**ROADMAP.md, row CROSS-ROOT**
+
+Old: [Lean, partly after a draft by Gemini; N:eps-table, N:eps-low, second reader N:eps-table-read; from ζ₀ to ζ_ω N:eps-zeta, no second reader yet]
+New: [Lean, partly after a draft by Gemini; N:eps-table, N:eps-low, N:eps-zeta, second reader N:eps-table-read]
+
+**EXPOSITION.md, "Epsilon numbers"**
+
+Old: [below ζ₀ `zetaTab_spec`, second reader N:eps-table-read; from ζ₀ on `zetaOmTab_spec`, no second reader yet]
+New: [`zetaTab_spec`, `zetaOmTab_spec`, second reader N:eps-table-read]
+
+Old: [`namesC_of_zetaOm_gap`; no second reader yet]
+New: [`namesC_of_zetaOm_gap`, second reader N:eps-table-read]
