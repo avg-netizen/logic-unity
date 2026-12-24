@@ -1,0 +1,6 @@
+official build of RoadCrossRootEpsNext:
+Build completed successfully (6307 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 267960 kB
+leanchecker:
+bigrun: exit 0, peak 1458 MB
+leanchecker RoadCrossRootEpsNext GeminiCrossRootEpsBlocks: exit 0
