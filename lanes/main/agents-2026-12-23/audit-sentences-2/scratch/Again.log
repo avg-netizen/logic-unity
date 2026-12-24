@@ -1,0 +1,4 @@
+'LogicUnity.CrossRepo.WeakBase.Syn.full_again' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Syn.mul_again' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Syn.all_again' depends on axioms: [propext, Classical.choice, Quot.sound]
+Again EXIT 0
