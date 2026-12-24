@@ -1,0 +1,33 @@
+53 declarations, other axioms: []
+'LogicUnity.CrossRepo.MixedItc.copies_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MixedItc.copy_app' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MixedItc.Iteration.copy_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MixedItc.copy_keep_F' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MixedItc.base_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MixedItc.stem_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MixedItc.change_of_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MixedItc.mixed_copy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MixedItc.rank_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+@copies_same : ∀ {α : Type u_1} [inst : LinearOrder α] [inst_1 : WellFoundedLT α]
+  {E : LogicUnity.TrackA.EmbeddingAlgebra α} {β : Type u_2} [inst_2 : LinearOrder β] [inst_3 : WellFoundedLT β]
+  {E' : LogicUnity.TrackA.EmbeddingAlgebra β} {C : AppRibbonCopy.ComposeLaws E} {C' : AppRibbonCopy.ComposeLaws E'}
+  {j : E.A} {j' : E'.A} {P : LogicUnity.TrackA.Raw.Pat},
+  RealizeLaverLists.Laver E C →
+    RealizeLaverLists.Laver E' C' →
+      ∀ (x : Fin (List.length P + 2) → ↑(Set.range (RealizeAbstractTables.gamma E j))),
+        (Copy C j P fun i => ↑(x i)) ↔ Copy C' j' P fun i => ↑((move E j E' j') (x i))
+@Iteration.copy_iff : ∀ {α : Type u_1} [inst : LinearOrder α] [inst_1 : WellFoundedLT α]
+  {E : LogicUnity.TrackA.EmbeddingAlgebra α} {C : AppRibbonCopy.ComposeLaws E} {P : LogicUnity.TrackA.Raw.Pat},
+  RealizeLaverLists.Laver E C →
+    ∀ (I : Iteration E) (m d : ℕ) (x : Fin (List.length P + 2) → α),
+      Copy C (I.gen m) P x ↔ Copy C (I.gen (m + d)) P (I.to m d ∘ x)
+@stem_change : ∀ {α : Type u_1} [inst : LinearOrder α] [inst_1 : WellFoundedLT α]
+  {E : LogicUnity.TrackA.EmbeddingAlgebra α} {C : AppRibbonCopy.ComposeLaws E} {j : E.A},
+  RealizeLaverLists.Laver E C → Changes C j BOPath.Above.Product.stem
+@change_of_gap : ∀ {α : Type u_1} [inst : LinearOrder α] [inst_1 : WellFoundedLT α]
+  {E : LogicUnity.TrackA.EmbeddingAlgebra α} {C : AppRibbonCopy.ComposeLaws E} {j : E.A}
+  {P : LogicUnity.TrackA.Raw.Pat},
+  RealizeLaverLists.Laver E C →
+    ∀ {d : Fin (List.length P + 2) → ℕ},
+      Minimal (fun c => RealizeTapeRecognition.Admitted P (List.ofFn c)) d →
+        d (Fin.last (List.length P)).castSucc + 1 < d (Fin.last (List.length P + 1)) → Changes C j P

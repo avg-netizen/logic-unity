@@ -1,0 +1,36 @@
+== A_6, all words k
+different actions 42
+length 3 step 1 tests 78 lost upward 0 gained upward 4
+   (0, 2, 3) -> (0, 2, 4) by word 8 ; row of image realized by word 3
+   (0, 2, 3) -> (0, 2, 5) by word 24 ; row of image realized by word 19
+   (1, 2, 3) -> (1, 2, 4) by word 8 ; row of image realized by word 2
+   (1, 2, 3) -> (1, 2, 5) by word 24 ; row of image realized by word 18
+length 4 step 1 tests 32 lost upward 0 gained upward 2
+   (0, 1, 2, 3) -> (0, 1, 2, 4) by word 8 ; row of image realized by word 1
+   (0, 1, 2, 3) -> (0, 1, 2, 5) by word 24 ; row of image realized by word 17
+length 4 step 2 tests 32 lost upward 0 gained upward 0
+length 5 step 1 tests 8 lost upward 0 gained upward 0
+length 5 step 2 tests 8 lost upward 0 gained upward 0
+length 5 step 3 tests 8 lost upward 0 gained upward 0
+== A_8, all words k
+different actions 94
+length 3 step 1 tests 402 lost upward 0 gained upward 8
+   (0, 2, 3) -> (0, 2, 4) by word 8 ; row of image realized by word 3
+   (0, 2, 3) -> (0, 2, 5) by word 24 ; row of image realized by word 19
+   (0, 2, 3) -> (0, 2, 6) by word 56 ; row of image realized by word 51
+   (0, 2, 3) -> (0, 2, 7) by word 120 ; row of image realized by word 115
+length 4 step 1 tests 274 lost upward 0 gained upward 4
+   (0, 1, 2, 3) -> (0, 1, 2, 4) by word 8 ; row of image realized by word 1
+   (0, 1, 2, 3) -> (0, 1, 2, 5) by word 24 ; row of image realized by word 17
+   (0, 1, 2, 3) -> (0, 1, 2, 6) by word 56 ; row of image realized by word 49
+   (0, 1, 2, 3) -> (0, 1, 2, 7) by word 120 ; row of image realized by word 113
+length 4 step 2 tests 274 lost upward 0 gained upward 4
+   (0, 2, 4, 5) -> (0, 2, 4, 6) by word 32 ; row of image realized by word 15
+   (0, 2, 4, 5) -> (0, 2, 4, 7) by word 96 ; row of image realized by word 79
+   (0, 3, 4, 5) -> (0, 3, 4, 7) by word 96 ; row of image realized by word 15
+   (0, 3, 4, 6) -> (0, 3, 4, 7) by word 64 ; row of image realized by word 15
+length 5 step 1 tests 138 lost upward 0 gained upward 0
+length 5 step 2 tests 138 lost upward 0 gained upward 0
+length 5 step 3 tests 138 lost upward 0 gained upward 2
+   (0, 2, 3, 4, 5) -> (0, 2, 3, 4, 6) by word 32 ; row of image realized by word 15
+   (0, 2, 3, 4, 5) -> (0, 2, 3, 4, 7) by word 96 ; row of image realized by word 79
