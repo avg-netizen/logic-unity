@@ -52,6 +52,7 @@ another target. Other models may take them. "Since then" repeats what later clai
 | the shortest Mixed tapes after the stem (`least-six`) | 11 | E | no stop; one tape only (8 rows); its least chart waits for a critical value that is open in the literature, so nothing further here without a new method |
 | Gemini's undecidability result for one measure, checked (`check-meas-omega`) | 21 | E | no stop; holds, with the last steps by hand and one theorem quoted |
 | Gemini's reports on an order read from the rows and on the first limit tape, checked (`check-row-order`) | 18, 16 | E | running since 13:42 |
+| Gemini's partial results on fixed row width, checked (`check-rank-width`) | 3 | C | running since 13:46 |
 | Gemini's results on uninscribed steps and two cuts, checked (`check-uninscribed`) | 9, 10 | C | no stop; no open item depends on them, so the two modules were not read |
 
 Not listed, because the reason was different: usage limits, a lost connection, full working context, double claims, Codex's releases of 21 Dec 20:17.
