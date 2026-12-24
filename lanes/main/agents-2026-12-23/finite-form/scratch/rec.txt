@@ -1,0 +1,172 @@
+/-! ### Recursion -/
+
+section
+universe u
+variable {𝔐 : Model.{u}} [RCA0 𝔐]
+/-- s' has the entries of s. -/
+def Ext (s s' : 𝔐.N) : Prop := ∀ t, t < WeakBase.len s → WeakBase.ent s t ≠ 0 → WeakBase.ent s' t = WeakBase.ent s t
+/-- Each entry of s satisfies the clause T, in each table that extends s. -/
+def Goo (T : (𝔐.N → 𝔐.N) → 𝔐.N → 𝔐.N) (s : 𝔐.N) : Prop := ∀ z, z < WeakBase.len s → WeakBase.ent s z ≠ 0 → ∀ s', Ext s s' → tv s z = T (tv s') z
+/-- Iteration with growth: M 0 = x + 1, and B z ≤ M (j+1) for z < M j. -/
+theorem grow_ex {B : 𝔐.N → 𝔐.N} (hB : Fn fun v : Fin 1 → 𝔐.N => B (v 0)) (x : 𝔐.N) :
+    ∃ M : 𝔐.N → 𝔐.N, Fn (fun v : Fin 1 → 𝔐.N => M (v 0)) ∧ M 0 = x + 1 ∧ (∀ j, M j ≤ M (j + 1)) ∧ ∀ j z, z < M j → B z ≤ M (j + 1) := by
+  classical
+  obtain ⟨G, hG, eG⟩ := rec_one (𝔐 := 𝔐) (H := fun b s => if b = 0 then 0 else WeakBase.ent s (WeakBase.pd b) + B (WeakBase.pd b)) (by rdd [hB.app1, fn_pd.app1])
+  have G1 (b : 𝔐.N) : G (b + 1) = G b + B b := by
+    obtain ⟨s, e, v⟩ := eG (b + 1)
+    rw [e, if_neg (RCA0.succ_ne_zero _), pd_succ, v _ (lt_succ_self b)]
+  have GB : ∀ b z, z < b → B z ≤ G b := by
+    intro b
+    refine RCA0.ind0 (P := fun b => ∀ z, z < b → B z ≤ G b) (fun z h => absurd h (RCA0.not_lt_zero z)) (fun b ih z h => ?_) b (by rdd [hB.app1, hG.app1])
+    rw [G1]
+    rcases ((lt_succ_le _ _).mp h).lt_or_eq with l | rfl
+    · exact (ih z l).trans le_self_add
+    · exact le_add_self
+  obtain ⟨M, hM, eM⟩ := rec_one (𝔐 := 𝔐) (H := fun b s => if b = 0 then x + 1 else WeakBase.ent s (WeakBase.pd b) + G (WeakBase.ent s (WeakBase.pd b))) (by rdd [hG.app1, fn_pd.app1])
+  have M1 (b : 𝔐.N) : M (b + 1) = M b + G (M b) := by
+    obtain ⟨s, e, v⟩ := eM (b + 1)
+    rw [e, if_neg (RCA0.succ_ne_zero _), pd_succ, v _ (lt_succ_self b)]
+  refine ⟨M, hM, ?_, fun j => by rw [M1]; exact le_self_add, fun j z h => by rw [M1]; exact (GB _ _ h).trans le_add_self⟩
+  obtain ⟨s, e, v⟩ := eM 0
+  rw [e, if_pos rfl]
+open Classical in
+/-- **The values are given by finite tables.** -/
+theorem tab_iff {T : (𝔐.N → 𝔐.N) → 𝔐.N → 𝔐.N} {F μ B : 𝔐.N → 𝔐.N} (hF : Fn fun v : Fin 1 → 𝔐.N => F (v 0)) (hμ : Fn fun v : Fin 1 → 𝔐.N => μ (v 0)) (hB : Fn fun v : Fin 1 → 𝔐.N => B (v 0))
+    (cl : ∀ x, F x = T F x) (loc : ∀ G G' x, (∀ y, μ y < μ x → y < B x → G y = G' y) → T G x = T G' x) (x y : 𝔐.N) :
+    (∃ s, Goo T s ∧ x < WeakBase.len s ∧ WeakBase.ent s x ≠ 0 ∧ y = tv s x) ↔ y = F x := by
+  constructor
+  · rintro ⟨s, g, l, e, rfl⟩
+    have key : ∀ k z, μ z = k → z < WeakBase.len s → WeakBase.ent s z ≠ 0 → tv s z = F z := by
+      refine strong2 (R := fun k z => μ z = k → z < WeakBase.len s → WeakBase.ent s z ≠ 0 → tv s z = F z) (by unfold tv; rdd [hμ.app1, hF.app1, fn_pd.app1]) ?_
+      rintro k ih z rfl l e
+      let t : 𝔐.N := WeakBase.mkS (WeakBase.len s + B z) fun t => if t < WeakBase.len s ∧ WeakBase.ent s t ≠ 0 then WeakBase.ent s t else F t + 1
+      have ht (i : 𝔐.N) (h : i < WeakBase.len s + B z) : WeakBase.ent t i = if i < WeakBase.len s ∧ WeakBase.ent s i ≠ 0 then WeakBase.ent s i else F i + 1 :=
+        (mkS_spec (g := fun t => if t < WeakBase.len s ∧ WeakBase.ent s t ≠ 0 then WeakBase.ent s t else F t + 1) (by rdd [hF.app1]) _).2.2 i h
+      rw [g z l e t fun i h1 h2 => by rw [ht i (h1.trans_le le_self_add), if_pos ⟨h1, h2⟩], cl z]
+      refine loc _ _ _ fun i h1 h2 => ?_
+      have := ht i (h2.trans_le le_add_self)
+      by_cases c : i < WeakBase.len s ∧ WeakBase.ent s i ≠ 0
+      · rw [if_pos c] at this
+        rw [← ih _ h1 i rfl c.1 c.2, tv, tv, this]
+      · rw [if_neg c] at this
+        rw [tv, this, pd_succ]
+    exact key _ x rfl l e
+  · rintro rfl
+    obtain ⟨M, hM, M0, M1, M2⟩ := grow_ex hB x
+    have mono : ∀ d j, M j ≤ M (j + d) := by
+      intro d
+      refine strong2 (R := fun d j => M j ≤ M (j + d)) (Fn.leF (hM.app1 (.var 1)) (hM.app1 (.add (.var 1) (.var 0)))) (fun d ih j => ?_) d
+      rcases RCA0.zero_or_succ d with rfl | ⟨d, rfl⟩
+      · rw [_root_.add_zero]
+      · rw [← add_assoc]; exact (ih d (lt_succ_self d) j).trans (M1 _)
+    let D (z : 𝔐.N) : Prop := ∃ j, j < μ x + 1 ∧ (μ z + j ≤ μ x ∧ z < M j)
+    let g (z : 𝔐.N) : 𝔐.N := if D z then F z + 1 else 0
+    have hg : Fn fun v : Fin 1 → 𝔐.N => g (v 0) := .ite (Fn.exF (R := fun v j => μ (v 0) + j ≤ μ x ∧ v 0 < M j) (.const _) (by rdd [hμ.app1, hM.app1])) (by rdd [hF.app1]) (.const _)
+    have sp := mkS_spec hg (M (μ x))
+    have low {z : 𝔐.N} (h : D z) : z < M (μ x) := by
+      obtain ⟨j, a, -, b⟩ := h
+      obtain ⟨d, e⟩ := exists_add_of_le ((lt_succ_le _ _).mp a)
+      rw [e]; exact b.trans_le (mono d j)
+    have dx : D x := ⟨0, (lt_succ_le _ _).mpr _root_.zero_le, by rw [_root_.add_zero], by rw [M0]; exact lt_succ_self x⟩
+    have vl {z : 𝔐.N} (h : D z) : WeakBase.ent (WeakBase.mkS (M (μ x)) g) z = F z + 1 := by rw [sp.2.2 _ (low h)]; exact if_pos h
+    refine ⟨WeakBase.mkS (M (μ x)) g, fun z l e s' h => ?_, by rw [sp.2.1]; exact low dx, by rw [vl dx]; exact RCA0.succ_ne_zero _, by rw [tv, vl dx, pd_succ]⟩
+    have dz : D z := by
+      by_contra c
+      rw [sp.2.1] at l
+      exact e (by rw [sp.2.2 _ l]; exact if_neg c)
+    rw [tv, vl dz, pd_succ, cl]
+    refine loc _ _ _ fun i h1 h2 => ?_
+    have di : D i := by
+      obtain ⟨j, a, b, c⟩ := dz
+      have q : μ i + (j + 1) ≤ μ x := by
+        rw [add_comm j, ← add_assoc]; exact (add_le_add_left ((succ_le _ _).mpr h1) j).trans b
+      exact ⟨j + 1, (lt_succ_le _ _).mpr (le_add_self.trans q), q, h2.trans_le (M2 _ _ c)⟩
+    rw [tv, h i (by rw [sp.2.1]; exact low di) (by rw [vl di]; exact RCA0.succ_ne_zero _), vl di, pd_succ]
+end
+
+/-- **A function given by its clauses, without a set variable.** T uses the function only at arguments y with μ y < μ x and y < B x. -/
+def AfF.rec1 {F : ∀ (𝔐 : Model.{0}) [RCA0 𝔐], 𝔐.N → 𝔐.N} (T : ∀ (𝔐 : Model.{0}) [RCA0 𝔐], (𝔐.N → 𝔐.N) → 𝔐.N → 𝔐.N)
+    (h : AfF (n := 2) (k := 0) fun 𝔐 _ v _ => T 𝔐 (Fnf.tv (v 1)) (v 0))
+    (μ B : ∀ (𝔐 : Model.{0}) [RCA0 𝔐], 𝔐.N → 𝔐.N) (hμ : ∀ (𝔐 : Model.{0}) [RCA0 𝔐], Fn fun v : Fin 1 → 𝔐.N => μ 𝔐 (v 0)) (hB : ∀ (𝔐 : Model.{0}) [RCA0 𝔐], Fn fun v : Fin 1 → 𝔐.N => B 𝔐 (v 0))
+    (fn : ∀ (𝔐 : Model.{0}) [RCA0 𝔐], Fn fun v : Fin 1 → 𝔐.N => F 𝔐 (v 0)) (cl : ∀ (𝔐 : Model.{0}) [RCA0 𝔐] x, F 𝔐 x = T 𝔐 (F 𝔐) x)
+    (loc : ∀ (𝔐 : Model.{0}) [RCA0 𝔐] G G' x, (∀ y, μ 𝔐 y < μ 𝔐 x → y < B 𝔐 x → G y = G' y) → T 𝔐 G x = T 𝔐 G' x) :
+    AfF (n := 1) (k := 0) fun 𝔐 _ v _ => F 𝔐 (v 0) :=
+  ⟨(Af.ex (n := 2) (k := 0) (R := fun 𝔐 _ v s _ => (∀ z, z < WeakBase.len s → WeakBase.ent s z ≠ 0 → ∀ s', (∀ t, t < WeakBase.len s → WeakBase.ent s t ≠ 0 → WeakBase.ent s' t = WeakBase.ent s t) → Fnf.tv s z = T 𝔐 (Fnf.tv s') z) ∧
+      v 1 < WeakBase.len s ∧ WeakBase.ent s (v 1) ≠ 0 ∧ v 0 = Fnf.tv s (v 1))
+    (.and (.all (R := fun 𝔐 _ v z _ => z < WeakBase.len (v 0) → WeakBase.ent (v 0) z ≠ 0 → ∀ s', (∀ t, t < WeakBase.len (v 0) → WeakBase.ent (v 0) t ≠ 0 → WeakBase.ent s' t = WeakBase.ent (v 0) t) → Fnf.tv (v 0) z = T 𝔐 (Fnf.tv s') z)
+        (.imp (.ltF (.var 0) (.len (.var 1))) (.imp (.neF (.ent (.var 1) (.var 0)) .zero)
+          (.all (R := fun 𝔐 _ v s' _ => (∀ t, t < WeakBase.len (v 1) → WeakBase.ent (v 1) t ≠ 0 → WeakBase.ent s' t = WeakBase.ent (v 1) t) → Fnf.tv (v 1) (v 0) = T 𝔐 (Fnf.tv s') (v 0))
+            (.imp (.all (R := fun 𝔐 _ v t _ => t < WeakBase.len (v 2) → WeakBase.ent (v 2) t ≠ 0 → WeakBase.ent (v 0) t = WeakBase.ent (v 2) t)
+                (.imp (.ltF (.var 0) (.len (.var 3))) (.imp (.neF (.ent (.var 3) (.var 0)) .zero) (.eqF (.ent (.var 1) (.var 0)) (.ent (.var 3) (.var 0))))))
+              (.eqF (.tv (.var 2) (.var 1)) ⟨h.d.ren (m := 6) (l := 0) ![0, 2, 1] id⟩))))))
+      (.and (.ltF (.var 2) (.len (.var 0))) (.and (.neF (.ent (.var 0) (.var 2)) .zero) (.eqF (.var 1) (.tv (.var 0) (.var 2))))))).cast fun 𝔐 _ v _ =>
+    tab_iff (fn 𝔐) (hμ 𝔐) (hB 𝔐) (cl 𝔐) (loc 𝔐) (v 1) (v 0)⟩
+
+/-- **Two arguments.** T uses the function only at (q, y) with μ q y < μ p x and q, y ≤ b p x. -/
+def AfF.rec2 {F : ∀ (𝔐 : Model.{0}) [RCA0 𝔐], 𝔐.N → 𝔐.N → 𝔐.N} (T : ∀ (𝔐 : Model.{0}) [RCA0 𝔐], (𝔐.N → 𝔐.N → 𝔐.N) → 𝔐.N → 𝔐.N → 𝔐.N)
+    (h : AfF (n := 3) (k := 0) fun 𝔐 _ v _ => T 𝔐 (Fnf.tv2 (v 2)) (v 0) (v 1))
+    (μ b : ∀ (𝔐 : Model.{0}) [RCA0 𝔐], 𝔐.N → 𝔐.N → 𝔐.N) (hμ : ∀ (𝔐 : Model.{0}) [RCA0 𝔐], Fn fun v : Fin 2 → 𝔐.N => μ 𝔐 (v 0) (v 1)) (hb : ∀ (𝔐 : Model.{0}) [RCA0 𝔐], Fn fun v : Fin 2 → 𝔐.N => b 𝔐 (v 0) (v 1))
+    (fn : ∀ (𝔐 : Model.{0}) [RCA0 𝔐], Fn fun v : Fin 2 → 𝔐.N => F 𝔐 (v 0) (v 1)) (cl : ∀ (𝔐 : Model.{0}) [RCA0 𝔐] p x, F 𝔐 p x = T 𝔐 (F 𝔐) p x)
+    (loc : ∀ (𝔐 : Model.{0}) [RCA0 𝔐] G G' p x, (∀ q y, μ 𝔐 q y < μ 𝔐 p x → q ≤ b 𝔐 p x → y ≤ b 𝔐 p x → G q y = G' q y) → T 𝔐 G p x = T 𝔐 G' p x) :
+    AfF (n := 2) (k := 0) fun 𝔐 _ v _ => F 𝔐 (v 0) (v 1) :=
+  (AfF.app1 (F := fun 𝔐 _ c => F 𝔐 (WeakBase.fst c) (WeakBase.snd c)) (.rec1 (fun 𝔐 _ G c => T 𝔐 (fun x y => G (RCA0.pair x y)) (WeakBase.fst c) (WeakBase.snd c))
+      ⟨(Af.ex (n := 3) (k := 0) (R := fun 𝔐 _ v x V => ∃ y, (x = WeakBase.fst (v 1) ∧ y = WeakBase.snd (v 1)) ∧ v 0 = T 𝔐 (Fnf.tv2 (v 2)) x y)
+        (.ex (n := 4) (k := 0) (R := fun 𝔐 _ w y V => (w 0 = WeakBase.fst (w 2) ∧ y = WeakBase.snd (w 2)) ∧ w 1 = T 𝔐 (Fnf.tv2 (w 3)) (w 0) y)
+          (.and (.and (.eqF (.var 1) (.fst (.var 3))) (.eqF (.var 0) (.snd (.var 3)))) (h.d.ren (m := 5) (l := 0) ![2, 1, 0, 4] id)))).cast fun _ _ _ _ => ⟨fun ⟨_, _, ⟨e, f⟩, t⟩ => by subst e f; exact t, fun t => ⟨_, _, ⟨rfl, rfl⟩, t⟩⟩⟩
+      (fun 𝔐 _ c => μ 𝔐 (WeakBase.fst c) (WeakBase.snd c)) (fun 𝔐 _ c => RCA0.pair (b 𝔐 (WeakBase.fst c) (WeakBase.snd c)) (b 𝔐 (WeakBase.fst c) (WeakBase.snd c)) + 1)
+      (fun 𝔐 _ => by have := hμ 𝔐; rdd [this.app2]) (fun 𝔐 _ => by have := hb 𝔐; rdd [this.app2]) (fun 𝔐 _ => by have := fn 𝔐; rdd [this.app2])
+      (fun 𝔐 _ c => (cl 𝔐 _ _).trans (by simp only [fst_pair, snd_pair]))
+      (fun 𝔐 _ G G' c l => loc 𝔐 _ _ _ _ fun x' y' k k1 k2 => l _ (by rwa [fst_pair, snd_pair]) ((lt_succ_le _ _).mpr (pair_mono k1 k2)))) (.pair (.var 0) (.var 1))).cast fun _ _ _ _ => by rw [fst_pair, snd_pair]
+
+/-- **Three arguments.** -/
+def AfF.rec3 {F : ∀ (𝔐 : Model.{0}) [RCA0 𝔐], 𝔐.N → 𝔐.N → 𝔐.N → 𝔐.N} (T : ∀ (𝔐 : Model.{0}) [RCA0 𝔐], (𝔐.N → 𝔐.N → 𝔐.N → 𝔐.N) → 𝔐.N → 𝔐.N → 𝔐.N → 𝔐.N)
+    (h : AfF (n := 4) (k := 0) fun 𝔐 _ v _ => T 𝔐 (Fnf.tv3 (v 3)) (v 0) (v 1) (v 2))
+    (μ b : ∀ (𝔐 : Model.{0}) [RCA0 𝔐], 𝔐.N → 𝔐.N → 𝔐.N → 𝔐.N) (hμ : ∀ (𝔐 : Model.{0}) [RCA0 𝔐], Fn fun v : Fin 3 → 𝔐.N => μ 𝔐 (v 0) (v 1) (v 2)) (hb : ∀ (𝔐 : Model.{0}) [RCA0 𝔐], Fn fun v : Fin 3 → 𝔐.N => b 𝔐 (v 0) (v 1) (v 2))
+    (fn : ∀ (𝔐 : Model.{0}) [RCA0 𝔐], Fn fun v : Fin 3 → 𝔐.N => F 𝔐 (v 0) (v 1) (v 2)) (cl : ∀ (𝔐 : Model.{0}) [RCA0 𝔐] p q x, F 𝔐 p q x = T 𝔐 (F 𝔐) p q x)
+    (loc : ∀ (𝔐 : Model.{0}) [RCA0 𝔐] G G' p q x, (∀ p' q' y, μ 𝔐 p' q' y < μ 𝔐 p q x → p' ≤ b 𝔐 p q x → q' ≤ b 𝔐 p q x → y ≤ b 𝔐 p q x → G p' q' y = G' p' q' y) → T 𝔐 G p q x = T 𝔐 G' p q x) :
+    AfF (n := 3) (k := 0) fun 𝔐 _ v _ => F 𝔐 (v 0) (v 1) (v 2) :=
+  (AfF.app2 (F := fun 𝔐 _ p c => F 𝔐 p (WeakBase.fst c) (WeakBase.snd c)) (.rec2 (F := fun 𝔐 _ p c => F 𝔐 p (WeakBase.fst c) (WeakBase.snd c)) (fun 𝔐 _ G p c => T 𝔐 (fun p x y => G p (RCA0.pair x y)) p (WeakBase.fst c) (WeakBase.snd c))
+      ⟨(Af.ex (n := 4) (k := 0) (R := fun 𝔐 _ v x V => ∃ y, (x = WeakBase.fst (v 2) ∧ y = WeakBase.snd (v 2)) ∧ v 0 = T 𝔐 (Fnf.tv3 (v 3)) (v 1) x y)
+        (.ex (n := 5) (k := 0) (R := fun 𝔐 _ w y V => (w 0 = WeakBase.fst (w 3) ∧ y = WeakBase.snd (w 3)) ∧ w 1 = T 𝔐 (Fnf.tv3 (w 4)) (w 2) (w 0) y)
+          (.and (.and (.eqF (.var 1) (.fst (.var 4))) (.eqF (.var 0) (.snd (.var 4)))) (h.d.ren (m := 6) (l := 0) ![2, 3, 1, 0, 5] id)))).cast fun _ _ _ _ => ⟨fun ⟨_, _, ⟨e, f⟩, t⟩ => by subst e f; exact t, fun t => ⟨_, _, ⟨rfl, rfl⟩, t⟩⟩⟩
+      (fun 𝔐 _ p c => μ 𝔐 p (WeakBase.fst c) (WeakBase.snd c)) (fun 𝔐 _ p c => RCA0.pair (b 𝔐 p (WeakBase.fst c) (WeakBase.snd c)) (b 𝔐 p (WeakBase.fst c) (WeakBase.snd c)))
+      (fun 𝔐 _ => Fn.app3 (F := μ 𝔐) (hμ 𝔐) (.var 0) (by rdd) (by rdd)) (fun 𝔐 _ => .pair (Fn.app3 (F := b 𝔐) (hb 𝔐) (.var 0) (by rdd) (by rdd)) (Fn.app3 (F := b 𝔐) (hb 𝔐) (.var 0) (by rdd) (by rdd))) (fun 𝔐 _ => Fn.app3 (F := F 𝔐) (fn 𝔐) (.var 0) (by rdd) (by rdd))
+      (fun 𝔐 _ p c => by have e := cl 𝔐 p (WeakBase.fst c) (WeakBase.snd c); simpa only [fst_pair, snd_pair] using e)
+      (fun 𝔐 _ G G' p c l => loc 𝔐 _ _ _ _ _ fun p' x' y' k k1 k2 k3 => l _ _ (by rwa [fst_pair, snd_pair]) (k1.trans (by unfold RCA0.pair; exact le_add_self)) (pair_mono k2 k3))) (.var 0) (.pair (.var 1) (.var 2))).cast fun _ _ _ _ => by rw [fst_pair, snd_pair]
+
+/-- F p x is computed from values F q y with y < x and q ≤ b p x. -/
+def AfF.recp {F : ∀ (𝔐 : Model.{0}) [RCA0 𝔐], 𝔐.N → 𝔐.N → 𝔐.N} (T : ∀ (𝔐 : Model.{0}) [RCA0 𝔐], (𝔐.N → 𝔐.N → 𝔐.N) → 𝔐.N → 𝔐.N → 𝔐.N)
+    (h : AfF (n := 3) (k := 0) fun 𝔐 _ v _ => T 𝔐 (Fnf.tv2 (v 2)) (v 0) (v 1))
+    (b : ∀ (𝔐 : Model.{0}) [RCA0 𝔐], 𝔐.N → 𝔐.N → 𝔐.N) (hb : ∀ (𝔐 : Model.{0}) [RCA0 𝔐], Fn fun v : Fin 2 → 𝔐.N => b 𝔐 (v 0) (v 1))
+    (fn : ∀ (𝔐 : Model.{0}) [RCA0 𝔐], Fn fun v : Fin 2 → 𝔐.N => F 𝔐 (v 0) (v 1)) (cl : ∀ (𝔐 : Model.{0}) [RCA0 𝔐] p x, F 𝔐 p x = T 𝔐 (F 𝔐) p x)
+    (loc : ∀ (𝔐 : Model.{0}) [RCA0 𝔐] G G' p x, (∀ q y, y < x → q ≤ b 𝔐 p x → G q y = G' q y) → T 𝔐 G p x = T 𝔐 G' p x) :
+    AfF (n := 2) (k := 0) fun 𝔐 _ v _ => F 𝔐 (v 0) (v 1) :=
+  .rec2 T h (fun _ _ _ x => x) (fun 𝔐 _ p x => b 𝔐 p x + x) (fun _ _ => .var 1) (fun 𝔐 _ => (hb 𝔐).add (.var 1)) fn cl fun 𝔐 _ G G' p x l => loc 𝔐 G G' p x fun q y a c => l q y a (c.trans le_self_add) (a.le.trans le_add_self)
+/-- The same with the parameter fixed. -/
+def AfF.recq {F : ∀ (𝔐 : Model.{0}) [RCA0 𝔐], 𝔐.N → 𝔐.N → 𝔐.N} (T : ∀ (𝔐 : Model.{0}) [RCA0 𝔐], (𝔐.N → 𝔐.N → 𝔐.N) → 𝔐.N → 𝔐.N → 𝔐.N)
+    (h : AfF (n := 3) (k := 0) fun 𝔐 _ v _ => T 𝔐 (Fnf.tv2 (v 2)) (v 0) (v 1))
+    (fn : ∀ (𝔐 : Model.{0}) [RCA0 𝔐], Fn fun v : Fin 2 → 𝔐.N => F 𝔐 (v 0) (v 1)) (cl : ∀ (𝔐 : Model.{0}) [RCA0 𝔐] p x, F 𝔐 p x = T 𝔐 (F 𝔐) p x)
+    (loc : ∀ (𝔐 : Model.{0}) [RCA0 𝔐] G G' p x, (∀ y, y < x → G p y = G' p y) → T 𝔐 G p x = T 𝔐 G' p x) :
+    AfF (n := 2) (k := 0) fun 𝔐 _ v _ => F 𝔐 (v 0) (v 1) :=
+  .recp T h (fun _ _ p _ => p) (fun _ _ => .var 0) fn cl fun 𝔐 _ G G' p x l => loc 𝔐 G G' p x fun y a => l p y a le_rfl
+/-- One argument, with calls at smaller arguments. -/
+def AfF.reco {F : ∀ (𝔐 : Model.{0}) [RCA0 𝔐], 𝔐.N → 𝔐.N} (T : ∀ (𝔐 : Model.{0}) [RCA0 𝔐], (𝔐.N → 𝔐.N) → 𝔐.N → 𝔐.N)
+    (h : AfF (n := 2) (k := 0) fun 𝔐 _ v _ => T 𝔐 (Fnf.tv (v 1)) (v 0))
+    (fn : ∀ (𝔐 : Model.{0}) [RCA0 𝔐], Fn fun v : Fin 1 → 𝔐.N => F 𝔐 (v 0)) (cl : ∀ (𝔐 : Model.{0}) [RCA0 𝔐] x, F 𝔐 x = T 𝔐 (F 𝔐) x)
+    (loc : ∀ (𝔐 : Model.{0}) [RCA0 𝔐] G G' x, (∀ y, y < x → G y = G' y) → T 𝔐 G x = T 𝔐 G' x) :
+    AfF (n := 1) (k := 0) fun 𝔐 _ v _ => F 𝔐 (v 0) :=
+  .rec1 T h (fun _ _ x => x) (fun _ _ x => x) (fun _ _ => .var 0) (fun _ _ => .var 0) fn cl fun 𝔐 _ G G' x l => loc 𝔐 G G' x fun y a => l y a a
+
+open Classical in
+/-- **A relation with two arguments given by its clauses.** -/
+def Af.rec2 {P : ∀ (𝔐 : Model.{0}) [RCA0 𝔐], 𝔐.N → 𝔐.N → Prop} (T : ∀ (𝔐 : Model.{0}) [RCA0 𝔐], (𝔐.N → 𝔐.N → Prop) → 𝔐.N → 𝔐.N → Prop)
+    (h : Af (n := 3) (k := 0) fun 𝔐 _ v _ => T 𝔐 (fun p x => Fnf.tv2 (v 2) p x = 1) (v 0) (v 1))
+    (μ b : ∀ (𝔐 : Model.{0}) [RCA0 𝔐], 𝔐.N → 𝔐.N → 𝔐.N) (hμ : ∀ (𝔐 : Model.{0}) [RCA0 𝔐], Fn fun v : Fin 2 → 𝔐.N => μ 𝔐 (v 0) (v 1)) (hb : ∀ (𝔐 : Model.{0}) [RCA0 𝔐], Fn fun v : Fin 2 → 𝔐.N => b 𝔐 (v 0) (v 1))
+    (sig : ∀ (𝔐 : Model.{0}) [RCA0 𝔐], Sig0 𝔐 fun v : Fin 2 → 𝔐.N => P 𝔐 (v 0) (v 1)) (cl : ∀ (𝔐 : Model.{0}) [RCA0 𝔐] p x, P 𝔐 p x ↔ T 𝔐 (P 𝔐) p x)
+    (loc : ∀ (𝔐 : Model.{0}) [RCA0 𝔐] R R' p x, (∀ q y, μ 𝔐 q y < μ 𝔐 p x → q ≤ b 𝔐 p x → y ≤ b 𝔐 p x → (R q y ↔ R' q y)) → (T 𝔐 R p x ↔ T 𝔐 R' p x)) :
+    Af (n := 2) (k := 0) fun 𝔐 _ v _ => P 𝔐 (v 0) (v 1) :=
+  (Af.eqF (AfF.rec2 (F := fun 𝔐 _ p x => if P 𝔐 p x then 1 else 0) (fun 𝔐 _ G p x => if T 𝔐 (fun q y => G q y = 1) p x then 1 else 0) (.ite h .one .zero) μ b hμ hb (fun 𝔐 _ => .ite (sig 𝔐) (.const _) (.const _))
+    (fun 𝔐 _ p x => by
+      have e (k x : 𝔐.N) : ((if P 𝔐 k x then (1 : 𝔐.N) else 0) = 1) = P 𝔐 k x := by by_cases c : P 𝔐 k x <;> simp [c, one_ne.symm]
+      simp only [e, ← cl]) fun 𝔐 _ G G' p x l => by simp only [loc 𝔐 (fun k x => G k x = 1) (fun k x => G' k x = 1) p x fun q y a c d => by rw [l q y a c d]]) .one).cast fun 𝔐 _ v _ => by
+    by_cases c : P 𝔐 (v 0) (v 1) <;> simp [c, one_ne.symm]
