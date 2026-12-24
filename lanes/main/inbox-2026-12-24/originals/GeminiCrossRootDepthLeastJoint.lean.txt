@@ -1,0 +1,1198 @@
+import LogicUnity.CrossRepo.RoadCrossRootMainComp
+import LogicUnity.CrossRepo.RoadCrossRootMainCompWide
+
+/-!
+# CROSS-ROOT: `DepthByRows`, `DepthByTape`, `RankTest`, `ComputablePred OrdZ`, and `LeastJoint`
+
+Establishes exact structural and computability links among the open statements of
+`RoadCrossRootMainOpen.lean` (`DepthByRows`, `DepthByTape`, `RankTest`, `SearchEnds`,
+`FourRanked`, `FourExact`, and `LeastJoint`), plus an unconditional `Partrec` least-row
+function on `OrdZ` tapes of length `≤ 4`:
+
+1. `depthByTape_iff_depthByRows : DepthByTape ↔ DepthByRows`
+2. `rankTest_imp_depthByRows : RankTest → DepthByRows` (strictly weakening `Comp.depth_ranked`)
+3. `computablePred_ordZ_iff_ordZDepthByRows : ComputablePred OrdZ ↔ OrdZDepthByRows`
+   and `ordZDepthByTape_iff_ordZDepthByRows : OrdZDepthByTape ↔ OrdZDepthByRows`
+4. `depthByTape_imp_computablePred_ordZ : DepthByTape → ComputablePred OrdZ`
+5. `rankTest_imp_computablePred_ord{Z,K,C,P,W,A}` and `searchEnds_imp_computablePred_ordA`
+6. `computablePred_ordZ_imp_leastJoint : ComputablePred OrdZ → LeastJoint`,
+   giving `depthByTape_imp_leastJoint`, `depthByRows_imp_leastJoint`, `rankTest_imp_leastJoint`,
+   `allRanked_imp_leastJoint`, `normalMeasure_imp_leastJoint`, and `askF_ends_imp_leastJoint`
+7. `least_ordZ_le_of_ranked`, yielding unconditional
+   `least_ordZ_le4 : ∃ f, Partrec f ∧ LeastBy (fun P => OrdZ P ∧ P.length ≤ 4) f`
+   and `least_ordZ_le5_of_four : FourRanked → FourExact → ∃ f, Partrec f ∧ LeastBy (fun P => OrdZ P ∧ P.length ≤ 5) f`.
+-/
+
+namespace LogicUnity.CrossRepo.GeminiCrossRootDepthLeastJoint
+
+open Ordinal LogicUnity.TrackA LogicUnity.TrackA.Raw RawBLPWellFormed RawCallOrder RawLiteralReach
+open RawMacroLeaves (Ranked)
+open LogicUnity.CrossRepo.RoadCrossRoot.Walk
+open LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen
+open LogicUnity.CrossRepo.RoadCrossRoot.Open
+open LogicUnity.CrossRepo.RoadCrossRoot.Comp
+open LogicUnity.CrossRepo.RoadCrossRoot.Main
+
+/-! ## Section 1: Computability helpers for list operations -/
+
+section ListComp
+
+variable {α β γ : Type} [Primcodable α] [Primcodable β] [Primcodable γ]
+
+private theorem computable_bool_and : Computable fun p : Bool × Bool => p.1 && p.2 :=
+  (Computable.cond Computable.fst Computable.snd (Computable.const false)).of_eq fun p => by
+    cases p.1 <;> cases p.2 <;> rfl
+
+private theorem computable_bool_or : Computable fun p : Bool × Bool => p.1 || p.2 :=
+  (Computable.cond Computable.fst (Computable.const true) Computable.snd).of_eq fun p => by
+    cases p.1 <;> cases p.2 <;> rfl
+
+private theorem computable_bool_not : Computable fun b : Bool => !b :=
+  (Computable.cond Computable.id (Computable.const false) (Computable.const true)).of_eq fun b => by
+    cases b <;> rfl
+
+private theorem computable_and_comp {f g : α → Bool} (hf : Computable f) (hg : Computable g) :
+    Computable fun a => f a && g a :=
+  (computable_bool_and.comp (hf.pair hg)).of_eq fun _ => rfl
+
+private theorem computable_or_comp {f g : α → Bool} (hf : Computable f) (hg : Computable g) :
+    Computable fun a => f a || g a :=
+  (computable_bool_or.comp (hf.pair hg)).of_eq fun _ => rfl
+
+private theorem computable_ite {c : α → Bool} {t f : α → β}
+    (hc : Computable c) (ht : Computable t) (hf : Computable f) :
+    Computable fun a => if c a = true then t a else f a :=
+  (Computable.cond hc ht hf).of_eq fun a => by cases c a <;> rfl
+
+private theorem computable_nat_le : Computable fun p : ℕ × ℕ => decide (p.1 ≤ p.2) :=
+  (Primrec.nat_le.choose_spec.to_comp).of_eq fun p => by simp
+
+private theorem computable_nat_lt : Computable fun p : ℕ × ℕ => decide (p.1 < p.2) :=
+  (Primrec.nat_lt.choose_spec.to_comp).of_eq fun p => by simp
+
+private theorem computable_nat_max : Computable fun p : ℕ × ℕ => max p.1 p.2 := by
+  refine (Computable.cond computable_nat_le Computable.snd Computable.fst).of_eq fun p => ?_
+  by_cases h : p.1 ≤ p.2
+  · simp [h]
+  · simp [h, max_eq_left (le_of_not_ge h)]
+
+private theorem list_all_comp {l : α → List β} {p : α → β → Bool}
+    (hl : Computable l) (hp : Computable fun x : α × β => p x.1 x.2) :
+    Computable fun a => (l a).all (p a) := by
+  have hf := foldl_comp (α' := α) (A := β) (S := Bool)
+    (l := l) (b := fun _ => true) (g := fun a acc x => acc && p a x)
+    hl (Computable.const true)
+    (computable_bool_and.comp ((Computable.fst.comp .snd).pair (hp.comp (.pair .fst (.comp .snd .snd)))))
+  refine hf.of_eq fun a => ?_
+  have key : ∀ (xs : List β) (acc : Bool),
+      xs.foldl (fun acc x => acc && p a x) acc = (acc && xs.all (p a)) := by
+    intro xs
+    induction xs with
+    | nil => intro acc; simp
+    | cons x xs ih => intro acc; simp [ih, Bool.and_assoc]
+  simpa using key (l a) true
+
+private theorem list_any_comp {l : α → List β} {p : α → β → Bool}
+    (hl : Computable l) (hp : Computable fun x : α × β => p x.1 x.2) :
+    Computable fun a => (l a).any (p a) := by
+  have hf := foldl_comp (α' := α) (A := β) (S := Bool)
+    (l := l) (b := fun _ => false) (g := fun a acc x => acc || p a x)
+    hl (Computable.const false)
+    (computable_bool_or.comp ((Computable.fst.comp .snd).pair (hp.comp (.pair .fst (.comp .snd .snd)))))
+  refine hf.of_eq fun a => ?_
+  have key : ∀ (xs : List β) (acc : Bool),
+      xs.foldl (fun acc x => acc || p a x) acc = (acc || xs.any (p a)) := by
+    intro xs
+    induction xs with
+    | nil => intro acc; simp
+    | cons x xs ih => intro acc; simp [ih, Bool.or_assoc]
+  simpa using key (l a) false
+
+private theorem list_filter_comp {l : α → List β} {p : α → β → Bool}
+    (hl : Computable l) (hp : Computable fun x : α × β => p x.1 x.2) :
+    Computable fun a => (l a).filter (p a) := by
+  have hf := foldl_comp (α' := α) (A := β) (S := List β)
+    (l := l) (b := fun _ => [])
+    (g := fun a acc x => if p a x then x :: acc else acc)
+    hl (Computable.const [])
+    (computable_ite (hp.comp (.pair .fst (.comp .snd .snd)))
+      (Primrec.list_cons.to_comp.comp (.comp .snd .snd) (.comp .fst .snd))
+      (.comp .fst .snd))
+  refine (Primrec.list_reverse.to_comp.comp hf).of_eq fun a => ?_
+  have key : ∀ (xs acc : List β),
+      xs.foldl (fun acc x => if p a x then x :: acc else acc) acc =
+        (xs.filter (p a)).reverse ++ acc := by
+    intro xs
+    induction xs with
+    | nil => intro acc; simp
+    | cons x xs ih =>
+      intro acc
+      cases hp' : p a x <;> simp [ih, hp']
+  rw [key (l a) [], List.append_nil, List.reverse_reverse]
+
+private theorem list_find_comp {l : α → List β} {p : α → β → Bool}
+    (hl : Computable l) (hp : Computable fun x : α × β => p x.1 x.2) :
+    Computable fun a => (l a).find? (p a) := by
+  have hf := foldl_comp (α' := α) (A := β) (S := Option β)
+    (l := l) (b := fun _ => none)
+    (g := fun a acc x => Option.casesOn acc (if p a x then some x else none) some)
+    hl (Computable.const none)
+    (Computable.option_casesOn (.comp .fst .snd)
+      (computable_ite (hp.comp (.pair .fst (.comp .snd .snd)))
+        (Computable.option_some.comp (.comp .snd .snd))
+        (Computable.const none))
+      (Computable.option_some.comp .snd).to₂)
+  refine hf.of_eq fun a => ?_
+  have key : ∀ (xs : List β) (acc : Option β),
+      xs.foldl (fun acc x => Option.casesOn acc (if p a x then some x else none) some) acc =
+        acc.or (xs.find? (p a)) := by
+    intro xs
+    induction xs with
+    | nil => intro acc; cases acc <;> rfl
+    | cons x xs ih =>
+      intro acc
+      cases acc with
+      | some v => simpa using ih (some v)
+      | none =>
+        simp only [List.foldl_cons, List.find?_cons]
+        cases hp' : p a x
+        · simpa [hp'] using ih none
+        · simpa [hp'] using ih (some x)
+  simpa using key (l a) none
+
+private theorem list_findSome_comp {l : α → List β} {f : α → β → Option γ}
+    (hl : Computable l) (hf : Computable fun x : α × β => f x.1 x.2) :
+    Computable fun a => (l a).findSome? (f a) := by
+  have hfold := foldl_comp (α' := α) (A := β) (S := Option γ)
+    (l := l) (b := fun _ => none)
+    (g := fun a acc x => Option.casesOn acc (f a x) some)
+    hl (Computable.const none)
+    (Computable.option_casesOn (.comp .fst .snd)
+      (hf.comp (.pair .fst (.comp .snd .snd)))
+      (Computable.option_some.comp .snd).to₂)
+  refine hfold.of_eq fun a => ?_
+  have key : ∀ (xs : List β) (acc : Option γ),
+      xs.foldl (fun acc x => Option.casesOn acc (f a x) some) acc =
+        acc.or (xs.findSome? (f a)) := by
+    intro xs
+    induction xs with
+    | nil => intro acc; cases acc <;> rfl
+    | cons x xs ih =>
+      intro acc
+      cases acc with
+      | some v => simpa using ih (some v)
+      | none =>
+        simp only [List.foldl_cons, List.findSome?_cons]
+        cases hfx : f a x with
+        | none => simpa [hfx] using ih none
+        | some v => simpa [hfx] using ih (some v)
+  simpa using key (l a) none
+
+private theorem foldl_max_le_self (xs : List ℕ) (a : ℕ) :
+    a ≤ xs.foldl max a := by
+  induction xs generalizing a with
+  | nil => exact le_rfl
+  | cons x xs ih => exact (le_max_left a x).trans (ih (max a x))
+
+private theorem mem_le_foldl_max {xs : List ℕ} {x a : ℕ} (hx : x ∈ xs) :
+    x ≤ xs.foldl max a := by
+  induction xs generalizing a with
+  | nil => cases hx
+  | cons y ys ih =>
+    rcases List.mem_cons.mp hx with rfl | hx
+    · exact (le_max_right a x).trans (foldl_max_le_self ys (max a x))
+    · exact ih hx
+
+private theorem computable_option_isSome : Computable (fun o : Option α => o.isSome) :=
+  (Computable.option_casesOn Computable.id (Computable.const false) (Computable.const true).to₂).of_eq fun o => by
+    cases o <;> rfl
+
+end ListComp
+
+/-! ## Section 2: `DepthByRows ↔ DepthByTape` and `RankTest → DepthByRows` -/
+
+/-- Any computable per-tape depth bound for `askF` on valid ranked tapes induces a computable
+per-row-count depth bound, by taking the maximum over the finite list `Count.tapes (n - 2)`. -/
+theorem depthByTape_imp_depthByRows (h : DepthByTape) : DepthByRows := by
+  obtain ⟨b, hb, hspec⟩ := h
+  let b' : ℕ → ℕ := fun n => ((Count.tapes (n - 2)).map b).foldl max 0
+  have htapes : Computable fun n : ℕ => Count.tapes (n - 2) :=
+    c_Calc_Gen_Count_tapes.comp (Primrec.nat_sub.to_comp.comp Computable.id (Computable.const 2))
+  have hmap : Computable fun n : ℕ => (Count.tapes (n - 2)).map b :=
+    map_comp htapes (hb.comp .snd)
+  have hb' : Computable b' :=
+    foldl_comp hmap (Computable.const 0)
+      (computable_nat_max.comp (.pair (.comp .fst .snd) (.comp .snd .snd)))
+  refine ⟨b', hb', fun P v r k hk => ?_⟩
+  have hlen : 2 ≤ P.length := v.starts.length_le
+  have hmem : P ∈ Count.tapes (P.length - 2) :=
+    (Count.tapes_iff (P.length - 2) P).mpr ⟨v, by omega⟩
+  have hle : b P ≤ b' P.length :=
+    mem_le_foldl_max (List.mem_map.mpr ⟨P, hmem, rfl⟩)
+  exact hspec P v r k (hle.trans hk)
+
+/-- **`DepthByTape` and `DepthByRows` are equivalent.** -/
+theorem depthByTape_iff_depthByRows : DepthByTape ↔ DepthByRows :=
+  ⟨depthByTape_imp_depthByRows, DepthByRows.tape⟩
+
+/-- Any computable test for `Ranked` on valid tapes yields `DepthByRows`, strictly weakening
+`Comp.depth_ranked : AllRanked → DepthByRows ∧ DepthByTape`. -/
+theorem rankTest_imp_depthByRows (h : RankTest) : DepthByRows := by
+  obtain ⟨f, hf, hspec⟩ := h
+  let rankedTapes : ℕ → List Pat := fun n => (Count.tapes (n - 2)).filter f
+  have htapes : Computable fun n : ℕ => Count.tapes (n - 2) :=
+    c_Calc_Gen_Count_tapes.comp (Primrec.nat_sub.to_comp.comp Computable.id (Computable.const 2))
+  have hfilt : Computable rankedTapes :=
+    list_filter_comp htapes (hf.comp .snd)
+  have ends : ∀ n, ∃ k, ((rankedTapes n).all fun P => (askF k P).isSome) = true := fun n => by
+    have go : ∀ l : List Pat, (∀ P ∈ l, Valid P ∧ Ranked P) →
+        ∃ N, ∀ k, N ≤ k → ∀ P ∈ l, (askF k P).isSome = true := fun l => by
+      induction l with
+      | nil => exact fun _ => ⟨0, fun _ _ _ m => absurd m List.not_mem_nil⟩
+      | cons P l ih =>
+        intro hvr
+        have hP := hvr P List.mem_cons_self
+        obtain ⟨a, ha⟩ := ordZ_search_ends hP.1 hP.2
+        obtain ⟨b, hb⟩ := ih fun Q m => hvr Q (List.mem_cons_of_mem _ m)
+        refine ⟨max a b, fun k hk Q m => ?_⟩
+        rcases List.mem_cons.mp m with rfl | m
+        · exact ha k (le_trans (le_max_left _ _) hk)
+        · exact hb k (le_trans (le_max_right _ _) hk) Q m
+    obtain ⟨N, hN⟩ := go (rankedTapes n) fun P hm => by
+      have hm' := List.mem_filter.mp hm
+      have hv : Valid P := ((Count.tapes_iff (n - 2) P).mp hm'.1).1
+      exact ⟨hv, (hspec P hv).mp hm'.2⟩
+    exact ⟨N, List.all_eq_true.mpr (hN N le_rfl)⟩
+  have hcheck : Computable fun x : ℕ × ℕ => (rankedTapes x.1).all fun P => (askF x.2 P).isSome :=
+    list_all_comp (hfilt.comp .fst)
+      (computable_option_isSome.comp (rank_term.comp (.comp .snd .fst) .snd))
+  have hp : Computable fun x : ℕ × ℕ =>
+      if ((rankedTapes x.1).all fun P => (askF x.2 P).isSome) = true then some x.2 else none :=
+    computable_ite hcheck (Computable.option_some.comp .snd) (Computable.const none)
+  have hg : Computable fun n => some (Nat.find (ends n)) := by
+    refine search_comp (p := fun n k => if ((rankedTapes n).all fun P => (askF k P).isSome) = true then some k else none)
+      hp (Computable.const true)
+      (fun n _ => ⟨Nat.find (ends n), if_pos (Nat.find_spec (ends n)), rfl, fun m lm => by
+        rw [if_neg (Nat.find_min (ends n) lm)]; rfl⟩)
+      (fun _ e => Bool.noConfusion e)
+  refine ⟨fun n => Nat.find (ends n), Computable.option_some_iff.mp hg, fun P v r k hk => ?_⟩
+  have hlen : 2 ≤ P.length := v.starts.length_le
+  have hmem : P ∈ rankedTapes P.length :=
+    List.mem_filter.mpr ⟨(Count.tapes_iff (P.length - 2) P).mpr ⟨v, by omega⟩, (hspec P v).mpr r⟩
+  have ha := List.all_eq_true.mp (Nat.find_spec (ends P.length)) P hmem
+  obtain ⟨res, hres⟩ := Option.isSome_iff_exists.mp ha
+  rw [askF_mono hk P res hres]; rfl
+
+theorem rankTest_imp_depthByTape (h : RankTest) : DepthByTape :=
+  (rankTest_imp_depthByRows h).tape
+
+/-! ## Section 3: Exact characterization of `ComputablePred OrdZ` -/
+
+/-- A computable function of the number of rows bounds the `askF` depth needed on `OrdZ`. -/
+def OrdZDepthByRows : Prop :=
+  ∃ b : ℕ → ℕ, Computable b ∧ ∀ P, OrdZ P → ∀ k, b P.length ≤ k → (askF k P).isSome = true
+
+/-- A computable function of the tape bounds the `askF` depth needed on `OrdZ`. -/
+def OrdZDepthByTape : Prop :=
+  ∃ b : Pat → ℕ, Computable b ∧ ∀ P, OrdZ P → ∀ k, b P ≤ k → (askF k P).isSome = true
+
+theorem ordZDepthByRows_imp_ordZDepthByTape (h : OrdZDepthByRows) : OrdZDepthByTape := by
+  obtain ⟨b, hb, hspec⟩ := h
+  exact ⟨fun P => b P.length, hb.comp Primrec.list_length.to_comp, hspec⟩
+
+theorem ordZDepthByTape_imp_ordZDepthByRows (h : OrdZDepthByTape) : OrdZDepthByRows := by
+  obtain ⟨b, hb, hspec⟩ := h
+  let b' : ℕ → ℕ := fun n => ((Count.tapes (n - 2)).map b).foldl max 0
+  have htapes : Computable fun n : ℕ => Count.tapes (n - 2) :=
+    c_Calc_Gen_Count_tapes.comp (Primrec.nat_sub.to_comp.comp Computable.id (Computable.const 2))
+  have hb' : Computable b' :=
+    foldl_comp (map_comp htapes (hb.comp .snd)) (Computable.const 0)
+      (computable_nat_max.comp (.pair (.comp .fst .snd) (.comp .snd .snd)))
+  refine ⟨b', hb', fun P hz k hk => ?_⟩
+  have hlen : 2 ≤ P.length := hz.valid.starts.length_le
+  have hmem : P ∈ Count.tapes (P.length - 2) :=
+    (Count.tapes_iff (P.length - 2) P).mpr ⟨hz.valid, by omega⟩
+  have hle : b P ≤ b' P.length :=
+    mem_le_foldl_max (List.mem_map.mpr ⟨P, hmem, rfl⟩)
+  exact hspec P hz k (hle.trans hk)
+
+theorem ordZDepthByTape_iff_ordZDepthByRows : OrdZDepthByTape ↔ OrdZDepthByRows :=
+  ⟨ordZDepthByTape_imp_ordZDepthByRows, ordZDepthByRows_imp_ordZDepthByTape⟩
+
+private theorem ordZ_ranked {P : Pat} (h : OrdZ P) : Ranked P :=
+  ranked_ordA P (Wide.OrdC.toA h.toK.toC) h.valid
+
+private theorem askF_eq_some_some_iff_of_isSome {P : Pat} {k : ℕ}
+    (h : (askF k P).isSome = true) :
+    ((askF k P).bind fun r => some r.isSome) = some true ↔ OrdZ P := by
+  obtain ⟨r, hr⟩ := Option.isSome_iff_exists.mp h
+  rw [hr]
+  cases r with
+  | none =>
+    simp only [Option.bind_some, Option.isSome_none, Option.some.injEq, Bool.false_eq_true, false_iff]
+    exact ordZ_search_no hr
+  | some t =>
+    simp only [Option.bind_some, Option.isSome_some, true_iff]
+    exact (ordZ_search_yes hr).1
+
+/-- **`ComputablePred OrdZ` is equivalent to having a computable row-count depth bound on `OrdZ`.** -/
+theorem computablePred_ordZ_iff_ordZDepthByRows : ComputablePred OrdZ ↔ OrdZDepthByRows := by
+  constructor
+  · intro ⟨dec, hcomp⟩
+    let g : Pat → Bool := fun P => decide (OrdZ P)
+    have hg : Computable g := hcomp
+    let zTapes : ℕ → List Pat := fun n => (Count.tapes (n - 2)).filter g
+    have htapes : Computable fun n : ℕ => Count.tapes (n - 2) :=
+      c_Calc_Gen_Count_tapes.comp (Primrec.nat_sub.to_comp.comp Computable.id (Computable.const 2))
+    have hfilt : Computable zTapes := list_filter_comp htapes (hg.comp .snd)
+    have ends : ∀ n, ∃ k, ((zTapes n).all fun P => (askF k P).isSome) = true := fun n => by
+      have go : ∀ l : List Pat, (∀ P ∈ l, OrdZ P) →
+          ∃ N, ∀ k, N ≤ k → ∀ P ∈ l, (askF k P).isSome = true := fun l => by
+        induction l with
+        | nil => exact fun _ => ⟨0, fun _ _ _ m => absurd m List.not_mem_nil⟩
+        | cons P l ih =>
+          intro hZ
+          have hP := hZ P List.mem_cons_self
+          obtain ⟨a, ha⟩ := ordZ_search_ends hP.valid (ordZ_ranked hP)
+          obtain ⟨b, hb⟩ := ih fun Q m => hZ Q (List.mem_cons_of_mem _ m)
+          refine ⟨max a b, fun k hk Q m => ?_⟩
+          rcases List.mem_cons.mp m with rfl | m
+          · exact ha k (le_trans (le_max_left _ _) hk)
+          · exact hb k (le_trans (le_max_right _ _) hk) Q m
+      obtain ⟨N, hN⟩ := go (zTapes n) fun P hm => of_decide_eq_true (List.mem_filter.mp hm).2
+      exact ⟨N, List.all_eq_true.mpr (hN N le_rfl)⟩
+    have hcheck : Computable fun x : ℕ × ℕ => (zTapes x.1).all fun P => (askF x.2 P).isSome :=
+      list_all_comp (hfilt.comp .fst)
+        (computable_option_isSome.comp (rank_term.comp (.comp .snd .fst) .snd))
+    have hp : Computable fun x : ℕ × ℕ =>
+        if ((zTapes x.1).all fun P => (askF x.2 P).isSome) = true then some x.2 else none :=
+      computable_ite hcheck (Computable.option_some.comp .snd) (Computable.const none)
+    have hb : Computable fun n => some (Nat.find (ends n)) := by
+      refine search_comp (p := fun n k => if ((zTapes n).all fun P => (askF k P).isSome) = true then some k else none)
+        hp (Computable.const true)
+        (fun n _ => ⟨Nat.find (ends n), if_pos (Nat.find_spec (ends n)), rfl, fun m lm => by
+          rw [if_neg (Nat.find_min (ends n) lm)]; rfl⟩)
+        (fun _ e => Bool.noConfusion e)
+    refine ⟨fun n => Nat.find (ends n), Computable.option_some_iff.mp hb, fun P hz k hk => ?_⟩
+    have hlen : 2 ≤ P.length := hz.valid.starts.length_le
+    have hmem : P ∈ zTapes P.length :=
+      List.mem_filter.mpr ⟨(Count.tapes_iff (P.length - 2) P).mpr ⟨hz.valid, by omega⟩, decide_eq_true hz⟩
+    have ha := List.all_eq_true.mp (Nat.find_spec (ends P.length)) P hmem
+    obtain ⟨res, hres⟩ := Option.isSome_iff_exists.mp ha
+    rw [askF_mono hk P res hres]; rfl
+  · rintro ⟨b, hb, hspec⟩
+    let f : Pat → Bool := fun P =>
+      Option.casesOn (askF (b P.length) P) false fun r => r.isSome
+    have hf : Computable f :=
+      Computable.option_casesOn
+        (rank_term.comp (hb.comp Primrec.list_length.to_comp) Computable.id)
+        (Computable.const false)
+        (computable_option_isSome.comp .snd).to₂
+    refine pred_of hf fun P => ?_
+    dsimp only [f]
+    cases he : askF (b P.length) P with
+    | none =>
+      simp only [Bool.false_eq_true, false_iff]
+      intro hz
+      have h := hspec P hz (b P.length) le_rfl
+      rw [he] at h
+      cases h
+    | some r =>
+      cases r with
+      | none =>
+        simp only [Option.isSome_none, Bool.false_eq_true, false_iff]
+        exact ordZ_search_no he
+      | some t =>
+        simp only [Option.isSome_some, true_iff]
+        exact (ordZ_search_yes he).1
+
+theorem computablePred_ordZ_iff_ordZDepthByTape : ComputablePred OrdZ ↔ OrdZDepthByTape :=
+  computablePred_ordZ_iff_ordZDepthByRows.trans ordZDepthByTape_iff_ordZDepthByRows.symm
+
+theorem depthByTape_imp_computablePred_ordZ (h : DepthByTape) : ComputablePred OrdZ := by
+  rw [computablePred_ordZ_iff_ordZDepthByTape]
+  obtain ⟨b, hb, hspec⟩ := h
+  exact ⟨b, hb, fun P hz => hspec P hz.valid (ordZ_ranked hz)⟩
+
+theorem depthByRows_imp_computablePred_ordZ (h : DepthByRows) : ComputablePred OrdZ :=
+  depthByTape_imp_computablePred_ordZ h.tape
+
+theorem rankTest_imp_computablePred_ordZ (h : RankTest) : ComputablePred OrdZ :=
+  depthByRows_imp_computablePred_ordZ (rankTest_imp_depthByRows h)
+
+/-! ## Section 4: `RankTest` and `SearchEnds` for `OrdK`, `OrdC`, `OrdP`, `OrdW`, `OrdA` -/
+
+/-- Given `RankTest`, any class `K ⊆ Valid ∩ Ranked` recognized by `askB lf` with computable `lf`
+is decidable by a total computable predicate (`ComputablePred K`). -/
+theorem class_computable_of_rankTest {K : Pat → Prop} {lf : Pat → Bool}
+    (hlf : Computable lf) (hcls : ∀ P, Cls lf P ↔ K P)
+    (hvr : ∀ P, K P → Valid P ∧ Ranked P) (hrt : RankTest) : ComputablePred K := by
+  obtain ⟨rtest, hrcomp, hrspec⟩ := hrt
+  let check : Pat → Bool := fun P => OmegaLinedSeeds.patternSyntax P && rtest P
+  have hcheck : Computable check :=
+    computable_bool_and.comp (syntax_computable.pair hrcomp)
+  have hhalt : ∀ P, check P = true → ∃ k, (askB lf k P).isSome = true := fun P hc => by
+    simp only [check, Bool.and_eq_true] at hc
+    have hv : Valid P := valid_iff_syntax.mpr hc.1
+    have hr : Ranked P := (hrspec P hv).mp hc.2
+    exact (askB_halts (lf := lf) hv hr).up.imp fun k hk => hk k le_rfl
+  let g : Pat → Option Bool := fun P =>
+    if hc : check P = true then askB lf (Nat.find (hhalt P hc)) P else none
+  have hg : Computable g := by
+    refine search_comp (p := fun P k => askB lf k P)
+      ((ask_computable hlf).comp .snd .fst)
+      hcheck
+      (fun P hc => ?_)
+      (fun P hc => by simp [g, hc])
+    refine ⟨Nat.find (hhalt P hc), ?_, ?_, fun m hm => ?_⟩
+    · simp [g, hc]
+    · simp only [g, dif_pos hc]
+      exact Nat.find_spec (hhalt P hc)
+    · exact Bool.eq_false_iff.mpr (Nat.find_min (hhalt P hc) hm)
+  let out : Pat → Bool := fun P => (g P).getD false
+  have hout : Computable out :=
+    (Computable.option_casesOn hg (Computable.const false) Computable.snd.to₂).of_eq fun P => by
+      dsimp only [out]; cases g P <;> rfl
+  refine pred_of hout fun P => ?_
+  dsimp only [out, g]
+  by_cases hc : check P = true
+  · simp only [dif_pos hc]
+    obtain ⟨b, hb⟩ := Option.isSome_iff_exists.mp (Nat.find_spec (hhalt P hc))
+    rw [hb, Option.getD_some, ← hcls P]
+    cases b with
+    | true => exact ⟨fun _ => askB_in _ hb, fun _ => rfl⟩
+    | false => exact ⟨fun h => Bool.noConfusion h, fun c => absurd hb (askB_cls c _)⟩
+  · simp only [dif_neg hc, Option.getD_none, Bool.false_eq_true, false_iff]
+    intro hK
+    have ⟨hv, hr⟩ := hvr P hK
+    apply hc
+    simp only [check, Bool.and_eq_true]
+    exact ⟨valid_iff_syntax.mp hv, (hrspec P hv).mpr hr⟩
+
+theorem rankTest_imp_computablePred_ordA (h : RankTest) : ComputablePred Wide.OrdA :=
+  class_computable_of_rankTest leafA_computable (fun _ => Wide.clsA_iff)
+    (fun P hA => ⟨(Wide.clsA_iff.mpr hA).valid, ranked_ordA P hA (Wide.clsA_iff.mpr hA).valid⟩) h
+
+theorem rankTest_imp_computablePred_ordW (h : RankTest) : ComputablePred Wide.OrdW :=
+  class_computable_of_rankTest leafW_computable (fun _ => Wide.clsW_iff)
+    (fun P hW => ⟨(Wide.clsW_iff.mpr hW).valid, ranked_ordA P hW.toA (Wide.clsW_iff.mpr hW).valid⟩) h
+
+theorem rankTest_imp_computablePred_ordP (h : RankTest) : ComputablePred OrdP :=
+  class_computable_of_rankTest leafP_computable (fun _ => clsP_iff)
+    (fun P hP => ⟨(clsP_iff.mpr hP).valid, ranked_ordA P (Wide.ordP_ordW hP).toA (clsP_iff.mpr hP).valid⟩) h
+
+theorem rankTest_imp_computablePred_ordC (h : RankTest) : ComputablePred OrdC :=
+  class_computable_of_rankTest c_Calc_Gen_leafC (fun _ => clsC_iff)
+    (fun P hC => ⟨(clsC_iff.mpr hC).valid, ranked_ordA P (Wide.OrdC.toA hC) (clsC_iff.mpr hC).valid⟩) h
+
+theorem rankTest_imp_computablePred_ordK (h : RankTest) : ComputablePred OrdK :=
+  class_computable_of_rankTest c_Calc_Gen_leafK (fun _ => cls_iff)
+    (fun P hK => ⟨(cls_iff.mpr hK).valid, ranked_ordA P (Wide.OrdC.toA hK.toC) (cls_iff.mpr hK).valid⟩) h
+
+/-- `SearchEnds` directly gives a total computable test for `Wide.OrdA`. -/
+theorem searchEnds_imp_computablePred_ordA (h : SearchEnds) : ComputablePred Wide.OrdA := by
+  have hhalt : ∀ P, OmegaLinedSeeds.patternSyntax P = true → ∃ k, (askB Wide.leafA k P).isSome = true := fun P hs => by
+    obtain ⟨N, hN⟩ := h P (valid_iff_syntax.mpr hs)
+    exact ⟨N, hN N le_rfl⟩
+  let g : Pat → Option Bool := fun P =>
+    if hs : OmegaLinedSeeds.patternSyntax P = true then
+      askB Wide.leafA (Nat.find (hhalt P hs)) P
+    else none
+  have hg : Computable g := by
+    refine search_comp (p := fun P k => askB Wide.leafA k P)
+      ((ask_computable leafA_computable).comp .snd .fst)
+      syntax_computable
+      (fun P hs => ?_)
+      (fun P hs => by simp [g, hs])
+    refine ⟨Nat.find (hhalt P hs), ?_, ?_, fun m hm => ?_⟩
+    · simp [g, hs]
+    · simp only [g, dif_pos hs]
+      exact Nat.find_spec (hhalt P hs)
+    · exact Bool.eq_false_iff.mpr (Nat.find_min (hhalt P hs) hm)
+  let out : Pat → Bool := fun P => (g P).getD false
+  have hout : Computable out :=
+    (Computable.option_casesOn hg (Computable.const false) Computable.snd.to₂).of_eq fun P => by
+      dsimp only [out]; cases g P <;> rfl
+  refine pred_of hout fun P => ?_
+  dsimp only [out, g]
+  by_cases hs : OmegaLinedSeeds.patternSyntax P = true
+  · simp only [dif_pos hs]
+    obtain ⟨b, hb⟩ := Option.isSome_iff_exists.mp (Nat.find_spec (hhalt P hs))
+    rw [hb, Option.getD_some]
+    exact search_right hb
+  · simp only [dif_neg hs, Option.getD_none, Bool.false_eq_true, false_iff]
+    intro hA
+    exact hs (valid_iff_syntax.mp (Wide.clsA_iff.mpr hA).valid)
+
+/-! ## Section 5: `ComputablePred OrdZ → LeastJoint` and corollaries -/
+
+/-- Monotone budget wrapper around an arbitrary 3-argument function. -/
+private def findSomeUp {P O : Type} (f : ℕ → P → P → Option O) (k : ℕ) (a b : P) : Option O :=
+  (List.range (k + 1)).findSome? fun j => f j a b
+
+set_option maxHeartbeats 800000 in
+private theorem findSomeUp_comp {P O : Type} [Primcodable P] [Primcodable O]
+    {f : ℕ → P → P → Option O}
+    (hf0 : Computable fun p : ℕ × P × P => f p.1 p.2.1 p.2.2) :
+    Computable fun p : ℕ × P × P => findSomeUp f p.1 p.2.1 p.2.2 := by
+  have hr : Computable fun p : ℕ × P × P => List.range (p.1 + 1) :=
+    Primrec.list_range.to_comp.comp (Primrec.succ.to_comp.comp Computable.fst)
+  have h1 : Computable fun x : (ℕ × P × P) × ℕ => x.2 := Computable.snd
+  have hfst : Computable fun x : (ℕ × P × P) × ℕ => x.1 := Computable.fst
+  have h2 : Computable fun x : (ℕ × P × P) × ℕ => x.1.2 := Computable.snd.comp hfst
+  have hf : Computable fun x : (ℕ × P × P) × ℕ => f x.2 x.1.2.1 x.1.2.2 :=
+    hf0.comp (h1.pair h2)
+  exact list_findSome_comp (l := fun p : ℕ × P × P => List.range (p.1 + 1))
+    (f := fun p j => f j p.2.1 p.2.2) hr hf
+
+/-- Monotone budget wrapper around `Wide.cmpJ tabS`. -/
+private def cmpJUp (k : ℕ) (P Q : Pat) : Option Ordering :=
+  findSomeUp (Wide.cmpJ tabS) k P Q
+
+private theorem cmpJUp_comp : Computable fun p : ℕ × Pat × Pat => cmpJUp p.1 p.2.1 p.2.2 :=
+  findSomeUp_comp (cmpJ_computable tab_computable)
+
+private theorem cmpJUp_spec {k : ℕ} {P Q : Pat} {o : Ordering} {x y : Ordinal.{0}}
+    (h : cmpJUp k P Q = some o) (hx : HasRankRaw P x) (hy : HasRankRaw Q y) :
+    o.Compares x y := by
+  obtain ⟨j, _, hj⟩ := List.exists_of_findSome?_eq_some h
+  exact Wide.cmpJ_spec tabS_ok hj hx hy
+
+private theorem cmpJUp_isSome_of_le {k₁ k₂ : ℕ} {P Q : Pat} (hle : k₁ ≤ k₂)
+    (h : (cmpJUp k₁ P Q).isSome = true) : (cmpJUp k₂ P Q).isSome = true := by
+  obtain ⟨o, ho⟩ := Option.isSome_iff_exists.mp h
+  obtain ⟨j, hjmem, hj⟩ := List.exists_of_findSome?_eq_some ho
+  rw [List.mem_range] at hjmem
+  rw [Option.isSome_iff_ne_none]
+  intro hnone
+  have := List.findSome?_eq_none_iff.mp hnone j (List.mem_range.mpr (by omega))
+  rw [hj] at this
+  cases this
+
+private theorem cmpJUp_halts_ordZ {P Q : Pat} (hP : OrdZ P) (hQ : OrdZ Q) :
+    ∃ k, (cmpJUp k P Q).isSome = true := by
+  have hcomp : Comparable P Q := compare_pairs (.inr (.inr (.inl ⟨hP.toK, hQ.toK⟩)))
+  obtain ⟨k, hk⟩ := cmpJ_where.mpr hcomp
+  obtain ⟨o, ho⟩ := Option.isSome_iff_exists.mp hk
+  refine ⟨k, ?_⟩
+  rw [Option.isSome_iff_ne_none]
+  intro hnone
+  have := List.findSome?_eq_none_iff.mp hnone k (List.mem_range.mpr (Nat.lt_succ_self k))
+  rw [ho] at this
+  cases this
+
+private def isEqOrd : Option Ordering → Bool
+  | some .eq => true
+  | _ => false
+
+private theorem isEqOrd_eq_true_iff (o : Option Ordering) :
+    isEqOrd o = true ↔ o = some Ordering.eq := by
+  cases o with
+  | none => simp [isEqOrd]
+  | some x => cases x <;> simp [isEqOrd]
+
+private theorem computable_isEqOrd : Computable isEqOrd := by
+  have heqOrd : Computable fun o : Ordering => match o with | .eq => true | _ => false := by
+    have h1 : Computable fun p : Ordering × Ordering =>
+        @decide (p.1 = p.2) (Classical.choose Primrec.eq p) :=
+      Primrec.eq.choose_spec.to_comp
+    refine (h1.comp (Computable.id.pair (Computable.const Ordering.eq))).of_eq fun o => ?_
+    cases o <;> simp
+  exact (Computable.option_casesOn Computable.id (Computable.const false)
+    (heqOrd.comp Computable.snd).to₂).of_eq fun o => by
+    cases o with
+    | none => rfl
+    | some x => cases x <;> rfl
+
+private theorem proj_cmp_arg {P : Type} [Primcodable P] :
+    Computable fun y : ((ℕ × P) × ℕ) × P => (y.1.1.1, y.1.1.2, y.2) := by
+  have hy1 : Computable fun y : ((ℕ × P) × ℕ) × P => y.1 := Computable.fst
+  have hy11 : Computable fun y : ((ℕ × P) × ℕ) × P => y.1.1 := Computable.fst.comp hy1
+  have hk : Computable fun y : ((ℕ × P) × ℕ) × P => y.1.1.1 := Computable.fst.comp hy11
+  have hp : Computable fun y : ((ℕ × P) × ℕ) × P => y.1.1.2 := Computable.snd.comp hy11
+  have hq : Computable fun y : ((ℕ × P) × ℕ) × P => y.2 := Computable.snd
+  exact hk.pair (hp.pair hq)
+
+private theorem proj_ask_arg {P : Type} [Primcodable P] :
+    Computable fun y : ((ℕ × P) × ℕ) × P => (y.1.1.1, y.2) := by
+  have hy1 : Computable fun y : ((ℕ × P) × ℕ) × P => y.1 := Computable.fst
+  have hy11 : Computable fun y : ((ℕ × P) × ℕ) × P => y.1.1 := Computable.fst.comp hy1
+  have hk : Computable fun y : ((ℕ × P) × ℕ) × P => y.1.1.1 := Computable.fst.comp hy11
+  have hq : Computable fun y : ((ℕ × P) × ℕ) × P => y.2 := Computable.snd
+  exact hk.pair hq
+
+set_option maxHeartbeats 2000000 in
+private theorem leastJoint_ready_comp {P : Type} [Primcodable P]
+    {len : P → ℕ} {cands : ℕ → List P} {cmp : ℕ → P → P → Option Ordering}
+    (hlen : Computable len)
+    (hcands : Computable cands)
+    (hcmp : Computable fun p : ℕ × P × P => cmp p.1 p.2.1 p.2.2) :
+    Computable fun x : ℕ × P =>
+      (List.range (len x.2 + 1)).all fun m =>
+        decide (m < 2) || (cands m).all fun Q => (cmp x.1 x.2 Q).isSome := by
+  have hrange : Computable fun x : ℕ × P => List.range (len x.2 + 1) :=
+    Primrec.list_range.to_comp.comp (Primrec.succ.to_comp.comp (hlen.comp Computable.snd))
+  have hlt2 : Computable fun n : ℕ => decide (n < 2) :=
+    computable_nat_lt.comp (Computable.id.pair (Computable.const 2))
+  have hcmpY : Computable fun y : ((ℕ × P) × ℕ) × P => cmp y.1.1.1 y.1.1.2 y.2 :=
+    hcmp.comp proj_cmp_arg
+  have hready_inner : Computable fun x : (ℕ × P) × ℕ =>
+      decide (x.2 < 2) || (cands x.2).all fun Q => (cmp x.1.1 x.1.2 Q).isSome :=
+    computable_or_comp (hlt2.comp Computable.snd)
+      (list_all_comp (hcands.comp Computable.snd) (computable_option_isSome.comp hcmpY))
+  exact list_all_comp hrange hready_inner
+
+set_option maxHeartbeats 2000000 in
+private theorem leastJoint_find_comp {P : Type} [Primcodable P]
+    {len : P → ℕ} {cands : ℕ → List P} {cmp : ℕ → P → P → Option Ordering}
+    (hlen : Computable len)
+    (hcands : Computable cands)
+    (hcmp : Computable fun p : ℕ × P × P => cmp p.1 p.2.1 p.2.2) :
+    Computable fun x : ℕ × P =>
+      (List.range (len x.2 + 1)).find? fun m =>
+        decide (2 ≤ m) && (cands m).any fun Q => isEqOrd (cmp x.1 x.2 Q) := by
+  have hrange : Computable fun x : ℕ × P => List.range (len x.2 + 1) :=
+    Primrec.list_range.to_comp.comp (Primrec.succ.to_comp.comp (hlen.comp Computable.snd))
+  have hle2 : Computable fun n : ℕ => decide (2 ≤ n) :=
+    computable_nat_le.comp ((Computable.const 2).pair Computable.id)
+  have hcmpY : Computable fun y : ((ℕ × P) × ℕ) × P => cmp y.1.1.1 y.1.1.2 y.2 :=
+    hcmp.comp proj_cmp_arg
+  have hfind_inner : Computable fun x : (ℕ × P) × ℕ =>
+      decide (2 ≤ x.2) && (cands x.2).any fun Q => isEqOrd (cmp x.1.1 x.1.2 Q) :=
+    computable_and_comp (hle2.comp Computable.snd)
+      (list_any_comp (hcands.comp Computable.snd) (computable_isEqOrd.comp hcmpY))
+  exact list_find_comp hrange hfind_inner
+
+private theorem leastJoint_prog_comp {P : Type} [Primcodable P]
+    {len : P → ℕ} {cands : ℕ → List P} {cmp : ℕ → P → P → Option Ordering}
+    (hlen : Computable len)
+    (hcands : Computable cands)
+    (hcmp : Computable fun p : ℕ × P × P => cmp p.1 p.2.1 p.2.2) :
+    Computable₂ fun (k : ℕ) (p : P) =>
+      if ((List.range (len p + 1)).all fun m =>
+          decide (m < 2) || (cands m).all fun Q => (cmp k p Q).isSome) = true then
+        (List.range (len p + 1)).find? fun m =>
+          decide (2 ≤ m) && (cands m).any fun Q => isEqOrd (cmp k p Q)
+      else none :=
+  (computable_ite (leastJoint_ready_comp hlen hcands hcmp)
+    (leastJoint_find_comp hlen hcands hcmp) (Computable.const none)).of_eq fun ⟨_, _⟩ => rfl
+
+/-- **`ComputablePred OrdZ` implies `LeastJoint`.** -/
+theorem computablePred_ordZ_imp_leastJoint (hZ : ComputablePred OrdZ) : LeastJoint := by
+  obtain ⟨dec, hg⟩ := hZ
+  let g : Pat → Bool := fun P => decide (OrdZ P)
+  let cands : ℕ → List Pat := fun m => (Count.tapes (m - 2)).filter g
+  have hcands : Computable cands :=
+    list_filter_comp
+      (c_Calc_Gen_Count_tapes.comp (Primrec.nat_sub.to_comp.comp Computable.id (Computable.const 2)))
+      (hg.comp .snd)
+  let ready : ℕ → Pat → Bool := fun k P =>
+    (List.range (P.length + 1)).all fun m =>
+      decide (m < 2) || (cands m).all fun Q => (cmpJUp k P Q).isSome
+  let prog : ℕ → Pat → Option ℕ := fun k P =>
+    if ready k P then
+      (List.range (P.length + 1)).find? fun m =>
+        decide (2 ≤ m) && (cands m).any fun Q => isEqOrd (cmpJUp k P Q)
+    else none
+  have hprog : Computable₂ prog :=
+    leastJoint_prog_comp Primrec.list_length.to_comp hcands cmpJUp_comp
+  refine ⟨run prog, run_partrec hprog, fun P x hP hx => ?_⟩
+  have hhalts : ∃ k, (prog k P).isSome = true := by
+    have hlist : ∀ l : List Pat, (∀ Q ∈ l, OrdZ Q) →
+        ∃ K, ∀ Q ∈ l, (cmpJUp K P Q).isSome = true := fun l => by
+      induction l with
+      | nil => exact fun _ => ⟨0, fun _ hm => absurd hm List.not_mem_nil⟩
+      | cons Q l ih =>
+        intro hQ
+        obtain ⟨k1, hk1⟩ := cmpJUp_halts_ordZ hP (hQ Q List.mem_cons_self)
+        obtain ⟨k2, hk2⟩ := ih fun R hm => hQ R (List.mem_cons_of_mem _ hm)
+        refine ⟨max k1 k2, fun R hm => ?_⟩
+        rcases List.mem_cons.mp hm with rfl | hm
+        · exact cmpJUp_isSome_of_le (le_max_left _ _) hk1
+        · exact cmpJUp_isSome_of_le (le_max_right _ _) (hk2 R hm)
+    let allCands : List Pat := (List.range (P.length + 1)).flatMap cands
+    obtain ⟨K, hK⟩ := hlist allCands fun Q hm => by
+      obtain ⟨m, _, hQm⟩ := List.mem_flatMap.mp hm
+      exact of_decide_eq_true (List.mem_filter.mp hQm).2
+    have hKready : ready K P = true := by
+      refine List.all_eq_true.mpr fun m hm => ?_
+      rw [Bool.or_eq_true]
+      right
+      refine List.all_eq_true.mpr fun Q hQ => hK Q (List.mem_flatMap.mpr ⟨m, hm, hQ⟩)
+    have hlen : 2 ≤ P.length := hP.valid.starts.length_le
+    have hPmem : P ∈ cands P.length :=
+      List.mem_filter.mpr ⟨(Count.tapes_iff (P.length - 2) P).mpr ⟨hP.valid, by omega⟩, decide_eq_true hP⟩
+    have hPcmp : cmpJUp K P P = some Ordering.eq := by
+      obtain ⟨o, ho⟩ := Option.isSome_iff_exists.mp
+        (hK P (List.mem_flatMap.mpr ⟨P.length, List.mem_range.mpr (Nat.lt_succ_self _), hPmem⟩))
+      have hc := cmpJUp_spec ho hx hx
+      cases o with
+      | lt => exact absurd hc (lt_irrefl x)
+      | gt => exact absurd hc (lt_irrefl x)
+      | eq => exact ho
+    have hfind : ((List.range (P.length + 1)).find? fun m =>
+        decide (2 ≤ m) && (cands m).any fun Q => isEqOrd (cmpJUp K P Q)).isSome = true := by
+      rw [Option.isSome_iff_ne_none]
+      intro hnone
+      have hfalse := List.find?_eq_none.mp hnone P.length (List.mem_range.mpr (Nat.lt_succ_self _))
+      apply hfalse
+      simp only [Bool.and_eq_true, decide_eq_true_eq]
+      refine ⟨hlen, List.any_eq_true.mpr ⟨P, hPmem, ?_⟩⟩
+      rw [hPcmp]; rfl
+    refine ⟨K, ?_⟩
+    simpa [prog, hKready] using hfind
+  obtain ⟨m, hmRun, k, hkProg⟩ := run_spec hhalts
+  refine ⟨m, hmRun, ?_⟩
+  have hkReady : ready k P = true := by
+    by_cases hr : ready k P = true
+    · exact hr
+    · simp [prog, hr] at hkProg
+  simp only [prog, hkReady, ↓reduceIte] at hkProg
+  have hmPred := List.find?_some hkProg
+  simp only [Bool.and_eq_true, decide_eq_true_eq] at hmPred
+  obtain ⟨Q, hQmem, hQeq⟩ := List.any_eq_true.mp hmPred.2
+  have hQeq' : cmpJUp k P Q = some Ordering.eq := (isEqOrd_eq_true_iff _).mp hQeq
+  have hQfilt := List.mem_filter.mp hQmem
+  have hQZ : OrdZ Q := of_decide_eq_true hQfilt.2
+  have hQlen : Q.length = m := by
+    have h := ((Count.tapes_iff (m - 2) Q).mp hQfilt.1).2
+    omega
+  obtain ⟨y, hy⟩ := ordZ_ranked hQZ
+  have hxy : x = y := cmpJUp_spec hQeq' hx hy
+  subst hxy
+  refine ⟨⟨Q, hQZ, hy, hQlen⟩, ?_⟩
+  rintro n ⟨R, hRZ, hRx, rfl⟩
+  by_contra hlt
+  have hRlt : R.length < m := Nat.lt_of_not_ge hlt
+  have hmMem : m ∈ List.range (P.length + 1) := List.mem_of_find?_eq_some hkProg
+  have hmLe : m ≤ P.length := Nat.lt_succ_iff.mp (List.mem_range.mp hmMem)
+  have hRlen2 : 2 ≤ R.length := hRZ.valid.starts.length_le
+  have hRmem : R ∈ cands R.length :=
+    List.mem_filter.mpr ⟨(Count.tapes_iff (R.length - 2) R).mpr ⟨hRZ.valid, by omega⟩, decide_eq_true hRZ⟩
+  have hRrange : R.length ∈ List.range (P.length + 1) := List.mem_range.mpr (by omega)
+  have hRready := List.all_eq_true.mp hkReady R.length hRrange
+  rw [Bool.or_eq_true, decide_eq_true_eq] at hRready
+  have hRall : (cands R.length).all (fun Q => (cmpJUp k P Q).isSome) = true :=
+    hRready.resolve_left (by omega)
+  obtain ⟨o, ho⟩ := Option.isSome_iff_exists.mp (List.all_eq_true.mp hRall R hRmem)
+  have hoEq : o = Ordering.eq := by
+    have hc := cmpJUp_spec ho hx hRx
+    cases o with
+    | lt => exact absurd hc (lt_irrefl x)
+    | gt => exact absurd hc (lt_irrefl x)
+    | eq => rfl
+  have hRtrue : (decide (2 ≤ R.length) && (cands R.length).any fun Q => isEqOrd (cmpJUp k P Q)) = true := by
+    simp only [Bool.and_eq_true, decide_eq_true_eq]
+    exact ⟨hRlen2, List.any_eq_true.mpr ⟨R, hRmem, by rw [ho, hoEq]; rfl⟩⟩
+  have hRfalse : (decide (2 ≤ R.length) && (cands R.length).any fun Q => isEqOrd (cmpJUp k P Q)) = false := by
+    obtain ⟨_, i, hi, him, hbef⟩ := List.find?_eq_some_iff_getElem.mp hkProg
+    simp only [List.length_range, List.getElem_range] at hi him hbef
+    subst him
+    have := hbef R.length hRlt
+    simpa only [List.getElem_range, Bool.not_eq_true'] using this
+  rw [hRtrue] at hRfalse
+  exact Bool.noConfusion hRfalse
+
+theorem depthByTape_imp_leastJoint (h : DepthByTape) : LeastJoint :=
+  computablePred_ordZ_imp_leastJoint (depthByTape_imp_computablePred_ordZ h)
+
+theorem depthByRows_imp_leastJoint (h : DepthByRows) : LeastJoint :=
+  computablePred_ordZ_imp_leastJoint (depthByRows_imp_computablePred_ordZ h)
+
+theorem rankTest_imp_leastJoint (h : RankTest) : LeastJoint :=
+  computablePred_ordZ_imp_leastJoint (rankTest_imp_computablePred_ordZ h)
+
+theorem allRanked_imp_leastJoint (h : AllRanked) : LeastJoint :=
+  depthByRows_imp_leastJoint (depth_ranked h).1
+
+theorem normalMeasure_imp_leastJoint {Ω : Type*} [LinearOrder Ω] [WellFoundedLT Ω]
+    (M : SubtleOmega.NormalMeasure Ω) : LeastJoint :=
+  allRanked_imp_leastJoint (allRanked_measure M)
+
+theorem askF_ends_imp_leastJoint (h : ∀ P, Valid P → ∃ k, (askF k P).isSome = true) : LeastJoint :=
+  depthByRows_imp_leastJoint (depth_ends h)
+
+/-! ## Section 6: Unconditional bounded-length `LeastBy` on `OrdZ` -/
+
+private theorem askF_isSome_some_comp :
+    Computable fun p : ℕ × Pat =>
+      Option.casesOn (motive := fun _ => Bool) (askF p.1 p.2) false fun r => r.isSome :=
+  Computable.option_casesOn (o := fun p : ℕ × Pat => askF p.1 p.2)
+    (f := fun _ => false) (g := fun _ r => r.isSome)
+    rank_term (Computable.const false)
+    (computable_option_isSome.comp .snd).to₂
+
+private theorem least_bounded_ready_pred_comp {P : Type} [Primcodable P]
+    {askIsSome isZ : ℕ → P → Bool}
+    {cmp : ℕ → P → P → Option Ordering}
+    (hask : Computable fun p : ℕ × P => askIsSome p.1 p.2)
+    (hisZ : Computable fun p : ℕ × P => isZ p.1 p.2)
+    (hcmp : Computable fun p : ℕ × P × P => cmp p.1 p.2.1 p.2.2) :
+    Computable fun z : (ℕ × P) × P =>
+      askIsSome z.1.1 z.2 && (!isZ z.1.1 z.2 || (cmp z.1.1 z.1.2 z.2).isSome) := by
+  have hk : Computable fun z : (ℕ × P) × P => z.1.1 := Computable.fst.comp Computable.fst
+  have hp : Computable fun z : (ℕ × P) × P => z.1.2 := Computable.snd.comp Computable.fst
+  have hq : Computable fun z : (ℕ × P) × P => z.2 := Computable.snd
+  have haskZ : Computable fun z : (ℕ × P) × P => askIsSome z.1.1 z.2 := hask.comp (hk.pair hq)
+  have hisZZ : Computable fun z : (ℕ × P) × P => isZ z.1.1 z.2 := hisZ.comp (hk.pair hq)
+  have hcmpZ : Computable fun z : (ℕ × P) × P => cmp z.1.1 z.1.2 z.2 := hcmp.comp (hk.pair (hp.pair hq))
+  exact computable_and_comp haskZ
+    (computable_or_comp (computable_bool_not.comp hisZZ) (computable_option_isSome.comp hcmpZ))
+
+private theorem list_all_on_fst {α β : Type} [Primcodable α] [Primcodable β]
+    {p : α → β → Bool}
+    (hp : Computable fun z : α × β => p z.1 z.2) :
+    Computable fun z : α × List β => z.2.all (p z.1) :=
+  list_all_comp Computable.snd
+    (hp.comp ((Computable.fst.comp Computable.fst).pair Computable.snd))
+
+private theorem list_any_on_fst {α β : Type} [Primcodable α] [Primcodable β]
+    {p : α → β → Bool}
+    (hp : Computable fun z : α × β => p z.1 z.2) :
+    Computable fun z : α × List β => z.2.any (p z.1) :=
+  list_any_comp Computable.snd
+    (hp.comp ((Computable.fst.comp Computable.fst).pair Computable.snd))
+
+set_option maxHeartbeats 800000 in
+private theorem least_bounded_ready_inner_comp {P : Type} [Primcodable P]
+    {tapes : ℕ → List P} {askIsSome isZ : ℕ → P → Bool}
+    {cmp : ℕ → P → P → Option Ordering}
+    (htapes : Computable tapes)
+    (hask : Computable fun p : ℕ × P => askIsSome p.1 p.2)
+    (hisZ : Computable fun p : ℕ × P => isZ p.1 p.2)
+    (hcmp : Computable fun p : ℕ × P × P => cmp p.1 p.2.1 p.2.2) :
+    Computable fun x : (ℕ × P) × ℕ =>
+      decide (x.2 < 2) ||
+        (tapes x.2).all fun Q =>
+          askIsSome x.1.1 Q && (!isZ x.1.1 Q || (cmp x.1.1 x.1.2 Q).isSome) := by
+  have hlt2 : Computable fun n : ℕ => decide (n < 2) :=
+    computable_nat_lt.comp (Computable.id.pair (Computable.const 2))
+  have hall :=
+    (list_all_on_fst (least_bounded_ready_pred_comp hask hisZ hcmp)).comp
+      (Computable.fst.pair (htapes.comp Computable.snd))
+  exact computable_or_comp (hlt2.comp Computable.snd) hall
+
+set_option maxHeartbeats 800000 in
+private theorem least_bounded_ready_comp {P : Type} [Primcodable P]
+    {len : P → ℕ} {tapes : ℕ → List P}
+    {askIsSome isZ : ℕ → P → Bool}
+    {cmp : ℕ → P → P → Option Ordering}
+    (hlen : Computable len)
+    (htapes : Computable tapes)
+    (hask : Computable fun p : ℕ × P => askIsSome p.1 p.2)
+    (hisZ : Computable fun p : ℕ × P => isZ p.1 p.2)
+    (hcmp : Computable fun p : ℕ × P × P => cmp p.1 p.2.1 p.2.2) :
+    Computable fun x : ℕ × P =>
+      (List.range (len x.2)).all fun m =>
+        decide (m < 2) ||
+          (tapes m).all fun Q =>
+            askIsSome x.1 Q && (!isZ x.1 Q || (cmp x.1 x.2 Q).isSome) :=
+  list_all_comp
+    (Primrec.list_range.to_comp.comp (hlen.comp Computable.snd))
+    (least_bounded_ready_inner_comp htapes hask hisZ hcmp)
+
+private theorem least_bounded_find_pred_comp {P : Type} [Primcodable P]
+    {isZ : ℕ → P → Bool}
+    {cmp : ℕ → P → P → Option Ordering}
+    (hisZ : Computable fun p : ℕ × P => isZ p.1 p.2)
+    (hcmp : Computable fun p : ℕ × P × P => cmp p.1 p.2.1 p.2.2) :
+    Computable fun z : (ℕ × P) × P =>
+      isZ z.1.1 z.2 && isEqOrd (cmp z.1.1 z.1.2 z.2) := by
+  have hk : Computable fun z : (ℕ × P) × P => z.1.1 := Computable.fst.comp Computable.fst
+  have hp : Computable fun z : (ℕ × P) × P => z.1.2 := Computable.snd.comp Computable.fst
+  have hq : Computable fun z : (ℕ × P) × P => z.2 := Computable.snd
+  have hisZZ : Computable fun z : (ℕ × P) × P => isZ z.1.1 z.2 := hisZ.comp (hk.pair hq)
+  have hcmpZ : Computable fun z : (ℕ × P) × P => cmp z.1.1 z.1.2 z.2 := hcmp.comp (hk.pair (hp.pair hq))
+  exact computable_and_comp hisZZ (computable_isEqOrd.comp hcmpZ)
+
+set_option maxHeartbeats 800000 in
+private theorem least_bounded_find_inner_comp {P : Type} [Primcodable P]
+    {tapes : ℕ → List P} {isZ : ℕ → P → Bool}
+    {cmp : ℕ → P → P → Option Ordering}
+    (htapes : Computable tapes)
+    (hisZ : Computable fun p : ℕ × P => isZ p.1 p.2)
+    (hcmp : Computable fun p : ℕ × P × P => cmp p.1 p.2.1 p.2.2) :
+    Computable fun x : (ℕ × P) × ℕ =>
+      decide (2 ≤ x.2) &&
+        (tapes x.2).any fun Q =>
+          isZ x.1.1 Q && isEqOrd (cmp x.1.1 x.1.2 Q) := by
+  have hle2 : Computable fun n : ℕ => decide (2 ≤ n) :=
+    computable_nat_le.comp ((Computable.const 2).pair Computable.id)
+  have hany :=
+    (list_any_on_fst (least_bounded_find_pred_comp hisZ hcmp)).comp
+      (Computable.fst.pair (htapes.comp Computable.snd))
+  exact computable_and_comp (hle2.comp Computable.snd) hany
+
+set_option maxHeartbeats 800000 in
+private theorem least_bounded_find_comp {P : Type} [Primcodable P]
+    {len : P → ℕ} {tapes : ℕ → List P}
+    {isZ : ℕ → P → Bool}
+    {cmp : ℕ → P → P → Option Ordering}
+    (hlen : Computable len)
+    (htapes : Computable tapes)
+    (hisZ : Computable fun p : ℕ × P => isZ p.1 p.2)
+    (hcmp : Computable fun p : ℕ × P × P => cmp p.1 p.2.1 p.2.2) :
+    Computable fun x : ℕ × P =>
+      ((List.range (len x.2)).find? fun m =>
+        decide (2 ≤ m) &&
+          (tapes m).any fun Q =>
+            isZ x.1 Q && isEqOrd (cmp x.1 x.2 Q)).getD (len x.2) := by
+  have hfind : Computable fun x : ℕ × P =>
+      (List.range (len x.2)).find? fun m =>
+        decide (2 ≤ m) &&
+          (tapes m).any fun Q =>
+            isZ x.1 Q && isEqOrd (cmp x.1 x.2 Q) :=
+    list_find_comp
+      (Primrec.list_range.to_comp.comp (hlen.comp Computable.snd))
+      (least_bounded_find_inner_comp htapes hisZ hcmp)
+  exact (Computable.option_casesOn hfind (hlen.comp Computable.snd) Computable.snd.to₂).of_eq fun x => by
+    cases ((List.range (len x.2)).find? fun m =>
+      decide (2 ≤ m) && (tapes m).any fun Q =>
+        isZ x.1 Q && isEqOrd (cmp x.1 x.2 Q)) <;> rfl
+
+private theorem least_bounded_prog_comp {P : Type} [Primcodable P]
+    {len : P → ℕ} {tapes : ℕ → List P}
+    {askIsSome isZ : ℕ → P → Bool}
+    {cmp : ℕ → P → P → Option Ordering}
+    (hlen : Computable len)
+    (htapes : Computable tapes)
+    (hask : Computable fun p : ℕ × P => askIsSome p.1 p.2)
+    (hisZ : Computable fun p : ℕ × P => isZ p.1 p.2)
+    (hcmp : Computable fun p : ℕ × P × P => cmp p.1 p.2.1 p.2.2) :
+    Computable₂ fun (k : ℕ) (p : P) =>
+      if ((List.range (len p)).all fun m =>
+          decide (m < 2) ||
+            (tapes m).all fun Q =>
+              askIsSome k Q && (!isZ k Q || (cmp k p Q).isSome)) = true then
+        some <| ((List.range (len p)).find? fun m =>
+          decide (2 ≤ m) &&
+            (tapes m).any fun Q =>
+              isZ k Q && isEqOrd (cmp k p Q)).getD (len p)
+      else none :=
+  (computable_ite (least_bounded_ready_comp hlen htapes hask hisZ hcmp)
+    (Computable.option_some.comp (least_bounded_find_comp hlen htapes hisZ hcmp))
+    (Computable.const none)).of_eq fun ⟨_, _⟩ => rfl
+
+/-- If every valid tape of length `< N` is `Ranked`, then a `Partrec` function computes the exact
+least `OrdZ`-length for every `OrdZ` tape of length `≤ N`. -/
+theorem least_ordZ_le_of_ranked (N : ℕ) (hN : RankedOn fun P => P.length < N) :
+    ∃ f, Partrec f ∧ LeastBy (fun P => OrdZ P ∧ P.length ≤ N) f := by
+  let isZ : ℕ → Pat → Bool := fun k Q =>
+    Option.casesOn (motive := fun _ => Bool) (askF k Q) false fun r => r.isSome
+  let ready : ℕ → Pat → Bool := fun k P =>
+    (List.range P.length).all fun m =>
+      decide (m < 2) ||
+        (Count.tapes (m - 2)).all fun Q =>
+          (askF k Q).isSome && (!isZ k Q || (cmpJUp k P Q).isSome)
+  have htapes : Computable fun m : ℕ => Count.tapes (m - 2) :=
+    c_Calc_Gen_Count_tapes.comp (Primrec.nat_sub.to_comp.comp Computable.id (Computable.const 2))
+  let prog : ℕ → Pat → Option ℕ := fun k P =>
+    if ready k P then
+      some <| ((List.range P.length).find? fun m =>
+        decide (2 ≤ m) &&
+          (Count.tapes (m - 2)).any fun Q =>
+            isZ k Q && isEqOrd (cmpJUp k P Q)).getD P.length
+    else none
+  have hprog : Computable₂ prog :=
+    least_bounded_prog_comp Primrec.list_length.to_comp htapes
+      (computable_option_isSome.comp rank_term)
+      askF_isSome_some_comp
+      cmpJUp_comp
+  refine ⟨run prog, run_partrec hprog, fun P x ⟨hP, hPlen⟩ hx => ?_⟩
+  have hhalts : ∃ k, (prog k P).isSome = true := by
+    have hlist : ∀ l : List Pat, (∀ Q ∈ l, Valid Q ∧ Q.length < N) →
+        ∃ K, ∀ k, K ≤ k → ∀ Q ∈ l,
+          (askF k Q).isSome = true ∧ (isZ k Q = true → (cmpJUp k P Q).isSome = true) := fun l => by
+      induction l with
+      | nil => exact fun _ => ⟨0, fun _ _ _ hm => absurd hm List.not_mem_nil⟩
+      | cons Q l ih =>
+        intro hl
+        have hQ := hl Q List.mem_cons_self
+        have hQr : Ranked Q := hN Q hQ.2 hQ.1
+        obtain ⟨k1, hk1⟩ := ordZ_search_ends hQ.1 hQr
+        obtain ⟨k2, hk2⟩ := ih fun R hm => hl R (List.mem_cons_of_mem _ hm)
+        by_cases hQZ : OrdZ Q
+        · obtain ⟨k3, hk3⟩ := cmpJUp_halts_ordZ hP hQZ
+          refine ⟨max (max k1 k2) k3, fun k hk R hm => ?_⟩
+          rcases List.mem_cons.mp hm with rfl | hm
+          · exact ⟨hk1 k (le_trans (le_trans (le_max_left _ _) (le_max_left _ _)) hk),
+              fun _ => cmpJUp_isSome_of_le (le_trans (le_max_right _ _) hk) hk3⟩
+          · exact hk2 k (le_trans (le_trans (le_max_right _ _) (le_max_left _ _)) hk) R hm
+        · refine ⟨max k1 k2, fun k hk R hm => ?_⟩
+          rcases List.mem_cons.mp hm with rfl | hm
+          · refine ⟨hk1 k (le_trans (le_max_left _ _) hk), fun hisZ => ?_⟩
+            exfalso
+            dsimp only [isZ] at hisZ
+            cases he : askF k R with
+            | none => rw [he] at hisZ; cases hisZ
+            | some r =>
+              cases r with
+              | none => rw [he] at hisZ; cases hisZ
+              | some t => exact hQZ (ordZ_search_yes he).1
+          · exact hk2 k (le_trans (le_max_right _ _) hk) R hm
+    let allPrev : List Pat :=
+      ((List.range P.length).filter fun m => decide (2 ≤ m)).flatMap fun m => Count.tapes (m - 2)
+    obtain ⟨K, hK⟩ := hlist allPrev fun Q hm => by
+      obtain ⟨m, hm', hQm⟩ := List.mem_flatMap.mp hm
+      have hm'' := List.mem_filter.mp hm'
+      have hmLt : m < P.length := List.mem_range.mp hm''.1
+      have hmGe : 2 ≤ m := of_decide_eq_true hm''.2
+      have hQt := (Count.tapes_iff (m - 2) Q).mp hQm
+      exact ⟨hQt.1, by omega⟩
+    have hKready : ready K P = true := by
+      refine List.all_eq_true.mpr fun m hm => ?_
+      rw [Bool.or_eq_true, decide_eq_true_eq]
+      by_cases hm2 : m < 2
+      · exact Or.inl hm2
+      · right
+        refine List.all_eq_true.mpr fun Q hQ => ?_
+        have hmMem : Q ∈ allPrev := List.mem_flatMap.mpr
+          ⟨m, List.mem_filter.mpr ⟨hm, decide_eq_true (by omega)⟩, hQ⟩
+        have hKQ := hK K le_rfl Q hmMem
+        simp only [Bool.and_eq_true, Bool.or_eq_true, Bool.not_eq_true']
+        refine ⟨hKQ.1, ?_⟩
+        cases hisZ : isZ K Q
+        · exact Or.inl rfl
+        · exact Or.inr (hKQ.2 hisZ)
+    exact ⟨K, by simp [prog, hKready]⟩
+  obtain ⟨m, hmRun, k, hkProg⟩ := run_spec hhalts
+  refine ⟨m, hmRun, ?_⟩
+  have hkReady : ready k P = true := by
+    by_cases hr : ready k P = true
+    · exact hr
+    · simp [prog, hr] at hkProg
+  simp only [prog, hkReady, ↓reduceIte, Option.some.injEq] at hkProg
+  cases hfind : (List.range P.length).find? (fun m =>
+      decide (2 ≤ m) &&
+        (Count.tapes (m - 2)).any fun Q =>
+          isZ k Q && isEqOrd (cmpJUp k P Q)) with
+  | none =>
+    rw [hfind, Option.getD_none] at hkProg
+    subst hkProg
+    refine ⟨⟨P, ⟨hP, hPlen⟩, hx, rfl⟩, ?_⟩
+    rintro n ⟨R, ⟨hRZ, _⟩, hRx, rfl⟩
+    by_contra hlt
+    have hRlt : R.length < P.length := Nat.lt_of_not_ge hlt
+    have hR2 : 2 ≤ R.length := hRZ.valid.starts.length_le
+    have hRmem : R ∈ Count.tapes (R.length - 2) :=
+      (Count.tapes_iff (R.length - 2) R).mpr ⟨hRZ.valid, by omega⟩
+    have hRm := List.all_eq_true.mp hkReady R.length (List.mem_range.mpr hRlt)
+    rw [Bool.or_eq_true, decide_eq_true_eq] at hRm
+    have hRQ := List.all_eq_true.mp (hRm.resolve_left (by omega)) R hRmem
+    simp only [Bool.and_eq_true, Bool.or_eq_true, Bool.not_eq_true'] at hRQ
+    have hRisZ : isZ k R = true := by
+      obtain ⟨r, hr⟩ := Option.isSome_iff_exists.mp hRQ.1
+      dsimp only [isZ]
+      rw [hr]
+      cases r with
+      | none => exact absurd hRZ (ordZ_search_no hr)
+      | some t => rfl
+    have hRcmp : (cmpJUp k P R).isSome = true := hRQ.2.resolve_left (by simp [hRisZ])
+    obtain ⟨o, ho⟩ := Option.isSome_iff_exists.mp hRcmp
+    have hoEq : o = Ordering.eq := by
+      have hc := cmpJUp_spec ho hx hRx
+      cases o with
+      | lt => exact absurd hc (lt_irrefl x)
+      | gt => exact absurd hc (lt_irrefl x)
+      | eq => rfl
+    have hfalse := List.find?_eq_none.mp hfind R.length (List.mem_range.mpr hRlt)
+    apply hfalse
+    simp only [Bool.and_eq_true, decide_eq_true_eq]
+    exact ⟨hR2, List.any_eq_true.mpr ⟨R, hRmem, by simp [hRisZ, ho, hoEq, isEqOrd]⟩⟩
+  | some m₀ =>
+    rw [hfind, Option.getD_some] at hkProg
+    subst hkProg
+    have hmLt : m₀ < P.length := List.mem_range.mp (List.mem_of_find?_eq_some hfind)
+    have hmPred := List.find?_some hfind
+    simp only [Bool.and_eq_true, decide_eq_true_eq] at hmPred
+    obtain ⟨Q, hQmem, hQpred⟩ := List.any_eq_true.mp hmPred.2
+    simp only [Bool.and_eq_true, isEqOrd_eq_true_iff] at hQpred
+    have hQZ : OrdZ Q := by
+      dsimp only [isZ] at hQpred
+      cases he : askF k Q with
+      | none => rw [he] at hQpred; cases hQpred.1
+      | some r =>
+        cases r with
+        | none => rw [he] at hQpred; cases hQpred.1
+        | some t => exact (ordZ_search_yes he).1
+    have hQlen : Q.length = m₀ := by
+      have h := ((Count.tapes_iff (m₀ - 2) Q).mp hQmem).2
+      omega
+    obtain ⟨y, hy⟩ := ordZ_ranked hQZ
+    have hxy : x = y := cmpJUp_spec hQpred.2 hx hy
+    subst hxy
+    refine ⟨⟨Q, ⟨hQZ, by omega⟩, hy, hQlen⟩, ?_⟩
+    rintro n ⟨R, ⟨hRZ, _⟩, hRx, rfl⟩
+    by_contra hlt
+    have hRlt : R.length < m₀ := Nat.lt_of_not_ge hlt
+    have hR2 : 2 ≤ R.length := hRZ.valid.starts.length_le
+    have hRmem : R ∈ Count.tapes (R.length - 2) :=
+      (Count.tapes_iff (R.length - 2) R).mpr ⟨hRZ.valid, by omega⟩
+    have hRm := List.all_eq_true.mp hkReady R.length (List.mem_range.mpr (lt_trans hRlt hmLt))
+    rw [Bool.or_eq_true, decide_eq_true_eq] at hRm
+    have hRQ := List.all_eq_true.mp (hRm.resolve_left (by omega)) R hRmem
+    simp only [Bool.and_eq_true, Bool.or_eq_true, Bool.not_eq_true'] at hRQ
+    have hRisZ : isZ k R = true := by
+      obtain ⟨r, hr⟩ := Option.isSome_iff_exists.mp hRQ.1
+      dsimp only [isZ]
+      rw [hr]
+      cases r with
+      | none => exact absurd hRZ (ordZ_search_no hr)
+      | some t => rfl
+    have hRcmp : (cmpJUp k P R).isSome = true := hRQ.2.resolve_left (by simp [hRisZ])
+    obtain ⟨o, ho⟩ := Option.isSome_iff_exists.mp hRcmp
+    have hoEq : o = Ordering.eq := by
+      have hc := cmpJUp_spec ho hx hRx
+      cases o with
+      | lt => exact absurd hc (lt_irrefl x)
+      | gt => exact absurd hc (lt_irrefl x)
+      | eq => rfl
+    have hRtrue : (decide (2 ≤ R.length) &&
+        (Count.tapes (R.length - 2)).any fun Q =>
+          isZ k Q && isEqOrd (cmpJUp k P Q)) = true := by
+      simp only [Bool.and_eq_true, decide_eq_true_eq]
+      exact ⟨hR2, List.any_eq_true.mpr ⟨R, hRmem, by simp [hRisZ, ho, hoEq, isEqOrd]⟩⟩
+    obtain ⟨_, i, hi, him, hbef⟩ := List.find?_eq_some_iff_getElem.mp hfind
+    simp only [List.length_range, List.getElem_range] at hi him hbef
+    subst him
+    have hRfalse := hbef R.length hRlt
+    rw [hRtrue] at hRfalse
+    exact Bool.noConfusion hRfalse
+
+/-- **Unconditional**: a `Partrec` function computes the exact least `OrdZ`-length for every
+`OrdZ` tape of length `≤ 4`. -/
+theorem least_ordZ_le4 :
+    ∃ f, Partrec f ∧ LeastBy (fun P => OrdZ P ∧ P.length ≤ 4) f :=
+  least_ordZ_le_of_ranked 4 fun P hlt v => ranked_three P (Nat.lt_succ_iff.mp hlt) v
+
+/-- `FourRanked` and `FourExact` together imply that every valid tape of length `≤ 4` is `Ranked`. -/
+theorem fourRanked_fourExact_imp_ranked_four (hr : FourRanked) (he : FourExact) :
+    RankedOn fun P => P.length ≤ 4 := by
+  intro P hlen v
+  rcases Nat.lt_or_eq_of_le hlen with hlt | heq
+  · exact ranked_three P (Nat.lt_succ_iff.mp hlt) v
+  · by_cases hA : Wide.OrdA P
+    · exact ranked_ordA P hA v
+    · exact hr P ((he P v heq).mp hA) v
+
+/-- Under `FourRanked` and `FourExact`, a `Partrec` function computes the exact least `OrdZ`-length
+for every `OrdZ` tape of length `≤ 5`. -/
+theorem least_ordZ_le5_of_four (hr : FourRanked) (he : FourExact) :
+    ∃ f, Partrec f ∧ LeastBy (fun P => OrdZ P ∧ P.length ≤ 5) f :=
+  least_ordZ_le_of_ranked 5 fun P hlt v =>
+    fourRanked_fourExact_imp_ranked_four hr he P (Nat.lt_succ_iff.mp hlt) v
+
+#print axioms depthByTape_iff_depthByRows
+#print axioms rankTest_imp_depthByRows
+#print axioms computablePred_ordZ_iff_ordZDepthByRows
+#print axioms computablePred_ordZ_iff_ordZDepthByTape
+#print axioms depthByTape_imp_computablePred_ordZ
+#print axioms rankTest_imp_computablePred_ordA
+#print axioms searchEnds_imp_computablePred_ordA
+#print axioms computablePred_ordZ_imp_leastJoint
+#print axioms allRanked_imp_leastJoint
+#print axioms normalMeasure_imp_leastJoint
+#print axioms least_ordZ_le4
+#print axioms least_ordZ_le5_of_four
+
+end LogicUnity.CrossRepo.GeminiCrossRootDepthLeastJoint
