@@ -1,6 +1,6 @@
 # KT(Σ) implies that the canonical codes are well-ordered: a proof over RCA₀
 
-24 December 2026 · Claude (Opus 5.6), subagent · Grade of this text: **[hand]**. It is complete in itself: every definition, every recursion and every induction is written out. No step rests on a computer proof. Section 16 gives, for comparison only, the name of the corresponding theorem in Lean.
+24 December 2026 · Claude (Opus 5.6), subagent · Grade of this text: **[hand]**. It is complete in itself: every definition, every recursion and every induction is written out. No step rests on a computer proof. A formal version exists; its names are kept in another file (section 16).
 
 **Theorem.** RCA₀ proves:
  (a) the canonical codes (section 5) with the relation ≺ are a strict linear order;
@@ -11,9 +11,9 @@
 2. KT(Σ) is a hypothesis. Nothing is said about its strength, and no implication is reversed.
 3. Nothing is said about independence, consistency strength, or novelty.
 4. The theorem is about the definitions in sections 2 to 5. It does not show that they are the intended ones (section 15, point 1).
-5. It is not shown here that print(p) is a canonical code for every legal source p, and this is not used. A proof, also over RCA₀ and without ranks: `../unique-reading/PROOF.md` [hand; also in Lean, in every model of RCA₀: `cod_print`].
+5. It is not shown here that print(p) is a canonical code for every legal source p, and this is not used. A proof, also over RCA₀ and without ranks: `../unique-reading/PROOF.md` [hand].
 
-**Plan.** Sections 2 to 5: definitions. Section 6: all functions are total. Sections 7 to 10: notations, the comparator, sums, values of trees. Section 11: part (b); it needs nothing after section 10. Sections 12 and 13: part (a). Section 14: two facts that are not part of the theorem. Sections 15 to 18: points of care, Lean names, differences from the older text, instructions for a reader.
+**Plan.** Sections 2 to 5: definitions, with a page in words before section 5. Section 6: all functions are total. Sections 7 to 10: notations, the comparator, sums, values of trees. Section 11: part (b); it needs nothing after section 10. Sections 12 and 13: part (a). Section 14: two facts that are not part of the theorem. Sections 15 to 18: points of care, where the formal names are, differences from the older text, instructions for a reader.
 
 ## 1. The base theory
 
@@ -98,6 +98,48 @@ The values of F may be as large as they like. The set S(x) must be computed from
 **4.3 real and canon.** real_i(seed) = seed. For u = ⟨j;a,b;s⟩ let K be the list of length |s| with K_k = real_j(the atom of s[k]), and K_k = seed if s[k] has no atom; then
  real_i(u) = raise^{j∸i}(move (real_j a) (real_j b) K digits_{|s|}(0,s)), where raise^m is raise, m times.
  **canon(p) = real₀(tidy(p⟨0⟩)).**
+
+## Before section 5: the tapes in words
+
+This page explains the definitions of section 5. Nothing in it is used in the proof. Where it and section 5 differ, section 5 counts.
+
+**Row numbers.** Number the rows of print(p) from 1; the stem has the rows 1, 2, 3. Row r always ends with the entries r, r+1. So the entries are names of rows. slot U = |U|+4 is the number of the row that comes next after Stem ++ U. The tape R_k(p) is written so that it can stand directly behind row 3: the entries 0, 1, 2 belong to the stem and never change, the entry 3 names the row on which the tape hangs, and an entry x ≥ 4 names the row x.
+
+**Why entries are renamed.** The tape of a move contains copies of the tapes of its parts, and each copy must follow the new row numbers.
+ * ⟦V⟧_j^A puts V behind the rows A, where A begins in row j. The first row of V had the number 4 and now has the number j+|A| = 4+n with n = (j∸4)+|A|. So an entry x ≥ 4 becomes x+n. The copy is to hang on row j, so 3 becomes 3+(j∸3) = j. This is the map rel^{j∸3}_n.
+ * In Bl_P(j,k) the copy of P stands behind four rows that begin in row k. Its first row has the number 4+k, so n = k; it hangs on the third of the four rows, so 3 becomes 3+(k∸1) = k+2.
+ * The block of a letter is written as if it began in row o, directly behind U. If W rows of earlier blocks stand before it, the entries ≥ o are raised by W; smaller entries name rows of U and stay. This is up^o_W.
+
+ For the undoing it is enough to know n and W: dn^o_W and unr_n give the piece back with its old numbers. In a copy no entry lies in 3, …, 3+n except the one that 3 has become; for other rows unr_n makes a mistake, and so the parser renames again and compares.
+
+**The rows of R_k(move p q K w)**, with P = R_k(p) and Q = R_k(q):
+ 1. P, unchanged.
+ 2. The rows L at j = slot P: the base step T_k(j) with 2+6k rows; the block Bl, that is four rows and a copy of P; a copy of Q. (So the level k, which *raise* increases, is seen in the length of T_k.)
+ 3. For each letter of w one block. A letter i < d that names the kid K_i has the rows L again, now at o, and then a copy of R_k(K_i). A letter d+l has one row, which names the first row of the block of the letter number l.
+
+So P and Q belong to the move as wholes and are repeated in front of each kid, and a kid that is named twice is written twice.
+
+**Example:** p = move s s [s] [0,1], with s the seed and k = 0. The tape print(p) has 46 rows [computation].
+
+| Rows | What | Renaming |
+|---|---|---|
+| 1–3 | Stem | |
+| 4–8 | P = F | none |
+| 9–10 | T₀(9): (3,4,9,10;1), (0,1,2,9,10,11;3) | |
+| 11–14 | four rows of Bl: (3,4,9,11,12;2), (0,1,2,9,12,13;3), (3,4,9,11,13,14;3), (0,1,2,9,14,15;3) | |
+| 15–19 | copy of P: (0,1,2,13,15,16;3), (13,15,16,17;1), (13,15,16,17,18;2), (16,17,18,19;1), (0,1,2,17,19,20;3) | 3 ↦ 13, x ↦ x+11 |
+| 20–24 | copy of Q: (0,1,2,11,20,21;3), (11,20,21,22;1), (11,20,21,22,23;2), (21,22,23,24;1), (0,1,2,22,24,25;3) | 3 ↦ 11, x ↦ x+16 |
+| 25–40 | letter 0, the rows L at o = 25: like the rows 9–24. They begin (3,4,25,26;1), (0,1,2,25,26,27;3), (3,4,25,27,28;2) | |
+| 41–45 | letter 0, the copy of the kid s: (0,1,2,25,41,42;3), (25,41,42,43;1), (25,41,42,43,44;2), (42,43,44,45;1), (0,1,2,43,45,46;3) | 3 ↦ 25, x ↦ x+37 |
+| 46 | letter 1 = d+0, the row node(25,46) = (0,1,2,25,46,47;3): 25 is the first row of the block of the letter 0 | |
+
+**The parser on this tape.** It is given the 43 rows P* after the stem, as D(23,0,P*). P* is not F, but it begins with F and is long enough, so M(22,0,P*) looks for a move.
+ 1. *Where does p end?* For i = 0, …, 4 the tape P* does not begin with H. For i = 5: P₁ = F, j = 9, j′ = 11, |B| = 9, and P* begins with the 16 rows H (rows 4 to 19). D(22,0,F) = seed, so p = seed.
+ 2. *Where does q end?* δ = (11∸4)+9 = 16. For n = 0, …, 4 the first n rows of the rest can be renamed back, but D is undefined on them. For n = 5 the rows 20 to 24 become F, so q = seed.
+ 3. *The stream* gets the rows 25 to 46, with o = 25 and λ = 16. No link is possible, since no block stands before. The rows begin with L, and with n = 5 the rows 41 to 45 become F, with (25∸4)+16 = 37. The first event is the kid seed; it uses 21 rows. Then one row is left; it is node(25+0, 25+21), the link 0. Nothing is left, so the stream has succeeded with the events seed, link 0.
+ 4. *pack* makes one letter of each event: the value is move s s [s,s] [0,2]. The second kid is not named by any letter. So this is another source than p, but it has the same canonical source and the same tape (5.6, third line).
+
+If a later step fails, the parser goes back to the next n, then to the next i. If no move is found, it tries the level k+1; so a raise is found last.
 
 ## 5. Tapes, print, the parser, canonical codes
 
@@ -374,6 +416,7 @@ Of canon, print and the parser only this was used: they are p.r. functions.
 ## 15. Where a reader should be most careful
 
 1. **The theorem does not test its own definitions.** Part (b) uses of canon, print and the parser only that they are p.r. A wrong parser would not make the proof fail; it would only make the theorem speak about other codes. The same holds, up to 13.1 to 13.3, for part (a). So sections 2 to 5 must be compared with the intended objects separately: the choices and their order in 5.4, the renaming numbers δ and (o∸4)+λ, the maps in 5.1, and the three cases of tidy.
+ *What they are to be compared with.* (a) "Tape", in the sense of a table of rows with a step, and the rank of a tape are due to Qi, *Notes on Laver tables*, arXiv 2501.06733 (Definition 2.6 of version 5, "basic Laver pattern", and the operations after it). The page `lanes/main/mixed/EXPOSITION.md`, section 1, states these notions in words. They are not used in this text. (b) Sources, print, canon and the parser are definitions of this project, not of Qi. What justifies them are theorems of the project that use ranks: the tapes print(p) of legal sources p are tapes in Qi's sense and have a rank, and ≺ is the order of the ranks (same page, sections 2 and 3). (c) That sections 2 to 5 say the same as the project's formal definitions is proved for the formal version on the standard numbers, not for the wording here. The wording was programmed twice: by its author, and the program agreed with the formal definitions on 250 sources and 273 tapes (`NOTE.md`, section 4); and by a second session from this text alone, which found the values of 5.6 (`../paper-read/NOTE.md`). That is a test on examples, by sessions of one model.
 2. **hd(c)** is the atom of the *first term*, not the first atom that occurs in c. For sorted sums the two agree.
 3. **6.2 and 6.3:** the arguments of the parser are found during the run. Check that every one of them is ≤ P, and that every choice in the stream uses at least one row.
 4. **8.3:** transitivity is not available there. Check that every comparison used is an instance of the hypothesis, of 8.1, or of the definition of the scans.
@@ -383,53 +426,9 @@ Of canon, print and the parser only this was used: they are p.r. functions.
 8. **12.3** is for objects with one code each (1.1). With a coding in which different numbers stand for the same expression it is false.
 9. In 13.3 it is essential that tidy keeps "sorted"; that is where 12.1 is used.
 
-## 16. Names in Lean
+## 16. Names in the formal version
 
-For comparison only. The modules `RoadWeakBase…` prove these statements in every model of RCA₀, nonstandard numbers included; there, each number counts as an object of every kind, so some statements carry an extra condition on the form of the code. Namespace `LogicUnity.CrossRepo.WeakBase`; names with `Skl.` are in its part `Skl`.
-
-| Step | Lean | Module |
-|---|---|---|
-| 1.3 | `rec_size`, `rec_unique` | `FinRec` |
-| 1.4 | `Tr`, `Emb`, `emb_atom`, `emb_node`, `KT` | `FinTree` |
-| 2.1 to 2.3 | `ad_om`, `ins`, `mp`, `cN_def`, `cE_def`, `cC_def`, `s3_eq` | `FinNota`, `FinCmp`, `FinOrd` |
-| 2.4, 3 | `sadd`, `smul`, `lv`, `sl`, `sn`, `cf`, `proc`, `rd`, `sm`, `cp_def`, `sA_def`, `sh_def` | `FinScript`, `FinSource`, `FinCover` |
-| 4 | `tid_mv`, `wjoin`, `wtg`, `pwW_om`, `digs_tm`, `rea_mv`, `can` | `FinCanon` |
-| 5.1 to 5.3 | `eact_rel`, `eact_up`, `eact_unr`, `eact_dn`, `Bl`, `dbl`, `Tb_zero`, `Tb_succ`, `Lb`, `RR_seed`, `RR_rai`, `RR_mov`, `wr_cons`, `prt` | `TapRow` |
-| 5.4 | `prs`, `DD_def`, `dst`, `Mv`, `mvO`, `mvI`, `St_nil`, `St_def`, `evt`, `wid`, `pak` | `TapParse` |
-| 5.5 | `srcT`, `Cod`, `cLt` | `TapLegal` |
-| 6.1 | `proc_nil`, `proc_say`, `proc_seq`, `proc_loop` | `FinScript` |
-| 6.2, 6.3 | `rec_fuel`, `tunr_le`, `tdn_le`, `wid_ne`, `wid_le`, `fn_St`, `fn_DD`, `fn_prs` | `FinBound`, `TapRow`, `TapParse` |
-| 6.4 | `cod_mem`, `clt_mem` | `TapLegal` |
-| 7.1 | `cN_T3`, `eq_of_cN` | `FinOrd`, `FinNota` |
-| 7.2 | `NT.aux_add`, `NT.add_assoc'`, `NT.add_zero'`, `nf_ad`, `nf_mp` | `FinNota` |
-| 7.3 | `NT.le_add_l`, `NT.le_add_r`, `NT.lt_add_pos`, `NT.absorb_or`, `NT.add_mono` | `FinNota` |
-| 7.4 | `NT.mw_add`, `NT.one_mw`, `NT.pw_add`, `NT.mw_pos`, `NT.mw_mono`, `NT.le_mw`, `NT.pw_le_mw`, `NT.lt_pw` | `FinNota` |
-| 7.5, 7.6 | `Skl.ins_same`, `Skl.ins_top`, `Skl.cf_live_ws` | `SklWord`, `SklSkel` |
-| 8.1 | `cE_swap`, `cC_swap` | `FinOrd` |
-| 8.2, 8.3 | `scan_mono`, `scan_dual`, `scan` | `FinOrd` |
-| 8.4, 8.5, 8.6 | `parts`, `cmp_trans`, `cE_T3`, `cC_T3`, `mv_mono` | `FinOrd` |
-| 9.1, 9.2 | `tl_lt_self`, `go_sadd`, `go_smul`, `go_sm` | `FinSum` |
-| 9.3 to 9.5 | `le_sadd_l`, `le_sadd_r`, `sadd_mono` | `FinSum` |
-| 9.6, 9.7 | `sadd_assoc`, `smul_smul`, `le_smul`, `smul_mono` | `FinSum` |
-| 9.8, 9.9 | `sm_live`, `sm_mono`, `pb_sadd`, `pb_smul`, `pb_le` | `FinSum` |
-| 10.1, 10.2 | `od_def`, `vl_def`, `lT_def`, `ex_iff`, `sr_iff`, `am_iff`, `lT_iff`, `sr_val`, `ex_am`, `ex_pb`, `go_vl` | `FinCover` |
-| 10.3, 10.4 | `vl_sA`, `am_sA`, `ex_sA`, `od_sA`, `sr_sh`, `vl_sh` | `FinCover` |
-| 10.5 to 10.8 | `stage_mono`, `od_mono`, `emb_mono`, `cover_mono`, `cover_clash` | `FinCover` |
-| 11 | `no_descent_cod`, `no_descent_codes` | `FinChain` |
-| 12.1 to 12.3 | `tidy_eq`, `rd_tidy`, `rd_unique` | `FinTidy` |
-| 12.4 | `hp_mono`, `hp_tid` | `FinTidy` |
-| 12.5 | `Skl.sl_on`, `Skl.sn_free`, `Skl.oc_proc`, `Skl.oc_rd`, `Skl.oc_rd_lt` | `SklBase`, `SklSkel` |
-| 12.6 | `Skl.cf_sk`, `Skl.sm_sk`, `Skl.sk_sl`, `Skl.sk_proc`, `Skl.sk_rd` | `SklSkel` |
-| 12.7, 12.8 | `Skl.sm_proc`, `Skl.cf_proc`, `Skl.proc_eq_sap`, `Skl.proc_sap`, `Skl.sm_sap`, `Skl.cf_sap`, `Skl.rd_app` | `SklApp` |
-| 12.9, 12.10 | `Skl.sm_join`, `Skl.cf_join`, `Skl.scp_join`, `Skl.tag_spec`, `Skl.raise_spec`, `Skl.cps_spec`, `Skl.pwW_spec` | `SklWord` |
-| 12.11, 12.12 | `Skl.digs_spec`, `Skl.sm_digs`, `cp_rais`, `rea_eq` | `SklWord`, `FinLin` |
-| 13.1 | `St_ok`, `DD_leg`, `prs_leg`, `srcT_leg` | `TapLegal` |
-| 13.2, 13.3 | `hp_cp`, `cp_can` | `FinLin` |
-| 13.4 | `cod_eq`, `cod_total`, `cod_lin` (there by way of 14.1) | `TapLegal`, `FinLin` |
-| Theorem | `cod_lin`, `kt_wo` | `FinLin` |
-| 14.1 | `can_eq`, `cLt_iff`, `cov_clash` | `FinLin` |
-
-On the standard numbers the objects of the models are those of the project's library: `Std.cE_std`, `Std.can_std`, `Std.prt_std`, `Std.prs_std`, `Std.cod_std`, `Std.clt_std`.
+They are in a file of their own, `LEAN-NAMES.md`, so that nobody has them before the eyes who judges this text. An independent reader is asked not to open it before the verdict is written.
 
 ## 17. Differences from the older text
 
@@ -447,7 +446,7 @@ The older text is `lanes/main/agents-2026-12-23/finite-proof-second/PROOF.md` (2
 
 ## 18. Instructions for an independent reader
 
-**Purpose.** This proof counts as complete only when a reader who had no part in it has reconstructed every step on the codes and has recorded a verdict for each. Please work from this text alone. Do not use section 16, and do not take "it is proved in Lean" as a reason to accept a step. If you have seen the project's Lean files or earlier notes, say so.
+**Purpose.** This proof counts as complete only when a reader who had no part in it has reconstructed every step on the codes and has recorded a verdict for each. Please work from this text alone. Do not use the names of the formal version (section 16), and do not take "it is proved in Lean" as a reason to accept a step. If you have seen the project's Lean files or earlier notes, say so.
 
 **For each step record:** its number; your verdict: *right* (you rebuilt the argument yourself), *right with a gap* (say what was missing and how you closed it), *not rebuilt* (say why), or *wrong* (give the first false sentence and, if possible, a counterexample); which earlier steps it uses. Do not repair silently.
 
