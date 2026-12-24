@@ -85,3 +85,5 @@ less than 6 GB is left on the machine. Official builds stay one at a time throug
 - Row 14: `restDecided`. Row 26: (ε₀·ω+3)·ω is no wall, walls go on above it. Row 28: the five pairs and (2,16) to `nStar`, under `Leveled`.
 - Marked DONE, but the question is open: rows 24, 27, 30. Row 29: the proof in `measure-small-class/NOTE.md` read by Gemini, no error reported, two reasons added.
 - Being worked on by Gemini at that time: rows 5, 7, 12, 15, 17 to 22. No new target of ours there.
+
+**Gemini's finished results (user, 24 December, 15:35 CST; replaces "nothing until the user says that Gemini is done").** Gemini's work is not one run to wait for. As soon as a result memo says DONE, its result may be checked, used and integrated if it is useful. Unchanged: before a text goes onto a page, one of us checks what the Lean statement really says (Gemini over-claims; "DONE" in a memo is not enough), and Gemini is named. Claims without a memo, and files still being written, are left alone.
