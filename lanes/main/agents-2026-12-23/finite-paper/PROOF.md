@@ -49,7 +49,7 @@ The values of F may be as large as they like. The set S(x) must be computed from
  0 + b = b; (ω^e·n + r) + b = ins(e, n, r+b).
  0 ⊙ f = 0; a ⊙ 0 = a; (ω^e·n + r) ⊙ f = ω^{e+f} for f ≠ 0. (This is a·ω^f.)
 
-**2.2 Expressions and sums.** An *expression* is the seed, or a move ⟨n; p, q; c⟩ with a number n (its *stage*), expressions p, q and a sum c. A *sum* is a finite list of *terms* (o,e); o is none or an expression, the *atom* of the term; e is a notation. **hd(c)** is the atom of the first term of c, and it is the seed if c = [] or if the first term has no atom.
+**2.2 Expressions and sums.** An *expression* is the seed, or a move ⟨n; p, q; c⟩ with a number n (its *stage*), expressions p, q and a sum c. A *sum* is a finite list of *terms* (o,e); o is none or an expression, the *atom* of the term; e is a notation. **hd(c)** is the atom of the first term of c, and it is the seed if c = [] or if the first term has no atom. By *the first atom of c* we always mean the atom of the first term; if the first term has none, c has no first atom, even if a later term has one.
 
 **2.3 The comparator.** cmp(u,v), for two expressions, two terms or two sums, has one of the values <, ≡, >. −r is the reversed value.
  *Terms.* (none,e), (none,f): compare e, f. (none,e) against (b,f): <; (a,e) against (none,f): >. (a,e), (b,f): compare a, b; if a ≡ b, compare e, f.
@@ -225,6 +225,8 @@ All functions of sections 2 to 5 are p.r., and so are their graphs as tests. The
 | digits_d(i,s) | (i,s) | s | (i+1, rest of s) |
 | real_i(u) | (i,u) | u | (j,a), (j,b), (j, atoms of s) |
 | T_k(j) | (k,j) | k | (k−1,j) |
+| raise^m(p) (4.3); g^a(X) (1.4) | m, for fixed p; a, for fixed X | m; a | m−1; a−1 |
+| "g occurs in t", "f occurs in t" (1.4) | the tree t | its code | its components |
 | R_k(p) | (k,p) | p | (k+1,t); (k,p), (k,q), (k,K_i) |
 | the blocks of 5.3 | the word | its length | from left to right, with the list of the lengths so far |
 | D(m,k,P) | (m,k,P) | m | see 6.2 |
@@ -458,12 +460,12 @@ The older text is `lanes/main/agents-2026-12-23/finite-proof-second/PROOF.md` (2
 **The list that the verdict must cover.**
 1. *Totality* (sections 1, 6). Lemma 1.3, with a proof of your own. For each row of the table: do the calls listed include all calls of the definition, and does the size go down? For the comparator: all pairs in the clauses. For the parser: 6.2 (every piece ≤ P) and 6.3 (every choice uses a row).
 2. *Notations* (section 7): each law, with the place where normal form is used.
-3. *L1* (section 8): 8.1 to 8.6. For 8.3 write down each case of (D1), (D2) and of the conclusion, with the pair to which the hypothesis is applied.
+3. *The comparator* (section 8): 8.1 to 8.6. For 8.3 write down each case of (D1), (D2) and of the conclusion, with the pair to which the hypothesis is applied.
 4. *Sums and trees* (sections 9, 10, and 1.4 (1), (2)): for 10.4 one line for each of (A) to (D), each form of the right side and each component, with the instance of the hypothesis that is used.
 5. *Part (b)* (section 11). Which facts about canon, print and the parser are used?
 6. *Normal-form identities* (section 12): 12.6, 12.7, 12.9, 12.10 (3), 12.11, 12.12.
 7. *Legality* (13.1), with the induction on the stream.
-8. *Linearity* (13.2 to 13.4), and *L2* in the form of 14.1.
+8. *Linearity* (13.2 to 13.4), and 14.1.
 9. *Induction formulas.* For each induction: the variable, the variables that are universally quantified, and whether what remains is a p.r. test. The list is below. Is there any induction in the text that is not in it?
 10. *Comprehension.* Which infinite sets or sequences are formed? (The text says: the code set, the order, and the sequence (t_n) in section 11.) Is each Δ⁰₁ in the given data?
 11. *Definitions* (sections 2 to 5): is each of them unambiguous? Program them, if you can, and say on which inputs you ran the program. Section 5.6 has values to compare with.
