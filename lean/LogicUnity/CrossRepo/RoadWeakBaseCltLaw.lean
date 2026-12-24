@@ -340,7 +340,7 @@ theorem FacR.closed (h : FacR p x j) (e : len q = 1) (z : len (snd (ent q 0)) = 
   exact or_congr_right (iff_of_false (fun k => lexS_nil z k.2) fun k => lexS_nil z k.2)
 
 omit l in
-theorem times_iff (hm : Mrk j d) : TimesR x d p ↔ MulR j x p := ⟨fun ⟨i, _, h, k⟩ => hm.uniq h ▸ k, fun h => ⟨j, hm.lt, hm, h⟩⟩
+theorem times_iff (hm : Mrk j d) : TimesR x d p ↔ MulR j x p := ⟨fun ⟨_, _, h, k⟩ => hm.uniq h ▸ k, fun h => ⟨j, hm.lt, hm, h⟩⟩
 omit l in
 /-- t0. -/
 theorem times_nil (hm : Mrk j d) (e : len x = 0) : TimesR x d p ↔ len p = 0 := (times_iff hm).trans ⟨fun h => h.elim And.right fun h => absurd e h.1, fun h => .inl ⟨e, h⟩⟩
