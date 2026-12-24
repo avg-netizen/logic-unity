@@ -26,13 +26,13 @@
 
 **3. The known form.** `gap_iff_broken`: S < K iff there is a broken row. `interior_iff_broken`: `InteriorObstruction` holds iff cuts are cofinal below S and there is a broken row. One broken row is enough; the points of F need not be repaired together.
 
-**Also, for every positive core S** (`eq_iff_heads_kept`, no cuts needed): S = K iff for every finite F and every t < S some late copy above t keeps all rows over F whose head is a positive core below S or has `posNext (posNext p) = S`. This covers the last-cut case with `stageJump` < S too, which `eq_iff_core_heads_kept` did not. It is the same proof with one hypothesis less.
+**Also, for every positive core S** (`eq_iff_heads_kept`, no cuts needed): S = K iff for every finite F and every t < S some late copy above t keeps all rows over F whose head is a positive core below S or has `posNext (posNext p) = S`. This covers the last-cut case with `stageJump` < S too, which `eq_iff_core_heads_kept` did not. It is nearly the same proof. In class I it was enough to take F from the last cut on; here F is any finite set.
 
 ## Difference between the two cases
 
 | | cuts cofinal below S | last cut, S a positive core |
 |---|---|---|
-| rows that can change | one high point, which may be taken to be S | several high points possible |
+| rows that can change | one high point, which may be taken to be S | not limited to one high point by the proofs |
 | different late copies | change the same rows | not known to |
 | a failure is | one broken row | a finite set that no late copy serves |
 
@@ -40,7 +40,7 @@ The right column says what is proved, not that the left column fails there.
 
 ## Checks
 
-Official build `Build completed successfully (4475 jobs)`, kernel replay with `leanchecker` exit 0; all eight theorems: propext, Classical.choice, Quot.sound. From Gemini only `escapeAt_head_dichotomy` is used directly (in `Broken.head`; its module was read in N:check-closure-i); `changed_head` is ours. `eq_iff_heads_kept`, `changed_iff_broken`, `gap_iff_broken`, `interior_iff_broken` do not use that theorem.
+Official build `Build completed successfully (4475 jobs)`, kernel replay with `leanchecker` exit 0; all eight theorems: propext, Classical.choice, Quot.sound. From Gemini `escapeAt_head_dichotomy` is used directly, in `Broken.head`, and through it in `gap_iff_broken` and `interior_iff_broken` (there only for convenience: that the head escapes needs `escape_iff` alone). Its module was read in N:check-closure-i.
 
 ## Texts, old and new
 
