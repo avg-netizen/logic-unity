@@ -1,5 +1,5 @@
-steps checked 3385 {'And': 310, 'Or': 541, 'All': 330, 'Ex': 368, 'Ax': 810, 'Rep': 1026}
-steps checked 3298 {'All': 286, 'Ax': 803, 'Rep': 1028, 'And': 303, 'Or': 568, 'Ex': 310}
-steps checked 3413 {'Or': 593, 'Ax': 838, 'And': 338, 'Rep': 1041, 'All': 308, 'Ex': 295}
-steps checked 3278 {'Or': 530, 'Ex': 304, 'And': 300, 'Ax': 800, 'All': 290, 'Rep': 1054}
-steps checked 6054 {'Rep': 651, 'All': 609, 'Ax': 1875, 'And': 693, 'Cut': 382, 'Ex': 606, 'Or': 1238}
+steps checked 3297 {'And': 332, 'Or': 557, 'All': 280, 'Ex': 291, 'Ax': 832, 'Rep': 1005}
+steps checked 3292 {'All': 285, 'Ax': 836, 'Rep': 950, 'And': 336, 'Ex': 312, 'Or': 573}
+steps checked 3264 {'Or': 520, 'Ax': 802, 'And': 302, 'All': 332, 'Rep': 985, 'Ex': 323}
+steps checked 3247 {'Or': 545, 'Ex': 308, 'And': 302, 'Ax': 802, 'All': 312, 'Rep': 978}
+steps checked 5723 {'Rep': 753, 'And': 606, 'Or': 1081, 'Ax': 1753, 'All': 579, 'Ex': 604, 'Cut': 347}

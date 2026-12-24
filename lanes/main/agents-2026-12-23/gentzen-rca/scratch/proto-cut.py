@@ -49,7 +49,7 @@ def need(d):
     if k=='and': return frozenset({nf(('&',d[1],d[2]))})|rem(need(d[3]),d[1])|rem(need(d[4]),d[2])
     if k=='ex': return frozenset({nf(('E',d[1]))})|rem(need(d[3]),inst(0,d[2],d[1]))
     if k=='all': return frozenset({nf(('A',d[1]))})|rem(need(d[3]),inst(0,('f',d[2]),d[1]))
-    if k=='ind': return frozenset({nf(inst(0,d[3],d[1]))})|rem(need(d[4]),inst(0,Z,d[1]))|rem(need(d[5]),neg(inst(0,('f',d[2]),d[1])),inst(0,S(('f',d[2])),d[1]))
+    if k=='ind': return frozenset(X for X in [nf(inst(0,d[3],d[1]))] if not false(X))|rem(need(d[4]),inst(0,Z,d[1]))|rem(need(d[5]),neg(inst(0,('f',d[2]),d[1])),inst(0,S(('f',d[2])),d[1]))
     if k=='K': return rem(need(d[2]),d[1])|rem(need(d[3]),neg(d[1]))
     return need(d[1])
 def ok(d):
@@ -139,6 +139,10 @@ def rd(d):
 def check(d):
     """the claim of the step lemma for one closed derivation; returns the children, closed"""
     ty,P,x,ch=rd(d); N=need(d)
+    assert not any(false(X) for X in N),'false literal in need'
+    assert all(fv(X)<=free(d) for X in N),'free variables of need'
+    assert P is None or not fv(P),'principal closed'
+    assert ty!='Ex' or closed(x),'witness closed'
     add={'Ax':[], 'Rep':[()], 'Or':[(P[1+x],)] if ty=='Or' else 0, 'And':[(P[1],),(P[2],)] if ty=='And' else 0,'Ex':[(inst(0,x,P[1]),)] if ty=='Ex' else 0,
          'All':[(inst(0,('f',x),P[1]),)] if ty=='All' else 0,'Cut':[(P,),(neg(P),)] if ty=='Cut' else 0}[ty]
     if ty not in('Cut','Rep'): assert nf(P) in N,'principal'
@@ -179,11 +183,15 @@ def rdv(n):
     if r<.3: return ('or',random.randrange(2),rf(1),rf(1),rdv(n-1))
     if r<.38: return ('and',rf(1),rf(1),rdv(n-1),rdv(n-1))
     if r<.46: return ('ex',rf(1,1),rt(1),rdv(n-1))
+    if r<.5:
+        fresh[0]+=1; t=rt(1); e=('ax',1,Z,Z,Z,Z); return ('K',('=',t,t),('ax',1,Z,t,Z,Z),('ind',('!',t,t),fresh[0],rt(1),e,e))
     if r<.62:   # cut on a formula that both sides use
         C=rf(2); return ('K',C,pf(C,n,0),pf(C,n,0))
     if r<.78:
         d0=rdv(n-1); N=[X for X in need(d0)]
         C=random.choice(N) if N else rf(1); return ('K',C,d0,random.choice([rdv(n-1),pf(C,n,0)]))
+    if r<.86:   # induction on any formula, any premises (the conclusion may be a false literal)
+        fresh[0]+=1; return ('ind',rf(random.randrange(2),1),fresh[0],rt(1),rdv(n-1),rdv(n-1))
     if r<.93:   # induction with a step that is an instance of x=x -> Sx=Sx and the like
         fresh[0]+=1; a=fresh[0]; s=rt(0) if random.random()<.5 else Z; A=('=',('+',s,('b',0)),('+',s,('b',0))) if random.random()<.4 else ('=',('b',0),('b',0))
         if A[1]==('b',0): st=('ax',3,('f',a),('f',a),Z,Z); ba=('ax',1,Z,Z,Z,Z)

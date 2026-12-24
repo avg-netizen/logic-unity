@@ -6,8 +6,14 @@
 
 **Main decision.** I propose not to port `PaUseGentzenDescent` (3,239 lines), but to use a shorter reduction with the same ordinals. No step was found that RCA₀ does not carry.
 
+## Corrections after the second reading (E, `gentzen-read/NOTE.md`, 5a03f39)
+* **The step lemma below was false in one case**, as first written: a cut on C, with C from an axiom and ¬C the false closed conclusion of an *induction*. need₁ left out false closed literals only at axioms. Repair: need₁ leaves them out at every node; lemma: *need₁(d) contains no false closed literal*. The first test did not find this, because all its inductions had true conclusions; it now also makes inductions on arbitrary formulas.
+* The step lemma also says: the principal formula and the witness of an ∃-step are closed; every free variable of a formula in need₁(d) is free in d. For induction it uses γ < ω^γ.
+* Der demands that no bound variable is loose and that 0 is the only constant. The program checks neither.
+* *Change in the Lean version:* no substitution into derivations. A closed tree is a derivation of PAT together with an assignment of numbers to its free variables; the formulas are evaluated under the assignment. need₁ of such a leaf = the values of the formulas in need(d), without the false closed literals. So Der₁ is not needed as a second notion, and closedness holds by construction.
+
 ## 0. Open or weak
-1. Nothing here is proved in Lean. The step lemma (section 3) is proved by hand, by cases, and tested by a program on about 19,400 random steps.
+1. Nothing here is proved in Lean. The step lemma (section 3) is proved by hand, by cases, and tested by a program on 18,823 random steps.
 2. That PAT is Peano arithmetic is a statement of its own. The sentence is about PAT as written; module G7 below ties it to the usual axioms on ℕ.
 3. The idea (a derivation is read as a name for an infinitary one, with a node that lowers the cut rank) is known; I recall it from Buchholz's work on Gentzen's proof *(from memory, not checked)*. No novelty is claimed.
 4. The largest risk is the bookkeeping of substitution and of "the same up to values of closed terms" (G1, G2), not the ordinals.
@@ -39,7 +45,7 @@ Now: "some literal of Γ is true for all values", which is no finite check. It i
 The reduction works on a wider class of trees, "Der₁, need₁":
 * constants for all numbers n (instead of S…S0);
 * **formulas are compared after closed subterms are replaced by their values** (nf);
-* **need₁(axiom) leaves out false closed literals.**
+* **need₁ leaves out false closed literals, at every node** (corrected; first: only at axioms).
 Each derivation of PAT is one of these, with need₁(d) ⊆ need(d) up to nf. Then:
 | used in the old proof for | now |
 |---|---|
@@ -58,7 +64,7 @@ Compared with `PaUseGentzenDescent`: the same towers, but written into the deriv
 * *R d₀:* if d₀ gives Cut on C with e₀, e₁: Rep, the cut on C of R e₀ and R e₁. Otherwise as d₀, with R before each tree.
 * *cut on C of d₀, d₁:* if the formula of rd(d₀) is not C: as d₀, with the cut pulled into each tree. If it is C by an axiom: ¬C is false, so Rep with d₁. Otherwise the same for d₁ and ¬C. If both are principal: Cut on the smaller formula that the ∃- or ∨-side names (A(n) or one half), with the two trees "cut C of the premise and the other side".
 
-**Step lemma.** Let d be closed with Der₁(d). For each tree e of rd(d): Der₁(e); need₁(e) ⊆ need₁(d) plus the formula that the rule adds; **o(e) < o(d)**; dg(e) ≤ dg(d); e is closed (for ∀: only a is free). For Cut on D: rank D < dg(d). For Ax and the logical rules the principal formula is in need₁(d).
+**Step lemma.** Let d be closed with Der₁(d). For each tree e of rd(d): Der₁(e); need₁(e) ⊆ need₁(d) plus the formula that the rule adds; need₁(d) has no false closed literal; the principal formula and the witness are closed; **o(e) < o(d)**; dg(e) ≤ dg(d); e is closed (for ∀: only a is free). For Cut on D: rank D < dg(d). For Ax and the logical rules the principal formula is in need₁(d).
 *So if need₁(d) = ∅ and dg(d) = 0, the kind is Rep*, and the tree again has need₁ = ∅, dg = 0 and a smaller ordinal.
 
 *Why the ordinals fall:* # is strictly monotone on both sides (cut); α, β < γ gives ω^α # ω^β < ω^γ (R); n summands below ω^γ stay below ω^γ (ind).
@@ -67,7 +73,7 @@ Compared with `PaUseGentzenDescent`: the same towers, but written into the deriv
 
 There is no search for a suitable cut, no end-piece and no bubbling with one or two cut formulas (`reduceSuitable`, `SuitRes`).
 
-**Test** (`scratch/proto.py`, `proto.out`): random trees with all rules; every claim of the step lemma checked at about 19,400 steps, 382 of them with kind Cut. Five deliberate errors (no values, false literals kept, ind without ω, cut without its rank, free variables below ∀ forgotten) are each found by the same test. This is a computation; no tree tested had the empty sequent.
+**Test** (`scratch/proto.py`, `proto.out`), with the repair: random trees with all rules, also inductions on arbitrary formulas; every claim of the step lemma checked at 18,823 steps, 347 of them with kind Cut. Without the repair the same test fails at once ("need"). Five other deliberate errors were found by the version before the repair. This is a computation; no tree tested had the empty sequent.
 
 ## 4. Which induction each step needs
 | Step | Form | Principle |
