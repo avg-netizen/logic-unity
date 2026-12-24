@@ -32,4 +32,4 @@ def _root_.main (a : List String) : IO Unit := do
     c := c.insert k (c.getD k 0 + 1)
     if r ≠ some true then IO.println s!"{k} | budget {b}, {u-t} ms | {cs P} | {sh P}"
     (← IO.getStdout).flush
-  for x in c.toList do IO.println s!"{x.2}  {x.1}"
+  for y in c.toList do IO.println s!"{y.2}  {y.1}"

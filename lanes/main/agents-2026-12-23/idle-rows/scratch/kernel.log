@@ -1,0 +1,8 @@
+bigrun: exit 0, peak 5398 MB
+leanchecker RoadCrossRootTailLaws RoadCrossRootTailClass: exit 0
+bigrun: exit 0, peak 5603 MB
+leanchecker RoadCrossRootTailTest RoadCrossRootTailComp: exit 0
+bigrun: exit 0, peak 5778 MB
+leanchecker RoadCrossRootTailFinds RoadCrossRootTailOrder: exit 0
+bigrun: exit 0, peak 6669 MB
+leanchecker RoadCrossRootTailSeven: exit 0
