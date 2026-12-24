@@ -7,7 +7,7 @@ State of 23 December 2026, written for people who work on it. In words: `EXPOSIT
 ## Names of measures (`Meas{Names,Canon,Rank,Count,Two*}`; normal measures on all subsets of Ω)
 
 - Two names give the same measure below U iff they agree on a set in U; Mitchell's order and, for Ω well-ordered, the rank are read off the names (`same_iff`, `below_iff`, `rankIso`); at most 2^#Ω measures lie below U (`card_pred_le`); W is below U iff it belongs to the ultrapower by U (`mitchell_iff_mem`).
-- One name of W for all measures above it, if the rank of W is at most #Ω⁺ and at most #Ω measures share it (`absolute_of_few`); it can fail if more than 2^#Ω share it (`no_absolute_of_rank`). Open between these bounds.
+- One name of W for all measures above it, if the rank of W is below #Ω⁺ · #Ω⁺ and at most #Ω measures share it (`absolute_of_few_sq`); it can fail if more than 2^#Ω share it (`no_absolute_of_rank`), and under a hypothesis on the segments also between these bounds (`gap_fails`).
 
 ## Structures with a measure (`CoitPart*`, `CoitTwo*`, `CoitSig*`; no large cardinal)
 
