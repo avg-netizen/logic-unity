@@ -1,0 +1,7 @@
+same list at every level: tests 1364 per level {0: 341, 1: 341, 2: 341, 3: 341} failures 0
+a new list at every level: tests 8983 failures 0
+growth tests 2973 node calls 1796 (site at the start, limit row): {(True, False): 1195, (False, False): 601} failures 0
+{'grow': 900, 'growbad': 0, 'first': 173, 'firstbad': 0, 'aim': 346, 'aimbad': 0}
+entry with 2 rows: unit list (1, 2) True
+entry with 4 rows: unit list (1, 4) True
+entry with 8 rows: unit list (1, 8) True
