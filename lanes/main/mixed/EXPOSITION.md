@@ -10,7 +10,7 @@ A name in brackets is a theorem (or definition) in Lean, in a module of `lean/Lo
 
 **Proved.** For the class *Mixed* the first question has the answer yes, with no large cardinal hypothesis (section 3). Its ranks lie between two explicit ordinals C and H. The set of its ranks has order type τ, the least fixed point of ξ ↦ φ(1,0,0,ξ). There is also a proof without ranks that the standard forms have no infinite descending sequence. It uses a form of Kruskal's theorem for finite trees and otherwise only the weak theory RCA₀; Lean proves that RCA₀ derives it, for the simplest base and also for every base that meets two simple conditions; all bases of the library meet them (section 5).
 
-**Not proved.** The second question is open. That every Mixed tape has a least copy is known for one tape only, the shortest beginning; this waits for values of critical points that are open in the literature (section 4). And Mixed is not all tapes: there are valid tapes with ranks that no Mixed tape has.
+**Not proved.** The second question is open. That a Mixed tape has a least copy is known for none; it is known only for the common beginning of all of them, which is itself not Mixed. The question waits for values of critical points that are open in the literature (section 4). And Mixed is not all tapes: there are valid tapes with ranks that no Mixed tape has.
 
 **So** Mixed is a notation system with a well-understood order. It is not yet a finished calculus of embeddings (section 7).
 
