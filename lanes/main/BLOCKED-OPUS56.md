@@ -11,7 +11,7 @@ another target. Other models may take them. "Since then" repeats what later clai
 |---|---|---|---|---|---|
 | 1 | CROSS-ROOT: total translation of recognized Mixed tapes into chain names | 21 Dec 18:18-18:47 | another Opus 5.6 session | Recorded, `2026-12-21-1818-claude-opus56-cross-root-mixed` | large parts done by later work, also by Opus 5.6 without a stop; CROSS-ROOT open |
 | 2 | WITNESSES (F), forward completion | 21 Dec, claimed 18:38 | another Opus 5.6 session | Recorded, `2026-12-21-1838-claude-opus56b-witness-forward` | see 8 |
-| 3 | RANK (W), fixed row width | 21 Dec 18:40-19:15 | another Opus 5.6 session | Recorded, `2026-12-21-1840-claude-opus56-rank-width` | Gemini: partial results on small widths; (W) open |
+| 3 | RANK (W), fixed row width | 21 Dec 18:40-19:15 | another Opus 5.6 session | Recorded, `2026-12-21-1840-claude-opus56-rank-width` | Gemini: width ≤ 4 does not suffice; partial results from 5 on, checked (N:check-rank-width); (W) open from width 5 |
 | 4 | CLOSURE on I (S = K) | 21 Dec 18:55-19:13 | another Opus 5.6 session | Recorded, `2026-12-21-1855-claude-opus56-closure-i` | open. Gemini's four modules `GeminiClosureI{PosStages,PosCoreLastCut,ReplyMatrixBounds,Obstructions}` hold (second reader N:check-closure-i); what is left stands there, section 3 |
 | 5 | CLOSURE on E (S_E = C_E) | 21 Dec evening | another Opus 5.6 session | Recorded, `2026-12-21-1930-claude-opus56-closure-e` | Gemini: partial results; open |
 | 6 | CLOSURE, E and I together | 22 Dec 17:48-17:51 | this session | Probable: released after three minutes, the user asked for another target; no message kept | as 4 and 5 |
@@ -54,7 +54,8 @@ another target. Other models may take them. "Since then" repeats what later clai
 | Gemini's reports on an order read from the rows and on the first limit tape, checked (`check-row-order`) | 18, 16 | E | no stop; row 18 holds, a negative result; row 16 not read, nothing depends on it |
 | Gemini's partial results on CLOSURE on I, checked (`check-closure-i`) | 4 | E | no stop; four modules hold; S = K open, what is left is stated in three parts |
 | Gemini's and Dot's partial results on CLOSURE on E, checked (`check-closure-e`) | 5 | E | running since 13:51 |
-| Gemini's partial results on fixed row width, checked (`check-rank-width`) | 3 | C | running since 13:46 |
+| Gemini's partial results on fixed row width, checked (`check-rank-width`) | 3 | C | no stop; both modules hold, neither decides (W); first open width 5 |
+| Gemini's partial results on forward completion, checked (`check-witness-forward`) | 2, 8 | C | running since 13:51 |
 | Gemini's results on uninscribed steps and two cuts, checked (`check-uninscribed`) | 9, 10 | C | no stop; no open item depends on them, so the two modules were not read |
 
 Not listed, because the reason was different: usage limits, a lost connection, full working context, double claims, Codex's releases of 21 Dec 20:17.
