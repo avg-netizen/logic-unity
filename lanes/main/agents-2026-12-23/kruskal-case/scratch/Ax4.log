@@ -1,0 +1,11 @@
+'LogicUnity.CrossRepo.WeakBase.Kcn.covc_good_tgf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Kcn.J_can' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Uni.covc_gf_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Uni.covc_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Uni.gf_std' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Uni.gfSent_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Kcn.covc_good_tgf : ∀ {𝔐 : Model} [inst : RCA0 𝔐], GoodPairs {U | Cod U} Cov → GoodPairs {t | Kcn.Tgf t} Emb
+Uni.covc_between : Syn.Prv Syn.RCA (Syn.Fml.imp Uni.ktSent Uni.fuSent) ∧
+  Syn.Prv Syn.RCA (Syn.Fml.imp Uni.fuSent Uni.ntSent) ∧
+    Syn.Prv Syn.RCA (Syn.Fml.imp Uni.ntSent Uni.covcSent) ∧
+      Syn.Prv Syn.RCA (Syn.Fml.imp Uni.covcSent Uni.gfSent) ∧ Syn.Prv Syn.RCA (Syn.Fml.imp Uni.gfSent Uni.cfSent)
