@@ -17,7 +17,7 @@ The charter of the project asks for "the single algebraic or categorical object"
 
 ## 2. The laws
 
-**Total F.** Let j generate the free left-distributive algebra on one generator. The *n-th Laver table* is the left-distributive operation on {1, …, 2ⁿ} with a·1 = a+1 for a < 2ⁿ and 2ⁿ·1 = 1. Laver's function F counts critical points; F(0), …, F(4) are 0, 1, 2, 4, 16 *(known)*. It is total if and only if every word in j differs from the last element 2ⁿ in some table *(known: Dougherty and Jech)*. The second form is the hypothesis [`Leveled`]. It follows from the large cardinal axiom I3 *(known: Laver)*; no proof without large cardinals is known. **It is assumed in every statement below in which words occur.**
+**Total F.** Let j generate the free left-distributive algebra on one generator. The *n-th Laver table* is the left-distributive operation on {1, …, 2ⁿ} with a·1 = a+1 for a < 2ⁿ and 2ⁿ·1 = 1. Laver's function F counts critical points; F(0), …, F(3) are 0, 1, 2, 4 *(known)*, and F(4) ≥ 22 *(computed from the tables with up to 2²² elements: `lanes/main/agents-2026-12-23/audit-combined-2/scratch/laver2.c`)*. It is total if and only if every word in j differs from the last element 2ⁿ in some table *(known: Dougherty and Jech)*. The second form is the hypothesis [`Leveled`]. It follows from the large cardinal axiom I3 *(known: Laver)*; no proof without large cardinals is known. **It is assumed in every statement below in which words occur.**
 
 **Words and critical points.** A *word* is built from j with application and composition. Under total F every word has a critical point, and these are numbered 0, 1, 2, …: the number of a word c is the largest n such that c is 2ⁿ, the last element, in the n-th table [`index`, `zero_iff`]. A word c sends the critical point n to the critical point of c·w, where w is a word with critical point n [`point_eq`]. This map is strictly increasing [`point_mono`], and it fixes n if and only if n is smaller than the number of c [`point_fixed`].
 
@@ -44,7 +44,7 @@ The laws are not neutral: laws 2 and 4 contain the words and their action on cri
 | [`pins`] | all words, compared by their critical points; the product is composition | positions as this project writes them in its own finite patterns of embeddings | patterns of resemblance; a name is a word, no pattern occurs in it |
 | [`tables`] | the idempotents other than the identity in the inverse limit of the Laver tables; p ≤ q means p∘q = p | the Laver tables | the tables themselves, or the free algebra |
 | [`idempotents`] | free idempotent ultrafilters on finite nonempty lists of terms in j, compared by their *profiles* | idempotent ultrafilters | ultrafilters as such: two are equal here if they have the same profile, and those whose profile is the identity are left out |
-| [`critical`] | terms (n; F): a finite set F of positions, put into a critical point n < κ_|F|; two terms are equal if they agree after positions are added | dilators | dilators in general: it is one predilator, given by the critical points, at the order ℕ |
+| [`critical`] | terms (n; F): a finite set F of positions, put into a critical point n < κ_|F|; F may also contain auxiliary places between the positions, if n does not depend on them; two terms are equal if they agree after places are added | dilators | dilators in general: it is one predilator, given by the critical points, at the order ℕ |
 
 The profile of an ultrafilter is the limit of the products of its lists in the inverse limit of the tables.
 
@@ -102,7 +102,7 @@ Infinitely many marks cannot be pairwise related by ≤₂, since chains in ≤�
 | stays | moves | yes, in the fourth action [`rising_action`] |
 | moves | stays | no [`upper_follows`] |
 
-The two points cannot move by different marks, if the arrows are least (see below). In detail: let the names be the ordinals below C, with the laws just described and with least arrows that preserve ≤₂. If x is a mark or lies between two marks, then y lies before the next mark, and every word moves both by the same mark [`one_mark`, `one_mark_moves`]. Without least arrows this can fail, but only through the choice of the marks: in the third action, put the marks at the upper points of pairs instead [`one_mark_least`]. In the third action itself both points stay under all moves, or both lie behind the same mark [`towered_pairs`].
+The two points cannot move by different marks, if the arrows are least (see below). In detail: let the names be the ordinals below C, with the laws just described and with arrows of words that preserve ≤₂; and let each arrow be least for its values on the marks [`Least`]. If x is a mark or lies between two marks, then y lies before the next mark, and every word moves both by the same mark [`one_mark`, `one_mark_moves`]. Without this it can fail: in the third action, put the marks at the upper points of pairs instead [`one_mark_least`]. In the third action itself both points stay under all moves, or both lie behind the same mark [`towered_pairs`].
 
 **What the actions do not give.** They give no link between words and patterns.
 
