@@ -1,0 +1,7 @@
+== build1.log
+3606:✔ [3884/3887] Built LogicUnity.CrossRepo.RoadCrossRootMainPlainCla (1.0s)
+3607:✔ [3885/3887] Built LogicUnity.CrossRepo.RoadCrossRootMainCoitClaMul (2.9s)
+3608:✔ [3886/3887] Built LogicUnity.CrossRepo.RoadCrossRootMainCoitClaOne (2.3s)
+3609:✔ [3887/3887] Built LogicUnity.CrossRepo.RoadCrossRootMainPlainClaProof (2.4s)
+3610:Build completed successfully (3887 jobs).
+3611:EXIT 0 ; PEAK anonymous memory of a descendant: 332268 kB

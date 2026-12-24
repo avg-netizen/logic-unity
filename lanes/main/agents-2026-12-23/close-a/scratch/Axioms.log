@@ -1,0 +1,17 @@
+'LogicUnity.CrossRepo.MainCoitPart.Dir.Ale.dg_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.Dir.Ale.kap_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.Dir.Ale.plus_om' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.Dir.Ale.closed_len' depends on axioms: [propext, Classical.choice, Quot.sound]
+kappa_form : KappaForm
+'LogicUnity.CrossRepo.PlainMeas.kappa_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.PlainMeas.kappa_form_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.PlainMeas.two_kappas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.PlainMeas.short_same_kappa' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.PlainMeas.short_to_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.PlainMeas.large_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+def LogicUnity.CrossRepo.PlainMeas.KappaForm.{u} : Prop :=
+∀ (κ δ : Ordinal.{u}) (V : Set ZFSet.{u}),
+  Order.IsSuccLimit δ → κ < δ → NormalFor V κ δ → ∃ a, 0 < a ∧ κ = Ordinal.omega0 ^ Ordinal.omega0 ^ a
+def LogicUnity.CrossRepo.PlainMeas.KappaFormPlus.{u} : Prop :=
+∀ (κ δ : Ordinal.{u}) (V : Set ZFSet.{u}),
+  Ordinal.omega0 ≤ κ → succL V κ ≤ δ → NormalFor V κ δ → ∃ a, 0 < a ∧ κ = Ordinal.omega0 ^ Ordinal.omega0 ^ a
