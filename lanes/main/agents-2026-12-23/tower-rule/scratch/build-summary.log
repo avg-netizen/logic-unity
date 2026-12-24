@@ -1,0 +1,4 @@
+tower-rule: official build, 23 December 2026
+Build completed successfully (11022 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 623404 kB
+Audit.lean: 91 theorems; axioms at most propext, Classical.choice, Quot.sound
