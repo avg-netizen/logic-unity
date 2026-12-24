@@ -55,6 +55,7 @@ Section 6 says this in more detail.
 | KT(Σ) implies that no sequence of sources descends in value | `no_descent_src` | yes, `Uni.kt_src_prv` | `audit-method` |
 | KT(Σ) implies: in each sequence of recognized tapes a later one covers an earlier one | `cov_good` | yes, `Uni.kt_cov_prv` | sentence: `audit-final`; definitions: `kruskal-link` |
 | If in each sequence of canonical tapes a later one covers an earlier one, no sequence of them descends; KT(Σ) is not used | `no_descent_of_good` | yes, `Uni.cov_nd_prv` | `audit-combined-9`; the sentence: `audit-combined-11` |
+| The two statements above for canonical tapes, with "covers" replaced by a coded map of row positions that is defined without sources and trees | `Rcm.rcv_good`, `Rcm.no_descent_of_rcv` | no | none |
 | KT_ℓ(3) implies KT(Σ), and so the well-order | `Kru.kt_of_ktl`, `Kru.wo_of_ktl` | yes, `Uni.ktl_main` | `audit-kruskal`; the sentences: `audit-combined-7` |
 | KT(Σ) implies KT_ℓ(3) for one label | `Kru.one_of_kt` | yes, `Uni.kt_one_prv` | `audit-kruskal`; the sentence: `audit-combined-7` |
 | Two sources with the same printed rows have the same value | `Urd.unique_reading` | yes, `Uni.urd_prv` | `audit-unique`; the sentence: `audit-combined-11` |
