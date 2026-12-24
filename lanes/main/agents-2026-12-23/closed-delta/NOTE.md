@@ -55,7 +55,7 @@ taken from L_δ[V]. If nothing else is said, ω·δ = δ.
 
 **Agreement.**
 - `same_of_maps`: j : L_δ[V] → T and j' : L_δ'[V'] → T' keep bounded formulas, V and V' going to one C. If j(o) = j'(o) for all ordinals o < δ, δ', then L_a[V] = L_a[V'] for a ≤ δ, δ', V and V' agree on the common sets, and
-  j = j' there. `agree`: the case of the two iterates along θ. No condition that κ = κ'. It applies to stages too, since they are such structures.
+  j = j' there. `agree`: the case of the two iterates along θ. κ = κ' is no hypothesis, but it follows from the one on the maps [hand]. It applies to stages too, since they are such structures.
 - **`Stages.agree_club`**: θ regular and uncountable, |δ|, |δ'| < θ, all stages below θ of both structures well-founded. For a club of λ < θ: κ_λ = λ = κ'_λ, V_λ and V'_λ agree on the common sets, and the levels are the same
   up to the shorter length.
 

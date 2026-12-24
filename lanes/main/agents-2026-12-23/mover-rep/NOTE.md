@@ -19,7 +19,7 @@ Date 2026-12-23. Modules in `lean/LogicUnity/CrossRepo/`: `RoadCrossRootMainBenc
 
 **1. `Few` for `closedMovers`: true** (`closedMovers_few`). A copy depends only on the set of partial maps of the pattern, and on n points there are finitely many such sets.
 
-**2. The closure.** A mover of α is an increasing map from α into the ordinals. These are the maps between iterates: finitely or infinitely many pairs of indices belong to a mover iff some map M_α → M_γ that follows an increasing map of the indices takes the points κ_x to the points κ_y (`shift_iff`).
+**2. The closure.** A mover of α is an increasing map from α into the ordinals. These are the maps between iterates that follow an increasing map of the indices, seen on the points κ_i: finitely or infinitely many pairs of indices belong to a mover iff some map M_α → M_γ that follows an increasing map of the indices takes the points κ_x to the points κ_y (`shift_iff`).
 For x < y let the stop of x, y be the first point z, x ≤ z ≤ y, to which x cannot be moved while y stays fixed. A set is closed (`Cl`) if it contains the stops of its points. The stop is x + ω^ε, with ω^ε the leading term of y − x (`stop_iff`). Patterns and copies do not occur in this definition.
 - Every finite set lies in a least closed set, and that set is finite (`exists_hull`). A finite set is closed iff each of its points is tight over the one before (`cl_tuple`).
 - **`Closed` is not this closure.** It is a condition on patterns. Every finite set of points is a copy of a `Closed` pattern, the one without maps (`old_all`). And every pattern with movers that has the copy 0, ω, ω + 1 has the copy 0, 1, 2 (`old_blind`), so no pattern of the older level describes the closed set 0, ω, ω + 1.
