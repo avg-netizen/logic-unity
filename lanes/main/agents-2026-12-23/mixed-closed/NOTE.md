@@ -2,6 +2,16 @@
 
 24 December 2026, Claude (Opus 5.6), subagent. No second reader. Modules `RoadMixedDse{Tab,Charts,Dia,Clo,Pts}` in `lean/LogicUnity/CrossRepo/`. Points are the critical names, written as numbers, unless "arbitrary points" is said. A *row* is a list of points with a step; it *holds* if some word acts on it in this way.
 
+## 0. Corrections after the second reading (24 December, `audit-closed/NOTE.md`)
+
+The modules stay as they are. The text below is to be read with these corrections:
+
+1. "A table alone does not describe such a set" (sections 3 and 5) is proved for valid tapes in general (`valid_typesC_no`). For the tapes of Mixed it is open, as section 1 says.
+2. The diagram (`SameRows`) is complete only for rows of the kind that tapes use: at least three points and an allowed step. It does not contain all movements (`differ`, `other_step` in `audit-closed/scratch/Aud.lean`).
+3. "No tape and no word is mentioned" (section 3) should be: no single tape is mentioned; the kinds of rows are those of tapes, and a row holds if some word acts so.
+4. "Closure" is a condition on sets, not an operation: closed sets are not closed under union, and a name need not have a least closed superset.
+5. Missing below: `valid_not_least` (`RoadCrossRootMainBenchMixed`), by which least copies already fail for valid tapes as patterns under total F; the definition is for all valid tapes, and none is given for Mixed alone; no reason is given for the embeddings of `cld`.
+
 ## 1. Weak or missing, first
 
 1. **For Mixed tapes one question of part (a) stays open:** whether a chart of a Mixed tape has some Mixed tape that determines it (`TypesC` below). For all valid tapes the answer is no. For Mixed tapes `no_type` turns it into a comparison: it is enough to have two Mixed tapes of equal length with a common chart up to the last point and different least last points. Such charts have at least ten points and begin with a chart of the stem, so their values lie from 256 upward, where the exact values are open. That is row 11, and I stopped there. (That the shortest Mixed tape has eight rows is not proved here: the parser accepts none with 4 or 5 rows [computed, `Ev.log`], and the term `seed` gives eight.)
