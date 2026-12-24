@@ -1,0 +1,10 @@
+"""corr.py: suggested corrections (file, old, new); each old text must occur once. Run: python3 corr.py"""
+R='/home/other/storage/projects/palace2/projects/logic-unity/'
+C=[
+("ROADMAP-DETAILS.md","*Has:* Recognition from the raw tape, `Computable` in the sense of mathlib (`mixedOcc`), exact comparison, structural WQO, a canonical representative of least depth, literal base change,","In words, with all hypotheses: `lanes/main/mixed/EXPOSITION.md`.\n\n*Has:* Recognition from the raw tape, for the base ε `Computable` in the sense of mathlib (`mixedOcc`); exact comparison of two tapes whose base steps compute the same function F (`compare_right`), for the base ε computable (`mixed_compare`), and the same order of two terms over any two bases (`mixed_agree`); a structural WQO on the terms that the parser reads, not on the rows; a canonical representative of least depth (depth = number of nested base changes, not of rows); literal base change,"),
+("ROADMAP-DETAILS.md","**a chain name for the exact rank of every recognized tape, computed from the tape alone, with comparison** (A-R2404–A-R2410);","**a chain name for the exact rank of every recognized tape, with comparison** (A-R2404–A-R2410; `mixedName` is a search that is proved to end; that it is `Computable` is not stated; for the base ε a partial recursive function names exactly the Mixed tapes, `mixed_named` in `mixed-page/scratch/Extra.lean`, not audited);"),
+("ROADMAP.md","structural WQO; base change; the least chart of the stem [Lean, with hypotheses, N:stages].","structural WQO (on terms, not on rows); base change; the least chart of the stem [Lean, with hypotheses, N:stages]. In words: `lanes/main/mixed/EXPOSITION.md`."),
+("ROADMAP.md","The chain is also in Lean, without a formal system RCA₀ [Lean, `wo_of_tree_wqo_free`, with hypotheses, Details].","The chain is also in Lean, without a formal system RCA₀ [Lean, `wo_of_tree_wqo_free`, with hypotheses, Details]; as a statement this says nothing new, only its proof does. In words: `lanes/main/mixed/EXPOSITION.md`, section 5."),
+]
+if __name__=="__main__":
+    for f,o,n in C: print(f, open(R+f).read().count(o), n.count('|')-o.count('|'))

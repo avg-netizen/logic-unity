@@ -1,0 +1,534 @@
+@LogicUnity.CrossRepo.RoadCrossRoot.Plain.valid_iff : ∀ {P : LogicUnity.CrossRepo.RoadCrossRoot.Plain.Tape},
+  LogicUnity.CrossRepo.RoadCrossRoot.Plain.Valid P ↔ LogicUnity.CrossRepo.RawBLPWellFormed.Valid P
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.valid_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LogicUnity.CrossRepo.RoadCrossRoot.Plain.plainRank_iff : ∀ {P : LogicUnity.CrossRepo.RoadCrossRoot.Plain.Tape},
+  LogicUnity.CrossRepo.RoadCrossRoot.Plain.Valid P →
+    ∀ {x : Ordinal.{0}}, LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainRank P x ↔ LogicUnity.TrackA.Raw.HasRankRaw P x
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.plainRank_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LogicUnity.TrackA.Raw.hasRankRaw_unique : ∀ {p : LogicUnity.TrackA.Raw.Pat} {α β : Ordinal.{0}},
+  LogicUnity.TrackA.Raw.HasRankRaw p α → LogicUnity.TrackA.Raw.HasRankRaw p β → α = β
+'LogicUnity.TrackA.Raw.hasRankRaw_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LogicUnity.CrossRepo.MainStage2c.ranks_from_map : ∀ {o : Ordinal.{u_1}} {ho : Order.IsSuccPrelimit o}
+  (e : LogicUnity.CrossRepo.JointPinsRoom.Full.Limit.Stages.Hierarchy.RankEmbedding o),
+  LogicUnity.CrossRepo.JointPinsRoom.Full.Limit.Stages.Hierarchy.MovesObject e →
+    ∀ (P : LogicUnity.TrackA.Raw.Pat),
+      LogicUnity.CrossRepo.RawBLPWellFormed.Valid P → LogicUnity.CrossRepo.RawMacroLeaves.Ranked P
+'LogicUnity.CrossRepo.MainStage2c.ranks_from_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LogicUnity.CrossRepo.MainStage2c.ranks_from_measure : ∀ {Ω : Type u_1} [inst : LinearOrder Ω] [WellFoundedLT Ω]
+  (M : LogicUnity.CrossRepo.SubtleOmega.NormalMeasure Ω) (P : LogicUnity.TrackA.Raw.Pat),
+  LogicUnity.CrossRepo.RawBLPWellFormed.Valid P → LogicUnity.CrossRepo.RawMacroLeaves.Ranked P
+'LogicUnity.CrossRepo.MainStage2c.ranks_from_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity.CrossRepo.MainStage0.core_is_segment : ∀ (a : Ordinal.{0}),
+  (∃ U, a ∈ U ∧ Alexander313.Carlson.IsominimalOrdinalSet U) ↔ a < Alexander313.Carlson.coreBound
+'LogicUnity.CrossRepo.MainStage0.core_is_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity.CrossRepo.MainStage0.core_countable : Alexander313.Carlson.coreBound < Ordinal.omega 1
+'LogicUnity.CrossRepo.MainStage0.core_countable' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity.CrossRepo.MainStage0.height_is_buchholz : Alexander313.Carlson.coreBound =
+  LogicUnity.CrossRepo.DotBuchholzReference.O
+'LogicUnity.CrossRepo.MainStage0.height_is_buchholz' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity.CrossRepo.MainStage0.height_is_wilken : Alexander313.Carlson.coreBound =
+  LogicUnity.CrossRepo.Wilken2021.oneInf LogicUnity.CrossRepo.Wilken2021.stdΩ
+'LogicUnity.CrossRepo.MainStage0.height_is_wilken' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity.CrossRepo.MainStage2b.epsilon_member : LogicUnity.CrossRepo.BOPath.Above.Product.Jumps
+  LogicUnity.CrossRepo.BOPath.Above.Product.epsStep fun x => Ordinal.epsilon x
+'LogicUnity.CrossRepo.MainStage2b.epsilon_member' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LogicUnity.CrossRepo.PointerCover.Stack.Mixed.rank_raise : ∀
+  {F : LogicUnity.CrossRepo.PointerCover.Stack.K → LogicUnity.CrossRepo.PointerCover.Stack.K}
+  (t : LogicUnity.CrossRepo.PointerCover.Stack.Mixed),
+  LogicUnity.CrossRepo.PointerCover.Stack.Mixed.rank F t.raise =
+    LogicUnity.CrossRepo.PointerCover.Stack.Mixed.rank (LogicUnity.CrossRepo.BOPath.Above.Product.largeOn F) t
+'LogicUnity.CrossRepo.PointerCover.Stack.Mixed.rank_raise' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity.CrossRepo.BOPath.Above.Product.large_range : Set.range
+    LogicUnity.CrossRepo.BOPath.Above.Product.largeVeblen =
+  LogicUnity.CrossRepo.TransfiniteVeblenCodeSurj.LVset
+'LogicUnity.CrossRepo.BOPath.Above.Product.large_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity.CrossRepo.BOPath.Above.Product.large_zero : LogicUnity.CrossRepo.BOPath.Above.Product.largeVeblen 0 =
+  LogicUnity.CrossRepo.TransfiniteVeblenCodeSurj.LV
+'LogicUnity.CrossRepo.BOPath.Above.Product.large_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LogicUnity.CrossRepo.PointerCover.Stack.Mixed.move_eq : ∀ {d : ℕ}
+  {F : LogicUnity.CrossRepo.PointerCover.Stack.K → LogicUnity.CrossRepo.PointerCover.Stack.K}
+  {T : ℕ → LogicUnity.TrackA.Raw.Pat} {p q : LogicUnity.CrossRepo.PointerCover.Stack.Mixed}
+  {kids : Fin d → LogicUnity.CrossRepo.PointerCover.Stack.Mixed},
+  LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Exact T F q →
+    (∀ (i : Fin d), LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Exact T F (kids i)) →
+      ∀ (w : LogicUnity.CrossRepo.RawPointerWords.Word),
+        LogicUnity.CrossRepo.PointerCover.Stack.Mixed.rank F (p.move q d kids w) =
+          LogicUnity.CrossRepo.PointerCover.Stack.sectionAfter F
+            (LogicUnity.CrossRepo.PointerCover.Stack.Mixed.rank F p)
+            (LogicUnity.CrossRepo.PointerCover.Stack.Mixed.rank F q)
+            (LogicUnity.CrossRepo.PointerCover.Stack.amount
+              (LogicUnity.CrossRepo.PointerCover.Stack.Four.val F ∘
+                LogicUnity.CrossRepo.PointerCover.Stack.Diagram.fill
+                  (LogicUnity.CrossRepo.PointerCover.Stack.Four.atom 0) fun i => (kids i).shape)
+              d w)
+'LogicUnity.CrossRepo.PointerCover.Stack.Mixed.move_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MixedPage.mixed_ranked : ∀ {T : ℕ → LogicUnity.TrackA.Raw.Pat} {F : MixedPage.O✝ → MixedPage.O✝},
+  LogicUnity.CrossRepo.BOPath.Above.Product.Jumps T F →
+    ∀ {P : LogicUnity.TrackA.Raw.Pat},
+      LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Parse.InLanguage T P →
+        LogicUnity.CrossRepo.RawBLPWellFormed.Valid P ∧
+          ∃ x,
+            LogicUnity.TrackA.Raw.HasRankRaw P x ∧
+              Ordinal.omega0 ^ x = x ∧
+                Alexander313.Carlson.coreBound ≤ x ∧ x < LogicUnity.CrossRepo.PointerCover.Stack.height F
+'MixedPage.mixed_ranked' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LogicUnity.CrossRepo.MainStage2b.tape_recognized : ∀ {T : ℕ → LogicUnity.TrackA.Raw.Pat},
+  LogicUnity.CrossRepo.BOPath.Above.Product.Segment T →
+    ∀ (U : LogicUnity.TrackA.Raw.Pat),
+      (LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Parse.decode (T 5) U).isSome = true ↔
+        LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Parse.InLanguage T U
+'LogicUnity.CrossRepo.MainStage2b.tape_recognized' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity.CrossRepo.MainBench.mixedOcc : LogicUnity.CrossRepo.MainBench.MixedOcc
+'LogicUnity.CrossRepo.MainBench.mixedOcc' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LogicUnity.CrossRepo.MainStage2b.compare_answers : ∀ {T : ℕ → LogicUnity.TrackA.Raw.Pat}
+  {U V : LogicUnity.TrackA.Raw.Pat} {S : ℕ → LogicUnity.TrackA.Raw.Pat},
+  LogicUnity.CrossRepo.BOPath.Above.Product.Segment T →
+    LogicUnity.CrossRepo.BOPath.Above.Product.Segment S →
+      ((LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Parse.compareTapes (T 5) (S 5) U V).isSome = true ↔
+        LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Parse.InLanguage T U ∧
+          LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Parse.InLanguage S V)
+'LogicUnity.CrossRepo.MainStage2b.compare_answers' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LogicUnity.CrossRepo.MainStage2b.compare_right : ∀ {T : ℕ → LogicUnity.TrackA.Raw.Pat}
+  {F : LogicUnity.CrossRepo.PointerCover.Stack.K → LogicUnity.CrossRepo.PointerCover.Stack.K}
+  {U V : LogicUnity.TrackA.Raw.Pat} {S : ℕ → LogicUnity.TrackA.Raw.Pat} {r : Ordering},
+  LogicUnity.CrossRepo.BOPath.Above.Product.Jumps T F →
+    LogicUnity.CrossRepo.BOPath.Above.Product.Jumps S F →
+      LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Parse.compareTapes (T 5) (S 5) U V = some r →
+        LogicUnity.CrossRepo.RawBLPWellFormed.Valid U ∧
+          LogicUnity.CrossRepo.RawBLPWellFormed.Valid V ∧
+            ∃ x y, LogicUnity.TrackA.Raw.HasRankRaw U x ∧ LogicUnity.TrackA.Raw.HasRankRaw V y ∧ r.Compares x y
+'LogicUnity.CrossRepo.MainStage2b.compare_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity.CrossRepo.MainBench.mixed_compare : LogicUnity.CrossRepo.MainBench.CompareBy
+  (LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Parse.InLanguage LogicUnity.CrossRepo.BOPath.Above.Product.epsStep)
+  LogicUnity.TrackA.Raw.HasRankRaw
+'LogicUnity.CrossRepo.MainBench.mixed_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LogicUnity.CrossRepo.MainBench.mixed_agree : ∀ {T S : ℕ → LogicUnity.TrackA.Raw.Pat}
+  {F G : LogicUnity.CrossRepo.PointerCover.Stack.K → LogicUnity.CrossRepo.PointerCover.Stack.K},
+  LogicUnity.CrossRepo.BOPath.Above.Product.Jumps T F →
+    LogicUnity.CrossRepo.BOPath.Above.Product.Jumps S G →
+      ∀ {p q : LogicUnity.CrossRepo.PointerCover.Stack.Mixed},
+        p.legal →
+          q.legal →
+            ∃ x y x' y',
+              LogicUnity.TrackA.Raw.HasRankRaw (LogicUnity.CrossRepo.PointerCover.Stack.Mixed.tape T p) x ∧
+                LogicUnity.TrackA.Raw.HasRankRaw (LogicUnity.CrossRepo.PointerCover.Stack.Mixed.tape T q) y ∧
+                  LogicUnity.TrackA.Raw.HasRankRaw (LogicUnity.CrossRepo.PointerCover.Stack.Mixed.tape S p) x' ∧
+                    LogicUnity.TrackA.Raw.HasRankRaw (LogicUnity.CrossRepo.PointerCover.Stack.Mixed.tape S q) y' ∧
+                      (x ≤ y ↔ x' ≤ y')
+'LogicUnity.CrossRepo.MainBench.mixed_agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LogicUnity.CrossRepo.MainStage2b.canonical_exists : ∀ {T : ℕ → LogicUnity.TrackA.Raw.Pat}
+  {F : LogicUnity.CrossRepo.PointerCover.Stack.K → LogicUnity.CrossRepo.PointerCover.Stack.K}
+  {U : LogicUnity.TrackA.Raw.Pat} {x : LogicUnity.CrossRepo.PointerCover.Stack.K},
+  LogicUnity.CrossRepo.BOPath.Above.Product.Jumps T F →
+    LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Parse.InLanguage T U →
+      LogicUnity.TrackA.Raw.HasRankRaw U x →
+        ∃ V,
+          LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.rewriteTape (T 5) (T 5) U = some V ∧
+            LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.standard (T 5) V ∧
+              LogicUnity.CrossRepo.RawBLPWellFormed.Valid V ∧ LogicUnity.TrackA.Raw.HasRankRaw V x
+'LogicUnity.CrossRepo.MainStage2b.canonical_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LogicUnity.CrossRepo.MainStage2b.canonical_unique : ∀ {T : ℕ → LogicUnity.TrackA.Raw.Pat}
+  {F : LogicUnity.CrossRepo.PointerCover.Stack.K → LogicUnity.CrossRepo.PointerCover.Stack.K}
+  {U V : LogicUnity.TrackA.Raw.Pat} {x : LogicUnity.CrossRepo.PointerCover.Stack.K},
+  LogicUnity.CrossRepo.BOPath.Above.Product.Jumps T F →
+    LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.standard (T 5) U →
+      LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.standard (T 5) V →
+        LogicUnity.TrackA.Raw.HasRankRaw U x → LogicUnity.TrackA.Raw.HasRankRaw V x → U = V
+'LogicUnity.CrossRepo.MainStage2b.canonical_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LogicUnity.CrossRepo.MainStage2b.canonical_least_depth : ∀ {T : ℕ → LogicUnity.TrackA.Raw.Pat}
+  {F : LogicUnity.CrossRepo.PointerCover.Stack.K → LogicUnity.CrossRepo.PointerCover.Stack.K}
+  {p q : LogicUnity.CrossRepo.PointerCover.Stack.Mixed},
+  LogicUnity.CrossRepo.BOPath.Above.Product.Jumps T F →
+    p.legal →
+      LogicUnity.CrossRepo.PointerCover.Stack.Mixed.rank F p ≤ LogicUnity.CrossRepo.PointerCover.Stack.Mixed.rank F q →
+        LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Parse.Bounded q.depth
+          (LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.canonical p)
+'LogicUnity.CrossRepo.MainStage2b.canonical_least_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LogicUnity.CrossRepo.MainStage2b.base_change : {T : ℕ → LogicUnity.TrackA.Raw.Pat} →
+  {F : LogicUnity.CrossRepo.PointerCover.Stack.K → LogicUnity.CrossRepo.PointerCover.Stack.K} →
+    {S : ℕ → LogicUnity.TrackA.Raw.Pat} →
+      {G : LogicUnity.CrossRepo.PointerCover.Stack.K → LogicUnity.CrossRepo.PointerCover.Stack.K} →
+        LogicUnity.CrossRepo.BOPath.Above.Product.Jumps T F →
+          LogicUnity.CrossRepo.BOPath.Above.Product.Jumps S G →
+            LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.before ≃r
+              LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.before
+'LogicUnity.CrossRepo.MainStage2b.base_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity.CrossRepo.MainStage2b.positions_type : Ordinal.type
+    LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.before =
+  Ordinal.deriv (LogicUnity.CrossRepo.FiniteArityVeblen.V (fun x => Ordinal.omega0 ^ x) [1, 0, 0]) 0
+'LogicUnity.CrossRepo.MainStage2b.positions_type' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LogicUnity.CrossRepo.MainStage2b.positions_type_all : ∀ {T : ℕ → LogicUnity.TrackA.Raw.Pat}
+  {F : LogicUnity.CrossRepo.PointerCover.Stack.K → LogicUnity.CrossRepo.PointerCover.Stack.K}
+  (g : LogicUnity.CrossRepo.BOPath.Above.Product.Jumps T F),
+  Ordinal.type LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.before =
+    Ordinal.deriv (LogicUnity.CrossRepo.FiniteArityVeblen.V (fun x => Ordinal.omega0 ^ x) [1, 0, 0]) 0
+'LogicUnity.CrossRepo.MainStage2b.positions_type_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.Calibration.type_low : ∀ {T : ℕ → LogicUnity.TrackA.Raw.Pat}
+  {F : LogicUnity.CrossRepo.PointerCover.Stack.K → LogicUnity.CrossRepo.PointerCover.Stack.K}
+  (g : LogicUnity.CrossRepo.BOPath.Above.Product.Jumps T F) (n : ℕ),
+  Ordinal.type
+      (Subrel LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.before
+        (LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.Calibration.low (T 5) n)) =
+    (LogicUnity.CrossRepo.FiniteArityVeblen.V (fun x => Ordinal.omega0 ^ x) [1, 0, 0])^[n + 1] 0
+'LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.Calibration.type_low' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@LogicUnity.CrossRepo.PointerCover.Stack.height_least : ∀
+  {F : LogicUnity.CrossRepo.PointerCover.Stack.K → LogicUnity.CrossRepo.PointerCover.Stack.K}
+  {T : ℕ → LogicUnity.TrackA.Raw.Pat},
+  LogicUnity.CrossRepo.BOPath.Above.Product.Jumps T F →
+    IsLeast
+      {z | Alexander313.Carlson.coreBound < z ∧ ∀ (n : ℕ), LogicUnity.CrossRepo.PointerCover.Stack.stage F n z = z}
+      (LogicUnity.CrossRepo.PointerCover.Stack.height F)
+'LogicUnity.CrossRepo.PointerCover.Stack.height_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LogicUnity.CrossRepo.PointerCover.Stack.Mixed.cofinal : ∀
+  {F : LogicUnity.CrossRepo.PointerCover.Stack.K → LogicUnity.CrossRepo.PointerCover.Stack.K}
+  {T : ℕ → LogicUnity.TrackA.Raw.Pat},
+  LogicUnity.CrossRepo.BOPath.Above.Product.Jumps T F →
+    ∀ (x : LogicUnity.CrossRepo.PointerCover.Stack.K),
+      x < LogicUnity.CrossRepo.PointerCover.Stack.height F ↔
+        ∃ p,
+          p.legal ∧
+            LogicUnity.CrossRepo.RawBLPWellFormed.Valid (LogicUnity.CrossRepo.PointerCover.Stack.Mixed.tape T p) ∧
+              ∃ r, LogicUnity.TrackA.Raw.HasRankRaw (LogicUnity.CrossRepo.PointerCover.Stack.Mixed.tape T p) r ∧ x < r
+'LogicUnity.CrossRepo.PointerCover.Stack.Mixed.cofinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+MixedPage.mixed_named : ∃ f,
+  Partrec f ∧
+    (∀ (P : LogicUnity.TrackA.Raw.Pat),
+        (f P).Dom ↔
+          LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Parse.InLanguage
+            LogicUnity.CrossRepo.BOPath.Above.Product.epsStep P) ∧
+      ∀ (P : LogicUnity.TrackA.Raw.Pat),
+        ∀ i ∈ f P,
+          ∃ x,
+            LogicUnity.TrackA.Raw.HasRankRaw P x ∧
+              LogicUnity.CrossRepo.RoadCrossRoot.Walk.denotesC LogicUnity.CrossRepo.BOPath.Above.Product.epsStep i x
+'MixedPage.mixed_named' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LogicUnity.CrossRepo.MainStage2b.chain_name_domain : ∀ {T : ℕ → LogicUnity.TrackA.Raw.Pat}
+  {F : LogicUnity.Lanes.AstraA.O → LogicUnity.Lanes.AstraA.O} {P : LogicUnity.TrackA.Raw.Pat}
+  (g : LogicUnity.CrossRepo.BOPath.Above.Product.Jumps T F),
+  (LogicUnity.CrossRepo.RoadCrossRoot.Calc.mixedName g P).isSome = true ↔
+    LogicUnity.CrossRepo.RoadCrossRoot.Calc.recognized T P = true
+'LogicUnity.CrossRepo.MainStage2b.chain_name_domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LogicUnity.CrossRepo.MainStage2b.chain_name_exact : ∀ {T : ℕ → LogicUnity.TrackA.Raw.Pat}
+  {F : LogicUnity.Lanes.AstraA.O → LogicUnity.Lanes.AstraA.O} {P : LogicUnity.TrackA.Raw.Pat} {ij : ℕ × ℕ}
+  (g : LogicUnity.CrossRepo.BOPath.Above.Product.Jumps T F),
+  LogicUnity.CrossRepo.RoadCrossRoot.Calc.mixedName g P = some ij →
+    LogicUnity.CrossRepo.RawBLPWellFormed.Valid P ∧
+      LogicUnity.CrossRepo.RoadCrossRoot.accepts T ij = true ∧
+        ∃ x,
+          LogicUnity.TrackA.Raw.HasRankRaw P x ∧
+            LogicUnity.CrossRepo.RoadCrossRoot.denotes T ij x ∧
+              x < LogicUnity.CrossRepo.PointerCover.Stack.height F ∧
+                (∀ (n : ℕ), (∃ c, LogicUnity.CrossRepo.RoadCrossRoot.denotes T (n, c) x) ↔ ij.1 ≤ n) ∧
+                  ∀ (kl : ℕ × ℕ) (y : LogicUnity.CrossRepo.RoadCrossRoot.O✝),
+                    LogicUnity.CrossRepo.RoadCrossRoot.denotes T kl y →
+                      (LogicUnity.CrossRepo.RoadCrossRoot.cmpName T kl ij).Compares y x
+'LogicUnity.CrossRepo.MainStage2b.chain_name_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LogicUnity.CrossRepo.MainStage2b.chain_name_equal : ∀ {T : ℕ → LogicUnity.TrackA.Raw.Pat}
+  {F : LogicUnity.Lanes.AstraA.O → LogicUnity.Lanes.AstraA.O} {P X : LogicUnity.TrackA.Raw.Pat}
+  {x y : LogicUnity.Lanes.AstraA.O} {ij kl : ℕ × ℕ} (g : LogicUnity.CrossRepo.BOPath.Above.Product.Jumps T F),
+  LogicUnity.CrossRepo.RoadCrossRoot.Calc.mixedName g P = some ij →
+    LogicUnity.CrossRepo.RoadCrossRoot.Calc.mixedName g X = some kl →
+      LogicUnity.TrackA.Raw.HasRankRaw P x → LogicUnity.TrackA.Raw.HasRankRaw X y → (ij = kl ↔ x = y)
+'LogicUnity.CrossRepo.MainStage2b.chain_name_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LogicUnity.CrossRepo.MainStage2b.chain_name_order : ∀ {T : ℕ → LogicUnity.TrackA.Raw.Pat}
+  {F : Ordinal.{0} → Ordinal.{0}} (g : LogicUnity.CrossRepo.BOPath.Above.Product.Jumps T F)
+  (p q : LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.Code (T 5)),
+  LogicUnity.CrossRepo.RoadCrossRoot.ltName T (LogicUnity.CrossRepo.RoadCrossRoot.Calc.codeName g p)
+        (LogicUnity.CrossRepo.RoadCrossRoot.Calc.codeName g q) =
+      true ↔
+    LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.before p q
+'LogicUnity.CrossRepo.MainStage2b.chain_name_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LogicUnity.CrossRepo.MainStage2b.chain_name_cofinal : ∀ {T : ℕ → LogicUnity.TrackA.Raw.Pat}
+  {F : Ordinal.{0} → Ordinal.{0}} (g : LogicUnity.CrossRepo.BOPath.Above.Product.Jumps T F) {ij : ℕ × ℕ},
+  LogicUnity.CrossRepo.RoadCrossRoot.accepts T ij = true →
+    ∃ p,
+      (LogicUnity.CrossRepo.RoadCrossRoot.Calc.codeName g p).1 = ij.1 ∧
+        LogicUnity.CrossRepo.RoadCrossRoot.ltName T ij (LogicUnity.CrossRepo.RoadCrossRoot.Calc.codeName g p) = true
+'LogicUnity.CrossRepo.MainStage2b.chain_name_cofinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LogicUnity.CrossRepo.MainStage2b.runs_right : ∀ {T : ℕ → LogicUnity.TrackA.Raw.Pat}
+  {F : LogicUnity.Lanes.AstraA.O → LogicUnity.Lanes.AstraA.O} {P : LogicUnity.TrackA.Raw.Pat} {fuel : ℕ},
+  LogicUnity.CrossRepo.BOPath.Above.Product.Jumps T F →
+    ∀ {i : LogicUnity.CrossRepo.RoadCrossRoot.Walk.CutAddr},
+      LogicUnity.CrossRepo.RoadCrossRoot.Walk.transMixedR T fuel P = some i →
+        LogicUnity.CrossRepo.RoadCrossRoot.Walk.acceptsC T i = true ∧
+          LogicUnity.CrossRepo.RawBLPWellFormed.Valid P ∧
+            ∃ x,
+              LogicUnity.TrackA.Raw.HasRankRaw P x ∧
+                LogicUnity.CrossRepo.RoadCrossRoot.Walk.denotesC T i x ∧
+                  x < LogicUnity.CrossRepo.PointerCover.Stack.height F
+'LogicUnity.CrossRepo.MainStage2b.runs_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LogicUnity.CrossRepo.MainStage2b.runs_total : ∀ {T : ℕ → LogicUnity.TrackA.Raw.Pat} {F : Ordinal.{0} → Ordinal.{0}}
+  {p : LogicUnity.CrossRepo.PointerCover.Stack.Mixed},
+  LogicUnity.CrossRepo.BOPath.Above.Product.Jumps T F →
+    p.legal →
+      ∃ fuel ms,
+        LogicUnity.CrossRepo.RoadCrossRoot.Walk.transMixedR T fuel
+              (LogicUnity.CrossRepo.PointerCover.Stack.Mixed.tape T p) =
+            some
+              (LogicUnity.CrossRepo.RoadCrossRoot.Calc.lastStage
+                  (LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.form p),
+                ms) ∧
+          LogicUnity.CrossRepo.RoadCrossRoot.Walk.denotesC T
+            (LogicUnity.CrossRepo.RoadCrossRoot.Calc.lastStage
+                (LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.form p),
+              ms)
+            (LogicUnity.CrossRepo.PointerCover.Stack.Mixed.rank F p)
+'LogicUnity.CrossRepo.MainStage2b.runs_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity.CrossRepo.MainStage2b.run_example : LogicUnity.CrossRepo.RoadCrossRoot.Walk.transMixedR
+    LogicUnity.CrossRepo.BOPath.Above.Product.epsStep 27
+    (LogicUnity.CrossRepo.PointerCover.Stack.Mixed.tape LogicUnity.CrossRepo.BOPath.Above.Product.epsStep
+      LogicUnity.CrossRepo.RoadCrossRoot.Calc.first) =
+  some (0, LogicUnity.CrossRepo.RoadCrossRoot.Walk.moveWalk)
+'LogicUnity.CrossRepo.MainStage2b.run_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity.CrossRepo.MainStage2b.tapes_wqo : ∀ (b f : ℕ → LogicUnity.TrackA.Raw.Pat),
+  (∀ (i : ℕ), (LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Parse.decode (b i) (f i)).isSome = true) →
+    ∃ i j, i < j ∧ LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Parse.covers (b i) (b j) (f i) (f j) = true
+'LogicUnity.CrossRepo.MainStage2b.tapes_wqo' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LogicUnity.CrossRepo.MainStage2b.tapes_wqo_monotone : ∀ {T : ℕ → LogicUnity.TrackA.Raw.Pat}
+  {F : LogicUnity.CrossRepo.PointerCover.Stack.K → LogicUnity.CrossRepo.PointerCover.Stack.K}
+  {U V : LogicUnity.TrackA.Raw.Pat} {S : ℕ → LogicUnity.TrackA.Raw.Pat}
+  {G : LogicUnity.CrossRepo.PointerCover.Stack.K → LogicUnity.CrossRepo.PointerCover.Stack.K}
+  {x y : LogicUnity.CrossRepo.PointerCover.Stack.K},
+  LogicUnity.CrossRepo.BOPath.Above.Product.Jumps T F →
+    LogicUnity.CrossRepo.BOPath.Above.Product.Jumps S G →
+      F ≤ G →
+        LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Parse.covers (T 5) (S 5) U V = true →
+          LogicUnity.TrackA.Raw.HasRankRaw U x → LogicUnity.TrackA.Raw.HasRankRaw V y → x ≤ y
+'LogicUnity.CrossRepo.MainStage2b.tapes_wqo_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LogicUnity.CrossRepo.MainStage2b.beta_ranks : ∀ {T : ℕ → LogicUnity.TrackA.Raw.Pat}
+  {F : LogicUnity.CrossRepo.PointerCover.Stack.K → LogicUnity.CrossRepo.PointerCover.Stack.K}
+  (g : LogicUnity.CrossRepo.BOPath.Above.Product.Jumps T F) {S : Type u_1}
+  (C : LogicUnity.CrossRepo.CarlsonRankedBetaCalculus.RuleSystem S) (s : S)
+  (u : LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.Code (T 5)),
+  LogicUnity.CrossRepo.CarlsonRankedBetaCalculus.Derivable
+      (LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.Calibration.movingRanked (T 5) C) (s, u) ↔
+    LogicUnity.CrossRepo.CarlsonRankedBetaCalculus.Derivable
+      (LogicUnity.CrossRepo.CarlsonRankedBetaCalculus.RankedProd C fun x1 x2 => x1 < x2)
+      (s, LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.Calibration.idxOf g u)
+'LogicUnity.CrossRepo.MainStage2b.beta_ranks' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LogicUnity.CrossRepo.MainStage2b.beta_cut_free : ∀ {T : ℕ → LogicUnity.TrackA.Raw.Pat}
+  {F : LogicUnity.CrossRepo.PointerCover.Stack.K → LogicUnity.CrossRepo.PointerCover.Stack.K}
+  (g : LogicUnity.CrossRepo.BOPath.Above.Product.Jumps T F) {Γ : LogicUnity.CrossRepo.CarlsonRankedBetaCalculus.Sequent}
+  (u v : LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.Code (T 5)),
+  (Γ, u) ∈
+      LogicUnity.CrossRepo.CarlsonRankedBetaCalculus.PseudoderivableSet
+        (LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.Calibration.movingRanked (T 5)
+          (LogicUnity.CrossRepo.CarlsonRankedBetaCalculus.CInf
+            (LogicUnity.CrossRepo.CarlsonRankedBetaCalculus.SigmaAt
+              (LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.Calibration.idxOf g v)))) →
+    LogicUnity.CrossRepo.CarlsonRankedBetaCalculus.Derivable
+      (LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.Calibration.movingRanked (T 5)
+        (LogicUnity.CrossRepo.CarlsonRankedBetaCalculus.CInf ∅))
+      (Γ, LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.Calibration.movingReserve g u v)
+'LogicUnity.CrossRepo.MainStage2b.beta_cut_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LogicUnity.CrossRepo.MainStage2b.beta_consistent : ∀ {T : ℕ → LogicUnity.TrackA.Raw.Pat}
+  {F : LogicUnity.CrossRepo.PointerCover.Stack.K → LogicUnity.CrossRepo.PointerCover.Stack.K},
+  LogicUnity.CrossRepo.BOPath.Above.Product.Jumps T F →
+    ∀ (u : LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.Code (T 5))
+      (cuts : Set LogicUnity.CrossRepo.CarlsonRankedBetaCalculus.IFormula),
+      (∅, u) ∉
+        LogicUnity.CrossRepo.CarlsonRankedBetaCalculus.PseudoderivableSet
+          (LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.Calibration.movingRanked (T 5)
+            (LogicUnity.CrossRepo.CarlsonRankedBetaCalculus.CInf cuts))
+'LogicUnity.CrossRepo.MainStage2b.beta_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity.CrossRepo.MainStage2b.beta_reversal : ∀
+  (r :
+    LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.QiCode →
+      LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.QiCode → Prop)
+  (cuts : Set LogicUnity.CrossRepo.CarlsonRankedBetaCalculus.IFormula),
+  WellFounded r ↔
+    ∀ (u : LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.QiCode),
+      (∅, u) ∉
+        LogicUnity.CrossRepo.CarlsonRankedBetaCalculus.PseudoderivableSet
+          (LogicUnity.CrossRepo.CarlsonRankedBetaCalculus.RankedProd
+            (LogicUnity.CrossRepo.CarlsonRankedBetaCalculus.CInf cuts) r)
+'LogicUnity.CrossRepo.MainStage2b.beta_reversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+MixedPage.succ_attained : ∃ P,
+  LogicUnity.CrossRepo.RawBLPWellFormed.Valid P ∧
+    LogicUnity.TrackA.Raw.HasRankRaw P (Alexander313.Carlson.coreBound + 1)
+'MixedPage.succ_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MixedPage.missed_succ : ∀ {T : ℕ → LogicUnity.TrackA.Raw.Pat} {F : MixedPage.O✝ → MixedPage.O✝},
+  LogicUnity.CrossRepo.BOPath.Above.Product.Jumps T F →
+    ∀ (p : LogicUnity.CrossRepo.PointerCover.Stack.Mixed),
+      p.legal → LogicUnity.CrossRepo.PointerCover.Stack.Mixed.rank F p ≠ Alexander313.Carlson.coreBound + 1
+'MixedPage.missed_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MixedPage.heights_attained : ∀ {T : ℕ → LogicUnity.TrackA.Raw.Pat} {F : MixedPage.O✝ → MixedPage.O✝},
+  LogicUnity.CrossRepo.BOPath.Above.Product.Jumps T F →
+    ∀ (n : ℕ),
+      ∃ P,
+        LogicUnity.CrossRepo.RawBLPWellFormed.Valid P ∧
+          LogicUnity.TrackA.Raw.HasRankRaw P
+            (LogicUnity.CrossRepo.PointerCover.Stack.ceilingAt (LogicUnity.CrossRepo.PointerCover.Stack.stage F n))
+'MixedPage.heights_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MixedPage.missed_heights : ∀ {T : ℕ → LogicUnity.TrackA.Raw.Pat} {F : MixedPage.O✝ → MixedPage.O✝},
+  LogicUnity.CrossRepo.BOPath.Above.Product.Jumps T F →
+    ∀ (n : ℕ) (p : LogicUnity.CrossRepo.PointerCover.Stack.Mixed),
+      LogicUnity.CrossRepo.PointerCover.Stack.Mixed.rank F p ≠
+        LogicUnity.CrossRepo.PointerCover.Stack.ceilingAt (LogicUnity.CrossRepo.PointerCover.Stack.stage F n)
+'MixedPage.missed_heights' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LogicUnity.CrossRepo.RoadRankA.attained : ∀ {T : ℕ → LogicUnity.TrackA.Raw.Pat}
+  {F : LogicUnity.CrossRepo.RoadRankA.O✝ → LogicUnity.CrossRepo.RoadRankA.O✝},
+  LogicUnity.CrossRepo.BOPath.Above.Product.Jumps T F →
+    (∃ P,
+        LogicUnity.CrossRepo.RawBLPWellFormed.Valid P ∧
+          LogicUnity.Lanes.AstraA2.Stable P ∧
+            LogicUnity.TrackA.Raw.HasRankRaw P (LogicUnity.CrossRepo.PointerCover.Stack.height F)) ∧
+      ∀ (U : LogicUnity.TrackA.Raw.Pat) (a : Ordinal.{0}),
+        LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Parse.InLanguage T U →
+          LogicUnity.TrackA.Raw.HasRankRaw U a → a < LogicUnity.CrossRepo.PointerCover.Stack.height F
+'LogicUnity.CrossRepo.RoadRankA.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LogicUnity.CrossRepo.RoadRankA.peak_outside : ∀ {T : ℕ → LogicUnity.TrackA.Raw.Pat}
+  {F : LogicUnity.CrossRepo.RoadRankA.O✝ → LogicUnity.CrossRepo.RoadRankA.O✝},
+  LogicUnity.CrossRepo.BOPath.Above.Product.Jumps T F →
+    ¬LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Parse.InLanguage T (LogicUnity.CrossRepo.RoadRankA.peak T)
+'LogicUnity.CrossRepo.RoadRankA.peak_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity.CrossRepo.RoadRankA.peak_rows : LogicUnity.CrossRepo.RoadRankA.peak
+    LogicUnity.CrossRepo.BOPath.Above.Product.epsStep =
+  [([0, 1, 2], 1), ([0, 1, 2, 3], 1), ([0, 1, 2, 3, 4], 2), ([0, 1, 2, 3, 4, 5], 3), ([3, 4, 5, 6], 1),
+    ([3, 4, 5, 6, 7], 2), ([5, 6, 7, 8], 1), ([0, 1, 2, 6, 8, 9], 3), ([3, 4, 9, 10], 1), ([0, 1, 2, 9, 10, 11], 3),
+    ([3, 4, 9, 11, 12], 2), ([0, 1, 2, 9, 12, 13], 3), ([3, 4, 9, 11, 13, 14], 3), ([0, 1, 2, 9, 14, 15], 3),
+    ([3, 4, 9, 13, 15, 16], 3), ([0, 1, 2, 9, 16, 17], 3), ([0, 1, 2, 11, 17, 18], 3)]
+'LogicUnity.CrossRepo.RoadRankA.peak_rows' does not depend on any axioms
+@LogicUnity.CrossRepo.RoadRankA.all_room : ∀ {T : ℕ → LogicUnity.TrackA.Raw.Pat}
+  {F : LogicUnity.CrossRepo.RoadRankA.O✝ → LogicUnity.CrossRepo.RoadRankA.O✝},
+  LogicUnity.CrossRepo.BOPath.Above.Product.Jumps T F →
+    LogicUnity.CrossRepo.PointerCover.Stack.height F + Ordinal.epsilon 0 ≤
+      LogicUnity.CrossRepo.JointPinsFullDemandReduction.allRankSup
+'LogicUnity.CrossRepo.RoadRankA.all_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity.CrossRepo.RealizeTapeRecognition.Admitted : LogicUnity.TrackA.Raw.Pat → List ℕ → Prop
+'LogicUnity.CrossRepo.RealizeTapeRecognition.Admitted' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LogicUnity.CrossRepo.RealizeTapeRecognition.sound : ∀ {P : LogicUnity.TrackA.Raw.Pat} {xs : List ℕ} {α : Type u_1}
+  [inst : LinearOrder α] [inst_1 : WellFoundedLT α] (E : LogicUnity.TrackA.EmbeddingAlgebra α) (j : E.A),
+  LogicUnity.CrossRepo.RealizeTapeRecognition.Admitted P xs →
+    LogicUnity.CrossRepo.AppMixedSuffix.Rows E
+      (LogicUnity.CrossRepo.RealizeAbstractTables.gamma E j ∘ LogicUnity.CrossRepo.RealizeTapeRecognition.read xs) P
+      (List.map (LogicUnity.CrossRepo.RealizeAbstractTables.term E j)
+        (LogicUnity.CrossRepo.RealizeTapeRecognition.output P xs))
+'LogicUnity.CrossRepo.RealizeTapeRecognition.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LogicUnity.CrossRepo.JointPinsRoom.Full.Limit.Stages.Hierarchy.rank_total : ∀ {o : Ordinal.{u_1}}
+  {ho : Order.IsSuccPrelimit o} (e : LogicUnity.CrossRepo.JointPinsRoom.Full.Limit.Stages.Hierarchy.RankEmbedding o),
+  LogicUnity.CrossRepo.JointPinsRoom.Full.Limit.Stages.Hierarchy.MovesObject e →
+    LogicUnity.CrossRepo.LaverDoughertyJech.FTotal
+'LogicUnity.CrossRepo.JointPinsRoom.Full.Limit.Stages.Hierarchy.rank_total' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+LogicUnity.CrossRepo.MainBench.mixed_occ : ∀ (E : (ℕ → ℕ) → Prop),
+  LogicUnity.CrossRepo.AppDyadicCritical.Leveled →
+    (LogicUnity.CrossRepo.MainBench.charts
+            (LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Parse.InLanguage
+              LogicUnity.CrossRepo.BOPath.Above.Product.epsStep)
+            E).Occ
+        () ∧
+      ∀
+        (P :
+          (LogicUnity.CrossRepo.MainBench.charts
+              (LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Parse.InLanguage
+                LogicUnity.CrossRepo.BOPath.Above.Product.epsStep)
+              E).Pat),
+        (LogicUnity.CrossRepo.MainBench.charts
+                (LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Parse.InLanguage
+                  LogicUnity.CrossRepo.BOPath.Above.Product.epsStep)
+                E).Occurs
+            P () ↔
+          LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Parse.InLanguage
+            LogicUnity.CrossRepo.BOPath.Above.Product.epsStep P
+'LogicUnity.CrossRepo.MainBench.mixed_occ' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity.CrossRepo.MainBench.mixed_front : LogicUnity.CrossRepo.AppDyadicCritical.Leveled →
+  ∀ (E : (ℕ → ℕ) → Prop),
+    (LogicUnity.CrossRepo.MainBench.charts
+          (LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Parse.InLanguage
+            LogicUnity.CrossRepo.BOPath.Above.Product.epsStep)
+          E).Front
+      ()
+'LogicUnity.CrossRepo.MainBench.mixed_front' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity.CrossRepo.MainStage2b.stem_chart : LogicUnity.CrossRepo.RealizeTapePointwise.Least
+  LogicUnity.CrossRepo.BOPath.Above.Product.stem [0, 1, 2, 4, 256]
+'LogicUnity.CrossRepo.MainStage2b.stem_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LogicUnity.CrossRepo.RoadStem256.mixed_fifth : ∀ {T : ℕ → LogicUnity.TrackA.Raw.Pat}
+  {F : LogicUnity.CrossRepo.PointerCover.Stack.K → LogicUnity.CrossRepo.PointerCover.Stack.K}
+  {p : LogicUnity.CrossRepo.PointerCover.Stack.Mixed} {ys : List ℕ},
+  LogicUnity.CrossRepo.AppDyadicCritical.Leveled →
+    LogicUnity.CrossRepo.BOPath.Above.Product.Jumps T F →
+      p.legal →
+        LogicUnity.CrossRepo.RealizeTapePointwise.Least (LogicUnity.CrossRepo.PointerCover.Stack.Mixed.tape T p) ys →
+          List.take 5 ys = [0, 1, 2, 4, 256]
+'LogicUnity.CrossRepo.RoadStem256.mixed_fifth' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity.CrossRepo.MainBench.MixedLeast : Prop
+'LogicUnity.CrossRepo.MainBench.MixedLeast' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity.CrossRepo.RealizeTapePointwise.Counter.no_least : LogicUnity.CrossRepo.AppDyadicCritical.Leveled →
+  ¬∃ ys, LogicUnity.CrossRepo.RealizeTapePointwise.Least LogicUnity.CrossRepo.RealizeTapePointwise.Counter.tape ys
+'LogicUnity.CrossRepo.RealizeTapePointwise.Counter.no_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LogicUnity.CrossRepo.JointPinsRoom.Full.Limit.Stages.Hierarchy.rank_no_least : ∀ {o : Ordinal.{u_1}},
+  Order.IsSuccPrelimit o →
+    ∀ (e : LogicUnity.CrossRepo.JointPinsRoom.Full.Limit.Stages.Hierarchy.RankEmbedding o),
+      LogicUnity.CrossRepo.JointPinsRoom.Full.Limit.Stages.Hierarchy.MovesObject e →
+        ¬∃ xs, LogicUnity.CrossRepo.RealizeTapePointwise.Least LogicUnity.CrossRepo.RealizeTapePointwise.Counter.tape xs
+'LogicUnity.CrossRepo.JointPinsRoom.Full.Limit.Stages.Hierarchy.rank_no_least' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+MixedPage.counter_not_mixed : ∀ (T : ℕ → LogicUnity.TrackA.Raw.Pat),
+  ¬LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Parse.InLanguage T
+      LogicUnity.CrossRepo.RealizeTapePointwise.Counter.tape
+'MixedPage.counter_not_mixed' depends on axioms: [propext, Quot.sound]
+LogicUnity.CrossRepo.PointerCover.Stack.Four.wqo : WellQuasiOrdered LogicUnity.CrossRepo.PointerCover.Stack.Four.Emb
+'LogicUnity.CrossRepo.PointerCover.Stack.Four.wqo' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity.CrossRepo.RoadFiniteProof.Up.covers_iff_emb : ∀ (U V : LogicUnity.TrackA.Raw.Pat),
+  LogicUnity.CrossRepo.RoadFiniteProof.Reduce.Covers U V ↔
+    LogicUnity.CrossRepo.RoadFiniteProof.Reduce.Recognized U ∧
+      LogicUnity.CrossRepo.RoadFiniteProof.Reduce.Recognized V ∧
+        (LogicUnity.CrossRepo.RoadFiniteProof.Up.tree U).Emb (LogicUnity.CrossRepo.RoadFiniteProof.Up.tree V)
+'LogicUnity.CrossRepo.RoadFiniteProof.Up.covers_iff_emb' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity.CrossRepo.RoadFiniteProof.Aud.covers_clash_free : ∀
+  (u v : LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.QiCode),
+  LogicUnity.CrossRepo.RoadFiniteProof.Reduce.Covers ↑u ↑v →
+    ¬LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.before v u
+'LogicUnity.CrossRepo.RoadFiniteProof.Aud.covers_clash_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity.CrossRepo.RoadFiniteProof.Aud.before_trans_free : ∀
+  (u v w : LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.QiCode),
+  LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.before u v →
+    LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.before v w →
+      LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.before u w
+'LogicUnity.CrossRepo.RoadFiniteProof.Aud.before_trans_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity.CrossRepo.RoadFiniteProof.Aud.before_linear : (∀
+    (u : LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.QiCode),
+    ¬LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.before u u) ∧
+  (∀ (u v w : LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.QiCode),
+      LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.before u v →
+        LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.before v w →
+          LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.before u w) ∧
+    ∀ (u v : LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.QiCode),
+      LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.before u v ∨
+        u = v ∨ LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.before v u
+'LogicUnity.CrossRepo.RoadFiniteProof.Aud.before_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity.CrossRepo.RoadFiniteProof.Aud.wo_of_tree_wqo_free : ∀ (S : Set (ℕ → LogicUnity.TrackA.Raw.Pat))
+  (H : Set (ℕ → LogicUnity.CrossRepo.PointerCover.Stack.Four)),
+  (∀ f ∈ S, (fun n => LogicUnity.CrossRepo.RoadFiniteProof.Up.tree (f n)) ∈ H) →
+    (∀ h ∈ H, ∃ i j, i < j ∧ (h i).Emb (h j)) →
+      ¬∃ a,
+          (fun n => ↑(a n)) ∈ S ∧
+            ∀ (n : ℕ), LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.before (a (n + 1)) (a n)
+'LogicUnity.CrossRepo.RoadFiniteProof.Aud.wo_of_tree_wqo_free' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+LogicUnity.CrossRepo.RoadFiniteProof.Aud.break_of_tree_pair : ∀
+  (a : ℕ → LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.QiCode) {i j : ℕ},
+  i < j →
+    (LogicUnity.CrossRepo.RoadFiniteProof.Up.tree ↑(a i)).Emb (LogicUnity.CrossRepo.RoadFiniteProof.Up.tree ↑(a j)) →
+      ∃ n, i ≤ n ∧ n < j ∧ ¬LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.before (a (n + 1)) (a n)
+'LogicUnity.CrossRepo.RoadFiniteProof.Aud.break_of_tree_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LogicUnity.CrossRepo.WeakBase.no_descent : ∀ {𝔐 : LogicUnity.CrossRepo.WeakBase.Model}
+  [LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {T D L H : Set 𝔐.N} {E : 𝔐.N → 𝔐.N → Prop},
+  L ∈ 𝔐.sets →
+    ∀ (h : LogicUnity.CrossRepo.WeakBase.IsFun H),
+      (∀ x ∈ D, h.val x ∈ T) →
+        (∀ (x y z : 𝔐.N),
+            x ∈ D →
+              y ∈ D →
+                z ∈ D →
+                  LogicUnity.CrossRepo.WeakBase.Less L x y →
+                    LogicUnity.CrossRepo.WeakBase.Less L y z → LogicUnity.CrossRepo.WeakBase.Less L x z) →
+          (∀ (x y : 𝔐.N), x ∈ D → y ∈ D → E (h.val x) (h.val y) → ¬LogicUnity.CrossRepo.WeakBase.Less L y x) →
+            LogicUnity.CrossRepo.WeakBase.GoodPairs T E → LogicUnity.CrossRepo.WeakBase.NoDescent D L
+'LogicUnity.CrossRepo.WeakBase.no_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
