@@ -1,0 +1,14 @@
+instead of
+  ∀ {c : Cardinal.{u_1}} (i : c.ord.ToType), #↑(Iio i) < c
+ℹ [3889/3890] Replayed LogicUnity.CrossRepo.RoadOneMeasureShort
+info: LogicUnity/CrossRepo/RoadOneMeasureShort.lean:128:0: 'LogicUnity.CrossRepo.PlainMeas.agree_iff_stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadOneMeasureShort.lean:129:0: 'LogicUnity.CrossRepo.PlainMeas.agree_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadOneMeasureShort.lean:130:0: 'LogicUnity.CrossRepo.PlainMeas.level_iff_stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadOneMeasureShort.lean:131:0: 'LogicUnity.CrossRepo.PlainMeas.short_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadOneMeasureShort.lean:132:0: 'LogicUnity.CrossRepo.PlainMeas.measure_stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3890/3890] Built LogicUnity.CrossRepo.RoadOneMeasureShortClub (3.1s)
+info: LogicUnity/CrossRepo/RoadOneMeasureShortClub.lean:181:0: 'LogicUnity.CrossRepo.PlainMeas.club_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadOneMeasureShortClub.lean:182:0: 'LogicUnity.CrossRepo.PlainMeas.level_of_guide' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadOneMeasureShortClub.lean:183:0: 'LogicUnity.CrossRepo.PlainMeas.short_of_guide' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3890 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 268168 kB
