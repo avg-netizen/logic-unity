@@ -1,0 +1,13 @@
+# Rounds of the subagents since 23 December 2026, 19:45 CST
+
+The user: "please pause after each subagent completes five rounds." A round is one finished target; the targets that were running at that time are round 1. After five rounds an agent gets no new target.
+
+| Slot | Round 1 | Round 2 | Round 3 | Round 4 | Round 5 |
+|---|---|---|---|---|---|
+| A | plain-measure-2 (running) | | | | |
+| B | closed-axioms (running) | | | | |
+| C | small-levels-2 (running) | | | | |
+| D | closed-products (running) | | | | |
+| E | additions to PROOF.md (running), then the third reader's check of them | | | | |
+
+To be placed in these rounds: the combined audit of everything marked "not audited", the kernel recheck of the new modules (round seven).
