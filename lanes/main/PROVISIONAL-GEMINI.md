@@ -10,8 +10,8 @@ Result of a check: *holds as stated*, *holds, but says less* (with the right wor
 
 | Module (`GeminiCrossRoot…`) | Reported claim | Would change | Checked |
 |---|---|---|---|
-| `FourRanked` | every valid tape whose rows before the last have length at most 4 has rank 0 or 1; so `Open.FourRanked` holds | START-HERE, EXPOSITION section 7 of `cross-root`; first step for `LeastEps0` | no; C assigned |
-| `NamesBridge` | `MainQuestion`, `NamesC`, `NamesA` are each equivalent to a partial recursive comparison on their class; `NamesC` follows from computable product and power on names | the central CROSS-ROOT row | no; C assigned |
+| `FourRanked` | every valid tape whose rows before the last have length at most 4 has rank 0 or 1; so `Open.FourRanked` holds | START-HERE, EXPOSITION section 7 of `cross-root`; first step for `LeastEps0` | **yes, holds as stated**, N:check-gemini-1; texts entered. But that these tapes have a rank was not open: it is our own `RawShortRanked.short_prefix_ranked` of 12 December (we had listed it as open by mistake). New is the value, 0 or 1 |
+| `NamesBridge` | `MainQuestion`, `NamesC`, `NamesA` are each equivalent to a partial recursive comparison on their class; `NamesC` follows from computable product and power on names | the central CROSS-ROOT row | **yes, N:check-gemini-1**: the equivalences hold as stated and are entered; the part on product and power says less (one direction, with an open hypothesis) and is not entered; three theorems assume statements that Gemini itself reports as refuted |
 | `FreeBaseVeblen` | `BasesBelow`, `FixedBelow`, `SuccAll` for the cases below φ(ω,0) | list of open statements | **yes, holds as stated**, N:check-gemini-3; texts entered. Below φ(ω,0) only: none of the three open statements is settled; for ζ_λ with λ a limit only φ(k+2,0) and φ(ω,0). Header ("past every finite Veblen level") and memos say more than is proved |
 
 ## 2. Need a checker who is not one of ours (blocked rows; status only)
@@ -42,9 +42,11 @@ The exact old and new wordings are in `agents-2026-12-23/explore-1/C.md`, sectio
 
 ## 4. Statements already on our pages that rest on Gemini results
 
-The files that cite such results now say so at their head; the lines themselves are unchanged. All places with line: `agents-2026-12-23/explore-1/scratch-B/gemini-places.txt`; what rests on them: `explore-1/B.md`, section 2. The five EXPOSITION pages cite no Gemini note or module, and no proof of the main results over RCA₀ uses one (`rca_main`, `kt_cod_prv`, `cov_nt_prv`, `nd_pat_prv`, `nd_pa_prv`, `flmAr_paAr_prv`, `ktl_nat`).
+The files that cite such results now say so at their head; the lines themselves are unchanged. All places with line: `agents-2026-12-23/explore-1/scratch-B/gemini-places.txt`; what rests on them: `explore-1/B.md`, section 2. The five EXPOSITION pages cite no Gemini note or module, and no proof of the main implications over RCA₀ uses one, traced twice, by B and by the main thread (`explore-1/scratch-main/Main.log`; `rca_main`, `kt_cod_prv`, `cov_nt_prv`, `nd_pat_prv`, `nd_pa_prv`, `flmAr_paAr_prv`, `ktl_nat`).
 
 To be read next, since the most rests on them: the definitions and headers of `PointerCoverExactCompare` (A-R2285), `RnCategoricity`, `PointerCoverBetaCalculus` (A-R2313). **Read, N:check-gemini-2; texts corrected:** `RnCategoricity` (order-one part) and `PointerCoverExactCompare` hold as stated; A-R2313 holds, but says less: it is Carlson's infinitary propositional calculus with ranks, not his β-calculus, and tapes replace only the ordinals below their order type. Not read: the order-two part of `RnCategoricity` beyond its statements; the proofs line by line.
+
+One exception, in the proof only: that the finite form is true on ℕ (`ffmArSent_nat`, `flmArSent_nat`) uses 15 older modules that notes ascribe to Gemini, among them `RnRespectingForestWQO`. Lean checks these proofs, and the two statements use no definition from them.
 
 From A's reading:
 
