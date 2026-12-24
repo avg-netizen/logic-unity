@@ -1,0 +1,87 @@
+compare_ranks : ∃ f,
+  Partrec f ∧
+    (∀ (P Q : Pat), (f (P, Q)).Dom ↔ Comparable P Q) ∧
+      ∀ (P Q : Pat), ∀ o ∈ f (P, Q), ∃ x y, HasRankRaw P x ∧ HasRankRaw Q y ∧ o.Compares x y
+GeminiCrossRootNamesBridge.namesC_iff_comparesOn : NamesC ↔ GeminiCrossRootNamesBridge.ComparesOn OrdC
+GeminiCrossRootNamesBridge.mainQuestion_iff_comparesOn : MainQuestion ↔
+  GeminiCrossRootNamesBridge.ComparesOn fun x => True
+def LogicUnity.CrossRepo.GeminiCrossRootNamesBridge.ComparesOn : (Pat → Prop) → Prop :=
+fun K => ∃ g, Partrec g ∧ GeminiCrossRootNamesBridge.ComparesOnBy K g
+MainBench.mixedLeast_iff : MainBench.MixedLeast ↔
+  AppDyadicCritical.Leveled →
+    ∀ (P : Pat),
+      PointerCover.Stack.Mixed.Parse.InLanguage BOPath.Above.Product.epsStep P →
+        RawBLPWellFormed.Valid P → ∃ xs, RealizeTapePointwise.Least P xs
+RealizeTapePointwise.Counter.no_least : AppDyadicCritical.Leveled →
+  ¬∃ ys, RealizeTapePointwise.Least RealizeTapePointwise.Counter.tape ys
+RoadCrossRoot.Open.NamesBy : (Pat → Prop) → (Pat →. RoadCrossRoot.Walk.CutAddr) → Prop
+GeminiRankWidthFiveCompression.coreBound_lt_narrowSup_five : Alexander313.Carlson.coreBound < RoadRankC.narrowSup 5
+RoadCrossRoot.Compose.EpsZeta.namesC_of_zetaOm_gap : (∃ B,
+    Computable B ∧
+      RoadCrossRoot.Compose.AtomsOk BOPath.Above.Product.epsStep B ∧
+        ∀ (a : Ordinal.{0}),
+          Ordinal.deriv (fun a => Ordinal.epsilon a) Ordinal.omega0 ≤ a.epsilon →
+            a.epsilon < Alexander313.Carlson.coreBound → ∃ k, BOPath.Above.Product.Block (B k) a.epsilon) →
+  RoadCrossRoot.Open.NamesC
+RoadCrossRoot.Compose.EpsZeta.names_tabW : RoadCrossRoot.Open.Names
+  (RoadCrossRoot.Calc.Gen.NamedC RoadCrossRoot.Compose.EpsZeta.tabW)
+@RoadRecover.one_invariant : ∀ {o : Ordinal.{u_1}} {ho : Order.IsSuccPrelimit o} {o' : Ordinal.{u_2}}
+  {ho' : Order.IsSuccPrelimit o'} {ι : Type u_3} [Unique ι]
+  (z : (JointPinsRoom.Full.Limit.Stages.Hierarchy.universeAlgebra ho).A)
+  (z' : (JointPinsRoom.Full.Limit.Stages.Hierarchy.universeAlgebra ho').A) (W : Set RealizeQiSource.Code)
+  (P : RoadRecover.Pattern ι),
+  RoadRecover.Observes (JointPinsRoom.Full.Limit.Stages.Hierarchy.universeComp ho) z W P ↔
+    RoadRecover.Observes (JointPinsRoom.Full.Limit.Stages.Hierarchy.universeComp ho') z' W P
+@RoadRecover.app_observes_iff : ∀ {o : Ordinal.{u_1}} {ho : Order.IsSuccPrelimit o} {ι : Type} [Finite ι]
+  (a v : (JointPinsRoom.Full.Limit.Stages.Hierarchy.universeAlgebra ho).A) {W : Set RealizeQiSource.Code},
+  W.Finite →
+    ∀ (P : RoadRecover.Pattern ι),
+      RoadRecover.Observes (JointPinsRoom.Full.Limit.Stages.Hierarchy.universeComp ho)
+          ((JointPinsRoom.Full.Limit.Stages.Hierarchy.universeAlgebra ho).app a v) W P ↔
+        RoadRecover.Observes (JointPinsRoom.Full.Limit.Stages.Hierarchy.universeComp ho) v W P
+@RoadRecover.reduced_observes : ∀ {o : Ordinal.{u_1}} {ho : Order.IsSuccPrelimit o}
+  (z : (JointPinsRoom.Full.Limit.Stages.Hierarchy.universeAlgebra ho).A)
+  (v : JointPinsRoom.Full.Limit.Stages.Hierarchy.Self ho),
+  ∃ p w,
+    JointPinsRoom.Full.Limit.Stages.Hierarchy.OrdinalTest.RankIteration.Direct.Demands.Pieces.Reduced z w ∧
+      JointPinsRoom.Full.Limit.Stages.Hierarchy.OrdinalTest.RankIteration.Direct.Demands.Pieces.along z p w = v ∧
+        ∀ (ι : Type) [Finite ι] {W : Set RealizeQiSource.Code},
+          W.Finite →
+            ∀ (P : RoadRecover.Pattern ι),
+              RoadRecover.Observes (JointPinsRoom.Full.Limit.Stages.Hierarchy.universeComp ho) v W P ↔
+                RoadRecover.Observes (JointPinsRoom.Full.Limit.Stages.Hierarchy.universeComp ho) w W P
+@RoadRecover.cross_rank : ∀ {o : Ordinal.{u_1}} {o' : Ordinal.{u_2}} {ho : Order.IsSuccPrelimit o}
+  {ho' : Order.IsSuccPrelimit o'} (z : (JointPinsRoom.Full.Limit.Stages.Hierarchy.universeAlgebra ho).A)
+  (z' : (JointPinsRoom.Full.Limit.Stages.Hierarchy.universeAlgebra ho').A), RoadRecover.SameObservations z z'
+@GeminiMeasBothOmega.compile_iff_nat : ∀ {θ : Cardinal.{u_1}} (r : θ.IsRegular) (h : Cardinal.aleph0 < θ)
+  (S : GeminiMeasBothOmega.DiophSys), S.HasPosSol ↔ ∃ x, MainMeasBoth.JCop r h (GeminiMeasBothOmega.compilePat S) x
+GeminiTrackALimitExact2.counterexample_lower_bound : ∀ (H : AppDyadicCritical.Leveled) {i n : ℕ},
+  ¬GeminiTrackALimitExact2.ExactAt (RealizeQiUniversality.root H) i n →
+    256 ≤ JointPinsRoom.Full.Limit.step (RealizeQiUniversality.root H) i n ∧
+      LaverFBridge.kappa (RealizeQiUniversality.initial H) (RealizeQiUniversality.root H) 4 ≤
+          JointPinsRoom.Full.Limit.step (RealizeQiUniversality.root H) i n ∧
+        7 ≤ n ∧ n ≠ 8 ∧ (n = 7 → i = 0)
+@GeminiTrackALimitExact.exact_iff_primitive_care : ∀ {D : EmbeddingAlgebra ℕ} (z : D.A),
+  JointPinsRoom.Full.Limit.Exact z ↔
+    ∀ (n : ℕ),
+      GeminiTrackALimitExact.Primitive z n →
+        ∀ (i : ℕ), LaverFBridge.kappa D z i ≤ n → JointPinsRoom.Full.Limit.Care z n i
+MainTrack.four_same_iff : ∀ (H : AppDyadicCritical.Leveled),
+  MainTrack.Same H (MainTrack.four H) ↔ JointPinsRoom.Full.Limit.Exact (RealizeQiUniversality.root H)
+@RoadMixedLeastSix.gain_six : ∀ {ys : List ℕ},
+  AppDyadicCritical.Leveled →
+    RealizeTapePointwise.Least BOGainLimit.gainLimit ys →
+      ∃ v,
+        List.take 6 ys = [0, 1, 2, 4, 256, v] ∧
+          RealizeTapePointwise.Triple 4 256 v ∧
+            (∀ (t : ℕ), RealizeTapePointwise.Triple 4 256 t → v ≤ t) ∧
+              2 ^ 2 ^ 2059 ≤ v ∧
+                ∀ (zs : List ℕ),
+                  RealizeTapeRecognition.Admitted BOGainLimit.gainLimit zs → v ≤ RealizeTapeRecognition.read zs 5
+PlainMeas.two_kappas : PlainMeas.TwoKappas
+PlainMeas.limit_compare_theta : PlainMeas.LimitCompareTheta
+'OpenTargets.w_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenTargets.f_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenTargets.i_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenTargets.state_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenTargets.chain' depends on axioms: [propext, Classical.choice, Quot.sound]

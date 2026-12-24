@@ -1,0 +1,208 @@
+# The open main targets, one by one
+
+**Draft, 24 December 2026, 14:10 CST.** Status only: what the question is, what is settled, what is left, where to read. No plans. For readers, people or models, who do not know the project.
+
+**How to read it**
+- What is called proved, settled or known here is in Lean 4 with mathlib unless something else is said. Modules are in `lean/LogicUnity/CrossRepo/`. Lean names are short; the full ones are in `agents-2026-12-23/open-targets/scratch/Names.log`.
+- **Checked** means: a second reader compared the statements with the text. It does not mean that every proof was read. All second readers named here were sessions of one model, Claude (Opus 5.6). **N:x** is the note `lanes/main/agents-2026-12-23/x/NOTE.md`, **A-Rn** the note `tracks/A-reflection-algebra/notes/A-Rn.md`.
+- **Blocked row n** is a row of [`BLOCKED-OPUS56.md`](BLOCKED-OPUS56.md): a safeguard stopped an Opus 5.6 session there. This says nothing about the mathematics; other models may take it. Unchecked reports by Gemini stand in [`PROVISIONAL-GEMINI.md`](PROVISIONAL-GEMINI.md).
+
+**Words used throughout**
+- **Tape**: a finite list of rows of numbers, each row with one more number, its stride; *valid* if it passes a simple test. **Rank**: an ordinal that a valid tape can have, by a transfinite recursion with five rules. That every valid tape has one is known only under a large cardinal hypothesis. A tape is *stable* if it passes a further test. Definitions: [`cross-root/EXPOSITION.md`](cross-root/EXPOSITION.md), section 1.
+- **C** (`coreBound`): the rank of the *seed*, a tape with eight rows; a countable ordinal. **H**: a larger countable ordinal; all ordinals below it have finite names. **Mixed** tapes: a class with a program that recognizes it, all of ranks below H ([`mixed/EXPOSITION.md`](mixed/EXPOSITION.md)).
+- **Total F** (`Leveled`): Laver's function F on finite tables is total. This follows from the axiom I3 (a nontrivial elementary map of some V_λ, λ a limit, into itself); it is not proved here without it.
+- **Chart** of a tape: an increasing list of numbers, one for each address that the rows use, that passes a test in the finite Laver tables for every row. *Minimal*: no other chart is at most as large at every place. *Least*: at most as large as every chart, at every place.
+
+| Target | Open question | Blocked rows |
+|---|---|---|
+| 1. RANK (W) | do short rows reach all large ranks? | 3 |
+| 2. WITNESSES (F) | does the standard completion keep a chart minimal? | 2, 8 |
+| 3. CLOSURE on I | S = K? | 4, 6 |
+| 4. CLOSURE on E | S_E = C_E? | 5, 6 |
+| 5. CROSS-ROOT | does a program find the name of the rank from the tape? | 1, 7, 9, 10, 13–19, 25 |
+| 6. MIXED-MINIMA | does every Mixed tape have a least chart? | 11 |
+| 7. RECOVER | which maps show the same finite patterns? | 12, 24 |
+| 8. One measure | short levels; a finite calculus that says more | 21, 22 |
+| 9. Track A | is every critical name a critical point? | 20 |
+
+## 1. RANK (W)
+
+**Question.** Is there a number n such that for every x < U some valid tape, all of whose rows have length at most n, has a rank above x? Lean: `∃ n, RoadRankB.Reaches n`. Here U (`stableSup`) is the supremum of the ranks of the valid stable tapes that have a rank.
+
+**Settled.** For one n the answer is yes exactly if U is at most the supremum of the ranks of such tapes (`reaches_iff_stableSup_le_allNarrowSup`, Gemini, checked N:check-rank-width).
+
+| Width | State |
+|---|---|
+| n ≤ 4 | no: such tapes have rank 0 or 1 (`short_prefix_rank_le_one`, Gemini, checked N:check-gemini-1) |
+| n = 5 | **open; the first open case.** Known: the supremum at width 5 is above C (`coreBound_lt_narrowSup_five`, Gemini, statement read) |
+| n ≥ 6 | open for every n; lower bounds only |
+
+A yes at 5 is a yes for every larger n and settles (W). A no at 5 leaves every n ≥ 6 open.
+
+**Read first.** N:check-rank-width, sections 2 and 4; `RoadRankBDecide.lean`; `ROADMAP-DETAILS.md`, "1. RANK", for the bounds at width 6.
+
+**Unchecked or too strong.** Not checked: `GeminiRankWidthWCompression`, `…WLamReset`, `…FiveBankParity`, `GeminiRankIsolatedWidthCollapse`, `GeminiRankNoSuccCollapse`. `GeminiRankWidthFiveContinuation` and `…AllNarrowClosure` hold, but decide no width. `calibrated_not_reaches` ("no" for all n ≥ 2) has a hypothesis that is itself open.
+
+## 2. WITNESSES (F)
+
+**Question.** *Completing* a row of a tape inserts the entries that the row asks for, its *requests*. A fixed program, the solver, then extends each chart of the old tape to one of the new tape. If the old chart is minimal, is the new one? For every valid tape and every suitable row with a request. Lean: `DyadicTests.Universal H`, where H is total F.
+
+**Settled.** The converse direction (R) is false under total F: a minimal chart of the completed tape can come from one that is not minimal (`reverse_false`, Codex, A-R2442 to 2444, definitions checked N:witness-read). For *least* charts this cannot happen (`target_least_projects_least`, Dot, proved again in N:witness-read). No counterexample to (F) is known.
+
+**Left.** Two families of tapes were studied. In the first (F) holds (A-R2440, 2441, Codex; taken from the notes). The second, the *raised family*, has parameters q, d (powers of two) and n. A *triple* is one word of the tables that makes two prescribed moves in a row. "Comparison": every bad reply is beaten by a good one.
+
+| Case | State |
+|---|---|
+| all other tapes | everything open |
+| raised, n < 4d | (F) holds (`Range.four`, Codex) |
+| raised, 4d ≤ n < 8d, a certain triple does not exist | (F) holds (`Range.no_fork`, Codex) |
+| raised, n = 4d, the triple exists | **first open case of this family**: the comparison at one height (`window_four_iff`, Gemini, statement read) |
+| raised, 4d < n < 8d, the triple exists | the comparison at the heights from the first triple on (`window_at_firstFork_iff`, Gemini, statement read) |
+| raised, n ≥ 8d | the comparison at all heights in the upper half (`all_layouts`, Codex, for d ≥ 3; statement read) |
+
+One failure in this family would refute (F) (`failure_from`). A proof for it would settle this family only.
+
+**Read first.** N:check-witness-forward, sections 2 and 4; [`full-i1-2026-12-20/WITNESSES.md`](full-i1-2026-12-20/WITNESSES.md).
+
+**Unchecked or too strong.** Only some statements were read of `GeminiWitnessForward{Contest,Raised,Spine,Band}`. `…Window` and `…FirstFork` hold and settle no new case. `…SplitBound` is unfinished: none of the three results in its header is proved in it.
+
+## 3. CLOSURE on I
+
+**Question.** Let Ω be a well-order in which every countable set is bounded, and I the system of facts on finite increasing lists of points of Ω that is described in the residual note below. A *copy* of a finite set F is an increasing map on F that keeps all facts and all their negations. S is the least point such that every F has a copy below S. K is the least point d such that every F has a copy below d that fixes the points of F below d. Is S = K, for every such Ω? Lean: `stageOneI reg = leastCoreI reg`.
+
+**Settled.** S ≤ K. S < K holds if and only if one of two cases occurs, which exclude each other (`signed_gap_exact`, our own; `left_over`, N:check-closure-i): *cuts*, points that certain facts do not cross, are cofinal below S, or there is a last cut below S, each time with a further condition.
+
+**Left.** S is a *positive core* if every F has an increasing map into the points below S that keeps the facts, not always their negations, and fixes the points of F below S.
+
+| Part | Narrowed by |
+|---|---|
+| 1. cuts are cofinal below S. A failure then needs an infinite pattern of replies, S a positive core, and S reached in finitely many positive stages | Gemini (`stageOneI_posStage_classification`, checked N:check-closure-i) |
+| 2. a last cut, and S is no positive core. Then S = K is false | Dot, 24 December, 07:58: two forms of the first failure. Main statements read, proofs not; only in the inbox |
+| 3. a last cut, and S is a positive core | in one subcase the first failure is through a negated fact only (Gemini, checked); otherwise nothing new |
+
+S = K needs a failure excluded in all three. No failure is known to occur.
+
+**Read first.** N:check-closure-i, sections 1 and 3; [`full-i1-2026-12-20/I-SIGNED-RESIDUAL.md`](full-i1-2026-12-20/I-SIGNED-RESIDUAL.md).
+
+**Unchecked or too strong.** "Unconditional" in the reports on `GeminiClosureI{PosStages,PosCoreLastCut,ReplyMatrixBounds,Obstructions}` means "without large cardinals", not "without hypotheses". Dot's 69 modules are provisional. `GeminiClosureI`, `…Round2`, `…MatrixBranches` were not part of the check.
+
+## 4. CLOSURE on E
+
+**Question.** The same kind of Ω, and a second system E, whose *rows* compare two increasing lists. S_E is the first stage: the least strict upper bound of the least tops of all finite demands, without parameters, that can be met. C_E is the limit of the stages that allow parameters below the stage before. Is S_E = C_E? Equivalent: every finite set F has an increasing map on F that is the identity below S_E, has values below S_E, and sends rows to rows. Lean: `(iterCore hreg 1).1 = coreLimit hreg`.
+
+**Settled.** S_E ≤ C_E, and several exact forms of the question (`stageOne_eq_coreLimit_iff_straddle` and others, our own). No theorem is known that carries an answer from I to E or back.
+
+**Left.** If S_E < C_E, there is a certain cut u, everything before it is dealt with, and one of these holds (`left_three` in N:check-closure-e; from modules by Gemini, Antigravity and mainly Dot, main statements checked there). A *pin* is a certain row that sends one point, its source, to a larger one, its target, below a still larger roof. m is the greatest point that u reaches.
+
+| Case | State |
+|---|---|
+| 1. a long pin from u on: its roof is below m, and there is a point between its target and its roof | open |
+| 2. a movement from x to a larger y, with u fixed, both below m, and a roof above m | open |
+| 3. sources of pins, all reaching m, accumulate at a point between u and m | open |
+
+These are necessary conditions for S_E < C_E, not sufficient ones. S_E = C_E needs all three excluded.
+
+**Read first.** N:check-closure-e, sections 1 and 4; [`claude-2026-12-22/E-RESIDUAL.md`](claude-2026-12-22/E-RESIDUAL.md).
+
+**Unchecked or too strong.** "Unconditional" in the report on `GeminiEClosureHorizon` is wrong as a word: its two main theorems assume S_E < C_E. Of Dot's 48 modules the 26 `Terminal*` are read in their main statements only.
+
+## 5. CROSS-ROOT
+
+**Question.** Is there one program that takes a tape alone, halts whenever the tape is valid with a rank below H, and then returns a finite name of this rank? Lean: `MainQuestion` in `RoadCrossRootMainOpen`; "program" is a partial recursive function. Two weaker questions ask it only for the tapes of a class `OrdC` (`NamesC`) and of a larger class `OrdA` (`NamesA`): `MainQuestion` implies `NamesA`, and this implies `NamesC`.
+
+**Settled.** Each of the three holds if and only if some program compares the ranks of any two valid tapes in question (`mainQuestion_iff_comparesOn`, `namesC_iff_comparesOn`, `namesA_iff_comparesOn`, Gemini, checked N:check-gemini-1). The comparison that we have is never wrong, and it is known on which pairs it halts (`compare_ranks`, checked N:audit-18); not on all pairs of `OrdC`.
+
+| Class of tapes | A program for names |
+|---|---|
+| `NamedC tabS`, which contains the class `OrdK` | yes (`names_named`, `names_ordK`, our own; no second reader found in our notes) |
+| `NamedC tabW`: more products and powers | yes (`names_tabW`, checked N:eps-table-read) |
+| `OrdC` | **open** (`NamesC`). It would follow from one computable list of *blocks* (parts of tapes) for the ordinals e = ω^e from ζ_ω on and below C, with a side condition (`namesC_of_zetaOm_gap`, checked N:eps-table-read); the converse is not proved. ζ_ω is the supremum of the first ω fixed points of a ↦ ε_a |
+| `OrdA` | **open** (`NamesA`) |
+| all valid tapes with a rank below H | **open** (`MainQuestion`). Some lie outside `OrdA`, one with 7 rows (`sevenT_spec`) |
+
+Every ordinal below H is the rank of some tape in `OrdK` (`ordK_ranks`); open is how to read the other tapes. Also open, without effect on these three: a lower bound for the number of rows (`ThirdJoint`, `ThirdAll`; N:check-lower-bounds). The same module states others, as whether every valid tape has a rank (`AllRanked`).
+
+**Read first.** [`cross-root/START-HERE.md`](cross-root/START-HERE.md), then `cross-root/EXPOSITION.md`, sections 4 and 7. `cross-root/STATE.md` is the full list, for people who work on it.
+
+**Unchecked or too strong.** `CompareC`, `CompareA` are refuted for the two given programs only (Gemini, checked N:check-compare-gap); theorems with them as hypotheses say nothing. Not read, and no open item depends on them: `GeminiCrossRootUninscribedSteps`, `GeminiCrossRootTwoCuts` (N:check-uninscribed), `GeminiCrossRootMstar` (N:check-lower-bounds).
+
+## 6. MIXED-MINIMA
+
+**Question.** If F is total, does every Mixed tape have a least chart? Lean, for Mixed tapes over the standard base ε: `MixedLeast`.
+
+**Settled.** Not every valid tape has one, under total F: a tape with four rows has none, and it is not Mixed (`Counter.no_least`, `counter_not_mixed`). Every Mixed tape begins with the same three rows, the *stem*. The stem alone has the least chart 0, 1, 2, 4, 256, without any hypothesis (`stem_least`, our own, checked N:audit-10).
+
+**Left.** For no Mixed tape is it known whether it has a least chart. The shortest is the seed, with eight rows; every other has at least 22 (`shortest_iff`, `next_rows`). For the seed, under total F (`RoadMixedLeastSix`, our own, checked N:read-4):
+
+| Place in the chart | State |
+|---|---|
+| 1 to 5 | a least chart, if there is one, begins 0, 1, 2, 4, 256 |
+| 6 | then comes v, the least t such that one word of the tables first moves 4, sends 4 to 256 and 256 to t (`gain_six`). v ≥ 2^(2^2059). The exact value is not known here; by our older notes it is open in the literature (Dougherty, *Critical points in an algebra of elementary embeddings II*, section 8; the paper was not opened again) |
+| 7 to 10 | open; they have conditions of their own, so v alone does not decide the question |
+
+**Read first.** N:least-six; N:read-4, section 2; `mixed/EXPOSITION.md`, section 4.
+
+**Unchecked or too strong.** The older phrase "`floorChart` is the least chart if it is admitted" says nothing: this list is a lower bound for all charts of the seed, but no chart (`floor_not_admitted`). The lower bound for every Mixed tape in `GeminiMixedMinimaResidual2` is not checked.
+
+## 7. RECOVER
+
+**Question.** A *mover* is an elementary map of V_λ, λ a limit, into itself that moves something; words in one letter turn it into further maps. A finite pattern says, for finitely many points below λ and finitely many words, which point is less than which, and which word sends which point to which. Which movers show the same finite patterns? The answer that is sought has no Lean name; the notion is `RoadRecover.Observes`.
+
+**Settled** (our own; if there is no mover, the statements on movers are empty).
+
+| Points | State |
+|---|---|
+| *critical points* of the words, the first points that they move | all movers, on all λ, show the same patterns (`named_invariant`) |
+| one arbitrary point | the same (`one_invariant`, checked N:read-4) |
+| any finite number, for the movers a·v and v on one λ, where a·v is a applied to v | these two show the same (`app_observes_iff`) |
+| two or more points, for movers not related in this way | **open** |
+
+For actions in general, not only movers, the patterns can differ already at one point (`separation`).
+
+**Read first.** `ROADMAP-DETAILS.md`, "RECOVER"; N:recover-one; N:read-4, section 1.
+
+**Unchecked.** `GeminiRecoverUnrelatedMovers`, `…2`: by their author, unrelated movers have equal finite atlases up to n = 5.
+
+## 8. One measure
+
+**Question.** L_δ[V] is the constructible hierarchy up to δ, built with a predicate for a family V of subsets of κ; V is a normal measure on κ as far as this level sees. (a) Can any two such levels be compared, by iterated ultrapowers? (b) Is there a finite calculus of patterns, with programs for occurrence and least copies, that goes beyond order and sums of the points κ_x of an iterate? Neither question has one Lean name.
+
+**Settled.** (a) For all limits δ, δ′: the iterates of length θ (regular, uncountable, above both), if well-founded, are comparable (`limit_compare_theta`, checked N:audit-late). Two given measures on κ ≤ κ′ are compared if δ and δ′ are limits at least κ⁺ of L[V] and κ′⁺ of L[V′] (`two_kappas`, checked N:close-readings). (b) For order with sums, closed finite sets have a calculus with a representation theorem; for order with moving maps there are several ([`stage-3/EXPOSITION.md`](stage-3/EXPOSITION.md), sections 2 and 3).
+
+| What is left | State |
+|---|---|
+| (a) mainly short levels, below κ⁺ of L[V]; where well-foundedness is only a hypothesis; Łoś's theorem at some cardinals δ | seven points, listed in `ROADMAP.md`, "Open in ONE MEASURE (a)". Nothing in the programme is known to need them; closing (a) is proposed, the user decides |
+| (b) all patterns with sums and moving maps together | **no**: no program decides which occur along ω, or along any other infinite ordinal. The reduction is in Lean (`compile_iff_nat`, `compile_iff_ord`, Gemini, checked N:check-meas-omega); the last steps are by hand and quote the theorem of Matiyasevich, Robinson, Davis and Putnam |
+| (b) a smaller class of such patterns | open |
+| (b) a calculus with functions of L_δ[V], so that it says something about V | open |
+
+**Read first.** `stage-3/EXPOSITION.md`, sections 4 and 5; N:check-meas-omega; for (a) N:close-a, section 6, with N:close-readings.
+
+**Unchecked or too strong.** "No program lists the minimal copies" is too short: shown is that none gives the *complete* list for every pattern. `GeminiMeasBothNewMovers`, `GeminiMeasBothClosedPrimrec`: statements read, proofs not.
+
+## 9. Track A
+
+**Question.** Four families of names over ℕ, from pins, Laver tables, idempotents and critical points, satisfy the same laws under total F. Are they one family? Equivalent: is every critical name a critical point? In plain terms: u₀, u₁, … is a certain sequence of words. If uᵢ and uᵢ₊₁ send the critical point number n to the same place, is n a value of uᵢ? Lean: `Limit.Exact (root H)`; the equivalence is `four_same_iff`.
+
+**Settled.** Each family maps into the critical names in exactly one way (`four_unique`), and the first three are equal (`three_same`; our own).
+
+| Pairs (i, n), under total F | State |
+|---|---|
+| n ≤ 6, n = 8, and n = 7 with i ≠ 0 | yes (`counterexample_lower_bound`, Gemini, checked N:check-limit-exact) |
+| (0, 7) | open, the first pair not settled. If u₀(7) = u₁(7), the answer to the whole question is no; if they differ, only this pair is settled |
+| i = 0, 1, 2 and 9 ≤ n < κ₄, where κ₄ ≥ 256 | open, except pairs that may follow from settled ones by transfer |
+| n ≥ κ₄ | settled for the n that come from 0 and 3 by the maps uⱼ. It suffices to treat the n that are not uⱼ(m) with m < n (`exact_iff_primitive_care`, Gemini, checked); for them only the last i is settled |
+
+**Read first.** [`track-a/EXPOSITION.md`](track-a/EXPOSITION.md), section 4; N:check-limit-exact, section 3 (its summary of what is left has no second reader).
+
+**Too strong.** In the memos on `GeminiTrackALimitExact` and `…2`: "unique smallest open pair", "finite-table barrier", and that a search in tables is "mathematically doomed". A yes would not give one *construction* that produces all four families.
+
+## Pages that say the same
+
+| Page | Relation to this one |
+|---|---|
+| `ROADMAP-DETAILS.md`, "Active targets", "Queue", "Parked, open" | the paragraphs on what is open repeat sections 1 to 4, 6 and 7. They could point here and keep "Needed by", "Settled by" and the history |
+| `ROADMAP.md`, tables "Active targets", "Queue", "Parked, open" | already short; the column "State" could point here |
+| `BLOCKED-OPUS56.md`, column "Since then" | rows 3, 4, 5, 8, 11, 20, 21 could point here |
+| `cross-root/EXPOSITION.md`, section 7; `track-a/EXPOSITION.md`, section 4; `stage-3/EXPOSITION.md`, section 5 | longer and in context; they should stay, and this page points to them |
+| `cross-root/STATE.md`, `agents-2026-12-21/mixed-minima/STATE.md` | full lists for people who work on them; not replaced |
