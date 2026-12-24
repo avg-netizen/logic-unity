@@ -1,0 +1,40 @@
+LogicUnity.CrossRepo.GeminiEClosureHorizon: exit 1, peak 136 MB, 4 s, 13:57
+   uncaught exception: Could not find any oleans for: LogicUnity.CrossRepo.LogicUnity.CrossRepo.GeminiEClosureHorizon
+   bigrun: exit 1, peak 136 MB
+LogicUnity.CrossRepo.JointPinsClosureNoJumpBranch: exit 1, peak 135 MB, 4 s, 13:57
+   uncaught exception: Could not find any oleans for: LogicUnity.CrossRepo.LogicUnity.CrossRepo.JointPinsClosureNoJumpBranch
+   bigrun: exit 1, peak 135 MB
+LogicUnity.CrossRepo.JointPinsClosureTerminalPin: exit 1, peak 135 MB, 4 s, 13:58
+   uncaught exception: Could not find any oleans for: LogicUnity.CrossRepo.LogicUnity.CrossRepo.JointPinsClosureTerminalPin
+   bigrun: exit 1, peak 135 MB
+LogicUnity.CrossRepo.DotEClosureSubcapSweep: exit 1, peak 135 MB, 4 s, 13:58
+   uncaught exception: Could not find any oleans for: LogicUnity.CrossRepo.LogicUnity.CrossRepo.DotEClosureSubcapSweep
+   bigrun: exit 1, peak 135 MB
+LogicUnity.CrossRepo.DotEClosureSubcapCover: exit 1, peak 135 MB, 4 s, 13:58
+   uncaught exception: Could not find any oleans for: LogicUnity.CrossRepo.LogicUnity.CrossRepo.DotEClosureSubcapCover
+   bigrun: exit 1, peak 135 MB
+LogicUnity.CrossRepo.DotEClosurePacketGeometry: exit 1, peak 135 MB, 4 s, 13:58
+   uncaught exception: Could not find any oleans for: LogicUnity.CrossRepo.LogicUnity.CrossRepo.DotEClosurePacketGeometry
+   bigrun: exit 1, peak 135 MB
+LogicUnity.CrossRepo.DotEClosurePacketLayer: exit 1, peak 135 MB, 4 s, 13:58
+   uncaught exception: Could not find any oleans for: LogicUnity.CrossRepo.LogicUnity.CrossRepo.DotEClosurePacketLayer
+   bigrun: exit 1, peak 135 MB
+LogicUnity.CrossRepo.DotEClosurePacketHorizon: exit 1, peak 135 MB, 4 s, 13:58
+   uncaught exception: Could not find any oleans for: LogicUnity.CrossRepo.LogicUnity.CrossRepo.DotEClosurePacketHorizon
+   bigrun: exit 1, peak 135 MB
+LogicUnity.CrossRepo.DotEClosurePacketNoJump: exit 1, peak 135 MB, 4 s, 13:58
+   uncaught exception: Could not find any oleans for: LogicUnity.CrossRepo.LogicUnity.CrossRepo.DotEClosurePacketNoJump
+   bigrun: exit 1, peak 135 MB
+LogicUnity.CrossRepo.DotEClosurePacketTerminal: exit 1, peak 135 MB, 4 s, 13:58
+   uncaught exception: Could not find any oleans for: LogicUnity.CrossRepo.LogicUnity.CrossRepo.DotEClosurePacketTerminal
+   bigrun: exit 1, peak 135 MB
+LogicUnity.CrossRepo.DotEClosurePacketSeed: exit 1, peak 136 MB, 4 s, 13:58
+   uncaught exception: Could not find any oleans for: LogicUnity.CrossRepo.LogicUnity.CrossRepo.DotEClosurePacketSeed
+   bigrun: exit 1, peak 136 MB
+LogicUnity.CrossRepo.DotEClosurePacketSweep: exit 1, peak 135 MB, 4 s, 13:58
+   uncaught exception: Could not find any oleans for: LogicUnity.CrossRepo.LogicUnity.CrossRepo.DotEClosurePacketSweep
+   bigrun: exit 1, peak 135 MB
+LogicUnity.CrossRepo.DotEClosurePacketFrontier: exit 1, peak 135 MB, 4 s, 13:58
+   uncaught exception: Could not find any oleans for: LogicUnity.CrossRepo.LogicUnity.CrossRepo.DotEClosurePacketFrontier
+   bigrun: exit 1, peak 135 MB
+END 13:58: 0 modules exit 0, 26 other

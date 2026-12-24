@@ -1,0 +1,14 @@
+GeminiEClosureHorizon: exit 0, peak 3620 MB, 6 s, 13:59
+JointPinsClosureNoJumpBranch: exit 0, peak 3623 MB, 6 s, 13:59
+JointPinsClosureTerminalPin: exit 0, peak 3621 MB, 6 s, 13:59
+DotEClosureSubcapSweep: exit 0, peak 3632 MB, 6 s, 13:59
+DotEClosureSubcapCover: exit 0, peak 3634 MB, 6 s, 13:59
+DotEClosurePacketGeometry: exit 0, peak 3647 MB, 6 s, 13:59
+DotEClosurePacketLayer: exit 0, peak 3490 MB, 6 s, 13:59
+DotEClosurePacketHorizon: exit 0, peak 3517 MB, 6 s, 13:59
+DotEClosurePacketNoJump: exit 0, peak 3525 MB, 6 s, 13:59
+DotEClosurePacketTerminal: exit 0, peak 3638 MB, 6 s, 13:59
+DotEClosurePacketSeed: exit 0, peak 3520 MB, 6 s, 14:00
+DotEClosurePacketSweep: exit 0, peak 3608 MB, 6 s, 14:00
+DotEClosurePacketFrontier: exit 0, peak 3523 MB, 7 s, 14:00
+END 14:00: 13 modules exit 0, 0 other

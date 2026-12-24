@@ -1,0 +1,13 @@
+LogicUnity.CrossRepo.GeminiEClosureHorizon
+LogicUnity.CrossRepo.JointPinsClosureNoJumpBranch
+LogicUnity.CrossRepo.JointPinsClosureTerminalPin
+LogicUnity.CrossRepo.DotEClosureSubcapSweep
+LogicUnity.CrossRepo.DotEClosureSubcapCover
+LogicUnity.CrossRepo.DotEClosurePacketGeometry
+LogicUnity.CrossRepo.DotEClosurePacketLayer
+LogicUnity.CrossRepo.DotEClosurePacketHorizon
+LogicUnity.CrossRepo.DotEClosurePacketNoJump
+LogicUnity.CrossRepo.DotEClosurePacketTerminal
+LogicUnity.CrossRepo.DotEClosurePacketSeed
+LogicUnity.CrossRepo.DotEClosurePacketSweep
+LogicUnity.CrossRepo.DotEClosurePacketFrontier

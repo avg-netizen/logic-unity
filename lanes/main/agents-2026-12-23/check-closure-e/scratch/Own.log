@@ -1,0 +1,23 @@
+'LogicUnity.CrossRepo.CheckClosureE.left_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CheckClosureE.strict_pin_occurs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CheckClosureE.same_mark' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.CheckClosureE.target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CheckClosureE.left_over' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.GeminiEClosureHorizon.gap_beyond_transfinite_layers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.GeminiEClosureHorizon.gap_at_max_fixed_below' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.JointPinsClosureNoJumpBranch.gap_forces_first_cofinal_horizon' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.DotEClosureCapDescent.actual_anchor_modes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.DotEClosureCommonRootRows.RootRow.respond' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.DotEClosurePositiveOriginHeight.normal_measure_infinite_origin_height_stage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

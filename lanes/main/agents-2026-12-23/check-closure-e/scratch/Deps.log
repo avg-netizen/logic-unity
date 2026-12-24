@@ -1,0 +1,130 @@
+JointPinsClosureNoJumpBranch: [sourceGeometry_of_unreached,
+ finiteLayer_of_le,
+ jump_row_properties,
+ flatRoof_of_le,
+ MarkFromRoot,
+ spineStop_of_noCofinal_below,
+ not_step_of_reachCofinal,
+ exists_nonstep_base_of_finiteLayer,
+ sourceRow_of_rowGuard,
+ rowGuard_of_fixedBelow_noCofinal,
+ no_incomingPin_of_noCofinal_below,
+ layerEnd_not_step,
+ step_of_finiteLayer_lt,
+ gap_at_max_fixed_below,
+ guardTail_of_fixedBelow_noCofinal]
+JointPinsClosureTerminalPin: [finiteLayer_of_le,
+ flatRoof_of_le,
+ not_step_of_reachCofinal,
+ exists_nonstep_base_of_finiteLayer,
+ sourceRow_of_rowGuard,
+ layerEnd_not_step,
+ step_of_finiteLayer_lt,
+ cofinalCover_of_noCofinal_below,
+ layerEnd_not_cofinal]
+DotEClosureTerminalLocalGeometry: [not_step_of_reachCofinal, step_of_finiteLayer_lt, cofinalCover_of_noCofinal_below]
+DotEClosureTerminalCrossing: [flatRoof_of_le,
+ not_step_of_reachCofinal,
+ sourceRow_of_rowGuard,
+ step_of_finiteLayer_lt,
+ layerEnd_not_cofinal]
+DotEClosureTerminalAbsorption: [finiteLayer_of_le,
+ flatRoof_of_le,
+ not_step_of_reachCofinal,
+ exists_nonstep_base_of_finiteLayer,
+ sourceRow_of_rowGuard,
+ step_of_finiteLayer_lt,
+ cofinalCover_of_noCofinal_below]
+DotEClosureTerminalSweepLimit: [not_step_of_reachCofinal, step_of_finiteLayer_lt]
+DotEClosureTerminalSweepAnchored: [flatRoof_of_le, sourceRow_of_rowGuard, step_of_finiteLayer_lt]
+DotEClosureTerminalSweepDescent: [finiteLayer_of_le,
+ exists_nonstep_base_of_finiteLayer,
+ layerEnd_not_step,
+ step_of_finiteLayer_lt,
+ layerEnd_not_cofinal]
+DotEClosureTerminalSweepPocket: [not_step_of_reachCofinal, step_of_finiteLayer_lt]
+DotEClosureTerminalSweepHorizon: [not_step_of_reachCofinal, step_of_finiteLayer_lt]
+DotEClosureTerminalSweepCrossAny: [layerEnd_not_cofinal]
+DotEClosureTerminalSweepSpine: [not_step_of_reachCofinal, exists_nonstep_base_of_finiteLayer, step_of_finiteLayer_lt]
+DotEClosureTerminalSweepCrossFinite: [exists_nonstep_base_of_finiteLayer]
+DotEClosureTerminalSweepNonfinite: [step_of_finiteLayer_lt]
+DotEClosureSubcapSweep: [finiteLayer_of_le,
+ flatRoof_of_le,
+ not_step_of_reachCofinal,
+ exists_nonstep_base_of_finiteLayer,
+ sourceRow_of_rowGuard,
+ layerEnd_not_step,
+ step_of_finiteLayer_lt,
+ cofinalCover_of_noCofinal_below,
+ layerEnd_not_cofinal]
+DotEClosureTerminalSweepImmediate: [step_of_finiteLayer_lt]
+dot modules loaded 48; all used [sourceGeometry_of_unreached,
+ finiteLayer_of_le,
+ jump_row_properties,
+ flatRoof_of_le,
+ MarkFromRoot,
+ spineStop_of_noCofinal_below,
+ not_step_of_reachCofinal,
+ exists_nonstep_base_of_finiteLayer,
+ sourceRow_of_rowGuard,
+ rowGuard_of_fixedBelow_noCofinal,
+ no_incomingPin_of_noCofinal_below,
+ layerEnd_not_step,
+ step_of_finiteLayer_lt,
+ cofinalCover_of_noCofinal_below,
+ gap_at_max_fixed_below,
+ layerEnd_not_cofinal,
+ guardTail_of_fixedBelow_noCofinal]
+LogicUnity.CrossRepo.DotEClosurePacketFrontier.terminal_forces_real_residual
+ modules 219; from Gemini horizon: []
+ Dot modules: [DotEClosureSubcapCover,
+ DotEClosurePacketNoJump,
+ DotEClosurePacketTerminal,
+ DotEClosureTerminalSweepReady,
+ DotEClosureTerminalSweepLimit,
+ DotEClosurePacketFrontier,
+ DotEClosurePacketLayer,
+ DotEClosurePacketSweep,
+ DotEClosureSubcapSweep,
+ DotEClosurePacketHorizon,
+ DotEClosurePacketSeed,
+ DotEClosurePacketGeometry]
+LogicUnity.CrossRepo.DotEClosurePacketTerminal.gap_forces_terminal_cofinal_pin
+ modules 267; from Gemini horizon: []
+ Dot modules: [DotEClosureSubcapCover,
+ DotEClosurePacketNoJump,
+ DotEClosurePacketTerminal,
+ DotEClosurePacketLayer,
+ DotEClosurePacketHorizon,
+ DotEClosurePacketGeometry]
+LogicUnity.CrossRepo.JointPinsClosureTerminalPin.gap_forces_terminal_cofinal_pin
+ modules 265; from Gemini horizon: [layerEnd_not_cofinal,
+ finiteLayer_cons,
+ cofinalCover_of_noCofinal_below,
+ step_of_finiteLayer_lt,
+ layerEnd_not_step,
+ sourceRow_of_rowGuard,
+ exists_nonstep_base_of_finiteLayer,
+ not_step_of_reachCofinal,
+ flatRoof_of_le,
+ finiteLayer_of_le]
+ Dot modules: []
+LogicUnity.CrossRepo.DotEClosureCapDescent.actual_anchor_modes
+ modules 103; from Gemini horizon: []
+ Dot modules: [DotEClosurePacketNoJump,
+ DotEClosureTerminalSweepReady,
+ DotEClosureAnchorNative,
+ DotEClosureAnchorRestore,
+ DotEClosureTerminalSweepLimit,
+ DotEClosurePacketFrontier,
+ DotEClosurePacketLayer,
+ DotEClosurePacketSweep,
+ DotEClosureCapDescent,
+ DotEClosureSubcapSweep,
+ DotEClosurePacketHorizon]
+LogicUnity.CrossRepo.DotEClosureCommonRootRows.RootRow.respond
+ modules 6; from Gemini horizon: []
+ Dot modules: [DotEClosureCommonRootReflection, DotEClosureCommonRootRows]
+LogicUnity.CrossRepo.DotEClosurePositiveOriginHeight.normal_measure_infinite_origin_height_stage
+ modules 26; from Gemini horizon: []
+ Dot modules: [DotEClosureOriginBounds, DotEClosurePositiveOriginHeight]
