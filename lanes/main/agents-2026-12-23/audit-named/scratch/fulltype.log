@@ -1,0 +1,13 @@
+1+x 127 types, 0 without least copy
+w+x 191 types, 0 without least copy
+w^2+w+1+x 242 types, 0 without least copy
+w*x 191 types, 0 without least copy
+w^3*x 421 types, 0 without least copy
+1+w*x 191 types, 0 without least copy
+w+w*x 252 types, 0 without least copy
+h=2n 586 types, 0 without least copy
+h=2n+1 450 types, 0 without least copy
+w+1, h=2n 556 types, 0 without least copy
+w^2+1, h=2n+1 515 types, 0 without least copy
+h=n for n<2, else n+2 568 types, 0 without least copy
+w^2, same h 683 types, 0 without least copy

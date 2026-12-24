@@ -1,0 +1,28 @@
+1+x zero 0 patterns without least copy
+w+x zero 0 patterns without least copy
+w*x zero 0 patterns without least copy
+h(0)=0, h(n)=n+1 zero 0 patterns without least copy
+1+w*x zero 0 patterns without least copy
+h(n)=n for n<2, else n+1 zero 0 patterns without least copy
+1+that zero 0 patterns without least copy
+identity zero 0 patterns without least copy
+1+x free 34 patterns without least copy
+   steps 2 ranks (0, 0) pairs ((1, 1),) min [(), (1,), (1, 0, 0)] some copies [[(), (1,), (1, 1)], [(), (2,), (2, 2)], [(), (3,), (3, 3)]]
+   steps 2 ranks (0, 0) pairs ((2, 2),) min [(), (1,), (1, 0, 0)] some copies [[(), (1,), (1, 1)], [(), (2,), (2, 2)], [(), (3,), (3, 3)]]
+   steps 2 ranks (0, 0) pairs ((1, 1), (2, 2)) min [(), (1,), (1, 0, 0)] some copies [[(), (1,), (1, 1)], [(), (2,), (2, 2)], [(), (3,), (3, 3)]]
+   steps 2 ranks (0, 1) pairs ((1, 1),) min [(), (1,), (1, 1)] some copies [[(), (1,), (2,)], [(), (1,), (3,)], [(), (1,), (4,)]]
+w+x free 63 patterns without least copy
+   steps 2 ranks (0, 0) pairs ((1, 1),) min [(), (2,), (2, 0, 0)] some copies [[(), (2,), (2, 2)], [(), (3,), (3, 3)], [(), (4,), (4, 4)]]
+   steps 2 ranks (0, 0) pairs ((2, 2),) min [(), (2,), (2, 0, 0)] some copies [[(), (2,), (2, 2)], [(), (3,), (3, 3)], [(), (4,), (4, 4)]]
+   steps 2 ranks (0, 0) pairs ((1, 1), (2, 2)) min [(), (2,), (2, 0, 0)] some copies [[(), (2,), (2, 2)], [(), (3,), (3, 3)], [(), (4,), (4, 4)]]
+   steps 2 ranks (0, 1) pairs ((1, 1),) min [(), (2,), (2, 1)] some copies [[(), (2,), (3,)], [(), (2,), (4,)], [(), (2,), (5,)]]
+w*x free 0 patterns without least copy
+h(0)=0, h(n)=n+1 free 0 patterns without least copy
+1+w*x free 0 patterns without least copy
+h(n)=n for n<2, else n+1 free 0 patterns without least copy
+1+that free 34 patterns without least copy
+   steps 2 ranks (0, 0) pairs ((1, 1),) min [(), (1,), (1, 0, 0)] some copies [[(), (1,), (1, 1)], [(), (100,), (100, 100)], [(), (101,), (101, 101)]]
+   steps 2 ranks (0, 0) pairs ((2, 2),) min [(), (1,), (1, 0, 0)] some copies [[(), (1,), (1, 1)], [(), (100,), (100, 100)], [(), (101,), (101, 101)]]
+   steps 2 ranks (0, 0) pairs ((1, 1), (2, 2)) min [(), (1,), (1, 0, 0)] some copies [[(), (1,), (1, 1)], [(), (100,), (100, 100)], [(), (101,), (101, 101)]]
+   steps 2 ranks (0, 1) pairs ((1, 1),) min [(), (1,), (1, 1)] some copies [[(), (1,), (2,)], [(), (1,), (3,)], [(), (1,), (4,)]]
+identity free 0 patterns without least copy
