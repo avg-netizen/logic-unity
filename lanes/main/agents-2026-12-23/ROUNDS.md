@@ -4,7 +4,7 @@ The user: "please pause after each subagent completes five rounds." A round is o
 
 | Slot | Round 1 | Round 2 | Round 3 | Round 4 | Round 5 |
 |---|---|---|---|---|---|
-| A | plain-measure-2, done 19:46 | combined audit, part 1: the calculi, done 19:56 | page for readers, stage 3 (running) | | |
+| A | plain-measure-2, done 19:46 | combined audit, part 1: the calculi, done 19:56 | page for readers, stage 3, done 20:01 | J-levels (running) | |
 | B | closed-axioms, done 19:52 | shift-elementary (running) | | | |
 | C | small-levels-2, done 19:53 | small-levels-3 (running) | | | |
 | D | closed-products, done 20:00 | free-letters (running) | | | |
