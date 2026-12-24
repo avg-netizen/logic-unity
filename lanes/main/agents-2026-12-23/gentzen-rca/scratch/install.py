@@ -1,4 +1,4 @@
-# install.py Module…: strip the #print lines, set the final imports, write new modules (refuses to overwrite)
+# install.py Module…: strip the #print lines, set the final imports, write the modules; may overwrite only this task's own modules (prefix RoadWeakBaseGtz)
 import sys,re,os
 R='/home/other/storage/projects/palace2/projects/logic-unity/'
 for m in sys.argv[1:]:
@@ -7,5 +7,5 @@ for m in sys.argv[1:]:
     s=re.sub(r'^import Road',r'import LogicUnity.CrossRepo.Road',s,flags=re.M)
     assert 'sorry' not in s
     p=R+'lean/LogicUnity/CrossRepo/'+m+'.lean'
-    assert not os.path.exists(p),p
+    assert m.startswith('RoadWeakBaseGtz'),m
     open(p,'w').write(s); print(p)

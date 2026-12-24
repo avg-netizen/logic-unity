@@ -342,6 +342,12 @@ variable (ρ n k A B F : 𝔐.N)
 @[simp] theorem ev_Or : ev ρ (Or' A B) = Or' (ev ρ A) (ev ρ B) := by rw [ev_bin (nd_ne _ _ _) (by simp)]; simp [mk_ndN]
 @[simp] theorem ev_Al : ev ρ (Al F) = Al (ev ρ F) := by rw [ev_qu (nd_ne _ _ _) (by simp)]; simp [mk_ndN]
 @[simp] theorem ev_Ex : ev ρ (Ex' F) = Ex' (ev ρ F) := by rw [ev_qu (nd_ne _ _ _) (by simp)]; simp [mk_ndN]
+@[simp] theorem num_Eq : num n k (Eq' A B) = Eq' (num n k A) (num n k B) := by rw [num_bin (nd_ne _ _ _) (by simp)]; simp [mk_ndN]
+@[simp] theorem num_Ne : num n k (Ne' A B) = Ne' (num n k A) (num n k B) := by rw [num_bin (nd_ne _ _ _) (by simp)]; simp [mk_ndN]
+@[simp] theorem num_An : num n k (An A B) = An (num n k A) (num n k B) := by rw [num_bin (nd_ne _ _ _) (by simp)]; simp [mk_ndN]
+@[simp] theorem num_Or : num n k (Or' A B) = Or' (num n k A) (num n k B) := by rw [num_bin (nd_ne _ _ _) (by simp)]; simp [mk_ndN]
+@[simp] theorem num_Al : num n k (Al F) = Al (num n (k + 1) F) := by rw [num_qu (nd_ne _ _ _) (by simp)]; simp [mk_ndN]
+@[simp] theorem num_Ex : num n k (Ex' F) = Ex' (num n (k + 1) F) := by rw [num_qu (nd_ne _ _ _) (by simp)]; simp [mk_ndN]
 end
 
 /-! ### Negation and rank -/
@@ -434,6 +440,32 @@ theorem ev_ng (ρ x : 𝔐.N) : ev ρ (ng x) = ng (ev ρ x) := by
     have n := junk_lab h1 h2 h3
     have e : ng x = 0 := by rw [ng_def]; simp [n]
     rw [e, ev_junk h1 h2 h3]; simp
+theorem num_ng (m x k : 𝔐.N) : num m k (ng x) = ng (num m k x) := by
+  refine sb_ind (R := fun x k => num m k (ng x) = ng (num m k x)) (by gdd [fn_num.app3, fn_ng.app1]) ?_ ?_ ?_ ?_ ?_ x k
+  · intro _; simp
+  · intro x k x0 h
+    have e : ng x = 0 := by rcases h with h | h | h <;> exact ng_low h (by omega)
+    rw [e, num_zero, num_lf x0 h, numG]
+    split_ifs
+    exacts [(ng_cst _).symm, e.symm]
+  · intro x k x0 h a b
+    have low (j : ℕ) (l : j < 6) (e : hd x = L j) : num m k (ng x) = ng (num m k x) := by
+      obtain ⟨i, li, hi⟩ := lab_mk (num m k (p1 x)) (num m k (p2 x)) l
+      rw [ng_low e l, num_zero, num_bin x0 h, e, ng_low hi li]
+    have h' := h
+    rcases h with h | h | h | h | h | h | h
+    · exact low 3 (by omega) h
+    · exact low 4 (by omega) h
+    · exact low 5 (by omega) h
+    all_goals rw [ng_def, num_bin x0 h', h, mk_ndN (by norm_num)]; simp [x0, h, a, b]
+  · intro x k x0 h a
+    have h' := h
+    rcases h with h | h
+    all_goals rw [ng_def, num_qu x0 h', h, mk_ndN (by norm_num)]; simp [x0, h, a]
+  · intro x _ h1 h2 h3
+    have n := junk_lab h1 h2 h3
+    have e : ng x = 0 := by rw [ng_def]; simp [n]
+    rw [e, num_junk h1 h2 h3]; simp
 theorem rk_ng (x : 𝔐.N) : rk (ng x) = rk x := by
   refine sb_ind (R := fun x _ => rk (ng x) = rk x) (by gdd [fn_rk.app1, fn_ng.app1]) ?_ ?_ ?_ ?_ ?_ x 0
   · intro _; simp
