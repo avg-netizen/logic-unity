@@ -54,11 +54,11 @@ This text comes from ROADMAP.md at commit be03e77 (23 December 2026), where it w
 - so the difference has no bound (`joint_gap_both`).
 - (`joint_gap` alone does not say this: it leaves open whether the class has a tape of the rank.) Polynomial bounds on calls and on the steps of two loops of the reader, not on time (`FastWalk`, `WqoTb`).
 - Not reached: a program from every tape of `OrdC` or `OrdA` to a name;
-- on the way through a table it needs a program that lists blocks, with the ε-jump in the cone, for all epsilon numbers below H; the blocks exist (`eps_block_in_cone`), the program is missing for a part of those below C.
+- on the way through a table it needs a program that lists blocks, with the ε-jump in the cone, for all epsilon numbers below H; the blocks exist (`eps_block_in_cone`), the program is missing for those from φ(ω,0) on and below C (`tabPhiOm_spec`, by Gemini, second reader N:integrate-gemini-1).
 - **Open:** prime tapes that reach a transient call and are not described;
 - ω-pointers over unstable or non-isolated bodies, uninscribed steps of stage ≥ 1, parts of rank below C (partial results of Dot and Gemini; for the pointers Gemini reports the rank of one tape, `mstar`, filed as `GeminiCrossRootMstar`, not checked, no open item depends on it, N:check-lower-bounds; for the uninscribed steps Gemini reports a complete one, filed as `GeminiCrossRootUninscribedSteps`, not checked; no open item depends on it, N:check-uninscribed: `lanes/main/BLOCKED-OPUS56.md`, entry 9);
 - constructors for rows to intermediate starts and for rows alternating between two cuts (Gemini reports a result on two different cuts in one word, filed as `GeminiCrossRootTwoCuts`, not checked; no open item depends on it, N:check-uninscribed: entry 10 there);
-- the remaining epsilon numbers below C in the table (from ζ_ω on, N:eps-zeta), so ω^x on all names;
+- the remaining epsilon numbers below C in the table (from φ(ω,0) on, N:integrate-gemini-1), so ω^x on all names;
 - names over unrelated bases;
 - `RestK`;
 - tapes without a rank;
