@@ -6,7 +6,7 @@ The user: "please pause after each subagent completes five rounds." A round is o
 |---|---|---|---|---|---|
 | A | plain-measure-2, done 19:46 | combined audit, part 1: the calculi (running) | | | |
 | B | closed-axioms, done 19:52 | shift-elementary (running) | | | |
-| C | small-levels-2 (running) | | | | |
+| C | small-levels-2, done 19:53 | small-levels-3 (running) | | | |
 | D | closed-products (running) | | | | |
 | E | additions to PROOF.md and the third reader's check of them, done 19:47 | combined audit, part 2 (running) | | | |
 
