@@ -1,4 +1,4 @@
-import LogicUnity.CrossRepo.RoadWeakBaseFinStd
+import LogicUnity.CrossRepo.RoadWeakBaseFinSourceStd
 open LogicUnity.CrossRepo.WeakBase
 #print axioms Sig0.of_delta
 #print axioms Sig0.fn
@@ -25,3 +25,32 @@ open LogicUnity.CrossRepo.WeakBase
 #print axioms Std.cN_std
 #print axioms Std.cE_std
 #print axioms Std.cC_std
+#print axioms NT.ind
+#print axioms NT.add_assoc'
+#print axioms NT.add_mono
+#print axioms NT.lt_add_pos
+#print axioms NT.mw_add
+#print axioms NT.pw_add
+#print axioms NT.pw_le_mw
+#print axioms NT.mw_mono
+#print axioms NT.lt_pw
+#print axioms rec_shift
+#print axioms son_tm
+#print axioms smul_pos
+#print axioms proc_seq
+#print axioms proc_loop
+#print axioms rd_cons
+#print axioms sm_seq
+#print axioms sA_loop
+#print axioms cp_rai
+#print axioms cp_mov
+#print axioms sh_mov
+#print axioms sh_tr
+#print axioms sLt_trans
+#print axioms Std.cn_add
+#print axioms Std.cn_mul
+#print axioms Std.rd_std
+#print axioms Std.sm_std
+#print axioms Std.cp_std
+#print axioms Std.sh_std
+#print axioms Std.sLt_std
