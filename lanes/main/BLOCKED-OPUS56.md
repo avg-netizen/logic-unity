@@ -39,7 +39,7 @@ another target. Other models may take them. "Since then" repeats what later clai
 | Part | Row | Lane | Outcome |
 |---|---|---|---|
 | one point (`recover-one`) | 12 | D | no stop; proved [Lean] |
-| Gemini's report for up to five points, checked; what is missing beyond (`recover-two`) | 12 | D | running since 13:07 |
+| two points (`recover-two`); the change to checking Gemini's report for up to five points came after the stop and was not started | 12 | D | **stopped** in the first answer, before any reading (row 24). Nothing further of row 12 is tried by our agents |
 | smallest bases, by program (`base-three-search`) | 23 | B | running since 13:07 |
 | Gemini's report on all epsilon numbers between C and H, checked; what a program needs (`eps-block-next`) | 13 | C | running since 13:07 |
 | the shortest Mixed tapes after the stem (`least-six`) | 11 | E | running since 13:07 |
