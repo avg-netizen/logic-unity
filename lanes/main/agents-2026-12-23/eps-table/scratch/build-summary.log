@@ -1,0 +1,8 @@
+Build completed successfully (6637 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 401432 kB
+bigrun: exit 0, peak 3672 MB
+leanchecker RoadCrossRootEpsTab RoadCrossRootEpsTabAll: exit 0
+bigrun: exit 0, peak 2175 MB
+leanchecker RoadCrossRootEpsTabComp RoadCrossRootEpsTabNames: exit 0
+bigrun: exit 0, peak 3264 MB
+leanchecker GeminiCrossRootNamesBridge: exit 0
