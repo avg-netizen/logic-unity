@@ -47,16 +47,18 @@ No statement says how strong KT(Σ) is, and no derivation is written down (secti
 | The two above in one theorem, with the meaning of the sentences written out | | `Uni.rca_main` | `kruskal-sentence` |
 | KT(Σ) implies that no sequence of sources descends in value | `no_descent_src` | yes, `Uni.kt_src_prv` | `audit-method` |
 | KT(Σ) implies: in each sequence of recognized tapes a later one covers an earlier one (its term embeds) | `cov_good` | yes, `Uni.kt_cov_prv` | sentence: `audit-final`; definitions: `kruskal-link` |
-| If each sequence of canonical tapes has such a pair, no sequence of them descends; no KT(Σ) | `no_descent_of_good` | not written as a sentence | `audit-combined-9` |
+| If each sequence of canonical tapes has such a pair, no sequence of them descends; no KT(Σ) | `no_descent_of_good` | yes, `Uni.cov_nd_prv`† | `audit-combined-9`; the sentence: nobody |
 | KT_ℓ(3) implies KT(Σ), and so the well-order | `Kru.kt_of_ktl`, `Kru.wo_of_ktl` | yes, `Uni.ktl_main` | `audit-kruskal`; the sentences: `audit-combined-7` |
 | KT(Σ) implies KT_ℓ(3) for one label | `Kru.one_of_kt` | yes, `Uni.kt_one_prv` | `audit-kruskal`; the sentence: `audit-combined-7` |
-| Two sources with the same printed rows have the same value | `Urd.unique_reading` | not written as a sentence | `audit-unique` |
-| Each printed tape is canonical, and there are no other canonical tapes | `Urd.cod_print`, `Urd.cod_iff` | not written as a sentence | `audit-unique` |
-| Two sources with the same printed rows have the same tree; so covering does not depend on which source the parser finds | `Rco.tree_rows`, `Rco.cov_tre` | not written as a sentence | `audit-combined-9` |
+| Two sources with the same printed rows have the same value | `Urd.unique_reading` | yes, `Uni.urd_prv`† | `audit-unique`; the sentence: nobody |
+| Each printed tape is canonical, and there are no other canonical tapes | `Urd.cod_print`, `Urd.cod_iff` | yes, `Uni.prt_prv`† | `audit-unique`; the sentence: nobody |
+| Of two sources, one is before the other in value iff its tape is before the other tape; two sources have the same tape iff neither is before the other | `Urd.cLt_print`, `Uni.prt_eq`† | yes, `Uni.ord_prv`† | the first half: `audit-unique`; the rest: nobody |
+| No sequence of sources descends iff no sequence of canonical tapes descends | `Uni.src_code`† | yes, `Uni.src_code_prv`† | nobody |
+| Two sources with the same printed rows have the same tree; so covering does not depend on which source the parser finds | `Rco.tree_rows`, `Rco.cov_tre` | yes, `Uni.tree_prv`†, `Uni.ctr_prv`† | `audit-combined-9`; the sentences: nobody |
 
-All of these need only RCA₀. The last three are not used for the others.
+All of these need only RCA₀. A source here is a legal one: the numbers that are no terms of the language are left out. In KT_ℓ(3) a tree with one node goes by its root only to a tree with one node; without this clause the statement is equivalent to it [`Kru.ktl_iff`†, `Uni.ktl_remark_prv`†].
 
-**Controls.** That a sentence is derivable is of interest only if it says the right thing. In the usual numbers KT(Σ), the terms, the embedding, the canonical tapes and their order are the ones of the library, which was built before and without RCA₀ [`Std.kt_std`, `Std.nat_main`]. Neighbouring sentences are refuted by RCA₀: "no sequence of sources ascends" [`Uni.revSent_not`], "no sequence of canonical tapes F has F(n+1) ≤ F(n) for all n" [`Uni.eqSent_not`], and KT_ℓ(3) without the hypothesis that Q is a wqo [`Uni.allSent_not`].
+**Controls.** That a sentence is derivable is of interest only if it says the right thing. In the usual numbers KT(Σ), the terms, the embedding, the canonical tapes and their order are the ones of the library, which was built before and without RCA₀ [`Std.kt_std`, `Std.nat_main`]. Neighbouring sentences are refuted by RCA₀: "no sequence of sources ascends" [`Uni.revSent_not`], "no sequence of canonical tapes F has F(n+1) ≤ F(n) for all n" [`Uni.eqSent_not`], KT_ℓ(3) without the hypothesis that Q is a wqo [`Uni.allSent_not`], and "two sources with the same rows are equal" [`Uni.idSent_not`†].
 
 **On paper.** The same argument is written out as an ordinary proof over RCA₀ *(hand)*: a short text for an outside reader in `lanes/main/agents-2026-12-23/finite-paper/PROOF.md`, not read by an outside reader yet; the fact on reading in `unique-reading/PROOF.md`.
 

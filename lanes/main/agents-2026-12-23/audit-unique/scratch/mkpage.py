@@ -7,7 +7,7 @@ def names(s):
     for x in re.findall(r"`([A-Za-z]+(?:\.[A-Za-z_]+)*[A-Za-z0-9_']*)`",s):
         if '_' in x and x not in n and x not in ('nat_main','nat_true','rca_main'): n.append(x)
     return n
-for f,s,imp in (('PageA',t[:i],['KrsMain','UrdCode','RstMore','RcoCov']),('PageB',t[i:j],['OccCmp','OccSen','SenClo','SenNam','NamStd','ReaSen','ClrSen','MifSen','DrvRca'])):
+for f,s,imp in (('PageA',t[:i],['KrsMain','UrdCode','RstMore','RcoCov','SocTree','SocKrs']),('PageB',t[i:j],['OccCmp','OccSen','SenClo','SenNam','NamStd','ReaSen','ClrSen','MifSen','DrvRca'])):
     n=names(s)+(['Std.nat_true','Uni.ktX','Uni.ktlX','sig4','Std.nat_main'] if f=='PageA' else [])
     o=''.join(f'import LogicUnity.CrossRepo.RoadWeakBase{m}\n' for m in imp)+'/-! written by `mkpage.py`: the names on the page `lanes/main/weak-base/EXPOSITION.md` -/\nopen LogicUnity.CrossRepo\n'
     o+=''.join(f'#check @WeakBase.{x}\n#print axioms WeakBase.{x}\n' for x in dict.fromkeys(n)); open(f+'.lean','w').write(o); print(f,len(n))

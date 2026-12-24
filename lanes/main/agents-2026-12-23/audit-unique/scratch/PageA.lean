@@ -2,6 +2,8 @@ import LogicUnity.CrossRepo.RoadWeakBaseKrsMain
 import LogicUnity.CrossRepo.RoadWeakBaseUrdCode
 import LogicUnity.CrossRepo.RoadWeakBaseRstMore
 import LogicUnity.CrossRepo.RoadWeakBaseRcoCov
+import LogicUnity.CrossRepo.RoadWeakBaseSocTree
+import LogicUnity.CrossRepo.RoadWeakBaseSocKrs
 /-! written by `mkpage.py`: the names on the page `lanes/main/weak-base/EXPOSITION.md` -/
 open LogicUnity.CrossRepo
 #check @WeakBase.Syn.prv_iff
@@ -28,6 +30,8 @@ open LogicUnity.CrossRepo
 #print axioms WeakBase.Uni.kt_cov_prv
 #check @WeakBase.no_descent_of_good
 #print axioms WeakBase.no_descent_of_good
+#check @WeakBase.Uni.cov_nd_prv
+#print axioms WeakBase.Uni.cov_nd_prv
 #check @WeakBase.Kru.kt_of_ktl
 #print axioms WeakBase.Kru.kt_of_ktl
 #check @WeakBase.Kru.wo_of_ktl
@@ -40,14 +44,36 @@ open LogicUnity.CrossRepo
 #print axioms WeakBase.Uni.kt_one_prv
 #check @WeakBase.Urd.unique_reading
 #print axioms WeakBase.Urd.unique_reading
+#check @WeakBase.Uni.urd_prv
+#print axioms WeakBase.Uni.urd_prv
 #check @WeakBase.Urd.cod_print
 #print axioms WeakBase.Urd.cod_print
 #check @WeakBase.Urd.cod_iff
 #print axioms WeakBase.Urd.cod_iff
+#check @WeakBase.Uni.prt_prv
+#print axioms WeakBase.Uni.prt_prv
+#check @WeakBase.Urd.cLt_print
+#print axioms WeakBase.Urd.cLt_print
+#check @WeakBase.Uni.prt_eq
+#print axioms WeakBase.Uni.prt_eq
+#check @WeakBase.Uni.ord_prv
+#print axioms WeakBase.Uni.ord_prv
+#check @WeakBase.Uni.src_code
+#print axioms WeakBase.Uni.src_code
+#check @WeakBase.Uni.src_code_prv
+#print axioms WeakBase.Uni.src_code_prv
 #check @WeakBase.Rco.tree_rows
 #print axioms WeakBase.Rco.tree_rows
 #check @WeakBase.Rco.cov_tre
 #print axioms WeakBase.Rco.cov_tre
+#check @WeakBase.Uni.tree_prv
+#print axioms WeakBase.Uni.tree_prv
+#check @WeakBase.Uni.ctr_prv
+#print axioms WeakBase.Uni.ctr_prv
+#check @WeakBase.Kru.ktl_iff
+#print axioms WeakBase.Kru.ktl_iff
+#check @WeakBase.Uni.ktl_remark_prv
+#print axioms WeakBase.Uni.ktl_remark_prv
 #check @WeakBase.Std.kt_std
 #print axioms WeakBase.Std.kt_std
 #check @WeakBase.Std.nat_main
@@ -58,6 +84,8 @@ open LogicUnity.CrossRepo
 #print axioms WeakBase.Uni.eqSent_not
 #check @WeakBase.Uni.allSent_not
 #print axioms WeakBase.Uni.allSent_not
+#check @WeakBase.Uni.idSent_not
+#print axioms WeakBase.Uni.idSent_not
 #check @WeakBase.Std.nat_true
 #print axioms WeakBase.Std.nat_true
 #check @WeakBase.Uni.ktX
