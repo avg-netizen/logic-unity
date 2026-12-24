@@ -59,15 +59,15 @@ Result of a check: *holds as stated*, *holds, but says less* (with the right wor
 
 **Dot's results that import Gemini modules** are provisional for the same reason: the 69 modules on I (24 December, not filed). The main statements of the 48 on E are checked and hold; the final chain there uses nothing of Gemini's (N:check-closure-e).
 
-**Unfinished drafts of Gemini, 24 December** (claims still CLAIMED at 17:05 and no memo; not read, not filed, listed by title and status so that somebody can take them up; N:integrate-gemini-5). All in `_Inbox/gemini/logic-unity/`:
+**Unfinished drafts of Gemini, 24 December. The run is over (17:25), so these five are cut off for good** (claims still CLAIMED, no memo; not filed; only the header was compared with the list of theorems, N:integrate-gemini-6). Somebody else can take them up. All in `_Inbox/gemini/logic-unity/`:
 
 | Row | File | Aim, by its claim | State |
 |---|---|---|---|
-| 17 | `GeminiCrossRootCmpCMixed.lean` | name against term for `cmpC` (claim `1448-gemini-cross-root-cmpc-mixed`) | 146 lines, does not compile (8 errors) |
-| 19 | `GeminiCrossRootLiftOrdV4.lean` | `LiftOrd` without conditions, through `Red5` (claim `1431-gemini-cross-root-lift-ord-4`) | 2301 lines, does not compile: one error, an unsolved goal in line 2289 near the end |
-| 21 | `GeminiMeasTwoMovers.lean` | two moving maps with sums: no program decides which patterns occur (claim `1522-gemini-meas-two-movers`) | 3982 lines, does not compile: two timeouts, lines 3561 and 3882, with the usual limit |
-| 22 | `GeminiMeasFinFnCalculusComplete.lean` | one theorem for the calculi with a finite list of functions (claim `1518-gemini-stage3-finite-fn-calculus-complete`; the attempt before it, `1425`, is abandoned, with a memo) | 5267 lines, does not compile (70 errors) |
-| 12 | `GeminiRecoverStageSix.lean` | RECOVER for unrelated movers, n = 6 (claim `1515-gemini-recover-stage-six`) | 3216 lines, does not compile (103 errors) |
+| 17 | `GeminiCrossRootCmpCMixed.lean` | name against term for `cmpC` (claim `1448-gemini-cross-root-cmpc-mixed`) | 146 lines, does not compile (8 errors, the first in line 50: unknown name `Gen.Desc`) |
+| 19 | `GeminiCrossRootLiftOrdV4.lean` | `LiftOrd` without conditions, through `Red5` (claim `1431-gemini-cross-root-lift-ord-4`) | 2301 lines, does not compile: one error, an unsolved goal in line 2289. **Not nearly finished:** neither `LiftOrd` nor the four `Red5` laws are stated as theorems; the file has lemmas for them |
+| 21 | `GeminiMeasTwoMovers.lean` | two moving maps with sums: no program decides which patterns occur (claim `1522-gemini-meas-two-movers`) | 3982 lines, does not compile: two timeouts, lines 3561 and 3882, with the usual limit. **Only one direction is there** (a copy gives a solution); that a solution gives a copy, and with it all consequences named in the header, is missing |
+| 22 | `GeminiMeasFinFnCalculusComplete.lean` | one theorem for the calculi with a finite list of functions (claim `1518-gemini-stage3-finite-fn-calculus-complete`; the attempt before it, `1425`, is abandoned, with a memo) | 5267 lines, does not compile (70 errors, the first in line 815: unknown name `Primrec.nat_bit0.comp`) |
+| 12 | `GeminiRecoverStageSix.lean` | RECOVER for unrelated movers, n = 6 (claim `1515-gemini-recover-stage-six`) | 3216 lines, does not compile (more than 100 errors, the first in line 1272: recursion depth) |
 
 ## 3. Drafted texts that wait
 
