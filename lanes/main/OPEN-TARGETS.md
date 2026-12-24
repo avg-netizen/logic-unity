@@ -118,7 +118,7 @@ These are necessary conditions for S_E < C_E, not sufficient ones. A sufficient 
 | `NamedC tabW`: more products and powers | yes (`names_tabW`, checked N:eps-table-read) |
 | `OrdC` | **open** (`NamesC`). It would follow from one computable list of *blocks* (parts of tapes) for the ordinals e = ω^e from ζ_ω on and below C, with a side condition (`namesC_of_zetaOm_gap`, checked N:eps-table-read); the converse is not proved. ζ_ω is the supremum of the first ω fixed points of a ↦ ε_a |
 | `OrdA` | **open** (`NamesA`) |
-| all valid tapes with a rank below H | **open** (`MainQuestion`). Some lie outside `OrdA`, one with 7 rows (`sevenT_spec`). That one has a known name (`seven_name`, our own, no second reader yet); it is outside because a part of it becomes a block of the class only after a call |
+| all valid tapes with a rank below H | **open** (`MainQuestion`). Some lie outside `OrdA`, one with 7 rows (`sevenT_spec`). That one has a known name (`seven_name`, our own, checked N:read-seven-rows). It would be inside if one of its parts counted as a block; that part becomes a block of the class only after a call (`cube_only_tape`) |
 
 Every ordinal below H is the rank of some tape in `OrdK` (`ordK_ranks`, checked N:read-names); open is how to read the other tapes. Also open, without effect on these three: a lower bound for the number of rows (`ThirdJoint`, `ThirdAll`; N:check-lower-bounds). The same module states others, as whether every valid tape has a rank (`AllRanked`).
 
