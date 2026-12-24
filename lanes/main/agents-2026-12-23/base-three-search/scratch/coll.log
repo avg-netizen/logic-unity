@@ -1,0 +1,88 @@
+== 3 3 2 1 200
+units<=3 links<=3 levels<=2: 595 readings
+m=1: pairs of equal length 5473, collisions 0
+m=2: pairs of equal length 5772, collisions 0
+m=3: pairs of equal length 6134, collisions 0
+m=10: pairs of equal length 5752, collisions 0
+m=20: pairs of equal length 5225, collisions 0
+m=30: pairs of equal length 5261, collisions 0
+m=40: pairs of equal length 5169, collisions 0
+m=50: pairs of equal length 5168, collisions 0
+m=60: pairs of equal length 5168, collisions 0
+m=70: pairs of equal length 5168, collisions 0
+m=80: pairs of equal length 5168, collisions 0
+m=90: pairs of equal length 5168, collisions 0
+m=100: pairs of equal length 5168, collisions 0
+m=110: pairs of equal length 5168, collisions 0
+m=120: pairs of equal length 5168, collisions 0
+m=130: pairs of equal length 5168, collisions 0
+m=140: pairs of equal length 5168, collisions 0
+m=150: pairs of equal length 5168, collisions 0
+m=160: pairs of equal length 5168, collisions 0
+m=170: pairs of equal length 5168, collisions 0
+m=180: pairs of equal length 5168, collisions 0
+m=190: pairs of equal length 5168, collisions 0
+m=200: pairs of equal length 5168, collisions 0
+all: 1043606 pairs, longest compared 1151 rows, collisions 0
+exit 0
+== 3 6 1 1 60
+units<=3 links<=6 levels<=1: 45230 readings
+m=1: pairs of equal length 181320906, collisions 0
+m=2: pairs of equal length 181284612, collisions 0
+m=3: pairs of equal length 181403196, collisions 0
+m=10: pairs of equal length 183318167, collisions 0
+m=20: pairs of equal length 181197150, collisions 0
+m=30: pairs of equal length 181170894, collisions 0
+m=40: pairs of equal length 181170894, collisions 0
+m=50: pairs of equal length 181170894, collisions 0
+m=60: pairs of equal length 181170894, collisions 0
+all: 10886170070 pairs, longest compared 427 rows, collisions 0
+exit 0
+== 2 2 8 1 200
+units<=2 links<=2 levels<=8: 136 readings
+m=1: pairs of equal length 109, collisions 0
+m=2: pairs of equal length 106, collisions 0
+m=3: pairs of equal length 127, collisions 0
+m=10: pairs of equal length 177, collisions 0
+m=20: pairs of equal length 106, collisions 0
+m=30: pairs of equal length 106, collisions 0
+m=40: pairs of equal length 130, collisions 0
+m=50: pairs of equal length 106, collisions 0
+m=60: pairs of equal length 106, collisions 0
+m=70: pairs of equal length 110, collisions 0
+m=80: pairs of equal length 106, collisions 0
+m=90: pairs of equal length 106, collisions 0
+m=100: pairs of equal length 106, collisions 0
+m=110: pairs of equal length 106, collisions 0
+m=120: pairs of equal length 106, collisions 0
+m=130: pairs of equal length 106, collisions 0
+m=140: pairs of equal length 106, collisions 0
+m=150: pairs of equal length 106, collisions 0
+m=160: pairs of equal length 106, collisions 0
+m=170: pairs of equal length 106, collisions 0
+m=180: pairs of equal length 106, collisions 0
+m=190: pairs of equal length 106, collisions 0
+m=200: pairs of equal length 106, collisions 0
+all: 21891 pairs, longest compared 773 rows, collisions 0
+exit 0
+== 5 3 2 1 40
+units<=5 links<=3 levels<=2: 69425 readings
+m=1: pairs of equal length 14240278, collisions 0
+m=2: pairs of equal length 14416772, collisions 0
+m=3: pairs of equal length 15788935, collisions 0
+m=10: pairs of equal length 14583908, collisions 0
+m=20: pairs of equal length 11466674, collisions 0
+m=30: pairs of equal length 10033469, collisions 0
+m=40: pairs of equal length 10094980, collisions 0
+all: 472403517 pairs, longest compared 1587 rows, collisions 0
+exit 0
+== 6 2 1 1 30
+units<=6 links<=2 levels<=1: 56528 readings
+m=1: pairs of equal length 6621761, collisions 0
+m=2: pairs of equal length 6559069, collisions 0
+m=3: pairs of equal length 7413461, collisions 0
+m=10: pairs of equal length 6578546, collisions 0
+m=20: pairs of equal length 4890851, collisions 0
+m=30: pairs of equal length 4113411, collisions 0
+all: 160595227 pairs, longest compared 2467 rows, collisions 0
+exit 0

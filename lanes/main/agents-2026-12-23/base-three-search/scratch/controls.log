@@ -1,0 +1,28 @@
+control 1
+units<=3 links<=1 levels<=1: 72 readings
+m=1: pairs of equal length 34, collisions 0
+m=2: pairs of equal length 35, collisions 0
+m=3: pairs of equal length 51, collisions 0
+all: 120 pairs, longest compared 126 rows, collisions 0
+control 2
+units<=3 links<=1 levels<=1: 72 readings
+m=1: pairs of equal length 34, collisions 0
+m=2: pairs of equal length 35, collisions 0
+m=3: pairs of equal length 51, collisions 0
+all: 120 pairs, longest compared 126 rows, collisions 0
+control 3
+units<=3 links<=1 levels<=1: 72 readings
+COLLISION m=1 rows=22
+  (0 s s [s s ])
+  (0 s s [s #0 ])
+  T(24)[0] = 0 1 2 24 25 26 -4
+COLLISION m=1 rows=36
+  (0 s (0 s s [s ]) [])
+  (0 s (0 s s []) [s ])
+COLLISION m=1 rows=37
+  (0 s (0 s s [s #0 ]) [])
+  (0 s (0 s s []) [s #0 ])
+m=1: pairs of equal length 31, collisions 3
+m=2: pairs of equal length 31, collisions 2
+m=3: pairs of equal length 28, collisions 2
+all: 90 pairs, longest compared 110 rows, collisions 7

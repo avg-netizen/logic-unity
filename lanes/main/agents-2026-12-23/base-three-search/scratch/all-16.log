@@ -1,0 +1,4 @@
+units<=2 links<=8 levels<=8: 416206 readings
+m=20: pairs of equal length 825805683, collisions 0
+all: 4129034305 pairs, longest compared 91 rows, collisions 0
+exit 0

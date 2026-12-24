@@ -1,0 +1,3 @@
+units<=2 links<=8 levels<=7: 369953 readings
+all: 4129069579 pairs, longest compared 81 rows, collisions 0
+exit 0

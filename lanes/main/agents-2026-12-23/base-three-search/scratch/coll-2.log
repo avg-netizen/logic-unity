@@ -1,0 +1,22 @@
+== 4 2 2 1 40
+units<=4 links<=2 levels<=2: 2237 readings
+m=1: pairs of equal length 21317, collisions 0
+m=2: pairs of equal length 20996, collisions 0
+m=3: pairs of equal length 25749, collisions 0
+m=10: pairs of equal length 26241, collisions 0
+m=20: pairs of equal length 17815, collisions 0
+m=30: pairs of equal length 15784, collisions 0
+m=40: pairs of equal length 16570, collisions 0
+all: 748935 pairs, longest compared 759 rows, collisions 0
+exit 0
+== 5 2 1 1 40
+units<=5 links<=2 levels<=1: 7535 readings
+m=1: pairs of equal length 210214, collisions 0
+m=2: pairs of equal length 205766, collisions 0
+m=3: pairs of equal length 240530, collisions 0
+m=10: pairs of equal length 215960, collisions 0
+m=20: pairs of equal length 167525, collisions 0
+m=30: pairs of equal length 148645, collisions 0
+m=40: pairs of equal length 146017, collisions 0
+all: 6911790 pairs, longest compared 1441 rows, collisions 0
+exit 0
