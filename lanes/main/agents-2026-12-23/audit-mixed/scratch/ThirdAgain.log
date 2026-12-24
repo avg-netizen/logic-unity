@@ -1,0 +1,6 @@
+'Third.cmp_t' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Third.shape_t' depends on axioms: [propext]
+'Third.real_t' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Third.rows_t' depends on axioms: [propext, Quot.sound]
+'Third.parse_t' depends on axioms: [propext, Quot.sound]
+'Third.ren_t' depends on axioms: [propext, Classical.choice, Quot.sound]

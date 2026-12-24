@@ -1,0 +1,84 @@
+def Alexander313.Carlson.IsominimalOrdinalSet : Finset Ordinal.{0} → Prop :=
+fun U =>
+  ∀ (T : Finset Ordinal.{0}) (f : Ordinal.{0} → Ordinal.{0}),
+    (Alexander313.Carlson.Str.ofOrdinals U).IsIso (Alexander313.Carlson.Str.ofOrdinals T) f → (∀ z ∈ U, f z ≤ z) → T = U
+def Alexander313.Carlson.coreBound : Ordinal.{0} :=
+⨆ P, (Alexander313.Carlson.coreRealization P).bound
+'Alexander313.Carlson.isominimal_core_iff_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Alexander313.Carlson.Str.ofOrdinals : Finset Ordinal.{0} → Str Ordinal.{0} :=
+fun U => { U := U, r₁ := R1, r₂ := R2 }
+def Alexander313.Carlson.Str.IsIso.{u_1, u_2} : {α : Type u_1} →
+  {β : Type u_2} → [inst : LinearOrder α] → [inst_1 : LinearOrder β] → Str α → Str β → (α → β) → Prop :=
+fun {α} {β} [LinearOrder α] [LinearOrder β] P Q h =>
+  Finset.image h P.U = Q.U ∧
+    (∀ x ∈ P.U, ∀ y ∈ P.U, x < y → h x < h y) ∧
+      ∀ x ∈ P.U, ∀ y ∈ P.U, (P.r₁ x y ↔ Q.r₁ (h x) (h y)) ∧ (P.r₂ x y ↔ Q.r₂ (h x) (h y))
+def Alexander313.Carlson.R1 : Ordinal.{0} → Ordinal.{0} → Prop :=
+fun a b => (family b a).1
+def Alexander313.Carlson.R2 : Ordinal.{0} → Ordinal.{0} → Prop :=
+fun a b => (family b a).2
+structure Alexander313.Carlson.Str.{u_1} (α : Type u_1) [LinearOrder α] : Type u_1
+number of parameters: 2
+fields:
+  Alexander313.Carlson.Str.U : Finset α
+  Alexander313.Carlson.Str.r₁ : α → α → Prop
+  Alexander313.Carlson.Str.r₂ : α → α → Prop
+constructor:
+  Alexander313.Carlson.Str.mk.{u_1} {α : Type u_1} [LinearOrder α] (U : Finset α) (r₁ r₂ : α → α → Prop) : Str α
+structure LogicUnity.CrossRepo.RealizeTapeRecognition.Admitted (P : LogicUnity.TrackA.Raw.Pat) (xs : List ℕ) : Prop
+number of parameters: 2
+fields:
+  LogicUnity.CrossRepo.RealizeTapeRecognition.Admitted.valid : RawBLPWellFormed.Valid P
+  LogicUnity.CrossRepo.RealizeTapeRecognition.Admitted.length : xs.length = List.length P + 2
+  LogicUnity.CrossRepo.RealizeTapeRecognition.Admitted.sorted : List.Pairwise (fun x1 x2 => x1 < x2) xs
+  LogicUnity.CrossRepo.RealizeTapeRecognition.Admitted.rows : ∀ r ∈ P, (test xs r).isSome = true
+constructor:
+  LogicUnity.CrossRepo.RealizeTapeRecognition.Admitted.mk {P : LogicUnity.TrackA.Raw.Pat} {xs : List ℕ}
+    (valid : RawBLPWellFormed.Valid P) (length : xs.length = List.length P + 2)
+    (sorted : List.Pairwise (fun x1 x2 => x1 < x2) xs) (rows : ∀ r ∈ P, (test xs r).isSome = true) : Admitted P xs
+@sound : ∀ {P : LogicUnity.TrackA.Raw.Pat} {xs : List ℕ} {α : Type u_1} [inst : LinearOrder α]
+  [inst_1 : WellFoundedLT α] (E : LogicUnity.TrackA.EmbeddingAlgebra α) (j : E.A),
+  Admitted P xs →
+    AppMixedSuffix.Rows E (RealizeAbstractTables.gamma E j ∘ RealizeTapeRecognition.read xs) P
+      (List.map (RealizeAbstractTables.term E j) (output P xs))
+test : List ℕ → LogicUnity.TrackA.Raw.Row × ℕ → Option LaverFBridge.LTerm
+@large_mem : ∀ {x : LogicUnity.CrossRepo.BOPath.Above.Product.O✝}
+  {F : LogicUnity.CrossRepo.BOPath.Above.Product.O✝ → LogicUnity.CrossRepo.BOPath.Above.Product.O✝},
+  Order.IsNormal F → EpsilonRange F → (x ∈ Set.range (largeOn F) ↔ TransfiniteVeblenCodeSem.FixAll x F x)
+def LogicUnity.CrossRepo.RoadCrossRoot.accepts : (ℕ → LogicUnity.TrackA.Raw.Pat) → ℕ × ℕ → Bool :=
+fun T i => BOPath.Successor.live (RoadCrossRoot.family T i.1) i.2
+def LogicUnity.CrossRepo.RoadCrossRoot.denotes : (ℕ → LogicUnity.TrackA.Raw.Pat) →
+  ℕ × ℕ → LogicUnity.CrossRepo.RoadCrossRoot.O✝ → Prop :=
+fun T i a => BOPath.Successor.names (RoadCrossRoot.family T i.1) i.2 a
+def LogicUnity.CrossRepo.BOPath.Successor.Names : LogicUnity.TrackA.Raw.Pat →
+  List ℕ → LogicUnity.CrossRepo.BOPath.Successor.O✝ → Prop :=
+fun P xs a =>
+  ∃ Q,
+    RawCallOrder.walk RawCallOrder.rawStep P xs = some Q ∧
+      LogicUnity.TrackA.Raw.case Q = LogicUnity.TrackA.Raw.Case.successor ∧
+        LogicUnity.TrackA.Raw.HasRankRaw (List.dropLast Q) a
+@RoadCrossRoot.spectrum : ∀ {T : ℕ → LogicUnity.TrackA.Raw.Pat}
+  {F : LogicUnity.CrossRepo.RoadCrossRoot.O✝ → LogicUnity.CrossRepo.RoadCrossRoot.O✝},
+  Jumps T F →
+    ∀ (a : LogicUnity.CrossRepo.RoadCrossRoot.O✝), (∃ i, RoadCrossRoot.denotes T i a) ↔ a < PointerCover.Stack.height F
+@named : ∀ {α : Type u_1} [inst : LinearOrder α] [inst_1 : WellFoundedLT α] (E : LogicUnity.TrackA.EmbeddingAlgebra α)
+  (j : E.A) (P : LogicUnity.TrackA.Raw.Pat) (xs : List ℕ),
+  Admitted P xs ↔
+    RawBLPWellFormed.Valid P ∧
+      xs.length = List.length P + 2 ∧
+        List.Pairwise (fun x1 x2 => x1 < x2) xs ∧
+          ∀ r ∈ P,
+            ∃ w,
+              LaverFBridge.RowActs E (RealizeAbstractTables.term E j w)
+                (List.map (RealizeAbstractTables.gamma E j ∘ RealizeTapeRecognition.read xs) r.1) r.2
+def LogicUnity.CrossRepo.RealizeAbstractTables.gamma.{u_1, u_2} : {α : Type u_1} →
+  [inst : LinearOrder α] → [inst_1 : WellFoundedLT α] → (E : LogicUnity.TrackA.EmbeddingAlgebra α) → E.A → ℕ → α :=
+fun {α} [LinearOrder α] [WellFoundedLT α] E j n => E.crit (RealizeAbstractTables.num E j (2 ^ n))
+def Alexander313.Carlson.family : Ordinal.{0} → Alexander313.Carlson.Level :=
+fun b => Ordinal.lt_wf.fix Alexander313.Carlson.step b
+@codeName_spec : ∀ {T : ℕ → LogicUnity.TrackA.Raw.Pat}
+  {F : LogicUnity.CrossRepo.RoadCrossRoot.Calc.O✝ → LogicUnity.CrossRepo.RoadCrossRoot.Calc.O✝} (g : Jumps T F)
+  (p : PointerCover.Stack.Mixed.Normal.Code (T 5)),
+  FirstName T (codeName g p) (PointerCover.Stack.Mixed.Normal.value F p) ∧
+    (codeName g p).1 = (PointerCover.Stack.Mixed.Normal.unpack p).depth
+recognized : (ℕ → LogicUnity.TrackA.Raw.Pat) → LogicUnity.TrackA.Raw.Pat → Bool

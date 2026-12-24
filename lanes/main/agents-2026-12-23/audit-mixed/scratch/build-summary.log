@@ -1,0 +1,11 @@
+ Quot.sound]
+Build completed successfully (6911 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 308060 kB
+ℹ [6911/6911] Built LogicUnity.CrossRepo.RoadMixedPage (3.0s)
+info: LogicUnity/CrossRepo/RoadMixedPage.lean:102:0: 'LogicUnity.CrossRepo.RoadMixedPage.mixed_named' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadMixedPage.lean:103:0: 'LogicUnity.CrossRepo.RoadMixedPage.mixed_ranked' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadMixedPage.lean:104:0: 'LogicUnity.CrossRepo.RoadMixedPage.heights_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadMixedPage.lean:105:0: 'LogicUnity.CrossRepo.RoadMixedPage.missed_heights' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadMixedPage.lean:106:0: 'LogicUnity.CrossRepo.RoadMixedPage.missed_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadMixedPage.lean:107:0: 'LogicUnity.CrossRepo.RoadMixedPage.succ_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadMixedPage.lean:108:0: 'LogicUnity.CrossRepo.RoadMixedPage.counter_not_mixed' depends on axioms: [propext, Quot.sound]

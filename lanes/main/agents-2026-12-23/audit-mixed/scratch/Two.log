@@ -1,0 +1,2 @@
+LogicUnity.CrossRepo.GeminiFiniteProofL2.pureBound_cnfAdd: [Ordinal, NONote.repr, Ordinal.add, Ordinal.addMonoidWithOne, Ordinal.zero]
+LogicUnity.CrossRepo.GeminiFiniteProofL2.cmpCnfExpr_eq_cmpCnf: [Ordinal, Ordinal.partialOrder, Ordinal.instOrderBot, NONote.repr]

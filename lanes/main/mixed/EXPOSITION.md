@@ -2,7 +2,7 @@
 
 For a mathematician who knows ordinals and has heard of elementary embeddings, but not of Qi's tapes. State of 24 December 2026, morning.
 
-A name in brackets is a theorem (or definition) in Lean, in a module of `lean/LogicUnity/CrossRepo/`; a star \* marks one from `Extra.lean` in the folder named below. *(Hand)* marks an argument that Lean has not checked, *(source)* a quoted theorem. A dagger † marks a theorem whose statement no audit has read; the others were read by at least one session that did not write them (in `lanes/main/agents-2026-12-23/`: `audit-10`, `audit-28`, `claims-audit` and others; and `lanes/astra/R-roadmap-2`). The files `Names.lean` and `Extra.lean` in `lanes/main/agents-2026-12-23/mixed-page/scratch/` print the statement and the axioms of every name on this page. This page replaces the assessment of 19 December 2026 as far as Mixed is concerned.
+A name in brackets is a theorem (or definition) in Lean, in a module of `lean/LogicUnity/CrossRepo/`. *(Hand)* marks an argument that Lean has not checked, *(source)* a quoted theorem. A dagger † marks a theorem whose statement was read only by the session that wrote it; the others were read by at least one session that did not write them (in `lanes/main/agents-2026-12-23/`: `audit-10`, `audit-28`, `claims-audit`, `audit-mixed` and others; and `lanes/astra/R-roadmap-2`). The file `Names.lean` in `lanes/main/agents-2026-12-23/audit-mixed/scratch/` prints the statement and the axioms of every name on this page. This page replaces the assessment of 19 December 2026 as far as Mixed is concerned.
 
 ## 0. The question and the answer in short
 
@@ -20,7 +20,7 @@ A name in brackets is a theorem (or definition) in Lean, in a module of `lean/Lo
 
 **What a row means.** Think of an elementary embedding k and of points p₀ < p₁ < p₂ < …, critical points of embeddings. The row (x₀,…,x_m) with step l says: the critical point of k is the point number x₀, and k sends the point number xᵢ to the point number xᵢ₊ₗ.
 
-**Ranks.** Rules on finite tables produce from a valid tape nothing, or one other tape, or a sequence of tapes P₀, P₁, … ; accordingly the rank is 0, or the rank of the other tape or one more, or the supremum of the ranks of the Pₙ. The five rules are in `lanes/main/cross-root/EXPOSITION.md`, section 1; the definition there is proved equal to the one of the library on valid tapes [`Plain.plainRank_iff`]. A tape has at most one rank [`hasRankRaw_unique`†].
+**Ranks.** Rules on finite tables produce from a valid tape nothing, or one other tape, or a sequence of tapes P₀, P₁, … ; accordingly the rank is 0, or the rank of the other tape or one more, or the supremum of the ranks of the Pₙ. The five rules are in `lanes/main/cross-root/EXPOSITION.md`, section 1; the definition there is proved equal to the one of the library on valid tapes [`Plain.plainRank_iff`]. A tape has at most one rank [`hasRankRaw_unique`].
 
 **Does every valid tape have a rank?** Yes, *if* there is a nontrivial elementary embedding of some V_λ, λ a limit, into itself [`ranks_from_map`]; also *if* there is a normal measure on a well-order [`ranks_from_measure`]. Without such a hypothesis it is not known here. For Mixed tapes no hypothesis is needed.
 
@@ -30,7 +30,7 @@ A name in brackets is a theorem (or definition) in Lean, in a module of `lean/Lo
 
     (0,1,2)(0,1,2,3)(0,1,2,3,4)(0,1,2,3,4,5)/3(3,4,5,6)(3,4,5,6,7)(5,6,7,8)(0,1,2,6,8,9)/3
 
-Its rank is **C**, a countable ordinal known from three other places: the ordinals that occur in least copies of finite patterns of order two (with ≤, ≤₁, ≤₂, without 0 and +) are exactly those below C [`core_is_segment`†, `core_countable`†], and C is the ordinal of a Buchholz notation and a value computed by Wilken [`height_is_buchholz`, `height_is_wilken`].
+Its rank is **C**, a countable ordinal known from three other places: the ordinals that occur in least copies of finite patterns of order two (with ≤, ≤₁, ≤₂, without 0 and +) are exactly those below C [`core_is_segment`, `core_countable`], and C is the ordinal of a Buchholz notation and a value computed by Wilken [`height_is_buchholz`, `height_is_wilken`].
 
 **Base steps.** Let F be a normal function whose values are ε-numbers. A *family of base steps for F* gives, for every j, a few rows that can be appended to a tape with j − 1 rows, and that change a rank z with ω^z = z into the next value of F above z. Lean calls this hypothesis `Jumps T F`; we write "for every base". It is a condition on tables, not a large cardinal, and it can be met: the two rows
 
@@ -41,8 +41,8 @@ do it for F(x) = ε_x [`epsilon_member`]. This is **the base ε**. A reader may 
 **Terms.** Mixed tapes are written from terms of three kinds.
 
 - *seed*: the tape above.
-- *raise t*: write the term t, but with longer base steps: those for the function F⁺ instead of F [`rank_raise`†]. For F = ε, F⁺ enumerates the ordinals a > 0 such that for every q < a the Veblen function with a at place q and 0 elsewhere has the value a [`large_range`†]; the first of them is the large Veblen ordinal [`large_zero`†].
-- *move p q (k₁,…,k_d) w*: first write p; let x be its rank and y the rank of q. Consider the Veblen function over F with the coefficient y at place x, and count its values above x. The rank of the new tape is the value number a, where a is computed from the ranks of the kᵢ by the finite word w, whose letters point to the kᵢ or back to earlier letters [`move_eq`†].
+- *raise t*: write the term t, but with longer base steps: those for the function F⁺ instead of F [`rank_raise`]. F⁺ enumerates the ordinals a with F(a) = a such that for every q < a the Veblen function over F, with a at place q and 0 elsewhere, has the value a [`large_mem`]. For F = ε one can take the usual Veblen function (over ω^ξ) and a > 0 instead [`large_range`]; the first value of F⁺ is then the least such a, which the library takes as the definition of the large Veblen ordinal [`large_zero`].
+- *move p q (k₁,…,k_d) w*: first write p; let x be its rank and y the rank of q. Consider the Veblen function over F with the coefficient y at place x, and count its values above x, from 0 on. The rank of the new tape is the value number a, where a is computed from the ranks of the kᵢ by the finite word w, whose letters point to the kᵢ or back to earlier letters [`move_eq`]. (Places are counted from 0, without the argument of the function.)
 
 A term is *legal* if the letters of each word point to something. The tapes of legal terms are the **Mixed tapes**. The terms p, q, kᵢ can be arbitrary Mixed terms, also with *raise* inside; this nesting without bound is what "mixed" refers to.
 
@@ -50,11 +50,11 @@ A term is *legal* if the letters of each word point to something. The tapes of l
 
 Except where a hypothesis is named, the statements hold for every base. None assumes a large cardinal.
 
-**Ranks exist.** Every Mixed tape is valid and has a rank x with ω^x = x and C ≤ x < H [`mixed_ranked`\*†]. H is defined below.
+**Ranks exist.** Every Mixed tape is valid and has a rank x with ω^x = x and C ≤ x < H [`mixed_ranked`†]. H is defined below.
 
 **Recognition.** A program accepts a table if and only if it is a Mixed tape [`tape_recognized`]; for the base ε the class is decidable in the sense of computability theory [`mixedOcc`]. The program reads the table and one of the base steps.
 
-**Comparison.** A program takes two tables, answers exactly if both are Mixed [`compare_answers`], and its answer (less, equal, greater) is the comparison of the ranks [`compare_right`]. The two tapes may be written over different base steps, but for the *same* function F. For the base ε the comparison is a computable function in the sense of mathlib [`mixed_compare`†]. For two different functions F and G the ranks are different ordinals, but two terms compare in the same way over both [`mixed_agree`†].
+**Comparison.** A program takes two tables, answers exactly if both are Mixed [`compare_answers`], and its answer (less, equal, greater) is the comparison of the ranks [`compare_right`]. The two tapes may be written over different base steps, but for the *same* function F. For the base ε there is a computable function in the sense of mathlib that decides for two Mixed tapes whether the first rank is at most the second [`mixed_compare`]; about its answers on other tables this theorem says nothing. For two different functions F and G the ranks of one term can be different ordinals, but two legal terms compare in the same way over both [`mixed_agree`].
 
 **Canonical representatives.** Every Mixed tape can be rewritten into a *canonical* tape of the same rank [`canonical_exists`], and two canonical tapes of the same rank are equal [`canonical_unique`]. The canonical term has least *depth*: no term whose rank is at least as large has a smaller number of nested *raises* [`canonical_least_depth`]. "Least" does not refer to the number of rows, and it has nothing to do with least copies.
 
@@ -68,10 +68,10 @@ for every base [`positions_type`, `positions_type_all`]. Those of depth at most 
 
 **The supremum of the ranks** is another number. Let F₀ = F, Fₙ₊₁ = Fₙ⁺, and let Hₙ be the first value of Fₙ₊₁ above C. Then **H** = supₙ Hₙ. It is the least ordinal above C that all Fₙ fix [`height_least`], and the ranks of Mixed tapes are cofinal in it [`cofinal`]. So τ counts which ranks occur, and H says how far they reach; there are gaps, for example between C and the next ε-number.
 
-**Names.** For the base ε, one partial recursive function takes a table alone, halts exactly on the Mixed tapes, and returns a finite name for the rank [`mixed_named`\*†]. No bound for its running time is proved. For every base:
+**Names.** For the base ε, one partial recursive function takes a table alone, halts exactly on the Mixed tapes, and returns a finite name for the rank [`mixed_named`†]. No bound for its running time is proved. For every base:
 
-- There is a name for each Mixed tape and for no other table [`chain_name_domain`†]. It is a pair of numbers (n, c): n stands for one of a sequence of fixed tapes, and c for a tape that the rules reach from it. The name denotes the exact rank, n is as small as possible, and names are compared by a program [`chain_name_exact`†]. Two tapes have the same name if and only if they have the same rank [`chain_name_equal`†].
-- On canonical tapes the order of the names is the order of the ranks [`chain_name_order`†]. Names denote also ordinals below H that are no Mixed ranks; above each name there is that of a Mixed tape with the same n [`chain_name_cofinal`†].
+- There is a name for each Mixed tape and for no other table [`chain_name_domain`]. It is a pair of numbers (n, c): n stands for one of a sequence of fixed tapes, and c for a path through the rules from it to a tape whose rank is a successor x + 1; the pair denotes x. The name denotes the exact rank of the Mixed tape, n is as small as possible, and names are compared by a program [`chain_name_exact`]. Two Mixed tapes have the same name if and only if they have the same rank [`chain_name_equal`].
+- An ordinal can have many names. Give each canonical tape the *first* name of its rank (least n, then least c). Then the order of these names is the order of the canonical tapes [`chain_name_order`]. The pairs denote exactly the ordinals below H [`spectrum`], also those that are no Mixed ranks; above each pair that denotes something lies the first name of a canonical tape with the same n [`chain_name_cofinal`].
 - A second program returns names as short lists instead of pairs of large numbers. What it returns is right [`runs_right`], and it answers on every Mixed tape if it is given enough time [`runs_total`]; one run is checked inside Lean [`run_example`].
 
 **A well-quasi-order.** Say that U is *covered* by V if the term that the program reads from U embeds, as a labelled finite tree, into the term that it reads from V. In every infinite sequence of Mixed tapes, even over varying bases, some tape is covered by a later one; no hypothesis is needed [`tapes_wqo`]. If U is over F, V over G, F ≤ G everywhere, and U is covered by V, then the rank of U is at most that of V [`tapes_wqo_monotone`]. This relation is about terms: it does not say that the rows of U appear among those of V.
@@ -80,8 +80,8 @@ for every base [`positions_type`, `positions_type_all`]. Those of depth at most 
 
 **Tapes outside Mixed.** Mixed does not exhaust the ranks of valid tapes. The following are ranks of valid tapes and not of Mixed ones:
 
-- C + 1 [`succ_attained`\*, `missed_succ`\*]. This is no surprise, since all Mixed ranks are ε-numbers;
-- every Hₙ [`heights_attained`\*, `missed_heights`\*];
+- C + 1 [`succ_attained`, `missed_succ`]. This is no surprise, since all Mixed ranks are ε-numbers;
+- every Hₙ [`heights_attained`, `missed_heights`];
 - H itself [`attained`, `peak_outside`], for the base ε with a tape of 17 rows [`peak_rows`].
 
 The supremum of the ranks of valid tapes that have a rank is at least H + ε₀ [`all_room`]. How large it is, is open.
@@ -90,7 +90,7 @@ The supremum of the ranks of valid tapes that have a rank is at least H + ε₀ 
 
 Section 3 speaks about ranks. A calculus in Carlson's sense must also speak about copies, here about points moved by actual embeddings.
 
-**Charts.** Take one embedding j and all embeddings obtained from j by applying one to another. In terms of the finite Laver tables one can test whether a list of n + 2 numbers places the points of a tape with n rows on critical points of such embeddings so that every row is true. Such a list is a *chart* [`Admitted`, `sound`†]. The definition is finite. That actual embeddings stand behind it needs an embedding j, that is, a large cardinal.
+**Charts.** Take one embedding j and all embeddings obtained from j by applying one to another. In terms of the finite Laver tables one can test whether a list of n + 2 numbers places the points of a tape with n rows on critical points of such embeddings so that every row is true. Such a list is a *chart*; the number i stands for the critical point of the 2ⁱ-th left power of j [`Admitted`, `named`]. The definition is finite. That actual embeddings stand behind it needs an embedding j, that is, a large cardinal.
 
 **Hypothesis T.** Some statements below assume that *Laver's function F is total*. This is a statement about finite tables. *If* there is a nontrivial elementary embedding of some V_λ, λ a limit, into itself, then T holds [`rank_total`] (Laver's theorem). A proof without large cardinals is not known *(from memory)*.
 
@@ -98,13 +98,13 @@ Section 3 speaks about ranks. A calculus in Carlson's sense must also speak abou
 - Without hypothesis: the stem has a *least* chart, [0, 1, 2, 4, 256] [`stem_chart`]. This is one tape with three rows, not itself Mixed.
 - *If T holds*, every least chart of a Mixed tape begins with these five numbers [`mixed_fifth`].
 - **Open:** if T holds, does every Mixed tape have a least chart? [`MixedLeast`, a definition]. The first case is the seed; it depends on exact critical points that are open in the literature *(source: Dougherty, arXiv math/9503204, §8)*.
-- For all valid tapes the answer is no, *if T holds*: one with four rows has no least chart [`no_least`], so also *if* there is a nontrivial elementary embedding of a V_λ, λ a limit, into itself [`rank_no_least`]. That tape is not Mixed [`counter_not_mixed`\*†].
+- For all valid tapes the answer is no, *if T holds*: one with four rows has no least chart [`no_least`], so also *if* there is a nontrivial elementary embedding of a V_λ, λ a limit, into itself [`rank_no_least`]. That tape is not Mixed [`counter_not_mixed`].
 
 ## 5. The finite proof
 
 That the canonical tapes over the base ε are well-ordered follows from their ranks, which are ordinals from C on. The finite proof avoids ranks.
 
-**KT(Σ).** Take terms built from four constants a₀,…,a₃ and four symbols b₀,…,b₃ with three arguments each. Let s ⊴ t mean: s embeds into t as a tree. KT(Σ) says: every infinite sequence of such terms has i < j with tᵢ ⊴ tⱼ. This is a true special case of Kruskal's theorem [`Four.wqo`†].
+**KT(Σ).** Take terms built from four constants a₀,…,a₃ and four symbols b₀,…,b₃ with three arguments each. Let s ⊴ t mean: s = t is a constant, or s ⊴ an argument of t, or s and t begin with the same symbol and the arguments of s embed into those of t, first into first, second into second, third into third. KT(Σ) says: every infinite sequence of such terms has i < j with tᵢ ⊴ tⱼ. This is a true special case of Kruskal's theorem [`Four.wqo`].
 
 **Theorem *(hand)*.** RCA₀ proves: KT(Σ) implies that there is no infinite descending sequence of canonical tapes (base ε). RCA₀ proves without KT(Σ) that their order is a strict linear order.
 
@@ -117,7 +117,7 @@ RCA₀ is the usual weak base theory of reverse mathematics: computable sets, an
 | Part | Grade | Read by |
 |---|---|---|
 | The whole proof over RCA₀: `agents-2026-12-23/finite-proof-second/PROOF.md` | *(hand)* | three readings, `finite-proof-audit`, `-second`, `-third`; the last one reconstructed every arrow; no reader found a wrong step. All readers were sessions of one model |
-| Steps (a), (b), (c) and linearity as theorems about the standard numbers, without ranks of tapes [`covers_iff_emb`, `covers_clash_free`†, `before_trans_free`†, `before_linear`†, `wo_of_tree_wqo_free`†]; a form for finite sequences [`break_of_tree_pair`†] | Lean | first step: audit 10; the rest: used, not audited |
+| Steps (a), (b), (c) and linearity as theorems about the standard numbers [`covers_iff_emb`, `covers_clash_free`, `before_trans_free`, `before_linear`, `wo_of_tree_wqo_free`]; if the trees of two members i < j of a sequence embed, the sequence does not descend at some place from i to j [`break_of_tree_pair`]. The proofs use no ranks of tapes; ordinals occur in them only for laws of arithmetic of notations below ε₀ | Lean | audit 10 and `audit-mixed`; the definitions agree with section 2 of the paper proof |
 | In every model of RCA₀: if (a), (b), (c) hold for coded objects, there is no descending sequence [`no_descent`] | Lean | audited |
 | (b) and (c) for the actual codes in every model of RCA₀ | in work, `agents-2026-12-23/finite-models`; not used here | — |
 
