@@ -1,0 +1,7 @@
+'CheckRankWidth.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheckRankWidth.from_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheckRankWidth.all_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheckRankWidth.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheckRankWidth.width_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheckRankWidth.first_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheckRankWidth.continuation' depends on axioms: [propext, Classical.choice, Quot.sound]

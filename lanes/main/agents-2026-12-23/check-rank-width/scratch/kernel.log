@@ -1,0 +1,4 @@
+bigrun: exit 0, peak 4907 MB
+leanchecker GeminiRankWidthFiveContinuation GeminiRankWidthAllNarrowClosure: exit 0
+bigrun: exit 0, peak 4045 MB
+leanchecker GeminiRankWidthFiveCompression GeminiRankWidthThreshold: exit 0
