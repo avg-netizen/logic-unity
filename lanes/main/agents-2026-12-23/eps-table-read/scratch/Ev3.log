@@ -1,0 +1,14 @@
+[("C", some (2, 5)), ("emit 1", some (1979653, 7)), ("emit 2", some (9715632894086, 9)), ("feed 1", some (444, 8)),
+  ("feed 1, emit 1", some (3919029959721, 10)), ("feed 2", some (74532, 11)), ("reader", some (1852, 10)),
+  ("move", some (3252, 12)), ("move,emit", some (3919041837655, 14)), ("move 2", some (145164, 19))]
+[("C", "emit 1", "Ordering.lt"), ("emit 1", "emit 2", "Ordering.lt"), ("emit 2", "feed 1", "Ordering.lt"),
+  ("feed 1", "feed 1, emit 1", "Ordering.lt"), ("feed 1, emit 1", "feed 2", "Ordering.lt"),
+  ("feed 2", "reader", "Ordering.lt"), ("reader", "move", "Ordering.lt"), ("move", "move,emit", "Ordering.lt"),
+  ("move,emit", "move 2", "Ordering.lt")]
+some true
+[("C", some true), ("emit 1", some true), ("emit 2", some true), ("feed 1", some true), ("feed 1, emit 1", some true),
+  ("feed 2", some true), ("reader", some true), ("move", some true), ("move,emit", some true), ("move 2", some true)]
+
+real	0m2.710s
+user	0m1.855s
+sys	0m0.966s
