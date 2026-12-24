@@ -1,0 +1,5 @@
+@LogicUnity.CrossRepo.RankLowerBounds.rank_lt_literal_type : ∀ {p : LogicUnity.TrackA.Raw.Pat} {a : Ordinal.{0}}
+  (rank : LogicUnity.TrackA.Raw.HasRankRaw p a), a < Ordinal.type (LogicUnity.CrossRepo.RankLowerBounds.LitLT p)
+'LogicUnity.CrossRepo.RankLowerBounds.rank_lt_literal_type' depends on axioms: [propext, Classical.choice, Quot.sound]
+Prv PI1 Uni.ktSent : Prop
+bigrun: exit 0, peak 4390 MB
