@@ -1,0 +1,7 @@
+sources 4400 canonical 4400
+exponent 1 embedded 94002 false 7300
+exponent 2 embedded 93580 false 6882
+exponent w embedded 86489 false 0
+exponent w^w embedded 86489 false 0
+exponent w, K once embedded 94047 false 7345
+  first false 1 (('w', ('w', 'K', ('e', (1, 'S', (0, 'S', 'S', (('S', ()), ('S', ()))), ()))), ('e', (0, 'S', (2, 'S', '

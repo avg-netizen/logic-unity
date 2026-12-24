@@ -9,7 +9,8 @@ import LogicUnity.CrossRepo.RoadWeakBaseKswSrc
 * **`covc_sw_between`**: the chain `ntSent ⟹ covcSent ⟹ swSent ⟹ gfSent`.
 * `sw_std`: what `swSent` says in ℕ, with the terms and their embedding as inductive types. `swSent_nat`: it is true in ℕ.
 
-Not proved, in either direction: whether RCA₀ derives one of the converses `swSent ⟹ covcSent`, `gfSent ⟹ swSent`; whether `foSent` follows from `covcSent` or from `swSent`.
+Proved later: RCA₀ derives `foSent ⟺ swSent` and `covcSent ⟹ foSent` (`fo_sw_iff_prv`, `covc_fo_prv` in `RoadWeakBaseSwapOrdSen`). The converse `gfSent ⟹ swSent` is not derivable in ACA₀, if ACA₀ with one well-order does not derive a longer one
+(`sep_of` in `RoadWeakBaseNextEpsSen`, where the hypothesis is stated). Not proved in this file: anything on the converse `swSent ⟹ covcSent`; for it see `RoadWeakBaseCovOrdSen`.
 -/
 
 namespace LogicUnity.CrossRepo.WeakBase.Uni
