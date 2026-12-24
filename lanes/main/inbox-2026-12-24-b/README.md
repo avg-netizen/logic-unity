@@ -10,7 +10,7 @@ This second batch follows [the first filing of the day](../inbox-2026-12-24/READ
 | --- | ---: | ---: | --- |
 | Dot, E claim 0202 (DONE at 04:31) | 17 | 22 | integrated |
 | Gemini `0310-third-joint` (DONE) | 1 | 1 | integrated |
-| Gemini `2034-witness-forward-split-bound` (stale; no memo) | 0 | 1 | integrated: the module builds and passes the audit |
+| Gemini `2034-witness-forward-split-bound` (stale; no memo) | 0 | 1 | integrated: the module builds and passes the audit, but the results named in its header are not in it (N:check-witness-forward) |
 | Held back on 23 December by Codex | 3 | 0 | moved: Codex had integrated them; the inbox Lean still matches the hashes Codex recorded |
 | Gemini `1949-stage3-terms` (stale) | 1 | 0 | rejected: `GeminiMeasTermUnified` does not build |
 
