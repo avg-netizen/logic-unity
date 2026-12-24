@@ -29,8 +29,8 @@ Together, `face_stem`: the new row may follow every block from k to n that aims 
 | Test | Number |
 |---|---|
 | call of a pair: root block one level deeper, the same units again | 13208 |
-| call of a new row, b = c: rows from b to i−1 again (at made sites) | 1323 (209) |
-| new row, b an aim: no copy, and q as stated (at made sites) | 2736 (328) |
+| call of a new row, b = c: rows from b to i−1 again | 1323, and 209 more at made sites |
+| new row, b an aim: no copy, and q as stated | 2736, and 328 more at made sites |
 
 ## 4. The frame and the result [Lean, no hypotheses; axioms propext, Classical.choice, Quot.sound]
 
