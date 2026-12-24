@@ -1,0 +1,25 @@
+265 declarations, axioms [propext, Classical.choice, Quot.sound], others []
+[LogicUnity.CrossRepo.MainMeasPat.Dat,
+ LogicUnity.CrossRepo.MainBench.fsD,
+ LogicUnity.CrossRepo.MainBench.Ax,
+ LogicUnity.CrossRepo.MainBench.Fmt,
+ LogicUnity.CrossRepo.MainMeasClax.Axs,
+ LogicUnity.CrossRepo.MainMeasPat.Cd,
+ LogicUnity.CrossRepo.MainMeasClos.Tr,
+ LogicUnity.CrossRepo.MainMeasClax.Fs,
+ LogicUnity.CrossRepo.MainMeasClax.Fs.mk]
+@axs_iff : ∀ {θ : Cardinal.{u_1}} (r : θ.IsRegular) (h : Cardinal.aleph0 < θ) {n : ℕ} (R : Fs n),
+  (∃ z o, Axs R z o) ↔ ∃ y, StrictMono y ∧ MainMeasClos.Cl r h (Set.range y) ∧ fsT r h y = R
+ax_iff : ∀ (D : MainMeasPat.Dat), Ax D ↔ MainMeasClos.CP true D
+ax_rep : (∀ (w : Iterate) (S : Set ((MainMeasSum.plus ⋯ ⋯).Iter w.I)),
+    S.Finite ∧ MainMeasClos.Cl ⋯ ⋯ S ↔ ∃ D, Ax D ∧ MainMeasClos.Is ⋯ ⋯ D S) ∧
+  (∀ (w : Iterate) (S : Set ((MainMeasSum.plus ⋯ ⋯).Iter w.I)) (D E : MainMeasPat.Dat),
+      Ax D → Ax E → MainMeasClos.Is ⋯ ⋯ D S → MainMeasClos.Is ⋯ ⋯ E S → D = E) ∧
+    (∀ (w w' : Iterate) (S : Set ((MainMeasSum.plus ⋯ ⋯).Iter w.I)) (S' : Set ((MainMeasSum.plus ⋯ ⋯).Iter w'.I))
+        (D E : MainMeasPat.Dat),
+        Ax D → Ax E → MainMeasClos.Is ⋯ ⋯ D S → MainMeasClos.Is ⋯ ⋯ E S' → (D = E ↔ MainMeasClos.Iso ⋯ ⋯ ⋯ ⋯ S S')) ∧
+      ∀ (w : Iterate) (D : MainMeasPat.Dat), Infinite w.I → Ax D → ∃ x, MainMeasFin.CopY ⋯ ⋯ D x
+axl_passes : axl.Passes
+wkl_occurs : ∀ (w : Iterate) (D : { D // WP D }), wkl.Occurs D w ↔ Ax ↑D ∧ (Infinite w.I ∨ sdN ↑D ≤ Nat.card w.I)
+axl_occurs_iff : ∀ (w : Iterate) (D : { D // Ax D }), axl.Occurs D w ↔ Infinite w.I ∨ sdN ↑D ≤ Nat.card w.I
+EXIT 0 in 125 s
