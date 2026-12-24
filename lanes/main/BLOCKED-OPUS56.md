@@ -69,7 +69,8 @@ another target. Other models may take them. "Since then" repeats what later clai
 | this one operation added to the blocks of `OrdA`: does the test for the class still end, and does the program for names carry over (`back-blocks`) | 1 | A | running since 14:53 |
 | the smallest tapes with a known rank outside `OrdA`, sorted by the operation that is missing (`outside-four`) | 1 | C | running since 14:56 |
 | the 85 open tapes of the table for width 5: which get a rank from theorems (`width-five-85`) | 3 | B | no stop; 2 have rank 1, 5 more have a rank without a value [Lean, `RoadRankFiveRows`]; 78 left, 50 different cases. S(2,3,4,5)(2,3,4,5,6) has at least the rank of every start tape, if it has one |
-| this one tape: does it have a rank (`above-starts`) | 3 | B | running since 14:48 |
+| this one tape: does it have a rank (`above-starts`) | 3 | B | no stop; open. Its rank exists iff that of its first limit tape does; before that a seven-row tape (`link`) has to be settled; F = S(2,3,4,5)(0,1,2,4,5,6) has a rank, the supremum of the start tapes [Lean, `RoadRankAboveStarts`] |
+| the seven-row tape `link`, by a new frame for blocks "pair, then rows that aim at this pair" (`link-frame`) | 3 | B | running since 14:59 |
 | WITNESSES (F), raised family, n = 4d: the smallest parameters (`forward-first-case`) | 2, 8 | C | **stopped** while reading, before any calculation (row 27). Nothing further of rows 2 and 8 is taken up by our agents |
 | Track A, `Limit.Exact`: which pairs (i, n) with n ≥ 9 follow from settled ones by transfer (`exact-transfer`) | 20 | E | **stopped** after the tables, before any proof (row 28); by computation only, unchecked, five new pairs. Nothing further of row 20 is taken up by our agents |
 | Gemini's partial results on fixed row width, checked (`check-rank-width`) | 3 | C | no stop; both modules hold, neither decides (W); first open width 5 |
