@@ -20,7 +20,7 @@ Date 2026-12-23. Modules `lean/LogicUnity/CrossRepo/RoadCrossRootMainBenchMfr{Cu
 **2. Minimal copies.** `movers_front_all`: for every f, hf and every infinite α, `(movers f hf).Front α`. `movers_uniform`: one computable F such that for every infinite α, every code a of α and every pattern q the list F (a, q) consists of names of minimal copies, and each copy along α lies above a minimal copy with a name in the list. `front_sound`: the entries are exactly the minimal copies. `front_primrec`: the program is primitive recursive.
 
 How the list depends on α:
-- `same_front`: for each pattern D there is a finite list `jumps D` of ordinals below ω^(lev m + 1), computed from D (`jumps_primrec`), and the minimal copies along α depend only on which of them are at most α. So the list changes at finitely many ordinals.
+- `same_front`: for each pattern D there is a finite list `jumps D` of ordinals below ω^(lev m + 1), computed from D (`jumps_primrec`), and the minimal copies along α depend only on which of them are at most α. So the list can change only at finitely many ordinals.
 - `high_front`: from ω^(lev m + 1) on it is constant; m is the number of seeds, `lev m` = (m+1)^4·(2m+1).
 - It does change where the pattern occurs (`exD_least`): four seeds, one map with 0 ↦ 1, 3 ↦ 3, a second map with 2 ↦ 3. Along ω·2 the least copy is 0, 1, ω, ω+1; along ω² it is 0, 1, 2, ω. So a minimal copy along a shorter ordinal need not be minimal along a longer one, and two worlds can disagree on a pattern that has a least copy in both.
 
