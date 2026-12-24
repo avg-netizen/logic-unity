@@ -45,7 +45,7 @@ All valid tapes P with p rows, not under rule 4, whose call is in the class:
 - Counted are different tapes Q. None has a row of 7 entries, and in none does the call have more rows than the plain copy, so no completion adds a row.
 - One example with 8 rows has a rank whose shortest class tape also has 8: `S (0,1,2,3,4,5)/3 (3,4,5,6)(0,1,2,5,6,7)/3 (5,7,8)`, 7 rows, the example of the note (L = 8). All others for p ≤ 7 have L = 6.
 - p ≤ 6: `Ev.lean`, in Lean throughout. p = 7: the calls by `seven.cpp`, which keeps those with rows of the shape that `Linked` asks for; then for each one the call and the class test in Lean (`Cls.lean`), no difference. For p = 6 both ways give the same three tapes.
-- Of the class tapes of the note's search (up to 10 rows, 1656 lines in `Law.10.log`) and the examples of the page, none has a row of more than 6 entries.
+- Of the class tapes of the note's search (up to 10 rows, 1656 lines in `Law.10.log`) and the first three examples of section 2 of the page, none has a row of more than 6 entries.
 
 p = 8 was not run. All this lies below L = 14 and says nothing on `ThirdOn`.
 
