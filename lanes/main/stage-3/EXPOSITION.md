@@ -13,7 +13,7 @@ A name in brackets is a theorem (in a few cases a definition) in Lean, in a modu
 - No calculus here says anything about the measure. As long as a calculus speaks about the points alone, there is a reason (section 4).
 - No theorem outside the subject has been found whose proof needs one of the calculi (section 5).
 - Two kinds of calculus are open: one that also speaks about elements of the iterates that are not such points, and one with sums and moving maps together. Work on both was stopped. For the second, the class of all patterns is excluded, since no program decides which of them occur; smaller classes are open (section 5).
-- Four questions about one measure are open (section 5).
+- Several questions about one measure are open; section 5 has four of them, ROADMAP.md the full list.
 - That normal measures exist is never proved. It is a hypothesis wherever it is needed.
 
 **Proved.** Two levels L_δ[V], L_δ′[V′] can be compared for all limit lengths, if their long iterates are well-founded (section 1). For the points of an iterate with order and sums there is a calculus of finite closed sets with a representation theorem, least copies and a comparison of names (section 2). For order and moving maps there are several (section 3).

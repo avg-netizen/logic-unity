@@ -9,7 +9,7 @@ This text comes from ROADMAP.md at commit be03e77 (23 December 2026), where it w
 - Exact statement: `MainQuestion` (one `Partrec` function in mathlib's sense, for all valid tapes with a rank below H; it and the main results also stand in `RoadCrossRootPlainMain` with mathlib and plain definitions only, `mainQuestion_iff`, `mainResults`; further results in `RoadCrossRootPlainMore`, `moreResults`; computing with names in `RoadCrossRootPlainArith`, `arithResults`; two addresses of one root, when their comparison is right and where it is wrong, in `RoadCrossRootPlainRoot`, `rootResults`; runs and fast-growing functions, numbers of names, the joint class, names at other bases: `runResults`, `countResults`, `jointResults`, `baseResults`; without a plain statement on purpose, among others: `covP`, `fit_iff`, `sound_compare` and the three programs of section 6 of the exposition; first reading: `lanes/main/cross-root/START-HERE.md`);
 - the case of the class `NamedC tabS`, which contains `OrdK`, is a theorem (`names_named`, `names_ordK`), and membership in `OrdK`, `OrdC`, `OrdW` and `OrdA` has a partial recursive test that halts on every valid tape with a rank (`ordK_test`, `ordC_test`, `ordW_test`, `ordA_test`);
 - one partial recursive comparison of ranks is never wrong and halts exactly on the pairs `Comparable` (`compare_ranks`), among them all pairs of `OrdW` and of `OrdK`;
-- that it halts on all pairs of `OrdC` or `OrdA` is open;
+- it does not halt on all pairs of `OrdC` or `OrdA` (`GeminiCrossRootCompareGap.not_compareA`, second reader N:check-compare-gap; a tape of `OrdC` with 19 rows gets no answer); whether another program does is `NamesC`, `NamesA`, open;
 - there are valid tapes with a known rank outside `OrdA`, one with 7 rows and the rank ω^(ω³) (`sevenT_spec`), and calls lead out of `OrdA` (`call_out`, `farQ_spec`) [Lean].
 - Paragraph by paragraph, with limits: `lanes/main/cross-root/LOG.md`.
 - State 23 December 14:00 CST (parts 1 to 4 were written at 01:40, part 5 at 06:15, with additions until 14:00), all [Lean], modules `RoadCrossRoot…`;
@@ -40,7 +40,7 @@ This text comes from ROADMAP.md at commit be03e77 (23 December 2026), where it w
 - The class of the names, `JointInput WideZ`, is larger (`LeafOut`);
 - `OrdK` adds the chain cones and the assembled terms and has decision on valid ranked tapes, names and comparison (`LeafJoin`).
 - What is left is `RestK`: limit rows over chain bases, at the own position or over the reading segment;
-- compared at ranks below H, not decided.
+- compared at ranks below H; decided by a Lean program of Gemini (`decRestK`, statement read by N:rest-computable), not proved `Computable`.
 - **(4) Ranks of rows into closed words** over a word with amount β: a cut in the last closed word gives β·ω^ω (`Ptr*`), a letter of rank b gives β·b (`Over*`), a cut inside d ≥ 2 closed starts gives a tower of d letters ω (`High*`, `Any*`);
 - any list of rows has a computed exponent, a lexicographic order and one shortest list (`SameExp`, `SameRank`, `SameLex`, `SameShort`).
 - **(5) Since then (23 December, 06:15 CST; readable account of everything: `lanes/main/cross-root/EXPOSITION.md`, table of all classes in its section 4).** The rules of the rank in plain words, proved equal to the library's rank on valid tapes (`PlainRank`: `plainRank_iff`), and answer theorems in these terms for the classes (`PlainTrees`, `PlainAnswers`).
