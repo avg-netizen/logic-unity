@@ -42,7 +42,7 @@ In the rows, X is a well-order unless "linear" is said; for ω·ξ it is ω + Y.
 | 5 | **each pattern with a copy has a least copy** | RCA₀ | RCA₀ | **⇔ BΣ⁰₂** | RCA₀ |
 | 6 | **one function compares the least copies of all patterns; one function decides occurrence** | RCA₀ | RCA₀ | **⇔ IΣ⁰₂** | RCA₀ |
 | 7 | one function to all least copies | ⇔ ACA₀ | ⇔ ACA₀ | ⇔ ACA₀ | ⇔ ACA₀ |
-| 8 | every nonempty set of copies of one pattern has a minimal element | ⇔ BΣ⁰₂ | ⇔ BΣ⁰₂ | ⇔ BΣ⁰₂ | ⇔ BΣ⁰₂ |
+| 8 | every nonempty set of copies of one pattern has a minimal element (corrected 24 December: `../hand-remarks/NOTE.md`; BΣ⁰₂ was wrong in the first three columns) | ⇔ IΣ⁰₂ [Lean] | ⇔ IΣ⁰₂ [hand] | ⇔ IΣ⁰₂ [Lean] | ⇔ BΣ⁰₂ [Lean] |
 | 9 | ω^X is a well-order | ⇔ ACA₀ | ⇔ ACA₀ | ⇔ ACA₀ | ⇔ ACA₀ (for N(X)) |
 | 10 | restriction theorem, m a fixed standard number | ⇔ WO(ω^ω) | ⇔ WO(ω^ω) | at least WO(ω^ω), at most the upper bound of 11 | not stated there |
 | 11 | restriction theorem, all m | ⇔ WO(ω^(ω²)) | ⇔ WO(ω^(ω²)) | between BΣ⁰₂ + WO(ω^(ω²)) and IΣ⁰₂ + WO(ω^(ω²)) | not stated there |
