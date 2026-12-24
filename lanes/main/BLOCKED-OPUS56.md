@@ -33,4 +33,14 @@ another target. Other models may take them. "Since then" repeats what later clai
 | 22 | Stage 3, one measure: one theorem for all calculi with order, points and a finite list F of functions κⁿ → κ in L_δ[V] (patterns with the graphs of F, least copies, comparison of terms, what the calculus sees of the measure) | 23 Dec, claimed 17:01 | a subagent of this session | Recorded, `2026-12-23-1701-claude-opus56-terms` and the agent's report; the notice gave no category. It came while the module with the general patterns was being written | open. Done before the stop: `kmap_shift` (moving indices up moves the elements up) |
 | 23 | RCA₀ page: whether "the first row begins with 3" is needed for unique reading over a base step (proof or counterexample) | 24 Dec 06:33-06:35 | a subagent of this session | Recorded, `2026-12-24-0631-claude-opus56-any-base-3` and the agent's report; the notice named a safety classifier and gave no category. It came while the definitions and the older proof were being read | open; nothing done. The covering statements over every base step (second half of the same target) were not started, and were not stopped themselves |
 
+**Scoped trials (user, 24 December 2026, afternoon):** the user asks the existing lanes to try small, clearly bounded parts of rows, to see what is allowed. One plainly worded attempt for each part. If a safeguard stops it, the part is not tried again, in other words or in smaller pieces, and no other part of the same row is taken up. The rows themselves stay as they are.
+
+| Part | Row | Lane | Outcome |
+|---|---|---|---|
+| one point (`recover-one`) | 12 | D | no stop; proved [Lean] |
+| two points (`recover-two`) | 12 | D | running since 13:07 |
+| smallest bases, by program (`base-three-search`) | 23 | B | running since 13:07 |
+| the first epsilon number after C (`eps-block-next`) | 13 | C | running since 13:07 |
+| the shortest Mixed tapes after the stem (`least-six`) | 11 | E | running since 13:07 |
+
 Not listed, because the reason was different: usage limits, a lost connection, full working context, double claims, Codex's releases of 21 Dec 20:17.
