@@ -154,7 +154,7 @@ The project calls a level finished if six requirements are met (`ROADMAP.md`). F
 1. **A recursive finite calculus with four results** (occurrence, least copies, comparison, agreement): occurrence decidable, *if T holds*; ranks compared, and in the same way over all bases; least copies open (`MIXED-MINIMA`, blocked row 11).
 2. **Which embeddings the patterns recover:** open (`RECOVER`, blocked row 12).
 3. **Comparison under iteration:** nothing. The change of the base is not an iteration of embeddings.
-4. **Strength from both sides:** the type τ is exact; two relative bounds for the covering principle over the base ε, "in each sequence of canonical tapes one is covered by a later one" (section 5). KT(Σ) implies it [`cov_good`†], and it implies that no sequence of canonical tapes, the notation for τ, descends (`no_descent_of_good`†, in `lanes/main/agents-2026-12-23/audit-finite-2/scratch/Aud2.lean`). Both hold on paper over RCA₀ and in Lean in every model of RCA₀; a derivation in RCA₀ itself is in work. No exact strength.
+4. **Strength from both sides:** the type τ is exact; two relative bounds for the covering principle over the base ε, "in each sequence of canonical tapes one is covered by a later one" (section 5). KT(Σ) implies it [`cov_good`†], and it implies that no sequence of canonical tapes, the notation for τ, descends (`no_descent_of_good`†). Both hold on paper over RCA₀ and in Lean in every model of RCA₀; a derivation in RCA₀ itself is in work. No exact strength.
 5. **A use in a proof:** the β-calculus of section 3; it has not been judged against this requirement.
 6. **Few patterns of each size that describe all finite sets of points, or a representation theorem:** not examined for charts, and no theorem.
 
