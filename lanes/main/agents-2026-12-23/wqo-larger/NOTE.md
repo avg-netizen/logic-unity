@@ -7,7 +7,7 @@
 ## Missing, and weak points
 
 1. **All valid tapes** remain open, also tapes outside `OrdE` with a known rank.
-2. Decidable means: a Lean function with a budget, which ends on every pair in `OrdE` (`covEF_halts`). That it is `Computable` in the sense of mathlib is **not proved**.
+2. Decidable means: a Lean function with a budget, which ends on every pair in `OrdE` (`covEF_halts`). **Corrected 2026-12-24:** its answer need not be that of `covE` (`budget_mattersE` in `RoadCrossRootWqoECompBudget`: `covE` yes, `covEF k` no for all k ≥ 3); the test with the answer of `covE` is `covEL` there (`covEL_eq`). That it is `Computable` in the sense of mathlib is **not proved**.
 3. `covE` is not compared with Gemini's `covA` on `OrdA`. The leaves are ordered by Gemini's order, but the reader may take a tape of `OrdA` apart in another way.
 4. Tapes of equal rank need not cover each other; nothing is said about this.
 5. The order sees the terms, not the rows. It is not a map of rows.
