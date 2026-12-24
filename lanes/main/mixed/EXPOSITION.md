@@ -2,7 +2,7 @@
 
 For a mathematician who knows ordinals and has heard of elementary embeddings, but not of Qi's tapes. State of 24 December 2026.
 
-A name in brackets is a theorem (or definition) in Lean, in a module of `lean/LogicUnity/CrossRepo/`. *(Hand)* marks an argument that Lean has not checked, *(source)* a quoted theorem. A dagger † marks a theorem whose statement was read only by the session that wrote it; the others were read by at least one session that did not write them (in `lanes/main/agents-2026-12-23/`: `audit-10`, `audit-28`, `claims-audit`, `audit-mixed`, `audit-combined-8`, `-9`, `-13`, `-14`, `mixed-page-2` and others; and `lanes/astra/R-roadmap-2`). All these sessions were of one language model; no outside reader has gone through the page. The file `PageM.lean` in `lanes/main/agents-2026-12-23/mixed-page-2/scratch/` prints the statement and the axioms of every name on this page. This page replaces the assessment of 19 December 2026 as far as Mixed is concerned.
+A name in brackets is a theorem (or definition) in Lean, in a module of `lean/LogicUnity/CrossRepo/`. *(Hand)* marks an argument that Lean has not checked, *(source)* a quoted theorem. A dagger † marks a theorem whose statement was read only by the session that wrote it; the others were read by at least one session that did not write them (in `lanes/main/agents-2026-12-23/`: `audit-10`, `audit-28`, `claims-audit`, `audit-mixed`, `audit-combined-8`, `-9`, `-13`, `-14`, `-16`, `mixed-page-2` and others; and `lanes/astra/R-roadmap-2`). All these sessions were of one language model; no outside reader has gone through the page. The file `PageM.lean` in `lanes/main/agents-2026-12-23/mixed-page-2/scratch/` prints the statement and the axioms of every name on this page. This page replaces the assessment of 19 December 2026 as far as Mixed is concerned.
 
 ## 0. The question and the answer in short
 
@@ -116,7 +116,7 @@ That the canonical tapes are well-ordered follows from their ranks, which are or
 
 RCA₀ is the usual weak base theory of reverse mathematics: computable sets, and induction for Σ⁰₁ formulas. For the ordinary numbers the theorem is no news, since ranks prove more; there only the proof says something. In other models ranks are not available.
 
-**Every base.** The same holds over every base: the order of the canonical tapes is the order of the values of their terms and does not depend on the base *(hand, `agents-2026-12-23/any-base/PROOF.md`, no second reader)*. In Lean, in every model of RCA₀ [`Bas.tp_lin`†, `Bas.tp_wo`†, `Bas.change`†], there is one more condition: no row of a base step has the form (0,·,·,3,…). And there the canonical tapes over such a base are a class given by "there is a term", not yet a set of the model, since the parser over other bases is not done.
+**Every base.** The same holds over every base: the order of the canonical tapes is the order of the values of their terms and does not depend on the base *(hand, `agents-2026-12-23/any-base/PROOF.md`; second reading, by a session of the same model, without an error: `audit-combined-16`)*. In Lean, in every model of RCA₀ [`Bas.tp_lin`, `Bas.tp_wo`, `Bas.change`], there is one more condition: no row of a base step has the form (0,·,·,3,…). And there the canonical tapes over such a base are a class given by "there is a term", not yet a set of the model, since the parser over other bases is not done.
 
 **The proof** has three steps. (a) Each tape is sent to the tree of its term; so KT(Σ) gives, in a sequence of tapes, one that is covered by a later one [`cov_good`]. (b) A covered tape is not larger than the covering one [`cov_clash`]. (c) The comparison is transitive [`cLt_trans`]; so in a descending sequence each later tape is smaller than each earlier one, against (b). The work is in (b) and (c), which must be proved by induction on finite objects, without ranks, and in checking that all functions, the parser included, are primitive recursive.
 
@@ -130,7 +130,7 @@ RCA₀ is the usual weak base theory of reverse mathematics: computable sets, an
 | Steps (a), (b), (c) and linearity for the ordinary numbers, without ranks of tapes [`covers_iff_emb`, `covers_clash_free`, `before_trans_free`, `before_linear`] | Lean | `audit-10`, `audit-mixed` |
 | In every model of RCA₀, and as sentences, base ε | Lean | `audit-finite-1`, `audit-finite-2`, `audit-final`; row by row in `weak-base/EXPOSITION.md` |
 | Trees of rows [`tree_rows`, `cov_tre`]; ⊑ | Lean | `audit-combined-9`; `audit-combined-13` |
-| Every base | *(hand)*, and Lean with one more condition | nobody |
+| Every base | *(hand)*, and Lean with one more condition | `audit-combined-16` (the paper proof, and the statements in Lean) |
 
 **Is KT(Σ) the right hypothesis?** It follows in RCA₀ from Kruskal's theorem for trees with at most three children at each node and labels from a well-quasi-order [`Kru.kt_of_ktl`]. That theorem is equivalent over RCA₀ to "if X is a well-order, so is ϑ(Ω³·X)" *(source: Buriola and Weiermann, arXiv 2511.11196v2, Theorem 3.1; its proof was not checked here)*. This is an upper bound, and probably a generous one. Nobody has shown that KT(Σ) follows from the well-ordering of the canonical tapes, nor what KT(Σ) is equivalent to.
 
