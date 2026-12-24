@@ -49,3 +49,29 @@ ROADMAP-DETAILS.md, Calibration. Old: "This is more than the lower bound needs; 
 New item after it: "- *The case that covering needs.* RCA₀ derives that the covering principle for recognized tapes is equivalent to Kruskal's theorem for the terms over a constant c, g (one place), h, k (two places), f (three places) in which the second place of k contains neither g nor f (`cov_nt_prv`; `ntSent`, in ℕ: `nt_std`). So it follows from the case of all these terms (`fu_cov_prv`), and it gives the cases {c, g, h, f} and {c, f} (`cov_fo_prv`, `cov_cf_prv`). If the principle holds, no function maps all these terms to the smaller class so that embeddings are reflected (`nomap_prv`). Open: whether the principle implies the case of all these terms, or KT(Σ), in another way; and whether any case is needed for the canonical codes alone [Lean, no second reader yet; N:kruskal-case]."
 
 `finite-paper/PROOF.md`, item 2 at the beginning. Old: "2. KT(Σ) is a hypothesis. Nothing is said about its strength, and no implication is reversed." It stays true for that text. Possible addition: "(For the covering of all recognized tapes the exact case of Kruskal's theorem is known; it is not used here: `kruskal-case/NOTE.md`.)"
+
+# Addition: the canonical codes alone, in Lean (`RoadWeakBaseKcnSrc`, `RoadWeakBaseKcnSen`)
+
+**Missing first.** No second reader yet. The exact case for canonical codes is open; the equivalence is ended as a line, with the reason in CANONICAL.md (sums must be sorted; the tries made for a symbol with two free places give false embeddings; this is not a proof that there is none). The symbols k_e of CANONICAL.md are not in Lean [hand]: they need the trees of exponents of normal forms, which is not cheap. On the well-order alone (`ndSent`, `codSent`) nothing is claimed: it follows from covering, and no case of Kruskal's theorem is derived from it. Point 2 of the list at the top of this note was written before this result.
+
+**Result [Lean].** RCA₀ derives (`covc_between`):
+
+> ktSent ⟹ fuSent ⟹ ntSent ⟹ covcSent ⟹ gfSent ⟹ cfSent
+
+`covcSent`: each sequence of canonical codes has i < j with code i covered by code j. `gfSent`: Kruskal's theorem for the terms over c, g (one place), f (three places). The new arrow is `covc_gf_prv`; in every model `covc_good_tgf`. For one constant and one symbol with three places: `covc_cf_prv`.
+
+**Proof.** The move ⟨n;p,q;[(z,e)]⟩ with e ≠ 0 is not ≡ to q or z, for all p, q, z (`tm_red`, from `parts`), so tidy keeps it (`tid_red`). The sources J(c) = move s s [] [], J(g x) = raise (J x), J(f x y z) = move (J x) (J y) [J z] [0,1] are legal (`J_leg`) and canonical, can (J t) = J t (`J_can`). Their trees make no false embedding (`Z_refl`). Print is by `Urd.cod_print`, covering by `Rco.cov_rows`.
+
+**What the sentence says.** `tru_gfSent`, `tgf_iff` in every model; in ℕ `gf_std` with the inductive types of `KtcSen` (`KTm.NoHK`: neither h nor k). True in ℕ: `gfSent_nat`.
+
+**Checks.** Official build, 5924 jobs, no error; the three usual axioms (`scratch/Ax4.log`); `leanchecker` on both modules: exit 0 (`scratch/kernel-2.log`).
+
+## Texts proposed (each old passage occurs once)
+
+ROADMAP.md, free targets, item (7). Old: "for the canonical codes alone nothing is known in the direction from tapes to terms" New: "for the covering of the canonical codes alone `ntSent` is enough, and at least the case of one constant and symbols with 1 and 3 places is needed (`covc_between`, no second reader yet); the exact case is open; on the well-order alone nothing is claimed"
+
+ROADMAP-DETAILS.md, item "The case that covering needs". Old: "; and whether any case is needed for the canonical codes alone." New: ". For the covering of the canonical codes alone (`covcSent`) `ntSent` is enough, and at least the case of the terms over c, g, f is needed: RCA₀ derives ntSent ⟹ covcSent ⟹ gfSent (`covc_between`, `gf_std`) [Lean, no second reader yet; N:kruskal-case]. The exact case is open; the obstacle is that the sums in canonical tapes are sorted (`kruskal-case/CANONICAL.md` [hand]). On the well-order of the canonical codes alone nothing is claimed."
+
+weak-base/EXPOSITION.md (RCA₀ page). Old: "Whether this principle implies KT(Σ) is open." New: "Whether this principle implies KT(Σ) is open. For the covering of the canonical tapes alone the same class is enough, and at least the terms over c, g, f are needed: RCA₀ derives that, if in every sequence of canonical tapes an earlier one is covered by a later one, then Kruskal's theorem holds for the terms over one constant and symbols with one and three places [`covc_gf_prv`, `covc_between` in `RoadWeakBaseKcnSen.lean`; no second reader yet]. The exact case for them is open, and on the well-order alone nothing is claimed."
+
+mixed/EXPOSITION.md (Mixed page). Old: "the exact case of Kruskal's theorem is known; it is one for a smaller class of terms [`cov_nt_prv` in `RoadWeakBaseKtcSen.lean`]." New: "the exact case of Kruskal's theorem is known; it is one for a smaller class of terms [`cov_nt_prv` in `RoadWeakBaseKtcSen.lean`]. For the same statement on canonical tapes only, that case is enough and a still smaller one is needed (one constant, symbols with one and three places) [`covc_between` in `RoadWeakBaseKcnSen.lean`]; the exact case is open. On the well-order alone nothing is claimed."

@@ -25,3 +25,5 @@ All [hand]; tests: `scratch/canonical.py`, `canonical.log` (program of the defin
 **Chances.** covcSent ⟹ KT{c, g, f} in Lean: about 95 %. Needed: canon(γt) = γt from `parts` (8.4) and the clauses of tidy and real; then `cod_prt`, `can_eq`, `tree_rows` and the scheme of `cov_good_nt`; a sentence and two derivations as in `KtcSen`. First step: the reducedness of ⟨n;p,q;[(z,1)]⟩ in every model. Equivalence with KT for a finite signature, or with a class whose condition does not use the order: 10 % or less, no first step. My advice: do the first, end the line for the second.
 
 **Not claimed:** anything on the well-order of the canonical codes (`ndSent`, `codSent`). It follows from covcSent, not conversely as far as known; so the result does not say that KT{c, g, f} is needed for it. Nothing on strength, independence or novelty.
+
+*Added later the same day:* covcSent ⟹ KT{c, g, f} is now in Lean (`covc_gf_prv`, `covc_between`; NOTE.md, last part). The k_e stay [hand].
