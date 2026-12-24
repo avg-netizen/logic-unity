@@ -59,6 +59,10 @@ another target. Other models may take them. "Since then" repeats what later clai
 | one row with two fixed low pins, statement (L) of A-R1604 (`closure-e-two-pins`) | 5 | E | no stop; proved except if the new second pin lies between the old ones with no wall above it; walls cofinal below S would give S = C, open |
 | how far walls reach: is there one above ε₀·ω+2, does one give the next (`closure-e-walls`) | 5 | E | no stop; yes: p+1 and p+1+q, all walls below (ε₀·ω+3)·ω listed; open only at limits of walls, where a row with a higher roof may move an entry before the next guarded point |
 | the first limit of walls, (ε₀·ω+3)·ω: the next guarded point, and is it a wall (`closure-e-first-limit`) | 5 | E | **stopped** at the first answer (row 26). Nothing further of row 5 is taken up by our agents |
+| CLOSURE on I, cuts cofinal below S: does the exact form of class I have a counterpart here (`closure-i-cofinal`) | 4 | A | running since 14:34 |
+| the 85 open tapes of the table for width 5: which get a rank from theorems (`width-five-85`) | 3 | B | running since 14:34 |
+| WITNESSES (F), raised family, n = 4d: the smallest parameters (`forward-first-case`) | 2, 8 | C | running since 14:34 |
+| Track A, `Limit.Exact`: which pairs (i, n) with n ≥ 9 follow from settled ones by transfer (`exact-transfer`) | 20 | E | running since 14:34 |
 | Gemini's partial results on fixed row width, checked (`check-rank-width`) | 3 | C | no stop; both modules hold, neither decides (W); first open width 5 |
 | Gemini's partial results on forward completion, checked (`check-witness-forward`) | 2, 8 | C | no stop; the theorems hold and settle no new case; the file SplitBound proves nothing of its header |
 | Gemini's partial result on `Limit.Exact`, checked (`check-limit-exact`) | 20 | B | no stop; both modules hold, the question stays open; '(0, 7)' is the first pair not settled, not the only one |
