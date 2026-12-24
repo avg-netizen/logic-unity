@@ -17,14 +17,14 @@
 *Rules:* those of PAT for all formulas (also cut and induction), and
 * axiom: s ≠ t, s ∉ X, t ∈ X, for any set term or set variable X;
 * A(t) gives t ∈ {x : A}; ¬A(t) gives t ∉ {x : A};
-* F(T) gives ∃X F, for a set term or variable T; F(Y) gives ∀X F, if Y does not occur in the rest.
+* F(T) gives ∃X F, for a set term or variable T; F(Y) gives ∀X F, if Y occurs neither in F nor in the rest. (The same condition, for the number variable, in the rule for ∀x and in the induction. "Nor in F" was missing in the first version of this text; the program had it. Found by the second reader.)
 
 *Comprehension:* ∃X∀x(x ∈ X ↔ A(x)) has a derivation, with witness {x : A} (made and checked by the program for random A, `comp_cut`). *C, ¬C* has a derivation for every formula C. So a derivation in the usual form, with comprehension as axioms and ∀X instantiated by variables only, goes into S [sketch].
 
 *Set terms are kept as terms.* E's version replaces X by A inside F and would have to rename bound variables. With the two rules for t ∈ {x : A} the replacement is only "a closed term for a variable", as for numbers.
 
 ## 2. The reduction
-**Values.** An assignment gives each free number variable a number and each free set variable a *value*: a closed {x : B}, B without set quantifiers and without free variables. ev(T) for a set term T is then again a value. This is all there is to nesting: a value holds no variables, so a later change of the assignment cannot touch it. An entry that is no value counts as {x : 0 ≠ 0}, so every assignment is allowed and no side condition is needed.
+**Values.** An assignment gives each free number variable a number and each free set variable a *value*: a closed {x : B}, B without set quantifiers and without free variables. ev(T) for a set term T is then again a value. This is all there is to nesting: a value holds no variables, so a later change of the assignment cannot touch it. A value is also *evaluated*: its closed terms are constants. An entry that is no value counts as {x : 0 ≠ 0}; numbers and sets have separate keys. So every assignment is allowed and no side condition is needed.
 
 **Two ranks.** h(C) = 0 if C has no set quantifier; h(∀X F) = h(F)+1; for the other connectives h = 0 if the parts have 0, else the maximum plus 1. *An assignment and an instance by a value do not change h.* For h(C) = 0 and C closed: n(C) = the usual rank, with n(t ∈ {x:B}) = n(B)+1.
 
