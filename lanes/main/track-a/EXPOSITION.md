@@ -2,7 +2,7 @@
 
 For a reader who knows Laver tables, or patterns of resemblance, or dilators, and nothing about this project. State of 23 December 2026.
 
-A name in brackets is a theorem or definition in Lean, in a module of `lean/LogicUnity/CrossRepo/`. *(Known)* marks a fact from the literature that is not proved here. One file prints the type and the axioms of every name in brackets: `lanes/main/agents-2026-12-23/track-a-page/scratch/Names.lean`. Names with a star are in `Extra.lean` beside it: the numbers in the examples, and three small theorems of audit 19. The page makes no statement about consistency strength and claims no novelty.
+A name in brackets is a theorem or definition in Lean, in a module of `lean/LogicUnity/CrossRepo/`. *(Known)* marks a fact from the literature that is not proved here. One file prints the type and the axioms of every name in brackets: `lanes/main/agents-2026-12-23/tower-orders/scratch/page/Names.lean`. Names with a star are in `Extra.lean` beside it: the numbers in the examples, and three small theorems of audit 19. The page makes no statement about consistency strength and claims no novelty.
 
 ## 1. The question
 
@@ -88,8 +88,8 @@ Whether the condition on ≤₁ is needed is open; it is not needed if the quest
 
 1. *Single points.* The marks are β, β+1, β+2, … for a suitable β, and all other points stay [`moved_frame`, `moved_keeps`]. For some β, a fixed point is ≤₁ all marks [`moved_related`].
 2. *A chain in ≤₁.* The marks are δ, δ·2, δ·3, … for one ordinal δ, and any two are related by ≤₁. The points behind a mark move with it [`chained_action`, `chained_keeps`]. This action has a rule on finite diagrams that does not mention ordinals [`rule_action`].
-3. *Pairs in ≤₂.* Now the marks are the multiples of another ordinal, chosen for a number n. Below the first mark there are chains of n+1 points in the relation ≤₂ [`block_chain`], and behind each mark there is a copy of the points below the first one, without 0 [`move_iff`, `post_wall`]. For n > 0 some pair in ≤₂ moves [`towered_action`, `towered_keeps`]. No rule on finite diagrams is given for this action. That there is none is not shown.
-4. *Only the upper points of some pairs in ≤₂.* There are ordinals x < a < C such that the ordinals y < a with x ≤₂ y have no bound below a. Take the least such x [`foot`]. The marks are the first ordinals y > x with x ≤₂ y [`rung`]. No arrow moves x, and the omission of 0 moves every mark [`rising_action`]. The points behind a mark move with it. The ordinal x and the marks are only defined as least ordinals; no rule on finite diagrams is given here either.
+3. *Pairs in ≤₂.* Now the marks are the multiples of another ordinal, chosen for a number n. Below the first mark there are chains of n+1 points in the relation ≤₂ [`block_chain`], and behind each mark there is a copy of the points below the first one, without 0 [`move_iff`, `post_wall`]. For n > 0 some pair in ≤₂ moves [`towered_action`, `towered_keeps`]. This action, too, has a rule on finite diagrams that does not mention ordinals [`tower_rule`]: behind each mark stands a finite pattern without a chain of n+2 points in the relation ≤₂, and it moves with the mark. These are exactly the patterns whose least copy lies below the first mark [`low_iff`]. A program decides for a given pattern with a chosen point whether some increasing map of the marks moves its name, and if so finds the diagram [`locate_iff`]. The diagram is cut out of the pattern without search; to decide whether the name moves, two names are compared, by a search that ends but for which no bound is computed.
+4. *Only the upper points of some pairs in ≤₂.* There are ordinals x < a < C such that the ordinals y < a with x ≤₂ y have no bound below a. Take the least such x [`foot`]. The marks are the first ordinals y > x with x ≤₂ y [`rung`]. No arrow moves x, and the omission of 0 moves every mark [`rising_action`]. The points behind a mark move with it. The ordinal x and the marks are only defined as least ordinals; no rule on finite diagrams is given here.
 
 Infinitely many marks cannot be pairwise related by ≤₂, since chains in ≤₂ below C are finite [`two_chain`].
 
@@ -117,7 +117,9 @@ This is a common form, not a common theory.
 
 - For a family with law 5 the new law is empty [`Laws.leastR`].
 - Put a copy of one well-order behind every name of a family with the laws. The result has the new law [`any_blocks`]. So it does not single out patterns.
-- Over all linear orders, the version of the second action that we have does not have the law [`ord_least_fails`].
+- Over all linear orders, the versions of the second and the third action that we have do not have the law [`ord_least_fails`, `towerOrd_least_fails`].
+
+**Over all linear orders.** The rules of the second and the third action make sense over every linear order X. The names are then diagrams with a chosen point, whose marks are the critical names over X [`chainOrd`, `towerOrd`]. For the third action it is proved that finitely many names always lie in one diagram, and that their order, ≤₁ and ≤₂ are read from it [`Twr.common`]. All laws over all orders hold except law 5, and so does the property of predilators from section 4 [`chainOrd_frame`, `chainOrd_whole`, `towerOrd_frame`, `towerOrd_whole`]. For the third action, only the marks become marks [`towerOrd_reached`], and the names over X are well-ordered if and only if the critical names over X are [`towerOrd_wf`]. This brings patterns and critical names into one family, but only side by side: the critical names say where a finite pattern stands, and the pattern says nothing about them.
 
 ## 6. What is open, and what is not covered
 
@@ -127,7 +129,7 @@ Open:
 
 - Is every critical name over ℕ a critical point (section 4)?
 - Can patterns of resemblance have all the laws with arrows that do not preserve ≤₁?
-- Is there a rule on finite diagrams for the third or the fourth action, or a version of them over all orders?
+- Is there a rule on finite diagrams for the fourth action, or a version of it over all orders?
 - Is there an action in which words and patterns determine each other?
 
 Not covered:
