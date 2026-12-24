@@ -6,15 +6,15 @@ Recognized: the parser of the library returns a source. Order: that of the value
 **Answer.**
 1. *Missing in the rows:* what a link names, when a later event has closed the section of the named event. **No reflexive relation that reads only the kept rows with depth and label works on all recognized tapes** [Lean, `RoadMixedRecogNot`].
 2. *With exact names it is no well-quasi-order* [hand, from a standard theorem].
-3. **There is a relation in between that works:** put the events of each piece into another forest, F*, computed from the names. Maps of rows that keep labels and sections of F*, and one more condition, exclude V ≺ U, and are a well-quasi-order [hand, no second reader; computation]. On canonical tapes F* is the old forest.
+3. **There is a relation in between that works:** put the events of each piece into another forest, F*, computed from the names. Maps of rows that keep labels and sections of F*, and one more condition, exclude V ≺ U, and are a well-quasi-order [Lean, `../rows-recognized-2/NOTE.md`; the paper proof here has a second reader, `../audit-combined-18/NOTE.md`; computation]. On canonical tapes F* is the old forest.
 
 ## Weak or missing
 
-1. Theorem A, Theorem B and Lemma 1 are paper proofs without a second reader. Lemma 1 rests more on the computation than the others: its last step is short.
+1. Theorem A, Theorem B and Lemma 1 are paper proofs, read once more in `../audit-combined-18/NOTE.md`. Some steps are short; that note and the Lean proof fill them.
 2. **The order that the maps keep is that of F\*, not the order of the rows in the tape.** Whether one can ask for both is open.
 3. F* is computed from the names of the rows by a recursion that repeats the reading of a word (`read`). So this relation is less elementary than the one on canonical tapes, which needs only sections.
-4. Theorem B uses Kruskal's theorem on ℕ, with labels from ℕ. A version from KT(Σ) was not found: with the coding of `rows-cover`, section 5, an embedding of trees can send a link into a content item, against clause (5).
-5. No Lean for the positive part. Estimate: 2,000 to 3,500 lines (reader for all legal sources, values of F*, flagged Kruskal). Not begun.
+4. Theorem B uses Kruskal's theorem on ℕ, with labels from ℕ. A version from KT(Σ) was not found: with the coding of `rows-cover`, section 5, an embedding of trees can send a link into a content item, against clause (5). With the gap condition nine labels are enough (Lean).
+5. The positive part is in Lean since 24 December: `../rows-recognized-2/NOTE.md`, 3,520 lines.
 6. For all recognized tapes a relation on trees read from the rows is already in Lean, in every model of RCA₀: `Rco.TCov` with `tcov_clash` and `tcov_good`. New here is only that it can be done with maps of rows.
 
 ## 1. What is missing [Lean]
@@ -49,8 +49,8 @@ Example: W(0) gives 0[exponent 1, content 2, exponent 3], W(1) gives 0[content 2
  (5) if i is an exponent item of s, then f(i) lies in an exponent item of f(s).
 ⊑* is reflexive and transitive. On canonical tapes there are no content items and F* is the forest of `rows-cover`; there ⊑* is contained in ⊑, by (5).
 
-**Lemma 1.** *The sum of a word is the sum of the values of its trees*, where a kid node has the value: start with (K,0); a content item adds its value; an exponent item with value x multiplies by ω^x. For link nodes the same, with start 1.
-*Proof.* Without the bold clause this is the definition of the sum of the script `read`, since t₁, … are added to t₀ before the exponent is applied. The library's script keeps a also in s∖i. There s∖i stands in (x (s∖i))^((s|i)^a): with E the value of the new exponent, a < E and E is a power of ω, since s|i is not empty; so a+E = E, and the factor ω^a on parts of s∖i changes nothing after the multiplication by ω^E. Later joins only make this exponent larger or leave it. ∎ Checked on 60,000 words of up to 11 letters (`valtest.py`).
+**Lemma 1.** *The sum of a word is equivalent (≡) to the sum of the values of its trees* (not equal, if two kids have different, equivalent values), where a kid node has the value: start with (K,0); a content item adds its value; an exponent item with value x multiplies by ω^x. For link nodes the same, with start 1.
+*Proof.* Without the bold clause this is the definition of the sum of the script `read`, since t₁, … are added to t₀ before the exponent is applied. The library's script keeps a also in s∖i. There s∖i stands in (x (s∖i))^((s|i)^a): with E the value of the new exponent, a < E and E is a power of ω, since s|i is not empty; so a+E = E, and the factor ω^a on parts of s∖i changes nothing after the multiplication by ω^E. For nested joins see `../audit-combined-18/NOTE.md`, section 2. ∎ Checked on 60,000 words of up to 11 letters (`valtest.py`).
 
 **Lemma 2.** *For each legal source p, F\* of the rows of p is given by the recursion of `rows-cover`, section 2, with the trees of the term of w in place of the blocks.* Parts (a)–(c) of Lemma S do not use that p is canonical, and by definition the row of a link names the first row of its event. ∎ Checked on all tapes of section 5.
 
@@ -61,7 +61,7 @@ U, V recognized. Values of moves: e = ⟨l;a,b;Σ⟩. Used: ⟨ ⟩ is monotone 
 **Lemma E\*.** *Let trees of links g₁, …, g_r, none in the section of another, be mapped into a tree of links y. Then Σν(g_i) ≤ ν(y); and Σν(g_i) < ν(y) if no root goes to the root of y.*
 *Proof.* Induction on the rows. A node u below the root of y has ν(u) < ν(y): a content item is followed by an exponent item, and x < ω^x. If y has a node below the root, ν(y) is a power of ω. By induction the sum of the g_i that go into one item is ≤ the value of this item. If no root goes to the root: each part is < ν(y), so is the sum. If g₁ goes to the root of y, then r = 1 by (3). Go through the items of y; let S and S′ be the values so far, S ≤ S′.
  – A content item of y receives only content items of g₁, by (5); their sum is ≤ its value.
- – An exponent item with value γ receives content items c and exponent items x of g₁. If it is one x: x ≤ γ. If it is one c: S+c ≤ S′·ω^γ, since c ≤ γ < ω^γ, S ≤ S′ and γ ≥ 1. If there are several, none goes to the root, so γ is a power of ω and the sums C of the c and X of the x are < γ; the new value is ≤ (S+C)·ω^X < S′·ω^γ, since C·ω^X ≤ ω^(C+X) and C+X < γ. ∎
+ – An exponent item with value γ receives content items c and exponent items x of g₁. If it is one x: x ≤ γ. If it is one c: S+c ≤ S′·ω^γ, since c ≤ γ < ω^γ, S ≤ S′ and γ ≥ 1. If there are several, none goes to the root, so γ is a power of ω and the sums C of the c and X of the x are < γ; the new value is ≤ (S+C)·ω^X + C < S′·ω^γ, since C·ω^X ≤ ω^(C+X), C+X < γ and S′·ω^γ is a power of ω. ∎
 
 **Main claim.** *(M) If n and f(n) are source rows, v(n) ≤ v(f(n)). (T) If kid blocks or source rows of kid blocks, none in the section of another, are mapped into the section of a kid block y (y included), then the sum of their values is ≤ ν(y); a source row counts as (K,0). (R) If they are mapped into the section of a source row n′ and not to n′, their sum is ≤ (v(n′),0).*
 *Proof.* Induction on the number of rows of V below the target, then of U.
@@ -112,4 +112,4 @@ On the 6,369 canonical tapes of `rows-cover` F* is the old forest, without conte
 new:
 > so covering does not depend on the source that the parser finds [Lean, second reader N:audit-combined-9, N:rows-cover]; on all recognized tapes no reflexive relation that reads only depth and label of the kept rows excludes "V before U" (`no_relation`) [Lean, not audited, N:rows-recognized]; with another nesting, computed from the entries, there is such a relation, and it is a well-quasi-order [hand, no second reader, same note])
 
-**Second reading, 24 December** (`../audit-combined-18/NOTE.md`): Theorems A and B hold. Two places above are wrong as written and repaired there: the bound (S+C)·ω^X in the last case of Lemma E\*, and Lemma 1, which holds only up to equivalence of values. Read sections 2 and 3 together with that note.
+**Second reading, 24 December** (`../audit-combined-18/NOTE.md`): Theorems A and B hold. Two places were wrong as first written: the bound (S+C)·ω^X in the last case of Lemma E\*, and Lemma 1, which holds only up to equivalence of values. Both are corrected above. Read sections 2 and 3 together with that note.

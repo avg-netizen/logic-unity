@@ -6,7 +6,7 @@ import LogicUnity.CrossRepo.RoadMixedRecogThmA
 
 `en F`: the trees of F over nine labels, in the ordered trees of the library (`GTree`), where a node goes below another one only if its label is not larger. The marks are nodes with the largest label, so a
 marked item can only go to a marked item; the labels whose parent has to be kept come next. **`inc_of_gap`**: an embedding of these trees gives `Inc`, if below the rows b, c, nc, nb there are no further
-such rows except the leaf nb below b (`Ok`). `ct_ok`: the forests of sources have this property. **`ct_wqo`** (Theorem B on forests).
+such rows except the leaf nb below b (`Ok`). `fr_ok`: the forests of sources have this property. **`fr_wqo`** (Theorem B on forests).
 -/
 
 set_option autoImplicit false
