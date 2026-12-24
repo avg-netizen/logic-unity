@@ -1,0 +1,27 @@
+== TwrHeight
+bigrun: exit 0, peak 6216 MB
+EXIT 0
+== TwrRule
+bigrun: exit 0, peak 5255 MB
+EXIT 0
+== TwrAction
+bigrun: exit 0, peak 1946 MB
+EXIT 0
+== TwrProgram
+bigrun: exit 0, peak 1936 MB
+EXIT 0
+== TorFind
+bigrun: exit 0, peak 6531 MB
+EXIT 0
+== TorValue
+bigrun: exit 0, peak 1937 MB
+EXIT 0
+== TorLocate
+bigrun: exit 0, peak 2037 MB
+EXIT 0
+== TorNames
+bigrun: exit 0, peak 1968 MB
+EXIT 0
+== TorFamily
+bigrun: exit 0, peak 2187 MB
+EXIT 0
