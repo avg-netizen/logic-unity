@@ -1,0 +1,5 @@
+terms 2748 tree formulas fail 0
+gamma pairs 400000 embedded 3733 false 0
+source trees 4152
+delta pairs 400000 embedded 6190 false 0
+c to seed: false embedding of f(c,c,c) in h(c,c): True False

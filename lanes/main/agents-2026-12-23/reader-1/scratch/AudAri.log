@@ -1,0 +1,4 @@
+'AudAri.pat_num' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AudAri.pat_sets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Gtz.pat_ar_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Gtz.ar_pat' depends on axioms: [propext, Classical.choice, Quot.sound]

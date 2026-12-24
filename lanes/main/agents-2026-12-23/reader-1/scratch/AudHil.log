@@ -1,0 +1,16 @@
+LogicUnity.CrossRepo.WeakBase.Gtz.Hil.pa_iff : ∀ (φ : LogicUnity.CrossRepo.UsualPa.Form),
+  LogicUnity.CrossRepo.UsualPa.PA φ ↔
+    ∃ d,
+      LogicUnity.CrossRepo.WeakBase.Gtz.Hil.HDer d ∧
+        LogicUnity.CrossRepo.WeakBase.Gtz.Hil.fml d = LogicUnity.CrossRepo.WeakBase.Gtz.Hil.rc φ
+@LogicUnity.CrossRepo.WeakBase.Gtz.Hil.idn_fm : ∀ {𝔐 : LogicUnity.CrossRepo.WeakBase.Model}
+  [inst : LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {A : 𝔐.N},
+  LogicUnity.CrossRepo.WeakBase.Gtz.Fm 0 A →
+    LogicUnity.CrossRepo.WeakBase.Gtz.Std.Dv {A, LogicUnity.CrossRepo.WeakBase.Gtz.ng A}
+'AudHil.th_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Gtz.Hil.pa_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Gtz.Hil.hder_der' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Gtz.Hil.eps_pa_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Gtz.Hil.nd_pa_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Gtz.Hil.pat_pa_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Gtz.Hil.k18_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
