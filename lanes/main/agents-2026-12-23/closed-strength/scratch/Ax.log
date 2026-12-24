@@ -1,0 +1,97 @@
+171 declarations, axioms [propext, Classical.choice, Quot.sound], others []
+every_order : ∀ (X Y : Type u_1) [inst : LinearOrder X] [inst_1 : LinearOrder Y],
+  (∀ (S : Set (MainMeasOt.Nor X)), S.Finite ∧ ClN S ↔ ∃ D, Ax D ∧ ∃ x, CopN D x ∧ Set.range x = S) ∧
+    (∀ (D E : MainMeasPat.Dat),
+        Ax D →
+          Ax E →
+            ∀ (x : Fin D.1 → MainMeasOt.Nor X) (y : Fin E.1 → MainMeasOt.Nor X),
+              CopN D x → CopN E y → Set.range x = Set.range y → D = E) ∧
+      (∀ (D : MainMeasPat.Dat), Ax D → ((∃ x, CopN D x) ↔ ↑(sdN D) ≤ ENat.card X)) ∧
+        ∀ (g : MainMeasOt.Nor X → MainMeasOt.Nor Y),
+          (∀ (D : MainMeasPat.Dat), Ax D → ∀ (x : Fin D.1 → MainMeasOt.Nor X), CopN D x → CopN D (g ∘ x)) ↔
+            ∃ σ, StrictMono σ ∧ ∀ (L : MainMeasOt.Nor X), g L = Nor.map σ L
+good_order : (∀ (X : Type u_1) [inst : LinearOrder X],
+    (∀ (D : MainMeasPat.Dat), Ax D → (∃ x, CopN D x) → ∃ c, LeaN D c) ↔ Good X) ∧
+  ∃ t,
+    Primrec t ∧
+      ∀ (X : Type u_1) [inst : LinearOrder X],
+        Good X →
+          ∀ (D E : MainMeasPat.Dat),
+            Ax D →
+              Ax E →
+                ∀ (c : Fin D.1 → MainMeasOt.Nor X) (d : Fin E.1 → MainMeasOt.Nor X),
+                  LeaN D c → LeaN E d → ∀ (i : Fin D.1) (j : Fin E.1), t ((D, ↑i), E, ↑j) = true ↔ c i ≤ d j
+well_order : ∀ (X : Type u_1) [inst : LinearOrder X],
+  (WellFoundedLT (MainMeasOt.Nor X) ↔ WellFoundedLT X) ∧
+    ((∀ (D : MainMeasPat.Dat),
+        Ax D →
+          ∀ (C : Set (Fin D.1 → MainMeasOt.Nor X)),
+            C.Nonempty → (∀ x ∈ C, CopN D x) → ∃ c, Minimal (fun x => x ∈ C) c) ↔
+      WellFoundedLT X)
+@good_iff : ∀ {X : Type u_1} [inst : LinearOrder X], Good X ↔ Finite X ∨ ∃ en, Ini en
+core_cmp : ∀ (a b c : MainMeasSum.Tm ℕ),
+  MainMeasSum.cmp a a = false ∧
+    (MainMeasSum.cmp a b = true → MainMeasSum.cmp b c = true → MainMeasSum.cmp a c = true) ∧
+      (MainMeasSum.cmp a b = true ∨ MainMeasSum.cmp b a = true ∨ MainMeasSum.nrm a = MainMeasSum.nrm b)
+core_cov : ∀ (v : List (MainMeasSum.Tm ℕ)),
+  Ax (MainMeasClos.typN (MainMeasClos.hs v)) ∧ ∀ K ∈ v, ∃ M ∈ MainMeasClos.hs v, MainMeasSum.nrm M = MainMeasSum.nrm K
+core_real : ∀ (D : MainMeasPat.Dat), Ax D → MainMeasClos.typN (nmL D) = D
+core_least : ∀ (D : MainMeasPat.Dat),
+  Ax D →
+    ∀ (w : List (MainMeasSum.Tm ℕ)),
+      MainMeasClos.typN w = D → ∀ p < D.1, MainMeasSum.cmp (MainMeasPat.nmA w p) (MainMeasPat.nmA (nmL D) p) = false
+core_mono : ∀ (D : MainMeasPat.Dat),
+  Ax D →
+    ∀ (v w : List (MainMeasSum.Tm ℕ)),
+      MainMeasClos.typN v = D →
+        MainMeasClos.typN w = D →
+          (∀ (p : Fin D.1),
+              SdP D p ∨ MainMeasClos.Tr D (6, ↑p, ↑p, ↑p) →
+                MainMeasSum.cmp (MainMeasPat.nmA w ↑p) (MainMeasPat.nmA v ↑p) = false) →
+            ∀ (p : Fin D.1), MainMeasSum.cmp (MainMeasPat.nmA w ↑p) (MainMeasPat.nmA v ↑p) = false
+core_seed : ∀ (D : MainMeasPat.Dat),
+  Ax D →
+    ∀ (v : List (MainMeasSum.Tm ℕ)),
+      MainMeasClos.typN v = D → ∀ (p : Fin D.1), SdP D p → ∃ i, MainMeasSum.nrm (MainMeasPat.nmA v ↑p) = [(some i, [])]
+@core_ren : ∀ {m : ℕ} (e e' : Fin m → ℕ),
+  StrictMono e →
+    StrictMono e' →
+      ∀ (w : List (MainMeasSum.Tm (Fin m))),
+        MainMeasClos.typN (List.map (fun L => List.map (MainMeasCalc.ren e) L) w) =
+          MainMeasClos.typN (List.map (fun L => List.map (MainMeasCalc.ren e') L) w)
+core_rec : ∀ (D : MainMeasPat.Dat),
+  Fmt D →
+    ∀ (z o : Fin D.1),
+      MainMeasClax.Axs (fsD D) z o →
+        MainMeasSum.nrm (nmC D ↑z) = [] ∧
+          MainMeasSum.nrm (nmC D ↑o) = [(none, [])] ∧
+            (∀ (a b p : Fin D.1),
+                a ≠ z → (fsD D).N a b p → MainMeasSum.nrm (nmC D ↑p) = MainMeasSum.nrm (nmC D ↑a ++ nmC D ↑b)) ∧
+              (∀ (x m p : Fin D.1),
+                  (fsD D).P x m p →
+                    MainMeasSum.nrm (nmC D ↑p) =
+                      MainMeasSum.nrm (MainMeasExp.mulN (MainMeasClax.nu (fsD D) ↑m - 1) (nmC D ↑x))) ∧
+                ∃ i0,
+                  StrictMono i0 ∧
+                    (∀ (p : { p // MainMeasClax.Sd (fsD D) o p }), ∀ k < i0 p, ∃ q, i0 q = k) ∧
+                      ∀ (p : { p // MainMeasClax.Sd (fsD D) o p }), MainMeasSum.nrm (nmC D ↑↑p) = [(some (i0 p), [])]
+core_programs : Primrec MainMeasClos.typN ∧
+  Primrec MainMeasClos.hs ∧ PrimrecPred Ax ∧ Primrec MainMeasLab.minY ∧ Primrec₂ nmC ∧ Primrec cmpT
+@tup_pat : ∀ {θ : Cardinal.{u_1}} (r : θ.IsRegular) (h : Cardinal.aleph0 < θ) (m : ℕ),
+  ∃ D,
+    Ax D ∧
+      ∀ (X : Type u_2) [inst : LinearOrder X],
+        ∃ F, ∀ (f g : Fin m → X), StrictMono f → StrictMono g → MainMeasFin.CopY r h D (F f) ∧ (F f ≤ F g ↔ f ≤ g)
+@blk_wf : ∀ {C : Type} [inst : LinearOrder C] [WellFoundedLT C] (c : ℕ → C),
+  (∀ (i : C), {k | c k = i}.Finite) → WellFoundedLT (Blk c)
+@pig : ∀ {m : ℕ} (c : ℕ → Fin m) {θ : Cardinal.{u_1}} (r : θ.IsRegular) (h : Cardinal.aleph0 < θ),
+  ∃ D, Ax D ∧ ∃ s, (∀ (n : ℕ), MainMeasFin.CopY r h D (s n)) ∧ ∀ (n : ℕ), s (n + 1) < s n
+@rng_read : ∀ {f : ℕ → ℕ} {en : ℕ → Rng f},
+  Ini en → ∀ {n k : ℕ}, en k = Rng.b f n → ((∃ s, f s = n) ↔ (ofLex ↑(en (k + 1))).1 = n)
+least_first : ∀ (m : ℕ),
+  ∃ D s,
+    Ax D ∧
+      ∀ (X : Type u_1) [inst : LinearOrder X] (c : Fin D.1 → MainMeasOt.Nor X),
+        LeaN D c →
+          ∃ e, StrictMono e ∧ (∀ (f : Fin m → X), StrictMono f → e ≤ f) ∧ ∀ (a : Fin m), ↑(c (s a)) = [(some (e a), [])]
+EXIT 0 in 131 s
