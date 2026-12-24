@@ -118,7 +118,7 @@ Open questions with a written state. A new round needs a new idea; work that is 
 | **HIGHER ROWS**: order-three pairs outside the proved interval; additive base | Open. | a moving consumer, or the reopening condition of WALLS3 |
 | **NAMES FORGOTTEN**: what must a named refinement keep when its names are forgotten? | Answered in general and for one measure without moving maps [Lean, audit C1, N:names-forgotten]; open for Mixed. | to be decided before a named success counts towards Mixed; touches blocked rows 1 and 11 |
 | **TRACK A**: one construction with the same arrows and supports on all four families | See the stage table; in words: `lanes/main/track-a/EXPOSITION.md`. | `Limit.Exact`, blocked row 20 |
-| **WILKEN-BRIDGE**: a translation between the native rows and Wilken's arithmetic | Known in part [as filed, Details]. | lowest priority (decision 4). Source, target and operation are named, no use was found (N:wilken-scope). Agreement at all indices below SVO is proved in Lean, no second reader (N:wilken-svo) |
+| **WILKEN-BRIDGE**: a translation between the native rows and Wilken's arithmetic | Known in part [as filed, Details]. | lowest priority (decision 4). Source, target and operation are named, no use was found (N:wilken-scope). Agreement at all indices below SVO is proved in Lean (N:wilken-svo; second reader N:audit-wilken) |
 
 ## Blocked for Opus 5.6 agents
 
