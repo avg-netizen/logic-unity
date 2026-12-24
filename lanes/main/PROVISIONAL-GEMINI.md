@@ -31,7 +31,7 @@ Result of a check: *holds as stated*, *holds, but says less* (with the right wor
 | 16 | claim of 23 December, 14:48 | done. Not read, nothing depends on it (N:check-row-order) |
 | 17 | `GeminiCrossRootCompareGap` (`…2` proves the same) | `CompareA` and `CompareC` refuted, for the two given programs only. Checked, holds (N:check-compare-gap); the larger comparison `cmpExt` is not checked |
 | 18 | claim of 23 December, 15:06 | checked, a negative result, holds; 'resolves' and 'universal' are too much (N:check-row-order) |
-| 20 | filed 23 December | partial: the smallest open pair is (0, 7) |
+| 20 | `GeminiTrackALimitExact`, `…2` | partial, `Limit.Exact` stays open. **Checked 24 December, N:check-limit-exact: the Lean statements hold as stated, under total F (`Leveled`); the memos say more.** (0, 7) is the first pair that is not settled; from 9 on nearly every n is left too. The 'finite-table barrier' has content for n < 4 only. A third round (claim of 23 December, 20:03) gave no result |
 | 21, half | `GeminiMeasBothOmega` | occurrence along ω is undecidable and no program gives the complete list of minimal copies; the last steps are by hand and cite the MRDP theorem. Checked, holds in this form (N:check-meas-omega) |
 
 **Closure, rank, witnesses (rows 2 to 6 and 8), from `explore-1/A.md`, list (b), where the full wording and what to look at stand:** `GeminiEClosureHorizon`. (Checked: `GeminiClosureI{PosStages,PosCoreLastCut,ReplyMatrixBounds,Obstructions}` hold; S = K stays open; 'unconditional' there does not mean without hypotheses, N:check-closure-i.) By their authors' own account all four targets stay open.
