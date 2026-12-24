@@ -20,6 +20,6 @@ The user: "please resume all agent lanes for the next 24 hrs". The pause after f
 |---|---|
 | A | closed-delta (running) |
 | B | audit-disagree, done 22:15; agree-bound (running) |
-| C | audit-combined-5 (running) |
+| C | audit-combined-5, done 22:19; card-los (running) |
 | D | disagree-many (running) |
 | E | tower-rule (running) |
