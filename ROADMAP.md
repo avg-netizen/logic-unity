@@ -102,7 +102,7 @@ Both stay active by decision 5. For blocked parts only name and row number stand
 | 5. A second reader for A-R2442 to A-R2444 | done (N:witness-read) |
 | 6. A finite form of the covering principle | done: true on ℕ, and over RCA₀ it excludes a contradiction in Peano arithmetic (`flmArSent_nat`, `flmAr_paAr_prv`); no bound for n |
 | 7. The case of Kruskal's theorem behind the covering | done for all recognized tapes (`cov_nt_prv`); for the canonical codes alone the exact case is open, between `ntSent` and `swSent` (`covc_sw_between`, no second reader yet) |
-| 8. The case behind the well-order of the canonical codes | open, claimed 24 December (`wo-kruskal`; N:next-needs-3, target 1): is `gfSent` enough, is it needed? |
+| 8. The case behind the well-order of the canonical codes | half done: `gfSent` is enough (`gf_nd_prv`, `wo_between` [Lean, no second reader yet]; N:wo-kruskal); whether it is needed is open (`wo-kruskal-back`) |
 | 9. The finite form at the strength of the system with set variables | open, claimed 24 December (`finite-sets`; N:next-needs-3, target 2) |
 
 For least copies of Mixed the condition of decision 8 is met: an impasse, to be reported to the user; no alternative qualifies for a change of priority. Lines that end because no need is left in them: N:next-needs, section 3.
