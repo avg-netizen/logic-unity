@@ -448,7 +448,9 @@ Claim in `_Inbox/gemini/logic-unity/claims/` before starting. Release the claim 
 
 **Added 19:43 CST [Lean]** (`RoadRecoverApply`, `RoadRecoverApplyFactors`; note `lanes/main/claude-2026-12-21/recover/NOTE.md`): for movers a, v of one rank, a·v and v show the same finite patterns on arbitrary points (`app_observes_iff`), so every mover shows exactly the finite patterns of its reduced mover in the decomposition of A-R2361 (`reduced_observes`). One later attempt was paused, nothing proved (`lanes/main/agents-2026-12-23/recover-pair/NOTE.md`).
 
-**Open:** whether two movers not related by left application (two reduced movers; movers of different ranks) show the same finite patterns; an invariant for the full class
+**One point [Lean, no second reader yet]** (`RoadRecoverOne`; note `lanes/main/agents-2026-12-23/recover-one/NOTE.md`): any two movers, at any two limit ranks, show the same patterns on one arbitrary point (`one_invariant`), because a mover fixes exactly the points below its critical point (`fixed_iff`). This case has no equation a(x) = y with x ≠ y, so it says little about more points.
+
+**Open:** whether two movers not related by left application (two reduced movers; movers of different ranks) show the same finite patterns on two or more points; an invariant for the full class
 
 *Needed by:* 2, and the "which embeddings" clause of the completion test
 
