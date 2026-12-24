@@ -8,11 +8,11 @@ import LogicUnity.CrossRepo.RoadWeakBaseClosRec
   The other connectives, ∃ and the bounded quantifiers are abbreviations. In `∀` the new variable is number 0, and the old number i is number i + 1.
   (The terms are a parameter only because `RoadWeakBaseSynExt` uses the same formulas once more with more terms.)
 * `Sat`: truth in a structure. `Sentence`: no free variables. `𝔐 ⊨ φ`, `𝔐 ⊨* T`, `T ⊢* φ` ("true in every model of T").
-* `Bdd`: the bounded formulas. `Ari`: no set quantifiers.
+* `Bdd`: the bounded formulas. `Arith`: no set quantifiers.
 * **`RCA`**: the eight basic axioms, and for all bounded θ, ψ with any number of parameters the closures of the axioms of Σ⁰₁ induction and Δ⁰₁ comprehension.
 * **`rca_iff`**: a structure is a model of the set `RCA` iff `RCA0` holds.
 
-No derivations occur here; `⊢*` is defined by models. The completeness theorem is not proved.
+No derivations occur here; `⊢*` is defined by models. That it agrees with derivability is `prv_iff` in `RoadWeakBaseDrvCmp`.
 -/
 
 universe u
