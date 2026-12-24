@@ -19,7 +19,7 @@ In every model of RCA₀ in the sense of `RoadWeakBaseModel` (numbers possibly n
 4. Least copies are proved for well-orders of the model, not for all good orders (first m elements for each m).
 5. "In every model" is provability only by the completeness theorem, which is not proved here. The classes of formulas are given by clauses, not by a syntax. The only models given as examples are two ω-models; for them "RCA₀ proves" says little, and no nonstandard model is constructed.
 6. The agreement with the old definitions (point 3 of section 1) is for ℕ with all sets. In other models the definitions can only be read. `ClosFun` itself has no restatement in the old terms; it is put together from `Pat`, `Cop` and the pointwise order, each of which has one.
-7. ACA₀ is taken as `SigmaCA`: {x : P x} is a set of the model for each Σ⁰₁ P with parameters. That this gives comprehension for all arithmetical formulas is the usual iteration; here it is proved for one more number quantifier at a time (`all_sig0`, `ex_sig0`), not as a scheme.
+7. ACA₀ is taken as `SigmaCA`: {x : P x} is a set of the model for each Σ⁰₁ P with parameters. That this gives comprehension for all arithmetical formulas is the usual iteration; here it is proved for all arithmetical formulas (`Ari.sig0`, with `set0`).
 
 ## 3. Why this statement
 
