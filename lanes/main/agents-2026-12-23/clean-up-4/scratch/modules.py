@@ -45,6 +45,7 @@ GEM=[('GeminiClosureEFirstLimit','CLOSURE on E: the first limit of walls that th
 ('GeminiClosureEWallTower','CLOSURE on E: the next wall after every ε₀·ω^(k+2), and that nothing from ε₀·ω^ω to below ε₀·ω^ω+ε₀·ω+ω is guarded','not_wall_LT_lt_WT','row 5','4'),
 ('GeminiClosureILastCutHeads','CLOSURE on I: the last cut with S a positive core, which facts a copy has to keep','posCore_lastCut_eq_iff_kept','row 4','3'),
 ('GeminiCrossRootEpsLevel','Names up to φ(ω,0), a computable table of blocks','names_tabPhiOm','row 25','1'),
+('GeminiCrossRootEpsTransfinite','Names up to φ(ω,φ(ω,0)), a computable table of blocks','names_tabTrans','rows 13, 25','4'),
 ('GeminiCrossRootOmegaNonIsolated','The rank of ω-pointers over certain bodies that are not isolated',None,'row 7','2'),
 ('GeminiCrossRootRestDecided','`RestK` and `OrdR` are decided by a program',None,'row 14','1'),
 ('GeminiCrossRootRowOrderMonotone','A well-quasi-order on `OrdA` along which the rank is monotone',None,'row 18','2'),

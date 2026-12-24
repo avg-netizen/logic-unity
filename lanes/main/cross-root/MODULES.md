@@ -2052,7 +2052,7 @@ Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. T
 - **`RoadmapStep`** What the one-step inequality in REPLY actually tests. `test_iff`
 - **`RoadmapTriples`** Extra universal laws for canonical ternary reflection. `fixedPair`
 
-### 5.10 Results by Gemini, filed on 24 December after 14:47 (18)
+### 5.10 Results by Gemini, filed on 24 December after 14:47 (19)
 
 Statements checked by one of our sessions (N:integrate-gemini-1, -2, -3, -4); the proofs by Lean. Earlier files `Gemini*` are not listed here.
 
@@ -2061,6 +2061,7 @@ Statements checked by one of our sessions (N:integrate-gemini-1, -2, -3, -4); th
 - **`GeminiClosureEWallTower`** CLOSURE on E: the next wall after every ε₀·ω^(k+2), and that nothing from ε₀·ω^ω to below ε₀·ω^ω+ε₀·ω+ω is guarded. `not_wall_LT_lt_WT` *(row 5, N:integrate-gemini-4)*
 - **`GeminiClosureILastCutHeads`** CLOSURE on I: the last cut with S a positive core, which facts a copy has to keep. `posCore_lastCut_eq_iff_kept` *(row 4, N:integrate-gemini-3)*
 - **`GeminiCrossRootEpsLevel`** Names up to φ(ω,0), a computable table of blocks. `names_tabPhiOm` *(row 25, N:integrate-gemini-1)*
+- **`GeminiCrossRootEpsTransfinite`** Names up to φ(ω,φ(ω,0)), a computable table of blocks. `names_tabTrans` *(rows 13, 25, N:integrate-gemini-4)*
 - **`GeminiCrossRootOmegaNonIsolated`** The rank of ω-pointers over certain bodies that are not isolated. *(row 7, N:integrate-gemini-2)*
 - **`GeminiCrossRootRestDecided`** `RestK` and `OrdR` are decided by a program. *(row 14, N:integrate-gemini-1)*
 - **`GeminiCrossRootRowOrderMonotone`** A well-quasi-order on `OrdA` along which the rank is monotone. *(row 18, N:integrate-gemini-2)*
