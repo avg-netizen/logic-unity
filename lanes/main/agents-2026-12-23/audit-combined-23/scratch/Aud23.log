@@ -1,0 +1,25 @@
+dv_read : ∀ (ρ : ℕ → K) (d k : ℕ) (w : List ℕ), dv ρ (Tm.tm d k w) = ov ρ (Script.read (d + k) w)
+@ph_read : ∀ {d : ℕ} {K' : Fin d → LogicUnity.CrossRepo.PointerCover.Stack.Expr},
+  (∀ (i : Fin d), G (K' i)) → ∀ (w : List ℕ), ph (scriptToCnf d K' (Script.read d w)) = dv (rh d K') (Tm.tm d 0 w)
+@readS_tp : ∀ {p : Mixed}, p.legal → readS (tp p) = fs 0 (fr p)
+@fr_rows : ∀ {p q : Mixed}, p.legal → q.legal → tp p = tp q → fr p = fr q
+@rs_not_less : ∀ {U V : Pat}, Rec U → Rec V → RSCov U V → ¬Less V U
+rscov_wqo : WellQuasiOrdered fun U V => RSCov ↑U ↑V
+@rscovB_iff : ∀ {U V : Pat}, Rec U → Rec V → (rscovB U V = true ↔ RSCov U V)
+'LogicUnity.CrossRepo.MixedRecog.rs_not_less' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MixedRecog.rscov_wqo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MixedRecog.rscovB_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MixedRecog.readS_tp' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity.CrossRepo.PointerCover.Stack.Mixed.exactLt_wf
+wf known: true
+LogicUnity.CrossRepo.MixedRecog.rs_not_less: true
+LogicUnity.CrossRepo.MixedRecog.rscov_wqo: false
+LogicUnity.CrossRepo.MixedRecog.rscovB_iff: false
+LogicUnity.CrossRepo.MixedRecog.readS_tp: false
+LogicUnity.CrossRepo.MixedRecog.fr_rows: false
+LogicUnity.CrossRepo.MixedRecog.W_rs: false
+LogicUnity.CrossRepo.MixedRecog.dv_read: false
+LogicUnity.CrossRepo.MixedRecog.iv_le: false
+LogicUnity.CrossRepo.MixedRecog.Vl.sums: false
+[(1, 1), (1, 1), (2, 2), (6, 6), (24, 24), (120, 120), (720, 720), (5040, 5040)]
+[(1, 1), (2, 2), (6, 6), (24, 24), (120, 120), (720, 720), (5040, 5040)]
