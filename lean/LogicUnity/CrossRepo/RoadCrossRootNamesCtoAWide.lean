@@ -5,8 +5,8 @@ import LogicUnity.CrossRepo.RoadCrossRootMainCompWide
 # CROSS-ROOT: names for `OrdC` give names for `OrdA`
 
 * **`namesA_iff_namesC`**: `NamesA` ↔ `NamesC`. The direction from left to right was known (`namesA_namesC`); `namesA_of_namesC` is new.
-* **`namesWide_of_namesC`**: `NamesC` gives a program that names the ranks of the tapes over a wide block. With `namesA_iff` this is the theorem.
-* **`term_program`**: if names of ω^x are computable from names of x, then some program finds a name for the value of every normal term of the wide class (`GdT`, true for the terms of wide blocks by `gd_attT`). This part uses no other form of `NamesC`.
+* **`namesWide_of_pow`**: if names of ω^x are computable from names of x, then some program names the ranks of the tapes over a wide block. Nothing else of `NamesC` is used here. `term_program`: the same for the values of the normal terms of the wide class (`GdT`, true for the terms of wide blocks by `gd_attT`).
+* **`namesWide_of_namesC`**: `NamesC` gives this power on names (`mul_pow_of_namesC`). With `namesA_iff` this is the theorem.
 
 The program (`nA` for epsilon numbers, `nT` for sums) follows the term. For an epsilon number from C on it writes a tape below a fixed root `ceilingRows epsStep n` and reads its name there; for ε_c with c < ε₀ it takes the known name (`nameC`). The step for a new epsilon number is `recordR` of `RoadCrossRootWalkCompile`, the program of the lane for described numbers. Two things are different here.
 * The digits ω^e of an index can be any powers, not only those of descriptions. `fnd` searches for the tape of ω^e below the root by its name; the tape exists by `carries`.
@@ -43,7 +43,7 @@ theorem eb (n : ℕ) : Block (ceilingRows epsStep n) (ceilingAt (stage εF n)) :
 /-- A history for every stage. -/
 def Hs (n : ℕ) (L : List Line) (y : O) : Prop := ∀ i, History (ceilingRows epsStep n) epsStep εF i L y
 
-theorem lev00 {T : ℕ → Pat} {F : O → O} (s : Jumps T F) : level 0 F 0 = F := sec_zero_coef 0 F
+theorem lev00 {T : ℕ → Pat} {F : O → O} (_ : Jumps T F) : level 0 F 0 = F := sec_zero_coef 0 F
 
 theorem sec00 (t : O) : sectionAfter εF 0 0 t = ε_ t := by
   have s := epsilon_jump
@@ -560,12 +560,8 @@ theorem term_program {P : CutAddr → CutAddr} (cP : Computable P) (hP : ∀ i x
     refine ⟨Nat.pair (max N n0) f,?_⟩
     simp only [Nat.unpair_pair,hG,hv]; rfl
 
-/-- **`NamesC` gives names for the tapes over a wide block.** -/
-theorem namesWide_of_namesC (h : NamesC) : NamesWide := by
-  obtain ⟨_,pw,_,cpw,_,hpw⟩ := mul_pow_of_namesC h
-  obtain ⟨w,hw⟩ := ex_name om_low
-  have cP : Computable fun i => pw (w,i) := cpw.comp ((Computable.const w).pair .id)
-  have hP : ∀ i x, Nm i x → ω^x < height εF → Nm (pw (w,i)) (ω^x) := fun i x d _ => hpw w i ω x hw d
+/-- **Names for the tapes over a wide block, from the power ω^x on names alone.** -/
+theorem namesWide_of_pow {P : CutAddr → CutAddr} (cP : Computable P) (hP : ∀ i x, Nm i x → ω^x < height εF → Nm (P i) (ω^x)) : NamesWide := by
   obtain ⟨G,cG,hG⟩ := term_program cP hP
   have cR : Computable fun V : Pat => rdF (V.drop 3) := Comp.exponent_computable.comp (show Computable fun V : Pat => V.drop 3 by comp)
   have hR : ∀ U t, rdF U = some t → t.Nf ∧ GdT t ∧ Block U (ω^t.val) := fun U t e => by
@@ -574,7 +570,7 @@ theorem namesWide_of_namesC (h : NamesC) : NamesWide := by
     exact ⟨nf,gd_attT nf (B.att hB),b⟩
   have hW : ∀ U, WideT U → ∃ t, rdF U = some t := fun U u => Option.isSome_iff_exists.mp (wideT_rdF.mpr u)
   generalize rdF = rd at cR hR hW
-  have cq : Computable₂ fun (k : ℕ) (V : Pat) => (rd (V.drop 3)).bind fun t => (G (k,t)).map fun j => pw (w,j) :=
+  have cq : Computable₂ fun (k : ℕ) (V : Pat) => (rd (V.drop 3)).bind fun t => (G (k,t)).map fun j => P j :=
     Computable.option_bind (cR.comp .snd) (Computable.option_map (cG.comp ((Computable.fst.comp .fst).pair .snd)) (cP.comp .snd))
   refine names_iff.mpr ⟨_,cq,?_⟩
   rintro V x ⟨U,rfl,hU⟩ _ r l
@@ -583,17 +579,26 @@ theorem namesWide_of_namesC (h : NamesC) : NamesWide := by
   obtain rfl := hasRankRaw_unique b.rank r
   have dr : (stem ++ U).drop 3 = U := rfl
   obtain ⟨h1,k,h2⟩ := hG t nf gd ((right_le_opow _ one_lt_omega0).trans_lt l)
-  obtain ⟨j,hj,k',e⟩ := run_spec (p:=fun (k : ℕ) (V : Pat) => (rd (V.drop 3)).bind fun t => (G (k,t)).map fun j => pw (w,j)) (a:=stem ++ U)
+  obtain ⟨j,hj,k',e⟩ := run_spec (p:=fun (k : ℕ) (V : Pat) => (rd (V.drop 3)).bind fun t => (G (k,t)).map fun j => P j) (a:=stem ++ U)
     ⟨k,by rw [dr,ht,Option.bind_some,Option.isSome_map]; exact h2⟩
   refine ⟨j,hj,?_⟩
   rw [dr,ht,Option.bind_some] at e
   obtain ⟨j',e1,rfl⟩ := Option.map_eq_some_iff.mp e
   exact hP _ _ (h1 _ _ e1) l
 
+/-- **`NamesC` gives names for the tapes over a wide block.** -/
+theorem namesWide_of_namesC (h : NamesC) : NamesWide := by
+  obtain ⟨_,pw,_,cpw,_,hpw⟩ := mul_pow_of_namesC h
+  obtain ⟨w,hw⟩ := ex_name om_low
+  exact namesWide_of_pow (P:=fun i => pw (w,i)) (cpw.comp ((Computable.const w).pair .id)) fun i x d _ => hpw w i ω x hw d
+
 /-- **Names for `OrdC` give names for `OrdA`.** -/
 theorem namesA_of_namesC (h : NamesC) : NamesA := namesA_iff.mpr ⟨h,namesWide_of_namesC h⟩
 /-- **The questions for `OrdA` and `OrdC` are one question.** -/
 theorem namesA_iff_namesC : NamesA ↔ NamesC := ⟨namesA_namesC,namesA_of_namesC⟩
+/-- What would settle `NamesC` on the way with tables settles `NamesA` too: a computable table of allowed blocks for the epsilon numbers from ζ_ω on and below C. -/
+theorem namesA_of_zetaOm_gap (h : ∃ B : ℕ → Pat, Computable B ∧ Compose.AtomsOk epsStep B ∧ ∀ a, deriv εF ω ≤ ε_ a → ε_ a < coreBound → ∃ k, Block (B k) (ε_ a)) : NamesA :=
+  namesA_of_namesC (Compose.EpsZeta.namesC_of_zetaOm_gap h)
 
 end LogicUnity.CrossRepo.RoadCrossRoot.CtoA
 end
