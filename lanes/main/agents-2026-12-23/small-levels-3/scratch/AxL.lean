@@ -1,0 +1,50 @@
+import LogicUnity.CrossRepo.RoadCrossRootMainCoitSamHull
+import LogicUnity.CrossRepo.RoadCrossRootMainCoitSamDiag
+import LogicUnity.CrossRepo.RoadCrossRootMainCoitSamTwo
+import LogicUnity.CrossRepo.RoadCrossRootMainCoitSamUnif
+#print axioms LogicUnity.CrossRepo.MainCoitPart.Sam.Sp
+#print axioms LogicUnity.CrossRepo.MainCoitPart.Sam.Sp.mono
+#print axioms LogicUnity.CrossRepo.MainCoitPart.Sam.Sp.self
+#print axioms LogicUnity.CrossRepo.MainCoitPart.Sam.dfS_sub
+#print axioms LogicUnity.CrossRepo.MainCoitPart.Sam.sp_card
+#print axioms LogicUnity.CrossRepo.MainCoitPart.Sam.sp_kap
+#print axioms LogicUnity.CrossRepo.MainCoitPart.Sam.sp_elm
+#print axioms LogicUnity.CrossRepo.MainCoitPart.Sam.Gn
+#print axioms LogicUnity.CrossRepo.MainCoitPart.Sam.Gn.mono
+#print axioms LogicUnity.CrossRepo.MainCoitPart.Sam.gn_card
+#print axioms LogicUnity.CrossRepo.MainCoitPart.Sam.level_at
+#print axioms LogicUnity.CrossRepo.MainCoitPart.Sam.press
+#print axioms LogicUnity.CrossRepo.MainCoitPart.Sam.closed_ae
+#print axioms LogicUnity.CrossRepo.MainCoitPart.Sam.SmL
+#print axioms LogicUnity.CrossRepo.MainCoitPart.Sam.small_at
+#print axioms LogicUnity.CrossRepo.MainCoitPart.Sam.Sq
+#print axioms LogicUnity.CrossRepo.MainCoitPart.Sam.mem_sq
+#print axioms LogicUnity.CrossRepo.MainCoitPart.Sam.uf_sq
+#print axioms LogicUnity.CrossRepo.MainCoitPart.Sam.sq_lev
+#print axioms LogicUnity.CrossRepo.MainCoitPart.Sam.Rr
+#print axioms LogicUnity.CrossRepo.MainCoitPart.Sam.rr_lev
+#print axioms LogicUnity.CrossRepo.MainCoitPart.Sam.Rs
+#print axioms LogicUnity.CrossRepo.MainCoitPart.Sam.exists_list
+#print axioms LogicUnity.CrossRepo.MainCoitPart.Sam.Cc
+#print axioms LogicUnity.CrossRepo.MainCoitPart.Sam.pair_cc
+#print axioms LogicUnity.CrossRepo.MainCoitPart.Sam.exists_t
+#print axioms LogicUnity.CrossRepo.MainCoitPart.Sam.disagree
+#print axioms LogicUnity.CrossRepo.MainCoitPart.Sam.fam
+#print axioms LogicUnity.CrossRepo.MainCoitPart.Sam.place_iso
+#print axioms LogicUnity.CrossRepo.MainCoitPart.Sam.exists_long
+#print axioms LogicUnity.CrossRepo.MainCoitPart.Sam.levels_disagree
+#print axioms LogicUnity.CrossRepo.MainCoitPart.Sam.not_initial
+#print axioms LogicUnity.CrossRepo.MainCoitPart.Sam.sp_down
+#print axioms LogicUnity.CrossRepo.MainCoitPart.Sam.fix_part
+#print axioms LogicUnity.CrossRepo.MainCoitPart.Sam.fix_prod
+#print axioms LogicUnity.CrossRepo.MainCoitPart.Sam.level_kap
+#print axioms LogicUnity.CrossRepo.MainCoitPart.Sam.two_generated
+#print axioms LogicUnity.CrossRepo.MainCoitPart.Sam.levels_two
+#print axioms LogicUnity.CrossRepo.MainCoitPart.Sam.Pq
+#print axioms LogicUnity.CrossRepo.MainCoitPart.Sam.uf_pq
+#print axioms LogicUnity.CrossRepo.MainCoitPart.Sam.Pq.anti
+#print axioms LogicUnity.CrossRepo.MainCoitPart.Sam.Two
+#print axioms LogicUnity.CrossRepo.MainCoitPart.Sam.uf_two
+#print axioms LogicUnity.CrossRepo.MainCoitPart.Sam.two_cofK
+#print axioms LogicUnity.CrossRepo.MainCoitPart.Sam.exists_two
+#print axioms LogicUnity.CrossRepo.MainCoitPart.Sam.no_unif_level

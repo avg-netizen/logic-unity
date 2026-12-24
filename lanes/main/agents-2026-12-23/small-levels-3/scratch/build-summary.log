@@ -1,0 +1,16 @@
+3453:Build completed successfully (3770 jobs).
+3453:Build completed successfully (3771 jobs).
+3454:Build completed successfully (3773 jobs).
+3454:EXIT 0 ; PEAK anonymous memory of a descendant: 265348 kB
+3454:EXIT 0 ; PEAK anonymous memory of a descendant: 306548 kB
+3455:EXIT 0 ; PEAK anonymous memory of a descendant: 266116 kB
+✔ [3770/3770] Built LogicUnity.CrossRepo.RoadCrossRootMainCoitSamHull (3.5s)
+✔ [3771/3771] Built LogicUnity.CrossRepo.RoadCrossRootMainCoitSamDiag (3.6s)
+✔ [3772/3773] Built LogicUnity.CrossRepo.RoadCrossRootMainCoitSamTwo (3.0s)
+✔ [3773/3773] Built LogicUnity.CrossRepo.RoadCrossRootMainCoitSamUnif (3.0s)
+Build completed successfully (3770 jobs).
+Build completed successfully (3771 jobs).
+Build completed successfully (3773 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 265348 kB
+EXIT 0 ; PEAK anonymous memory of a descendant: 266116 kB
+EXIT 0 ; PEAK anonymous memory of a descendant: 306548 kB
