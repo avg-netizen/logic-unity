@@ -132,7 +132,7 @@ theorem blks (ho : nu 5 ≤ o) (gP : Wf P ∧ Gf P) (gQ : Wf Q ∧ Gf Q) (IH : �
   set A2 := app A1 W1 with hA2
   have sA1 : slo A1 = slo A + leng pc := slo_app _ _
   have sA2 : slo A2 = slo A + leng pc + leng W1 := by rw [hA2, slo_app, sA1]
-  obtain ⟨b1, b2, b3⟩ := fx_spec c v xs1 0
+  obtain ⟨b1, b2, b3⟩ := fx_spec c v xs1
   have hx1 : Ls xs1 := snc_ls hx _
   have eT : app A (kds k P Q o d Kl xs i s) = app A2 (kds k P Q o d Kl (fx c xs1 v) (i + 1) (tl s)) := by
     rw [kds, kds, v4, wr_cons, wr_app, b2, hxs1, leng_snc, hA2, hA1, app_as, app_as]

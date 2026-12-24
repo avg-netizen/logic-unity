@@ -54,7 +54,7 @@ theorem wr_app (c u v xs : 𝔐.N) : wr c xs (app u v) = app (wr c xs u) (wr c (
   by_cases u0 : u = 0
   · rw [u0, app_nil, wr_nil, app_nil, fx_nil]
   · rw [app_cs u0, wr_cons, ih _ (tl_lt u0), wr_ne0 u0, fx_ne u0, app_as]
-theorem fx_spec (c u xs i : 𝔐.N) : (Ls xs → Ls (fx c xs u)) ∧ leng (fx c xs u) = leng xs + leng u ∧ tot (fx c xs u) = tot xs + leng (wr c xs u) := by
+theorem fx_spec (c u xs : 𝔐.N) : (Ls xs → Ls (fx c xs u)) ∧ leng (fx c xs u) = leng xs + leng u ∧ tot (fx c xs u) = tot xs + leng (wr c xs u) := by
   refine strong2 (R := fun u xs => (Ls xs → Ls (fx c xs u)) ∧ leng (fx c xs u) = leng xs + leng u ∧ tot (fx c xs u) = tot xs + leng (wr c xs u)) (by rdd [sig_ls.ap1, fn_wr.app3, fn_leng.app1, fn_tot.app1, fn_fx.app3]) (fun u ih xs => ?_) u xs
   by_cases u0 : u = 0
   · rw [u0, fx_nil, wr_nil, leng_nil, RCA0.add_zero, RCA0.add_zero]; exact ⟨fun h => h, rfl, rfl⟩

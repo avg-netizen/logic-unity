@@ -92,7 +92,7 @@ theorem sig_Lv : Sig0 𝔐 fun v : Fin 3 → 𝔐.N => Lv (v 0) (v 1) (v 2) := b
 def Op (T : 𝔐.N) (P R : 𝔐.N → Prop) (d A : 𝔐.N) : Prop := (∃ p, p < slo T ∧ P p ∧ R p) ∨ (∀ p, p < slo T → ¬ P p) ∧ A = d
 /-- The clauses. -/
 def RdC (T : 𝔐.N) (R : 𝔐.N → 𝔐.N → 𝔐.N → Prop) (q h t : 𝔐.N) : Prop :=
-  (t = node (1 + 1 + 1) (atom 0) (atom 0) (t3 t) ∧ R q (h + nu 6) (t3 t)) ∨
+  (t = node (1 + 1 + 1) (atom 0) (atom 0) (t3 t) ∧ Sh T q = 1 ∧ R q (h + nu 6) (t3 t)) ∨
   (t = node (1 + 1) (t1 t) (t2 t) (t3 t) ∧ Pc T q ∧ Lv T q h ∧ Op T (P1 T q) (fun p => R p h (t1 t)) (atom (1 + 1)) (t1 t) ∧ Op T (P2 T q) (fun p => R p h (t2 t)) (atom (1 + 1)) (t2 t) ∧ Op T (Nx T q) (fun p => R p h (t3 t)) (atom 0) (t3 t)) ∨
   (t = node 1 (t1 t) (t2 t) (t3 t) ∧ Kd T q ∧ Lv T q h ∧ Op T (K1 T q) (fun p => R p h (t1 t)) (atom (1 + 1)) (t1 t) ∧ Op T (K2 T q) (fun p => R p h (t2 t)) (atom 0) (t2 t) ∧ Op T (Nx T q) (fun p => R p h (t3 t)) (atom 0) (t3 t)) ∨
   (t = node 0 (t1 t) (t2 t) (atom 0) ∧ Sh T q = 0 ∧ Op T (L1 T q) (fun p => R p h (t1 t)) (atom 0) (t1 t) ∧ Op T (L2 T q) (fun p => R p h (t2 t)) (atom 0) (t2 t))
@@ -105,9 +105,9 @@ theorem RdC.mono {R R' : 𝔐.N → 𝔐.N → 𝔐.N → Prop} (H : ∀ p h' a,
   have l0 : h < h + nu 6 + 1 := le_self_add.trans_lt l6
   have lq {p : 𝔐.N} (l : p < slo T) : p < q + slo T + 1 := l.trans_le (le_add_self.trans le_self_add)
   have L {P : 𝔐.N → Prop} {d a : 𝔐.N} (la : a < t) (o : Op T P (fun p => R p h a) d a) : Op T P (fun p => R' p h a) d a := o.mono (fun _ _ => Iff.rfl) fun p l _ r => H p h a (lq l) l0 la r
-  rcases k with ⟨e, k⟩ | ⟨e, a, b, k1, k2, k3⟩ | ⟨e, a, b, k1, k2, k3⟩ | ⟨e, a, k1, k2⟩
+  rcases k with ⟨e, s, k⟩ | ⟨e, a, b, k1, k2, k3⟩ | ⟨e, a, b, k1, k2, k3⟩ | ⟨e, a, k1, k2⟩
   · have t0 : t ≠ 0 := by rw [e]; exact node_ne _ _ _ _
-    exact .inl ⟨e, H _ _ _ (le_self_add.trans_lt (lt_succ_self _)) l6 (t3_lt t0) k⟩
+    exact .inl ⟨e, s, H _ _ _ (le_self_add.trans_lt (lt_succ_self _)) l6 (t3_lt t0) k⟩
   · have t0 : t ≠ 0 := by rw [e]; exact node_ne _ _ _ _
     exact .inr (.inl ⟨e, a, b, L (t1_lt t0) k1, L (t2_lt t0) k2, L (t3_lt t0) k3⟩)
   · have t0 : t ≠ 0 := by rw [e]; exact node_ne _ _ _ _
@@ -149,18 +149,18 @@ theorem _root_.LogicUnity.CrossRepo.WeakBase.Sig0.ap4 {l : ℕ} {P : 𝔐.N → 
 
 /-- Reading the branch A at the level h. -/
 abbrev Br (T : 𝔐.N) (P : 𝔐.N → Prop) (h d A : 𝔐.N) : Prop := Op T P (fun p => Rd T p h A) d A
-theorem rd_n3 (h' : Rd T q (h + nu 6) t) : Rd T q h (node (1 + 1 + 1) (atom 0) (atom 0) t) := Rd_iff.mpr (.inl (by rw [t3_node]; exact ⟨rfl, h'⟩))
+theorem rd_n3 (s : Sh T q = 1) (h' : Rd T q (h + nu 6) t) : Rd T q h (node (1 + 1 + 1) (atom 0) (atom 0) t) := Rd_iff.mpr (.inl (by rw [t3_node]; exact ⟨rfl, s, h'⟩))
 theorem rd_n2 (h0 : Pc T q) (l : Lv T q h) (h1 : Br T (P1 T q) h (atom (1 + 1)) a) (h2 : Br T (P2 T q) h (atom (1 + 1)) b) (h3 : Br T (Nx T q) h (atom 0) c) : Rd T q h (node (1 + 1) a b c) :=
   Rd_iff.mpr (.inr (.inl (by rw [t1_node, t2_node, t3_node]; exact ⟨rfl, h0, l, h1, h2, h3⟩)))
 theorem rd_n1 (h0 : Kd T q) (l : Lv T q h) (h1 : Br T (K1 T q) h (atom (1 + 1)) a) (h2 : Br T (K2 T q) h (atom 0) b) (h3 : Br T (Nx T q) h (atom 0) c) : Rd T q h (node 1 a b c) :=
   Rd_iff.mpr (.inr (.inr (.inl (by rw [t1_node, t2_node, t3_node]; exact ⟨rfl, h0, l, h1, h2, h3⟩))))
 theorem rd_n0 (h0 : Sh T q = 0) (h1 : Br T (L1 T q) h (atom 0) a) (h2 : Br T (L2 T q) h (atom 0) b) : Rd T q h (node 0 a b (atom 0)) :=
   Rd_iff.mpr (.inr (.inr (.inr (by rw [t1_node, t2_node]; exact ⟨rfl, h0, h1, h2⟩))))
-theorem rd_ups (r : 𝔐.N) (h' : Rd T q (h + r * nu 6) t) : Rd T q h (ups t r) := by
+theorem rd_ups (s : Sh T q = 1) (r : 𝔐.N) (h' : Rd T q (h + r * nu 6) t) : Rd T q h (ups t r) := by
   refine strong2 (R := fun r h => Rd T q (h + r * nu 6) t → Rd T q h (ups t r)) (by rdd [sig_Rd.ap4, fn_ups.app2]) (fun r ih h h' => ?_) r h h'
   rcases zero_or_succ r with rfl | ⟨r, rfl⟩
   · rw [ups_zero]; rwa [show h + 0 * nu 6 = h by ring] at h'
-  · rw [ups_succ]; exact rd_n3 (ih r (lt_succ_self r) _ (by rw [show h + nu 6 + r * nu 6 = h + (r + 1) * nu 6 by ring]; exact h'))
+  · rw [ups_succ]; exact rd_n3 s (ih r (lt_succ_self r) _ (by rw [show h + nu 6 + r * nu 6 = h + (r + 1) * nu 6 by ring]; exact h'))
 
 /-! ### Regions -/
 
@@ -427,7 +427,7 @@ theorem pP2 : Tra W T d (P2 T (x + d)) (P2 W x) := g.last (cut (g.tP2 hx hx') fu
 theorem pK1 : Tra W T d (K1 T (x + d)) (K1 W x) := g.last (cut (g.tK1 hx hx') fun _ c => It5 g.wf c.1.1) fun _ c => It5 g.wf c.1.1
 theorem pK2 : Tra W T d (K2 T (x + d)) (K2 W x) := g.first (cut (g.tK2 hx hx') fun _ c => L15 hx g.wf c.1 c.2.1) fun _ c => L15 hx g.wf c.1 c.2.1
 theorem pL1 : Tra W T d (L1 T (x + d)) (L1 W x) := g.first (cut (g.tL1 hx hx') fun _ c => L15 hx g.wf c.1 c.2) fun _ c => L15 hx g.wf c.1 c.2
-theorem pL2 (h0 : Sh W x = 0) : Tra W T d (L2 T (x + d)) (L2 W x) := g.first (cut (g.tL2 hx hx' h0) fun y c => hx.trans c.1.le) fun y c => hx.trans c.1.le
+theorem pL2 (h0 : Sh W x = 0) : Tra W T d (L2 T (x + d)) (L2 W x) := g.first (cut (g.tL2 hx hx' h0) fun _ c => hx.trans c.1.le) fun _ c => hx.trans c.1.le
 omit hx hx' in
 theorem op {P P' : 𝔐.N → Prop} {A : 𝔐.N} (t : Tra W T d P P') (h5 : ∀ y, P' y → nu 5 ≤ y) (ih : ∀ p, nu 5 ≤ p → p < slo W → Rd W p h A → Rd T (p + d) h A) (k : Br W P' h e A) : Br T P h e A := by
   rcases k with ⟨p, l, a, b⟩ | ⟨a, b⟩
@@ -439,9 +439,9 @@ theorem read (hq : nu 5 ≤ q) (hq' : q < slo W) (k : Rd W q h t) : Rd T (q + d)
   refine strong3 (R := fun t q h => nu 5 ≤ q → q < slo W → Rd W q h t → Rd T (q + d) h t) (by rdd [sig_Rd.ap4, fn_slo.app1]) (fun t ih q h hq hq' k => ?_) t q h hq hq' k
   have w := g.wf
   have hN : ∀ y, Nx W q y → nu 5 ≤ y := fun y c => hq.trans c.1.1.1.le
-  rcases Rd_iff.mp k with ⟨e, k⟩ | ⟨e, a, b, k1, k2, k3⟩ | ⟨e, a, b, k1, k2, k3⟩ | ⟨e, a, k1, k2⟩
+  rcases Rd_iff.mp k with ⟨e, u, k⟩ | ⟨e, a, b, k1, k2, k3⟩ | ⟨e, a, b, k1, k2, k3⟩ | ⟨e, a, k1, k2⟩
   · have t0 : t ≠ 0 := by rw [e]; exact node_ne _ _ _ _
-    rw [e]; exact rd_n3 (ih _ (t3_lt t0) _ _ hq hq' k)
+    rw [e]; exact rd_n3 (by rw [g.sh q (f4 hq) hq', u]) (ih _ (t3_lt t0) _ _ hq hq' k)
   · have t0 : t ≠ 0 := by rw [e]; exact node_ne _ _ _ _
     rw [e]
     exact rd_n2 ((g.pc hq hq').mpr a) (g.pLv hq hq' b) (g.op (g.pP1 hq hq') (fun _ c => It5 w c.1.2.1.1) (fun p i j => ih _ (t1_lt t0) p h i j) k1)

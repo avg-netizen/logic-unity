@@ -29,7 +29,7 @@ theorem wsh_wsh (hw : Wl w) (a m n : 𝔐.N) : wsh a m (wsh a n w) = wsh a (n + 
   obtain ⟨e, h⟩ := hw.eq w0
   rw [e, wsh_cons, wsh_cons, wsh_cons, ih _ (tl_lt w0) h]
   congr 1
-  split_ifs with c c' c'
+  split_ifs with c c' _
   · rfl
   · exact absurd (le_self_add.trans_lt c') c
   · exact add_assoc _ _ _

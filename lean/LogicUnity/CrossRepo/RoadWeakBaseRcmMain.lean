@@ -376,7 +376,7 @@ theorem rea_good (e i : 𝔐.N) (h : HP i e) : Good (RR i (rea i e)) (tbl i + nu
   refine ⟨w, f, .inl ⟨m, lm, la, ?_⟩⟩
   have : th i e = ups (node (1 + 1) (th j (t1 e)) (th j (t2 e)) (tc j (t3 e))) (mns j i) := th_ne e0 i
   rw [this]
-  refine rd_ups _ ?_
+  refine rd_ups la.1.1.1.1 _ ?_
   have e1 := mns_add l
   have e2 : tbl i + nu 2 + mns j i * nu 6 = tbl j + nu 2 := by
     conv_rhs => rw [← e1]
