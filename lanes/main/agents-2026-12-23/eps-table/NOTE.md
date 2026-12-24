@@ -36,7 +36,7 @@ This answers the part of row 13 from C to H, now with a program and not only by 
 - `names_tabU`: one partial recursive function names the ranks on `NamedC tabU`. This class contains the earlier `NamedC tabS` (`named_more`). In it, products and powers may also use blocks whose rank is any epsilon number from C to H (`cl_core`). That the class is strictly larger is not proved.
 - **`NamesC`:** not proved. `namesC_of_gap` says what is left on this way: a computable table with allowed entries for the epsilon numbers from ε_(ε₀) on and below C.
 - The gap cannot be skipped: every epsilon number in it is the rank of a leaf of `OrdC` (`gap_leaf`).
-- **`HasNameMulPow`:** not proved. It asks for product and power on all names. Our programs answer exactly when both ordinals are built from ranks of the table by sums and ω^x, so they miss, for example, every epsilon number in the gap.
+- **`HasNameMulPow`:** not proved. It asks for product and power on all names. Our programs answer exactly when both ordinals are built from ranks of the table by sums and ω^x, so with `tabU` they miss, for example, every epsilon number in the gap. (For `tabS` this is `cl_gap`; for the new table I read it off the steps, which start at C and only go up. It is not proved in Lean.)
 
 ## What remains between ε_(ε₀) and C (description only, not started)
 
