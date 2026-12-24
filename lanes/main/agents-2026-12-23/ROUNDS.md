@@ -18,7 +18,7 @@ The user: "please resume all agent lanes for the next 24 hrs". The pause after f
 
 | Slot | Targets since then |
 |---|---|
-| A | closed-delta, done 22:46; all-lengths, done 23:27; content-test, done 00:44; audit-named, done 00:51; named-iterates, done 01:03; audit-rep, done 01:15; close-readings (running) |
+| A | closed-delta, done 22:46; all-lengths, done 23:27; content-test, done 00:44; audit-named, done 00:51; named-iterates, done 01:03; audit-rep, done 01:15; close-readings, done 01:34; stage-3-final (running) |
 | B | audit-disagree, done 22:15; agree-bound, done 22:33; agree-gap, done 23:07; audit-front, done 23:14; names-absolute, done 23:25; clos-models, done 00:48; clos-models-2, done 01:24 (needs a second reader, definitions first); named-models (running) |
 | C | audit-combined-5, done 22:19; card-los, done 22:47; low-delta, done 23:11; roadmap-short, done 23:20; two-measures-spec, done 23:30; audit-late, done 23:37; low-all, done 00:47; close-a, done 01:12; use-in-proof, done 01:24 (negative for the present levels); audit-models, done 01:31; formal-sentence (running) |
 | D | disagree-many, done 22:44; mover-rep, done 23:03; mover-maps, done 23:18; named-mover, done 00:42; named-rep, done 01:02 (second reader: audit-rep); named-strength, done 01:17 (rows 5, 6, 10 need a second reader); rep-complete (running) |

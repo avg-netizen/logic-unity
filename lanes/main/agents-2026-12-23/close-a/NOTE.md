@@ -59,11 +59,11 @@ V is normal on κ at δ if it is a normal measure on κ for the sets and functio
 | Theorem | Hypotheses | Names | Read |
 | --- | --- | --- | --- |
 | Iterates exist along every linear order | δ > κ a limit | `limit_iterates_exist`, `limit_iterations_exist` | first: audit-late; second: no |
-| They are well-founded along well-orders | V normal on all subsets of κ; or lengths ≥ κ⁺ of L[V] (part of `two_kappas`). Otherwise a hypothesis | `limit_iterates_wf`, `two_kappas` | first: audit-late; second: no |
+| They are well-founded along well-orders | V normal on all subsets of κ; or V normal at a limit δ ≥ κ⁺ of L[V]. Otherwise a hypothesis | `limit_iterates_wf`, `wf_long` | first: audit-late; second: no |
 | A well-founded iterate is a level L_δ'[V'] | δ > κ a limit | `limit_ultrapower_level` | audit-late |
 | The iterate of length θ is a level over the club filter; two of them are comparable; the measures agree at a club of stages | δ, δ' limits below θ, θ regular and uncountable, well-founded | `limit_ultrapower_theta`, `limit_compare_theta`, `limit_agree_club` | audit-late |
 | One measure for κ | both normal at κ⁺ | `one_measure_plus` | audit-19 |
-| The exact bound: V' normal at d ≥ κ⁺ of L[V] agrees with V iff κ⁺ of L[V'] is at most d; below it there is disagreement | V normal on all subsets of κ; for "below": small levels of length > e for each e < κ⁺ of L[V] | `agree_exact`, `disagree_below` | audit-bound |
+| The exact bound: V' normal at d ≥ κ⁺ of L[V] agrees with V iff κ⁺ of L[V'] is at most d; for each e < κ⁺ of L[V] some small level longer than e disagrees with V (it is not stated that its length is below κ⁺ of L[V]) | V normal on all subsets of κ; for "below": small levels of length > e for each e < κ⁺ of L[V] | `agree_exact`, `disagree_below` | audit-bound |
 | Two critical points κ ≤ κ' | δ ≥ κ⁺ of L[V] a limit, any δ' ≥ κ'⁺ of L[V'] | `two_kappas` | no |
 | … for a short second level it can fail | V normal on all subsets of κ | `short_fails` | no |
 | … for a short first level: fails if κ = κ'; holds if κ' has a normal measure on all subsets | sections 1 and 3 | `short_same_kappa`, `short_to_measure` | no |
