@@ -1,0 +1,14 @@
+all terms of size <= 6 over c,g,h,f: 43 canonical 43 different codes 43
+all pairs: covered 232 false 0 embedded with exchange but not covered 1 (11, ('h', 'c', ('h', 'c', 'c')), ('h', ('g', 'c'), ('h', 'c', 'c')))
+tapes: parse(print) gives the same tape and tree 43 of 43
+random ghf terms 1394 canonical 1394 covered 8879 false 0 not covered though embedded with exchange 500
+random ghfk terms 3110 canonical 3110 covered 6730 false 0 not covered though embedded with exchange 757
+random hhgf terms 2323 canonical 2323 covered 8241 false 0 not covered though embedded with exchange 925
+built pairs: covered 279 false 0
+all terms of size <= 6 over c,g,h,f: 43 canonical 43 different codes 43
+all pairs: covered 232 false 0 embedded with exchange but not covered 1 (11, ('h', 'c', ('h', 'c', 'c')), ('h', ('g', 'c'), ('h', 'c', 'c')))
+tapes: parse(print) gives the same tape and tree 43 of 43
+random ghf terms 1407 canonical 1407 covered 9148 false 0 not covered though embedded with exchange 455
+random ghfk terms 3105 canonical 3105 covered 6639 false 0 not covered though embedded with exchange 824
+random hhgf terms 2247 canonical 2247 covered 8480 false 0 not covered though embedded with exchange 1009
+built pairs: covered 279 false 0
