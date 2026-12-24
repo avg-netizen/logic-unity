@@ -72,7 +72,7 @@ From 23 December 22:09 to 24 December 22:10 CST. **State of this page: 24 Decemb
 | Mixed | the canonical tape is a shortest Mixed tape of its rank over the same base | `canonical_shortest` | ours | audit-combined-8 | base steps with `Jumps` |
 | | canonical tape and comparison in polynomially many counted steps | `canonQi_cost`, `cmpQi_cost` | ours | audit-combined-14 | base ε; that the counter covers the work is by reading |
 | 1 | supremum at width 5 ≥ s·ω + ω, s the supremum for one sequence of tapes | `five_double` | ours | no | none |
-| 3 | S = K ↔ late copies keep certain rows | `eq_iff_core_heads_kept` | ours | read-closure-i | last cut; S is the next positive stage |
+| 3 | S = K ↔ late copies keep certain rows | `eq_iff_core_heads_kept` | ours | read-closure-i | there is a last cut below S; for every z < S the next positive stage is below S |
 | | the same for every positive core S | `posCore_lastCut_eq_iff_kept` | Gemini | integrate-gemini-3 | last cut, S a positive core |
 | 4 | walls cofinal below S_E → S_E = C_E | `stageOne_eq_coreLimit_of_cofinal_walls` | ours | read-two-pins | every countable set bounded |
 | | the wall after l = (ε₀·ω+3)·ω is l+ε₀·ω+3 | `next_wall_eq_l_add_D` | Gemini | integrate-gemini-1 | none |
@@ -80,7 +80,7 @@ From 23 December 22:09 to 24 December 22:10 CST. **State of this page: 24 Decemb
 | 5 | names for `OrdA` ↔ names for `OrdC` | `namesA_iff_namesC` | ours, one step by Gemini | no | none |
 | | names for products and powers over all blocks below φ(ω,0) | `names_tabPhiOm` | Gemini | integrate-gemini-1 | none |
 | | names for `OrdC` from a table of blocks between φ(ω,0) and C | `namesC_of_phiOm_gap` | Gemini | integrate-gemini-1 | that table: open |
-| | rank ε₀ needs 5 rows, and 5 suffice | `leastEps0` | ours | read-3 | none |
+| | rank ε₀ needs 5 rows, and 5 suffice | `leastEps0` | ours, the proof uses 16 modules by Gemini | read-3 | none |
 | | the main question ↔ one step at the limit tapes | `mainQuestion_iff_limitStep` | ours | no | none |
 | | a test for the larger class `OrdE` that ends on every ranked tape | `ordE_test` | ours | no | none |
 | | on `OrdE` an order read from the tapes, a well-quasi-order monotone for the rank | `covE_wqo`, `covE_rank` | ours | no | none |
@@ -89,7 +89,7 @@ From 23 December 22:09 to 24 December 22:10 CST. **State of this page: 24 Decemb
 | | two points: agreement ↔ equal tables for all n ≥ 6 | `two_recover_iff_from_six` | Gemini | integrate-gemini-3 | two movers given |
 | 8 | iterates of length θ are comparable, all limit levels | `limit_compare_theta` | ours | audit-late | both well-founded; θ regular, uncountable, above both |
 | | a short level against a long measure on κ′ | `short_below` | ours | no | well-founded; κ′ regular, uncountable; a long measure below κ′ |
-| | calculi with moving maps, with representation theorem | `mrp_rep`, `closed_rep` | ours | N: see `ROADMAP.md`, table of levels | second one: maps β + ξ or ω·ξ |
+| | calculi with moving maps, with representation theorem | `mrp_rep`, `closed_rep` | ours | audit-movers, audit-rep | second one: maps β + ξ or ω·ξ |
 | | points alone show nothing of the measure | `points_only` | ours | stage-3-final | relations defined from order and index maps |
 | | sums with three moving maps: undecidable along ω | `compile3_iff_nat`, then by hand | Gemini | integrate-gemini-2 | quotes the theorem of Matiyasevich, Robinson, Davis, Putnam |
 | | sums with one moving map: decidable along ω | by hand | ours | Gemini, compared in integrate-gemini-2 | quotes Presburger's theorem |
