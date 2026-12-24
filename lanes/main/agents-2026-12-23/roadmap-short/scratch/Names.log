@@ -6,47 +6,10 @@ LogicUnity.CrossRepo.PlainMeas.normal_up : LogicUnity.CrossRepo.PlainMeas.Normal
 'LogicUnity.CrossRepo.PlainMeas.normal_up' depends on axioms: [propext, Classical.choice, Quot.sound]
 LogicUnity.CrossRepo.PlainMeas.one_measure_plus : LogicUnity.CrossRepo.PlainMeas.OneMeasurePlus
 'LogicUnity.CrossRepo.PlainMeas.one_measure_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
-LogicUnity.CrossRepo.PlainMeas.condensation : LogicUnity.CrossRepo.PlainMeas.Condensation
-'LogicUnity.CrossRepo.PlainMeas.condensation' depends on axioms: [propext, Classical.choice, Quot.sound]
-@LogicUnity.CrossRepo.MainCoitPart.Low.condensation_normal : ∀ {V X : Set ZFSet.{u_1}} {κ δ : Ordinal.{u_1}},
-  LogicUnity.CrossRepo.MainCoitPart.Dir.Cld.Omc δ →
-    κ < δ →
-      LogicUnity.CrossRepo.MainCoitPart.NormalAt V κ δ →
-        LogicUnity.CrossRepo.MainCoitPart.Stg.Sub1 V (LogicUnity.CrossRepo.MainCoitPart.Rel.Lev V δ) X →
-          ∃ d κ',
-            LogicUnity.CrossRepo.MainCoitPart.Low.Cnd V X δ d ∧
-              LogicUnity.CrossRepo.MainCoitPart.Dir.Cld.Omc d ∧
-                LogicUnity.CrossRepo.MainCoitPart.Stg.mos X κ.toZFSet = κ'.toZFSet ∧
-                  κ' ≤ κ ∧
-                    κ' < d ∧
-                      LogicUnity.CrossRepo.MainCoitPart.NormalAt (LogicUnity.CrossRepo.MainCoitPart.Stg.imgV V X) κ' d
-'LogicUnity.CrossRepo.MainCoitPart.Low.condensation_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
-@LogicUnity.CrossRepo.MainCoitPart.Low.same_iff : ∀ {V X : Set ZFSet.{u_1}} {κ δ : Ordinal.{u_1}},
-  LogicUnity.CrossRepo.MainCoitPart.Dir.Cld.Omc δ →
-    κ < δ →
-      LogicUnity.CrossRepo.MainCoitPart.NormalAt V κ δ →
-        LogicUnity.CrossRepo.MainCoitPart.Stg.Sub1 V (LogicUnity.CrossRepo.MainCoitPart.Rel.Lev V δ) X →
-          ∀ {d κ' : Ordinal.{u_1}},
-            LogicUnity.CrossRepo.MainCoitPart.Low.Cnd V X δ d →
-              LogicUnity.CrossRepo.MainCoitPart.Stg.mos X κ.toZFSet = κ'.toZFSet →
-                ((∀ a < κ, a.toZFSet ∈ X) →
-                    κ' = κ ∧
-                      (∀
-                          x ∈
-                            LogicUnity.CrossRepo.MainCoitPart.Rel.Lev (LogicUnity.CrossRepo.MainCoitPart.Stg.imgV V X)
-                              d,
-                          x ∈ LogicUnity.CrossRepo.MainCoitPart.Stg.imgV V X ↔ x ∈ V) ∧
-                        ∀ a ≤ d,
-                          LogicUnity.CrossRepo.MainCoitPart.Rel.Lev (LogicUnity.CrossRepo.MainCoitPart.Stg.imgV V X) a =
-                            LogicUnity.CrossRepo.MainCoitPart.Rel.Lev V a) ∧
-                  (κ' < κ →
-                    κ'.toZFSet ∈ LogicUnity.CrossRepo.MainCoitPart.Stg.imgV V X ∧
-                      κ'.toZFSet ∉ V ∧
-                        κ'.toZFSet ∈
-                            LogicUnity.CrossRepo.MainCoitPart.Rel.Lev (LogicUnity.CrossRepo.MainCoitPart.Stg.imgV V X)
-                              d ∧
-                          κ'.toZFSet ∈ LogicUnity.CrossRepo.MainCoitPart.Rel.Lev V d)
-'LogicUnity.CrossRepo.MainCoitPart.Low.same_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity.CrossRepo.PlainMeas.limit_condensation_same : LogicUnity.CrossRepo.PlainMeas.LimitCondensationSame
+'LogicUnity.CrossRepo.PlainMeas.limit_condensation_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity.CrossRepo.PlainMeas.limit_condensation_normal : LogicUnity.CrossRepo.PlainMeas.LimitCondensationNormal
+'LogicUnity.CrossRepo.PlainMeas.limit_condensation_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
 LogicUnity.CrossRepo.PlainMeas.iterates_exist_all : LogicUnity.CrossRepo.PlainMeas.IteratesExistAll
 'LogicUnity.CrossRepo.PlainMeas.iterates_exist_all' depends on axioms: [propext, Classical.choice, Quot.sound]
 LogicUnity.CrossRepo.PlainMeas.iterates_unique_all : LogicUnity.CrossRepo.PlainMeas.IteratesUniqueAll
@@ -67,45 +30,8 @@ LogicUnity.CrossRepo.PlainMeas.compare_theta : LogicUnity.CrossRepo.PlainMeas.Co
 'LogicUnity.CrossRepo.PlainMeas.compare_theta' depends on axioms: [propext, Classical.choice, Quot.sound]
 LogicUnity.CrossRepo.PlainMeas.two_ordinals : LogicUnity.CrossRepo.PlainMeas.TwoOrdinals
 'LogicUnity.CrossRepo.PlainMeas.two_ordinals' depends on axioms: [propext, Classical.choice, Quot.sound]
-@LogicUnity.CrossRepo.MainCoitPart.Dir.Cld.Low.level_two_plus : ∀ {A : Type u_1} [inst : LinearOrder A]
-  [inst_1 : WellFoundedLT A] {c : A} {V : Set ZFSet.{u_1}}
-  (hE : LogicUnity.CrossRepo.MainCoitPart.Dir.Cld.Omc (Ordinal.type fun x1 x2 => x1 < x2))
-  (H :
-    LogicUnity.CrossRepo.MainCoitPart.NormalAt V (LogicUnity.CrossRepo.MainCoitPart.place c)
-      (Ordinal.type fun x1 x2 => x1 < x2))
-  {B : Type u_1} [inst_2 : LinearOrder B] [inst_3 : WellFoundedLT B] {c' : B} {V' : Set ZFSet.{u_1}},
-  LogicUnity.CrossRepo.MainCoitPart.NormalAt V' (LogicUnity.CrossRepo.MainCoitPart.place c')
-      (Ordinal.type fun x1 x2 => x1 < x2) →
-    LogicUnity.CrossRepo.MainCoitPart.Closed (LogicUnity.CrossRepo.MainCoitPart.place c) →
-      LogicUnity.CrossRepo.MainCoitPart.Closed (LogicUnity.CrossRepo.MainCoitPart.place c') →
-        LogicUnity.CrossRepo.MainCoitPart.place c ≤ LogicUnity.CrossRepo.MainCoitPart.place c' →
-          (LogicUnity.CrossRepo.MainCoitPart.Bnd.plus V (LogicUnity.CrossRepo.MainCoitPart.place c) ≤
-              Ordinal.type fun x1 x2 => x1 < x2) →
-            (LogicUnity.CrossRepo.MainCoitPart.Bnd.plus V' (LogicUnity.CrossRepo.MainCoitPart.place c') ≤
-                Ordinal.type fun x1 x2 => x1 < x2) →
-              ∀ {θ : Cardinal.{u_1}},
-                θ = Order.succ (2 ^ Cardinal.mk ↑(Set.Iio c')) →
-                  ∃ (x :
-                    ∀ (a : LogicUnity.CrossRepo.MainCoit.Stage θ),
-                      LogicUnity.CrossRepo.MainCoitPart.Dir.Cld.Stages.WfI hE H ↑(Set.Iio a)),
-                    ∃ a,
-                      LogicUnity.CrossRepo.MainCoitPart.Dir.Cld.Stages.kp hE H a =
-                          LogicUnity.CrossRepo.MainCoitPart.place c' ∧
-                        (∀
-                            y ∈
-                              LogicUnity.CrossRepo.MainCoitPart.Rel.Lev
-                                (LogicUnity.CrossRepo.MainCoitPart.Dir.Cld.Stages.vv hE H a)
-                                (LogicUnity.CrossRepo.MainCoitPart.Dir.Cld.Stages.dl hE H a),
-                            y ∈ LogicUnity.CrossRepo.MainCoitPart.Rel.Lev V' (Ordinal.type fun x1 x2 => x1 < x2) →
-                              (y ∈ LogicUnity.CrossRepo.MainCoitPart.Dir.Cld.Stages.vv hE H a ↔ y ∈ V')) ∧
-                          ∀ d ≤ LogicUnity.CrossRepo.MainCoitPart.Dir.Cld.Stages.dl hE H a,
-                            (d ≤ Ordinal.type fun x1 x2 => x1 < x2) →
-                              LogicUnity.CrossRepo.MainCoitPart.Rel.Lev
-                                  (LogicUnity.CrossRepo.MainCoitPart.Dir.Cld.Stages.vv hE H a) d =
-                                LogicUnity.CrossRepo.MainCoitPart.Rel.Lev V' d
-'LogicUnity.CrossRepo.MainCoitPart.Dir.Cld.Low.level_two_plus' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+LogicUnity.CrossRepo.PlainMeas.two_kappas : LogicUnity.CrossRepo.PlainMeas.TwoKappas
+'LogicUnity.CrossRepo.PlainMeas.two_kappas' depends on axioms: [propext, Classical.choice, Quot.sound]
 @LogicUnity.CrossRepo.MainCoitPart.Dir.Cld.Low.short_fails : ∀ {Ω : Type u_1} [inst : LinearOrder Ω]
   [inst_1 : WellFoundedLT Ω] (U : LogicUnity.CrossRepo.SubtleOmega.NormalMeasure Ω) {e : Ordinal.{u_1}},
   e <
@@ -145,6 +71,8 @@ LogicUnity.CrossRepo.PlainMeas.two_ordinals : LogicUnity.CrossRepo.PlainMeas.Two
                                   LogicUnity.CrossRepo.MainCoitPart.Dir.Cld.Stages.kp hE H b ≠
                                     LogicUnity.CrossRepo.MainCoitPart.Dir.Cld.Stages.kp hE' H' s'
 'LogicUnity.CrossRepo.MainCoitPart.Dir.Cld.Low.short_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity.CrossRepo.PlainMeas.short_same_kappa : LogicUnity.CrossRepo.PlainMeas.ShortSameKappa
+'LogicUnity.CrossRepo.PlainMeas.short_same_kappa' depends on axioms: [propext, Classical.choice, Quot.sound]
 LogicUnity.CrossRepo.PlainMeas.limit_iterates_exist : LogicUnity.CrossRepo.PlainMeas.LimitIteratesExist
 'LogicUnity.CrossRepo.PlainMeas.limit_iterates_exist' depends on axioms: [propext, Classical.choice, Quot.sound]
 LogicUnity.CrossRepo.PlainMeas.limit_ultrapower_level : LogicUnity.CrossRepo.PlainMeas.LimitUltrapowerLevel
@@ -856,6 +784,8 @@ LogicUnity.CrossRepo.MainBench.good_order : (∀ (X : Type u_1) [inst : LinearOr
                           (fun i => ⟨LogicUnity.CrossRepo.MainMeasBoth.pl e ↑i, ⋯⟩) a ≤
                         z a
 'LogicUnity.CrossRepo.MainMeasBoth.gen_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity.CrossRepo.PlainMeas.short_to_measure : LogicUnity.CrossRepo.PlainMeas.ShortToMeasure
+'LogicUnity.CrossRepo.PlainMeas.short_to_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
 LogicUnity.CrossRepo.PlainMeas.levels_agree : LogicUnity.CrossRepo.PlainMeas.LevelsAgree
 'LogicUnity.CrossRepo.PlainMeas.levels_agree' depends on axioms: [propext, Classical.choice, Quot.sound]
 LogicUnity.CrossRepo.PlainMeas.one_measure_J : LogicUnity.CrossRepo.PlainMeas.OneMeasureJ

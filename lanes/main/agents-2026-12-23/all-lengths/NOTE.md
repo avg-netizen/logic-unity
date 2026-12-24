@@ -69,8 +69,8 @@ Library forms, namespace `…MainCoitPart.Dir.Ale`: `ultrapower_level`, `ultrapo
 | agreement at a club of stages, wf | limits δ, δ' < θ | `limit_agree_club` | nothing |
 | agreement of V and V' themselves, wf | limits δ, δ' | `agree` | assumes that the maps have the same values at ordinals |
 | one κ: the same levels and the same measure | normal at κ⁺; then all lengths | `one_measure_plus` (`PlainMore`) | which δ < κ⁺; it fails for some (`disagree_measure`, `disagree_at_plus`) |
-| two critical points κ ≤ κ', both closed: the second level is a stage of the first, up to length | ω·δ = δ ≥ κ⁺ of L[V], ω·δ' = δ' ≥ κ'⁺ of L[V'] | `level_two_plus` (`low-delta`) | limits with ω·δ ≠ δ; a short first level against a long second one; for a short second one it fails (`short_fails`) |
-| a part with witnesses collapses to a level | ω·δ = δ | `condensation_low`, `condensation_normal` (`low-delta`) | limits with ω·δ ≠ δ; the same V if κ' = κ, κ not in the part, d < κ⁺ of L[V'] |
+| two critical points κ ≤ κ', both closed: the second level is a stage of the first, up to length | δ any limit ≥ κ⁺ of L[V], δ' any ordinal ≥ κ'⁺ of L[V'] | `limit_two_kappas` (`low-all`); `two_kappas` (`close-a`) without the hypothesis "closed" | a short first level against a long second one if κ < κ' (for κ = κ' it fails, `short_same_kappa`); for a short second one it fails (`short_fails`) |
+| a part with witnesses collapses to a level | every limit δ | `limit_condensation`, `limit_condensation_normal` (`low-all`) | the same V if κ' = κ, κ not contained in the part, d < κ⁺ of L[V'] (one case: `large_part`, `close-a`) |
 
 ## 5. Checks
 

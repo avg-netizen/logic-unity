@@ -25,7 +25,6 @@ import LogicUnity.CrossRepo.RoadCrossRootMainCoitDisCtb
 import LogicUnity.CrossRepo.RoadCrossRootMainCoitElemFail
 import LogicUnity.CrossRepo.RoadCrossRootMainCoitGapPlain
 import LogicUnity.CrossRepo.RoadCrossRootMainCoitLowBoth
-import LogicUnity.CrossRepo.RoadCrossRootMainCoitLowNormal
 import LogicUnity.CrossRepo.RoadCrossRootMainCoitMnyPlainProof
 import LogicUnity.CrossRepo.RoadCrossRootMainCoitSamUnif
 import LogicUnity.CrossRepo.RoadCrossRootMainCoitStepIter
@@ -49,12 +48,14 @@ import LogicUnity.CrossRepo.RoadCrossRootMainMeasSumComp
 import LogicUnity.CrossRepo.RoadCrossRootMainMeasSumName
 import LogicUnity.CrossRepo.RoadCrossRootMainMeasSumOrder
 import LogicUnity.CrossRepo.RoadCrossRootMainPlainAleProof
+import LogicUnity.CrossRepo.RoadCrossRootMainPlainClaProof
 import LogicUnity.CrossRepo.RoadCrossRootMainPlainIterProof
 import LogicUnity.CrossRepo.RoadCrossRootMainPlainIterUnique
 import LogicUnity.CrossRepo.RoadCrossRootMainPlainJJump
 import LogicUnity.CrossRepo.RoadCrossRootMainPlainJLev
 import LogicUnity.CrossRepo.RoadCrossRootMainPlainJMeas
 import LogicUnity.CrossRepo.RoadCrossRootMainPlainJThm
+import LogicUnity.CrossRepo.RoadCrossRootMainPlainLalProof
 import LogicUnity.CrossRepo.RoadCrossRootMainPlainMeasBase
 import LogicUnity.CrossRepo.RoadCrossRootMainPlainMeasProof
 import LogicUnity.CrossRepo.RoadCrossRootMainPlainMoreProof
@@ -69,12 +70,10 @@ import LogicUnity.CrossRepo.RoadCrossRootMainPlainMoreProof
 #print axioms LogicUnity.CrossRepo.PlainMeas.normal_up
 #check @LogicUnity.CrossRepo.PlainMeas.one_measure_plus
 #print axioms LogicUnity.CrossRepo.PlainMeas.one_measure_plus
-#check @LogicUnity.CrossRepo.PlainMeas.condensation
-#print axioms LogicUnity.CrossRepo.PlainMeas.condensation
-#check @LogicUnity.CrossRepo.MainCoitPart.Low.condensation_normal
-#print axioms LogicUnity.CrossRepo.MainCoitPart.Low.condensation_normal
-#check @LogicUnity.CrossRepo.MainCoitPart.Low.same_iff
-#print axioms LogicUnity.CrossRepo.MainCoitPart.Low.same_iff
+#check @LogicUnity.CrossRepo.PlainMeas.limit_condensation_same
+#print axioms LogicUnity.CrossRepo.PlainMeas.limit_condensation_same
+#check @LogicUnity.CrossRepo.PlainMeas.limit_condensation_normal
+#print axioms LogicUnity.CrossRepo.PlainMeas.limit_condensation_normal
 #check @LogicUnity.CrossRepo.PlainMeas.iterates_exist_all
 #print axioms LogicUnity.CrossRepo.PlainMeas.iterates_exist_all
 #check @LogicUnity.CrossRepo.PlainMeas.iterates_unique_all
@@ -95,10 +94,12 @@ import LogicUnity.CrossRepo.RoadCrossRootMainPlainMoreProof
 #print axioms LogicUnity.CrossRepo.PlainMeas.compare_theta
 #check @LogicUnity.CrossRepo.PlainMeas.two_ordinals
 #print axioms LogicUnity.CrossRepo.PlainMeas.two_ordinals
-#check @LogicUnity.CrossRepo.MainCoitPart.Dir.Cld.Low.level_two_plus
-#print axioms LogicUnity.CrossRepo.MainCoitPart.Dir.Cld.Low.level_two_plus
+#check @LogicUnity.CrossRepo.PlainMeas.two_kappas
+#print axioms LogicUnity.CrossRepo.PlainMeas.two_kappas
 #check @LogicUnity.CrossRepo.MainCoitPart.Dir.Cld.Low.short_fails
 #print axioms LogicUnity.CrossRepo.MainCoitPart.Dir.Cld.Low.short_fails
+#check @LogicUnity.CrossRepo.PlainMeas.short_same_kappa
+#print axioms LogicUnity.CrossRepo.PlainMeas.short_same_kappa
 #check @LogicUnity.CrossRepo.PlainMeas.limit_iterates_exist
 #print axioms LogicUnity.CrossRepo.PlainMeas.limit_iterates_exist
 #check @LogicUnity.CrossRepo.PlainMeas.limit_ultrapower_level
@@ -287,6 +288,8 @@ import LogicUnity.CrossRepo.RoadCrossRootMainPlainMoreProof
 #print axioms LogicUnity.CrossRepo.MainBench.good_order
 #check @LogicUnity.CrossRepo.MainMeasBoth.gen_least
 #print axioms LogicUnity.CrossRepo.MainMeasBoth.gen_least
+#check @LogicUnity.CrossRepo.PlainMeas.short_to_measure
+#print axioms LogicUnity.CrossRepo.PlainMeas.short_to_measure
 #check @LogicUnity.CrossRepo.PlainMeas.levels_agree
 #print axioms LogicUnity.CrossRepo.PlainMeas.levels_agree
 #check @LogicUnity.CrossRepo.PlainMeas.one_measure_J
