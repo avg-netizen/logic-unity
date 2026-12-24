@@ -1,0 +1,12 @@
+'LogicUnity.CrossRepo.WeakBase.Uni.gf_nd_iff_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Uni.gf_cod_iff_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Uni.nd_gf_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Uni.nd_cf_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Wob.nd_good_tgf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Wob.quo_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Wob.V_quo' depends on axioms: [propext, Classical.choice, Quot.sound]
+Uni.gf_nd_iff_prv : Syn.Prv Syn.RCA (Syn.Fml.iff Uni.gfSent Uni.ndSent)
+Uni.gf_nd_model : ∀ (𝔐 : Model) [inst : RCA0 𝔐],
+  GoodPairs {t | Kcn.Tgf t} Emb ↔
+    ¬∃ F, ∃ (f : IsFun F), (∀ (n : 𝔐.N), Cod (f.val n)) ∧ ∀ (n : 𝔐.N), cLt (f.val (n + 1)) (f.val n)
+bigrun: exit 0, peak 4350 MB

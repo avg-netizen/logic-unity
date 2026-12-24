@@ -1,0 +1,8 @@
+args 1 300 6 5
+steps 1130, not decreasing 0, terms outside 0; longest 5, most boxes 4, highest stage 5
+args 2 2000 5 8
+steps 7394, not decreasing 0, terms outside 0; longest 8, most boxes 4, highest stage 4
+args 3 1000 8 12
+steps 4891, not decreasing 0, terms outside 0; longest 12, most boxes 8, highest stage 6
+args 4 200 10 12
+steps 1103, not decreasing 0, terms outside 0; longest 12, most boxes 7, highest stage 7
