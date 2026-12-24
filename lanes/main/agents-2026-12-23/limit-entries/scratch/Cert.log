@@ -1,0 +1,3 @@
+lean-slot: waiting for a free slot (0s so far, 26 GB available); this run starts by itself, do not start it again
+refuted: true; blocks 8 (all 8), words 489 (all 492); longest block 26, longest word tape 26
+0 words are no slices; block of each: [0, 7, 6, 5, 4, 3, 2, 1]

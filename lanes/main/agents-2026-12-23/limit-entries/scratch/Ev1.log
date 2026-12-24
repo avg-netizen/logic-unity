@@ -1,0 +1,7 @@
+true
+true
+true
+true
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/limit-entries/scratch/Ev1.lean:10:42: error(lean.unknownIdentifier): Unknown identifier `LogicUnity.TrackA.Raw.rawStep`
+(false, false, true, true)
+true
