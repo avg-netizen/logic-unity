@@ -11,7 +11,7 @@
 2. KT(Σ) is a hypothesis. Nothing is said about its strength, and no implication is reversed.
 3. Nothing is said about independence, consistency strength, or novelty.
 4. The theorem is about the definitions in sections 2 to 5. It does not show that they are the intended ones (section 15, point 1).
-5. It is not shown that print(p) is a canonical code for every source p, and this is not used. (Tested on 114 sources, without exception [computation].)
+5. It is not shown here that print(p) is a canonical code for every legal source p, and this is not used. A proof, also over RCA₀ and without ranks: `../unique-reading/PROOF.md` [hand; also in Lean, in every model of RCA₀: `cod_print`].
 
 **Plan.** Sections 2 to 5: definitions. Section 6: all functions are total. Sections 7 to 10: notations, the comparator, sums, values of trees. Section 11: part (b); it needs nothing after section 10. Sections 12 and 13: part (a). Section 14: two facts that are not part of the theorem. Sections 15 to 18: points of care, Lean names, differences from the older text, instructions for a reader.
 
