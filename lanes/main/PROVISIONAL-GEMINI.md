@@ -28,9 +28,9 @@ Result of a check: *holds as stated*, *holds, but says less* (with the right wor
 | 13 | `GeminiCrossRootEpsBlocks` | every epsilon number between C and H is the rank of a block (`blocksAbove`); no computable version. **Checked 24 December, N:eps-block-next: holds as stated, literally `BlocksAbove`, no over-claim; texts entered** |
 | 14 | `GeminiCrossRootRestDecide3` | a `DecidablePred` without hypotheses, with compiled code, so a decision in principle; statement read by N:rest-computable. `RestDecided` asks for `Computable`: not proved; a draft that does not build is kept. It gives nothing for the names targets |
 | 15 | claim of 24 December, 03:10 | second part done; `ThirdJoint` only reduced to one case |
-| 16 | claim of 23 December, 14:48 | done |
+| 16 | claim of 23 December, 14:48 | done. Not read, nothing depends on it (N:check-row-order) |
 | 17 | `GeminiCrossRootCompareGap` (`…2` proves the same) | `CompareA` and `CompareC` refuted, for the two given programs only. Checked, holds (N:check-compare-gap); the larger comparison `cmpExt` is not checked |
-| 18 | claim of 23 December, 15:06 | done |
+| 18 | claim of 23 December, 15:06 | checked, a negative result, holds; 'resolves' and 'universal' are too much (N:check-row-order) |
 | 20 | filed 23 December | partial: the smallest open pair is (0, 7) |
 | 21, half | `GeminiMeasBothOmega` | occurrence along ω is undecidable and no program gives the complete list of minimal copies; the last steps are by hand and cite the MRDP theorem. Checked, holds in this form (N:check-meas-omega) |
 
