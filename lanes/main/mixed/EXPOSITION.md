@@ -148,7 +148,7 @@ Section 3 speaks about ranks. A calculus in Carlson's sense must also speak abou
 That the canonical tapes are well-ordered follows from their ranks, which are ordinals from C on. The finite proof avoids ranks. This section says what it gives for Mixed; the theory RCA₀, all sentences, their readers and the controls are in `lanes/main/weak-base/EXPOSITION.md`, sections 1, 2, 5 and 6.
 
 **What is not proved.**
-- *The hypothesis KT(Σ) is not shown to be needed.* No implication is reversed, and its strength is not known here.
+- *The hypothesis KT(Σ) is not shown to be needed.* For the well-order of the canonical tapes no implication is reversed, and the strength of KT(Σ) is not known here. For another statement, that in every sequence of recognized tapes an earlier one is covered by a later one, the exact case of Kruskal's theorem is known; it is one for a smaller class of terms [`cov_nt_prv` in `RoadWeakBaseKtcSen.lean`].
 - *No derivation in RCA₀ is written down.* Lean proves that one exists.
 - *The theorem does not test its own definitions.* Its proof that nothing descends uses of the parser only that it is a function of the model; with a wrong parser this part would still be true, but about other objects. That it speaks about the right tapes rests on reading the definitions, and on proofs that for the ordinary numbers they are those of the library [`nat_main`].
 - *No outside reader has gone through it,* neither through the Lean definitions nor through the paper proof. By a decision of the project the paper proof may be used, with its grade, but counts as complete only after an independent reader has checked every arrow.
