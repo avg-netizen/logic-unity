@@ -1,0 +1,3 @@
+info: LogicUnity/CrossRepo/RoadMixedLeastSix.lean:199:0: 'LogicUnity.CrossRepo.RoadMixedLeastSix.floor_not_admitted' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (6159 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 547796 kB
