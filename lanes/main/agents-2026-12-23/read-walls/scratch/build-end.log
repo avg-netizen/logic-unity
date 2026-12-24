@@ -1,0 +1,40 @@
+ Quot.sound]
+ℹ [3959/3960] Built LogicUnity.CrossRepo.RoadClosureETwoPins (2.4s)
+info: LogicUnity/CrossRepo/RoadClosureETwoPins.lean:301:0: 'LogicUnity.CrossRepo.RoadClosureETwoPins.Wall.param' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadClosureETwoPins.lean:302:0: 'LogicUnity.CrossRepo.RoadClosureETwoPins.wall_eps0_mul_omega_add_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LogicUnity/CrossRepo/RoadClosureETwoPins.lean:303:0: 'LogicUnity.CrossRepo.RoadClosureETwoPins.one_iff_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadClosureETwoPins.lean:304:0: 'LogicUnity.CrossRepo.RoadClosureETwoPins.stageOne_eq_coreLimit_iff_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LogicUnity/CrossRepo/RoadClosureETwoPins.lean:305:0: 'LogicUnity.CrossRepo.RoadClosureETwoPins.wall_of_pinnedDownIn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LogicUnity/CrossRepo/RoadClosureETwoPins.lean:306:0: 'LogicUnity.CrossRepo.RoadClosureETwoPins.stageOne_eq_coreLimit_of_cofinal_walls' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LogicUnity/CrossRepo/RoadClosureETwoPins.lean:307:0: 'LogicUnity.CrossRepo.RoadClosureETwoPins.stageOne_eq_coreLimit_of_cofinal_pinned' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LogicUnity/CrossRepo/RoadClosureETwoPins.lean:308:0: 'LogicUnity.CrossRepo.RoadClosureETwoPins.wall_of_guards' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadClosureETwoPins.lean:309:0: 'LogicUnity.CrossRepo.RoadClosureETwoPins.Wall.split' depends on axioms: [propext, Quot.sound]
+info: LogicUnity/CrossRepo/RoadClosureETwoPins.lean:310:0: 'LogicUnity.CrossRepo.RoadClosureETwoPins.Wall.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadClosureETwoPins.lean:311:0: 'LogicUnity.CrossRepo.RoadClosureETwoPins.two_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadClosureETwoPins.lean:312:0: 'LogicUnity.CrossRepo.RoadClosureETwoPins.two_head' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadClosureETwoPins.lean:313:0: 'LogicUnity.CrossRepo.RoadClosureETwoPins.two_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3960/3960] Built LogicUnity.CrossRepo.RoadClosureEWalls (3.2s)
+info: LogicUnity/CrossRepo/RoadClosureEWalls.lean:627:0: 'LogicUnity.CrossRepo.RoadClosureEWalls.wall_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadClosureEWalls.lean:628:0: 'LogicUnity.CrossRepo.RoadClosureEWalls.wall_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadClosureEWalls.lean:629:0: 'LogicUnity.CrossRepo.RoadClosureEWalls.wall_iff_hard' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadClosureEWalls.lean:630:0: 'LogicUnity.CrossRepo.RoadClosureEWalls.wall_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadClosureEWalls.lean:631:0: 'LogicUnity.CrossRepo.RoadClosureEWalls.wall_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadClosureEWalls.lean:632:0: 'LogicUnity.CrossRepo.RoadClosureEWalls.wall_iff_pinned' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadClosureEWalls.lean:633:0: 'LogicUnity.CrossRepo.RoadClosureEWalls.pinnedDownIn_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadClosureEWalls.lean:634:0: 'LogicUnity.CrossRepo.RoadClosureEWalls.guard_of_pin' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadClosureEWalls.lean:635:0: 'LogicUnity.CrossRepo.RoadClosureEWalls.wall_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadClosureEWalls.lean:636:0: 'LogicUnity.CrossRepo.RoadClosureEWalls.wall_or_moved' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadClosureEWalls.lean:637:0: 'LogicUnity.CrossRepo.RoadClosureEWalls.gap_stuck' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadClosureEWalls.lean:638:0: 'LogicUnity.CrossRepo.RoadClosureEWalls.Parts.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3960 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 350632 kB

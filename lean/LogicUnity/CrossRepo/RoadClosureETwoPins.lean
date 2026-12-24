@@ -236,7 +236,7 @@ theorem stageOne_eq_coreLimit_iff_two (hreg : OmegaRegular Ω) :
   · rw [← e]; exact stageOne_E1_coreLimit_bot hreg
   · exact (one_iff_two e pS SC).mpr fun q qp => H q p qp pS
 
-/-- `(P)` at an immediate successor of `p` makes `p` a wall. -/
+/-- `PinnedDownIn e` at the immediate successor `e` of `p` makes `p` a wall. -/
 theorem wall_of_pinnedDownIn (cov : p ⋖ e) (H : JointPinsCutPrefixLowering.PinnedDownIn e) :
     Wall p := by
   classical
@@ -276,7 +276,8 @@ theorem stageOne_eq_coreLimit_of_cofinal_walls (hreg : OmegaRegular Ω)
     let ⟨_, ep, pS, W⟩ := H e eS
     W.param hreg pS ep
 
-/-- `(P)` alone, at successors cofinal below `S`, gives `S = C`; `(L)` is not needed. -/
+/-- `PinnedDownIn q` for successors `q` cofinal below `S` gives `S = C`; `(L)` is not needed.
+This is more than `(P)` of A-R1604. -/
 theorem stageOne_eq_coreLimit_of_cofinal_pinned (hreg : OmegaRegular Ω)
     (H : ∀ e < (iterCore hreg 1).1, ∃ p q, e ≤ p ∧ p < (iterCore hreg 1).1 ∧ p ⋖ q ∧
       JointPinsCutPrefixLowering.PinnedDownIn q) :

@@ -60,4 +60,4 @@ Read in full: `RoadClosureEWalls` (929a869) and its note. Not mine: agent E wrot
 
 `scratch/Own.lean`: exit 0, no `sorry`, usual three axioms; it only recombines theorems read or older ones. Not read, there I rely on Lean: `pinnedDownIn_succ_of_hardWallE_lt_eps0`, `reach_eps0_to_eps0_mul_omega_add_two`, `lowerCut_add_of_succ`, `exists_diagram`, `fixedParam_stageOne_bot`. The proof of `guard_of_pin` I read more quickly than the rest.
 
-Comments in `RoadClosureETwoPins.lean`: not yet entered at the first commit of this note.
+The two comments in `RoadClosureETwoPins.lean` are entered with the words of `closure-e-walls/NOTE.md`, section 6; no code changed. Official build of it and of `RoadClosureEWalls`: completed, `scratch/build.log`; `leanchecker` on both, exit 0, `scratch/kernel.log`.
