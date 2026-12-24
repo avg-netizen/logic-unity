@@ -486,10 +486,11 @@ For the joint class no least number of rows is proved.
 
 *A lower bound.* Call a tape *flat* if it begins with `S (0,1,2,3,4,5)/3 (3,4,5,6)` and every further row, as row number j, has the form (3,4,j,j+1) or (0,1,2,s,j,j+1)/3 with s ≥ 5 [`FlatTape`]. For every rank ε_f, f < ε₀, of the recursive class one of its shortest tapes is flat; let L be its number of rows [`class_flat`].
 
-- Let P be a valid tape of this rank, stable without its last row, from which calls under the rules 2, 3 and 5 lead to a flat tape of the recursive class. If L ≥ 14, then P has at least (L+16)/3 rows [`calls_third`].
+- Let P be a valid tape of this rank from which calls under the rules 2, 3 and 5 lead to a flat tape of the recursive class. If L ≥ 14, then P has at least (L+16)/3 rows [`calls_third`, for P stable without its last row; without this condition `third_calls_unstab`, by Gemini, second reader N:check-lower-bounds].
 - If one call is enough and the rank is ε_(2m−1), m > 0, then P has at least 2m+5 rows, and a tape of the joint class has exactly so many; the class needs 4m+4 [`one_exact`].
+- A tape of the joint class of this rank that is made without the last clause of the definition, the one for calls, has at least L rows, if L ≥ 14 [`third_noBack_one`, by Gemini, second reader N:check-lower-bounds].
 
-Nothing is proved about tapes that lead to no flat tape. So this is no lower bound for all valid tapes, nor for the joint class.
+For the other tapes that lead only to tapes that are not flat nothing is proved. So this is no lower bound for all valid tapes, nor for the joint class; for the joint class exactly this case is left [`thirdJoint_of_back`, by Gemini, second reader N:check-lower-bounds].
 
 ### B.9 Trees, words and rows
 
