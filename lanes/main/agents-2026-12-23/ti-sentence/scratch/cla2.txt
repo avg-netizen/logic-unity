@@ -1,0 +1,79 @@
+theorem sat_chi : Sat (chi : 𝔐.N → 𝔐.N → 𝔐.N) := sat_iff.mpr ax_chi
+/-- **χ is the only function of the model that satisfies the clauses.** -/
+theorem sat_unique {E : 𝔐.N → 𝔐.N → 𝔐.N} (hE : Fn fun v : Fin 2 → 𝔐.N => E (v 0) (v 1)) (h : Sat E) (x y : 𝔐.N) : E x y = chi x y := ax_unique hE (sat_iff.mp h) x y
+
+/-! ### Codes -/
+
+/-- The code of a term; the variable v i is the free number variable i. -/
+def tc : Tt → 𝔐.N
+  | .v i => fv (L i) | .z => cst 0 | .s x => Sc (tc x) | .ad x y => Ad (tc x) (tc y) | .mu x y => Mu (tc x) (tc y) | .xc x y => Ch (tc x) (tc y)
+/-- The code of an equation or inequation, of a clause, of a list of clauses. -/
+def lc (l : Tt.Li) : 𝔐.N := if l.1 then Eq' (tc l.2.1) (tc l.2.2) else Ne' (tc l.2.1) (tc l.2.2)
+def cc (c : List Tt.Li) : 𝔐.N := c.foldr (fun l x => cons (lc l) x) 0
+def kc (k : List (List Tt.Li)) : 𝔐.N := k.foldr (fun c x => cons (cc c) x) 0
+theorem tm_tc (t : Tt) : Tm 0 (tc t : 𝔐.N) := by induction t <;> simp_all [tc]
+theorem ev_tc (ρ : 𝔐.N) (t : Tt) : ev ρ (tc t) = cst (t.val chi fun i => get ρ (fv (L i))) := by
+  induction t with
+  | v i => exact ev_fv ρ _
+  | z => exact ev_cst ρ 0
+  | s x h => exact ev_Sc h
+  | ad x y h k => exact ev_Ad h k
+  | mu x y h k => exact ev_Mu h k
+  | xc x y h k => exact ev_Ch h k
+theorem mem_cc {c : List Tt.Li} {X : 𝔐.N} : Mem X (cc c) ↔ ∃ l ∈ c, X = lc l := by
+  induction c with
+  | nil => simp [cc]
+  | cons l c h => rw [show cc (l :: c) = cons (lc l) (cc c : 𝔐.N) from rfl, mem_cons, h]; simp
+theorem mem_kc {k : List (List Tt.Li)} {G : 𝔐.N} : Mem G (kc k) ↔ ∃ c ∈ k, G = cc c := by
+  induction k with
+  | nil => simp [kc]
+  | cons l c h => rw [show kc (l :: c) = cons (cc l) (kc c : 𝔐.N) from rfl, mem_cons, h]; simp
+theorem tru_lc (ρ : 𝔐.N) (l : Tt.Li) : Tru (ev ρ (lc l)) ↔ Lh chi (fun i => get ρ (fv (L i))) l := by
+  obtain ⟨b, s, t⟩ := l; cases b
+  · simp [lc, Lh, ev_tc]
+  · simp [lc, Lh, ev_tc]
+/-- **The clauses are valid sequents.** -/
+theorem val_cla : Val (kc cla : 𝔐.N) := fun G m ρ => by
+  obtain ⟨c, hc, rfl⟩ := mem_kc.mp m
+  obtain ⟨l, hl, h⟩ := sat_chi c hc fun i => get ρ (fv (L i))
+  exact ⟨lc l, mem_cc.mpr ⟨l, hl, rfl⟩, (tru_lc ρ l).mpr h⟩
+
+/-- The sequent "the constant n + 1 is S of the constant n". -/
+def nsq (n : 𝔐.N) : 𝔐.N := cons (Eq' (cst (n + 1)) (Sc (cst n))) 0
+theorem fn_nsq : Fn fun v : Fin 1 → 𝔐.N => nsq (v 0) := by unfold nsq cst; gdd
+open Classical in
+theorem vk_ex : ∃ F : 𝔐.N → 𝔐.N, Fn (fun v : Fin 1 → 𝔐.N => F (v 0)) ∧ ∀ x, F x = if x = 0 then kc cla else cons (nsq (pd x)) (F (pd x)) := by
+  obtain ⟨F, hF, e⟩ := rec_one (𝔐 := 𝔐) (H := fun x s => if x = 0 then kc cla else cons (nsq (pd x)) (ent s (pd x))) (by ddd [fn_nsq.app1])
+  refine ⟨F, hF, fun x => ?_⟩
+  obtain ⟨s, h, val⟩ := e x
+  rw [h]
+  by_cases x0 : x = 0
+  · simp [x0]
+  · rw [if_neg x0, if_neg x0, val _ (pd_lt x0)]
+/-- **The list V**: the clauses, and that the constant n + 1 is S of the constant n, for all n < K. -/
+noncomputable def VK (K : 𝔐.N) : 𝔐.N := vk_ex.choose K
+theorem fn_VK : Fn fun v : Fin 1 → 𝔐.N => VK (v 0) := vk_ex.choose_spec.1
+open Classical in
+theorem VK_def (x : 𝔐.N) : VK x = if x = 0 then kc cla else cons (nsq (pd x)) (VK (pd x)) := vk_ex.choose_spec.2 x
+theorem VK_zero : VK (0 : 𝔐.N) = kc cla := by rw [VK_def, if_pos rfl]
+theorem VK_succ (K : 𝔐.N) : VK (K + 1) = cons (nsq K) (VK K) := by rw [VK_def, if_neg (succ_ne_zero _), pd_succ]
+/-- **What is in V.** -/
+theorem mem_VK {G K : 𝔐.N} : Mem G (VK K) ↔ Mem G (kc cla) ∨ ∃ n, n < K ∧ G = nsq n := by
+  revert G
+  refine RCA0.pi_induction (P := fun K => ∀ G, Mem G (VK K) ↔ Mem G (kc cla) ∨ ∃ n, n < K ∧ G = nsq n) ?_ (fun G => ?_) (fun K h G => ?_) K
+  · exact Pi1.mk (R := fun v G => Mem G (VK (v 0)) ↔ Mem G (kc cla) ∨ ∃ n, n < v 0 ∧ G = nsq n) (by gdd [sig_mem.ap2, fn_VK.app1, fn_nsq.app1])
+  · rw [VK_zero]; simp [not_lt_zero]
+  · rw [VK_succ, mem_cons, h G]
+    constructor
+    · rintro (rfl | h | ⟨n, l, rfl⟩)
+      exacts [.inr ⟨K, lt_succ_self K, rfl⟩, .inl h, .inr ⟨n, l.trans (lt_succ_self K), rfl⟩]
+    · rintro (h | ⟨n, l, rfl⟩)
+      · exact .inr (.inl h)
+      · rcases (lt_succ _ _).mp l with l | rfl
+        exacts [.inr (.inr ⟨n, l, rfl⟩), .inl rfl]
+/-- **V is a list of valid sequents.** -/
+theorem val_VK (K : 𝔐.N) : Val (VK K) := fun G m ρ => by
+  rcases mem_VK.mp m with m | ⟨n, -, rfl⟩
+  · exact val_cla G m ρ
+  · exact ⟨_, mem_cons.mpr (.inl rfl), by rw [ev_Eq, ev_cst, ev_Sc (ev_cst ρ n), tru_Eq]⟩
+end LogicUnity.CrossRepo.WeakBase.Ram
