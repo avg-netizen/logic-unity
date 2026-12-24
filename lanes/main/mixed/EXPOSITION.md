@@ -129,7 +129,7 @@ RCA₀ is the usual weak base theory of reverse mathematics: computable sets, an
 
 **What the theorem on models does not give.**
 - *It does not test its own definitions.* The proof of `no_descent_codes` uses about canonical form, parser and printing only that they are functions of the model. With a wrong parser the theorem would still be true, but about other objects. That it speaks about the right tapes rests on reading the definitions, and on proofs that for the ordinary numbers they are those of the library [`cod_std`, `clt_std`, `cov_std`].
-- *No derivation in RCA₀ is written down.* That one exists is proved in Lean: the theorem is one sentence of the language of RCA₀, true in every model, so derivable by the completeness theorem [`kt_cod_prv`; `lin_prv` for the linear order; not audited].
+- *No derivation in RCA₀ is written down.* That one exists is proved in Lean: the theorem is one sentence of the language of RCA₀, true in every model, so derivable by the completeness theorem [`rca_main`, which joins `kt_cod_prv` and `lin_prv`].
 - *It does not say that printing gives a canonical tape* in every model. For the ordinary numbers this holds [`cod_prt_std`]; its proof uses ranks. What is missing is a proof without ranks that sources with the same rows have the same value; the paper proof neither claims nor needs it.
 - *KT(Σ) is a hypothesis*, and nothing is reversed (below).
 
