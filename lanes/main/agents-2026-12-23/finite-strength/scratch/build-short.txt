@@ -1,0 +1,10 @@
+ℹ [7171/7173] Built LogicUnity.CrossRepo.RoadWeakBaseSoundPath (6.2s)
+info: LogicUnity/CrossRepo/RoadWeakBaseSoundPath.lean:307:0: 'LogicUnity.CrossRepo.WeakBase.Sound.no_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7172/7173] Built LogicUnity.CrossRepo.RoadWeakBaseSoundVal (4.0s)
+info: LogicUnity/CrossRepo/RoadWeakBaseSoundVal.lean:273:0: 'LogicUnity.CrossRepo.WeakBase.Sound.dv_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7173/7173] Built LogicUnity.CrossRepo.RoadWeakBaseSoundSen (2.9s)
+info: LogicUnity/CrossRepo/RoadWeakBaseSoundSen.lean:82:0: 'LogicUnity.CrossRepo.WeakBase.Sound.ftc_sound_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadWeakBaseSoundSen.lean:83:0: 'LogicUnity.CrossRepo.WeakBase.Sound.fnd_sound_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadWeakBaseSoundSen.lean:84:0: 'LogicUnity.CrossRepo.WeakBase.Sound.sound_pa' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (7173 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 454832 kB
