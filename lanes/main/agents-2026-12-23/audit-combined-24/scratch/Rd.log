@@ -1,0 +1,39 @@
+123 constants of the project: [LogicUnity.CrossRepo.WeakBase.Rcm.RCv, LogicUnity.CrossRepo.WeakBase.ent, LogicUnity.CrossRepo.WeakBase.Model.one, LogicUnity.CrossRepo.WeakBase.Model, LogicUnity.CrossRepo.WeakBase.Model.mk, LogicUnity.CrossRepo.WeakBase.Model.N, LogicUnity.CrossRepo.WeakBase.Model.add, LogicUnity.CrossRepo.WeakBase.Model.mul, LogicUnity.CrossRepo.WeakBase.snd, LogicUnity.CrossRepo.WeakBase.Model.zero, LogicUnity.CrossRepo.WeakBase.RCA0.pair, LogicUnity.CrossRepo.WeakBase.fst, LogicUnity.CrossRepo.WeakBase.rem, LogicUnity.CrossRepo.WeakBase.rem._proof_1, LogicUnity.CrossRepo.WeakBase.div_ex, LogicUnity.CrossRepo.WeakBase.Model.lt, LogicUnity.CrossRepo.WeakBase.RCA0, LogicUnity.CrossRepo.WeakBase.RCA0.mk, LogicUnity.CrossRepo.WeakBase.Model.sets, LogicUnity.CrossRepo.WeakBase.Pi1, LogicUnity.CrossRepo.WeakBase.Sig0, LogicUnity.CrossRepo.WeakBase.Sig0.ball, LogicUnity.CrossRepo.WeakBase.TermFn, LogicUnity.CrossRepo.WeakBase.TermFn.mul, LogicUnity.CrossRepo.WeakBase.TermFn.add, LogicUnity.CrossRepo.WeakBase.TermFn.const, LogicUnity.CrossRepo.WeakBase.TermFn.var, LogicUnity.CrossRepo.WeakBase.Sig0.and, LogicUnity.CrossRepo.WeakBase.Sig0.not, LogicUnity.CrossRepo.WeakBase.Sig0.mem, LogicUnity.CrossRepo.WeakBase.Sig0.lt, LogicUnity.CrossRepo.WeakBase.Sig0.eq, LogicUnity.CrossRepo.WeakBase.Sig1, LogicUnity.CrossRepo.WeakBase.Rcm.bod, LogicUnity.CrossRepo.WeakBase.tl, LogicUnity.CrossRepo.WeakBase.pd, LogicUnity.CrossRepo.WeakBase.Rcm.CM, LogicUnity.CrossRepo.WeakBase.Rcm.CM.mk, LogicUnity.CrossRepo.WeakBase.Rcm.Lvc, LogicUnity.CrossRepo.WeakBase.RCA0.instOrder, LogicUnity.CrossRepo.WeakBase.RCA0.instOrder._proof_8, LogicUnity.CrossRepo.WeakBase.RCA0.instOrder._proof_4, LogicUnity.CrossRepo.WeakBase.RCA0.instOrder._proof_3, LogicUnity.CrossRepo.WeakBase.RCA0.instOrder._proof_2, LogicUnity.CrossRepo.WeakBase.RCA0.instOrder._proof_1, LogicUnity.CrossRepo.WeakBase.RCA0.instOrder._proof_7, LogicUnity.CrossRepo.WeakBase.RCA0.instOrder._proof_6, LogicUnity.CrossRepo.WeakBase.RCA0.instOrder._proof_5, LogicUnity.CrossRepo.WeakBase.Rcm.Lv, LogicUnity.CrossRepo.WeakBase.Rcm.cLv, LogicUnity.CrossRepo.WeakBase.Rcm.Nm, LogicUnity.CrossRepo.WeakBase.Rcm.pl, LogicUnity.CrossRepo.WeakBase.mns, LogicUnity.CrossRepo.WeakBase.mns._proof_1, LogicUnity.CrossRepo.WeakBase.nth, LogicUnity.CrossRepo.WeakBase.nth_ex, LogicUnity.CrossRepo.WeakBase.hd, LogicUnity.CrossRepo.WeakBase.Fn, LogicUnity.CrossRepo.WeakBase.Fn.mk, LogicUnity.CrossRepo.WeakBase.app._proof_1, LogicUnity.CrossRepo.WeakBase.nu, LogicUnity.CrossRepo.WeakBase.nu._f, LogicUnity.CrossRepo.WeakBase.nu.match_1, LogicUnity.CrossRepo.WeakBase.Rcm.nmd, LogicUnity.CrossRepo.WeakBase.Rcm.e2, LogicUnity.CrossRepo.WeakBase.Rcm.e3, LogicUnity.CrossRepo.WeakBase.Urd.ff, LogicUnity.CrossRepo.WeakBase.Urd.fe, LogicUnity.CrossRepo.WeakBase.Rcm.Sh, LogicUnity.CrossRepo.WeakBase.Rcm.shp, LogicUnity.CrossRepo.WeakBase.leng, LogicUnity.CrossRepo.WeakBase.leng_ex, LogicUnity.CrossRepo.WeakBase.leng._proof_1, LogicUnity.CrossRepo.WeakBase.Rcm.Lst, LogicUnity.CrossRepo.WeakBase.slo, LogicUnity.CrossRepo.WeakBase.Rcm.Ptr, LogicUnity.CrossRepo.WeakBase.Rcm.Pt, LogicUnity.CrossRepo.WeakBase.Rcm.L2, LogicUnity.CrossRepo.WeakBase.Rcm.cL2, LogicUnity.CrossRepo.WeakBase.Rcm.Fst, LogicUnity.CrossRepo.WeakBase.Rcm.L1, LogicUnity.CrossRepo.WeakBase.Rcm.cL1, LogicUnity.CrossRepo.WeakBase.Rcm.K2, LogicUnity.CrossRepo.WeakBase.Rcm.cK2, LogicUnity.CrossRepo.WeakBase.Rcm.Fe, LogicUnity.CrossRepo.WeakBase.Rcm.K1, LogicUnity.CrossRepo.WeakBase.Rcm.cK1, LogicUnity.CrossRepo.WeakBase.Rcm.Pc, LogicUnity.CrossRepo.WeakBase.Rcm.Kd, LogicUnity.CrossRepo.WeakBase.Rcm.It, LogicUnity.CrossRepo.WeakBase.Rcm.Nx, LogicUnity.CrossRepo.WeakBase.Rcm.cNx, LogicUnity.CrossRepo.WeakBase.Rcm.P2, LogicUnity.CrossRepo.WeakBase.Rcm.cP2, LogicUnity.CrossRepo.WeakBase.Rcm.P1, LogicUnity.CrossRepo.WeakBase.Rcm.cP1, LogicUnity.CrossRepo.WeakBase.Rcm.Pt.match_1, LogicUnity.CrossRepo.WeakBase.Rcm.Slot.casesOn, LogicUnity.CrossRepo.WeakBase.Rcm.Slot.rec, LogicUnity.CrossRepo.WeakBase.Rcm.Slot.l2, LogicUnity.CrossRepo.WeakBase.Rcm.Slot, LogicUnity.CrossRepo.WeakBase.Rcm.Slot.l1, LogicUnity.CrossRepo.WeakBase.Rcm.Slot.k2, LogicUnity.CrossRepo.WeakBase.Rcm.Slot.k1, LogicUnity.CrossRepo.WeakBase.Rcm.Slot.nx, LogicUnity.CrossRepo.WeakBase.Rcm.Slot.p2, LogicUnity.CrossRepo.WeakBase.Rcm.Slot.p1, LogicUnity.CrossRepo.WeakBase.Rcm.Own, LogicUnity.CrossRepo.WeakBase.Rcm.Ln, LogicUnity.CrossRepo.WeakBase.Rcm.Own.match_1, LogicUnity.CrossRepo.WeakBase.Rcm.SK, LogicUnity.CrossRepo.WeakBase.Rcm.Dn, LogicUnity.CrossRepo.WeakBase.Rcm.Blw, LogicUnity.CrossRepo.WeakBase.Rcm.itp, LogicUnity.CrossRepo.WeakBase.Rcm.itp_ex, LogicUnity.CrossRepo.WeakBase.Rcm.par, LogicUnity.CrossRepo.WeakBase.Rcm.fsn, LogicUnity.CrossRepo.WeakBase.fir, LogicUnity.CrossRepo.WeakBase.IsFir, LogicUnity.CrossRepo.WeakBase.theOne, LogicUnity.CrossRepo.WeakBase.Rcm.itp._proof_1, LogicUnity.CrossRepo.WeakBase.Rcm.Rot, LogicUnity.CrossRepo.WeakBase.Rcm.cR]
+LogicUnity.CrossRepo.WeakBase.prs: not used
+LogicUnity.CrossRepo.WeakBase.srcT: not used
+LogicUnity.CrossRepo.WeakBase.can: not used
+LogicUnity.CrossRepo.WeakBase.cp: not used
+LogicUnity.CrossRepo.WeakBase.cE: not used
+LogicUnity.CrossRepo.WeakBase.prt: not used
+LogicUnity.CrossRepo.WeakBase.RR: not used
+LogicUnity.CrossRepo.WeakBase.Rcm.th: not used
+LogicUnity.CrossRepo.WeakBase.Rcm.Rd: not used
+LogicUnity.CrossRepo.WeakBase.Emb: not used
+LogicUnity.CrossRepo.WeakBase.Cod: not used
+LogicUnity.CrossRepo.WeakBase.HP: not used
+LogicUnity.CrossRepo.WeakBase.cLt: not used
+LogicUnity.CrossRepo.WeakBase.Cov: not used
+def LogicUnity.CrossRepo.WeakBase.Rcm.RCv.{u} : {𝔐 : Model} → [RCA0 𝔐] → 𝔐.N → 𝔐.N → Prop :=
+fun {𝔐} [RCA0 𝔐] U V => ∃ f, CM (bod U) (bod V) (ent f)
+structure LogicUnity.CrossRepo.WeakBase.Rcm.CM.{u} {𝔐 : Model} [RCA0 𝔐] (T T' : 𝔐.N) (f : 𝔐.N → 𝔐.N) : Prop
+number of parameters: 5
+fields:
+  LogicUnity.CrossRepo.WeakBase.Rcm.CM.rt : ∀ (r : 𝔐.N),
+      Rot T r → ∃ r', Rot T' r' ∧ Blw T' r' (f r) ∧ ∀ (l m : 𝔐.N), Lv T r l → Lv T' (f r) m → l ≤ m
+  LogicUnity.CrossRepo.WeakBase.Rcm.CM.kd : ∀ (i : 𝔐.N), Dn T i → SK T i T' (f i)
+  LogicUnity.CrossRepo.WeakBase.Rcm.CM.st : ∀ (s : Slot) (i p : 𝔐.N),
+      Dn T i → Rcm.Ptr s T i p → ∃ q, Rcm.Ptr s T' (f i) q ∧ Blw T' q (f p) ∧ Lvc T i p T' (f i) (f p)
+constructor:
+  LogicUnity.CrossRepo.WeakBase.Rcm.CM.mk.{u} {𝔐 : Model} [RCA0 𝔐] {T T' : 𝔐.N} {f : 𝔐.N → 𝔐.N}
+    (rt : ∀ (r : 𝔐.N), Rot T r → ∃ r', Rot T' r' ∧ Blw T' r' (f r) ∧ ∀ (l m : 𝔐.N), Lv T r l → Lv T' (f r) m → l ≤ m)
+    (kd : ∀ (i : 𝔐.N), Dn T i → SK T i T' (f i))
+    (st :
+      ∀ (s : Slot) (i p : 𝔐.N),
+        Dn T i → Rcm.Ptr s T i p → ∃ q, Rcm.Ptr s T' (f i) q ∧ Blw T' q (f p) ∧ Lvc T i p T' (f i) (f p)) :
+    CM T T' f
+'LogicUnity.CrossRepo.WeakBase.Rcm.rcv_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Rcm.rcv_clash' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Rcm.rcv_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Rcm.no_descent_of_rcv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Rcm.break_rcv' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rd EXIT 0

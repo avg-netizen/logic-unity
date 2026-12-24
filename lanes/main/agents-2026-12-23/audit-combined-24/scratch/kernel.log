@@ -1,0 +1,12 @@
+RoadWeakBaseRcmBlk: exit 0, peak 3851 MB, 6 s, 07:22
+RoadWeakBaseRcmGood: exit 0, peak 3785 MB, 6 s, 07:22
+RoadWeakBaseRcmKid: exit 0, peak 3669 MB, 6 s, 07:23
+RoadWeakBaseRcmLink: exit 0, peak 3123 MB, 6 s, 07:23
+RoadWeakBaseRcmMain: exit 0, peak 3833 MB, 6 s, 07:23
+RoadWeakBaseRcmMap: exit 0, peak 3831 MB, 6 s, 07:23
+RoadWeakBaseRcmRead: exit 0, peak 3766 MB, 6 s, 07:23
+RoadWeakBaseRcmRel: exit 0, peak 3956 MB, 6 s, 07:23
+RoadWeakBaseRcmRow: exit 0, peak 3447 MB, 6 s, 07:23
+RoadWeakBaseRcmTree: exit 0, peak 3554 MB, 6 s, 07:23
+RoadWeakBaseRcmWord: exit 0, peak 3915 MB, 6 s, 07:23
+END 07:23: 11 modules exit 0, 0 other
