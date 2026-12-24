@@ -10,7 +10,7 @@ import LogicUnity.CrossRepo.GeminiRankWidthFiveCompression
 
 * `seat_one`, `seat_one'`: two of them have rank 1.
 * `kept_ranked`, `node_ranked`, `ribbon_ranked`, `ribbon_ranked'`, `paint_ranked`: five of them have a rank; no value is given.
-* `same_…`, `next_…`, `twin_rank`: some of the others have equal ranks, or ranks that differ by 1.
+* `same_…`, `next_…`, `twin_rank`: some tapes have equal ranks, or ranks that differ by 1 (the tape of `twin_rank` is not one of the 85).
 * `above_two`, `above_all`: if S(2,3,4,5)(0,1,4,5,6) has a rank, it is at least that of `Stages.startTape 2`; if S(2,3,4,5)(2,3,4,5,6) has one, it is at least that of every
   `Stages.startTape k`.
 
@@ -165,7 +165,7 @@ theorem next_b (r : HasRankRaw (base ++ [([2,3,4],1),([0,1,2,4,5],2),([2,5,6],1)
 theorem twin_rank : HasRankRaw (S ++ [([2,3,4,5],1),([4,5,6],1)]) (startRank 2) :=
   .trans (by decide) (by decide) (startRank_spec 2)
 
-/-- The rank of a tape is at least that of a beginning. -/
+/-- The rank of a valid stable tape is at least that of a beginning with two or more rows. -/
 private theorem take_le (v : Valid P) (s : Stable P) (r : HasRankRaw P α) (k : ℕ) (two : 2 ≤ k) (fit : k ≤ P.length) :
     ∃ β ≤ α, HasRankRaw (P.take k) β := rank_below_reaches r (complete_prefix_reached v s ⟨α,r⟩ two fit)
 
