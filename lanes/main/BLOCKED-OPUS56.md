@@ -61,7 +61,8 @@ another target. Other models may take them. "Since then" repeats what later clai
 | Gemini's partial result on `Limit.Exact`, checked (`check-limit-exact`) | 20 | B | no stop; both modules hold, the question stays open; '(0, 7)' is the first pair not settled, not the only one |
 | Gemini's reports on lower bounds and on ω-pointers, checked (`check-lower-bounds`) | 15, 7 | D | no stop; row 15 holds as stated in Lean, headers say too much, `ThirdJoint` and `ThirdAll` stay open; row 7 not read, nothing depends on it |
 | one measure, calculi with one given function κ → κ, the first step only (`one-function`) | 22 | A | no stop; the first sentence (a pattern with the graph of f occurs along I iff I has enough elements and one fact about f holds) is already in `same_truth`, so no proof was started; the rest of the row stays open |
-| CLOSURE on I, a last cut with S a positive core: what a failure looks like, one step (`closure-i-core`) | 4 | A | running since 14:01 |
+| CLOSURE on I, a last cut with S a positive core: what a failure looks like, one step (`closure-i-core`) | 4 | A | no stop; S = K open; a failure gives one false row that late positive copies make true, in class I with head a positive core or S or later (`RoadClosureICore`); necessary condition only |
+| the same case, class I: can the head of this row be a positive core below S (`closure-i-head`) | 4 | A | running since 14:07 |
 | the smallest tapes of width 5 that no theorem covers, by program (`width-five-small`) | 3 | B | running since 14:01 |
 | `ThirdJoint`, tapes one call away from a class tape that is not flat (`third-one-call`) | 15 | D | running since 14:01 |
 | Gemini's results on uninscribed steps and two cuts, checked (`check-uninscribed`) | 9, 10 | C | no stop; no open item depends on them, so the two modules were not read |

@@ -78,7 +78,7 @@ One failure in this family would refute (F) (`failure_from`). A proof for it wou
 |---|---|
 | 1. cuts are cofinal below S. A failure then needs an infinite pattern of replies, S a positive core, and S reached in finitely many positive stages | Gemini (`stageOneI_posStage_classification`, checked N:check-closure-i) |
 | 2. a last cut, and S is no positive core. Then S = K is false | Dot, 24 December, 07:58: two forms of the first failure. Main statements read, proofs not; only in the inbox |
-| 3. a last cut, and S is a positive core | in one subcase the first failure is through a negated fact only (Gemini, checked); otherwise nothing new |
+| 3. a last cut, and S is a positive core | in one subcase the first failure is through a negated fact only (Gemini, checked). A failure gives a false fact with a point at S or later that positive copies make true (`last_cut_row`, our own, no second reader yet) |
 
 S = K needs a failure excluded in all three. No failure is known to occur.
 
