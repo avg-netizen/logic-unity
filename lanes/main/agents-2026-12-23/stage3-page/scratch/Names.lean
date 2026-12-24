@@ -9,6 +9,7 @@ import LogicUnity.CrossRepo.RoadCrossRootMainBenchExpDef
 import LogicUnity.CrossRepo.RoadCrossRootMainBenchFinDef
 import LogicUnity.CrossRepo.RoadCrossRootMainBenchLabDef
 import LogicUnity.CrossRepo.RoadCrossRootMainBenchOrder
+import LogicUnity.CrossRepo.RoadCrossRootMainBenchPclDef
 import LogicUnity.CrossRepo.RoadCrossRootMainBenchPrdConst
 import LogicUnity.CrossRepo.RoadCrossRootMainBenchPrdDef
 import LogicUnity.CrossRepo.RoadCrossRootMainCoitElemFail
@@ -169,6 +170,10 @@ import LogicUnity.CrossRepo.RoadCrossRootMainPlainMoreProof
 #print axioms LogicUnity.CrossRepo.MainBench.prd_need
 #check @LogicUnity.CrossRepo.MainMeasPrd.omega_needed
 #print axioms LogicUnity.CrossRepo.MainMeasPrd.omega_needed
+#check @LogicUnity.CrossRepo.MainBench.pcl_rep
+#print axioms LogicUnity.CrossRepo.MainBench.pcl_rep
+#check @LogicUnity.CrossRepo.MainBench.pcl_passes
+#print axioms LogicUnity.CrossRepo.MainBench.pcl_passes
 #check @LogicUnity.CrossRepo.MainMeasOt.Nor.iter
 #print axioms LogicUnity.CrossRepo.MainMeasOt.Nor.iter
 #check @LogicUnity.CrossRepo.MainMeasOt.wf_iff

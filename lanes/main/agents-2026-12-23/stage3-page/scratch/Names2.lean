@@ -1,3 +1,4 @@
+import LogicUnity.CrossRepo.RoadCrossRootMainBenchPclSub
 import LogicUnity.CrossRepo.RoadCrossRootMainCoitGameIdeal
 import LogicUnity.CrossRepo.RoadCrossRootMainCoitWeak
 
@@ -7,3 +8,7 @@ import LogicUnity.CrossRepo.RoadCrossRootMainCoitWeak
 #print axioms LogicUnity.CrossRepo.MainCoitPart.exists_level_card
 #check @LogicUnity.CrossRepo.MainCoitPart.exists_level_ideal
 #print axioms LogicUnity.CrossRepo.MainCoitPart.exists_level_ideal
+#check @LogicUnity.CrossRepo.MainBench.pcl_rigid
+#print axioms LogicUnity.CrossRepo.MainBench.pcl_rigid
+#check @LogicUnity.CrossRepo.MainBench.pcl_free
+#print axioms LogicUnity.CrossRepo.MainBench.pcl_free

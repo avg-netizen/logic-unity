@@ -371,6 +371,25 @@ LogicUnity.CrossRepo.MainBench.prd_need : ∀ (w : LogicUnity.CrossRepo.MainBenc
               ∀ (y : Fin 4 → (LogicUnity.CrossRepo.MainMeasFin.times r h).Iter I),
                 LogicUnity.CrossRepo.MainMeasPrd.CopT r h LogicUnity.CrossRepo.MainMeasPrd.omP y → z ≤ y
 'LogicUnity.CrossRepo.MainMeasPrd.omega_needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity.CrossRepo.MainBench.pcl_rep : (∀ (w : LogicUnity.CrossRepo.MainBench.Iterate)
+    (S : Set ((LogicUnity.CrossRepo.MainMeasFin.times ⋯ ⋯).Iter w.I)),
+    S.Finite ∧ LogicUnity.CrossRepo.MainMeasPcl.Cl ⋯ ⋯ S ↔ ∃ D, LogicUnity.CrossRepo.MainMeasPcl.Is ⋯ ⋯ (↑D) S) ∧
+  (∀ (w : LogicUnity.CrossRepo.MainBench.Iterate) (S : Set ((LogicUnity.CrossRepo.MainMeasFin.times ⋯ ⋯).Iter w.I))
+      (D E : LogicUnity.CrossRepo.MainBench.LPat),
+      LogicUnity.CrossRepo.MainMeasPcl.Is ⋯ ⋯ (↑D) S → LogicUnity.CrossRepo.MainMeasPcl.Is ⋯ ⋯ (↑E) S → D = E) ∧
+    (∀ (w w' : LogicUnity.CrossRepo.MainBench.Iterate) (S : Set ((LogicUnity.CrossRepo.MainMeasFin.times ⋯ ⋯).Iter w.I))
+        (S' : Set ((LogicUnity.CrossRepo.MainMeasFin.times ⋯ ⋯).Iter w'.I)) (D E : LogicUnity.CrossRepo.MainBench.LPat),
+        LogicUnity.CrossRepo.MainMeasPcl.Is ⋯ ⋯ (↑D) S →
+          LogicUnity.CrossRepo.MainMeasPcl.Is ⋯ ⋯ (↑E) S' →
+            (D = E ↔ LogicUnity.CrossRepo.MainMeasPcl.Iso ⋯ ⋯ ⋯ ⋯ S S')) ∧
+      (∀ (w : LogicUnity.CrossRepo.MainBench.Iterate) (D : LogicUnity.CrossRepo.MainBench.LPat)
+          (x : Fin (↑D).1 → (LogicUnity.CrossRepo.MainMeasFin.times ⋯ ⋯).Iter w.I),
+          LogicUnity.CrossRepo.MainBench.pcl.Copy D w x → StrictMono x) ∧
+        ∀ (w : LogicUnity.CrossRepo.MainBench.Iterate) (D : LogicUnity.CrossRepo.MainBench.LPat),
+          Infinite w.I → LogicUnity.CrossRepo.MainBench.pcl.Occurs D w
+'LogicUnity.CrossRepo.MainBench.pcl_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity.CrossRepo.MainBench.pcl_passes : LogicUnity.CrossRepo.MainBench.pcl.Passes
+'LogicUnity.CrossRepo.MainBench.pcl_passes' depends on axioms: [propext, Classical.choice, Quot.sound]
 @LogicUnity.CrossRepo.MainMeasOt.Nor.iter : {X : Type u_2} →
   [inst : LinearOrder X] →
     {θ : Cardinal.{u_1}} →

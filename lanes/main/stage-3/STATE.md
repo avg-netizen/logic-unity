@@ -39,4 +39,4 @@ State of 23 December 2026, written for people who work on it. In words: `EXPOSIT
 - Two-sided strength, use in a proof, several measures.
 - Uniqueness for general levels below κ⁺, and whether of two levels with the same κ one is an initial part of the other; elementary maps for cardinals δ with cof δ = cof κ; an example not taken from a normal measure on all subsets.
 - Occurrence and minimal copies for patterns with sums and moving maps; one theorem for calculi with functions of L_δ[V] (`lanes/main/BLOCKED-OPUS56.md`, entries 21 and 22; open to others).
-- Carlson's closure `Ca`: a list of axioms. Products: closed sets (`closed-products`, in progress).
+- Carlson's closure `Ca`: a list of axioms. Products: axioms for the closed patterns (`pcl`) in terms of the facts alone; so far the class is given by a program that reads names (`closed-products`).

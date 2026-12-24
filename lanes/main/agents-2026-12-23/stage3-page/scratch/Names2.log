@@ -52,3 +52,20 @@
                                             LogicUnity.CrossRepo.MainCoitPart.IsoLev
                                               (LogicUnity.CrossRepo.MainCoit.Stage θ) θ E e
 'LogicUnity.CrossRepo.MainCoitPart.exists_level_ideal' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity.CrossRepo.MainBench.pcl_rigid : ∀ (D : LogicUnity.CrossRepo.MainBench.LPat),
+  LogicUnity.CrossRepo.MainMeasPcl.Pw ↑D →
+    ∃ W c,
+      Finite W.I ∧
+        LogicUnity.CrossRepo.MainBench.pcl.Copy D W c ∧
+          ∀ (w : LogicUnity.CrossRepo.MainBench.Iterate)
+            (y : Fin (↑D).1 → (LogicUnity.CrossRepo.MainMeasFin.times ⋯ ⋯).Iter w.I),
+            LogicUnity.CrossRepo.MainBench.pcl.Copy D w y →
+              ∃ g, LogicUnity.CrossRepo.MainBench.pcl.Emb W w g ∧ y = g ∘ c
+'LogicUnity.CrossRepo.MainBench.pcl_rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity.CrossRepo.MainBench.pcl_free : ∀ (w : LogicUnity.CrossRepo.MainBench.Iterate) [ne : Nonempty w.I],
+  ∃ c x,
+    LogicUnity.CrossRepo.MainBench.pcl.LeastCopy LogicUnity.CrossRepo.MainBench.zoo w c ∧
+      LogicUnity.CrossRepo.MainBench.pcl.Copy LogicUnity.CrossRepo.MainBench.zoo w x ∧
+        ∀ (g : LogicUnity.CrossRepo.MainBench.pcl.Pt w → LogicUnity.CrossRepo.MainBench.pcl.Pt w),
+          LogicUnity.CrossRepo.MainBench.pcl.Emb w w g → x ≠ g ∘ c
+'LogicUnity.CrossRepo.MainBench.pcl_free' depends on axioms: [propext, Classical.choice, Quot.sound]
