@@ -1,0 +1,4 @@
+bigrun: exit 0, peak 4890 MB
+leanchecker RoadCrossRootMainComp RoadCrossRootOpsNames: exit 0
+bigrun: exit 0, peak 2675 MB
+leanchecker RoadCrossRootOpsCone RoadCrossRootMainOpen: exit 0

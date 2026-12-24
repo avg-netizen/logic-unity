@@ -114,13 +114,13 @@ These are necessary conditions for S_E < C_E, not sufficient ones. S_E = C_E nee
 
 | Class of tapes | A program for names |
 |---|---|
-| `NamedC tabS`, which contains the class `OrdK` | yes (`names_named`, `names_ordK`, our own; no second reader found in our notes) |
+| `NamedC tabS`, which contains the class `OrdK` | yes (`names_named`, `names_ordK`, checked N:read-names). The program never gives a wrong name, on any tape (`names_right`) |
 | `NamedC tabW`: more products and powers | yes (`names_tabW`, checked N:eps-table-read) |
 | `OrdC` | **open** (`NamesC`). It would follow from one computable list of *blocks* (parts of tapes) for the ordinals e = ω^e from ζ_ω on and below C, with a side condition (`namesC_of_zetaOm_gap`, checked N:eps-table-read); the converse is not proved. ζ_ω is the supremum of the first ω fixed points of a ↦ ε_a |
 | `OrdA` | **open** (`NamesA`) |
 | all valid tapes with a rank below H | **open** (`MainQuestion`). Some lie outside `OrdA`, one with 7 rows (`sevenT_spec`) |
 
-Every ordinal below H is the rank of some tape in `OrdK` (`ordK_ranks`); open is how to read the other tapes. Also open, without effect on these three: a lower bound for the number of rows (`ThirdJoint`, `ThirdAll`; N:check-lower-bounds). The same module states others, as whether every valid tape has a rank (`AllRanked`).
+Every ordinal below H is the rank of some tape in `OrdK` (`ordK_ranks`, checked N:read-names); open is how to read the other tapes. Also open, without effect on these three: a lower bound for the number of rows (`ThirdJoint`, `ThirdAll`; N:check-lower-bounds). The same module states others, as whether every valid tape has a rank (`AllRanked`).
 
 **Read first.** [`cross-root/START-HERE.md`](cross-root/START-HERE.md), then `cross-root/EXPOSITION.md`, sections 4 and 7. `cross-root/STATE.md` is the full list, for people who work on it.
 

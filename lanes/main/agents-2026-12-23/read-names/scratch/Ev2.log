@@ -1,0 +1,13 @@
+(true, none)
+(true,
+ some (2,
+  0,
+  [LogicUnity.CrossRepo.RoadCrossRoot.Walk.Step.cut 4, LogicUnity.CrossRepo.RoadCrossRoot.Walk.Step.call 0],
+  some [([0, 1, 2], 1), ([0, 1, 2, 3], 1), ([0, 1, 2, 3, 4], 2), ([0, 1, 2, 4, 5], 2)]))
+(true,
+ some (1,
+  0,
+  [LogicUnity.CrossRepo.RoadCrossRoot.Walk.Step.cut 4],
+  some [([0, 1, 2], 1), ([0, 1, 2, 3], 1), ([0, 1, 2, 3, 4], 2), ([0, 1, 2, 3, 4, 5], 3)]))
+(false, none)
+(true, none)
