@@ -1,4 +1,4 @@
-import SklWord
+import LogicUnity.CrossRepo.RoadWeakBaseSklWord
 open LogicUnity.CrossRepo.WeakBase LogicUnity.CrossRepo.WeakBase.Skl RCA0
 universe u
 variable {𝔐 : Model.{u}} [RCA0 𝔐]
