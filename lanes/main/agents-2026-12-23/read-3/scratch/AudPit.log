@@ -1,0 +1,12 @@
+'AudPit.main_lin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AudPit.main_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AudPit.pw_is' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AudPit.w_is' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AudPit.con_forms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AudPit.D_tapes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AudPit.nat_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AudPit.all_derived' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Kpi.list_cap : ∀ {𝔐 : Model} [inst : RCA0 𝔐],
+  SigmaCA 𝔐 → ∀ (c m : 𝔐.N), ∃ b, ∀ (Z : 𝔐.N), Ls Z → leng Z ≤ m → (∀ n < leng Z, nth Z n ≤ c) → Z ≤ b
+@Kpi.rcg_cap : ∀ {𝔐 : Model} [inst : RCA0 𝔐],
+  SigmaCA 𝔐 → ∀ (N : 𝔐.N), ∃ b, ∀ (U : 𝔐.N), Ls U → Rcg U → leng U ≤ N → U ≤ b

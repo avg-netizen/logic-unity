@@ -1,0 +1,80 @@
+9555 modules; phiSent_nat: #[LogicUnity.CrossRepo.WeakBase.Uni.phiSent_nat]
+== all project constants that use phiSent_nat
+LogicUnity.CrossRepo.WeakBase.Uni.phiSent_nat
+== theorems on truth on N: phi = through phiSent_nat, gem = uses a module of the list, rn = RnRespectingForestWQO
+RoadWeakBaseBatSen: LogicUnity.CrossRepo.WeakBase.Uni.stpWOSent_nat: gem rn
+RoadWeakBaseClnNat: LogicUnity.CrossRepo.WeakBase.Cln.resC_nat: gem 
+RoadWeakBaseClnNat: LogicUnity.CrossRepo.WeakBase.Cln.wo_nat: -
+RoadWeakBaseClosTrue: LogicUnity.CrossRepo.WeakBase.Std.cod_nat: -
+RoadWeakBaseCltDat: LogicUnity.CrossRepo.WeakBase.sdOk_nat: -
+RoadWeakBaseCltTrue: LogicUnity.CrossRepo.WeakBase.Std.cmp_true.good_nat: -
+RoadWeakBaseCvbSen: LogicUnity.CrossRepo.WeakBase.Uni.stpGoodSent_nat: gem rn
+RoadWeakBaseFinLinStd: LogicUnity.CrossRepo.WeakBase.Std.no_descent_nat: gem 
+RoadWeakBaseFnfAri: LogicUnity.CrossRepo.WeakBase.Fnf.ffmArSent_nat: gem rn
+RoadWeakBaseFnfPa: LogicUnity.CrossRepo.WeakBase.Fnf.paArSent_nat: gem rn
+RoadWeakBaseFnfStd: LogicUnity.CrossRepo.WeakBase.Fnf.ffmB_nat: gem rn
+RoadWeakBaseFnfStd: LogicUnity.CrossRepo.WeakBase.Fnf.ffmSent_nat: gem rn
+RoadWeakBaseFnfStd: LogicUnity.CrossRepo.WeakBase.Fnf.ffm_nat: gem rn
+RoadWeakBaseFnlSen: LogicUnity.CrossRepo.WeakBase.Fnl.flmArSent_nat: gem rn
+RoadWeakBaseFnlSlow: LogicUnity.CrossRepo.WeakBase.Fnl.nf_nat: -
+RoadWeakBaseFnlSlow: LogicUnity.CrossRepo.WeakBase.Fnl.sh_nat: -
+RoadWeakBaseGtsSen: LogicUnity.CrossRepo.WeakBase.Gts.looseSSent_nat: -
+RoadWeakBaseGtsStd: LogicUnity.CrossRepo.WeakBase.Gts.Std.sSent_nat: -
+RoadWeakBaseGtsStd: LogicUnity.CrossRepo.WeakBase.Gts.Std.u2Sent_nat: -
+RoadWeakBaseGtzAri: LogicUnity.CrossRepo.WeakBase.Gtz.patArSent_nat: gem rn
+RoadWeakBaseGtzHilSen: LogicUnity.CrossRepo.WeakBase.Gtz.Hil.paSent_nat: gem rn
+RoadWeakBaseGtzSen: LogicUnity.CrossRepo.WeakBase.Gtz.looseSent_nat: -
+RoadWeakBaseGtzSen: LogicUnity.CrossRepo.WeakBase.Gtz.patSent_nat: gem rn
+RoadWeakBaseKcnSen: LogicUnity.CrossRepo.WeakBase.Uni.gfSent_nat: gem rn
+RoadWeakBaseKcnSen: LogicUnity.CrossRepo.WeakBase.Uni.gf_std: -
+RoadWeakBaseKpiAx: LogicUnity.CrossRepo.WeakBase.Kpi.pi1_nat: -
+RoadWeakBaseKpiNat: LogicUnity.CrossRepo.WeakBase.Kpi.cod_true: -
+RoadWeakBaseKpiNat: LogicUnity.CrossRepo.WeakBase.Kpi.cov_true: -
+RoadWeakBaseKpiNat: LogicUnity.CrossRepo.WeakBase.Kpi.ffm_true: -
+RoadWeakBaseKpiNat: LogicUnity.CrossRepo.WeakBase.Kpi.flm_true: -
+RoadWeakBaseKpiNat: LogicUnity.CrossRepo.WeakBase.Kpi.kt_true: -
+RoadWeakBaseKpiNat: LogicUnity.CrossRepo.WeakBase.Kpi.nat_of_pi1: -
+RoadWeakBaseKrsSent: LogicUnity.CrossRepo.WeakBase.Uni.ktlSent_nat: -
+RoadWeakBaseKrsSent: LogicUnity.CrossRepo.WeakBase.Uni.oneSent_nat: -
+RoadWeakBaseKruStd: LogicUnity.CrossRepo.WeakBase.Kru.ktl_nat: -
+RoadWeakBaseKtcSen: LogicUnity.CrossRepo.WeakBase.Uni.ntSent_nat: gem rn
+RoadWeakBaseKtcSen: LogicUnity.CrossRepo.WeakBase.Uni.nt_std: -
+RoadWeakBaseLgsStd: LogicUnity.CrossRepo.WeakBase.Std.legal_nat: gem 
+RoadWeakBaseLinCod: LogicUnity.CrossRepo.WeakBase.Uni.codSent_nat: gem rn
+RoadWeakBaseLinKt: LogicUnity.CrossRepo.WeakBase.Uni.ktSent_nat: gem rn
+RoadWeakBaseLinKt: LogicUnity.CrossRepo.WeakBase.Uni.kt_nat: gem rn
+RoadWeakBaseLinSrc: LogicUnity.CrossRepo.WeakBase.Uni.srcSent_nat: gem rn
+RoadWeakBaseLoeSen: LogicUnity.CrossRepo.WeakBase.Uni.epsSent_nat: gem rn
+RoadWeakBaseLopSen: LogicUnity.CrossRepo.WeakBase.Uni.phiSent_nat: phi gem rn
+RoadWeakBaseLsnList: LogicUnity.CrossRepo.WeakBase.Lsn.rebB_nat: -
+RoadWeakBaseLsnList: LogicUnity.CrossRepo.WeakBase.Lsn.resB_nat: -
+RoadWeakBaseLsnList: LogicUnity.CrossRepo.WeakBase.Lsn.resM_nat: -
+RoadWeakBaseMain: LogicUnity.CrossRepo.WeakBase.Std.nat_true: gem rn
+RoadWeakBaseNtyOm: LogicUnity.CrossRepo.WeakBase.Nty.nm_nat: -
+RoadWeakBaseNtyOm: LogicUnity.CrossRepo.WeakBase.Nty.one_nat: -
+RoadWeakBaseNtySen: LogicUnity.CrossRepo.WeakBase.Nty.tru_nat: -
+RoadWeakBasePitSen: LogicUnity.CrossRepo.WeakBase.Fnf.Pit.pi_nat: -
+RoadWeakBaseRetNam: LogicUnity.CrossRepo.WeakBase.Ret.olt_nat: -
+RoadWeakBaseSocSrc: LogicUnity.CrossRepo.WeakBase.Uni.lsrcSent_nat: gem rn
+RoadWeakBaseSocTree: LogicUnity.CrossRepo.WeakBase.Uni.covcSent_nat: gem rn
+== the theorems of the two targets
+RoadWeakBasePitArr: 288 constants, using a module of the list: #[]
+RoadWeakBasePitArl: 66 constants, using a module of the list: #[]
+RoadWeakBasePitArw: 67 constants, using a module of the list: #[]
+RoadWeakBasePitArp: 38 constants, using a module of the list: #[]
+RoadWeakBasePitFin: 18 constants, using a module of the list: #[]
+RoadWeakBasePitCov: 26 constants, using a module of the list: #[]
+RoadWeakBasePitPat: 98 constants, using a module of the list: #[]
+RoadWeakBasePitSen: 25 constants, using a module of the list: #[]
+RoadCrossRootLeastFourTri: 209 constants, using a module of the list: #[]
+RoadCrossRootLeastFour: 82 constants, using a module of the list: #[LogicUnity.CrossRepo.RoadCrossRoot.LeastFour.tW_val, LogicUnity.CrossRepo.RoadCrossRoot.LeastFour.jointEps0, LogicUnity.CrossRepo.RoadCrossRoot.LeastFour.rank_lim._proof_1_1, LogicUnity.CrossRepo.RoadCrossRoot.LeastFour.tWW.eq_1, _private.LogicUnity.CrossRepo.RoadCrossRootLeastFour.0.LogicUnity.CrossRepo.RoadCrossRoot.LeastFour.isW.match_1.splitter, LogicUnity.CrossRepo.RoadCrossRoot.LeastFour.four_attained, _private.LogicUnity.CrossRepo.RoadCrossRootLeastFour.0.LogicUnity.CrossRepo.RoadCrossRoot.LeastFour.isW.match_1.eq_2, LogicUnity.CrossRepo.RoadCrossRoot.LeastFour.isW._sparseCasesOn_1.else_eq, _private.LogicUnity.CrossRepo.RoadCrossRootLeastFour.0.LogicUnity.CrossRepo.RoadCrossRoot.LeastFour.isWW.match_1.eq_1, LogicUnity.CrossRepo.RoadCrossRoot.LeastFour.tWW_val, LogicUnity.CrossRepo.RoadCrossRoot.LeastFour.rank_012345._proof_1_1, LogicUnity.CrossRepo.RoadCrossRoot.LeastFour.rank_012345, LogicUnity.CrossRepo.RoadCrossRoot.LeastFour.tWW, LogicUnity.CrossRepo.RoadCrossRoot.LeastFour.isW, LogicUnity.CrossRepo.RoadCrossRoot.LeastFour.isWW, LogicUnity.CrossRepo.RoadCrossRoot.LeastFour.isW.match_1, LogicUnity.CrossRepo.RoadCrossRoot.LeastFour.four_ranks, LogicUnity.CrossRepo.RoadCrossRoot.LeastFour.isW._sparseCasesOn_2, LogicUnity.CrossRepo.RoadCrossRoot.LeastFour.isW._sparseCasesOn_2.else_eq, LogicUnity.CrossRepo.RoadCrossRoot.LeastFour.four_ranked, LogicUnity.CrossRepo.RoadCrossRoot.LeastFour.isW._sparseCasesOn_1, LogicUnity.CrossRepo.RoadCrossRoot.LeastFour.isW_eq, _private.LogicUnity.CrossRepo.RoadCrossRootLeastFour.0.LogicUnity.CrossRepo.RoadCrossRoot.LeastFour.isWW.match_1.eq_2, _private.LogicUnity.CrossRepo.RoadCrossRootLeastFour.0.LogicUnity.CrossRepo.RoadCrossRoot.LeastFour.isWW.match_1.splitter, LogicUnity.CrossRepo.RoadCrossRoot.LeastFour.isWW_eq, LogicUnity.CrossRepo.RoadCrossRoot.LeastFour.wide_term, LogicUnity.CrossRepo.RoadCrossRoot.LeastFour.rank_lim, _private.LogicUnity.CrossRepo.RoadCrossRootLeastFour.0.LogicUnity.CrossRepo.RoadCrossRoot.LeastFour.isW.match_1.eq_1, LogicUnity.CrossRepo.RoadCrossRoot.LeastFour.tW, LogicUnity.CrossRepo.RoadCrossRoot.LeastFour.isWW.match_1, LogicUnity.CrossRepo.RoadCrossRoot.LeastFour.rank_2345._proof_1_1, LogicUnity.CrossRepo.RoadCrossRoot.LeastFour.leastEps0, LogicUnity.CrossRepo.RoadCrossRoot.LeastFour.tW.eq_1, LogicUnity.CrossRepo.RoadCrossRoot.LeastFour.rank_2345]
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/read-3/scratch/Uses.lean:336:6: warning: Variable name `P` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/read-3/scratch/Uses.lean:355:6: warning: Variable name `c` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`

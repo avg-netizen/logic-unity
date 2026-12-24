@@ -1,0 +1,65 @@
+import Lean
+open Lean Elab Command in
+run_cmd do
+  let env ← getEnv
+  let gem := (← IO.FS.lines "gem.txt").foldl (fun (s : Std.HashSet String) l => s.insert l) {}
+  let names := env.header.moduleNames
+  let last (m : Name) : String := match m with | .str _ s => s | _ => ""
+  let modOf (c : Name) : String := match env.getModuleIdxFor? c with | some i => last names[i.toNat]! | none => ""
+  -- reverse graph over the modules of the project
+  let mut rev : Std.HashMap Name (Array Name) := {}
+  let mut cands : Array Name := #[]
+  for m in names, d in env.header.moduleData do
+    if !(m.getRoot == `LogicUnity) then continue
+    let wb := (last m).startsWith "RoadWeakBase"
+    for c in d.constNames do
+      let some i := env.checked.get.find? c | continue
+      let mut us := i.type.getUsedConstants
+      if let some v := i.value? (allowOpaque := true) then us := us ++ v.getUsedConstants
+      if let .inductInfo v := i then us := us ++ v.ctors.toArray
+      for u in us do
+        let some j := env.getModuleIdxFor? u | continue
+        if names[j.toNat]!.getRoot == `LogicUnity then rev := rev.alter u fun o => some ((o.getD #[]).push c)
+      if wb then if let .thmInfo t := i then
+        let f := t.type.getUsedConstants
+        let s := match c with | .str _ s => s | _ => ""
+        if (f.contains `LogicUnity.CrossRepo.WeakBase.standard && f.contains `LogicUnity.CrossRepo.WeakBase.Syn.Tru) || s.endsWith "_nat" then cands := cands.push c
+  let reach (start : Array Name) : Std.HashSet Name := Id.run do
+    let mut seen : Std.HashSet Name := {}
+    let mut todo := start
+    while todo.size > 0 do
+      let c := todo.back!
+      todo := todo.pop
+      if seen.contains c then continue
+      seen := seen.insert c
+      todo := todo ++ rev.getD c #[]
+    return seen
+  let phi := env.header.moduleNames.size
+  let P := reach #[`LogicUnity.CrossRepo.WeakBase.Ops.phiSent_nat]
+  let mut pn : Array Name := #[]
+  for (_, cs) in rev do for c in cs do if (match c with | .str _ s => s == "phiSent_nat" | _ => false) then if !pn.contains c then pn := pn.push c
+  IO.println s!"{phi} modules; phiSent_nat: {pn}"
+  let P := reach pn
+  let mut gs : Array Name := #[]
+  for m in names, d in env.header.moduleData do
+    if gem.contains (last m) || (last m).startsWith "Gemini" then gs := gs ++ d.constNames
+  let G := reach gs
+  let mut rs : Array Name := #[]
+  for m in names, d in env.header.moduleData do
+    if last m == "RnRespectingForestWQO" then rs := rs ++ d.constNames
+  let R := reach rs
+  IO.println "== all project constants that use phiSent_nat"
+  for c in P.toArray.map toString |>.qsort (· < ·) do IO.println c
+  IO.println "== theorems on truth on N: phi = through phiSent_nat, gem = uses a module of the list, rn = RnRespectingForestWQO"
+  for c in cands.qsort (fun a b => (modOf a ++ " " ++ toString a) < (modOf b ++ " " ++ toString b)) do
+    IO.println s!"{modOf c}: {c}: {if P.contains c then "phi " else ""}{if G.contains c then "gem " else "-"}{if R.contains c then "rn" else ""}"
+  IO.println "== the theorems of the two targets"
+  for c in P.toArray do pure ()
+  for m in names, d in env.header.moduleData do
+    if (last m).startsWith "RoadWeakBasePit" || (last m).startsWith "RoadCrossRootLeastFour" then
+      let mut n := 0
+      let mut bad : Array Name := #[]
+      for c in d.constNames do
+        n := n+1
+        if G.contains c then bad := bad.push c
+      IO.println s!"{last m}: {n} constants, using a module of the list: {bad}"

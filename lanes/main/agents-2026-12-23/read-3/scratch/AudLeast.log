@@ -1,0 +1,12 @@
+'AudLeast.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AudLeast.least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AudLeast.occur' depends on axioms: [propext, Classical.choice, Quot.sound]
+Calc.Gen.seed_shorter : LogicUnity.CrossRepo.RawBLPWellFormed.Valid LogicUnity.CrossRepo.RankWidth.seed ∧
+  LogicUnity.Lanes.AstraA2.Stable LogicUnity.CrossRepo.RankWidth.seed ∧
+    LogicUnity.TrackA.Raw.HasRankRaw LogicUnity.CrossRepo.RankWidth.seed (ε_ 0) ∧
+      LogicUnity.CrossRepo.BOPath.Above.Product.stem <+: LogicUnity.CrossRepo.RankWidth.seed ∧
+        List.length LogicUnity.CrossRepo.RankWidth.seed = 5 ∧
+          List.length (LogicUnity.CrossRepo.BOPath.Above.Product.stem ++ Calc.Gen.tapeS (Calc.Gen.Desc.low 0)) = 6
+'LogicUnity.CrossRepo.RoadCrossRoot.LeastFour.split4' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.LeastFour.rank_245' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.LeastFour.rank_2345' depends on axioms: [propext, Classical.choice, Quot.sound]
