@@ -79,8 +79,8 @@ The second statement follows with Lemma 4. ∎
 
 The page says that the list for β + ξ depends on the well-order, and leaves open whether it depends on β for one well-order.
 
-**Theorem D.** Over ω there are β, β′, both of the form ω^b, and a set Θ of two types for one point, such that no list serves for both β and β′.
-*Proof.* β′ = ω², β = ω. Let t be the type of the point β in the world with this β, that is, "the point is β itself"; it is the same for all β = ω^b. Let t′ be the type of the point ω + 1 for β′ = ω². For β = ω: a point of type t′ over β would have two exponents b₁ > b₂ below the exponent of β, and the exponent of β is 1. There is no such point. So the points with a type in Θ are β alone, β is minimal, and a list for β contains t. For β′ = ω² the only point of type t is ω², and ω + 1 < ω² has type t′, so ω² is not minimal, and a list for β′ does not contain t. ∎
+**Theorem D.** Over ω, for one point and for β = 1 and β′ = ω, both of the form ω^b, there is a set Θ of two types for which no list serves both.
+*Proof.* The least closed set around the point β is {0, β}, for each β = ω^b, and the same facts hold in it for all b. So the point β has the same type t for β = 1 and for β = ω. Let u be the type of the point 1 for β′ = ω: this point is not 0 and not a value of ξ ↦ β′ + ξ. Θ = {t, u}. For β = 1 each point that is not 0 is a value of ξ ↦ 1 + ξ, so no point has the type u; the only point of type t is β, so β is minimal, and a list for β contains t. If it served for β′ too, the point ω, the only one of type t there, would be minimal; but 1 < ω has the type u. ∎
 
 ## 7. Closed sets of section 3
 
