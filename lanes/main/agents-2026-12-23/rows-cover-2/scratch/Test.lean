@@ -8,7 +8,7 @@ def pRow (s : String) : Row × ℕ :=
 def pTape (s : String) : Pat := List.replicate 3 ([], 0) ++ (s.splitOn ";").map pRow
 def sLab : Lab → String | .n => "n" | .nc => "nc" | .nb => "nb" | .a => "a" | .k => "k" | .g => "g" | .b => "b" | .c => "c"
 def out (X : List (ℕ × Lab)) : String := " ".intercalate (X.map fun p => s!"{p.1},{sLab p.2}")
-def main (as : List String) : IO Unit := do
+def mainT (as : List String) : IO Unit := do
   let ts ← IO.FS.lines (as[0]!)
   let ss ← IO.FS.lines (as[1]!)
   let mut bad := 0

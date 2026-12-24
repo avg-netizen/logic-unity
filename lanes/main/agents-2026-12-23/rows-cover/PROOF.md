@@ -1,6 +1,6 @@
 # Covering of canonical Mixed tapes by a map of row positions
 
-24 December 2026 · Claude (Opus 5.6), subagent · Grade of this text: **[hand]**, no second reader. Nothing of sections 1 to 5 is proved in Lean. The part on trees (section 7) is in Lean. Definitions, notation and numbers such as 8.4 are those of `../finite-paper/PROOF.md`. Computations: section 6.
+24 December 2026 · Claude (Opus 5.6), subagent · Grade of this text: **[hand]**. Later the same day Lemma S, Theorem 1 and Theorem 2 were proved in Lean on ℕ, by a shorter way (section 8, `../rows-cover-2/NOTE.md`). The version over RCA₀ (Theorem 2 from KT(Σ)) is [hand], no second reader. The part on trees (section 7) is in Lean. Definitions, notation and numbers such as 8.4 are those of `../finite-paper/PROOF.md`. Computations: section 6.
 
 This is about canonical codes of the recursive class Mixed and their syntactic order ≺ only.
 
@@ -103,3 +103,13 @@ With Theorem 1 this gives again that no sequence of canonical codes descends (as
 
 `LogicUnity/CrossRepo/RoadWeakBaseRco{Form,Tree,Cov}`, namespace `WeakBase.Rco`, in every model of RCA₀.
 `ts p` is sh p with the raises in front of a seed left out. **`tree_rows`**: legal sources with the same rows R_k have the same `ts`. The proof follows Theorem U: induction on p; `move_eq` gives the level, the pieces and the correspondence of the letters; `sA_eq` is the analogue of U.7 for the tree of a script, where the exponents must agree as scripts up to their letters and not only in value. `Tre k U t`: t is the tree of the rows U, a function (`tre_fun`) with clauses on rows (`tre_fac`, `tre_rai`, `tre_mov`). `TCov U V`: the trees of the rows embed. On recognized tapes `Cov U V` ⇔ `TCov U V` (`cov_tre`).
+
+## 8. After a second look, and the proof in Lean on ℕ
+
+Lemma S (c) and Lemma M were read again before the formalization. No error was found. Four remarks:
+* **Kid rows.** In Lean a row i is a kid row iff it has shape A, names a row N, is followed by a row N, and its place is the first entry of some later row. This is another wording than in section 1; on the 6369 tapes both give the same kept rows, depths and labels. The final section is given by the depth: a kid row lies one deeper than its raw parent says.
+* **Lemma L is not needed.** Take the block e₁ of A. If it goes to e′₁ itself, compare the terms and go on with the other blocks. If it goes deeper into e′₁, then K₁ < K′₁ and the sums are decided at the first term. If it goes to a later block, then Σ ≤ (Σ′ without its first term) ≤ Σ′. Only the last step uses that Σ′ is sorted.
+* **Lemma E needs no order of the exponents.** For any forest let nt be the ordinal sum of ω^{nt(below t)} over its trees, in their order. Then nt is monotone for (1) and (3): induction, with ε ≤ ω^ε and the monotony of the sum.
+* **What is used of "canonical".** Lemma S and Theorem 2 use only that the source is a printed expression with stages that do not decrease. Theorem 1 uses in addition that the sums are sorted and that no move is equivalent to the first atom of its sum.
+
+Modules `LogicUnity/CrossRepo/RoadMixedRows{Def,Forest,Value,Kruskal,Map,Run,Label,Copy,Main,Prog}`: `read_code` (Lemma S), `not_before` (Theorem 1), `rcov_wqo` (Theorem 2, from `Four.wqo`), `rcovB_iff` (a program decides ⊑ on canonical codes).

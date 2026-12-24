@@ -1,0 +1,30 @@
+== Def
+bigrun: exit 0, peak 135 MB
+Def EXIT 0
+== Forest
+bigrun: exit 0, peak 2915 MB
+Forest EXIT 0
+== Value
+bigrun: exit 0, peak 2672 MB
+Value EXIT 0
+== Kruskal
+bigrun: exit 0, peak 2886 MB
+Kruskal EXIT 0
+== Map
+bigrun: exit 0, peak 2901 MB
+Map EXIT 0
+== Run
+bigrun: exit 0, peak 2581 MB
+Run EXIT 0
+== Label
+bigrun: exit 0, peak 3116 MB
+Label EXIT 0
+== Copy
+bigrun: exit 0, peak 3049 MB
+Copy EXIT 0
+== Main
+bigrun: exit 0, peak 2942 MB
+Main EXIT 0
+== Prog
+bigrun: exit 0, peak 2967 MB
+Prog EXIT 0
