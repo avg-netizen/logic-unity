@@ -13,7 +13,7 @@
 5. No parser over S: for canonical tapes the source is found by the search below the bound (`Bat.rdS`, `cvr_rdS`). For other tapes over S it is not proved that they form a set of the model, or that covering on them is one.
 6. Transitivity of `Cvr S` is not stated; reflexivity is (`cvr_refl`).
 7. The derivations in RCA₀ exist by the completeness theorem and are not written down.
-8. Part 1 is on ℕ and for the base ε only. That ⊑ and ⊑* differ on canonical tapes is shown by one pair of tapes (49 and 87 rows), checked by the kernel; no description of when they agree.
+8. Part 1 is on ℕ and for the base ε only. That ⊑ and ⊑* differ on canonical tapes is shown by one pair of tapes (62 and 120 rows, of which 49 and 87 are kept by the reading), checked by the kernel; no description of when they agree.
 
 ## Part 1: canonical Mixed tapes (`RoadMixedRecogCan`, on ℕ)
 
