@@ -9,7 +9,7 @@ import LogicUnity.CrossRepo.RoadWeakBaseFiniteTerms
 * **`cons_rca`**, `cons_aca`: what RCA₀ (ACA₀) derives and has no set variable, is derivable from `PAx`. `pax_nat`: ℕ is a model of `PAx`.
 * **`ftc_pa_pax`**, `ftm_pa_pax`, `ftc_pat_pax`: **from `PAx` alone** it is derivable that the finite form for terms excludes a derivation of ⊥ in the usual Peano arithmetic (on codes).
 
-Not claimed: that `PAx` does not derive `ftcSent`. That needs Gödel's second theorem for `PAx`, which is not here; nor is the comparison of `PAx` with the coded system.
+Not claimed here: that `PAx` does not derive `ftcSent`. That needs Gödel's second theorem for `PAx`; see `RoadWeakBaseUnprovPax`.
 -/
 
 universe u
