@@ -8,14 +8,14 @@ m is a number of the model, possibly nonstandard. WO(m) is the statement "ω^(ω
 
 | Level | one standard m ≥ 1 | one m of the model, m ≥ 1 | all m |
 |---|---|---|---|
-| ω^X, no map | WO(ω^ω): `Res.res_iff` | **WO(m)**: section 3 | WO(ω^(ω²)): `Rea.rea_iff` |
-| ω·ξ | WO(ω^ω): `resM_iff` | **WO(m)**: section 4 | WO(ω^(ω²)): `Rea.reaM_iff` |
-| β + ξ, β with at most n terms, n standard | WO(ω^ω): `Ref.rebF_iff` | **WO(m)**: section 5 | **WO(ω^(ω²))**: section 5 |
+| ω^X, no map | WO(ω^ω): `Res.res_iff` | **WO(m)**: `Ret.ret_iff`, section 3 | WO(ω^(ω²)): `Rea.rea_iff` |
+| ω·ξ | WO(ω^ω): `Res.resM_iff` | **WO(m)**: `Ret.retM_iff`, section 4 | WO(ω^(ω²)): `Rea.reaM_iff` |
+| β + ξ, β with at most n terms, n standard | WO(ω^ω): `Ref.rebF_iff` | **WO(m)**: `Ret.retF_iff`, section 5 | **WO(ω^(ω²))**: `Ret.retF_all`, section 5 |
 | β + ξ, all β, m = 1 | WO(ω^ω): `Ref.rebM_one` | – | – |
 | β + ξ, all β, m ≥ 2 | BΣ⁰₂ + WO(ω^(ω²)): `Ref.rebM_iff` | the same: `Ref.rebM_iff` | the same: `Reb.reb_iff` |
-| N(X), closed sets of section 3 | **WO(N(ω))**: section 7 | **WO_c(m)**: section 7 | **WO(N(ω²))**: section 7 |
+| N(X), closed sets of section 3 | **WO(N(ω))**: `Ret.retC_std` | **WO_c(m)**: `Ret.retC_iff`, section 7 | **WO(N(ω²))**: `Ret.retC_all` |
 
-The cells with a name have a theorem in Lean. The bold cells are the missing ones. So except for β + ξ with all β, there is one rule: *for m points the theorem says that the names over ω·m are a well-order, for all m that the names over ω² are one.* For standard m ≥ 1, WO(m) is WO(ω^ω) (section 2), so the first column is a case of the second.
+Every cell has a theorem in Lean, in every model of RCA₀. The bold cells are the ones that were missing before this note (`RoadWeakBaseRet*`). So except for β + ξ with all β, there is one rule: *for m points the theorem says that the names over ω·m are a well-order, for all m that the names over ω² are one.* For standard m ≥ 1, WO(m) is WO(ω^ω) (section 2), so the first column is a case of the second.
 
 ## 1. Notation
 
@@ -107,6 +107,8 @@ The page says that the list for β + ξ depends on the well-order, and leaves op
 Let d_n descend over ω·m. The part d^u, for u > 0, consists of the terms with a seed (u, i), written as a name over ω with the seed i; the part d^0 of the terms with a seed (0, i) and of those without a seed. The first difference of two names lies in one part. Let N(d) be the least number above all seeds of the parts u > 0 and above the first seed of d^0. The points are: d^u with each β replaced by β⁺, for 0 < u < m, and Q(d^0, N(d)). Their marks have no gap, their seeds are those below N(d). So the tuple is canonical. For d′ < d a place is smaller: as in section 3; if N(d′) < N(d), then the first term of Q(d^0, N(d)) has the seed N(d) − 1, and Q(d′^0, N(d′)) has only smaller seeds. So the proof of Lemma 1 applies, with Lemma 6. ∎
 
 *All m, standard m.* The first seed of the first name of a descending sequence bounds the u; so WO(N(ω·m)) for all m is WO(N(ω²)). Lemma 3 holds with terms instead of exponents: a name over ω·(m + k) is a name over the seeds (u, i) with u ≥ m, followed by a name of N(ω·m). The names of the first kind are among those of N(ω·k). So WO(N(ω)) gives WO(N(ω·m)) for standard m. ∎
+
+*In Lean* (`RoadWeakBaseRet{Typ,Nam,Box,Mrg,Low,Clo}`) three details differ. The empty list is raised to the list with the one mark 0, so every raised list is nonempty and no further mark 0 is added (`st`). Q(z, N) is made by merging z with the list of the seeds, and the comparison is proved for merging in general (`mrg_lt`); the numbers of the places are not used. In the upper bound each measure gets a seed (u, A), also (0; 0; B); this is enough, because the first box still lies above all others.
 
 ## 8. What this does not say
 

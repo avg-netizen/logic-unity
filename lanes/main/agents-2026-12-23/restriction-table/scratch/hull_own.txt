@@ -1,0 +1,62 @@
+theorem hull_own (v0 : ∃ q, q < len v) : ∃ y, Pat D L y ∧ (∀ q, q < len v → ∃ p, p < len y ∧ ent y p = ent v q) ∧ ∀ p, p < len y → HullP v (ent y p) := by
+  have o := names_lin l
+  have hD := o.dom
+  obtain ⟨b, hb⟩ := hull_bd l hv
+  obtain ⟨y, T, h⟩ := sort_ex o (P := fun z => z ∈ NmD D L ∧ HullP v z) (by unfold HullP; bdd [Fn0.memF hD, Fn0.one, sig_preR, sig_trmR, Fn0.mrk, Fn0.snd, Fn0.len, Fn0.ent]) (fun _ h => h.1) b
+  have put {z : 𝔐.N} (hz : z ∈ NmD D L) (q : HullP v z) : ∃ p, p < len y ∧ ent y p = z := (h z).mpr ⟨hb z hz q, hz, q⟩
+  have get {p : 𝔐.N} (hp : p < len y) : ent y p ∈ NmD D L ∧ HullP v (ent y p) := ((h _).mp ⟨p, hp, rfl⟩).2
+  obtain ⟨u, u1, u2⟩ := one_ex (D := D) (L := L)
+  obtain ⟨q0, hq0⟩ := v0
+  have nil : ∃ p, p < len y ∧ len (ent y p) = 0 := by
+    obtain ⟨p, hp, e⟩ := put pw_nil (.inr (.inl ⟨q0, hq0, 0, (lt_succ_le _ _).mpr zero_le, len_zero, fun i hi => absurd hi (not_lt_zero i)⟩))
+    exact ⟨p, hp, by rw [e, len_zero]⟩
+  have un : ∃ p, p < len y ∧ One (ent y p) := by obtain ⟨p, hp, e⟩ := put u1 (.inl u2); exact ⟨p, hp, e ▸ u2⟩
+  refine ⟨y, ⟨T, nil, un, fun p hp k _ ek => ?_, fun p hp e k _ ek => ?_⟩, fun q hq => ?_, fun p hp => (get hp).2⟩
+  · -- beginnings and last terms
+    obtain ⟨hz, H⟩ := get hp
+    have short (e : len (ent y p) = 1) : (∃ a, a < len y ∧ (len (ent y a) = k ∧ ∀ i, i < k → ent (ent y a) i = ent (ent y p) i)) ∧ ∃ b, b < len y ∧ (len (ent y b) = 1 ∧ ent (ent y b) 0 = ent (ent y p) k) := by
+      obtain rfl : k = 0 := succ_inj _ _ (by rw [← ek, e, zero_add])
+      obtain ⟨a, ha, a1⟩ := nil
+      exact ⟨⟨a, ha, a1, fun i hi => absurd hi (not_lt_zero i)⟩, p, hp, e, rfl⟩
+    rcases H with c | ⟨q, hq, k', hk', c⟩ | ⟨q, hq, i, hi, k', hk', c⟩ | ⟨q, hq, i, hi, k', hk', c⟩
+    · exact short c.1
+    · obtain rfl : k' = k + 1 := c.1.symm.trans ek
+      have kq : k < len (ent v q) := (succ_le _ _).mp ((lt_succ_le _ _).mp hk')
+      constructor
+      · obtain ⟨a, a1, a2, a3⟩ := pre_ex (ent v q) k
+        obtain ⟨p', hp', e'⟩ := put (preR_mem (hv q hq) kq.le a1 ⟨a2, a3⟩) (.inr (.inl ⟨q, hq, k, kq.trans (lt_succ_self _), a2, a3⟩))
+        exact ⟨p', hp', e' ▸ a2, fun i hi => by rw [e', a3 i hi, c.2 i (hi.trans (lt_succ_self k))]⟩
+      · have ht := (hv q hq).2.1 k kq
+        obtain ⟨z, z1, z2, z3, z4, z5⟩ := trmR_ex (L := L) ht le_rfl
+        obtain ⟨p', hp', e'⟩ := put z1 (.inr (.inr (.inl ⟨q, hq, k, kq, _, lt_succ_self _, z2, z3, z4, z5⟩)))
+        refine ⟨p', hp', e' ▸ z2, ?_⟩
+        rw [e', c.2 k (lt_succ_self k), (nm_term z1 z2).1, ht.1, z3, seq_ext (nm_exp z1 z2).1 ht.2.2.1 z4 fun i hi => z5 i (z4 ▸ hi)]
+    · exact short c.1
+    · exact short c.1
+  · -- products
+    obtain ⟨hz, H⟩ := get hp
+    have done {t k' : 𝔐.N} {q i : 𝔐.N} (hq : q < len v) (hi : i < len (ent v q)) (et : t = ent (ent v q) i) (hk' : k' ≤ len (snd t)) (c : TrmR t k' (ent y p)) :
+        (∃ a, a < len y ∧ (len (ent y a) = 1 ∧ (fst (ent (ent y a) 0) = fst (ent (ent y p) 0) ∧ (len (snd (ent (ent y a) 0)) = k ∧ ∀ i, i < k → ent (snd (ent (ent y a) 0)) i = ent (snd (ent (ent y p) 0)) i)))) ∧
+          ∃ m, m < len y ∧ Mrk (ent (snd (ent (ent y p) 0)) k) (ent y m) := by
+      subst et
+      obtain rfl : k' = k + 1 := c.2.2.1.symm.trans ek
+      have kt : k < len (snd (ent (ent v q) i)) := (succ_le _ _).mp hk'
+      have ht := (hv q hq).2.1 i hi
+      constructor
+      · obtain ⟨z, z1, z2, z3, z4, z5⟩ := trmR_ex (L := L) ht kt.le
+        obtain ⟨p', hp', e'⟩ := put z1 (.inr (.inr (.inl ⟨q, hq, i, hi, k, kt.trans (lt_succ_self _), z2, z3, z4, z5⟩)))
+        exact ⟨p', hp', e' ▸ z2, by rw [e', z3, c.2.1], by rw [e', z4], fun i hi => by rw [e', z5 i hi, c.2.2.2 i (hi.trans (lt_succ_self k))]⟩
+      · obtain ⟨z, z1, z2⟩ := mrk_ex (D := D) (L := L) (ent (snd (ent (ent v q) i)) k)
+        obtain ⟨p', hp', e'⟩ := put z1 (.inr (.inr (.inr ⟨q, hq, i, hi, k, kt, z2⟩)))
+        exact ⟨p', hp', by rw [e', c.2.2.2 k (lt_succ_self k)]; exact z2⟩
+    rcases H with c | ⟨q, hq, k', hk', c⟩ | ⟨q, hq, i, hi, k', hk', c⟩ | ⟨q, hq, i, hi, k', hk', c⟩
+    · exact absurd (c.2.2.symm.trans ek) (succ_ne_zero k).symm
+    · obtain rfl : k' = 1 := c.1.symm.trans e
+      have q1 : 0 < len (ent v q) := (succ_le _ _).mp (by rw [zero_add]; exact (lt_succ_le _ _).mp hk')
+      have t := c.2 0 zero_lt_one'
+      exact done hq q1 rfl le_rfl ⟨e, by rw [t], by rw [t], fun i _ => by rw [t]⟩
+    · exact done hq hi rfl ((lt_succ_le _ _).mp hk') c
+    · obtain rfl : k = 0 := succ_inj _ _ (by rw [← ek, c.2.2.1, zero_add])
+      obtain ⟨a, ha, a1, a2, a3⟩ := un
+      exact ⟨⟨a, ha, a1, a2.trans c.2.1.symm, a3, fun i hi => absurd hi (not_lt_zero i)⟩, p, hp, by rw [c.2.2.2]; exact c⟩
+  · exact put (hv q hq) (.inr (.inl ⟨q, hq, _, lt_succ_self _, rfl, fun _ _ => rfl⟩))

@@ -1,0 +1,14 @@
+RoadWeakBaseRetBox: exit 0, peak 3398 MB, 6 s, 07:05
+RoadWeakBaseRetClo: exit 0, peak 3400 MB, 6 s, 07:05
+RoadWeakBaseRetCse: exit 0, peak 3406 MB, 6 s, 07:05
+RoadWeakBaseRetDep: exit 0, peak 3408 MB, 7 s, 07:05
+RoadWeakBaseRetFix: exit 0, peak 3396 MB, 6 s, 07:05
+RoadWeakBaseRetLow: exit 0, peak 3397 MB, 6 s, 07:05
+RoadWeakBaseRetMrg: exit 0, peak 3338 MB, 6 s, 07:06
+RoadWeakBaseRetMul: exit 0, peak 3397 MB, 6 s, 07:06
+RoadWeakBaseRetNam: exit 0, peak 3396 MB, 6 s, 07:06
+RoadWeakBaseRetOne: exit 0, peak 3396 MB, 6 s, 07:06
+RoadWeakBaseRetSen: exit 0, peak 3400 MB, 6 s, 07:06
+RoadWeakBaseRetTyp: exit 0, peak 3397 MB, 6 s, 07:06
+RoadWeakBaseRetWo: exit 0, peak 3395 MB, 6 s, 07:06
+END 07:06: 13 modules exit 0, 0 other
