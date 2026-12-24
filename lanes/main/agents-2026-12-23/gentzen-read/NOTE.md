@@ -2,7 +2,7 @@
 
 24 December 2026, Claude (Opus 5.6), a session of the same model as the author. I wrote `RoadWeakBaseFinNota` (the notations below ε₀), on which the target rests; I do not count as its reader.
 
-**State.** Part 1 (the plan, the hand proof, the program) is read. Of part 2, `GtzTrm` and `GtzSum` (commit 4ccf633) are read, section 5. For part 3 the reference is ready: `PA-REFERENCE.md`, `scratch/UsualPa.lean`; G7 itself does not exist yet.
+**State: finished.** Read without an error in a definition or statement: `GtzTrm`, `GtzSum` (section 5), `GtzDrv` (section 7), `GtzTre`, `GtzRed`, `GtzCtl` (section 9). So `pat_of_eps` has a second reader. The sentence (`GtzSen`, `GtzAri`) is my own work; `GtzSen` was read by A (`gentzen-page`). The comparison G7 was read by A and rests on my reference (`PA-REFERENCE.md`, `scratch/UsualPa.lean`); I have not read it.
 
 ## 1. Errors and gaps
 
@@ -89,6 +89,48 @@ The plan now takes a closed tree to be a derivation of PAT with an assignment of
 The author's new program is the design for G4. It avoids the trap of section 6: `ch(m, T)` takes the number m as an argument and changes the assignment only at the leaf that is the premise of the ∀. I went through `hdr`, `ch`, `Sub` by the table in section 3: right in each case. New against the plan: a cut inside a derivation first becomes a cut node of the tree, by a step of its own; its ordinal has a 1 added for that. Four runs of the author and one of mine (another start number) show no failure; with the trap switched on the program fails.
 *To look at in the module:* in the case "both principal" the recursion calls `ch(w, U)` with a new number w, the witness from the other side. So ch is a recursion in which the parameter changes, and RCA₀ needs a bound for w (or another form of the definition).
 
-## 9. Not done
+*Answer (section 9):* no bound by the code is needed; my hint to the author that "w ≤ code of the tree" is required was wrong.
 
-G4 to G6 as modules (reduction, sequence, sentence) and the comparison for G7 did not exist when I finished.
+## 9. `GtzTre` (24a52ef), `GtzRed` (1fafbc3), `GtzCtl` (e44478c)
+
+**No error found.** One inaccurate sentence on the page (below), none in the modules.
+
+*`GtzTre`.*
+- `In T X` is need₁ of the plan. At a leaf ⟨d, ρ⟩: the values of the formulas in `need d`, without the false closed literals, for *every* rule, so also for the conclusion of an induction; this was the error of section 1. Cut nodes remove C on the left and ¬C on the right, `sR` changes nothing. `in_nfls`: no tree has a false closed literal in its end sequent.
+- `Gd`: exactly the trees over leaves with `Der d`. C at a cut node is not required to be evaluated or closed. Nothing needs it: such a C matches no member of an end sequent, and then nothing is removed.
+- `tO`, `tg` are the table of the plan. The ordinal of a cut *node* has no extra 1; the cut *rule* in d has one, which pays for the step from the rule to the node.
+- `need`, `dO`, `dg`, `In`, `tO`, `tg`, `hdr`, `ch` have no fixed value at the number 0. Harmless here: 0 is no derivation and no tree. A formula for all models has to treat it (done in `GtzSen`).
+
+*`GtzRed`, against the table in section 3.*
+- `hdr` gives kind, formula and witness, `ch m T` the premise number m. All rows of the table are there, with the repair; the axiom case uses `in_nfls`.
+- *The trap of section 6 is avoided:* `upd` occurs in `chL` for ∀, at the leaf that is the premise, and in `chn` for the second premise of an induction; nowhere else. My control `all_refl`: for the derivation of ∀x x = x, the premise number m, for every m of the model, has exactly the end sequent m = m.
+- *Both sides principal:* `ch m` is the cut node on the same C, with the premise number w of one side; the formula added is the part w of C, or its negation. The cut on C stays, and the *kind* of the tree is "cut on the part w", of smaller rank. `sR` then makes a cut node of it.
+- `step` says for each premise: it is a tree, its notation is smaller, its rank bound not larger, its end sequent that of T with at most the added formula. That is the step lemma of the plan. `step_empty`: an empty end sequent and rank bound 0 leave only the kind "repetition".
+- `pat_of_eps`: the hypothesis is word for word the right side of `tru_epsSent`; it holds in models in every universe.
+
+*The bound for the witness.* The author is right. `rec_size` needs a size that falls (here the tree) and, for each argument x, a bound b(x) for the arguments that are called, where b may be **any** function of the model. In its proof the finitely many levels are bounded one after another by Σ⁰₁ bounding, which RCA₀ has. `ch m T` calls the numbers m, 0, 1 and w; all are at most m + 1 + w, and w comes from `hdr`, which is defined before and without m. So there is no circle.
+
+*Induction:* `step`, `chn_spec` and the two inductions in `pat_of_eps` are for statements "for all m, X" with a Δ⁰₁ matrix. As in the plan.
+
+*`GtzCtl`:* the clauses of `RulesFree` are those of `der_ax` to `der_cut` without the conditions on a, compared one by one; `free_empty` is right.
+
+*On the RCA₀ page, "The step":* "The cut on C becomes a cut on this part" is not what happens. The last rule becomes a cut on the part, and the cut on C stays in both premises. The example in the text shows it rightly. Correction in section 10.
+
+*Checks:* `scratch/AudRed.lean`, exit 0, standard axioms: `all_refl`; `first_ax` (from s = s, s ≠ s only the true one is in the end sequent); axioms of `step`, `step_empty`, `pat_of_eps`. Builds and replays of these modules not repeated.
+
+## 10. Suggested texts
+
+**ROADMAP.md.** Old: `sentence and comparison with second reader N:gentzen-page, the reduction still being read; N:gentzen-rca`
+New: `with second readers: sentence and comparison N:gentzen-page, system and reduction N:gentzen-read; N:gentzen-rca`
+
+**ROADMAP-DETAILS.md.** Old: `[Lean; sentence and comparison with second reader N:gentzen-page, the reduction still being read: ` New: `[Lean; second readers: sentence and comparison N:gentzen-page, system and reduction N:gentzen-read: `
+
+**lanes/main/weak-base/EXPOSITION.md.**
+- Old: `at present there is one, `pat_of_eps` in section 2.` New: `at present there is none.`
+- Old: `` `pat_of_eps` † `` New: `` `pat_of_eps` ``
+- Old: `the definitions of PAT: `gentzen-read`; the sentence: `gentzen-page`` New: `PAT and the reduction: `gentzen-read`; the sentence: `gentzen-page``
+- Old: `The cut on C becomes a cut on this part, which has a smaller rank.` New: `The last rule is then a cut on this part, which has a smaller rank; its two premises are Cut[C](T′ ; U) and Cut[C](T ; U′), with the premises T′ and U′ that belong to the part.`
+
+## 11. Not done
+
+`rec_size` was read for its hypotheses and the plan of its proof, not line by line. The comparison `gentzen-usual` was not read by me.
