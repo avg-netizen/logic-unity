@@ -1,0 +1,7 @@
+63 declarations, axioms: [Quot.sound, Classical.choice, propext]
+'LogicUnity.CrossRepo.MainBench.Cln.clos_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainBench.Cln.closed_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainBench.Cln.shifts_no' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Cln.resC_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Cln.resC_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ctl EXIT 0
