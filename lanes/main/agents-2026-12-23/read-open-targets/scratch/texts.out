@@ -1,0 +1,89 @@
+words before 3593 after the texts 3852 without the last section 3725
+### A. Wrong, or without its hypothesis
+
+1. **Line 81, CLOSURE on I, part 3**
+   Old: in one subcase the first failure is through a negated fact only
+   New: in the subcase that the next positive stage of every z < S is below S, the first failure is through a negated fact only
+
+2. **Line 75, before the table of CLOSURE on I**
+   Old: not always their negations, and fixes the points of F below S.
+   New: not always their negations, and fixes the points of F below S. The *next positive stage* of z is the least d ≥ z such that every F has such a map into the points below d that fixes the points of F below z.
+
+3. **Line 79**
+   Old: and S reached in finitely many positive stages
+   New: and S reached from some point below it in finitely many positive stages
+
+4. **Line 83**
+   Old: S = K needs a failure excluded in all three. No failure is known to occur.
+   New: S = K needs a failure excluded in all three; part 2 must not occur at all. No failure is known to occur. None of the three comes first.
+
+5. **Line 103, CLOSURE on E: the logic of the last sentence**
+   Old: S_E = C_E needs all three excluded.
+   New: To prove S_E = C_E it is enough to exclude all three in the setting of `left_three`; case 1 taken alone does occur, under a normal measure (`strict_pin_occurs`, N:check-closure-e).
+
+6. **Line 103, walls**
+   Old: *walls*, points past which certain rows can be moved freely, come
+   New: *walls*, points p such that no row with a roof above p moves an entry at or below p (and one more condition), come
+
+7. **Line 160, RECOVER**
+   Old: the patterns can differ already at one point (`separation`)
+   New: the patterns can differ already at one point, under total F (`separation`)
+
+8. **Line 156**
+   Old: | one arbitrary point | the same
+   New: | one arbitrary point, which may be another one for each mover | the same
+
+9. **Line 48, WITNESSES**
+   Old: If the old chart is minimal, is the new one? For every valid tape and every suitable row with a request. Lean: `DyadicTests.Universal H`, where H is total F.
+   New: If F is total and the old chart is minimal, is the new one, for every valid tape and every suitable row (one to which the completion applies) with a request? Lean: `DyadicTests.Universal H`.
+
+10. **Line 50**
+   Old: For *least* charts this cannot happen (
+   New: For *least* charts this cannot happen, also under total F (
+
+11. **Line 52**
+   Old: has parameters q, d (powers of two) and n. A
+   New: has parameters q, d (powers of two) and n, with 2d ≤ n and n + 1 < q; all rows on it assume total F. A
+
+12. **Line 52, end**
+   Old: "Comparison": every bad reply is beaten by a good one.
+   New: "Comparison": certain numbers have a *height* and are good or bad; for every bad one there is a good one that is higher, up to a fixed bound, or smaller at the same height.
+
+13. **Line 56**
+   Old: | all other tapes | everything open |
+   New: | tapes outside the two families | everything open |
+
+### B. For the reader
+
+1. **Line 95, CLOSURE on E**
+   Old: there is a certain cut u, everything before it is dealt with,
+   New: there is a certain point u, everything from an earlier point up to it is dealt with,
+
+2. **Line 59**
+   Old: | raised, n = 4d, the triple exists | **first open case of this family**: the comparison at one height (
+   New: | raised, n = 4d, the triple exists (for d ≥ 4 no result found that decides whether it does) | **first open case of this family**: the comparison at one height (
+
+3. **Line 13, letters**
+   Old: it is not proved here without it.
+   New: it is not proved here without it. Letters with a second use: (F) is the question of section 2; F in sections 3 and 4 is a finite set; H inside a Lean name is a proof of total F.
+
+4. **Line 6, names**
+   Old: the full ones are in `agents-2026-12-23/open-targets/scratch/Names.log`.
+   New: the full ones are in `agents-2026-12-23/open-targets/scratch/Names.log`, except `left_over`, `left_three` and `strict_pin_occurs`, which are in the scratch files of the notes named with them, not in the library.
+
+5. **Line 111, CROSS-ROOT**
+   Old: and of a larger class `OrdA` (`NamesA`):
+   New: and of a larger class `OrdA` (`NamesA`), both defined by closure under fixed operations on tapes:
+
+6. **Line 193, Track A**
+   Old: where κ₄ ≥ 256
+   New: where κ₄ is the first number that u₄ moves; κ₄ ≥ 256
+
+7. **Line 93**
+   Old: (N:closure-e-transfer).
+   New: (N:closure-e-transfer, no second reader yet).
+
+8. **Line 38, RANK**
+   Old: open for every n; lower bounds only
+   New: open for every n; only lower bounds, unless one adds a hypothesis
+
