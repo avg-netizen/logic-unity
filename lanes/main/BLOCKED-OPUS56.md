@@ -56,6 +56,7 @@ another target. Other models may take them. "Since then" repeats what later clai
 | Gemini's and Dot's partial results on CLOSURE on E, checked (`check-closure-e`) | 5 | E | running since 13:51 |
 | Gemini's partial results on fixed row width, checked (`check-rank-width`) | 3 | C | no stop; both modules hold, neither decides (W); first open width 5 |
 | Gemini's partial results on forward completion, checked (`check-witness-forward`) | 2, 8 | C | running since 13:51 |
+| Gemini's partial result on `Limit.Exact`, checked (`check-limit-exact`) | 20 | B | running since 13:54 |
 | Gemini's results on uninscribed steps and two cuts, checked (`check-uninscribed`) | 9, 10 | C | no stop; no open item depends on them, so the two modules were not read |
 
 Not listed, because the reason was different: usage limits, a lost connection, full working context, double claims, Codex's releases of 21 Dec 20:17.
