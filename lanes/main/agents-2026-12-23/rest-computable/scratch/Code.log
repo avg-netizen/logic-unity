@@ -1,0 +1,10 @@
+'LogicUnity.CrossRepo.RestRead.missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RestRead.names_without' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity.CrossRepo.GeminiCrossRootRestDecide3.decRestK: noncomputable false; compiled code true
+LogicUnity.CrossRepo.GeminiCrossRootRestDecide3.decClosingG: noncomputable false; compiled code true
+LogicUnity.CrossRepo.GeminiCrossRootRestDecide3.decExprG: noncomputable false; compiled code true
+LogicUnity.CrossRepo.GeminiCrossRootRestDecide3.decIndexG: noncomputable false; compiled code true
+LogicUnity.CrossRepo.GeminiCrossRootRestDecide3.decExistsMK: noncomputable false; compiled code true
+LogicUnity.CrossRepo.GeminiCrossRootRestDecide3.mBound: noncomputable false; compiled code true
+LogicUnity.CrossRepo.GeminiCrossRootRestDecide3.kBound: noncomputable false; compiled code true
+EXIT 0

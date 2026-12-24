@@ -1,0 +1,7 @@
+libc++abi: terminating due to uncaught exception of type lean::throwable: deep recursion was detected at 'interpreter' (potential solution: increase elaboration stack size using the `lean --tstack` flag). This flag can be set in the `weakLeanArgs` field of the Lake configuration. Further details are available in the Lean reference manual at https://lean-lang.org/doc/reference/4.32.0-rc1/find/?doma
+interpreter stacktrace:
+
+./run.sh: line 4: 450197 Aborted                    (core dumped) /home/other/storage/projects/palace2/projects/gemini-mcp/bin/lean-slot lean +leanprover/lean4:v4.32.0-rc1 "${1:-Check.lean}"
+EXIT 134
+ended with 0
+[the stack trace, all lines Calc.firstSome, is left out]
