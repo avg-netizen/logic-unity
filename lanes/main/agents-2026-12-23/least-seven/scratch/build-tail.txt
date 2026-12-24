@@ -1,0 +1,14 @@
+info: LogicUnity/CrossRepo/RoadMixedLeastSix.lean:199:0: 'LogicUnity.CrossRepo.RoadMixedLeastSix.floor_not_admitted' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6160/6160] Built LogicUnity.CrossRepo.RoadMixedLeastSeven (4.1s)
+info: LogicUnity/CrossRepo/RoadMixedLeastSeven.lean:217:0: 'LogicUnity.CrossRepo.RoadMixedLeastSeven.quad_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadMixedLeastSeven.lean:218:0: 'LogicUnity.CrossRepo.RoadMixedLeastSeven.quad_raise' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadMixedLeastSeven.lean:219:0: 'LogicUnity.CrossRepo.RoadMixedLeastSeven.seven_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadMixedLeastSeven.lean:220:0: 'LogicUnity.CrossRepo.RoadMixedLeastSeven.seven_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadMixedLeastSeven.lean:221:0: 'LogicUnity.CrossRepo.RoadMixedLeastSeven.gain_seven_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadMixedLeastSeven.lean:222:0: 'LogicUnity.CrossRepo.RoadMixedLeastSeven.no_least_of_smaller' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LogicUnity/CrossRepo/RoadMixedLeastSeven.lean:223:0: 'LogicUnity.CrossRepo.RoadMixedLeastSeven.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadMixedLeastSeven.lean:224:0: 'LogicUnity.CrossRepo.RoadMixedLeastSeven.seven_least_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (6160 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 372684 kB
