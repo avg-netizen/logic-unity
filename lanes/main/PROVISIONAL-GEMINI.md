@@ -46,7 +46,7 @@ The files that cite such results now say so at their head; the lines themselves 
 
 To be read next, since the most rests on them: the definitions and headers of `PointerCoverExactCompare` (A-R2285), `RnCategoricity`, `PointerCoverBetaCalculus` (A-R2313). **Read, N:check-gemini-2; texts corrected:** `RnCategoricity` (order-one part) and `PointerCoverExactCompare` hold as stated; A-R2313 holds, but says less: it is Carlson's infinitary propositional calculus with ranks, not his β-calculus, and tapes replace only the ordinals below their order type. Not read: the order-two part of `RnCategoricity` beyond its statements; the proofs line by line.
 
-One exception, in the proof only: that the finite form is true on ℕ (`ffmArSent_nat`, `flmArSent_nat`) uses 15 older modules that notes ascribe to Gemini, among them `RnRespectingForestWQO`. Lean checks these proofs, and the two statements use no definition from them.
+One exception, in the proof only, and now avoidable: the older proofs that the finite form is true on ℕ (`ffmArSent_nat`, `flmArSent_nat`, and `flm_tapes` for tapes as finite tables) use 15 older modules that notes ascribe to Gemini, among them `RnRespectingForestWQO`, and 30 modules `Dot*`. Lean checks these proofs, and the two sentences use no definition from them. The same two sentences have a second proof without any of these modules, by soundness from Π¹₁-CA₀ (`ffm_true`, `flm_true` in `RoadWeakBaseKpiNat`; N:kruskal-above, section 6; no second reader yet). For `flm_tapes` there is only the older proof.
 
 From A's reading:
 
