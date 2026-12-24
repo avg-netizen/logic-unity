@@ -1,0 +1,4 @@
+bigrun: exit 0, peak 4936 MB
+leanchecker RoadCrossRootOrdETest RoadCrossRootOrdETestComp: exit 0
+bigrun: exit 0, peak 2002 MB
+leanchecker RoadCrossRootOrdETestOut: exit 0

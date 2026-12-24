@@ -1,3 +1,6 @@
  Quot.sound]
 Build completed successfully (6608 jobs).
 EXIT 0 ; PEAK anonymous memory of a descendant: 398728 kB
+info: LogicUnity/CrossRepo/RoadCrossRootOrdETestComp.lean:86:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Comp.ordE_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (6611 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 372728 kB
