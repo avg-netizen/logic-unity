@@ -13,6 +13,8 @@ import LogicUnity.CrossRepo.RoadCrossRootMainBenchPclDef
 import LogicUnity.CrossRepo.RoadCrossRootMainBenchPrdConst
 import LogicUnity.CrossRepo.RoadCrossRootMainBenchPrdDef
 import LogicUnity.CrossRepo.RoadCrossRootMainCoitElemFail
+import LogicUnity.CrossRepo.RoadCrossRootMainCoitSamDiag
+import LogicUnity.CrossRepo.RoadCrossRootMainCoitSamUnif
 import LogicUnity.CrossRepo.RoadCrossRootMainCoitStepIter
 import LogicUnity.CrossRepo.RoadCrossRootMainCoitTruExample
 import LogicUnity.CrossRepo.RoadCrossRootMainCoitTruSet
@@ -32,6 +34,8 @@ import LogicUnity.CrossRepo.RoadCrossRootMainMeasPrdFour
 import LogicUnity.CrossRepo.RoadCrossRootMainMeasSumComp
 import LogicUnity.CrossRepo.RoadCrossRootMainMeasSumName
 import LogicUnity.CrossRepo.RoadCrossRootMainMeasSumOrder
+import LogicUnity.CrossRepo.RoadCrossRootMainPlainIterProof
+import LogicUnity.CrossRepo.RoadCrossRootMainPlainIterUnique
 import LogicUnity.CrossRepo.RoadCrossRootMainPlainMeasBase
 import LogicUnity.CrossRepo.RoadCrossRootMainPlainMeasProof
 import LogicUnity.CrossRepo.RoadCrossRootMainPlainMoreProof
@@ -46,6 +50,10 @@ import LogicUnity.CrossRepo.RoadCrossRootMainPlainMoreProof
 #print axioms LogicUnity.CrossRepo.PlainMeas.one_measure_plus
 #check @LogicUnity.CrossRepo.PlainMeas.condensation
 #print axioms LogicUnity.CrossRepo.PlainMeas.condensation
+#check @LogicUnity.CrossRepo.PlainMeas.iterates_exist_all
+#print axioms LogicUnity.CrossRepo.PlainMeas.iterates_exist_all
+#check @LogicUnity.CrossRepo.PlainMeas.iterates_unique_all
+#print axioms LogicUnity.CrossRepo.PlainMeas.iterates_unique_all
 #check @LogicUnity.CrossRepo.PlainMeas.level_iterates_exist
 #print axioms LogicUnity.CrossRepo.PlainMeas.level_iterates_exist
 #check @LogicUnity.CrossRepo.PlainMeas.iterates_unique
@@ -68,6 +76,10 @@ import LogicUnity.CrossRepo.RoadCrossRootMainPlainMoreProof
 #print axioms LogicUnity.CrossRepo.PlainMeas.maps_elementary_card
 #check @LogicUnity.CrossRepo.MainCoitPart.Cert.exists_bad
 #print axioms LogicUnity.CrossRepo.MainCoitPart.Cert.exists_bad
+#check @LogicUnity.CrossRepo.MainCoitPart.Sam.levels_disagree
+#print axioms LogicUnity.CrossRepo.MainCoitPart.Sam.levels_disagree
+#check @LogicUnity.CrossRepo.MainCoitPart.Sam.not_initial
+#print axioms LogicUnity.CrossRepo.MainCoitPart.Sam.not_initial
 #check @LogicUnity.CrossRepo.PlainMeas.small_level
 #print axioms LogicUnity.CrossRepo.PlainMeas.small_level
 #check @LogicUnity.CrossRepo.PlainMeas.no_normal_countable
@@ -82,6 +94,8 @@ import LogicUnity.CrossRepo.RoadCrossRootMainPlainMoreProof
 #print axioms LogicUnity.CrossRepo.MainCoitPart.Tru.truth_not
 #check @LogicUnity.CrossRepo.MainCoitPart.Tru.countable_unique
 #print axioms LogicUnity.CrossRepo.MainCoitPart.Tru.countable_unique
+#check @LogicUnity.CrossRepo.MainCoitPart.Sam.no_unif_level
+#print axioms LogicUnity.CrossRepo.MainCoitPart.Sam.no_unif_level
 #check @LogicUnity.CrossRepo.MainMeasSum.sumDecided
 #print axioms LogicUnity.CrossRepo.MainMeasSum.sumDecided
 #check @LogicUnity.CrossRepo.MainMeasSum.all_named

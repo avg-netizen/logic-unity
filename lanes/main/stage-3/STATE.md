@@ -16,7 +16,7 @@ State of 23 December 2026, written for people who work on it. In words: `EXPOSIT
 
 ## Levels L_δ[V] (`CoitLev*`, `CoitInn*`, `CoitStep*`, `CoitDir*`, `CoitCond*`, `CoitAgree*`)
 
-- The main theorems from plain definitions: `PlainMeas` (9 statements), `PlainMore` (10), proofs in `PlainMeasProof`, `PlainMoreProof`. The clauses of `IsIteration` determine the iterate for well-orders only; for a dense order without first element they also allow the constant system. So for other orders use the library's iterate: `siter_isIter` (all linear orders).
+- The main theorems from plain definitions: `PlainMeas` (9 statements), `PlainMore` (10), proofs in `PlainMeasProof`, `PlainMoreProof`. The clauses of `IsIteration` determine the iterate for well-orders only; for a dense order without first element they also allow the constant system. For all linear orders use `IsIterateAt` (`PlainIter`): `iterates_exist_all`, `iterates_unique_all`.
 - Stages of an iteration are levels (`stage`), the maps between them (`pi_fix`, `pi_kap`, `pred_iff`), iterating a stage (`stage_add`), agreement at a club of stages (`agree_club`), the measure of a stage is in no later stage (`pred_notin`).
 - Łoś's theorem for all formulas iff witnesses can be chosen by functions of the level (`los_all_iff`); for a cardinal δ > κ iff no cofinal function κ → δ is definable over the level (`card_unif_iff`); failure for some δ (`exists_bad`).
 - Closed δ that are not ample: `not_ample`, `same_sets_iff`, `exists_flip`.
@@ -37,6 +37,6 @@ State of 23 December 2026, written for people who work on it. In words: `EXPOSIT
 ## Open
 
 - Two-sided strength, use in a proof, several measures.
-- Uniqueness for general levels below κ⁺, and whether of two levels with the same κ one is an initial part of the other; elementary maps for cardinals δ with cof δ = cof κ; an example not taken from a normal measure on all subsets.
+- Levels below κ⁺ with the same κ can disagree (`Sam.levels_disagree`, `Sam.not_initial`, with the assumption that every subset of κ × κ is in some L_a[U]; without it by hand). Open: whether κ determines the levels with definable elements without `Unif` (`Unif` can fail, `Sam.no_unif_level`); elementary maps for cardinals δ with cof δ = cof κ; an example not taken from a normal measure on all subsets.
 - Occurrence and minimal copies for patterns with sums and moving maps; one theorem for calculi with functions of L_δ[V] (`lanes/main/BLOCKED-OPUS56.md`, entries 21 and 22; open to others).
 - Carlson's closure `Ca`: a list of axioms. Products: axioms for the closed patterns (`pcl`) in terms of the facts alone; so far the class is given by a program that reads names (`closed-products`).
