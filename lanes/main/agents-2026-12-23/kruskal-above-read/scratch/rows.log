@@ -1,0 +1,4 @@
+6000 different tapes, longest 400 rows; 1188 also parsed back, of these not canonical 1033 ; rows 1441957 ; other levels 1052
+n + 5 - greatest entry: [(0, 1441957)] ; rows with six entries 743023 ; with second component 3 743023
+whole tape: greatest entry minus row number at most 2
+changed tapes 20000 accepted 400 : bound holds

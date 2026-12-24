@@ -1,0 +1,20 @@
+Check.lean:115:40: warning: Variable name `V` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Check.lean:115:63: warning: Variable name `p` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'LogicUnity.CrossRepo.WeakBase.KpiRead.textbook' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.KpiRead.textbook'' depends on axioms: [propext, Classical.choice, Quot.sound]
+@sb_RR : ∀ {𝔐 : Model} [inst : RCA0 𝔐] (p : 𝔐.N), Leg p → ∀ (k : 𝔐.N), Sb (nu 5) (RR k p)
+@rcg_cap : ∀ {𝔐 : Model} [inst : RCA0 𝔐], SigmaCA 𝔐 → ∀ (N : 𝔐.N), ∃ b, ∀ (U : 𝔐.N), Ls U → Rcg U → leng U ≤ N → U ≤ b
+cov_flm_aca : Prv ACA (Uni.covSent ⟹ Fnl.flmArSent)
+pi1_ffm : Prv PI1 Fnf.ffmArSent
+'LogicUnity.CrossRepo.WeakBase.KpiRead.same' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Kpi.pi1_kt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Kpi.pi1_flm' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT 0

@@ -1,0 +1,54 @@
+128 constants
+LogicUnity.CrossRepo.WeakBase.Kpi.PiCA.one: [ext_set]
+LogicUnity.CrossRepo.WeakBase.Kpi.ext_set: [leftmost]
+LogicUnity.CrossRepo.WeakBase.Kpi.PiCA.sigma: [good_of, leftmost]
+LogicUnity.CrossRepo.WeakBase.Kpi.compr: [pi1_aca]
+LogicUnity.CrossRepo.WeakBase.Kpi.PiCA: [kt_pi,
+ pi1_allKT,
+ pi1_kt,
+ good_of,
+ ext_set,
+ leftmost,
+ pi1_iff,
+ sigma,
+ pi1_prv,
+ one,
+ pi1_aca,
+ pi1_nat,
+ compr]
+LogicUnity.CrossRepo.WeakBase.SigmaCA: [cov_flm_aca,
+ cov_ffm_aca,
+ ffm_of_cov,
+ konig,
+ rcg_cap,
+ list_cap,
+ good_of,
+ leftmost,
+ often,
+ thin,
+ sigma]
+LogicUnity.CrossRepo.WeakBase.all_sig0: [konig, list_cap, leftmost, often, thin]
+LogicUnity.CrossRepo.WeakBase.ex_sig0: [konig, list_cap, thin]
+LogicUnity.CrossRepo.WeakBase.RCA0.bounding: [konig, often]
+Where.lean:14:40: warning: Variable name `n` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+LogicUnity.CrossRepo.WeakBase.Kpi.pi1_kt: 19 modules of the project, from the list or Dot/Gemini by name: 0 []
+LogicUnity.CrossRepo.WeakBase.Kpi.pi1_cod: 44 modules of the project, from the list or Dot/Gemini by name: 0 []
+LogicUnity.CrossRepo.WeakBase.Kpi.pi1_cov: 33 modules of the project, from the list or Dot/Gemini by name: 0 []
+LogicUnity.CrossRepo.WeakBase.Kpi.cov_ffm_aca: 49 modules of the project, from the list or Dot/Gemini by name: 0 []
+LogicUnity.CrossRepo.WeakBase.Kpi.cov_flm_aca: 48 modules of the project, from the list or Dot/Gemini by name: 0 []
+LogicUnity.CrossRepo.WeakBase.Kpi.pi1_ffm: 53 modules of the project, from the list or Dot/Gemini by name: 0 []
+LogicUnity.CrossRepo.WeakBase.Kpi.pi1_flm: 52 modules of the project, from the list or Dot/Gemini by name: 0 []
+LogicUnity.CrossRepo.WeakBase.Kpi.kt_true: 20 modules of the project, from the list or Dot/Gemini by name: 0 []
+LogicUnity.CrossRepo.WeakBase.Kpi.cod_true: 45 modules of the project, from the list or Dot/Gemini by name: 0 []
+LogicUnity.CrossRepo.WeakBase.Kpi.cov_true: 34 modules of the project, from the list or Dot/Gemini by name: 0 []
+LogicUnity.CrossRepo.WeakBase.Kpi.ffm_true: 54 modules of the project, from the list or Dot/Gemini by name: 0 []
+LogicUnity.CrossRepo.WeakBase.Kpi.flm_true: 53 modules of the project, from the list or Dot/Gemini by name: 0 []
+LogicUnity.CrossRepo.WeakBase.Fnl.flmArSent_nat: 581 modules of the project, from the list or Dot/Gemini by name: 45 [RnIndexOmegaOmega,
+ DotConeCompactRankMass,
+ DotConeCompactRankGain,
+ DotConeDonorStep]
+EXIT 0
