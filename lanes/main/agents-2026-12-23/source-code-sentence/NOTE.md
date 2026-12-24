@@ -65,3 +65,5 @@ new:
 
 new:
 > [Lean, second reader of the paper proof and of the statements in Lean `lanes/main/agents-2026-12-23/audit-unique/NOTE.md`]. As single sentences that RCA₀ derives: these facts (`prt_prv`, `urd_prv`, `ord_prv`), "legal sources with the same rows have the same tree" and covering without the parser (`tree_prv`, `ctr_prv`, `pcv_prv`), and "no sequence of legal sources descends iff no sequence of canonical codes descends" (`src_code_prv`) [Lean, `RoadWeakBaseSoc*`, not audited, `lanes/main/agents-2026-12-23/source-code-sentence/NOTE.md`].
+
+**Correction, 24 December:** the remark above that no theorem compares `Leg` on ℕ with legality in the library is wrong. The theorem is `leg_std` in `RoadWeakBaseTapStdParse`; a summary is `legal_nat` (`../legal-std/NOTE.md`).

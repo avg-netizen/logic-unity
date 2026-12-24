@@ -35,3 +35,5 @@
 ## Suggested texts
 
 In the texts of `source-code-sentence/NOTE.md` for ROADMAP.md and ROADMAP-DETAILS.md: "not audited" becomes "second reader N:audit-combined-11" (three times in ROADMAP.md) and "second reader `lanes/main/agents-2026-12-23/audit-combined-11/NOTE.md`" (once in ROADMAP-DETAILS.md).
+
+**Correction, 24 December:** the remark above that no theorem compares `Leg` on ℕ with legality in the library is wrong. The theorem is `leg_std` in `RoadWeakBaseTapStdParse`; a summary is `legal_nat` (`../legal-std/NOTE.md`).
