@@ -1,0 +1,8 @@
+'LogicUnity.CrossRepo.ReadTwoPins.mine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.ReadTwoPins.gives_P' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.ReadTwoPins.local_guard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.ReadTwoPins.relCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.ReadTwoPins.wall_is' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.ReadTwoPins.from_old' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.ReadTwoPins.law_of_L' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.ReadTwoPins.cases_done' depends on axioms: [propext, Classical.choice, Quot.sound]
