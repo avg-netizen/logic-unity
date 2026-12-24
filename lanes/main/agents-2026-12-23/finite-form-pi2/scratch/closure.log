@@ -1,0 +1,18 @@
+list: 345 names; 99 of them are imported here
+LogicUnity.CrossRepo.WeakBase.Fnf.Pit.flm_pi2_prv: 7017 constants, 0 not found, 2150 from 47 project modules; declared in modules of the list or Gemini*/Dot*: 0, modules []
+LogicUnity.CrossRepo.WeakBase.Fnf.Pit.ffm_pi2_prv: 7038 constants, 0 not found, 2171 from 48 project modules; declared in modules of the list or Gemini*/Dot*: 0, modules []
+LogicUnity.CrossRepo.WeakBase.Fnf.Pit.pat_pi1_prv: 6118 constants, 0 not found, 1282 from 24 project modules; declared in modules of the list or Gemini*/Dot*: 0, modules []
+LogicUnity.CrossRepo.WeakBase.Fnf.Pit.pa_pi1_prv: 6276 constants, 0 not found, 1439 from 29 project modules; declared in modules of the list or Gemini*/Dot*: 0, modules []
+LogicUnity.CrossRepo.WeakBase.Fnf.Pit.flmPi2_shape: 3694 constants, 0 not found, 1086 from 25 project modules; declared in modules of the list or Gemini*/Dot*: 0, modules []
+LogicUnity.CrossRepo.WeakBase.Fnf.Pit.ffmPi2_shape: 3702 constants, 0 not found, 1094 from 26 project modules; declared in modules of the list or Gemini*/Dot*: 0, modules []
+LogicUnity.CrossRepo.WeakBase.Fnf.Pit.patPi1_shape: 3387 constants, 0 not found, 750 from 18 project modules; declared in modules of the list or Gemini*/Dot*: 0, modules []
+LogicUnity.CrossRepo.WeakBase.Fnf.Pit.paPi1_shape: 3300 constants, 0 not found, 707 from 21 project modules; declared in modules of the list or Gemini*/Dot*: 0, modules []
+LogicUnity.CrossRepo.WeakBase.Fnf.Pit.flmPi2_patPi1_prv: 8404 constants, 0 not found, 3538 from 66 project modules; declared in modules of the list or Gemini*/Dot*: 0, modules []
+LogicUnity.CrossRepo.WeakBase.Fnf.Pit.flmPi2_paPi1_prv: 8738 constants, 0 not found, 3788 from 71 project modules; declared in modules of the list or Gemini*/Dot*: 0, modules []
+LogicUnity.CrossRepo.WeakBase.Fnf.Pit.ffmPi2_flmPi2_prv: 6457 constants, 0 not found, 1693 from 44 project modules; declared in modules of the list or Gemini*/Dot*: 0, modules []
+LogicUnity.CrossRepo.WeakBase.Fnf.Pit.ar_pi: 4029 constants, 0 not found, 1374 from 35 project modules; declared in modules of the list or Gemini*/Dot*: 0, modules []
+LogicUnity.CrossRepo.WeakBase.Fnf.Pit.pi_nat: 9891 constants, 0 not found, 4847 from 90 project modules; declared in modules of the list or Gemini*/Dot*: 0, modules []
+
+real	0m19.402s
+user	0m17.550s
+sys	0m1.916s

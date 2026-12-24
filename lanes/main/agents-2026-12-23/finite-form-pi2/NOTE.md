@@ -15,3 +15,29 @@ The present formulas (`Af` in `FnfArr`) say "some table s satisfies the clauses,
 Hence "each sequence of n tapes with the bound on the rows has a good pair" is decidable, and the finite form is ∀k ∃n over a decidable part; its two number quantifiers ∃n ∃x can be joined.
 
 **Consistency.** "No d with Der(d) and need(d) = 0" is ∀d over a decidable part, so ∀x θ with θ bounded.
+
+## 2. In Lean
+
+**What is missing.** In the sentences the inner variable w is a bound for n and for the witness of the decidable part together, not n itself; that the part in k and n is decidable is a separate definition (`flmDec`, `ffmDec`). Likewise x in ∀x θ bounds the derivation and its witness. Nothing is said on the size of n, on simpler forms, or on strength. The formulas are not printed or counted. The second reader is missing.
+
+**Proved** [Lean], in `RoadWeakBasePitCov`, `RoadWeakBasePitSen`:
+
+- `flm_pi2_prv : Prv RCA (flmArSent ⟺ flmPi2)`, `ffm_pi2_prv : Prv RCA (ffmArSent ⟺ ffmPi2)`, with `flmPi2_shape`, `ffmPi2_shape : ∃ θ : Fml Tm 2 0, Bdd θ ∧ … = θ.ex.all`.
+- `pat_pi1_prv : Prv RCA (patArSent ⟺ patPi1)`, `pa_pi1_prv : Prv RCA (paArSent ⟺ paPi1)`, with `patPi1_shape`, `paPi1_shape : ∃ θ : Fml Tm 1 0, Bdd θ ∧ … = θ.all`.
+- `flmPi2_patPi1_prv`, `flmPi2_paPi1_prv`, `ffmPi2_flmPi2_prv`: the known implications for the new sentences. `ar_pi`: no set variable in the four sentences. `pi_nat`: they are true on ℕ.
+- `flmDec`, `ffmDec : Pf …`: "each sequence of n tapes within the bound has a good pair", for k and n, and its negation are each ∃x θ with bounded θ, one θ for all models of RCA₀.
+- `le_rp`, `le_cap`, `good_iff` (`RoadWeakBasePitFin`): the explicit bound for the sequences, in every model of RCA₀.
+
+`Bdd` admits =, <, "t ∈ X" for a free set variable X, ¬, ∧ and ∀x < t with x not in t; here there is no free set variable. Control: `not_bdd`.
+
+**How.** `RoadWeakBasePitArr` has the class (`Sg`, `Pf`, `PfF`) with the rules of `FnfArr`; the recursion rule `PfF.rec1` rests on `ctab_iff` (closed tables). `PitArl`, `PitArw`, `PitArp`, `PitPat` are the definitions of `FnfArl`, `FnfArw`, `FnfArp`, `GtzAri`, `FnfPa` with changed names, made by the scripts `scratch/gen_arr.py`, `gen3.py`, `gen_pat.py`; the recursions were not rewritten.
+
+**Checks.** Official build, axioms (three standard ones), kernel replay of the eight modules: `scratch/build.log`, `scratch/replay.log`. No constant in the statements or proofs of the theorems above is declared in a module of the list of modules ascribed to Gemini or in a module `Dot*` (`scratch/closure.log`); 99 modules of the list are imported through older modules and not used.
+
+## 3. Texts
+
+ROADMAP-DETAILS.md, one place. Old: "Modules `RoadWeakBaseFnl*`, NOTE section 5, second reader N:reader-1." New: the same sentence, followed by
+
+"RCA₀ derives that `flmArSent` and `ffmArSent` are equivalent to sentences ∀k ∃w θ, and `patArSent` and `paArSent` to sentences ∀x θ, where θ has bounded quantifiers only and no set variable (`flm_pi2_prv`, `ffm_pi2_prv`, `pat_pi1_prv`, `pa_pi1_prv`; the forms: `flmPi2_shape`, `ffmPi2_shape`, `patPi1_shape`, `paPi1_shape`); w bounds n together with a witness, and nothing is said on the size of n [Lean; `RoadWeakBasePit*`, N:finite-form-pi2, no second reader yet]."
+
+The headers of `RoadWeakBaseFnfAri`, `FnlSen`, `FnfPa` say "Not claimed: a bound on the quantifiers"; that stays true of those modules.
