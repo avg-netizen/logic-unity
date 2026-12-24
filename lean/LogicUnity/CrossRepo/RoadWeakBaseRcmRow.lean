@@ -240,7 +240,7 @@ structure IsL (T k P Q m : 𝔐.N) : Prop where
   nm : Nm T m = nu 4
   fe : Fe T m = nu 3
   s1 : Sh T (m + 1) = 0
-  pad : ∀ y, m < y → y < m + (tbl k + nu 4) → Nm T y = m ∧ Fe T y < nu 4 ∧ Sh T y ≠ nu 4
+  pad : ∀ y, m < y → y < m + (tbl k + nu 4) → Nm T y = m ∧ (Fe T y = 0 ∨ Fe T y = nu 3) ∧ Sh T y ≠ nu 4
   sb : Sh T (m + tbl k) = 1 + 1
   sc : Sh T (m + (tbl k + nu 2)) = 1 + 1 + 1
   sd : Sh T (m + (tbl k + nu 3)) = 0
@@ -272,18 +272,18 @@ theorem up_gm {o w : 𝔐.N} (g : Gm G d) (o0 : 0 < o) (ho : o ≤ nu 4 + d) : G
     · exact this.trans_le (by rw [← add_assoc]; exact le_self_add)
     · rw [← add_assoc]; exact add_lt_add_left this w
   · rw [g.h x h, up, if_neg (not_lt.mpr (ho.trans (by rw [add_comm x d, add_comm _ d]; exact add_le_add_right h d))), add_assoc]
-theorem up_pad (ho : nu 5 ≤ o) (h : Pad o r) (H : Im (up o w) r r') (l : o + w < y) : nmd y r' = o + w ∧ fe r' < nu 4 ∧ shp r' ≠ nu 4 := by
+theorem up_pad (ho : nu 5 ≤ o) (h : Pad o r) (H : Im (up o w) r r') (l : o + w < y) : nmd y r' = o + w ∧ (fe r' = 0 ∨ fe r' = nu 3) ∧ shp r' ≠ nu 4 := by
   have l0 : 0 < o := (nu_lt (i := 0) (by decide)).trans_le ho
   have l3 : nu 3 < o := (nu_lt (by decide)).trans_le ho
   obtain ⟨r0, h⟩ := h
   have r0' : r' ≠ 0 := fun e => r0 (H.z.mp e)
   rcases h with ⟨a, b⟩ | ⟨a, b⟩
   · have a' : fe r' = 0 := by rw [H.f, a, up, if_pos l0]
-    exact ⟨by rw [nmd, if_pos a', H.k, b, up, if_neg (lt_irrefl _)], by rw [a']; exact nu_lt (i := 0) (by decide), by rw [shp0 a' r0']; exact nu4_ne.1.symm⟩
+    exact ⟨by rw [nmd, if_pos a', H.k, b, up, if_neg (lt_irrefl _)], Or.inl a', by rw [shp0 a' r0']; exact nu4_ne.1.symm⟩
   · have a' : fe r' = nu 3 := by rw [H.f, a, up, if_pos l3]
     have b' : e3 r' = o + w := by rw [H.h, b, up, if_neg (lt_irrefl _)]
     have n : fe r' ≠ 0 := by rw [a']; exact nu3_ne
-    refine ⟨by rw [nmd, if_neg n, if_pos (by rwa [b']), b'], by rw [a']; exact nu_lt (by decide), ?_⟩
+    refine ⟨by rw [nmd, if_neg n, if_pos (by rwa [b']), b'], Or.inr a', ?_⟩
     rw [shp, if_neg r0', if_neg n]; split_ifs
     exacts [nu4_ne.2.1.symm, nu4_ne.2.2.1.symm, nu4_ne.2.2.2.symm]
 theorem up_shp (ho : nu 5 ≤ o) (H : Im (up o w) r r') : shp r' = shp r := by

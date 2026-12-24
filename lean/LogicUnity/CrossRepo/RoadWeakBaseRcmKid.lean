@@ -96,7 +96,7 @@ theorem Cp.names (c : Cp W T d G) (w : Wf W) (g : Gf W) (e : G (nu 3) = a) :
 noncomputable def lL (k P Q : 𝔐.N) : 𝔐.N := tbl k + (nu 4 + (leng P + leng Q))
 /-- **The five kinds of rows after the first one**: pads, the first row of the copy of P, its other rows, the first row of the copy of Q, its other rows. -/
 theorem IsL.cases (g : IsL T k P Q m) (w : Wf P) (f : Gf P) (w' : Wf Q) (f' : Gf Q) (l : m < y) (l' : y < m + lL k P Q) :
-    (y < m + (tbl k + nu 4) ∧ Nm T y = m ∧ Fe T y < nu 4) ∨
+    (y < m + (tbl k + nu 4) ∧ Nm T y = m ∧ (Fe T y = 0 ∨ Fe T y = nu 3)) ∨
     (y = m + (tbl k + nu 4) ∧ Nm T y = m + (tbl k + nu 2) ∧ Fe T y = 0) ∨
     (m + (tbl k + nu 4) < y ∧ y < m + (tbl k + nu 4 + leng P) ∧ m + (tbl k + nu 4) ≤ Nm T y ∧ Nm T y < y ∧ (Fe T y = 0 ∨ Fe T y = m + (tbl k + nu 2) ∨ m + (tbl k + nu 4) < Fe T y ∧ Fe T y < y)) ∨
     (y = m + (tbl k + nu 4 + leng P) ∧ Nm T y = m + tbl k ∧ Fe T y = 0) ∨
@@ -118,22 +118,21 @@ theorem IsL.cases (g : IsL T k P Q m) (w : Wf P) (f : Gf P) (w' : Wf Q) (f' : Gf
   · obtain ⟨x1, x2, x3, -⟩ := b5 y v l'; exact .inr (.inr (.inr (.inr ⟨v, x1, x2, x3⟩)))
 /-- Names and first entries of the rows of L, roughly. -/
 theorem IsL.nms (g : IsL T k P Q m) (w : Wf P) (f : Gf P) (w' : Wf Q) (f' : Gf Q) (l : m < y) (l' : y < m + lL k P Q) :
-    m ≤ Nm T y ∧ Nm T y < y ∧ (Fe T y < nu 4 ∨ m < Fe T y ∧ Fe T y < y) ∧ (Nm T y = m → y < m + (tbl k + nu 4)) := by
+    m ≤ Nm T y ∧ Nm T y < y ∧ ((Fe T y = 0 ∨ Fe T y = nu 3) ∨ m < Fe T y ∧ Fe T y < y) ∧ (Nm T y = m → y < m + (tbl k + nu 4)) := by
   have b2 := tbl2 k
-  have z4 : (0 : 𝔐.N) < nu 4 := nu_lt (i := 0) (by decide)
   rcases g.cases w f w' f' l l' with ⟨u, v, x⟩ | ⟨u, v, x⟩ | ⟨u, u', v, v', x⟩ | ⟨u, v, x⟩ | ⟨u, v, v', x⟩
   · exact ⟨v.ge, by rwa [v], .inl x, fun _ => u⟩
-  · rw [v, x]; refine ⟨le_self_add, ?_, .inl z4, fun e => ?_⟩ <;> clear g <;> mo
+  · rw [v, x]; refine ⟨le_self_add, ?_, .inl (.inl rfl), fun e => ?_⟩ <;> clear g <;> mo
   · refine ⟨le_self_add.trans v, v', ?_, fun e => ?_⟩
     · rcases x with x | x | ⟨x, x'⟩
-      · rw [x]; exact .inl z4
+      · rw [x]; exact .inl (.inl rfl)
       · rw [x]; right; clear g v v'; constructor <;> mo
       · exact .inr ⟨le_self_add.trans_lt x, x'⟩
     · rw [e] at v; clear g x; mo
-  · rw [v, x]; refine ⟨le_self_add, ?_, .inl z4, fun e => ?_⟩ <;> clear g <;> mo
+  · rw [v, x]; refine ⟨le_self_add, ?_, .inl (.inl rfl), fun e => ?_⟩ <;> clear g <;> mo
   · refine ⟨le_self_add.trans v, v', ?_, fun e => ?_⟩
     · rcases x with x | x | ⟨x, x'⟩
-      · rw [x]; exact .inl z4
+      · rw [x]; exact .inl (.inl rfl)
       · rw [x]; right; clear g v v'; constructor <;> mo
       · exact .inr ⟨le_self_add.trans_lt x, x'⟩
     · rw [e] at v; clear g x; mo
@@ -154,11 +153,8 @@ theorem IsL.it (g : IsL T k P Q m) (z0 : Sh T (nu 4) = 0) : It T m := ⟨g.sh, b
 
 /-! ### A kid block -/
 
-/-- **A kid block**: the rows of L at q, the copy of the rows K of the kid, the rows of the links of the exponent f, and what is known of the rows after it. -/
-structure Blk (T k P Q K h t f C q d E1 E2 : 𝔐.N) : Prop where
-  nl : Nlt T
-  fl : ∀ y, nu 4 ≤ y → y < slo T → Fe T y ≤ y
-  z0 : Sh T (nu 4) = 0
+/-- **The rows of a kid block**: the rows of L at q, the copy of the rows K of the kid, the rows of the links of the exponent f. -/
+structure Raw (T k P Q K h t f q d E1 E2 : 𝔐.N) : Prop where
   q5 : nu 5 ≤ q
   L : IsL T k P Q q
   gP : Wf P ∧ Gf P
@@ -170,12 +166,17 @@ structure Blk (T k P Q K h t f C q d E1 E2 : 𝔐.N) : Prop where
   e2 : E2 = E1 + leng (pwW f)
   nf : NF f
   lk : ∀ r, r < leng (pwW f) → Sh T (E1 + r) = 0 ∧ Fe T (E1 + r) = 0 ∧ (nth (pwW f) r = 0 → Nm T (E1 + r) = q) ∧ ∀ t, nth (pwW f) r = thr + t → Nm T (E1 + r) = E1 + t
+/-- **A kid block in a tape**, with what is known of the rows after it. -/
+structure Blk (T k P Q K h t f C q d E1 E2 : 𝔐.N) : Prop extends Raw T k P Q K h t f q d E1 E2 where
+  nl : Nlt T
+  fl : ∀ y, nu 4 ≤ y → y < slo T → Fe T y ≤ y
+  z0 : Sh T (nu 4) = 0
   le : E2 ≤ slo T
   re : ∀ y, y < slo T → E2 ≤ y → (Nm T y = nu 4 ∨ E2 ≤ Nm T y) ∧ (Fe T y < nu 4 ∨ E2 ≤ Fe T y)
   nx : (∀ y, y < slo T → E2 ≤ y → It T y → Nm T y ≠ nu 4) ∧ C = atom 0 ∨ E2 < slo T ∧ Nm T E2 = nu 4 ∧ Kd T E2 ∧ Rd T E2 h C
 
-namespace Blk
-variable (g : Blk T k P Q K h t f C q d E1 E2)
+namespace Raw
+variable (g : Raw T k P Q K h t f q d E1 E2)
 include g
 theorem kn : Nm T (q + lL k P Q) = q ∧ Sh T (q + lL k P Q) = 0 ∧ Fe T (q + lL k P Q) = 0 ∧ Fe T (q + lL k P Q + 1) = q ∧
     ∀ y, q + lL k P Q < y → y < E1 → q + lL k P Q ≤ Nm T y ∧ Nm T y < y ∧ (Fe T y = 0 ∨ Fe T y = q ∨ q + lL k P Q < Fe T y ∧ Fe T y < y) := by
@@ -205,6 +206,41 @@ theorem n1 (l : q < y) (l' : y < E2) : q ≤ Nm T y := by
     rcases g.ln a with e | e
     · exact e.ge
     · exact (le_self_add.trans (le_self_add.trans g.lE)).trans e
+/-- **The rows of the block after the first one.** -/
+theorem n0 (l : q < y) (l' : y < E2) : Nm T y < y ∧ (Fe T y = 0 ∨ Fe T y = nu 3 ∨ q ≤ Fe T y ∧ Fe T y < y) ∧ (y + 1 = E2 → Sh T y = 0) := by
+  have pos : q < q + lL k P Q := by unfold lL; clear g; mo
+  have lE := g.lE
+  have E12 := g.e2
+  rcases lt_or_ge y (q + lL k P Q) with u | u
+  · obtain ⟨-, a, b, -⟩ := g.L.nms g.gP.1 g.gP.2 g.gQ.1 g.gQ.2 l u
+    refine ⟨a, ?_, fun e => ?_⟩
+    · rcases b with (b | b) | b
+      exacts [.inl b, .inr (.inl b), .inr (.inr ⟨b.1.le, b.2⟩)]
+    · exfalso; clear g a b; mo
+  rcases lt_or_ge y E1 with v | v
+  · obtain ⟨G, c, e⟩ := g.cK
+    obtain ⟨⟨a, b, b', -⟩, d'⟩ := c.names g.gK.wf g.gK.gf e
+    rw [g.dE] at a b b' d'; rw [← g.e1] at d'
+    rcases eq_or_lt_of_le u with rfl | u
+    · exact ⟨by rwa [a], .inl b', fun _ => b⟩
+    · obtain ⟨-, x2, x3, -, x5⟩ := d' y u v
+      refine ⟨x2, ?_, fun e => x5 ?_⟩
+      · rcases x3 with x | x | ⟨x, x'⟩
+        exacts [.inl x, .inr (.inr (by rw [x]; exact ⟨le_rfl, l⟩)), .inr (.inr ⟨le_self_add.trans x.le, x'⟩)]
+      · clear g d' x3 c; mo
+  · obtain ⟨r, a, rfl⟩ := g.lb l' v
+    obtain ⟨x1, x2, x3, x4⟩ := g.lk r a
+    refine ⟨?_, .inl x2, fun _ => x1⟩
+    rcases (Skl.pwW_spec g.nf).1.2.2 r a with e | e
+    · rwa [x3 e]
+    · obtain ⟨t, e⟩ := exists_add_of_le e
+      rw [x4 t e]
+      have := (Skl.pwW_spec g.nf).1.2.1 r a
+      rw [e] at this; exact add_lt_add_right (lt_of_add_lt_add_left this) _
+end Raw
+namespace Blk
+variable (g : Blk T k P Q K h t f C q d E1 E2)
+include g
 /-- The rows that name q. -/
 theorem n2 (l : y < slo T) (h4 : nu 4 ≤ y) (e : Nm T y = q) : q < y ∧ (y < q + (tbl k + nu 4) ∨ y = q + lL k P Q ∨ E1 ≤ y ∧ y < E2) := by
   have lq : q < y := by have := g.nl y h4 l; rwa [e] at this
@@ -231,7 +267,7 @@ theorem zz (l : z < slo T) (a : Sh T z = 0) (b : Nm T z = q) (c : Fe T (z + 1) =
   · exfalso
     have l2 : z + 1 < q + lL k P Q := by have := g.gP.2.ge; rw [slo] at this; have := tbl2 k; unfold lL; clear g; mo
     rcases g.L.cases g.gP.1 g.gP.2 g.gQ.1 g.gQ.2 (lq.trans (lt_succ_self _)) l2 with ⟨u, v, x⟩ | ⟨u, v, x⟩ | ⟨u, -⟩ | ⟨u, -⟩ | ⟨u, -⟩
-    · rw [c] at x; exact q4 x
+    · rw [c] at x; exact x.elim q0 fun x => q4 (by rw [x]; exact nu_lt (by decide))
     · rw [c] at x; exact q0 x
     · clear g; mo
     · have := g.gP.2.ge; rw [slo] at this; clear g; mo
