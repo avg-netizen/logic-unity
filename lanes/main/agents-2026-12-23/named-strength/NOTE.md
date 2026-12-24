@@ -42,7 +42,7 @@ In the rows, X is a well-order unless "linear" is said; for ω·ξ it is ω + Y.
 | 5 | **each pattern with a copy has a least copy** | RCA₀ | RCA₀ | **⇔ BΣ⁰₂** | RCA₀ |
 | 6 | **one function compares the least copies of all patterns; one function decides occurrence** | RCA₀ | RCA₀ | **⇔ IΣ⁰₂** | RCA₀ |
 | 7 | one function to all least copies | ⇔ ACA₀ | ⇔ ACA₀ | ⇔ ACA₀ | ⇔ ACA₀ |
-| 8 | every nonempty set of copies of one pattern has a minimal element (corrected 24 December: `../hand-remarks/NOTE.md`; BΣ⁰₂ was wrong in the first three columns) | ⇔ IΣ⁰₂ [Lean] | ⇔ IΣ⁰₂ [hand] | ⇔ IΣ⁰₂ [Lean] | ⇔ BΣ⁰₂ [Lean] |
+| 8 | every nonempty set of copies of one pattern has a minimal element (corrected 24 December: `../hand-remarks/NOTE.md`; BΣ⁰₂ was wrong in the first three columns) | ⇔ IΣ⁰₂ [Lean] | ⇔ IΣ⁰₂ [Lean, `../omega-column/NOTE.md`, also rows 2, 4, 5, 6] | ⇔ IΣ⁰₂ [Lean] | ⇔ BΣ⁰₂ [Lean] |
 | 9 | ω^X is a well-order | ⇔ ACA₀ | ⇔ ACA₀ | ⇔ ACA₀ | ⇔ ACA₀ (for N(X)) |
 | 10 | restriction theorem, m a fixed standard number | ⇔ WO(ω^ω) | ⇔ WO(ω^ω) | at least WO(ω^ω), at most the upper bound of 11 | not stated there |
 | 11 | restriction theorem, all m | ⇔ WO(ω^(ω²)) | ⇔ WO(ω^(ω²)) | between BΣ⁰₂ + WO(ω^(ω²)) and IΣ⁰₂ + WO(ω^(ω²)) | not stated there |
@@ -71,7 +71,7 @@ Known relations between these principles: IΣ⁰₂ implies BΣ⁰₂ and WO(ω^
 
 **Row 7.** "s is the least copy of P" is arithmetical.
 
-**Row 8.** As for `clos`: along a descending sequence of copies each exponent is constant from some stage on; BΣ⁰₂ gives a common stage.
+**Row 8.** *For `clos` only*: along a descending sequence of copies each exponent is constant from some stage on; BΣ⁰₂ gives a common stage. In ω^X this is wrong, since a later exponent may go up when an earlier one goes down; there one needs an induction along the exponents for a Σ⁰₂ statement, IΣ⁰₂ (corrected 24 December: `../hand-remarks/NOTE.md`, section 2.3).
 
 **Rows 10, 11.** Take the least copies of the patterns in the given set of types.
 - Their points are names with exponents in ω + ω: 0, 1, … and, for ω·ξ, the first elements of Y as a second copy of ω. So they are m-tuples of names below ω^(ω·2).
