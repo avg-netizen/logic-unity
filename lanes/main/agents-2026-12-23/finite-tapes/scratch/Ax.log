@@ -1,0 +1,50 @@
+626 declarations; an error is shown for any other axiom than propext, Classical.choice, Quot.sound
+def LogicUnity.CrossRepo.WeakBase.evt.{u} : {𝔐 : Model} → [RCA0 𝔐] → 𝔐.N → 𝔐.N → 𝔐.N → 𝔐.N → 𝔐.N :=
+fun {𝔐} [RCA0 𝔐] c xs V i =>
+  if i < leng xs then
+    if tak V 1 = cons (nod (snd (snd c) + tot (tak xs i)) (snd (snd c) + tot xs)) 0 then elk i + 1 else 0
+  else
+    if
+        tak V (leng (kfx c xs)) = kfx c xs ∧
+          tup (snd (snd c)) (tot xs)
+                (trel (mns (snd (snd c)) (nu 3)) (mns (snd (snd c)) (nu 4) + leng (fst (snd c)))
+                  (kun c xs V (mns i (leng xs)))) =
+              kpc c xs V (mns i (leng xs)) ∧
+            ent (fst c) (kun c xs V (mns i (leng xs))) ≠ 0 then
+      ekd (pd (ent (fst c) (kun c xs V (mns i (leng xs))))) + 1
+    else 0
+def LogicUnity.CrossRepo.WeakBase.dst.{u} : {𝔐 : Model} → [RCA0 𝔐] → 𝔐.N → 𝔐.N → 𝔐.N → 𝔐.N → 𝔐.N → 𝔐.N :=
+fun {𝔐} [RCA0 𝔐] m k P x y =>
+  if P = fac then 1
+  else
+    if m = 0 ∨ tak P (nu 5) ≠ fac ∨ leng P < leng (Tb k (nu 5)) + nu 19 then 0
+    else if x ≠ 0 then x else if y = 0 then 0 else rai (pd y) + 1
+def LogicUnity.CrossRepo.WeakBase.prs.{u} : {𝔐 : Model} → [RCA0 𝔐] → 𝔐.N → 𝔐.N :=
+fun {𝔐} [RCA0 𝔐] U => if tak U (nu 3) = stm then DD (mns (leng (drp U (nu 3))) (nu 20)) 0 (drp U (nu 3)) else 0
+def LogicUnity.CrossRepo.WeakBase.Cod.{u} : {𝔐 : Model} → [RCA0 𝔐] → 𝔐.N → Prop :=
+fun {𝔐} [RCA0 𝔐] U => prs U ≠ 0 ∧ prt (srcT U) = U
+@DD_def : ∀ {𝔐 : Model} [inst : RCA0 𝔐] (m k P : 𝔐.N),
+  DD m k P = dst m k P (Mv (mkS (P + 1) (DD (pd m) k)) k P) (DD (pd m) (k + 1) P)
+@fn_prs : ∀ {𝔐 : Model} [inst : RCA0 𝔐], Fn fun v => prs (v 0)
+@prs_leg : ∀ {𝔐 : Model} [inst : RCA0 𝔐] {U : 𝔐.N}, prs U ≠ 0 → Leg (pd (prs U))
+@cod_eq : ∀ {𝔐 : Model} [inst : RCA0 𝔐] {U V : 𝔐.N}, Cod U → Cod V → can (srcT U) = can (srcT V) → U = V
+Std.prt_std : ∀ (p : LogicUnity.CrossRepo.PointerCover.Stack.Mixed),
+  prt (Std.cm p) =
+    Std.ct
+      (LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.emitTape
+        (LogicUnity.CrossRepo.BOPath.Above.Product.epsStep 5) p)
+Std.prs_std : ∀ (U : LogicUnity.TrackA.Raw.Pat),
+  prs (Std.ct U) =
+    Std.oc Std.cm
+      (LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Parse.decode (LogicUnity.CrossRepo.BOPath.Above.Product.epsStep 5)
+        U)
+@Std.leg_std : ∀ {x : standard.N}, Leg x ↔ ∃ p, p.legal ∧ Std.cm p = x
+@Std.cod_std : ∀ {u : standard.N}, Cod u ↔ ∃ U, Std.ct ↑U = u
+Std.clt_std : ∀ (U V : LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.QiCode),
+  cLt (Std.ct ↑U) (Std.ct ↑V) ↔ LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.before U V
+Std.cov_std : ∀ (U V : LogicUnity.TrackA.Raw.Pat),
+  Cov (Std.ct U) (Std.ct V) ↔ LogicUnity.CrossRepo.RoadFiniteProof.Reduce.Covers U V
+'LogicUnity.CrossRepo.WeakBase.prs_leg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Std.cod_std' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Std.clt_std' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ax EXIT 0

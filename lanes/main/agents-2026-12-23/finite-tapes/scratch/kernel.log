@@ -1,0 +1,7 @@
+RoadWeakBaseTapRow: exit 0, peak 1943 MB, 6 s, 02:11
+RoadWeakBaseTapParse: exit 0, peak 1798 MB, 6 s, 02:12
+RoadWeakBaseTapLegal: exit 0, peak 2182 MB, 6 s, 02:12
+RoadWeakBaseTapText: exit 0, peak 2383 MB, 6 s, 02:12
+RoadWeakBaseTapStdRow: exit 0, peak 2347 MB, 6 s, 02:12
+RoadWeakBaseTapStdParse: exit 0, peak 2319 MB, 6 s, 02:12
+END 02:12: 6 modules exit 0, 0 other
