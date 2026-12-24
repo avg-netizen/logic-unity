@@ -1,6 +1,6 @@
 # The open main targets, one by one
 
-**Draft, 24 December 2026, 14:10 CST.** Status only: what the question is, what is settled, what is left, where to read. No plans. For readers, people or models, who do not know the project.
+**Draft, 24 December 2026, 14:06 CST.** Status only: what the question is, what is settled, what is left, where to read. No plans. For readers, people or models, who do not know the project.
 
 **How to read it**
 - What is called proved, settled or known here is in Lean 4 with mathlib unless something else is said. Modules are in `lean/LogicUnity/CrossRepo/`. Lean names are short; the full ones are in `agents-2026-12-23/open-targets/scratch/Names.log`.
