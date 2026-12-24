@@ -5,7 +5,7 @@ import LogicUnity.CrossRepo.RoadWeakBaseLoeSen
 # WEAK BASE: "PAT has no derivation of the empty sequent" as a sentence of second-order arithmetic
 
 * **`patSent`**: no d is a derivation of PAT with the end sequent 0. **`tru_patSent`**: this is what it says in every model of RCA₀, with `Der` and `need` of `RoadWeakBaseGtzDrv`. The sentence has no free set variable; its formula quantifies over sets, because functions given by recursion are defined by
-  "there is a set that satisfies the clauses" (`Df.rec1`).
+  "there is a set that satisfies the clauses" (`Df.rec1`). `RoadWeakBaseGtzAri` has the same statement without set variables, and RCA₀ derives the equivalence.
 * `need` has no fixed value at the number 0, so different models may differ on numbers that are not derivations. The formula is therefore given for `nee`, which is 0 there; `der_nee`: on derivations the two agree.
 * **`eps_pat_prv_of`, `nd_pat_prv_of`**: IF in every model of RCA₀ "no notations below ε₀ descend" excludes a derivation of the empty sequent, THEN RCA₀ derives `epsSent ⟹ patSent` and `ndSent ⟹ patSent`.
 * **`eps_pat_prv`, `nd_pat_prv`**: RCA₀ derives both implications; the hypothesis is `pat_of_eps` of `RoadWeakBaseGtzRed`. `patSent_nat`: the sentence is true on ℕ.
@@ -279,7 +279,7 @@ theorem looseSent_nat : ¬ Syn.Tru standard looseSent := fun h => (tru_looseSent
 
 /-! ### Values on ℕ -/
 
-/-- The derivation of 0 = 0 by the axiom s = s, as a numeral; its end sequent is the list of the one formula 0 = 0, which is the number 632. -/
+/-- The derivation of 0 = 0 by the axiom s = s, as a numeral; its end sequent, as a numeral: the list of the one formula 0 = 0. (The formula is the number 632, the list is 400057.) -/
 theorem val_refl : Der (𝔐 := standard) (1565718929749165625605 : ℕ) ∧ need (𝔐 := standard) (1565718929749165625605 : ℕ) = (400057 : ℕ) := by
   have e : ((1565718929749165625605 : ℕ) : standard.N) = dAx (𝔐 := standard) (L 1) (cst 0) (cst 0) (cst 0) (cst 0) := rfl
   rw [e]; refine ⟨der_ax.mpr ⟨by simp [Ix], by simp⟩, ?_⟩
