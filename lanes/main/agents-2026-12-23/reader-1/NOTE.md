@@ -1,6 +1,6 @@
 # reader-1: second readings of `RoadWeakBaseGtzAri`, `gentzen-coded`, `kruskal-case`, `finite-form`, and the canonical codes alone
 
-24 December 2026, Claude (Opus 5.6), subagent. One note for the whole round; it grows with the next modules. Sections 1 to 6: first part; section 7: `kruskal-case`; section 9: `finite-form`; sections 11 to 13: `paArSent`, the canonical codes alone, the bound k + i. Marks: [Lean], [hand], [computed], [recalled].
+24 December 2026, Claude (Opus 5.6), subagent. One note for the whole round; it grows with the next modules. Sections 1 to 6: first part; section 7: `kruskal-case`; section 9: `finite-form`; sections 11 to 13: `paArSent`, the canonical codes alone, the bound k + i by hand; section 15: the same in Lean, and the page part. Marks: [Lean], [hand], [computed], [recalled].
 
 ## 1. Errors, weak points, missing things, first
 
@@ -271,7 +271,7 @@ New:
 
 ## 13. The bound k + i (`finite-form/NOTE.md`, section 5) [hand]
 
-`RoadWeakBaseFnl*` is not committed yet; I read the hand argument in advance. **No error found.**
+Read before `RoadWeakBaseFnl*` was committed (see section 15). **No error found.**
 - Letters: ℓ(ω²) = 3 and ℓ(ω·p + q) = 2p + q. With ℓ(2+e) ≤ ℓ(e) + 2 each term of ω²·a has at most 3 times the letters of the term of a. The map a ↦ ω²·a keeps the order and the normal form, because e ↦ 2 + e is strictly increasing.
 - The left side of the second inequality of the invariant is unchanged by both kinds of steps; I computed both.
 - Change of block: 6hᵢ₊₁ + 3hᵢ ≤ K + t gives room for 3hᵢ₊₁ + 2hᵢ₊₁ at t + 1. The new start: with y = k^(i+1) ≥ 4, 2^y ≥ y² ≥ k·y, so 2^(hᵢ) ≥ hᵢ₊₁, and hᵢ₊₁·(hᵢ + 6) ≥ 6hᵢ₊₁ + 6 because hᵢ ≥ 16.
@@ -326,3 +326,104 @@ New:
 New:
 
 > `covc_between` in `RoadWeakBaseKcnSen.lean`]
+
+## 15. The bound k + i in Lean (`RoadWeakBaseFnl{Slow,Main,Sen,Std}`, a0dc242) and the page part "A finite form of covering" (8fe164f)
+
+**No error found in the four modules.** On the page, first what is wrong or missing:
+
+1. **Introduction of the RCA₀ page, wrong before this round already.** It says that `PageA.lean` and `PageB.lean` print every theorem named on the page, except the names that it lists. Six names are neither there nor in the list: `cov_nt_prv`, `covc_gf_prv`, `covc_between`, `nd_eps_prv`, `nd_gam_prv`, `nd_phi_prv`. And six names of the part on PAT are not in `PageG.lean`: `ar_pat`, `pat_ar_prv`, `Hil.eps_pa_prv`, `Hil.ex_ind`, `Hil.hder_der`, `Hil.pa_iff`. `scratch/PageR.lean` prints the statements and axioms of these twelve (0 errors, three standard axioms); text in section 16. All names of the new part are in `PageF.lean`.
+2. **The example** writes the first two rows without a step, `(0,1,2)`, and others with it, `(3,4,5,6)/1`, and this page does not say what `/m` is. The rows themselves are right. One sentence is proposed.
+3. **p and q** (no change needed): in Lean the filler is ω·(p+1) + (q+1), on the page ω·p + q. The page speaks of "numbers p and q" and gives no bound that depends on this.
+
+**`slow`**, read in full.
+- `sh e` is 2 + e on normal forms, by three cases (0, finite, infinite: `shape`). It keeps the normal form and the order (`nf_sh`, `cN_sh`), and adds at most 2 letters (`lw_sh`). `sf r a` is ω²·a + r. `cN_sf`: comparison first by a, then by the filler. `lw_sf`: at most 3 times the letters of a, plus those of the filler. All for a in normal form, and G has values in normal form by hypothesis.
+- `Inv` is the invariant of the note, with the subtraction moved to the other side, so that nothing is cut off. `inv_start`, `inv_q`, `inv_p`, `inv_i` are the four cases of my hand check.
+- *Start of a block:* `inv_i` reads the second inequality at p = q = 0; it gives K + t ≥ 6h(i+1), which `inv_start` needs. The first block has K = 6h(0).
+- *k at least 6:* k is replaced by k + 6; the bound on G stays right (`hh_mono`). `hh_le` gives h(i+1) ≤ 2^h(i) and h(i) ≥ 6, which is enough for the start.
+- *No cut-off:* the only `mns` is in the step in which p falls. There 3h(i) + 2p ≤ K + t + 1 is proved from the invariant (`l` in `key`), and `inv_p` is used with the resulting equation, not with an inequality.
+- The invariant for all t is one induction over a Σ⁰₁ statement about functions of the model. The final constant is K + 3, for the three letters of the filler. Derivations do not occur in `slow`.
+
+**The statement and the sentence.** `Flm` is `Ffm` with k + i for the bound. `tru_flmArSent` says it, unfolded to the parser and the embedding of trees in `flm_unf`. `flmArSent` and the three implications of `ar_impFl` are formulas of the type of number theory without a clause for sets (`flm_num`, `imp_num`).
+
+**The theorems.** `pat_of_flm`: k is the number of rows of the tape of 0 plus the K of `slow`; the rest is as in `pat_of_ffm`. `flm_of_ffm`: k + i ≤ 2^((k+2)^(i+1)), so the statement is used for k + 2. `flmAr_patAr_prv`, `flmAr_paAr_prv`, `ffmAr_flmAr_prv` and `flmArSent_nat` have no hypothesis (`closed`). `flm_tapes`: tapes of the library, no codes; `Ls` disappears because the code of a tape is always a list (`ls_tape`), and `Rcg` becomes `Recognized` (`rcg_tape`).
+
+**The example.** `ex_rows`, `ex_rec`, `ex_cov`, `ex_two` say what their headings say. The rows of both tapes were printed again from the definitions: the eight rows, the ninth and the last are those of the page.
+
+[Lean, `scratch/AudFnl.lean`: 0 errors, 0 warnings, three standard axioms.]
+
+**The page part, sentence by sentence.** Statement, table, "It is true", "Why it excludes a contradiction" and "What is not claimed" agree with Lean, apart from the points above.
+- The compactness argument is the usual one. Lean uses Rado's selection lemma; the page does not name the lemma, and need not.
+- "It works in the same way for any other bound that depends on k and i only": `ffmB_nat`.
+- "Each of them is larger than each one that belongs to aᵢ₊₁": `cN_sf`. "At most three times as many letters": `lw_sf`.
+- "Nothing about the number of quantifiers", "no converse", "true on the usual numbers, in Lean, not in RCA₀": right, and nothing in the modules says more.
+- The three small changes elsewhere (dagger sentence, list of files, reference to the part by its heading) are right as they stand; the heading exists. The dagger sentence changes back now.
+
+**Not checked.** A's build and kernel replay were not repeated (his note: exit 0 for all 4). No statement on strength or independence is made here.
+
+## 16. Suggested texts for section 15
+
+**lanes/main/weak-base/EXPOSITION.md.** Old:
+
+> at present these are only in the part “A finite form of covering” of section 2.
+
+New:
+
+> at present there is none.
+
+In the part "A finite form of covering" delete every " †" (14 places; the only other one is the explanation of the sign in the introduction). Then change three cells of its table; the old texts are given as they read after the daggers are gone.
+
+Old:
+
+> | the hand proof: `reader-1` |
+
+New:
+
+> | `reader-1` |
+
+Old:
+
+> | yes, `flmAr_paAr_prv` | |
+
+New:
+
+> | yes, `flmAr_paAr_prv` | `reader-1` |
+
+Old:
+
+> | yes, `ffmAr_flmAr_prv` | |
+
+New:
+
+> | yes, `ffmAr_flmAr_prv` | `reader-1` |
+
+Old:
+
+> has eight rows:
+
+New:
+
+> has eight rows (`/m` after a row is its step; the first two rows have step 1):
+
+Old:
+
+> and on the finite form of covering (in `finite-form/scratch/PageF.lean`),
+
+New:
+
+> and on the finite form of covering (in `finite-form/scratch/PageF.lean`), the names `ar_pat`, `pat_ar_prv`, `Hil.*`, `nd_eps_prv`, `nd_gam_prv`, `nd_phi_prv`, `cov_nt_prv`, `covc_gf_prv` and `covc_between` (statements and axioms in `reader-1/scratch/PageR.lean`),
+
+**ROADMAP.md.** Old:
+
+> [Lean, no second reader yet; the proof by hand was read by N:reader-1]
+
+New:
+
+> [Lean; second reader N:reader-1]
+
+**ROADMAP-DETAILS.md.** Old:
+
+> Modules `RoadWeakBaseFnl*`, NOTE section 5, no second reader yet.
+
+New:
+
+> Modules `RoadWeakBaseFnl*`, NOTE section 5, second reader N:reader-1.
