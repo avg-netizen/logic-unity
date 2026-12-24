@@ -13,7 +13,7 @@ This changes row 11 of `../named-strength/NOTE.md`, where the upper bound had I�
 3. **Sets of types only**, as before: a property given by a formula need not have a set of types.
 4. The part on a fixed number of points (below) is by hand only, the case m = 1 only a sketch.
 5. The derivation in RCA₀ exists by the completeness theorem; it is not written down.
-6. That `RebB` on ℕ is `closed_parts` for β + ξ is not a theorem.
+6. That `RebB` on ℕ is `closed_parts` for β + ξ is not a theorem. (Added 24 December: the properties, the types, "minimal" and "least of its type" agree, `Omr.partsB_true`, `Omr.typB_true`, `Omr.leaT_true`; the finite lists are not compared: `../omega-rest/NOTE.md`.)
 
 ## The statement
 
