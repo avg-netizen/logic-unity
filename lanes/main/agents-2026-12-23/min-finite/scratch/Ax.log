@@ -1,0 +1,56 @@
+156 declarations, axioms: [Quot.sound, Classical.choice, propext]
+@min_list : ∀ {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [inst : LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {D' L : Set 𝔐.N},
+  LogicUnity.CrossRepo.WeakBase.Lin D' L →
+    LogicUnity.CrossRepo.WeakBase.GoodO D' L →
+      ∀ {D b : 𝔐.N},
+        0 < LogicUnity.CrossRepo.WeakBase.fst D →
+          LogicUnity.CrossRepo.WeakBase.Clr.Bnd (LogicUnity.CrossRepo.WeakBase.fst D) b →
+            ∃ s, LogicUnity.CrossRepo.WeakBase.IsSeq s ∧ LogicUnity.CrossRepo.WeakBase.len s ≤ b ∧ LisD D' L D s
+@good_iff_min : ∀ {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [inst : LogicUnity.CrossRepo.WeakBase.RCA0 𝔐]
+  {D' L : Set 𝔐.N},
+  LogicUnity.CrossRepo.WeakBase.Lin D' L →
+    ((∀ (D : 𝔐.N),
+        0 < LogicUnity.CrossRepo.WeakBase.fst D →
+          (∃ c, LogicUnity.CrossRepo.WeakBase.CopD D' L D c) → ∃ d, LogicUnity.CrossRepo.WeakBase.Clr.MinD D' L D d) ↔
+      LogicUnity.CrossRepo.WeakBase.GoodO D' L)
+@idx_fun : ∀ {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [inst : LogicUnity.CrossRepo.WeakBase.RCA0 𝔐],
+  ∃ J,
+    ∃ (j : LogicUnity.CrossRepo.WeakBase.IsFun J),
+      ∀ (D : 𝔐.N),
+        0 < LogicUnity.CrossRepo.WeakBase.fst D →
+          ∀ (D' L : Set 𝔐.N),
+            LogicUnity.CrossRepo.WeakBase.Lin D' L →
+              LogicUnity.CrossRepo.WeakBase.GoodO D' L → InfO D' L → LisI D' L D (j.val D)
+@om_list : ∀ {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [inst : LogicUnity.CrossRepo.WeakBase.RCA0 𝔐],
+  ∃ F,
+    ∃ (f : LogicUnity.CrossRepo.WeakBase.IsFun F),
+      ∀ (D : 𝔐.N),
+        0 < LogicUnity.CrossRepo.WeakBase.fst D → LisD Set.univ (LogicUnity.CrossRepo.WeakBase.NLt 𝔐) D (f.val D)
+@lisF_iff : ∀ {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [inst : LogicUnity.CrossRepo.WeakBase.RCA0 𝔐],
+  LisF 𝔐 ↔ LogicUnity.CrossRepo.WeakBase.SigmaCA 𝔐
+every_prv : LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA everySent
+@minD_true : ∀ {X : Type} [inst : LinearOrder X] {c : X → ℕ} {D' L : Set ℕ},
+  Cod X c D' L →
+    ∀ {D s : ℕ} {P : LogicUnity.CrossRepo.MainMeasPat.Dat},
+      Dp D P →
+        ∀ {x : Fin P.1 → LogicUnity.CrossRepo.MainMeasOt.Nor X},
+          Tp c s x →
+            (LogicUnity.CrossRepo.WeakBase.Clr.MinD D' L D s ↔ Minimal (LogicUnity.CrossRepo.MainMeasStr.CopN P) x)
+@fin_true : ∀ {X : Type} [inst : LinearOrder X] {c : X → ℕ} {D' L : Set ℕ},
+  Cod X c D' L →
+    ∀ [w : WellFoundedLT X] {P : LogicUnity.CrossRepo.MainMeasPat.Dat},
+      0 < P.1 → {x | Minimal (LogicUnity.CrossRepo.MainMeasStr.CopN P) x}.Finite
+@any_true : ∀ {X : Type} [inst : LinearOrder X] {c : X → ℕ} {D' L : Set ℕ},
+  Cod X c D' L →
+    ((∀ (D : ℕ) (S : Set ℕ),
+        (∃ s, s ∈ S) →
+          (∀ s ∈ S, LogicUnity.CrossRepo.WeakBase.CopD D' L D s) →
+            ∃ s ∈ S, ∀ t ∈ S, (∀ p < f1 D, ¬Lt (LogicUnity.CrossRepo.WeakBase.NmL L) (en s p) (en t p)) → t = s) ↔
+      WellFoundedLT X)
+@succ_type : ∀ {X : Type} [inst : LinearOrder X] {c : X → ℕ} {D' L : Set ℕ},
+  Cod X c D' L →
+    ∀ [inst_1 : WellFoundedLT X] {z : X},
+      (∀ (x : X), x ≤ z) →
+        (Ordinal.type fun x1 x2 => x1 < x2) =
+          (Ordinal.type fun x1 x2 => x1 < x2) * Ordinal.omega0 ^ Ordinal.omega0 ^ Ordinal.omega0
+Ax EXIT 0
