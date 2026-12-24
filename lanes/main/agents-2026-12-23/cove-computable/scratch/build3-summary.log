@@ -1,0 +1,23 @@
+ℹ [16377/16400] Built LogicUnity.CrossRepo.RoadCrossRootWqoECompBudget (7.2s)
+info: LogicUnity/CrossRepo/RoadCrossRootWqoECompBudget.lean:182:0: 'LogicUnity.CrossRepo.RoadCrossRoot.WqoE.budget_mattersE' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootWqoECompBudget.lean:183:0: 'LogicUnity.CrossRepo.RoadCrossRoot.WqoE.covEL_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootWqoECompBudget.lean:184:0: 'LogicUnity.CrossRepo.RoadCrossRoot.WqoE.covEL_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootWqoECompBudget.lean:185:0: 'LogicUnity.CrossRepo.RoadCrossRoot.WqoE.covAL_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootWqoECompBudget.lean:186:0: 'LogicUnity.CrossRepo.RoadCrossRoot.WqoE.covE_iff_covA' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootWqoECompBudget.lean:187:0: 'LogicUnity.CrossRepo.RoadCrossRoot.WqoE.covE_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [16380/16400] Built LogicUnity.CrossRepo.RoadCrossRootWqoECompOrder (15s)
+ℹ [16388/16400] Built LogicUnity.CrossRepo.RoadCrossRootWqoEComp (12s)
+info: LogicUnity/CrossRepo/RoadCrossRootWqoEComp.lean:476:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Comp.covE_partrec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootWqoEComp.lean:477:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Comp.covA_partrec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootWqoEComp.lean:478:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Comp.orderE' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [16390/16400] Built LogicUnity.CrossRepo.GeminiMeasSmallClassLean (81s)
+info: LogicUnity/CrossRepo/GeminiMeasSmallClassLean.lean:5050:0: 'LogicUnity.CrossRepo.GeminiMeasSmallClassLean.exists_posOps_extension' depends on axioms: [propext,
+info: LogicUnity/CrossRepo/GeminiMeasSmallClassLean.lean:5051:0: 'LogicUnity.CrossRepo.GeminiMeasSmallClassLean.restrictF_preserves_cop' depends on axioms: [propext,
+info: LogicUnity/CrossRepo/GeminiMeasSmallClassLean.lean:5052:0: 'LogicUnity.CrossRepo.GeminiMeasSmallClassLean.singleTerm_shrink_to_special' depends on axioms: [propext,
+info: LogicUnity/CrossRepo/GeminiMeasSmallClassLean.lean:5053:0: 'LogicUnity.CrossRepo.GeminiMeasSmallClassLean.exists_strictMono_extending_iff' depends on axioms: [propext,
+info: LogicUnity/CrossRepo/GeminiMeasSmallClassLean.lean:5054:0: 'LogicUnity.CrossRepo.GeminiMeasSmallClassLean.partRel_shorten' depends on axioms: [propext,
+info: LogicUnity/CrossRepo/GeminiMeasSmallClassLean.lean:5055:0: 'LogicUnity.CrossRepo.GeminiMeasSmallClassLean.oneMover_step2' depends on axioms: [propext,
+info: LogicUnity/CrossRepo/GeminiMeasSmallClassLean.lean:5056:0: 'LogicUnity.CrossRepo.GeminiMeasSmallClassLean.oneMover_shrink_bounded_seeds' depends on axioms: [propext,
+info: LogicUnity/CrossRepo/GeminiMeasSmallClassLean.lean:5057:0: 'LogicUnity.CrossRepo.GeminiMeasSmallClassLean.oneMover_minimal_copy_bounded' depends on axioms: [propext,
+Build completed successfully (16400 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 4048136 kB
