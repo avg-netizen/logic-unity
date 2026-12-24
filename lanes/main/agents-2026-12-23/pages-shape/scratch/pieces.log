@@ -1,0 +1,9 @@
+s                          canonical itself True  rows   8 pieces [] kid rows [] links [8]; pieces naming row 4 []
+move s s                   canonical itself True  rows  24 pieces [9] kid rows [] links [8, 15, 19, 20, 24]; pieces naming row 4 [9]
+move s s (s) 01            canonical itself True  rows  46 pieces [9] kid rows [25] links [8, 15, 19, 20, 24, 31, 35, 36, 40, 45, 46]; pieces naming row 4 [9]
+move (move s s) s          canonical itself True  rows  56 pieces [9, 25, 36] kid rows [] links [8, 15, 19, 20, 24, 31, 35, 42, 46, 47, 51, 52, 56]; pieces naming row 4 [9, 25]
+move s (move s s)          canonical itself True  rows  40 pieces [9, 25] kid rows [] links [8, 15, 19, 20, 24, 31, 35, 36, 40]; pieces naming row 4 [9]
+raise(move s s)            canonical itself True  rows  30 pieces [9] kid rows [] links [8, 21, 25, 26, 30]; pieces naming row 4 [9]
+move (move s s) s (s) 01   canonical itself True  rows  94 pieces [9, 25, 36, 68] kid rows [57] links [8, 15, 19, 20, 24, 31, 35, 42, 46, 47, 51, 52, 56, 63, 67, 74, 78, 79, 83, 84, 88, 93, 94]; pieces naming row 4 [9, 25]
+move s s (move s s) 0      canonical itself True  rows  61 pieces [9, 46] kid rows [25] links [8, 15, 19, 20, 24, 31, 35, 36, 40, 45, 52, 56, 57, 61]; pieces naming row 4 [9]
+pieces = one for each move, copies included: 826 canonical terms, no exception

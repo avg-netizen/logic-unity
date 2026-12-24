@@ -2,7 +2,7 @@
 
 For a reader who knows Laver tables, or patterns of resemblance, or dilators, and nothing about this project. State of 24 December 2026.
 
-A name in brackets is a theorem or definition in Lean, in a module of `lean/LogicUnity/CrossRepo/`. *(Known)* marks a fact from the literature that is not proved here. Two files print the type and the axioms of every name in brackets: `Names.lean` in `lanes/main/agents-2026-12-23/tower-orders/scratch/page/`, for the names added later `PageA.lean` in `lanes/main/agents-2026-12-23/pages-read/scratch/`, and for the last ones `PageP.lean` in `lanes/main/agents-2026-12-23/pages-3/scratch/`. The definitions of ≤₁, ≤₂ and patterns (`R1_iff`, `R2_iff`, `Str.IsPattern`) are in the library `Alexander313` of a neighbouring project, `Carlson/Semantics.lean` and beside it. Names with a star are in `Extra.lean` beside the first: the numbers in the examples, and three small theorems. The sentences were compared with the statements in Lean by two sessions that did not write them (in `lanes/main/agents-2026-12-23/`: `audit-combined-2`, an earlier version of the page, and `pages-read`), both of one language model; no outside reader has gone through the page. The page makes no statement about consistency strength and claims no novelty.
+A name in brackets is a theorem or definition in Lean, in a module of `lean/LogicUnity/CrossRepo/` (with a star: in the file `Extra.lean` named in Appendix B); *(known)* marks a fact from the literature that is not proved here. All authors and readers were sessions of one language model; no outside reader has gone through the page (Appendix B). The page makes no statement about consistency strength and claims no novelty.
 
 ## 1. The question
 
@@ -105,7 +105,7 @@ Whether the condition on ≤₁ is needed is open; it is not needed if the quest
 
 1. *Single points.* The marks are β, β+1, β+2, … for a suitable β, and all other points stay [`moved_frame`, `moved_keeps`]. For some β, a fixed point is ≤₁ all marks [`moved_related`].
 2. *A chain in ≤₁.* The marks are δ, δ·2, δ·3, … for one ordinal δ, and any two are related by ≤₁. The points behind a mark move with it [`chained_action`, `chained_keeps`]. This action has a rule on finite diagrams that does not mention ordinals [`rule_action`]; it is written out below.
-3. *Pairs in ≤₂.* Now the marks are the multiples of another ordinal, chosen for a number n. Below the first mark there are chains of n+1 points in the relation ≤₂ [`block_chain`], and behind each mark there is a copy of the points below the first one, without 0 [`move_iff`, `post_wall`]. For n > 0 some pair in ≤₂ moves [`towered_action`, `towered_keeps`]. This action, too, has a rule on finite diagrams that does not mention ordinals [`tower_rule`]: behind each mark stands a finite pattern without a chain of n+2 points in the relation ≤₂, and it moves with the mark. These are exactly the patterns whose least copy lies below the first mark [`low_iff`]. A program decides for a given pattern with a chosen point whether some increasing map of the marks moves its name, and if so finds the diagram [`locate_iff`, `locate_some`]. The diagram is cut out of the pattern without search; to decide whether the name moves, two names are compared, by a search that ends but for which no bound is computed.
+3. *Pairs in ≤₂.* Now the marks are the multiples of another ordinal, chosen for a number n. Below the first mark there are chains of n+1 points in the relation ≤₂ [`block_chain`], and behind each mark there is a copy of the points below the first one, without 0 [`move_iff`, `post_wall`]. For n > 0 some pair in ≤₂ moves [`towered_action`, `towered_keeps`]. This action, too, has a rule on finite diagrams that does not mention ordinals [`tower_rule`]: behind each mark stands a finite pattern without a chain of n+2 points in the relation ≤₂, and it moves with the mark. These are exactly the patterns whose least copy lies below the first mark [`low_iff`]. A program decides whether some increasing map of the marks moves a given name, and if so finds the diagram (Appendix A).
 4. *Only the upper points of some pairs in ≤₂.* There are ordinals x < a < C such that the ordinals y < a with x ≤₂ y have no bound below a. Take the least such x [`foot`]. The marks are the first ordinals y > x with x ≤₂ y [`rung`]. No arrow moves x, and the omission of 0 moves every mark [`rising_action`]. The points behind a mark move with it [`rising_act`, `go_at`]. The ordinal x and the marks are only defined as least ordinals; no rule on finite diagrams is given here.
 
 *The rule on finite diagrams for the second action.* A diagram consists of finite patterns in which no two different points are in the relation ≤₂: one, called *low*, and one, called the *block* of k, for each mark k; any of them can be empty [`Diag`]. From the diagram and finitely many marks one builds one pattern [`full`]. Its points are, in this order: the points of low; then for each mark k a point for the mark, followed by the points of its block; and two last points. A mark is ≤₁ all points after it. Two points of low, or of the same block, are related as there. The two last points are in both relations. No other two different points are related. The rule for a strictly increasing map h of the numbers makes the block of k the block of h(k), and gives every other mark the empty block [`Diag.map`]. In the least copy of the new pattern the old points have the values to which the action moves their old values [`rule_action`]. For the third action the same holds with two changes: low and the blocks can have pairs in ≤₂, but no chain of n+2 points; and at the end stands a chain of n+2 points in ≤₂ in place of the two last points [`Tower`, `pict`, `tower_rule`].
@@ -121,7 +121,7 @@ Infinitely many marks cannot be pairwise related by ≤₂, since chains in ≤�
 | stays | moves | yes, in the fourth action [`rising_action`] |
 | moves | stays | no [`upper_follows`] |
 
-The two points cannot move by different marks, if the arrows are least (see below). In detail: let the names be the ordinals below C, with the laws just described and with arrows of words that preserve ≤₂; and let each arrow be least for its values on the marks [`Least`]. If x is a mark or lies between two marks, then y lies before the next mark, and every word moves both by the same mark [`one_mark`, `one_mark_moves`]. Without this it can fail: in the third action, put the marks at the upper points of pairs instead [`one_mark_least`]. In the third action itself both points stay under all moves, or both lie behind the same mark [`towered_pairs`].
+The two points cannot move by different marks, if the arrows are least (Appendix A). In detail: let the names be the ordinals below C, with the laws just described and with arrows of words that preserve ≤₂; and let each arrow be least for its values on the marks [`Least`]. If x is a mark or lies between two marks, then y lies before the next mark, and every word moves both by the same mark [`one_mark`, `one_mark_moves`]. Without this it can fail: in the third action, put the marks at the upper points of pairs instead [`one_mark_least`]. In the third action itself both points stay under all moves, or both lie behind the same mark [`towered_pairs`].
 
 **What the actions do not give.** They give no link between words and patterns.
 
@@ -130,15 +130,7 @@ The two points cannot move by different marks, if the arrows are least (see belo
 - Law 5 fails in all four [`core_some_unreached`]. In the second, a name strictly between two marks never becomes a mark [`inner_unreached`].
 - Without law 5 the laws say nothing about names that no arrow moves: any two linear orders can be put below and above the critical names [`any_ends`].
 
-**A law in place of law 5.** *Each arrow is the least strictly increasing map with its values on the names that become marks* [`LeastR`]. The four families and the second action all have it [`five_new`], and so have the third and the fourth [`towered_new`, `rising_laws`, `Least.weaken`]. If "become marks" is replaced by "are marks", the law [`Least`] fixes the arrows, once order and marks are given [`arrows_unique`].
-
-This is a common form, not a common theory.
-
-- For a family with law 5 the new law is empty [`Laws.leastR`].
-- Put a copy of one well-order behind every name of a family with the laws. The result has the new law [`any_blocks`]. So it does not single out patterns.
-- Over all linear orders, the versions of the second and the third action that we have do not have the law [`ord_least_fails`, `towerOrd_least_fails`].
-
-**Over all linear orders.** The rules of the second and the third action make sense over every linear order X. The names are then diagrams with a chosen point, whose marks are the critical names over X [`chainOrd`, `towerOrd`]. For the third action it is proved that finitely many names always lie in one diagram, and that their order, ≤₁ and ≤₂ are read from it [`Twr.common`]. All laws over all orders hold except law 5, and so does the property of predilators from section 4 [`chainOrd_frame`, `chainOrd_whole`, `towerOrd_frame`, `towerOrd_whole`]. For the third action, only the marks become marks [`towerOrd_reached`], and the names over X are well-ordered if and only if the critical names over X are [`towerOrd_wf`]. This brings patterns and critical names into one family, but only side by side: the critical names say where a finite pattern stands, and the pattern says nothing about them.
+**More on the actions** (Appendix A). In place of law 5 there is a law that holds in all four families and in the second, third and fourth action: each arrow is the least strictly increasing map with its values on the names that become marks [`LeastR`]. It does not single out patterns. And the second and the third action can be made over every linear order; the versions that we have there do not have this law.
 
 ## 6. What is open, and what is not covered
 
@@ -157,6 +149,24 @@ Not covered:
 - **Ultrafilters themselves.** Only profiles are compared, and the profile "identity" is left out. That leaves out much: for a sequence of words with strictly increasing critical points there are free idempotent ultrafilters on its finite products, and none of them is a name in `idempotents` [`tail_no_name`].
 - **Laver tables as finite objects**, and the free algebra apart from its critical points.
 - **Dilators in general**, and patterns of resemblance with addition or of higher order.
+
+## Appendix A. More on the actions of section 5
+
+*A program for the third action.* A program decides for a given pattern with a chosen point whether some increasing map of the marks moves its name, and if so finds the diagram [`locate_iff`, `locate_some`]. The diagram is cut out of the pattern without search; to decide whether the name moves, two names are compared, by a search that ends but for which no bound is computed.
+
+**A law in place of law 5.** *Each arrow is the least strictly increasing map with its values on the names that become marks* [`LeastR`]. The four families and the second action all have it [`five_new`], and so have the third and the fourth [`towered_new`, `rising_laws`, `Least.weaken`]. If "become marks" is replaced by "are marks", the law [`Least`] fixes the arrows, once order and marks are given [`arrows_unique`].
+
+This is a common form, not a common theory.
+
+- For a family with law 5 the new law is empty [`Laws.leastR`].
+- Put a copy of one well-order behind every name of a family with the laws. The result has the new law [`any_blocks`]. So it does not single out patterns.
+- Over all linear orders, the versions of the second and the third action that we have do not have the law [`ord_least_fails`, `towerOrd_least_fails`].
+
+**Over all linear orders.** The rules of the second and the third action make sense over every linear order X. The names are then diagrams with a chosen point, whose marks are the critical names over X [`chainOrd`, `towerOrd`]. For the third action it is proved that finitely many names always lie in one diagram, and that their order, ≤₁ and ≤₂ are read from it [`Twr.common`]. All laws over all orders hold except law 5, and so does the property of predilators from section 4 [`chainOrd_frame`, `chainOrd_whole`, `towerOrd_frame`, `towerOrd_whole`]. For the third action, only the marks become marks [`towerOrd_reached`], and the names over X are well-ordered if and only if the critical names over X are [`towerOrd_wf`]. This brings patterns and critical names into one family, but only side by side: the critical names say where a finite pattern stands, and the pattern says nothing about them.
+
+## Appendix B. Files and readers
+
+Two files print the type and the axioms of every name in brackets: `Names.lean` in `lanes/main/agents-2026-12-23/tower-orders/scratch/page/`, for the names added later `PageA.lean` in `lanes/main/agents-2026-12-23/pages-read/scratch/`, and for the last ones `PageP.lean` in `lanes/main/agents-2026-12-23/pages-3/scratch/`. The definitions of ≤₁, ≤₂ and patterns (`R1_iff`, `R2_iff`, `Str.IsPattern`) are in the library `Alexander313` of a neighbouring project, `Carlson/Semantics.lean` and beside it. Names with a star are in `Extra.lean` beside the first: the numbers in the examples, and three small theorems. The sentences were compared with the statements in Lean by two sessions that did not write them (in `lanes/main/agents-2026-12-23/`: `audit-combined-2`, an earlier version of the page, and `pages-read`), both of one language model; no outside reader has gone through the page.
 
 ## Sources
 
