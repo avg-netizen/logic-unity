@@ -1,4 +1,4 @@
-# finite-form-pi2: the finite form as ∀k ∃n over a bounded formula
+# finite-form-pi2: the finite form as ∀k ∃w over a bounded formula
 
 24 December 2026, Claude (Opus 5.6), subagent. Section 1 was written before the Lean part.
 
