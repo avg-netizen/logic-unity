@@ -1,0 +1,14 @@
+992 aims 0 nested False kept True | (h,b0,b,a,k,k+1)/3 (h,b0,b,i,a,k,k+1,k+2)/4 (h,b0,b,i,a,k,k+1,k+2,k+3)/4
+694 aims 1 nested False kept True | aim: 4 rows, longest 11
+511 aims 2 nested False kept True | aim: 5 rows, longest 13
+364 aims 3 nested False kept True | aim: 6 rows, longest 15
+323 aims 0 nested False kept True | (h,b0,b,a,k,k+1)/3 (h,b0,b,i,a,k,k+1,k+2)/4 (h,b0,b,i,a,k,k+1,k+2,k+3)/4 (a,k,k+3,k+4)/1
+219 aims 1 nested False kept True | aim: 5 rows, longest 11
+216 aims 1 nested False kept True | aim: 8 rows, longest 11
+178 aims 4 nested False kept True | aim: 7 rows, longest 17
+175 aims 1 nested False kept True | aim: 7 rows, longest 11
+165 aims 2 nested False kept True | aim: 9 rows, longest 13
+154 aims 2 nested False kept True | aim: 6 rows, longest 13
+147 aims 1 nested False kept True | aim: 9 rows, longest 11
+144 aims 2 nested False kept True | aim: 7 rows, longest 13
+144 aims 0 nested True kept True | (h,b0,b,a,k,k+1)/3 (h,b0,b,i,a,k,k+1,k+2)/4 (h,b0,b,i,a,k,k+1,k+2,k+3)/4
