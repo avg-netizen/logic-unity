@@ -1,0 +1,81 @@
+21 declarations, other axioms: []
+'LogicUnity.CrossRepo.RoadWilkenSvoNative.exact_list_phase_at_proper_index' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadWilkenSvoNative.list_native_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadWilkenSvoRepaired.local_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadWilkenSvoRepaired.list_repaired_wall' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadWilkenSvoRepaired.list_agreement_iff_residuals' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadWilkenSvo.eps_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadWilkenSvo.complete_below_svo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadWilkenSvo.below_svo_unfolded' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RoadWilkenSvoNative.list_native_exact : ∀ {R : Rows},
+  presents (fun x => x ≤ 2) false R →
+    ∀ {k δ i a : DotAnswerCoreWall.O} {rest : List DotAnswerCoreWall.O},
+      0 < k →
+        1 ≤ rest.length →
+          FiniteArityVeblen.V RnTernaryVeblen.F (k :: rest ++ [δ]) i = a →
+            a ≤ DotWilkenHeight.nativeChainIndex 1 →
+              (∀ x ∈ k :: rest, x < a) →
+                δ < a →
+                  i < a →
+                    RnCarlsonRow2Recurrence.muVal R a =
+                        DotWilkenListTerminalMode.listMode a (DotWilkenListOrderLocation.csPlaces (k :: rest)) δ ∧
+                      RnKappaRecursion.lhVal a =
+                        DotWilkenListTerminalMode.listCrest R a (DotWilkenListOrderLocation.csPlaces (k :: rest)) δ +
+                            RnKappaRecursion.lhVal
+                              (DotWilkenListTerminalMode.listRes (DotWilkenListOrderLocation.csPlaces (k :: rest)) δ) +
+                          RnKappaRecursion.lhVal (Wilken2021.logend i)
+@RoadWilkenSvoRepaired.list_repaired_wall : ∀ {k δ i a : DotAnswerCoreWall.O} {rest : List DotAnswerCoreWall.O},
+  0 < k →
+    FiniteArityVeblen.V RnTernaryVeblen.F (k :: rest ++ [δ]) i = a →
+      a < DotWilkenHeight.towerID 1 →
+        (∀ x ∈ k :: rest, x < a) →
+          δ < a →
+            i < a →
+              Wilken2021.muBase 1 a =
+                  DotWilkenListTerminalMode.listMode a (DotWilkenListOrderLocation.csPlaces (k :: rest)) δ ∧
+                (Wilken2021W98RecursiveEmptyScopeKappa.trackingPair [] a).total =
+                  Wilken2021W98RecursiveEmptyScopeKappa.fixedOps.nu [a] (Wilken2021.muBase 1 a) +
+                        DotWilkenListTerminalMode.listGrid a (DotWilkenListOrderLocation.csPlaces (k :: rest)) δ +
+                      (Wilken2021W98RecursiveEmptyScopeKappa.trackingPair []
+                          (DotWilkenListTerminalMode.listRes (DotWilkenListOrderLocation.csPlaces (k :: rest))
+                            δ)).total +
+                    (Wilken2021W98RecursiveEmptyScopeKappa.trackingPair [] (Wilken2021.logend i)).total
+@RoadWilkenSvoRepaired.list_agreement_iff_residuals : ∀ {R : Rows},
+  presents (fun x => x ≤ 2) false R →
+    ∀ {k δ i a : DotAnswerCoreWall.O} {rest : List DotAnswerCoreWall.O},
+      0 < k →
+        1 ≤ rest.length →
+          FiniteArityVeblen.V RnTernaryVeblen.F (k :: rest ++ [δ]) i = a →
+            a < DotWilkenHeight.nativeChainIndex 1 →
+              (∀ x ∈ k :: rest, x < a) →
+                δ < a →
+                  i < a →
+                    (WilkenLocation.Agreement R a ↔
+                      RnKappaRecursion.lhVal
+                            (DotWilkenListTerminalMode.listRes (DotWilkenListOrderLocation.csPlaces (k :: rest)) δ) +
+                          RnKappaRecursion.lhVal (Wilken2021.logend i) =
+                        (Wilken2021W98RecursiveEmptyScopeKappa.trackingPair []
+                              (DotWilkenListTerminalMode.listRes (DotWilkenListOrderLocation.csPlaces (k :: rest))
+                                δ)).total +
+                          (Wilken2021W98RecursiveEmptyScopeKappa.trackingPair [] (Wilken2021.logend i)).total)
+@RoadWilkenSvo.eps_coordinates : ∀ {a : DotAnswerCoreWall.O},
+  Wilken2021.IsEps a →
+    a < LogicUnity.Lanes.AstraA6.smallVeblenOrdinal →
+      ∃ k l i, 0 < k ∧ FiniteArityVeblen.V RnTernaryVeblen.F (k :: l) i = a ∧ (∀ x ∈ k :: l, x < a) ∧ i < a
+@RoadWilkenSvo.complete_below_svo : ∀ {R : Rows},
+  presents (fun x => x ≤ 2) false R → WilkenInterval.CompleteBelow R LogicUnity.Lanes.AstraA6.smallVeblenOrdinal
+@RoadWilkenSvo.below_svo_unfolded : ∀ {R : Rows},
+  presents (fun x => x ≤ 2) false R →
+    ∀ x < LogicUnity.Lanes.AstraA6.smallVeblenOrdinal,
+      RnKappaRecursion.kappaVal R x = Wilken2021W98RecursiveEmptyScopeKappa.fixedOps.kappa [] x ∧
+        RnKappaRecursion.lhVal x = (Wilken2021W98RecursiveEmptyScopeKappa.trackingPair [] x).total ∧
+          (Wilken2021.IsEps x →
+            RnCarlsonRow2Recurrence.muVal R x = Wilken2021.muBase 1 x ∧
+              ∀ j ≤ RnCarlsonRow2Recurrence.muVal R x,
+                RnCarlsonRow2Recurrence.nuVal R x j = Wilken2021W98RecursiveEmptyScopeKappa.fixedOps.nu [x] j)

@@ -1,0 +1,4 @@
+bigrun: exit 0, peak 1895 MB
+leanchecker RoadWilkenSvoNative RoadWilkenSvoRepaired: exit 0
+bigrun: exit 0, peak 3272 MB
+leanchecker RoadWilkenSvo: exit 0
