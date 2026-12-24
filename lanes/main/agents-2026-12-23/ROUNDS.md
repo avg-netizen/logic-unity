@@ -5,9 +5,9 @@ The user: "please pause after each subagent completes five rounds." A round is o
 | Slot | Round 1 | Round 2 | Round 3 | Round 4 | Round 5 |
 |---|---|---|---|---|---|
 | A | plain-measure-2, done 19:46 | combined audit, part 1: the calculi (running) | | | |
-| B | closed-axioms (running) | | | | |
+| B | closed-axioms, done 19:52 | shift-elementary (running) | | | |
 | C | small-levels-2 (running) | | | | |
 | D | closed-products (running) | | | | |
-| E | additions to PROOF.md and the third reader's check of them, done 19:50 | combined audit, part 2 (running) | | | |
+| E | additions to PROOF.md and the third reader's check of them, done 19:47 | combined audit, part 2 (running) | | | |
 
 To be placed in these rounds: the combined audit of everything marked "not audited", the kernel recheck of the new modules (round seven).
