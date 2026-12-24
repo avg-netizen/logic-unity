@@ -1,0 +1,61 @@
+== tape.sh --limit 10 kid2
+valid: yes
+recursive class: yes
+rank: S_0(C, C, S_0(C, C, C))
+shortest tape: (0,1,2)(0,1,2,3)(0,1,2,3,4)(0,1,2,3,4,5)/3(3,4,5,6)(0,1,2,5,6,7)/3(3,4,7,8)(0,1,2,7,8,9)/3(3,4,7,9,10)(0,1,2,7,10,11)/3(3,4,7,9,11,12)/
+canonical tape: (0,1,2)(0,1,2,3)(0,1,2,3,4)(0,1,2,3,4,5)/3(3,4,5,6)(0,1,2,5,6,7)/3(3,4,7,8)(0,1,2,7,8,9)/3(0,1,2,7,9,10)/3(7,9,10,11)(7,9,10,11,12)(10
+real	0m2.796s
+exit 0
+-- MixedTape.lean kid2
+Mixed tape: yes   (82 rows, 7691 steps counted)
+canonical tape: (0,1,2)(0,1,2,3)(0,1,2,3,4)(0,1,2,3,4,5)/3(3,4,5,6)(3,
+real	0m2.329s
+== tape.sh --limit 10 kid5
+valid: yes
+recursive class: not decided within the limits (10 s, 6 GB of memory)
+class OrdZ: not decided within the limits (10 s, 6 GB of memory)
+class OrdK: not decided within the limits (10 s, 6 GB of memory)
+class OrdP: not decided within the limits (10 s, 6 GB of memory)
+class OrdW: not decided within the limits (10 s, 6 GB of memory)
+class OrdA: not decided within the limits (10 s, 6 GB of memory)
+real	1m18.212s
+exit 3
+-- MixedTape.lean kid5
+Mixed tape: yes   (193 rows, 103815 steps counted)
+canonical tape: (0,1,2)(0,1,2,3)(0,1,2,3,4)(0,1,2,3,4,5)/3(3,4,5,6)(3,
+real	0m2.333s
+== tape.sh --limit 10 word20
+valid: yes
+recursive class: yes
+rank: S_0(C, C, w^(C + w^(w^(w^(w^(w^(w^(w^(w^(w^(w^(w^(w^(w^(w^(w^(w^(w^(w^(w^(w^2 + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) +
+real	0m4.571s
+exit 0
+-- MixedTape.lean word20
+Mixed tape: yes   (86 rows, 31514 steps counted)
+real	0m2.444s
+== tape.sh --limit 10 right6
+valid: yes
+recursive class: not decided within the limits (10 s, 6 GB of memory)
+class OrdZ: not decided within the limits (10 s, 6 GB of memory)
+class OrdK: not decided within the limits (10 s, 6 GB of memory)
+class OrdP: not decided within the limits (10 s, 6 GB of memory)
+class OrdW: not decided within the limits (10 s, 6 GB of memory)
+class OrdA: not decided within the limits (10 s, 6 GB of memory)
+real	1m18.209s
+exit 3
+-- MixedTape.lean right6
+Mixed tape: yes   (104 rows, 47994 steps counted)
+real	0m2.411s
+== tape.sh --limit 10 right32
+valid: yes
+recursive class: not decided within the limits (10 s, 6 GB of memory)
+class OrdZ: not decided within the limits (10 s, 6 GB of memory)
+class OrdK: not decided within the limits (10 s, 6 GB of memory)
+class OrdP: not decided within the limits (10 s, 6 GB of memory)
+class OrdW: not decided within the limits (10 s, 6 GB of memory)
+class OrdA: not decided within the limits (10 s, 6 GB of memory)
+real	1m18.584s
+exit 3
+-- MixedTape.lean right32
+Mixed tape: yes   (520 rows, 19004360 steps counted)
+real	0m2.518s
