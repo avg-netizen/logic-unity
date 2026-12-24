@@ -206,11 +206,11 @@ theorem t3_up {i j : I} (l : i < j) : Up (t3 i j) 5 := by
 
 /-- **Without a sign for ω there are no least copies**: {0, 1, ω, κ_i, κ_j} is closed and has no least copy, among all tuples with the same order, sums, products and
 powers. -/
-theorem no_least {i j : I} (l : i < j) : ∃ x : Fin 5 → (times r h).Iter I, StrictMono x ∧ Cl r h (range x) ∧
+theorem no_least {i j : I} (l : i < j) : ∃ x : Fin 5 → (times r h).Iter I, StrictMono x ∧ Cl r h (range x) ∧ ptx r h [[fn 0]] ∈ range x ∧
     ¬ ∃ z : Fin 5 → (times r h).Iter I, Same6 r h r h x z ∧ ∀ y : Fin 5 → (times r h).Iter I, Same6 r h r h x y → z ≤ y := by
   have U := t3_up l
   have P : NoP (t3 i j) 5 := fun _ _ _ _ _ _ => pwn_nil (t3_nil i j _)
-  refine ⟨tw r h 5 (t3 i j), tw_mono r h U, tw_cl r h U (by norm_num) fun a _ => t3_nil i j a, ?_⟩
+  refine ⟨tw r h 5 (t3 i j), tw_mono r h U, tw_cl r h U (by norm_num) fun a _ => t3_nil i j a, ⟨2, tw_let r h (a := 2) le_rfl⟩, ?_⟩
   rintro ⟨z, hz, le⟩
   -- the two copies
   have c1 := le _ (tw_same r h r h (U.alike (up_fn (I := I) (f := fun a => 2 * (a - 2)) (n := 5) fun a b ha hb l => by unfold S5 at ha hb; omega) P

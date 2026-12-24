@@ -1,4 +1,4 @@
-import LogicUnity.CrossRepo.RoadCrossRootMainBenchFrlSub
+import LogicUnity.CrossRepo.RoadCrossRootMainBenchFrlRaw
 open Lean Elab Command in
 run_cmd do
   let env ← getEnv
@@ -43,3 +43,9 @@ open LogicUnity.CrossRepo.MainBench LogicUnity.CrossRepo.MainMeasFrl
 #print axioms frl_not_rigid
 #print axioms frl_shift_fails
 #print axioms frl_all
+#print axioms raw_all
+#print axioms fro_not_least
+#print axioms fro_recover
+#print axioms fro_refines
+#print axioms fro_front
+#print axioms fro_not_passes
