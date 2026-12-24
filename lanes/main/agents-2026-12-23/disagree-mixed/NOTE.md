@@ -17,11 +17,11 @@ U is a normal measure on all subsets of a well-order Ω of type κ, V = `fam U` 
 
 - **`disagree_measure`: there are a small level L_d[W] at κ and a set y in L_d[W] and in L_d[V] with y ∈ W and y ∉ V.** Hypothesis: U only. The other way round: κ \ y is in both levels, in V and not in W (`Bad.compl`).
 - `disagree_kap`: two small levels at κ disagree with each other.
-- Mixed case d < κ⁺ ≤ d': plain `DisagreeMixed`. If κ has a normal measure for all sets, and V is a normal measure on κ for some L_d'[V], d' ≥ κ⁺, then some small level at κ disagrees with V. So in `AgreeFromPlus` both lengths must be at least κ⁺.
+- Mixed case d < κ⁺ ≤ d': plain `DisagreeMixed`. If κ has a normal measure for all sets, and V is a normal measure on κ for some L_d'[V], d' ≥ κ⁺, then some small level at κ disagrees with V. So in `AgreeFromPlus` it is not enough that one length is at least κ⁺.
 - Your hint (b) is right, and proved: `first_common`. If W and V differ on a set of L_d[W], they differ on a set that is in L_d[V] too.
 
 **Your hint (a) works.** The property of the ξ < κ comes back to κ by a limit, without an ultrapower of the universe.
-- `exists_lim`: for almost all ξ let a small level L_{d ξ}[W ξ] at ξ be given. Then there is a small level L_d'[W'] at κ, their limit: if t ξ ⊆ ξ is in L_{d ξ}[W ξ] for almost all ξ, then y = {b < κ : b ∈ t ξ for almost all ξ} is in L_d'[W'], and y ∈ W' iff t ξ ∈ W ξ for almost all ξ.
+- `exists_lim`: for almost all ξ let a small level L_{d ξ}[W ξ] at ξ be given, with the additional condition `LongC` (so d ξ is a limit of ordinals e > ξ with ω^e = e; the levels of `levels_disagree_ae` have it, and the limit has it again). Then there is a small level L_d'[W'] at κ, their limit: if t ξ ⊆ ξ is in L_{d ξ}[W ξ] for almost all ξ, then y = {b < κ : b ∈ t ξ for almost all ξ} is in L_d'[W'], and y ∈ W' iff t ξ ∈ W ξ for almost all ξ.
 - Proof. L_{d ξ}[W ξ] has at most |ξ| elements, so its elements are listed by the points below ξ (`exists_list`). A choice of one element for each ξ is then a function with values below ξ, so it is constant almost everywhere.
   So each point a of Ω names an element of the limit (`rep`), and there are at most κ elements. The theorem of Łoś holds for these names (`los`). One formula recognizes levels, so the limit is a level (`lim_level`).
   Almost all of the given levels are mapped elementarily into it (`lim_map`). A countable set of elements of the limit is in the range of one such map, so a descending sequence in an iterate of the limit would give one in an iterate of a given level (`wf_up`).
@@ -59,7 +59,7 @@ Eight modules, official builds EXIT 0 (`scratch/build-summary.log`). Axioms: 93 
 
 ## Suggested text for ROADMAP.md
 
-Small levels disagree at κ itself [Lean, not audited]. If U is a normal measure on all subsets of κ, there are a level L_d[W] with d < κ⁺, W normal on κ, with well-founded iterates, and a set y in L_d[W] and L_d[U] with y ∈ W and y ∉ U (`disagree_measure`). So agreement needs both lengths at least κ⁺ (`DisagreeMixed`).
+Small levels disagree at κ itself [Lean, not audited]. If U is a normal measure on all subsets of κ, there are a level L_d[W] with d < κ⁺, W normal on κ, with well-founded iterates, and a set y in L_d[W] and L_d[U] with y ∈ W and y ∉ U (`disagree_measure`). So it is not enough for agreement that one length is at least κ⁺ (`DisagreeMixed`).
 There are infinitely many such levels, pairwise in disagreement (`disagree_infinite`), and κ⁺ many if each relation on κ is in L[U] (`disagree_succ`). No list in L[U] of κ large sets decides the measure (`disagree_list`). Plain statements: `RoadCrossRootMainPlainMix`. Open: uncountably many from U alone; whether β ≠ β' at the first difference.
 
 ## Possible sentence for EXPOSITION.md, "Small levels" (not entered)

@@ -41,7 +41,7 @@ Proof. Say that small levels *agree at ξ* if any two of them agree on the sets 
 - **Is it for almost all ξ in the sense of U? Yes** [Lean], `levels_disagree_ae`, plain `DisagreeAlmostAll`.
 - **Can ξ be countable, with both levels countable? Yes** [Lean], `levels_disagree_countable`, plain `DisagreeCountable`. The assumption is the same: some κ₀ has a normal measure on all its subsets. Proof: take a countable set S of ordinals below ξ that is closed for definability from y and S in both levels.
   The two parts collapse to levels at the same countable ordinal, the type of S, and y goes to the same set in both (`shrink`, `disagree_countable`).
-- So the border for "both lengths large enough" is exactly κ⁺: |d|, |d'| = |κ| is not enough, d, d' ≥ κ⁺ is.
+- So |d|, |d'| = |κ| is not enough, and d, d' ≥ κ⁺ is. Whether, for a given κ, some bound below κ⁺ is enough for both lengths is not examined.
 
 ## 4. The first level where W and W' differ
 

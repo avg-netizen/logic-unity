@@ -19,7 +19,7 @@ The user: "please resume all agent lanes for the next 24 hrs". The pause after f
 | Slot | Targets since then |
 |---|---|
 | A | closed-delta (running) |
-| B | audit-disagree (running) |
+| B | audit-disagree, done 22:15; agree-bound (running) |
 | C | audit-combined-5 (running) |
 | D | disagree-many (running) |
 | E | tower-rule (running) |
