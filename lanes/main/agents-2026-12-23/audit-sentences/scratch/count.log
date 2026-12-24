@@ -1,0 +1,13 @@
+1 ROADMAP.md :: all of it, for names, derivable in RCA₀, as one sentence of second-ord
+1 ROADMAP-DETAILS.md :: The statements are also sentences of second-order arithmetic [Lean, no
+1 ROADMAP-DETAILS.md :: the level is one sentence true in every model of RCA₀ (`level_sentence
+1 ROADMAP-DETAILS.md :: [Lean, not audited, `level_prv`, `wo_prv`, `clos_prv`, `min_prv`;
+1 ROADMAP-DETAILS.md :: (the repository has no object theory; in ω-models every arrow is vacuo
+1 lanes/main/stage-3/EXPOSITION.md :: So they are derivable from the axioms of RCA₀ [`WeakBase.Syn.level_prv
+1 lanes/main/stage-3/EXPOSITION.md :: and derivations in RCA₀ itself for closed sets.
+1 lanes/main/agents-2026-12-23/formal-sentence/NOTE.md :: 6. `levelSent` leaves out: the closed set around a finite one has no n
+1 lanes/main/agents-2026-12-23/formal-sentence/NOTE.md :: 7. The axioms were compared with Simpson's book from memory.
+1 lanes/main/agents-2026-12-23/completeness/NOTE.md :: three facts on closed sets are left out of `levelSent`;
+1 lean/LogicUnity/CrossRepo/RoadWeakBaseSynDef.lean :: `Ari`: no set quantifiers.
+1 lean/LogicUnity/CrossRepo/RoadWeakBaseSynDef.lean :: No derivations occur here; `⊢*` is defined by models. The completeness
+1 lanes/main/stage-3/STATE.md :: and as sentences of second-order arithmetic (`formal-sentence`);
