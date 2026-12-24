@@ -1,0 +1,30 @@
+info: LogicUnity/CrossRepo/RoadMixedLeastSeven.lean:217:0: 'LogicUnity.CrossRepo.RoadMixedLeastSeven.quad_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadMixedLeastSeven.lean:218:0: 'LogicUnity.CrossRepo.RoadMixedLeastSeven.quad_raise' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadMixedLeastSeven.lean:219:0: 'LogicUnity.CrossRepo.RoadMixedLeastSeven.seven_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadMixedLeastSeven.lean:220:0: 'LogicUnity.CrossRepo.RoadMixedLeastSeven.seven_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadMixedLeastSeven.lean:221:0: 'LogicUnity.CrossRepo.RoadMixedLeastSeven.gain_seven_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadMixedLeastSeven.lean:222:0: 'LogicUnity.CrossRepo.RoadMixedLeastSeven.no_least_of_smaller' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LogicUnity/CrossRepo/RoadMixedLeastSeven.lean:223:0: 'LogicUnity.CrossRepo.RoadMixedLeastSeven.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadMixedLeastSeven.lean:224:0: 'LogicUnity.CrossRepo.RoadMixedLeastSeven.seven_least_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6162/6162] Built LogicUnity.CrossRepo.RoadMixedSeedCriterion (7.6s)
+info: LogicUnity/CrossRepo/RoadMixedSeedCriterion.lean:493:0: 'LogicUnity.CrossRepo.RoadMixedSeedCriterion.least_iff_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadMixedSeedCriterion.lean:494:0: 'LogicUnity.CrossRepo.RoadMixedSeedCriterion.least_iff_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadMixedSeedCriterion.lean:495:0: 'LogicUnity.CrossRepo.RoadMixedSeedCriterion.least_iff_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadMixedSeedCriterion.lean:496:0: 'LogicUnity.CrossRepo.RoadMixedSeedCriterion.least_iff_meet' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadMixedSeedCriterion.lean:497:0: 'LogicUnity.CrossRepo.RoadMixedSeedCriterion.place_raise' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadMixedSeedCriterion.lean:498:0: 'LogicUnity.CrossRepo.RoadMixedSeedCriterion.quad_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadMixedSeedCriterion.lean:499:0: 'LogicUnity.CrossRepo.RoadMixedSeedCriterion.stride_raise' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadMixedSeedCriterion.lean:500:0: 'LogicUnity.CrossRepo.RoadMixedSeedCriterion.stride_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadMixedSeedCriterion.lean:501:0: 'LogicUnity.CrossRepo.RoadMixedSeedCriterion.eight_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadMixedSeedCriterion.lean:502:0: 'LogicUnity.CrossRepo.RoadMixedSeedCriterion.nine_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadMixedSeedCriterion.lean:503:0: 'LogicUnity.CrossRepo.RoadMixedSeedCriterion.ten_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadMixedSeedCriterion.lean:504:0: 'LogicUnity.CrossRepo.RoadMixedSeedCriterion.chart_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadMixedSeedCriterion.lean:505:0: 'LogicUnity.CrossRepo.RoadMixedSeedCriterion.greedy_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadMixedSeedCriterion.lean:506:0: 'LogicUnity.CrossRepo.RoadMixedSeedCriterion.Greedy.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadMixedSeedCriterion.lean:507:0: 'LogicUnity.CrossRepo.RoadMixedSeedCriterion.seed_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadMixedSeedCriterion.lean:508:0: 'LogicUnity.CrossRepo.RoadMixedSeedCriterion.no_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadMixedSeedCriterion.lean:509:0: 'LogicUnity.CrossRepo.RoadMixedSeedCriterion.seed_meet' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (6162 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 389968 kB
