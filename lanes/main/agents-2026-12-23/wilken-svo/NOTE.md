@@ -4,16 +4,16 @@ Lean: `RoadWilkenSvoNative` (229 lines), `RoadWilkenSvoRepaired` (265), `RoadWil
 
 ## 1. Errors, weak points, what is missing
 
-- No second reader yet.
+- Second reader: `../audit-wilken/NOTE.md` (its report of 24 December is entered here: section 2, ν; section 5). No error in the statement.
 - The theorem has no user in the programme (N:wilken-scope).
-- The target is the *repaired* version of Wilken's functions, not the printed one (section 5). Whether the repaired definitions are otherwise those of the paper I did not check.
+- The target is the *repaired* version of Wilken's functions, not the printed one (section 5). I did not compare the two; the second reader did (section 5).
 - Not proved: anything at SVO itself or above; the tracking chains of single ordinals (Theorem 4.2 of the paper); a program that computes the functions.
 - At an index that is not an epsilon number the theorem speaks of κ and the wall only, not of μ and ν.
 - My estimate in N:wilken-scope was wrong: 1500 to 2500 lines and a chance of 70 %. It took 612 lines, because the list theorems of A-R2317/2323 and the normal form theorem `FiniteArityVeblenSurj.exists_nf` already covered the parts I had counted as new.
 
 ## 2. Statement
 
-R is any presentation of the two rows ≤₁, ≤₂ of pure R₂ (`presents (· ≤ 2) false R`). κ_x is the first point of the x-th ≤₁-component, its wall `lhVal x` the last point; ν and μ are its ≤₂-minimal points and the index of the last of them. SVO is the small Veblen ordinal.
+R is any presentation of the two rows ≤₁, ≤₂ of pure R₂ (`presents (· ≤ 2) false R`). κ_x is the first point of the x-th ≤₁-component, its wall `lhVal x` the last point; ν enumerates the ≤₂-minimal *multiples of κ_x* in the component, and μ_x is the index of the last of them (ε₀+1 is ≤₂-minimal in the component of ε₀, but no ν-point). SVO is the small Veblen ordinal.
 
 **Theorem [Lean] (`complete_below_svo`, written out in `below_svo_unfolded`).** For every presentation R and every x < SVO:
 - κ_x = `fixedOps.kappa [] x`, and the wall of x is `(trackingPair [] x).total`;
@@ -48,16 +48,18 @@ The risk named in N:wilken-scope, a last coefficient that is a limit, needs no s
 
 Target: G. Wilken, *Pure Σ₂-elementarity beyond the core* (2021, arXiv 1710.01870v5), Definitions 3.6, 3.37, 3.76, in the repaired version of our files. As filed, it differs from these printed statements:
 - Lemma 3.29(3), and parts (2) and (3) of Theorem 3.36, with the rule in Case 4 of Definition 3.35, fail as printed (A-R1177, A-R1203); the choice of the covering is repaired (A-R1204 and following);
-- a clause of Lemma 3.80(7b) (A-R1395).
+- a clause of Lemma 3.80(7b) (A-R1395). It is about the depth of tracking chains and is not used in κ, μ, ν or the wall, so it does not separate this target from the paper [second reader].
 
 A-R1290 repaired an import error of ours, not of the paper. I read these reports but did not compare them with the paper.
+
+**Second reader's comparison** with the local text of the paper (3.3, 3.6, 3.11, 3.16 to 3.44): the only real change is the covering in Definitions 3.28 and 3.35. Below the Bachmann-Howard ordinal it has no effect, since the only covering from a to b is (a, b) [Lean, `same_cover`, `same_h` in `../audit-wilken/scratch/OneCover.lean`]. That the two evaluation functions are then equal is a proof by hand with computation, not Lean. I have not checked this comparison.
 
 The full correspondence between R₂ and tracking chains is a published theorem: Carlson and Wilken, *Tracking chains of Σ₂-elementarity* (APAL 163, 2012), Theorem 7.9; Wilken 2021, Theorem 4.2, which says that it corrects a flaw in the earlier proof [source; statements read, proofs not checked]. The theorem here checks part of the consequences in Lean, along another route.
 
 ## 6. What a reader must check
 
 - `CompleteBelow`, `ExactWall`, `Agreement` (WilkenIntervalBeforeGammaFixed, WilkenLocationResidual, WilkenLocationLandmarks): `below_svo_unfolded` avoids the three names.
-- `fixedOps`, `trackingPair`, `muBase` against the paper: the open point of section 5.
+- `fixedOps`, `trackingPair`, `muBase` against the paper: done by the second reader, see section 5.
 - In section 3: the coordinates and i must be below a. The formulas are not claimed without that.
 
 ## 7. Checks
@@ -67,7 +69,7 @@ The full correspondence between R₂ and tracking chains is a published theorem:
 - `leanchecker` on the three modules: exit 0 (`kernel-summary.log`). The older modules were not replayed.
 - Examples in `AxSvo.lean`: the canonical presentation, and the known point φ(1,0,0,0,0) as an instance.
 
-Not checked: the repaired definitions against the paper; the proofs of the older modules by reading. Rows 1 to 23 of the blocked list were not touched.
+Not checked by me: the repaired definitions against the paper; the proofs of the older modules by reading. Rows 1 to 23 of the blocked list were not touched.
 
 ## 8. Suggested texts
 
