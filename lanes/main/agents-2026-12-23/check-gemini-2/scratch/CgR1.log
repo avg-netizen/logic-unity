@@ -1,0 +1,9 @@
+def R1Calculator.PureR1.PreservesPattern : (Ordinal.{0} → Ordinal.{0} → Prop) →
+  Finset Ordinal.{0} → (Ordinal.{0} → Ordinal.{0}) → Prop :=
+fun R F f =>
+  (∀ x ∈ F, ∀ y ∈ F, f x = f y ↔ x = y) ∧
+    (∀ x ∈ F, ∀ y ∈ F, f x < f y ↔ x < y) ∧ ∀ x ∈ F, ∀ y ∈ F, R (f x) (f y) ↔ R x y
+'CheckGemini2.order_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheckGemini2.rf_plain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheckGemini2.r1_plain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheckGemini2.id_core' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,6 @@
+'CheckGemini2.pr_iff' depends on axioms: [propext, choice, Quot.sound]
+'CheckGemini2.empty_never' depends on axioms: [propext, choice, Quot.sound]
+'CheckGemini2.wait_only' depends on axioms: [propext, choice, Quot.sound]
+'CheckGemini2.tapes_as_ranks' depends on axioms: [propext, choice, Quot.sound]
+'CheckGemini2.no_cuts' depends on axioms: [propext, choice, Quot.sound]
+'CheckGemini2.tapes_not_enough' depends on axioms: [propext, choice, Quot.sound]
