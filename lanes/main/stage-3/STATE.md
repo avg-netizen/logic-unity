@@ -47,13 +47,13 @@ State of 24 December 2026, morning, written for people who work on it. In words:
 - `mrp`, closed sets for order (second reader `audit-movers`): `exists_hull`, `mrp_rep`, `mrp_passes`, `mrp_few`, `mrp_not_types`, `scales_iff`, `moves_pattern`, `min_parts`; its content: `weak_orders`, `along_om`. Another closure: `clF_no_least`, `mrb_passes`, `mrb_rep` (second reader `audit-combined-6`); what embeddings of `mrb` can show: `ceiling` (second reader `audit-rep`).
 - `mmp`, the maps in the patterns (second reader `audit-late`): `mmp_passes`, `mmp_rep`, `mmp_expand`, `words_order`.
 - `nmv`, one named map (second reader `audit-named`): `nmv_passes_iff`, `info_iff`. On the iterates (*not audited*): `takes_iff`, `takes_any`, `two_same`.
-- `rep S`, closed sets for a named map (second reader `audit-rep`): `add_passes`, `mul_passes`, `closed_rep`, `closed_parts`, `mul_rigid`. *Not audited*: `restr_not_inv`, `gen_parts`, `mul_news`, `add_news`, `add_no_news` (`BenchNrpGen`); reason for the closure and iteration, `abs_iff`, `mul_det`, `add_undet`, `its_selfE` (`BenchRpc*`, `rep-complete`).
+- `rep S`, closed sets for a named map (second reader `audit-rep`): `add_passes`, `mul_passes`, `closed_rep`, `closed_parts`, `mul_rigid`. `mul_news`: second reader `audit-combined-21`. *Not audited*: `restr_not_inv`, `gen_parts`, `add_news`, `add_no_news` (`BenchNrpGen`); reason for the closure and iteration, `abs_iff`, `mul_det`, `add_undet`, `its_selfE` (`BenchRpc*`, `rep-complete`).
 - `enx`, the next exponent (*not audited*): `enx_passes`, `enx_rep`, `enx_names`, `ceilingN`.
 - The ladder (second reader `close-readings`): `Cal`, `lift`, `tower_names`, `tower_all`, `tower_cmp`. The bound comes from the start: `any_ceiling`, `above_eps` (*not audited*).
 - Relations outside the ladder and points alone (`Bys*`, second reader `stage-3-final`): `dep_iff`, `steps_shift`, `not_steps_pow`, `one_not_steps`, `two_not_steps`; `points_only`, `same_truth`, `def_dep`, `rf_core`. Which formulas hold depends on V: `param_iff`, `param_differ` (`BysSee`, *not audited*).
 - Do the maps carry information (`Ctt*`, *not audited*): `News.own`, `mmp_not_own`; a made-up level that passes everything: `blk_passes`, `blk_types`, `blk_few`.
-- With sums, closed patterns only: `gen_least`, `gen_in` (*not audited*).
-- Use in a proof (`Uip*`, *not audited*): `ramsey_ord` without the calculus, `ramsey_nor` with it, `plain_fails`.
+- With sums, closed patterns only: `gen_least`, `gen_in` (second reader `audit-combined-21`).
+- Use in a proof (`Uip*`): `ramsey_ord` without the calculus, `ramsey_nor` with it (second reader `audit-combined-21`), `plain_fails` (*not audited*).
 
 ## Open
 
