@@ -1,0 +1,117 @@
+# Part (a) of ONE MEASURE, closing work (`close-a`)
+
+24 December 2026, Claude (Opus 5.6). Modules `RoadCrossRootMainCoitClaMul`, `RoadCrossRootMainCoitClaOne`, `RoadCrossRootMainPlainCla` (statements only), `RoadCrossRootMainPlainClaProof`. No other module was changed.
+Grades: [Lean] in the library, official build; [hand] argued here only; [source, from memory] standard, not looked up; [open]. One measure in each structure. Nothing on consistency strength, no claim that anything is new. No outside source was opened. Not read by a second person.
+
+## 1. Weak or missing, first
+
+1. **Collapse with κ' = κ: the question is answered in two cases only.** V' and V agree if V is a normal measure on all subsets of κ and X ∩ κ ∈ V [Lean], and if δ = κ + ω and the iterates are well-founded [hand]. In general I have neither a proof nor a counterexample. [open]
+2. **Short first level, κ < κ':** proved only if κ' has a normal measure on all its subsets [Lean]. If V is normal up to κ⁺ of L[V] it is also true, by hand; one step is missing in Lean (section 3). Otherwise [open here].
+3. `short_same_kappa` is an example at κ = κ' only. I have no example with κ < κ'.
+4. In `short_to_measure` the iterate of length κ' is assumed to be well-founded, δ < κ', and κ' is assumed regular and uncountable; the last two words follow from the measure, but the statement keeps them as hypotheses.
+5. `large_part` assumes X ∩ κ ∈ V. That such X with κ ⊄ X exist is only argued by hand (section 4).
+6. The four other points of the list were not worked on (section 5).
+
+## 2. The form of κ: the hypothesis can be dropped
+
+**Yes, for every limit δ > κ, also δ = κ + ω.** `kappa_form` [Lean]: if V is a normal measure on κ for L_δ[V] and δ > κ is a limit, then κ = ω^(ω^a) with a > 0.
+`kappa_form_plus` [Lean]: the same for infinite κ and any δ ≥ κ⁺ of L[V].
+`two_kappas` [Lean]: `limit_two_kappas` without a hypothesis on the form of κ or κ', and without κ' < δ'. The full name is `PlainMeas.two_kappas`; there is an older `MainCoitPart.Stg.two_kappas`.
+
+Proof. The functions needed are in L_{κ+ω}[V]: for every V and all a ≥ β > 0 the set of the triples (a + ζ, ζ / β, ζ % β), ζ < ρ, is in L_{a+ρ+ω}[V] (`dg_mem`). It is defined by one bounded formula, by comparison of the predecessors in the lexicographic order, so no
+closure of κ is used. Let α, β < κ, a = max(α, β), κ = a + ρ, and suppose ρ ≤ β·α. Then x ↦ ζ / β and x ↦ ζ % β, for x = a + ζ, have values below α and β. Both are constant on a set of V. But the two values determine ζ, a contradiction. So β·α < κ (`kap_mul`).
+With ω < κ (`omega_lt`, earlier) this gives the form. For κ' the length δ' need not be a limit; `plus_om`: κ + ω ≤ κ⁺ of L[V] for each infinite κ, so V' is normal at the limit κ' + ω.
+
+## 3. A short first level against a long second one
+
+- **κ = κ': it fails.** `short_same_kappa` [Lean]: let V be a normal measure on all subsets of κ. Then there is a small level L_d[V'] at κ with well-founded iterates, such that in each iteration of it each stage in which κ goes to κ disagrees with V on a common set.
+  Reason: only the first stage has κ ↦ κ, later stages move κ up; and by `disagree_with_measure` some small level at κ disagrees with V.
+- **κ' with a normal measure on all subsets: it holds, for each limit δ with κ < δ < κ'.** `short_to_measure` [Lean]: if V' is normal on κ' at a length δ' ≥ κ'⁺ of L[V'], then the iterate of L_δ[V] of length κ', if well-founded, is a level L_e[V'] with the same V', and κ goes to κ'. No lower bound for δ; δ = κ + ω is allowed.
+  Reason: it is a level over the club filter (`limit_ultrapower_theta`), a normal measure contains the clubs, and from κ'⁺ of L[V'] on the measure is unique (`same_plus`).
+- **V normal at κ⁺ of L[V], δ < κ⁺ of L[V], κ < κ': it holds** [hand]. L_δ[V] is coded by a subset of κ in L[V]. By `two_kappas` this subset is in L_δ'[V']. So L_δ[V] is in L[V'] and has size κ < κ' there. Iterate it κ' times inside L[V']. The critical points form a club of κ' in L[V'], so it is in V'.
+  At stage κ' a set is large iff it contains a final segment of the critical points, so the measure agrees with V' on the common sets. **Missing in Lean:** that the iteration of an element of L_δ'[V'] can be carried out in L_δ'[V'] and is the true one.
+- **V not normal at κ⁺ of L[V], κ' without a measure on all subsets:** the same proof would need L_δ[V] ∈ L[V']. I expect this from the theory of mice [source, from memory], where the case is treated with functions definable over the structure. Our ultrapowers use only functions in the structure. [open here]
+
+## 4. A collapse with κ' = κ, κ not a subset of X
+
+- **It can happen** [hand; Rowbottom's theorem, source, from memory]. Let V be a normal measure on all subsets of κ, and take countably many functions that give the witnesses in L_δ[V]. For each of them some S ∈ V is such that its value, if below ω₁, does not depend on the choice of the arguments in S. Intersect these S.
+  The part X generated by the intersection has only countably many ordinals below ω₁. So κ ⊄ X, but X ∩ κ contains a set of V, and κ' = κ.
+- **Agreement if X ∩ κ ∈ V.** `large_part` [Lean]: V a normal measure on all subsets of κ, δ > κ any limit, X ⊆ L_δ[V] with witnesses for all bounded formulas, X ∩ κ ∈ V. Then (X, ∈, V) is isomorphic to a level L_d[V] with the same V, and κ goes to κ.
+  Reason: the collapse sends ξ ∈ X ∩ κ to some f(ξ) ≤ ξ and is injective, so f(ξ) = ξ on a set of V. The example above is of this kind, so there V' and V agree although κ ⊄ X.
+- **Agreement for δ = κ + ω** [hand], V any normal measure for this level with well-founded iterates. Then d = κ + ω. Take θ regular and above κ. Both iterates of length θ are the level of length θ + ω over the club filter. Both maps fix the ordinals below κ and send κ to θ. Each element of the two levels is definable from ordinals ≤ κ + n by a bounded formula,
+  so two sets with the same definition have the same image, and the image decides whether the set is large (compare `first_same`). The argument works for each δ whose ordinals are all definable in this way.
+- **General case** [open]. By `first_differ` a disagreement needs a parameter that the two maps into the iterates of length θ send to different ordinals. The way to an example that I tried: generate parts of a level by two kinds of points, those for V and those for a second ultrafilter that disagrees with V. It did not decide the question:
+  I could not show that the two kinds of points stay different after the collapse. It also iterates one structure by two ultrafilters, and I stopped there because the task is limited to one measure. The interesting case is V normal at κ⁺ of L[V], d < κ⁺ of L[V'].
+
+## 5. The other points, not worked on
+
+- **μ = κ⁺ of L[U] below κ⁺, of uncountable cofinality: does a small level of length μ disagree with U?** For cofinality ω one adds a set at each of ω steps. After ω steps the sequence of choices is outside L[U], and no next step is given (N:agree-gap, "Question"). Needed by nothing else that I know of; it only decides how sharp `agree_exact` is.
+- **κ⁺ many small levels that disagree pairwise, if μ < κ⁺.** The known construction finds the next level from a set in L[U] that tells it from all earlier ones, and L[U] has only |μ| subsets of κ. The disagreeing sets would have to depend on pairs of levels (N:audit-bound). A counting question, needed by nothing.
+- **Uniqueness below κ⁺ without a normal measure on all subsets; uniqueness of levels with definable elements without Łoś's theorem.** With a measure on all subsets uniqueness fails (`same_length`), and that proof uses this measure. For levels with definable elements the maps into the iterates keep bounded formulas only, so a definition need not be kept (N:small-levels-3).
+  The usual tool is fine structure, which is not in the library. The hand argument of section 4 gives uniqueness for δ = κ + ω and well-founded iterates. A calculus that wants names for all elements of a countable level would need this point; none of the present ones does.
+- **A criterion for Łoś's theorem at cardinals δ that are the δ-th cardinal of L_δ[V].** For other cardinals one asks whether a function κ → δ is definable over L_δ[V]; at these δ the known definition by counting cardinals does not apply, and the answer seems to depend on the universe (N:card-los). Comparison uses Łoś's theorem for bounded formulas only, so it does not need this.
+- **Two short levels on κ < κ' that are not stages of the same V** (first point of the list, second half): no example and no proof. Not used elsewhere.
+
+## 6. Part (a): final state
+
+V is normal on κ at δ if it is a normal measure on κ for the sets and functions in L_δ[V]. "Read" means that a second lane read the statements; it does not mean that every proof was read.
+
+| Theorem | Hypotheses | Names | Read |
+| --- | --- | --- | --- |
+| Iterates exist along every linear order | δ > κ a limit | `limit_iterates_exist`, `limit_iterations_exist` | first: audit-late; second: no |
+| They are well-founded along well-orders | V normal on all subsets of κ; or lengths ≥ κ⁺ of L[V] (part of `two_kappas`). Otherwise a hypothesis | `limit_iterates_wf`, `two_kappas` | first: audit-late; second: no |
+| A well-founded iterate is a level L_δ'[V'] | δ > κ a limit | `limit_ultrapower_level` | audit-late |
+| The iterate of length θ is a level over the club filter; two of them are comparable; the measures agree at a club of stages | δ, δ' limits below θ, θ regular and uncountable, well-founded | `limit_ultrapower_theta`, `limit_compare_theta`, `limit_agree_club` | audit-late |
+| One measure for κ | both normal at κ⁺ | `one_measure_plus` | audit-19 |
+| The exact bound: V' normal at d ≥ κ⁺ of L[V] agrees with V iff κ⁺ of L[V'] is at most d; below it there is disagreement | V normal on all subsets of κ; for "below": small levels of length > e for each e < κ⁺ of L[V] | `agree_exact`, `disagree_below` | audit-bound |
+| Two critical points κ ≤ κ' | δ ≥ κ⁺ of L[V] a limit, any δ' ≥ κ'⁺ of L[V'] | `two_kappas` | no |
+| … for a short second level it can fail | V normal on all subsets of κ | `short_fails` | no |
+| … for a short first level: fails if κ = κ'; holds if κ' has a normal measure on all subsets | sections 1 and 3 | `short_same_kappa`, `short_to_measure` | no |
+| A part with witnesses collapses to a level; V' normal on κ' ≤ κ; V' = V there if κ ⊆ X | δ any limit | `limit_condensation`, `limit_condensation_same`, `limit_condensation_normal` | main thread only |
+| … V' = V also if X ∩ κ ∈ V | V normal on all subsets of κ | `large_part` | no |
+| κ = ω^(ω^a), a > 0 | δ > κ a limit | `kappa_form` | no |
+| No ultrapower with functions in L_δ[V] | δ a successor, 0 < κ < δ | `succ_no_ultrapower` | audit-late |
+
+**What is left:** section 1, points 1 and 2, and section 5. All of it concerns levels shorter than κ⁺ of L[V], or Łoś's theorem for unbounded formulas.
+
+**Would I close the row? Yes.** The question of the row, the comparison of two levels L_δ[U] and L_δ'[U'], is answered for all limits δ: along θ without a lower bound for δ, and for two given measures from κ⁺ of L[V] on. Nothing in the programme that I know of needs a point of the list. I would move the list to "Parked, open" and ask for one second reading,
+of `PlainLal` and `PlainCla` with the definitions they use.
+
+**What is standard, as far as I can say without a search** [source, from memory]:
+- Kunen: iterated ultrapowers of L[U], the club filter at a regular θ, uniqueness of the measure for one κ, comparison for two critical points, and the well-foundedness for countably complete measures (Gaifman, Kunen).
+- Dodd and Jensen: the same for short levels ("mice"), where iterates are assumed well-founded and comparison is the main tool; condensation of levels with the image of the measure. That short levels at one κ can differ belongs to this subject; whether the exact statements `agree_exact` and `disagree_below` are written there I cannot say.
+- Mitchell: comparison for sequences of measures; not used here.
+- That κ is closed under multiplication is the usual proof that a normal measure makes κ inaccessible, done in a short level.
+- Particular to this library, and perhaps only a matter of bookkeeping: all limits δ, not only those with ω·δ = δ or the J-levels, and functions that are elements of the structure. I make no claim that this is new.
+
+## 7. Step 0
+
+- `lanes/main/stage-3/EXPOSITION.md`: condensation for every limit δ; two critical points with `two_kappas`, for any ordinals κ ≤ κ′ (this goes beyond the text I had suggested, since the hypothesis on κ is gone); a half sentence on short first levels; the list of open points. `lanes/main/stage-3/STATE.md`: one entry added, one open point corrected.
+- Name check: 124 names, all found, standard axioms (`../roadmap-short/scratch/Names.lean`, `Names2.lean`).
+- `../all-lengths/NOTE.md`: the last two rows of the table.
+
+## 8. Checks
+
+Official build of `PlainClaProof`: 3887 jobs, exit 0 (`scratch/build-summary.log`). Axioms: propext, Classical.choice, Quot.sound (`scratch/Axioms.log`). leanchecker on the four modules: exit 0 (`scratch/replay.log`). No `sorry`, no `native_decide`.
+
+## 9. Suggested text for ROADMAP.md
+
+Row ONE MEASURE (a), second cell. Old: "For all limits δ also collapses, and two critical points κ ≤ κ′ at long enough lengths [Lean, plain statements read by the main thread, not audited, with hypotheses, N:low-all]."
+New: "For all limits δ also collapses, and two critical points κ ≤ κ′ at lengths from κ⁺ of L[U], κ′⁺ of L[U′] on, with no condition on κ (`PlainMeas.two_kappas`) [Lean, not audited, N:low-all, N:close-a]. Final state on one page: N:close-a, section 6."
+
+List, first two points. New:
+- "a short first level against a long second one: fails for κ = κ′ (`short_same_kappa`), holds if κ′ has a normal measure on all subsets (`short_to_measure`) [Lean, not audited, N:close-a]; open for other κ < κ′, by hand true if U is normal at κ⁺ of L[U]; two short levels on κ < κ′ that are not stages of the same V at some lengths (N:low-delta);"
+- "a collapse with κ′ = κ, κ not a subset of the part X, d < κ⁺ of L[V′]: V and V′ agree if V is a normal measure on all subsets and X ∩ κ ∈ V (`large_part`) [Lean, not audited]; open in general (N:close-a);"
+
+If the row is closed: move the list to "Parked, open"; "Settled by": "closed on 24 December; second reading of `PlainLal` and `PlainCla` wanted".
+
+## 10. Suggested text for ROADMAP-DETAILS.md
+
+In "Collapses and two critical points for every limit δ". Old: "For κ ≤ κ' of the form ω^(ω^a), a > 0, a limit δ ≥ κ⁺ of L[V] and δ' ≥ κ'⁺ of L[V'], the iteration". New: "For any κ ≤ κ', a limit δ > κ, δ ≥ κ⁺ of L[V], and any δ' ≥ κ'⁺ of L[V'], the iteration". Old: "(`limit_two_kappas`)". New: "(`PlainMeas.two_kappas`; `limit_two_kappas` had a hypothesis on the form of κ and κ')".
+
+After that paragraph, new:
+"**The form of κ, short first levels, and a collapse that keeps κ.** If V is normal on κ for L_δ[V] and δ > κ is any limit, then κ = ω^(ω^a) with a > 0 (`kappa_form`): division with remainder is in L_{κ+ω}[V], and two regressive functions would determine their argument. A short first level L_δ[V] against a long second one L_δ'[V']: for κ = κ' no stage need fit
+(`short_same_kappa`, from a normal measure on all subsets of κ); if κ' has a normal measure on all its subsets, κ < δ < κ', δ a limit, and δ' ≥ κ'⁺ of L[V'], the iterate of L_δ[V] of length κ', if well-founded, is a level L_e[V'] with the same V' (`short_to_measure`). If V is a normal measure on all subsets of κ and X ⊆ L_δ[V] has witnesses for all bounded formulas and
+X ∩ κ ∈ V, then X collapses to a level of the same V, also if κ ⊄ X (`large_part`) [Lean, not audited; `lanes/main/agents-2026-12-23/close-a/NOTE.md`, with a table of all of part (a)]. By hand: the short first level for κ < κ' if V is normal at κ⁺ of L[V]; agreement of V and V' in a collapse with κ' = κ for δ = κ + ω and well-founded iterates."
+
+In "Missing". Old: "a short first level against a long second one;" New: "a short first level against a long second one if κ < κ', V is not normal at κ⁺ of L[V] and κ' has no normal measure on all its subsets;". Old: "agreement of V and V' for a collapse with κ' = κ, κ not a subset of X, d < κ⁺ of L[V'];" New: the same words with "except in the case of `large_part`".
