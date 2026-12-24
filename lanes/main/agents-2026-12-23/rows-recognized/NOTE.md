@@ -111,3 +111,5 @@ On the 6,369 canonical tapes of `rows-cover` F* is the old forest, without conte
 
 new:
 > so covering does not depend on the source that the parser finds [Lean, second reader N:audit-combined-9, N:rows-cover]; on all recognized tapes no reflexive relation that reads only depth and label of the kept rows excludes "V before U" (`no_relation`) [Lean, not audited, N:rows-recognized]; with another nesting, computed from the entries, there is such a relation, and it is a well-quasi-order [hand, no second reader, same note])
+
+**Second reading, 24 December** (`../audit-combined-18/NOTE.md`): Theorems A and B hold. Two places above are wrong as written and repaired there: the bound (S+C)·ω^X in the last case of Lemma E\*, and Lemma 1, which holds only up to equivalence of values. Read sections 2 and 3 together with that note.
