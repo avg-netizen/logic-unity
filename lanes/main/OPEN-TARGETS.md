@@ -34,7 +34,7 @@
 | Width | State |
 |---|---|
 | n ≤ 4 | no: such tapes have rank 0 or 1 (`short_prefix_rank_le_one`, Gemini, checked N:check-gemini-1) |
-| n = 5 | **open; the first open case.** Known: the supremum at width 5 is above C (`coreBound_lt_narrowSup_five`, Gemini, statement read). With at most 4 rows all ranks are known; with 5 rows and width 5 a program gives a rank for 2294 of the 2450 valid tapes, two of them only as "at least C" *(computation, N:width-five-small)*; 5 more have a rank without a value (`RoadRankFiveRows`, our own, no second reader yet) |
+| n = 5 | **open; the first open case.** Known: the supremum at width 5 is above C (`coreBound_lt_narrowSup_five`, Gemini, statement read). With at most 4 rows all ranks are known; with 5 rows and width 5 a program gives a rank for 2294 of the 2450 valid tapes, two of them only as "at least C" *(computation, N:width-five-small)*; 5 more have a rank, but its value is not known (`RoadRankFiveRows`, our own, checked N:read-five-rows); for the other 151 without a value no theorem was found that gives one |
 | n ≥ 6 | open for every n; only lower bounds, unless one adds a hypothesis |
 
 A yes at 5 is a yes for every larger n and settles (W). A no at 5 leaves every n ≥ 6 open.
@@ -118,7 +118,7 @@ These are necessary conditions for S_E < C_E, not sufficient ones. A sufficient 
 | `NamedC tabW`: more products and powers | yes (`names_tabW`, checked N:eps-table-read) |
 | `OrdC` | **open** (`NamesC`). It would follow from one computable list of *blocks* (parts of tapes) for the ordinals e = ω^e from ζ_ω on and below C, with a side condition (`namesC_of_zetaOm_gap`, checked N:eps-table-read); the converse is not proved. ζ_ω is the supremum of the first ω fixed points of a ↦ ε_a |
 | `OrdA` | **open** (`NamesA`) |
-| all valid tapes with a rank below H | **open** (`MainQuestion`). Some lie outside `OrdA`, one with 7 rows (`sevenT_spec`) |
+| all valid tapes with a rank below H | **open** (`MainQuestion`). Some lie outside `OrdA`, one with 7 rows (`sevenT_spec`). That one has a known name (`seven_name`, our own, no second reader yet); it is outside because a part of it becomes a block of the class only after a call |
 
 Every ordinal below H is the rank of some tape in `OrdK` (`ordK_ranks`, checked N:read-names); open is how to read the other tapes. Also open, without effect on these three: a lower bound for the number of rows (`ThirdJoint`, `ThirdAll`; N:check-lower-bounds). The same module states others, as whether every valid tape has a rank (`AllRanked`).
 
