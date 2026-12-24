@@ -1,0 +1,5 @@
+steps checked 3385 {'And': 310, 'Or': 541, 'All': 330, 'Ex': 368, 'Ax': 810, 'Rep': 1026}
+steps checked 3298 {'All': 286, 'Ax': 803, 'Rep': 1028, 'And': 303, 'Or': 568, 'Ex': 310}
+steps checked 3413 {'Or': 593, 'Ax': 838, 'And': 338, 'Rep': 1041, 'All': 308, 'Ex': 295}
+steps checked 3278 {'Or': 530, 'Ex': 304, 'And': 300, 'Ax': 800, 'All': 290, 'Rep': 1054}
+steps checked 6054 {'Rep': 651, 'All': 609, 'Ax': 1875, 'And': 693, 'Cut': 382, 'Ex': 606, 'Or': 1238}
