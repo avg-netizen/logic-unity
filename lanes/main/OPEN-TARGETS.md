@@ -78,7 +78,7 @@ One failure in this family would refute (F) (`failure_from`). A proof for it wou
 |---|---|
 | 1. cuts are cofinal below S. A failure then needs an infinite pattern of replies, S a positive core, and S reached in finitely many positive stages | Gemini (`stageOneI_posStage_classification`, checked N:check-closure-i) |
 | 2. a last cut, and S is no positive core. Then S = K is false | Dot, 24 December, 07:58: two forms of the first failure. Main statements read, proofs not; only in the inbox |
-| 3. a last cut, and S is a positive core | in one subcase the first failure is through a negated fact only (Gemini, checked). A failure gives a false fact with a point at S or later that positive copies make true (`last_cut_row`, our own, no second reader yet) |
+| 3. a last cut, and S is a positive core | in one subcase the first failure is through a negated fact only (Gemini, checked). A failure gives a false fact with a point at S or later that positive copies make true (`last_cut_row`, our own, no second reader yet). In that subcase an exact form: S = K if and only if certain copies can keep all facts whose first point is a positive core below S (`eq_iff_core_heads_kept`, our own, no second reader yet) |
 
 S = K needs a failure excluded in all three. No failure is known to occur.
 
@@ -90,7 +90,7 @@ S = K needs a failure excluded in all three. No failure is known to occur.
 
 **Question.** The same kind of Ω, and a second system E, whose *rows* compare two increasing lists. S_E is the first stage: the least strict upper bound of the least tops of all finite demands, without parameters, that can be met. C_E is the limit of the stages that allow parameters below the stage before. Is S_E = C_E? Equivalent: every finite set F has an increasing map on F that is the identity below S_E, has values below S_E, and sends rows to rows. Lean: `(iterCore hreg 1).1 = coreLimit hreg`.
 
-**Settled.** S_E ≤ C_E, and several exact forms of the question (`stageOne_eq_coreLimit_iff_straddle` and others, our own). No theorem is known that carries an answer from I to E or back.
+**Settled.** S_E ≤ C_E, and several exact forms of the question (`stageOne_eq_coreLimit_iff_straddle` and others, our own). No theorem is known that carries an answer from I to E or back; the proof of the settled question on I (copies that keep facts only, A-R2312) does not work on E, where no point separates the rows as a cut does on I (N:closure-e-transfer).
 
 **Left.** If S_E < C_E, there is a certain cut u, everything before it is dealt with, and one of these holds (`left_three` in N:check-closure-e; from modules by Gemini, Antigravity and mainly Dot, main statements checked there). A *pin* is a certain row that sends one point, its source, to a larger one, its target, below a still larger roof. m is the greatest point that u reaches.
 
