@@ -11,3 +11,15 @@ The user: "please pause after each subagent completes five rounds." A round is o
 | E | additions to PROOF.md and the third reader's check of them, done 19:47 | combined audit, part 2, done 19:58 | Track A page corrected; iteration along all orders, done 20:09 | index-maps, done 20:22 | combined audit, part 3, done 20:33; **five rounds, paused** |
 
 To be placed in these rounds: the combined audit of everything marked "not audited", the kernel recheck of the new modules (round seven).
+
+## Resumed 23 December, 22:10 CST
+
+The user: "please resume all agent lanes for the next 24 hrs". The pause after five rounds is over; new targets are started until about 24 December, 22:10 CST.
+
+| Slot | Targets since then |
+|---|---|
+| A | closed-delta (running) |
+| B | audit-disagree (running) |
+| C | audit-combined-5 (running) |
+| D | disagree-many (running) |
+| E | tower-rule (running) |
