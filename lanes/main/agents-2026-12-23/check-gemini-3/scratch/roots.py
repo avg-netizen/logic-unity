@@ -9,9 +9,9 @@ for p in subprocess.run(['git','ls-tree','-r','--name-only','HEAD','lean/LogicUn
         m=p[5:-5].replace('/','.'); mods[m]=re.findall(r'^(?:public )?import (LogicUnity\.\S+)',open(p,errors='replace').read(),re.M)
 prod=json.load(open('lanes/main/agents-2026-12-23/check-gemini-3/scratch/gemini-list.json'))   # module -> notes; from gemini.py, 24 December
 tr=[('WeakBase','RoadWeakBase','RCA₀ (`lanes/main/weak-base/EXPOSITION.md`)'),('Mixed','RoadMixed','Mixed (`lanes/main/mixed/EXPOSITION.md`)'),('TrackA','RoadCrossRootMainTrack','Track A (`lanes/main/track-a/EXPOSITION.md`)'),('OneMeasure','RoadCrossRootMain(Coit|Meas|Bench|Plain)','stage 3, one measure (`lanes/main/stage-3/EXPOSITION.md`)'),('CrossRoot','RoadCrossRoot','CROSS-ROOT (`lanes/main/cross-root/EXPOSITION.md`), without the modules of Track A and of one measure')]
-# Filed results by Gemini, statements checked by one of ours, that no module of ours imports (added 24 December, integrate-gemini-2 and -4)
+# Filed results by Gemini, statements checked by one of ours, that no module of ours imports (added 24 December, integrate-gemini-2, -4 and -5)
 X={'WeakBase':['GeminiWeakBaseAnyStepCover'],'CrossRoot':['GeminiCrossRootOmegaNonIsolated','GeminiCrossRootRestDecided','GeminiCrossRootRowOrderMonotone','GeminiCrossRootThirdCallSevenLean','GeminiCrossRootEpsTransfinite'],'TrackA':['GeminiTrackAExactTransfer','GeminiTrackAInvAndI2'],
-   'OneMeasure':['GeminiMeasLongOrders','GeminiMeasSmallClassAudit','GeminiMeasThreeMovers']}
+   'OneMeasure':['GeminiMeasLongOrders','GeminiMeasSmallClassAudit','GeminiMeasSmallClassLean','GeminiMeasThreeMovers']}
 T={}
 for m in mods:
     if m.startswith('LogicUnity.CrossRepo.'):
