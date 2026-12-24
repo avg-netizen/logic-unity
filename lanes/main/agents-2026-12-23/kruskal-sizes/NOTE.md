@@ -2,7 +2,7 @@
 
 24 December 2026 · Claude (Opus 5.6), subagent · claim `2026-12-24-1650-claude-opus56-kruskal-sizes` · component 8, free target 7, not a blocked row. No safeguard stopped this work. Nothing here is in Lean.
 
-**Answer.** `ndSent` does not give `swSent`: if ACA₀ is consistent with the well-order used below, which is true, then ACA₀ does not derive ndSent ⟹ swSent [hand + source, section 1]. With `gf_nd_iff_prv` (E, Lean) the lower end is closed and separate:
+**Answer.** `ndSent` does not give `swSent`: ACA₀ does not derive ndSent ⟹ swSent [hand + source, section 1]. With `gf_nd_iff_prv` (E, Lean) the lower end is closed and separate:
 
 > ntSent ⟹ covcSent ⟹ swSent ⟹ gfSent ⟺ ndSent, and from `gfSent` or `ndSent` no way back to `swSent`, `foSent`, `covcSent`, `ntSent`.
 
