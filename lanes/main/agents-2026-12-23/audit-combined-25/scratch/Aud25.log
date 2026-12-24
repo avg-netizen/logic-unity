@@ -1,0 +1,62 @@
+@srv_same : ∀ {𝔐 : Model} [inst : RCA0 𝔐] {D L D' L' : Set 𝔐.N} {B B' : 𝔐.N},
+  Wld D L B →
+    Wld D' L' B' → SamP D L B D' L' B' → ∀ (m : 𝔐.N) (Θ : Set 𝔐.N) (T : 𝔐.N), Srv D L B m Θ T ↔ Srv D' L' B' m Θ T
+@srv_bsig2 : ∀ {𝔐 : Model} [inst : RCA0 𝔐] {D L D' L' : Set 𝔐.N} {B B' : 𝔐.N},
+  BSig2 𝔐 →
+    WO D L →
+      WO D' L' →
+        B ∈ Pw D L →
+          B' ∈ Pw D' L' →
+            SamP D L B D' L' B' → ∀ (m : 𝔐.N) (Θ : Set 𝔐.N) (T : 𝔐.N), Srv D L B m Θ T ↔ Srv D' L' B' m Θ T
+@samP_iff : ∀ {𝔐 : Model} [inst : RCA0 𝔐] {D L D' L' : Set 𝔐.N} {B B' : 𝔐.N},
+  Lin D L →
+    Lin D' L' →
+      B ∈ Pw D L →
+        B' ∈ Pw D' L' →
+          (SamP D L B D' L' B' ↔ SamT B B' ∧ ∀ j < len B + 1, ∀ (g : 𝔐.N), Many D L B j g ↔ Many D' L' B' j g)
+@srv_top : ∀ {𝔐 : Model} [inst : RCA0 𝔐] {D L D' L' : Set 𝔐.N} {B B' : 𝔐.N},
+  BSig2 𝔐 →
+    WO D L →
+      WO D' L' →
+        B ∈ Pw D L →
+          B' ∈ Pw D' L' →
+            SamT B B' →
+              LowG D L B D' L' B' →
+                (∀ (g : 𝔐.N), Many D L B 0 g → Many D' L' B' 0 g) →
+                  ∀ {m Θl : 𝔐.N} {Θ : Set 𝔐.N}, Srv D' L' B' m Θ Θl → Srv D L B m Θ Θl
+@terms_of_lists : ∀ {𝔐 : Model} [inst : RCA0 𝔐] {D L D' L' : Set 𝔐.N} {B B' : 𝔐.N},
+  Wld D L B →
+    Wld D' L' B' →
+      len B ≠ 0 → len B' ≠ 0 → ∀ {c c' : 𝔐.N}, Gp D L B 0 c → Gp D' L' B' 0 c' → Com2 D L B D' L' B' → SamT B B'
+@gap_of_lists : ∀ {𝔐 : Model} [inst : RCA0 𝔐] {D L D' L' : Set 𝔐.N} {B B' : 𝔐.N},
+  Wld D L B →
+    Wld D' L' B' →
+      SamT B B' → Com2 D L B D' L' B' → ∀ {i g : 𝔐.N}, i < len B → Many D L B (i + 1) g → Many D' L' B' (i + 1) g
+@one_list_iff : ∀ {𝔐 : Model} [inst : RCA0 𝔐] {D L D' L' : Set 𝔐.N} {B B' : 𝔐.N},
+  RebB 𝔐 →
+    WO D L →
+      WO D' L' →
+        B ∈ Pw D L →
+          B' ∈ Pw D' L' →
+            len B ≠ 0 →
+              len B' ≠ 0 →
+                (∃ x, Gp D L B 0 x) → (∃ x, Gp D' L' B' 0 x) → (Com2 D L B D' L' B' ↔ SamT B B' ∧ LowG D L B D' L' B')
+@one_list_all : ∀ {𝔐 : Model} [inst : RCA0 𝔐] {D L D' L' : Set 𝔐.N} {B B' : 𝔐.N},
+  RebB 𝔐 →
+    WO D L →
+      WO D' L' →
+        B ∈ Pw D L →
+          B' ∈ Pw D' L' →
+            SamT B B' →
+              LowG D L B D' L' B' → ∀ (m : 𝔐.N) {Θ : Set 𝔐.N}, Θ ∈ 𝔐.sets → ∃ T, Srv D L B m Θ T ∧ Srv D' L' B' m Θ T
+'LogicUnity.CrossRepo.WeakBase.Onl.one_list_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Onl.one_list_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Onl.terms_of_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Onl.gap_of_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Onl.same_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Onl.gaps_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Onl.iff_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Onl.liesM_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Onl.liesB_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Onl.fewM_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Onl.fewB_true' depends on axioms: [propext, Classical.choice, Quot.sound]
