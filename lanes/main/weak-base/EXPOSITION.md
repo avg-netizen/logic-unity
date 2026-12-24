@@ -120,7 +120,7 @@ In the rows on least copies, comparison and occurrence the reason for BΣ⁰₂ 
 | one ordinary number m ≥ 1, each by itself | ω^ω is a well-order | `Res.res_iff`, `Res.resM_iff` | one sentence for each m: `Syn.res_prv`, `Syn.resM_prv` |
 | all m at once, nonstandard ones included | ω^(ω²) is a well-order | `Rea.rea_iff`, `Rea.reaM_iff` | `Syn.rea_prv`, `Syn.reaM_prv` |
 
-RCA₀ proves neither of the two well-orders *(standard)*. For β + ξ, all β and all m, it is equivalent to BΣ⁰₂ together with "ω^(ω²) is a well-order" [`Reb.reb_iff`†, as a sentence `Syn.reb_prv`†]; there the finite list may depend on the order and on β.
+RCA₀ proves neither of the two well-orders *(standard)*. For β + ξ, all β and all m, it is equivalent to BΣ⁰₂ together with "ω^(ω²) is a well-order" [`Reb.reb_iff`, as a sentence `Syn.reb_prv`; read by `audit-combined-12`]; there the finite list may depend on the order and on β.
 
 ## 5. How far "derivable" goes
 
