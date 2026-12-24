@@ -1,0 +1,7 @@
+'LogicUnity.CrossRepo.MainBenchCtt.own_self' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.MainBenchCtt.own_rigid' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.MainBenchCtt.own_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainBenchCtt.forced_not_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainBenchCtt.mmp_not_ownAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainBenchCtt.twoM_ownAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainBenchCtt.blk_own' depends on axioms: [propext, Classical.choice, Quot.sound]

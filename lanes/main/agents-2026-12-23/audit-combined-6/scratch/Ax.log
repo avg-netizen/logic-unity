@@ -1,0 +1,37 @@
+'LogicUnity.CrossRepo.MainBenchMrp.abs_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainBenchMrp.cut_largest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainBenchMrp.mul_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainBenchMrp.add_undet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainBenchMrp.Its.its_selfE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainBenchMrp.hull_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainBenchMrp.loop_hull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainBenchMrp.no_calculus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainBenchMrp.Its.takes_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainBenchMrp.takes_any' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainBenchMrp.two_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainBenchCtt.News.own' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.MainBenchCtt.nmv_news' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainBenchCtt.blk_passes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainBenchCtt.blk_types' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainBenchCtt.blk_few' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainBenchCfx.clF_no_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainBenchCfx.mrb_passes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainBenchCfx.mrb_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainBenchEnx.enx_passes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainBenchEnx.enx_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainBenchEnx.enx_names' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainBenchEnx.ceilingN' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.PlainMeas.wf_long' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.PlainMeas.kappa_form_plus'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainBenchElf.any_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainBenchElf.above_eps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainBenchBys.param_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainBenchBys.param_differ' depends on axioms: [propext, Classical.choice, Quot.sound]
+@two_same : ∀ {A : Type u_1} [inst : LinearOrder A] [inst_1 : WellFoundedLT A] {c : A} {V : Set ZFSet.{u_1}}
+  (hE : Order.IsSuccLimit (Ordinal.type fun x1 x2 => x1 < x2))
+  (H : MainCoitPart.NormalAt V (MainCoitPart.place c) (Ordinal.type fun x1 x2 => x1 < x2)) {B : Type u_1}
+  [inst_2 : LinearOrder B] [inst_3 : WellFoundedLT B] {c' : B} {V' : Set ZFSet.{u_1}}
+  (hE' : Order.IsSuccLimit (Ordinal.type fun x1 x2 => x1 < x2))
+  (H' : MainCoitPart.NormalAt V' (MainCoitPart.place c') (Ordinal.type fun x1 x2 => x1 < x2))
+  {S : Ordinal.{u_1} → Ordinal.{u_1}} (hS : StrictMono S) {α : Ordinal.{u_1}} (P : Nam) (x : Fin P.1.1 → ↑(Set.Iio α)),
+  (aleIts hE H).ItCopy hS P (kpt hE H ∘ x) ↔ (aleIts hE' H').ItCopy hS P (kpt hE' H' ∘ x)

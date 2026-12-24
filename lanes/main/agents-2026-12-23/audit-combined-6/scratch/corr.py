@@ -1,0 +1,16 @@
+import sys
+C=[
+('ROADMAP.md',"a reason was found afterwards: a set is closed iff *zero*,","a reason was found afterwards: a nonempty set is closed iff *zero*,"),
+('ROADMAP.md',"For ω·ξ the type of a closed tuple decides what the embeddings can do with it (`mul_det`); for β + ξ, every β > 0, it does not (`add_undet`).","For ω·ξ a closed tuple and any tuple of its type have a common image under embeddings into one world (`mul_det`); for β + ξ, every β > 0, two closed tuples of one type need not have one (`add_undet`). This does not say that tuples of one type have the same images: for ω·ξ the pair (0, ω^(ω+1)) has the type of (0, ω^ω) and cannot go to it."),
+('ROADMAP.md',"some copy is not forced by a finite pattern without maps (`Own`). `mmp` fails it, the levels of movers and `named-mover` (rule not the identity, along α > ω^ω) meet it, and a trivial level can meet it too (N:content-test, section 4);","some copy is not forced by a finite pattern without maps (`Own`). It does not say that the maps do more than label points, since a trivial level meets it (`blk`, below), and the answer depends on which relations are counted as \"without maps\": `mmp` fails it over `mrp` and meets it over order alone, the levels of movers meet it over order alone, `named-mover` (rule not the identity, along α > ω^ω) over `mrp` with first point 0. So this list has to be fixed with each level (N:content-test, section 4; N:audit-combined-6);"),
+('ROADMAP.md',"for every infinite ρ whose points a program can list without repetition and compare (`any_ceiling`)","for every infinite ρ whose points have a list without repetition on which a primitive recursive program compares them (`any_ceiling`)"),
+('ROADMAP-DETAILS.md',"iff each piece, seen from its first point, meets every tuple of its type.","iff each piece, seen from its first point, is determined: it meets every tuple of its type, that is, embeddings into one world take the two to one tuple. (Tuples of one type need not have the same images.)"),
+('ROADMAP-DETAILS.md',"The conditions do not measure content: the made-up level `blk`,","Both depend on the chosen part without maps: over order alone `mmp` meets both along every α > ω (`mmp_own_ord`, `mmp_news_ord`), and if every fact about maps is also listed as a relation, no level meets `Own`. `Own` looks at one world at a time: a level can fail it in every world although its maps restrict the embeddings between worlds (N:audit-combined-6). The conditions do not measure content: the made-up level `blk`,"),
+('ROADMAP-DETAILS.md',"with two incomparable copies and none below both (`clF_no_least`).","with two incomparable copies and none below both (`clF_no_least`), whatever facts a pattern records between \"one mover takes this pair to that pair\" with `Fixed`, and all of order, `Easier` and `Fixed`."),
+('ROADMAP-DETAILS.md',"if a program can list the ordinals below ρ without repetition and compare them, there is","if the ordinals below ρ have a list without repetition on which a primitive recursive program compares them, there is"),
+]
+R=sys.argv[1]
+if sys.argv[2]=='count':
+    for f,o,n in C: print(open(R+'/'+f).read().count(o),f,o[:70])
+else:
+    for f,o,n in C: print(f'**`{f}`**\n\nOld:\n> {o}\n\nNew:\n> {n}\n')

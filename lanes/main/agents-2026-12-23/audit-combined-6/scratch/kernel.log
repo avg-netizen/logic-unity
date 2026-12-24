@@ -1,0 +1,5 @@
+RoadCrossRootMainBenchCttDef: exit 0, peak 2264 MB, 6 s, 02:00
+RoadCrossRootMainBenchCttTab: exit 0, peak 2172 MB, 6 s, 02:00
+RoadCrossRootMainBenchCttTrick: exit 0, peak 2784 MB, 7 s, 02:00
+RoadCrossRootMainBenchCttZero: exit 0, peak 2850 MB, 6 s, 02:00
+END 02:00: 4 modules exit 0, 0 other
