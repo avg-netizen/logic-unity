@@ -168,16 +168,17 @@ Candidate A (Qi's tapes and what is built on them, `I1-PROGRAMME.md`, section 2;
 
 ## Open questions to the user
 
-**Still to be asked.** The full questions, with what follows from each answer: `lanes/main/agents-2026-12-23/impasse-review/REVIEW.md`, section 5.
+**Still to be asked.** On one page, in plain words, with what follows from each answer and what waits for it: `lanes/main/agents-2026-12-23/questions-page/QUESTIONS.md`. New numbers, ordered by what waits; the old number is in brackets.
 
-| Question | Recommended there |
+| Question | Recommended |
 |---|---|
-| 1. Does the search for new levels on one measure end? | yes |
-| 2. Is ONE MEASURE (a) closed? | yes |
-| 3. Which blocked row does another model take first? | 12 |
-| 4. Should Astra read the paper proof of FINITE PROOF (`lanes/main/agents-2026-12-23/finite-paper/PROOF.md`) as an outside check? | yes; asked, nothing sent |
-| 5. May a separate Lean project with the library `revmat` (Lean 4.36.0) be set up for the proof about RCA₀? | no. Its purpose has been reached without it (`kt_cod_prv`) |
-| 6. Does work on two measures start: not at all, with one trial theorem, or up to comparison? | not at all; it removes no named obstruction. The specification recommends the trial (`lanes/main/agents-2026-12-23/two-measures-spec/SPEC.md`, section 6) |
-| 7. Does decision 7 get a condition for levels with moving maps: some copy is not forced by a finite pattern without maps (`Own`)? | no (changed on 24 December): a level whose map is only a colour meets it (`blk`), and the answer depends on what is listed as "without maps". Instead say of `mmp` directly that it does not count as a level with moving maps |
-| 8. Does the closure of `rep S` meet decision 7? | no, not now |
-| 9. Does the β-calculus on canonical Mixed tapes (A-R2313) meet requirement 5, a use in an actual proof? | for component 10 yes, for requirement 5 no: any presentation of the same order would serve (N:next-needs) |
+| 1 (4). Shall Astra read the paper proof of FINITE PROOF? | yes; nothing sent yet |
+| 2 (3). Which blocked row goes to another model first? | 12 |
+| 3 (new). Is comparison under iteration met for Mixed by the theorem on critical names (N:mixed-iteration)? | no |
+| 4 (9). Does the β-calculus on Mixed tapes meet requirement 5? | no; it counts for component 10 |
+| 5 (8). Does the closure of `rep S` meet decision 7? | no, not now |
+| 6 (7). Does `mmp` count as a level with moving maps? | no; the condition `Own` is no longer proposed |
+| 7 (1, 2). Does the side line on one measure end: no new levels, ONE MEASURE (a) closed? | yes |
+| 8 (6). Does work on two measures start? | no, not now |
+
+Dropped: 5 (a separate Lean project), because its purpose has been reached without it (`kt_cod_prv`).
