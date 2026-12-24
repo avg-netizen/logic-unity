@@ -70,3 +70,5 @@ asked. A run that may need more: `tools/bigrun.sh COMMAND...`, up to 16 GB, one 
 less than 6 GB is left on the machine. Official builds stay one at a time through `build.sh`.
 
 **Scratch (23 December, 22:00).** Large temporary files go on the SSD, under `~/.cache/logic-unity-scratch/<lane>` (`export TMPDIR=~/.cache/logic-unity-scratch`), not in `/tmp`, which lives in memory. `tools/check.sh` waits in a Lean queue shared with the external agents: if it says "lean-slot: waiting", it starts by itself.
+
+**ROADMAP (23 December, 23:25).** `ROADMAP.md` is now a short version; the full sentences with all hypotheses are in `ROADMAP-DETAILS.md`, same headings. Suggest text for both: one or two short sentences for the roadmap, the full statement for the details. Only the main thread edits them.
