@@ -1,0 +1,17 @@
+Official build (tools/build.sh, both modules):
+Build completed successfully (5926 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 312808 kB
+'LogicUnity.CrossRepo.WeakBase.Ksw.J_can' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Ksw.Z_refl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Ksw.exm_more' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Ksw.exm_emb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Uni.covc_sw_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Uni.covc_sw_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Uni.sw_gf_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Uni.fo_sw_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Uni.sw_std' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Uni.swSent_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+covc_sw_between : Syn.Prv Syn.RCA (Syn.Fml.imp ntSent covcSent) ∧
+  Syn.Prv Syn.RCA (Syn.Fml.imp covcSent swSent) ∧
+    Syn.Prv Syn.RCA (Syn.Fml.imp swSent gfSent) ∧ Syn.Prv Syn.RCA (Syn.Fml.imp gfSent cfSent)
+sw_std : Syn.Tru standard swSent ↔ ∀ (s : ℕ → HTm), ∃ i j, i < j ∧ (s i).Le (s j)
