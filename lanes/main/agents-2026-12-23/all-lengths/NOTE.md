@@ -13,7 +13,7 @@ J-levels are not needed. For successors δ no structure is the ultrapower of L_�
 - **Łoś's theorem is for bounded formulas only** (`los`). For all formulas nothing new is said here (lane `card-los`).
 - **The length δ' is known only roughly.** Proved: δ' is a limit, δ' ≥ δ; δ = κ + ω gives δ' = κ' + ω; δ = ω^(ω^a), a > 0, gives δ' of this form. That δ = κ + ω² gives κ' + ω², or that ω·δ' ≠ δ' if ω·δ ≠ δ, is not proved here.
 - **`agree` keeps its hypothesis** that the two maps into the iterates of length θ have the same values at the ordinals below δ and δ'. `agree_club` does not have it.
-- **Not carried over to limits with ω·δ ≠ δ**: collapses of parts (`condensation_low`, `condensation_normal`) and two critical points at lengths ≥ κ⁺ (`level_two_plus`). [open]
+- **Not carried over to limits with ω·δ ≠ δ**: collapses of parts (`condensation_low`, `condensation_normal`) and two critical points at lengths ≥ κ⁺ (`level_two_plus`). Done since then for all limits: `../low-all/NOTE.md`; section 4 there corrects the last two rows of the table below.
 - **Much of the text is a copy.** `Name`, `Los`, `Iter`, `Theta`, `Step`, `Stage`, `Seed`, `Maps`, `Tail`, `Agree`, `Diag` were made by scripts (`scratch/mk*.py`) from the `CoitCld*` modules, parts of `Rel`, `Dir`, `Omega`, `Choice` too.
   New mathematics is in `Base`, `Tru`, `Cert`, `Img`, and the names in `Choice`. The theorems for ω·δ = δ on existence, well-foundedness, comparison, stages of stages and agreement are special cases now.
   `ultrapower_level`, `ultrapower_theta` and `theta_closed` are not: the old ones also give ω·δ' = δ', or δ' closed. The old modules are not changed and still needed.

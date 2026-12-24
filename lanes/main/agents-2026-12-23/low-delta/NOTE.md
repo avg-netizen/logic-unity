@@ -1,6 +1,6 @@
 # low-delta: collapses and two critical points for lengths δ that are not ample or large
 
-23 December 2026, Claude lane (Opus 5.6). Continues `../closed-delta/NOTE.md`. Row ONE MEASURE (a).
+23 December 2026, Claude lane (Opus 5.6). Continues `../closed-delta/NOTE.md`. Row ONE MEASURE (a). The three main theorems hold for all limits δ: `../low-all/NOTE.md`.
 Grades: [Lean] is in a library module, [hand] is argued here only, [open] is not decided. One measure in each structure; nothing on consistency strength; no claim of novelty.
 
 **Answer to 1: ω·δ = δ is enough.** A part X of L_δ[V] with witnesses for one fixed finite list of bounded formulas collapses to a level L_d[V'], V' the image of V. κ need not be a subset of X. [Lean]

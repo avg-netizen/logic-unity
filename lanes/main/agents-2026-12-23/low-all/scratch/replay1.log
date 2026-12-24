@@ -1,0 +1,8 @@
+RoadCrossRootMainCoitLalFull: exit 0, peak 3254 MB, 6 s, 00:45
+RoadCrossRootMainCoitLalCond: exit 0, peak 3256 MB, 7 s, 00:45
+RoadCrossRootMainCoitLalNormal: exit 0, peak 3269 MB, 6 s, 00:45
+RoadCrossRootMainCoitLalLen: exit 0, peak 3277 MB, 6 s, 00:46
+RoadCrossRootMainCoitLalBoth: exit 0, peak 3284 MB, 6 s, 00:46
+RoadCrossRootMainPlainLal: exit 0, peak 134 MB, 4 s, 00:46
+RoadCrossRootMainPlainLalProof: exit 0, peak 3289 MB, 6 s, 00:46
+END 00:46: 7 modules exit 0, 0 other
