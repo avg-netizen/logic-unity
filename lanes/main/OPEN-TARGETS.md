@@ -56,7 +56,7 @@ A yes at 5 is a yes for every larger n and settles (W). A no at 5 leaves every n
 | tapes outside the two families | everything open |
 | raised, n < 4d | (F) holds (`Range.four`, Codex) |
 | raised, 4d ≤ n < 8d, a certain triple does not exist | (F) holds (`Range.no_fork`, Codex) |
-| raised, n = 4d, the triple exists (for d ≥ 4 no result found that decides whether it does) | **first open case of this family**: the comparison at one height (`window_four_iff`, Gemini, statement read) |
+| raised, n = 4d, the triple exists | **first open case of this family**: the comparison at one height (`window_four_iff`, Gemini, statement read; `window_four_iff_slice`, Gemini, checked N:integrate-gemini-3). Whether the triple exists: for d = 2 yes (`fork_d2`, same), but there no tape of the family has a request, so nothing is to be shown; for d ≥ 4 open. For d = 4 the shortcut through the smaller triple 16 ↦ 256 ↦ 65536 is closed, for this one does not exist (`not_triple_16_256_65536`, same); the triple itself is not decided by this |
 | raised, 4d < n < 8d, the triple exists | the comparison at the heights from the first triple on (`window_at_firstFork_iff`, Gemini, statement read) |
 | raised, n ≥ 8d | the comparison at all heights in the upper half (`all_layouts`, Codex, for d ≥ 3; statement read) |
 
@@ -64,7 +64,7 @@ One failure in this family would refute (F) (`failure_from`). A proof for it wou
 
 **Read first.** N:check-witness-forward, sections 2 and 4; [`full-i1-2026-12-20/WITNESSES.md`](full-i1-2026-12-20/WITNESSES.md).
 
-**Unchecked or too strong.** Only some statements were read of `GeminiWitnessForward{Contest,Raised,Spine,Band}`. `…Window` and `…FirstFork` hold and settle no new case. `…SplitBound` is unfinished: none of the three results in its header is proved in it.
+**Unchecked or too strong.** Only some statements were read of `GeminiWitnessForward{Contest,Raised,Spine,Band}`. `…Window` and `…FirstFork` hold and settle no new case. `…SplitBound` is unfinished; the three results of its header are now proved in `GeminiWitnessForwardSplitBoundComplete` (Gemini, checked N:integrate-gemini-3), and they settle no new case.
 
 ## 3. CLOSURE on I
 
@@ -78,7 +78,7 @@ One failure in this family would refute (F) (`failure_from`). A proof for it wou
 |---|---|
 | 1. cuts are cofinal below S. A failure then needs an infinite pattern of replies, S a positive core, and S reached from some point below it in finitely many positive stages | Gemini (`stageOneI_posStage_classification`, checked N:check-closure-i). Equivalent to a failure: one row that is false with last point S, but true with last point y for y arbitrarily late below S (`gap_iff_broken`, our own, checked N:read-cofinal) |
 | 2. a last cut, and S is no positive core. Then S = K is false | Dot, 24 December, 07:58: two forms of the first failure. Main statements read, proofs not; only in the inbox |
-| 3. a last cut, and S is a positive core | in the subcase that the next positive stage of every z < S is below S, the first failure is through a negated fact only (Gemini, checked). A failure gives a false fact with a point at S or later that positive copies make true (`last_cut_row`, our own, checked N:read-closure-i). In that subcase an exact form: S = K if and only if, for every finite F from the last cut on, the points of F from S on can be moved arbitrarily late below S by a copy that also keeps, with the points below S held fixed, every fact and every negation of a fact over F whose first point is a positive core below S (`eq_iff_core_heads_kept`, our own, checked N:read-closure-i). Outside that subcase the same holds with every finite F, if the copy also keeps the facts and negations whose first point z < S has S as next positive stage of its next positive stage (`eq_iff_heads_kept`, our own, checked N:read-cofinal) |
+| 3. a last cut, and S is a positive core | in the subcase that the next positive stage of every z < S is below S, the first failure is through a negated fact only (Gemini, checked). A failure gives a false fact with a point at S or later that positive copies make true (`last_cut_row`, our own, checked N:read-closure-i). In that subcase an exact form: S = K if and only if, for every finite F from the last cut on, the points of F from S on can be moved arbitrarily late below S by a copy that also keeps, with the points below S held fixed, every fact and every negation of a fact over F whose first point is a positive core below S (`eq_iff_core_heads_kept`, our own, checked N:read-closure-i). Outside that subcase the same holds with every finite F, if the copy also keeps the facts and negations whose first point z < S has S as next positive stage of its next positive stage (`eq_iff_heads_kept`, our own, checked N:read-cofinal). With a last cut, finite sets from the last cut on are enough there too, and of the facts whose first point is no positive core only those with a single point at S or later need to be kept (`posCore_lastCut_eq_iff_kept`, Gemini, checked N:integrate-gemini-3). In both subcases a failure gives one fixed fact, with first point between the last cut and S, whose truth value changes under copies of this kind arbitrarily late below S (`posCore_lastCut_changed_row`, same) |
 
 S = K needs a failure excluded in all three; part 2 must not occur at all. No failure is known to occur. None of the three comes first.
 
@@ -157,7 +157,8 @@ Every ordinal below H is the rank of some tape in `OrdK` (`ordK_ranks`, checked 
 | *critical points* of the words, the first points that they move | all movers, on all λ, show the same patterns (`named_invariant`) |
 | one arbitrary point, which may be another one for each mover | the same (`one_invariant`, checked N:read-4) |
 | any finite number, for the movers a·v and v on one λ, where a·v is a applied to v | these two show the same (`app_observes_iff`) |
-| two or more points, for movers not related in this way | **open** |
+| two points, for movers not related in this way | the same patterns if no word of the pattern sends one point to the other (`two_invariant_of_no_edge`), and for every pattern with one word only (`two_invariant_singleton`). In general **open**; it is equivalent to equality of certain finite tables for every n (`two_recover_iff_eqBandAtlas`), these are equal for n ≤ 5, and n ≥ 6 is left (`two_recover_iff_from_six`; all by Gemini, checked N:integrate-gemini-3) |
+| three or more points, for movers not related in this way | **open** |
 
 For actions in general, not only movers, the patterns can differ already at one point, under total F (`separation`).
 
