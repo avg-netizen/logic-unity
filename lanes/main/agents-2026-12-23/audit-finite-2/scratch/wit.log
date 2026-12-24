@@ -1,0 +1,16 @@
+sources 250 ; tidy changes 120 ; not reduced before tidy 120
+(8a): 250 cases, 0 failures
+HP of the value, HP of its tidy form: 250 cases, 0 failures
+tidy is reduced: 250 cases, 0 failures
+equivalent pairs 302 , with different values 238
+(U) on them: 302 cases, 0 failures
+not equivalent => tidy forms differ: 30823 cases, 0 failures
+(8) cp 0 (can p) = tid (cp 0 p): 250 cases, 0 failures
+can (can p) = can p: 250 cases, 0 failures
+sorted sums 109 , longest 5
+(DIG)+(S4): 654 cases, 0 failures
+1. sum(process 5 x Z), Z only with 5: 3000 cases, 0 failures
+2. sum(app x Z): 3000 cases, 0 failures
+of the random sums not sorted 9259
+(+) associative, sums not sorted: 20000 cases, 0 failures
+3. sorted: first term (+) rest = sum: 109 cases, 0 failures

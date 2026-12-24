@@ -8,7 +8,7 @@ A name in brackets is a theorem (or definition) in Lean, in a module of `lean/Lo
 
 **Asked.** Qi's *tapes* are finite tables of numbers that describe how elementary embeddings move finitely many critical points. Each tape can have an ordinal, its *rank*. Is there a class of tapes that behaves like a good ordinal notation: a program recognizes the class, compares ranks, finds a standard form? And does it also behave like Carlson's *patterns of resemblance*, where each finite pattern has a least copy among the things it describes *(source)*?
 
-**Proved.** For the class *Mixed* the first question has the answer yes, with no large cardinal hypothesis (section 3). Its ranks lie between two explicit ordinals C and H. The set of its ranks has order type τ, the least fixed point of ξ ↦ φ(1,0,0,ξ). There is a proof on paper, over the weak theory RCA₀, that a form of Kruskal's theorem for finite trees implies that the standard forms have no infinite descending sequence (section 5).
+**Proved.** For the class *Mixed* the first question has the answer yes, with no large cardinal hypothesis (section 3). Its ranks lie between two explicit ordinals C and H. The set of its ranks has order type τ, the least fixed point of ξ ↦ φ(1,0,0,ξ). For the simplest base there is also a proof without ranks that the standard forms have no infinite descending sequence, from a form of Kruskal's theorem for finite trees: on paper over the weak theory RCA₀, and in Lean in every model of RCA₀ (section 5).
 
 **Not proved.** The second question is open. That every Mixed tape has a least copy is known for one tape only, the shortest beginning; this waits for values of critical points that are open in the literature (section 4). And Mixed is not all tapes: there are valid tapes with ranks that no Mixed tape has.
 
@@ -124,7 +124,7 @@ RCA₀ is the usual weak base theory of reverse mathematics: computable sets, an
 | Steps (a), (b), (c) and linearity as theorems about the standard numbers [`covers_iff_emb`, `covers_clash_free`, `before_trans_free`, `before_linear`, `wo_of_tree_wqo_free`]; if the trees of two members i < j of a sequence embed, the sequence does not descend at some place from i to j [`break_of_tree_pair`]. The proofs use no ranks of tapes; ordinals occur in them only for laws of arithmetic of notations below ε₀ | Lean | audit 10 and `audit-mixed`; the definitions agree with section 2 of the paper proof |
 | In every model of RCA₀: if (a), (b), (c) hold for coded objects, there is no descending sequence [`no_descent`] | Lean | audited |
 | In every model of RCA₀, for the actual codes: parser, printing, comparison and trees are functions of the model; (c) [`cLt_trans`]; no descent from KT(Σ) [`no_descent_codes`]. Notes: `agents-2026-12-23/finite-models`, `finite-tapes` | Lean | the definitions and the statement: `audit-finite-1`, no error found; a session of the same model |
-| The same: (b) [`cov_clash`], linearity [`cod_lin`], both together with KT(Σ) [`kt_wo`]. Notes: `finite-models`, `finite-scripts` | Lean | no second reader yet |
+| The same: (b) [`cov_clash`], linearity [`cod_lin`], both together with KT(Σ) [`kt_wo`]. Notes: `finite-models`, `finite-scripts` | Lean | statements, definitions and the lemmas below them: `audit-finite-2`, no error found; a session of the same model |
 | The same: from KT(Σ), in each sequence of recognized tapes one is covered by a later one [`cov_good`], which is (a); if the trees of two members i < j embed, the sequence does not descend at some place from i to j [`break_src`]. Note: `finite-rest` | Lean | no second reader yet |
 
 **What the theorem on models does not give.**
@@ -154,7 +154,7 @@ The project calls a level finished if six requirements are met (`ROADMAP.md`). F
 1. **A recursive finite calculus with four results** (occurrence, least copies, comparison, agreement): occurrence decidable, *if T holds*; ranks compared, and in the same way over all bases; least copies open (`MIXED-MINIMA`, blocked row 11).
 2. **Which embeddings the patterns recover:** open (`RECOVER`, blocked row 12).
 3. **Comparison under iteration:** nothing. The change of the base is not an iteration of embeddings.
-4. **Strength from both sides:** the type τ is exact; two relative bounds for the covering principle, on paper (section 5): KT(Σ) implies it, and it implies that τ has no descending sequence in the canonical notation. No exact strength.
+4. **Strength from both sides:** the type τ is exact; two relative bounds for the covering principle over the base ε, "in each sequence of canonical tapes one is covered by a later one" (section 5). KT(Σ) implies it [`cov_good`†], and it implies that no sequence of canonical tapes, the notation for τ, descends (`no_descent_of_good`†, in `lanes/main/agents-2026-12-23/audit-finite-2/scratch/Aud2.lean`). Both hold on paper over RCA₀ and in Lean in every model of RCA₀; a derivation in RCA₀ itself is in work. No exact strength.
 5. **A use in a proof:** the β-calculus of section 3; it has not been judged against this requirement.
 6. **Few patterns of each size that describe all finite sets of points, or a representation theorem:** not examined for charts, and no theorem.
 
