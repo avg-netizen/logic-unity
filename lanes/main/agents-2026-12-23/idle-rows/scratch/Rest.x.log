@@ -1,0 +1,21 @@
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/idle-rows/scratch/Rest.lean:6:17: warning: Variable name `a` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+4: none 
+74 ms
+6: none 
+39 ms
+8: none 
+358 ms
+10: none 
+5266 ms
+12: (some false) 
+53441 ms
+4: none 
+41 ms
+6: none 
+60 ms
+8: (some true) 
+107 ms

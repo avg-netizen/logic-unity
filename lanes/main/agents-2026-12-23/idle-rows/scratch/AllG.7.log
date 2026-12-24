@@ -1,0 +1,51 @@
+OrdE (some false), OrdG (some true) | budget 4, 611 ms | 4 | 0,1,2,3,4,5/3 0,1,2,3,5,6/3 4,5,6,7/1 0,1,2,5,7,8/3
+OrdE (some false), OrdG (some true) | budget 7, 1078 ms | 5 | 0,1,2,3,4,5/3 0,1,2,3,5,6/3 4,5,6,7/1 3,4,5,7,8/2
+OrdE (some false), OrdG (some true) | budget 3, 568 ms | 4 | 0,1,2,3,4,5/3 0,1,2,3,5,6/3 4,5,6,7/1 0,1,2,6,7,8/3
+OrdE (some false), OrdG (some true), unstable | budget 4, 647 ms | 5 | 0,1,2,3,4,5/3 0,1,2,3,5,6/3 4,5,6,7/1 3,4,6,7,8/2
+OrdE (some false), OrdG (some true) | budget 7, 1116 ms | 5 | 0,1,2,3,4,5/3 0,1,2,3,5,6/3 4,5,6,7/1 3,5,6,7,8/2
+OrdE (some false), OrdG (some true) | budget 7, 1101 ms | 5 | 0,1,2,3,4,5/3 0,1,2,3,5,6/3 4,5,6,7/1 3,4,5,6,7,8/2
+OrdE (some false), OrdG (some true) | budget 7, 1074 ms | 5 | 0,1,2,3,4,5/3 0,1,2,3,5,6/3 4,5,6,7/1 3,4,5,6,7,8/3
+OrdE (some false), OrdG (some false) | budget 7, 674 ms | 4 | 0,1,2,3,4,5/3 0,1,2,3,5,6/3 3,4,5,6,7/2 0,1,2,5,7,8/3
+OrdE (some false), OrdG (some false) | budget 8, 1439 ms | 5 | 0,1,2,3,4,5/3 0,1,2,3,5,6/3 3,4,5,6,7/2 3,4,5,7,8/2
+OrdE (some false), OrdG (some false) | budget 7, 692 ms | 4 | 0,1,2,3,4,5/3 0,1,2,3,5,6/3 3,4,5,6,7/2 0,1,2,6,7,8/3
+OrdE (some false), OrdG (some false), unstable | budget 9, 1232 ms | 5 | 0,1,2,3,4,5/3 0,1,2,3,5,6/3 3,4,5,6,7/2 3,4,6,7,8/2
+OrdE (some false), OrdG (some false) | budget 12, 36986 ms | 5 | 0,1,2,3,4,5/3 0,1,2,3,5,6/3 3,4,5,6,7/2 5,6,7,8/1
+OrdE (some false), OrdG (some false) | budget 8, 1632 ms | 5 | 0,1,2,3,4,5/3 0,1,2,3,5,6/3 3,4,5,6,7/2 3,5,6,7,8/2
+OrdE (some false), OrdG (some false) | budget 8, 1477 ms | 5 | 0,1,2,3,4,5/3 0,1,2,3,5,6/3 3,4,5,6,7/2 3,4,5,6,7,8/2
+OrdE (some false), OrdG (some false) | budget 8, 1539 ms | 5 | 0,1,2,3,4,5/3 0,1,2,3,5,6/3 3,4,5,6,7/2 3,4,5,6,7,8/3
+OrdE (some false), OrdG (some false) | budget 7, 679 ms | 4 | 0,1,2,3,4,5/3 0,1,2,4,5,6/3 3,4,5,6,7/2 0,1,2,5,7,8/3
+OrdE (some false), OrdG (some false) | budget 9, 3719 ms | 5 | 0,1,2,3,4,5/3 0,1,2,4,5,6/3 3,4,5,6,7/2 4,5,7,8/1
+OrdE (some false), OrdG (some false) | budget 8, 1373 ms | 5 | 0,1,2,3,4,5/3 0,1,2,4,5,6/3 3,4,5,6,7/2 3,4,5,7,8/2
+OrdE (some false), OrdG (some false) | budget 7, 661 ms | 4 | 0,1,2,3,4,5/3 0,1,2,4,5,6/3 3,4,5,6,7/2 0,1,2,6,7,8/3
+OrdE (some false), OrdG (some false), unstable | budget 9, 1226 ms | 5 | 0,1,2,3,4,5/3 0,1,2,4,5,6/3 3,4,5,6,7/2 3,4,6,7,8/2
+OrdE (some false), OrdG none | budget 10, 4062 ms | 5 | 0,1,2,3,4,5/3 0,1,2,4,5,6/3 3,4,5,6,7/2 5,6,7,8/1
+OrdE (some false), OrdG (some false) | budget 8, 1444 ms | 5 | 0,1,2,3,4,5/3 0,1,2,4,5,6/3 3,4,5,6,7/2 4,5,6,7,8/2
+OrdE (some false), OrdG (some false) | budget 8, 1432 ms | 5 | 0,1,2,3,4,5/3 0,1,2,4,5,6/3 3,4,5,6,7/2 3,4,5,6,7,8/2
+OrdE (some false), OrdG (some false) | budget 8, 1436 ms | 5 | 0,1,2,3,4,5/3 0,1,2,4,5,6/3 3,4,5,6,7/2 3,4,5,6,7,8/3
+OrdE (some false), OrdG (some true) | budget 9, 2001 ms | 5 | 0,1,2,3,4,5/3 3,4,5,6/1 0,1,2,4,6,7/3 4,5,7,8/1
+OrdE (some false), OrdG (some true) | budget 9, 1911 ms | 5 | 0,1,2,3,4,5/3 3,4,5,6/1 0,1,2,5,6,7/3 4,5,7,8/1
+OrdE (some false), OrdG (some false), unstable | budget 10, 2371 ms | 5 | 0,1,2,3,4,5/3 3,4,5,6/1 0,1,2,5,6,7/3 3,4,6,7,8/2
+OrdE (some false), OrdG (some true) | budget 7, 1383 ms | 4 | 0,1,2,3,4,5/3 3,4,5,6/1 3,5,6,7/1 0,1,2,4,7,8/3
+OrdE (some false), OrdG none | budget 0, 4348 ms | 5 | 0,1,2,3,4,5/3 3,4,5,6/1 3,5,6,7/1 3,4,7,8/1
+OrdE (some false), OrdG (some true) | budget 7, 852 ms | 4 | 0,1,2,3,4,5/3 3,4,5,6/1 3,5,6,7/1 0,1,2,5,7,8/3
+OrdE (some false), OrdG (some true) | budget 8, 2229 ms | 5 | 0,1,2,3,4,5/3 3,4,5,6/1 3,5,6,7/1 3,4,5,7,8/2
+OrdE (some false), OrdG (some true) | budget 7, 894 ms | 4 | 0,1,2,3,4,5/3 3,4,5,6/1 3,5,6,7/1 0,1,2,6,7,8/3
+OrdE (some false), OrdG (some true), unstable | budget 10, 2883 ms | 5 | 0,1,2,3,4,5/3 3,4,5,6/1 3,5,6,7/1 3,4,6,7,8/2
+OrdE (some false), OrdG (some true) | budget 8, 2101 ms | 5 | 0,1,2,3,4,5/3 3,4,5,6/1 3,5,6,7/1 3,4,5,6,7,8/3
+OrdE (some false), OrdG (some true) | budget 7, 1896 ms | 4 | 0,1,2,3,4,5/3 3,4,5,6/1 4,5,6,7/1 0,1,2,4,7,8/3
+OrdE (some false), OrdG (some true) | budget 7, 3277 ms | 5 | 0,1,2,3,4,5/3 3,4,5,6/1 4,5,6,7/1 3,4,7,8/1
+OrdE (some false), OrdG (some true) | budget 7, 1079 ms | 4 | 0,1,2,3,4,5/3 3,4,5,6/1 4,5,6,7/1 0,1,2,5,7,8/3
+OrdE (some false), OrdG (some true) | budget 8, 2359 ms | 5 | 0,1,2,3,4,5/3 3,4,5,6/1 4,5,6,7/1 3,4,5,7,8/2
+OrdE (some false), OrdG (some true) | budget 7, 1104 ms | 4 | 0,1,2,3,4,5/3 3,4,5,6/1 4,5,6,7/1 0,1,2,6,7,8/3
+OrdE (some false), OrdG (some true), unstable | budget 10, 3180 ms | 5 | 0,1,2,3,4,5/3 3,4,5,6/1 4,5,6,7/1 3,4,6,7,8/2
+OrdE (some false), OrdG (some true) | budget 8, 2348 ms | 5 | 0,1,2,3,4,5/3 3,4,5,6/1 4,5,6,7/1 3,4,5,6,7,8/3
+OrdE (some false), OrdG (some false), unstable | budget 10, 3790 ms | 5 | 0,1,2,3,4,5/3 3,4,5,6/1 3,4,5,6,7/2 3,4,6,7,8/2
+7 rows, 336 tapes:
+2  OrdE (some false), OrdG none
+4  OrdE (some false), OrdG (some false), unstable
+14  OrdE (some false), OrdG (some false)
+1  OrdE (some true), OrdG none
+3  OrdE (some false), OrdG (some true), unstable
+288  OrdE (some true), OrdG (some true)
+19  OrdE (some false), OrdG (some true)
+5  OrdE (some true), OrdG (some true), unstable
