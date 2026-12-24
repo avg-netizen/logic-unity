@@ -1,0 +1,3 @@
+Third.lean (single-file check with chk.sh, against the existing library build): EXIT 0; no sorry, no native_decide
+#print axioms of cmp_t, shape_t, real_t, rows_t, parse_t, ren_t: at most propext, Classical.choice, Quot.sound
+kt.py: see kt.out. No official build: nothing was installed in the library.
