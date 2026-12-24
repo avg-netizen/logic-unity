@@ -1,0 +1,5 @@
+RoadWeakBaseSklBase: exit 0, peak 2132 MB, 6 s, 02:15
+RoadWeakBaseSklSkel: exit 0, peak 2431 MB, 6 s, 02:15
+RoadWeakBaseSklApp: exit 0, peak 2741 MB, 6 s, 02:15
+RoadWeakBaseSklWord: exit 0, peak 2713 MB, 6 s, 02:15
+END 02:15: 4 modules exit 0, 0 other
