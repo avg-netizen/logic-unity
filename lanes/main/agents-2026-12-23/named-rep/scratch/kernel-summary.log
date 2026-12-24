@@ -1,0 +1,6 @@
+bigrun: exit 0, peak 3642 MB
+leanchecker RoadCrossRootMainBenchNrpDef RoadCrossRootMainBenchNrpMin: exit 0
+bigrun: exit 0, peak 2952 MB
+leanchecker RoadCrossRootMainBenchNrpAdd RoadCrossRootMainBenchNrpMul: exit 0
+bigrun: exit 0, peak 2540 MB
+leanchecker RoadCrossRootMainBenchNrpExt: exit 0
