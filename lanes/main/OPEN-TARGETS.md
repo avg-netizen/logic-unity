@@ -34,7 +34,7 @@
 | Width | State |
 |---|---|
 | n ≤ 4 | no: such tapes have rank 0 or 1 (`short_prefix_rank_le_one`, Gemini, checked N:check-gemini-1) |
-| n = 5 | **open; the first open case.** Known: the supremum at width 5 is above C (`coreBound_lt_narrowSup_five`, Gemini, statement read) |
+| n = 5 | **open; the first open case.** Known: the supremum at width 5 is above C (`coreBound_lt_narrowSup_five`, Gemini, statement read). With at most 4 rows all ranks are known; with 5 rows and width 5 a program gives a rank for 2292 of the 2450 valid tapes, two of them only as "at least C" *(computation, N:width-five-small)* |
 | n ≥ 6 | open for every n; only lower bounds, unless one adds a hypothesis |
 
 A yes at 5 is a yes for every larger n and settles (W). A no at 5 leaves every n ≥ 6 open.
