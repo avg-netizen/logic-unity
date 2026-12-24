@@ -26,3 +26,5 @@ This text comes from ROADMAP.md at commit be03e77 (23 December 2026), where it w
 - that is Dougherty's expected value, proved by him only one level down and stated by him not to generalize [source: Dougherty II §8].
 - **Blocked on that open optimality question;
 - park until a new method for exact critical values appears** (the `stage` lemma of `RoadStem256` reaches 256, not this level)
+
+**Correction, 24 December 2026 [Lean, `RoadMixedLeastSix`; `agents-2026-12-23/least-six/NOTE.md`]:** `floorChart` is a lower bound for every admitted chart of the eight-row gain limit, but it is not admitted itself (`floor_not_admitted`: the seventh address is at least tower(C2 16), `gain_seven`). So the hypothesis of `gain_least_of_admitted` is false, and "the least chart if it is admitted" says nothing. Whether the tape has a least chart stays open.
