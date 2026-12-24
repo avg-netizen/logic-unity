@@ -1,0 +1,135 @@
+266 declarations; an error is shown for any other axiom than propext, Classical.choice, Quot.sound
+def LogicUnity.CrossRepo.WeakBase.LeaB.{u} : (𝔐 : Model) → [RCA0 𝔐] → Prop :=
+fun (𝔐 : Model) [RCA0 𝔐] =>
+  ∀ (D L : Set 𝔐.N), WO D L → ∀ B ∈ Pw D L, ∀ (y : 𝔐.N), ClosedB D L B y → ∃ (c : 𝔐.N), LeastB D L B y c
+def LogicUnity.CrossRepo.WeakBase.CmpB.{u} : (𝔐 : Model) → [RCA0 𝔐] → Prop :=
+fun (𝔐 : Model) [RCA0 𝔐] =>
+  ∀ (D L : Set 𝔐.N),
+    WO D L →
+      ∀ B ∈ Pw D L,
+        ∃ F ∈ 𝔐.sets,
+          ∀ (y y' : 𝔐.N),
+            ClosedB D L B y →
+              ClosedB D L B y' →
+                ∀ (c c' : 𝔐.N),
+                  LeastB D L B y c →
+                    LeastB D L B y' c' →
+                      ∀ p < len y,
+                        ∀ q < len y', RCA0.pair (RCA0.pair y p) (RCA0.pair y' q) ∈ F ↔ LexS L (ent c p) (ent c' q)
+def LogicUnity.CrossRepo.WeakBase.ISig2.{u} : Model → Prop :=
+fun (𝔐 : Model) =>
+  ∀ (R : 𝔐.N → 𝔐.N → 𝔐.N → Prop),
+    (Sig0 𝔐 fun (v : Fin 3 → 𝔐.N) => R (v 0) (v 1) (v 2)) →
+      (∃ (y : 𝔐.N), ∀ (z : 𝔐.N), R 0 y z) →
+        (∀ (x : 𝔐.N), (∃ (y : 𝔐.N), ∀ (z : 𝔐.N), R x y z) → ∃ (y : 𝔐.N), ∀ (z : 𝔐.N), R (x + 1) y z) →
+          ∀ (x : 𝔐.N), ∃ (y : 𝔐.N), ∀ (z : 𝔐.N), R x y z
+def LogicUnity.CrossRepo.WeakBase.BSig2.{u} : Model → Prop :=
+fun (𝔐 : Model) =>
+  ∀ (R : 𝔐.N → 𝔐.N → 𝔐.N → 𝔐.N → Prop),
+    (Sig0 𝔐 fun (v : Fin 4 → 𝔐.N) => R (v 0) (v 1) (v 2) (v 3)) →
+      ∀ (a : 𝔐.N),
+        (∀ x < a, ∃ (y : 𝔐.N) (z : 𝔐.N), ∀ (w : 𝔐.N), R x y z w) →
+          ∃ (b : 𝔐.N), ∀ x < a, ∃ y < b, ∃ (z : 𝔐.N), ∀ (w : 𝔐.N), R x y z w
+structure LogicUnity.CrossRepo.WeakBase.MulF.{u} {𝔐 : Model} [RCA0 𝔐] (D L : Set 𝔐.N) (f : 𝔐.N → 𝔐.N) : Prop
+number of parameters: 5
+fields:
+  LogicUnity.CrossRepo.WeakBase.MulF.into : ∀ x ∈ Pw D L, f x ∈ Pw D L
+  LogicUnity.CrossRepo.WeakBase.MulF.add : ∀ (a b c : 𝔐.N),
+      a ∈ Pw D L → b ∈ Pw D L → c ∈ Pw D L → AddR L a b c → AddR L (f a) (f b) (f c)
+  LogicUnity.CrossRepo.WeakBase.MulF.inc : ∀ (a b : 𝔐.N), a ∈ Pw D L → b ∈ Pw D L → LexS L a b → LexS L (f a) (f b)
+  LogicUnity.CrossRepo.WeakBase.MulF.rng : ∀ y ∈ Pw D L,
+      (∃ x ∈ Pw D L, f x = y) ↔ ∀ i < len y, ∃ u ∈ D, Less L u (ent y i)
+constructor:
+  LogicUnity.CrossRepo.WeakBase.MulF.mk.{u} {𝔐 : Model} [RCA0 𝔐] {D L : Set 𝔐.N} {f : 𝔐.N → 𝔐.N}
+    (into : ∀ x ∈ Pw D L, f x ∈ Pw D L)
+    (add : ∀ (a b c : 𝔐.N), a ∈ Pw D L → b ∈ Pw D L → c ∈ Pw D L → AddR L a b c → AddR L (f a) (f b) (f c))
+    (inc : ∀ (a b : 𝔐.N), a ∈ Pw D L → b ∈ Pw D L → LexS L a b → LexS L (f a) (f b))
+    (rng : ∀ y ∈ Pw D L, (∃ x ∈ Pw D L, f x = y) ↔ ∀ i < len y, ∃ u ∈ D, Less L u (ent y i)) : MulF D L f
+structure LogicUnity.CrossRepo.WeakBase.ClosedB.{u} {𝔐 : Model} [RCA0 𝔐] (D L : Set 𝔐.N) (B y : 𝔐.N) : Prop
+number of parameters: 6
+fields:
+  LogicUnity.CrossRepo.WeakBase.ClosedB.tup : Tup (Pw D L) (LexL L) (len y) y
+  LogicUnity.CrossRepo.WeakBase.ClosedB.zero : ∃ p < len y, len (ent y p) = 0
+  LogicUnity.CrossRepo.WeakBase.ClosedB.stop : ∀ p < len y,
+      ∀ q < len y, ∀ z ∈ Pw D L, StopR D L (ent y p) (ent y q) z → ∃ r < len y, ent y r = z
+  LogicUnity.CrossRepo.WeakBase.ClosedB.pre : ∀ z ∈ Pw D L, ∀ q < len y, AddR L B z (ent y q) → ∃ r < len y, ent y r = z
+constructor:
+  LogicUnity.CrossRepo.WeakBase.ClosedB.mk.{u} {𝔐 : Model} [RCA0 𝔐] {D L : Set 𝔐.N} {B y : 𝔐.N}
+    (tup : Tup (Pw D L) (LexL L) (len y) y) (zero : ∃ p < len y, len (ent y p) = 0)
+    (stop : ∀ p < len y, ∀ q < len y, ∀ z ∈ Pw D L, StopR D L (ent y p) (ent y q) z → ∃ r < len y, ent y r = z)
+    (pre : ∀ z ∈ Pw D L, ∀ q < len y, AddR L B z (ent y q) → ∃ r < len y, ent y r = z) : ClosedB D L B y
+structure LogicUnity.CrossRepo.WeakBase.CopB.{u} {𝔐 : Model} [RCA0 𝔐] (D L : Set 𝔐.N) (B y c : 𝔐.N) : Prop
+number of parameters: 7
+fields:
+  LogicUnity.CrossRepo.WeakBase.CopB.tup : Tup (Pw D L) (LexL L) (len y) c
+  LogicUnity.CrossRepo.WeakBase.CopB.zero : ∀ p < len y, len (ent y p) = 0 ↔ len (ent c p) = 0
+  LogicUnity.CrossRepo.WeakBase.CopB.eas : ∀ p < len y,
+      ∀ p' < len y,
+        ∀ q < len y,
+          ∀ q' < len y,
+            p ≤ p' →
+              q ≤ q' →
+                (EasR D L (ent y p) (ent y p') (ent y q) (ent y q') ↔
+                  EasR D L (ent c p) (ent c p') (ent c q) (ent c q'))
+  LogicUnity.CrossRepo.WeakBase.CopB.tig : ∀ p < len y,
+      ∀ q < len y, p < q → (TigR D L (ent y p) (ent y q) ↔ TigR D L (ent c p) (ent c q))
+  LogicUnity.CrossRepo.WeakBase.CopB.map : ∀ p < len y,
+      ∀ q < len y, AddR L B (ent y p) (ent y q) ↔ AddR L B (ent c p) (ent c q)
+  LogicUnity.CrossRepo.WeakBase.CopB.val : ∀ q < len y, ValR D L B (ent y q) ↔ ValR D L B (ent c q)
+constructor:
+  LogicUnity.CrossRepo.WeakBase.CopB.mk.{u} {𝔐 : Model} [RCA0 𝔐] {D L : Set 𝔐.N} {B y c : 𝔐.N}
+    (tup : Tup (Pw D L) (LexL L) (len y) c) (zero : ∀ p < len y, len (ent y p) = 0 ↔ len (ent c p) = 0)
+    (eas :
+      ∀ p < len y,
+        ∀ p' < len y,
+          ∀ q < len y,
+            ∀ q' < len y,
+              p ≤ p' →
+                q ≤ q' →
+                  (EasR D L (ent y p) (ent y p') (ent y q) (ent y q') ↔
+                    EasR D L (ent c p) (ent c p') (ent c q) (ent c q')))
+    (tig : ∀ p < len y, ∀ q < len y, p < q → (TigR D L (ent y p) (ent y q) ↔ TigR D L (ent c p) (ent c q)))
+    (map : ∀ p < len y, ∀ q < len y, AddR L B (ent y p) (ent y q) ↔ AddR L B (ent c p) (ent c q))
+    (val : ∀ q < len y, ValR D L B (ent y q) ↔ ValR D L B (ent c q)) : CopB D L B y c
+def LogicUnity.CrossRepo.WeakBase.LeastB.{u} : {𝔐 : Model} → [RCA0 𝔐] → Set 𝔐.N → Set 𝔐.N → 𝔐.N → 𝔐.N → 𝔐.N → Prop :=
+fun {𝔐 : Model} [RCA0 𝔐] (D L : Set 𝔐.N) (B y c : 𝔐.N) =>
+  CopB D L B y c ∧ ∀ (c' : 𝔐.N), CopB D L B y c' → ∀ p < len y, ¬LexS L (ent c' p) (ent c p)
+@copB_iff : ∀ {𝔐 : Model} [inst : RCA0 𝔐] {D L : Set 𝔐.N} {B y c : 𝔐.N},
+  Lin D L → B ∈ Pw D L → ClosedB D L B y → (CopB D L B y c ↔ CopF D L B y c)
+@lea_iff : ∀ {𝔐 : Model} [inst : RCA0 𝔐], LeaB 𝔐 ↔ BSig2 𝔐
+@ca_iff_mul : ∀ {𝔐 : Model} [inst : RCA0 𝔐],
+  SigmaCA 𝔐 ↔
+    ∀ (D L : Set 𝔐.N), WO D L → (∀ (m : 𝔐.N), ∃ (e : 𝔐.N), Tup D L m e) → ∃ (G : Set 𝔐.N) (g : IsFun G), MulF D L g.val
+@cmp_iff : ∀ {𝔐 : Model} [inst : RCA0 𝔐], CmpB 𝔐 ↔ ISig2 𝔐
+'LogicUnity.CrossRepo.WeakBase.lea_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.ca_iff_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.cmp_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Std.closedB_true : ∀ {D L : Set ℕ} {φ : ℕ → Ordinal.{0}} {κ : Ordinal.{0}},
+  Lin D L →
+    Std.Rk D L φ κ →
+      ∀ {B y : ℕ},
+        B ∈ Pw D L →
+          Tup (Pw D L) (LexL L) (Std.ln y) y →
+            (ClosedB D L B y ↔
+              LogicUnity.CrossRepo.MainBenchMrp.ClS (fun (x : Ordinal.{0}) => Std.ev φ B + x) (Std.vs φ κ y))
+@Std.copB_true : ∀ {D L : Set ℕ} {φ : ℕ → Ordinal.{0}} {κ : Ordinal.{0}},
+  Lin D L →
+    Std.Rk D L φ κ →
+      ∀ {B y c : ℕ},
+        B ∈ Pw D L →
+          ClosedB D L B y →
+            ClosedB D L B c →
+              Std.ln c = Std.ln y →
+                (CopB D L B y c ↔
+                  LogicUnity.CrossRepo.MainBenchMrp.IsoS (fun (x : Ordinal.{0}) => Std.ev φ B + x) (Std.vs φ κ y)
+                    (Std.vs φ κ c))
+@Std.mul_true : ∀ {D L : Set ℕ} {φ : ℕ → Ordinal.{0}} {κ : Ordinal.{0}},
+  Lin D L → Std.Rk D L φ κ → ∀ {f : ℕ → ℕ}, MulF D L f → ∀ x ∈ Pw D L, Std.ev φ (f x) = Ordinal.omega0 * Std.ev φ x
+@Std.rk_ex : ∀ {D L : Set ℕ}, WO D L → ∃ (φ : ℕ → Ordinal.{0}) (κ : Ordinal.{0}), Std.Rk D L φ κ
+@Std.ev_add : ∀ {D L : Set ℕ} {φ : ℕ → Ordinal.{0}} {κ : Ordinal.{0}},
+  Lin D L →
+    Std.Rk D L φ κ →
+      ∀ {a b c : ℕ}, a ∈ Pw D L → b ∈ Pw D L → c ∈ Pw D L → (AddR L a b c ↔ Std.ev φ c = Std.ev φ a + Std.ev φ b)
+'LogicUnity.CrossRepo.WeakBase.Std.copB_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Std.mul_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ax EXIT 0

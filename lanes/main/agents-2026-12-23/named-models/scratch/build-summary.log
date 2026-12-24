@@ -1,0 +1,5 @@
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Build completed successfully (4112 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 325344 kB
