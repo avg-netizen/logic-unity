@@ -97,6 +97,10 @@ LogicUnity.CrossRepo.PlainMeas.maps_elementary_card : LogicUnity.CrossRepo.Plain
  Quot.sound]
 LogicUnity.CrossRepo.PlainMeas.agree_from_plus : LogicUnity.CrossRepo.PlainMeas.AgreeFromPlus
 'LogicUnity.CrossRepo.PlainMeas.agree_from_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LogicUnity.CrossRepo.MainCoitPart.Mix.disagree_measure : ∀ {Ω : Type u_1} [inst : LinearOrder Ω]
+  [inst_1 : WellFoundedLT Ω] (U : LogicUnity.CrossRepo.SubtleOmega.NormalMeasure Ω),
+  ∃ W d y, LogicUnity.CrossRepo.MainCoitPart.Mix.Bad U W d y
+'LogicUnity.CrossRepo.MainCoitPart.Mix.disagree_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
 LogicUnity.CrossRepo.PlainMeas.small_level : LogicUnity.CrossRepo.PlainMeas.SmallLevel
 'LogicUnity.CrossRepo.PlainMeas.small_level' depends on axioms: [propext, Classical.choice, Quot.sound]
 @LogicUnity.CrossRepo.PlainMeas.no_normal_countable : ∀ {κ : Ordinal.{u_1}},

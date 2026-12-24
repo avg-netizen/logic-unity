@@ -16,6 +16,7 @@ import LogicUnity.CrossRepo.RoadCrossRootMainBenchStrCore
 import LogicUnity.CrossRepo.RoadCrossRootMainBenchStrTab
 import LogicUnity.CrossRepo.RoadCrossRootMainCoitDisCtb
 import LogicUnity.CrossRepo.RoadCrossRootMainCoitElemFail
+import LogicUnity.CrossRepo.RoadCrossRootMainCoitMixKap
 import LogicUnity.CrossRepo.RoadCrossRootMainCoitSamDiag
 import LogicUnity.CrossRepo.RoadCrossRootMainCoitSamUnif
 import LogicUnity.CrossRepo.RoadCrossRootMainCoitStepIter
@@ -95,6 +96,8 @@ import LogicUnity.CrossRepo.RoadCrossRootMainPlainMoreProof
 #print axioms LogicUnity.CrossRepo.MainCoitPart.Dis.levels_disagree_countable
 #check @LogicUnity.CrossRepo.PlainMeas.agree_from_plus
 #print axioms LogicUnity.CrossRepo.PlainMeas.agree_from_plus
+#check @LogicUnity.CrossRepo.MainCoitPart.Mix.disagree_measure
+#print axioms LogicUnity.CrossRepo.MainCoitPart.Mix.disagree_measure
 #check @LogicUnity.CrossRepo.PlainMeas.small_level
 #print axioms LogicUnity.CrossRepo.PlainMeas.small_level
 #check @LogicUnity.CrossRepo.PlainMeas.no_normal_countable
