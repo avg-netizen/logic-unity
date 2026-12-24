@@ -1,0 +1,64 @@
+== eps
+sources 13535 (older test 9131 ); pairs (source, level) with at most 900 rows 23020 ; different tapes 9817
+tapes with several (source, level) 1209 ; with different values 0 ; with different readings 0
+pack changes rows or value: 0 ; a row (0,.,.,3,..) after row 0: 0
+all readings listed for 602 tapes with at most 125 rows; number of readings: {1: 602} ; not the reading of the source: 0 ; time 70
+== feedTwo
+sources 13535 (older test 9131 ); pairs (source, level) with at most 900 rows 23020 ; different tapes 9817
+tapes with several (source, level) 1209 ; with different values 0 ; with different readings 0
+pack changes rows or value: 0 ; a row (0,.,.,3,..) after row 0: 0
+all readings listed for 602 tapes with at most 125 rows; number of readings: {1: 602} ; not the reading of the source: 0 ; time 70
+== one
+sources 13535 (older test 9131 ); pairs (source, level) with at most 900 rows 23295 ; different tapes 10087
+tapes with several (source, level) 1213 ; with different values 0 ; with different readings 0
+pack changes rows or value: 0 ; a row (0,.,.,3,..) after row 0: 0
+all readings listed for 668 tapes with at most 125 rows; number of readings: {1: 668} ; not the reading of the source: 0 ; time 76
+== ups
+RecursionError: Stack overflow (used 8156 kB) while calling a Python object
+== bad0
+sources 13535 (older test 9131 ); pairs (source, level) with at most 900 rows 23020 ; different tapes 9817
+tapes with several (source, level) 1209 ; with different values 0 ; with different readings 0
+pack changes rows or value: 0 ; a row (0,.,.,3,..) after row 0: 23010
+all readings listed for 602 tapes with at most 125 rows; number of readings: {1: 602} ; not the reading of the source: 0 ; time 70
+== bad1
+sources 13535 (older test 9131 ); pairs (source, level) with at most 900 rows 22774 ; different tapes 9576
+tapes with several (source, level) 1206 ; with different values 0 ; with different readings 0
+pack changes rows or value: 0 ; a row (0,.,.,3,..) after row 0: 22764
+all readings listed for 533 tapes with at most 125 rows; number of readings: {1: 533} ; not the reading of the source: 0 ; time 63
+== bad2
+sources 13535 (older test 9131 ); pairs (source, level) with at most 900 rows 22774 ; different tapes 9576
+tapes with several (source, level) 1206 ; with different values 0 ; with different readings 0
+pack changes rows or value: 0 ; a row (0,.,.,3,..) after row 0: 22764
+all readings listed for 533 tapes with at most 125 rows; number of readings: {1: 533} ; not the reading of the source: 0 ; time 62
+== bad3
+sources 13535 (older test 9131 ); pairs (source, level) with at most 900 rows 22344 ; different tapes 9153
+tapes with several (source, level) 1200 ; with different values 0 ; with different readings 0
+pack changes rows or value: 0 ; a row (0,.,.,3,..) after row 0: 22334
+all readings listed for 439 tapes with at most 125 rows; number of readings: {1: 439} ; not the reading of the source: 0 ; time 56
+== no2
+sources 13535 (older test 9131 ); pairs (source, level) with at most 900 rows 23295 ; different tapes 10087
+tapes with several (source, level) 1213 ; with different values 0 ; with different readings 0
+pack changes rows or value: 0 ; a row (0,.,.,3,..) after row 0: 0
+all readings listed for 668 tapes with at most 125 rows; number of readings: {1: 668} ; not the reading of the source: 0 ; time 72
+== no2b
+sources 13535 (older test 9131 ); pairs (source, level) with at most 900 rows 23020 ; different tapes 9817
+tapes with several (source, level) 1209 ; with different values 0 ; with different readings 0
+pack changes rows or value: 0 ; a row (0,.,.,3,..) after row 0: 0
+all readings listed for 602 tapes with at most 125 rows; number of readings: {1: 602} ; not the reading of the source: 0 ; time 69
+== no2c
+sources 13535 (older test 9131 ); pairs (source, level) with at most 900 rows 23295 ; different tapes 10087
+tapes with several (source, level) 1213 ; with different values 0 ; with different readings 0
+pack changes rows or value: 0 ; a row (0,.,.,3,..) after row 0: 23285
+all readings listed for 668 tapes with at most 125 rows; number of readings: {1: 668} ; not the reading of the source: 0 ; time 73
+finished
+== large
+sources 13535 (older test 9131 ); pairs (source, level) with at most 900 rows 21685 ; different tapes 8509
+tapes with several (source, level) 1190 ; with different values 0 ; with different readings 0
+pack changes rows or value: 0 ; a row (0,.,.,3,..) after row 0: 0
+all readings listed for 319 tapes with at most 125 rows; number of readings: {1: 319} ; not the reading of the source: 0 ; time 46
+== der
+sources 13535 (older test 9131 ); pairs (source, level) with at most 900 rows 22545 ; different tapes 9352
+tapes with several (source, level) 1201 ; with different values 0 ; with different readings 0
+pack changes rows or value: 0 ; a row (0,.,.,3,..) after row 0: 0
+all readings listed for 486 tapes with at most 125 rows; number of readings: {1: 486} ; not the reading of the source: 0 ; time 57
+finished
