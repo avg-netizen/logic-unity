@@ -1,0 +1,4 @@
+bigrun: exit 0, peak 4230 MB
+leanchecker RoadCrossRootMainBenchMmpAct RoadCrossRootMainBenchMmpMap: exit 0
+bigrun: exit 0, peak 3612 MB
+leanchecker RoadCrossRootMainBenchMmpProg RoadCrossRootMainBenchMmpIter: exit 0
