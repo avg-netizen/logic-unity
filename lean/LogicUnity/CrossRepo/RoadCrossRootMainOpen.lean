@@ -257,7 +257,8 @@ theorem LeastEps0.joint (h : LeastEps0) : JointEps0 :=
 /-- A lower bound on `K`: at a rank `ε_f` of the recursive class with least number `L = 6 + wN eC f ≥ 14` there, every valid tape of `K` has at least `(L+16)/3` rows. -/
 def ThirdOn (K : Pat → Prop) : Prop := ∀ f : NONote, Att (.low f) → 8 ≤ wN eC f.1 → ∀ P, K P → Valid P → HasRankRaw P (ε_ f.repr) → 6+wN eC f.1+16 ≤ 3*P.length
 /-- **OPEN**: this bound holds in the joint class. Settled later with a weaker constant for one call: if one call with one result leads from a valid tape with `p` rows and rank `ε_f` to a tape of the recursive class,
-flat or not, then `L+7 ≤ 3p` (`one_call` in `RoadCrossRootThirdCallRows`). The exact form `L+16 ≤ 3p` is open there too, and nothing is proved for two or more calls to a tape that is not flat. -/
+flat or not, then `L+7 ≤ 3p` (`one_call` in `RoadCrossRootThirdCallRows`). For one call the exact form `L+16 ≤ 3p` is proved from `L = 22` on (Gemini, `third_one_call` in
+`GeminiCrossRootThirdCallSevenLean`); open are one call for `L` from 14 to 21, and two or more calls to a tape that is not flat. -/
 def ThirdJoint : Prop := ThirdOn OrdZ
 /-- **OPEN**: it holds for all valid tapes. Nothing here speaks for or against it. -/
 def ThirdAll : Prop := ThirdOn fun _ => True

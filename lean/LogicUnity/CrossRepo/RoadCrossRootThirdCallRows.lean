@@ -10,7 +10,8 @@ import LogicUnity.CrossRepo.RoadCrossRootOpsCountMap
 * **`one_call`**: if `P` has rank `ε_f`, `f < ω^ω` or a limit, then `L+7 ≤ 3p`, where `L = 6 + wN eC f` is the least number of rows of the class at `ε_f`.
 * `narrow_call`, `third_of_narrow`: at most `2p-3` rows if `Q` has no row of 7 entries, and then `L+16 ≤ 3p` for `L ≥ 22`, the bound of `ThirdOn`.
 
-Not proved: that tapes of the class of rank `ε_f` with `f < ε₀` have no row of 7 entries. Two or more calls are not treated.
+Not proved here: that tapes of the class have no row of 7 entries. **Proved later**, at every rank, by Gemini: `treeIn_le_six` in `GeminiCrossRootThirdCallSevenLean`. So the condition of `narrow_call` always holds
+(`narrow_call_all` there), and one call gives `L+16 ≤ 3p` for every `L ≥ 22` (`third_one_call` there). Open: one call for `L` from 14 to 21, and two or more calls.
 -/
 namespace LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Third
 open Ordinal LogicUnity.TrackA LogicUnity.TrackA.Raw RawBLPWellFormed RawPointerWords
