@@ -1,0 +1,6 @@
+bigrun: exit 0, peak 1322 MB
+leanchecker RoadClosureICore RoadClosureIHead: exit 0
+bigrun: exit 0, peak 1832 MB
+leanchecker DotIClosureRelativeReachBase DotIClosureRelativeReachForest: exit 0
+bigrun: exit 0, peak 3078 MB
+leanchecker DotIClosureSignedSpliceDownReach: exit 0
