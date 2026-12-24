@@ -1,0 +1,6 @@
+bigrun: exit 0, peak 2382 MB
+leanchecker RoadWeakBaseLinDfn RoadWeakBaseLinTree: exit 0
+bigrun: exit 0, peak 4603 MB
+leanchecker RoadWeakBaseLinKt RoadWeakBaseLinSrc: exit 0
+bigrun: exit 0, peak 1016 MB
+leanchecker RoadWeakBaseLinCod: exit 0

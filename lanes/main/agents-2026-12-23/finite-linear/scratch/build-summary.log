@@ -1,0 +1,18 @@
+✔ [5859/5860] Built LogicUnity.CrossRepo.RoadWeakBaseLinDfn (7.0s)
+✔ [5860/5860] Built LogicUnity.CrossRepo.RoadWeakBaseLinTree (4.6s)
+Build completed successfully (5860 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 346704 kB
+✔ [5861/5861] Built LogicUnity.CrossRepo.RoadWeakBaseLinKt (4.6s)
+Build completed successfully (5861 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 314792 kB
+warning: LogicUnity/CrossRepo/RoadWeakBaseFosList.lean:82:37: Variable name `𝔐` is not explicitly referenced.
+warning: LogicUnity/CrossRepo/RoadWeakBaseFosList.lean:89:37: Variable name `𝔐` is not explicitly referenced.
+warning: LogicUnity/CrossRepo/RoadWeakBaseFosList.lean:97:38: Variable name `𝔐` is not explicitly referenced.
+warning: LogicUnity/CrossRepo/RoadWeakBaseFosList.lean:103:37: Variable name `𝔐` is not explicitly referenced.
+warning: LogicUnity/CrossRepo/RoadWeakBaseFosList.lean:114:37: Variable name `𝔐` is not explicitly referenced.
+✔ [5879/5879] Built LogicUnity.CrossRepo.RoadWeakBaseLinSrc (3.6s)
+Build completed successfully (5879 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 260936 kB
+✔ [5885/5885] Built LogicUnity.CrossRepo.RoadWeakBaseLinCod (3.9s)
+Build completed successfully (5885 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 255320 kB
