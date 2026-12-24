@@ -1,0 +1,9 @@
+official build 2026-12-24: RoadCrossRootMainBenchCtt{Def,Tab,Trick,Zero,Named}
+Build completed successfully (6953 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 293744 kB
+RoadCrossRootMainBenchCttDef: exit 0, peak 3011 MB, 8 s, 23:44
+RoadCrossRootMainBenchCttTab: exit 0, peak 3268 MB, 12 s, 23:44
+RoadCrossRootMainBenchCttTrick: exit 0, peak 3582 MB, 12 s, 23:44
+RoadCrossRootMainBenchCttZero: exit 0, peak 3539 MB, 12 s, 23:45
+RoadCrossRootMainBenchCttNamed: exit 0, peak 3102 MB, 6 s, 00:43
+axiom audit: 94 declarations, at most propext, Classical.choice, Quot.sound
