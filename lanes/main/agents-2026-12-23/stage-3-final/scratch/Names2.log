@@ -1,0 +1,36 @@
+@LogicUnity.CrossRepo.MainCoitPart.exists_level_card : ∀ {κ : Cardinal.{u_1}},
+  Cardinal.aleph0 < κ →
+    (∀ δ < (Order.succ κ).ord, LogicUnity.CrossRepo.MainCoitPart.Answers κ.ord.ToType δ) →
+      ∃ A x,
+        ∃ (x_1 : WellFoundedLT A),
+          ∃ c,
+            ∃ (hE : LogicUnity.CrossRepo.MainCoitPart.Ample (Ordinal.type fun x1 x2 => x1 < x2)),
+              ∃ V,
+                ∃ (H :
+                  LogicUnity.CrossRepo.MainCoitPart.NormalAt V (LogicUnity.CrossRepo.MainCoitPart.place c)
+                    (Ordinal.type fun x1 x2 => x1 < x2)),
+                  LogicUnity.CrossRepo.MainCoitPart.place c = κ.ord ∧
+                    (Ordinal.type fun x1 x2 => x1 < x2) < (Order.succ κ).ord ∧
+                      (∀ (I : Type u_1) [inst : LinearOrder I] [WellFoundedLT I],
+                          WellFounded (LogicUnity.CrossRepo.MainCoitPart.SIter.mem hE H I)) ∧
+                        ∀ (θ : Cardinal.{u_1}),
+                          θ.IsRegular →
+                            κ < θ →
+                              ∃ E,
+                                LogicUnity.CrossRepo.MainCoitPart.Ample E ∧
+                                  (Ordinal.type fun x1 x2 => x1 < x2) ≤ E ∧
+                                    θ.ord < E ∧
+                                      ∃ e,
+                                        LogicUnity.CrossRepo.MainCoitPart.IsoLev (LogicUnity.CrossRepo.MainCoit.Stage θ)
+                                          θ E e
+'LogicUnity.CrossRepo.MainCoitPart.exists_level_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity.CrossRepo.MainBench.pcl_rigid : ∀ (D : LogicUnity.CrossRepo.MainBench.LPat),
+  LogicUnity.CrossRepo.MainMeasPcl.Pw ↑D →
+    ∃ W c,
+      Finite W.I ∧
+        LogicUnity.CrossRepo.MainBench.pcl.Copy D W c ∧
+          ∀ (w : LogicUnity.CrossRepo.MainBench.Iterate)
+            (y : Fin (↑D).1 → (LogicUnity.CrossRepo.MainMeasFin.times ⋯ ⋯).Iter w.I),
+            LogicUnity.CrossRepo.MainBench.pcl.Copy D w y →
+              ∃ g, LogicUnity.CrossRepo.MainBench.pcl.Emb W w g ∧ y = g ∘ c
+'LogicUnity.CrossRepo.MainBench.pcl_rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
