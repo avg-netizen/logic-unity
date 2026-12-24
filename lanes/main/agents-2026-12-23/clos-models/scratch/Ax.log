@@ -1,0 +1,217 @@
+566 declarations; an error is shown for any other axiom than propext, Classical.choice, Quot.sound
+@crt : ∀ {𝔐 : Model} [inst : RCA0 𝔐] {g : 𝔐.N → 𝔐.N},
+  (Fn0 fun (v : Fin 1 → 𝔐.N) => g (v 0)) →
+    ∀ (n B : 𝔐.N), (∀ i < n, g i ≤ B) → ∃ (a : 𝔐.N) (b : 𝔐.N), ∀ i < n, rem a ((i + 1) * b) = g i
+@exists_seq : ∀ {𝔐 : Model} [inst : RCA0 𝔐] {R : 𝔐.N → 𝔐.N → Prop},
+  (Sig0 𝔐 fun (v : Fin 2 → 𝔐.N) => R (v 0) (v 1)) →
+    ∀ (n : 𝔐.N), (∀ i < n, ∃ (y : 𝔐.N), R i y) → ∃ (s : 𝔐.N), IsSeq s ∧ len s = n ∧ ∀ i < n, R i (ent s i)
+@rec_ex : ∀ {𝔐 : Model} [RCA0 𝔐] {R : 𝔐.N → 𝔐.N → 𝔐.N → Prop},
+  (Sig0 𝔐 fun (v : Fin 3 → 𝔐.N) => R (v 0) (v 1) (v 2)) →
+    ∀ {P : 𝔐.N → Prop},
+      (Sig0 𝔐 fun (v : Fin 1 → 𝔐.N) => P (v 0)) →
+        ∀ {a : 𝔐.N},
+          P a →
+            (∀ (n y : 𝔐.N), P y → ∃ (y' : 𝔐.N), P y' ∧ R n y y') →
+              ∃ (F : Set 𝔐.N) (f : IsFun F), f.val 0 = a ∧ ∀ (n : 𝔐.N), P (f.val n) ∧ R n (f.val n) (f.val (n + 1))
+@rec_fun : ∀ {𝔐 : Model} [inst : RCA0 𝔐] {g : 𝔐.N → 𝔐.N → 𝔐.N},
+  (Fn0 fun (v : Fin 2 → 𝔐.N) => g (v 0) (v 1)) →
+    ∀ (a : 𝔐.N), ∃ (F : Set 𝔐.N) (f : IsFun F), f.val 0 = a ∧ ∀ (n : 𝔐.N), f.val (n + 1) = g n (f.val n)
+@ca_iff_ranges : ∀ {𝔐 : Model} [RCA0 𝔐],
+  SigmaCA 𝔐 ↔ ∀ (F : Set 𝔐.N) (f : IsFun F), Function.Injective f.val → {y : 𝔐.N | ∃ (x : 𝔐.N), f.val x = y} ∈ 𝔐.sets
+@first_tuple : ∀ {𝔐 : Model} [inst : RCA0 𝔐] {D L : Set 𝔐.N},
+  WO D L → ∀ {m a : 𝔐.N}, Tup D L m a → ∃ (e : 𝔐.N), LeastTup D L m e
+@ca_iff_first : ∀ {𝔐 : Model} [inst : RCA0 𝔐],
+  SigmaCA 𝔐 ↔
+    ∀ (D L : Set 𝔐.N),
+      WO D L →
+        (∀ (m : 𝔐.N), ∃ (e : 𝔐.N), Tup D L m e) → ∃ (F : Set 𝔐.N) (f : IsFun F), ∀ (m : 𝔐.N), LeastTup D L m (f.val m)
+@names_lin : ∀ {𝔐 : Model} [inst : RCA0 𝔐] {D L : Set 𝔐.N}, Lin D L → Lin (NmD D L) (NmL L)
+@copy_ren : ∀ {𝔐 : Model} [inst : RCA0 𝔐] {D₀ L₀ D L : Set 𝔐.N},
+  Lin D₀ L₀ →
+    Lin D L → ∀ {y c : 𝔐.N}, Pat D₀ L₀ y → Cop L₀ D L y c → ∀ p < len y, NR (SR y c) (MR y c) (ent y p) (ent c p)
+@ren_copy : ∀ {𝔐 : Model} [inst : RCA0 𝔐] {D₀ L₀ D L : Set 𝔐.N},
+  Lin D₀ L₀ →
+    Lin D L →
+      ∀ {y : 𝔐.N},
+        Pat D₀ L₀ y →
+          ∀ {S M : 𝔐.N → 𝔐.N → Prop},
+            (Sig0 𝔐 fun (v : Fin 2 → 𝔐.N) => S (v 0) (v 1)) →
+              (Sig0 𝔐 fun (v : Fin 2 → 𝔐.N) => M (v 0) (v 1)) →
+                PI L₀ L S →
+                  PI (NLt 𝔐) (NLt 𝔐) M →
+                    MC M →
+                      (∀ (p s : 𝔐.N), p < len y → SeedAt s (ent y p) → ∃ (x : 𝔐.N), S s x) →
+                        (∀ (s x : 𝔐.N), S s x → x ∈ D) →
+                          (∀ (p j : 𝔐.N), p < len y → Mrk j (ent y p) → ∃ (j' : 𝔐.N), M j j') →
+                            ∃ (z : 𝔐.N), Cop L₀ D L y z ∧ ∀ p < len y, NR S M (ent y p) (ent z p)
+@ren_le : ∀ {𝔐 : Model} [inst : RCA0 𝔐] {L : Set 𝔐.N} {S S' M M' : 𝔐.N → 𝔐.N → Prop},
+  (∀ (x u v : 𝔐.N), S x u → S' x v → ¬Less L v u) →
+    (∀ (x u v : 𝔐.N), M x u → M' x v → ¬v < u) → ∀ {s u v : 𝔐.N}, NR S M s u → NR S' M' s v → ¬Less (NmL L) v u
+@least_copy : ∀ {𝔐 : Model} [inst : RCA0 𝔐] {D₀ L₀ D L : Set 𝔐.N},
+  Lin D₀ L₀ → WO D L → ∀ {y c₀ : 𝔐.N}, Pat D₀ L₀ y → Cop L₀ D L y c₀ → ∃ (c : 𝔐.N), LeastCop L₀ D L y c
+@LeastCop.unique : ∀ {𝔐 : Model} [inst : RCA0 𝔐] {L₀ D L : Set 𝔐.N},
+  Lin D L → ∀ {y c c' : 𝔐.N}, LeastCop L₀ D L y c → LeastCop L₀ D L y c' → c = c'
+@ca_iff_clos : ∀ {𝔐 : Model} [inst : RCA0 𝔐], SigmaCA 𝔐 ↔ ClosFun 𝔐
+@Std.Cod.dom_iff : ∀ {X : Type} [inst : LinearOrder X] {c : X → ℕ} {D L : Set ℕ},
+  Std.Cod X c D L →
+    Function.Injective c → ∀ (s : ℕ), s ∈ NmD D L ↔ ∃ (M : LogicUnity.CrossRepo.MainMeasOt.Nor X), Std.Nc c s M
+@Std.Cod.order : ∀ {X : Type} [inst : LinearOrder X] {c : X → ℕ} {D L : Set ℕ},
+  Std.Cod X c D L →
+    Function.Injective c →
+      ∀ {s t : ℕ} {M N : LogicUnity.CrossRepo.MainMeasOt.Nor X},
+        Std.Nc c s M → Std.Nc c t N → (Std.Lt (NmL L) s t ↔ M < N) ∧ (s = t ↔ M = N)
+@Std.cop_true : ∀ {X₀ X : Type} [inst : LinearOrder X₀] [inst_1 : LinearOrder X] {c₀ : X₀ → ℕ} {c : X → ℕ}
+  {D₀ L₀ D L : Set ℕ},
+  Std.Cod X₀ c₀ D₀ L₀ →
+    Std.Cod X c D L →
+      Function.Injective c₀ →
+        Function.Injective c →
+          ∀ {n y s : ℕ} {x₀ : Fin n → LogicUnity.CrossRepo.MainMeasOt.Nor X₀}
+            {x : Fin n → LogicUnity.CrossRepo.MainMeasOt.Nor X},
+            Std.Tp c₀ y x₀ →
+              Std.Tp c s x →
+                (Cop L₀ D L y s ↔
+                  StrictMono x ∧ LogicUnity.CrossRepo.MainMeasStr.fsN x₀ = LogicUnity.CrossRepo.MainMeasStr.fsN x)
+@Std.copN_true : ∀ {X₀ X : Type} [inst : LinearOrder X₀] [inst_1 : LinearOrder X] {c₀ : X₀ → ℕ} {c : X → ℕ}
+  {D₀ L₀ D L : Set ℕ},
+  Std.Cod X₀ c₀ D₀ L₀ →
+    Std.Cod X c D L →
+      Function.Injective c₀ →
+        Function.Injective c →
+          ∀ {P : LogicUnity.CrossRepo.MainMeasPat.Dat} {y s : ℕ} {x₀ : Fin P.1 → LogicUnity.CrossRepo.MainMeasOt.Nor X₀}
+            {x : Fin P.1 → LogicUnity.CrossRepo.MainMeasOt.Nor X},
+            Std.Tp c₀ y x₀ →
+              Std.Tp c s x →
+                LogicUnity.CrossRepo.MainMeasStr.CopN P x₀ →
+                  (Cop L₀ D L y s ↔ LogicUnity.CrossRepo.MainMeasStr.CopN P x)
+@Std.pat_true : ∀ {X : Type} [inst : LinearOrder X] {c : X → ℕ} {D L : Set ℕ},
+  Std.Cod X c D L →
+    Function.Injective c →
+      ∀ {n y : ℕ} {x : Fin n → LogicUnity.CrossRepo.MainMeasOt.Nor X},
+        Std.Tp c y x → (Pat D L y ↔ StrictMono x ∧ LogicUnity.CrossRepo.MainMeasStr.ClN (Set.range x))
+Std.cod_nat : Std.Cod ℕ id Set.univ (NLt standard)
+def LogicUnity.CrossRepo.WeakBase.SigmaCA.{u} : Model → Prop :=
+fun (𝔐 : Model) => ∀ (P : 𝔐.N → Prop), (Sig1 𝔐 fun (v : Fin 1 → 𝔐.N) => P (v 0)) → {x : 𝔐.N | P x} ∈ 𝔐.sets
+def LogicUnity.CrossRepo.WeakBase.ClosFun.{u} : (𝔐 : Model) → [RCA0 𝔐] → Prop :=
+fun (𝔐 : Model) [RCA0 𝔐] =>
+  ∀ (D L : Set 𝔐.N),
+    WO D L →
+      ∃ (F : Set 𝔐.N) (f : IsFun F),
+        ∀ (y : 𝔐.N), Pat Set.univ (NLt 𝔐) y → (∃ (c : 𝔐.N), Cop (NLt 𝔐) D L y c) → LeastCop (NLt 𝔐) D L y (f.val y)
+def LogicUnity.CrossRepo.WeakBase.LeastCop.{u} : {𝔐 : Model} →
+  [RCA0 𝔐] → Set 𝔐.N → Set 𝔐.N → Set 𝔐.N → 𝔐.N → 𝔐.N → Prop :=
+fun {𝔐 : Model} [RCA0 𝔐] (L₀ D L : Set 𝔐.N) (y c : 𝔐.N) =>
+  Cop L₀ D L y c ∧ ∀ (c' : 𝔐.N), Cop L₀ D L y c' → ∀ p < len y, ¬Less (NmL L) (ent c' p) (ent c p)
+def LogicUnity.CrossRepo.WeakBase.Cop.{u} : {𝔐 : Model} → [RCA0 𝔐] → Set 𝔐.N → Set 𝔐.N → Set 𝔐.N → 𝔐.N → 𝔐.N → Prop :=
+fun {𝔐 : Model} [RCA0 𝔐] (L₀ D L : Set 𝔐.N) (y c : 𝔐.N) => Tup (NmD D L) (NmL L) (len y) c ∧ Same L₀ L (len y) y c
+structure LogicUnity.CrossRepo.WeakBase.Same.{u} {𝔐 : Model} [RCA0 𝔐] (L L' : Set 𝔐.N) (n c c' : 𝔐.N) : Prop
+number of parameters: 7
+fields:
+  LogicUnity.CrossRepo.WeakBase.Same.sum : ∀ a < n,
+      ∀ b < n, ∀ d < n, AddR (TL L) (ent c a) (ent c b) (ent c d) ↔ AddR (TL L') (ent c' a) (ent c' b) (ent c' d)
+  LogicUnity.CrossRepo.WeakBase.Same.closed : ∀ a < n, ClP (ent c a) ↔ ClP (ent c' a)
+  LogicUnity.CrossRepo.WeakBase.Same.one : ∀ a < n,
+      LogicUnity.CrossRepo.WeakBase.One (ent c a) ↔ LogicUnity.CrossRepo.WeakBase.One (ent c' a)
+  LogicUnity.CrossRepo.WeakBase.Same.ind : ∀ a < n, len (ent c a) = 1 ↔ len (ent c' a) = 1
+  LogicUnity.CrossRepo.WeakBase.Same.times : ∀ a < n,
+      ∀ b < n, ∀ d < n, TimesR (ent c a) (ent c b) (ent c d) ↔ TimesR (ent c' a) (ent c' b) (ent c' d)
+  LogicUnity.CrossRepo.WeakBase.Same.mark : ∀ a < n, IsM (ent c a) ↔ IsM (ent c' a)
+  LogicUnity.CrossRepo.WeakBase.Same.next : ∀ a < n, ∀ b < n, Nxt (ent c a) (ent c b) ↔ Nxt (ent c' a) (ent c' b)
+constructor:
+  LogicUnity.CrossRepo.WeakBase.Same.mk.{u} {𝔐 : Model} [RCA0 𝔐] {L L' : Set 𝔐.N} {n c c' : 𝔐.N}
+    (sum :
+      ∀ a < n,
+        ∀ b < n, ∀ d < n, AddR (TL L) (ent c a) (ent c b) (ent c d) ↔ AddR (TL L') (ent c' a) (ent c' b) (ent c' d))
+    (closed : ∀ a < n, ClP (ent c a) ↔ ClP (ent c' a))
+    (one : ∀ a < n, LogicUnity.CrossRepo.WeakBase.One (ent c a) ↔ LogicUnity.CrossRepo.WeakBase.One (ent c' a))
+    (ind : ∀ a < n, len (ent c a) = 1 ↔ len (ent c' a) = 1)
+    (times : ∀ a < n, ∀ b < n, ∀ d < n, TimesR (ent c a) (ent c b) (ent c d) ↔ TimesR (ent c' a) (ent c' b) (ent c' d))
+    (mark : ∀ a < n, IsM (ent c a) ↔ IsM (ent c' a))
+    (next : ∀ a < n, ∀ b < n, Nxt (ent c a) (ent c b) ↔ Nxt (ent c' a) (ent c' b)) : Same L L' n c c'
+def LogicUnity.CrossRepo.WeakBase.Pat.{u} : {𝔐 : Model} → [RCA0 𝔐] → Set 𝔐.N → Set 𝔐.N → 𝔐.N → Prop :=
+fun {𝔐 : Model} [RCA0 𝔐] (D L : Set 𝔐.N) (y : 𝔐.N) => Tup (NmD D L) (NmL L) (len y) y ∧ Closed (len y) y
+structure LogicUnity.CrossRepo.WeakBase.Closed.{u} {𝔐 : Model} [RCA0 𝔐] (n c : 𝔐.N) : Prop
+number of parameters: 4
+fields:
+  LogicUnity.CrossRepo.WeakBase.Closed.zero : ∃ p < n, len (ent c p) = 0
+  LogicUnity.CrossRepo.WeakBase.Closed.one : ∃ p < n, LogicUnity.CrossRepo.WeakBase.One (ent c p)
+  LogicUnity.CrossRepo.WeakBase.Closed.sum : ∀ p < n,
+      ∀ k < len (ent c p),
+        len (ent c p) = k + 1 →
+          (∃ a < n, len (ent c a) = k ∧ ∀ i < k, ent (ent c a) i = ent (ent c p) i) ∧
+            ∃ b < n, len (ent c b) = 1 ∧ ent (ent c b) 0 = ent (ent c p) k
+  LogicUnity.CrossRepo.WeakBase.Closed.mul : ∀ p < n,
+      len (ent c p) = 1 →
+        ∀ k < len (snd (ent (ent c p) 0)),
+          len (snd (ent (ent c p) 0)) = k + 1 →
+            (∃ a < n,
+                len (ent c a) = 1 ∧
+                  fst (ent (ent c a) 0) = fst (ent (ent c p) 0) ∧
+                    len (snd (ent (ent c a) 0)) = k ∧
+                      ∀ i < k, ent (snd (ent (ent c a) 0)) i = ent (snd (ent (ent c p) 0)) i) ∧
+              ∃ m < n, Mrk (ent (snd (ent (ent c p) 0)) k) (ent c m)
+constructor:
+  LogicUnity.CrossRepo.WeakBase.Closed.mk.{u} {𝔐 : Model} [RCA0 𝔐] {n c : 𝔐.N} (zero : ∃ p < n, len (ent c p) = 0)
+    (one : ∃ p < n, LogicUnity.CrossRepo.WeakBase.One (ent c p))
+    (sum :
+      ∀ p < n,
+        ∀ k < len (ent c p),
+          len (ent c p) = k + 1 →
+            (∃ a < n, len (ent c a) = k ∧ ∀ i < k, ent (ent c a) i = ent (ent c p) i) ∧
+              ∃ b < n, len (ent c b) = 1 ∧ ent (ent c b) 0 = ent (ent c p) k)
+    (mul :
+      ∀ p < n,
+        len (ent c p) = 1 →
+          ∀ k < len (snd (ent (ent c p) 0)),
+            len (snd (ent (ent c p) 0)) = k + 1 →
+              (∃ a < n,
+                  len (ent c a) = 1 ∧
+                    fst (ent (ent c a) 0) = fst (ent (ent c p) 0) ∧
+                      len (snd (ent (ent c a) 0)) = k ∧
+                        ∀ i < k, ent (snd (ent (ent c a) 0)) i = ent (snd (ent (ent c p) 0)) i) ∧
+                ∃ m < n, Mrk (ent (snd (ent (ent c p) 0)) k) (ent c m)) :
+    Closed n c
+structure LogicUnity.CrossRepo.WeakBase.Lin.{u} {𝔐 : Model} (D L : Set 𝔐.N) : Prop
+number of parameters: 3
+fields:
+  LogicUnity.CrossRepo.WeakBase.Lin.dom : D ∈ 𝔐.sets
+  LogicUnity.CrossRepo.WeakBase.Lin.graph : L ∈ 𝔐.sets
+  LogicUnity.CrossRepo.WeakBase.Lin.irr : ∀ x ∈ D, ¬Less L x x
+  LogicUnity.CrossRepo.WeakBase.Lin.tr : ∀ (x y z : 𝔐.N), x ∈ D → y ∈ D → z ∈ D → Less L x y → Less L y z → Less L x z
+  LogicUnity.CrossRepo.WeakBase.Lin.tot : ∀ (x y : 𝔐.N), x ∈ D → y ∈ D → Less L x y ∨ x = y ∨ Less L y x
+constructor:
+  LogicUnity.CrossRepo.WeakBase.Lin.mk.{u} {𝔐 : Model} {D L : Set 𝔐.N} (dom : D ∈ 𝔐.sets) (graph : L ∈ 𝔐.sets)
+    (irr : ∀ x ∈ D, ¬Less L x x) (tr : ∀ (x y z : 𝔐.N), x ∈ D → y ∈ D → z ∈ D → Less L x y → Less L y z → Less L x z)
+    (tot : ∀ (x y : 𝔐.N), x ∈ D → y ∈ D → Less L x y ∨ x = y ∨ Less L y x) : Lin D L
+structure LogicUnity.CrossRepo.WeakBase.WO.{u} {𝔐 : Model} (D L : Set 𝔐.N) : Prop
+number of parameters: 3
+parents:
+  LogicUnity.CrossRepo.WeakBase.WO.toLin : Lin D L
+fields:
+  LogicUnity.CrossRepo.WeakBase.Lin.dom : D ∈ 𝔐.sets
+  LogicUnity.CrossRepo.WeakBase.Lin.graph : L ∈ 𝔐.sets
+  LogicUnity.CrossRepo.WeakBase.Lin.irr : ∀ x ∈ D, ¬Less L x x
+  LogicUnity.CrossRepo.WeakBase.Lin.tr : ∀ (x y z : 𝔐.N), x ∈ D → y ∈ D → z ∈ D → Less L x y → Less L y z → Less L x z
+  LogicUnity.CrossRepo.WeakBase.Lin.tot : ∀ (x y : 𝔐.N), x ∈ D → y ∈ D → Less L x y ∨ x = y ∨ Less L y x
+  LogicUnity.CrossRepo.WeakBase.WO.nd : NoDescent D L
+constructor:
+  LogicUnity.CrossRepo.WeakBase.WO.mk.{u} {𝔐 : Model} {D L : Set 𝔐.N} (toLin : Lin D L) (nd : NoDescent D L) : WO D L
+field notation resolution order:
+  LogicUnity.CrossRepo.WeakBase.WO, LogicUnity.CrossRepo.WeakBase.Lin
+structure LogicUnity.CrossRepo.WeakBase.Std.Cod (X : Type) [LinearOrder X] (c : X → ℕ) (D L : Set ℕ) : Prop
+number of parameters: 5
+fields:
+  LogicUnity.CrossRepo.WeakBase.Std.Cod.dom : ∀ (n : ℕ), n ∈ D ↔ ∃ (x : X), c x = n
+  LogicUnity.CrossRepo.WeakBase.Std.Cod.lt : ∀ (x y : X), Std.Lt L (c x) (c y) ↔ x < y
+constructor:
+  LogicUnity.CrossRepo.WeakBase.Std.Cod.mk {X : Type} [LinearOrder X] {c : X → ℕ} {D L : Set ℕ}
+    (dom : ∀ (n : ℕ), n ∈ D ↔ ∃ (x : X), c x = n) (lt : ∀ (x y : X), Std.Lt L (c x) (c y) ↔ x < y) : Std.Cod X c D L
+def LogicUnity.CrossRepo.WeakBase.Std.Tp : {X : Type} →
+  [inst : LinearOrder X] → (X → ℕ) → {n : ℕ} → ℕ → (Fin n → LogicUnity.CrossRepo.MainMeasOt.Nor X) → Prop :=
+fun {X : Type} [LinearOrder X] (c : X → ℕ) {n : ℕ} (s : ℕ) (x : Fin n → LogicUnity.CrossRepo.MainMeasOt.Nor X) =>
+  IsSeq s ∧ Std.ln s = n ∧ ∀ (i : Fin n), Std.Nc c (Std.en s ↑i) (x i)
+def LogicUnity.CrossRepo.WeakBase.Std.Nc : {X : Type} →
+  [inst : LinearOrder X] → (X → ℕ) → ℕ → LogicUnity.CrossRepo.MainMeasOt.Nor X → Prop :=
+fun {X : Type} [LinearOrder X] (c : X → ℕ) (s : ℕ) (M : LogicUnity.CrossRepo.MainMeasOt.Nor X) =>
+  Std.Dc (Std.Tc c) s (List.map LogicUnity.CrossRepo.MainMeasOt.brk ↑M)
+Ax EXIT 0

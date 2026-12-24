@@ -1,0 +1,3 @@
+'LogicUnity.CrossRepo.WeakBase.Std.copN_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Std.pat_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+RoadWeakBaseClosTrue EXIT 0

@@ -1,0 +1,11 @@
+RoadWeakBaseClosSeq: exit 0, peak 2852 MB, 6 s, 00:47
+RoadWeakBaseClosRec: exit 0, peak 2854 MB, 6 s, 00:47
+RoadWeakBaseClosFirst: exit 0, peak 2854 MB, 6 s, 00:47
+RoadWeakBaseClosName: exit 0, peak 2848 MB, 6 s, 00:47
+RoadWeakBaseClosCopy: exit 0, peak 2849 MB, 6 s, 00:47
+RoadWeakBaseClosRen: exit 0, peak 2812 MB, 6 s, 00:48
+RoadWeakBaseClosLeast: exit 0, peak 2857 MB, 6 s, 00:48
+RoadWeakBaseClosMain: exit 0, peak 2857 MB, 6 s, 00:48
+RoadWeakBaseClosStd: exit 0, peak 3325 MB, 6 s, 00:48
+RoadWeakBaseClosTrue: exit 0, peak 3327 MB, 6 s, 00:48
+END 00:48: 10 modules exit 0, 0 other
