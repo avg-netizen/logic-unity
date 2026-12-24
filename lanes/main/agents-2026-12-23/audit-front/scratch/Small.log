@@ -1,0 +1,6 @@
+'AuditFront.exD_omega' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AuditFront.E_omega' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AuditFront.E_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AuditFront.E_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AuditFront.not_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+Small EXIT 0

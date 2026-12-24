@@ -1,0 +1,73 @@
+'LogicUnity.CrossRepo.MainMfr.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainMfr.cop_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainMfr.movers_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainMfr.movers_front_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainMfr.front_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainMfr.front_primrec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainMfr.jumps_primrec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainMfr.same_front' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainMfr.high_front' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainMfr.closed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainMfr.exD_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainTrack.Twr.low_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainTrack.Twr.tower_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainTrack.Twr.Plan.program' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainTrack.Twr.shove_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainTrack.Twr.tower_laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainTrack.Twr.locate_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainTrack.Twr.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainTrack.Twr.towerOrd_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainTrack.Twr.towerOrd_whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainTrack.Twr.towerOrd_reached' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainTrack.Twr.towerOrd_wf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainTrack.Twr.towerOrd_least_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainTrack.Twr.towered_into' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.next_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.aleph_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.inner_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.reg_los' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.sing_los' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.one_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.measure_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MainCoitPart.next_iff : ∀ {A : Type u_1} [inst : LinearOrder A] [inst_1 : WellFoundedLT A] {c : A}
+  {V : Set ZFSet.{u_1}} (hE : MainCoitPart.Ample (Ordinal.type fun x1 x2 => x1 < x2))
+  (H : MainCoitPart.NormalAt V (MainCoitPart.place c) (Ordinal.type fun x1 x2 => x1 < x2)) {μ : Cardinal.{u_1}},
+  Cardinal.aleph0 < μ →
+    (Ordinal.type fun x1 x2 => x1 < x2) = μ.ord →
+      ∀ (I : Type u_1) [inst_2 : LinearOrder I] [Nonempty I],
+        (MainCoitPart.LosAll hE H I ↔
+            ¬∃ G ∈ MainCoitPart.Rel.Lev V (Order.succ (Ordinal.type fun x1 x2 => x1 < x2)), MainCoitPart.Cof A c G) ∧
+          (MainCoitPart.CstElem hE H I ↔
+            ¬∃ G ∈ MainCoitPart.Rel.Lev V (Order.succ (Ordinal.type fun x1 x2 => x1 < x2)), MainCoitPart.Cof A c G)
+@MainCoitPart.sing_los : ∀ {θ : Cardinal.{u_1}},
+  θ.IsRegular →
+    Cardinal.aleph0 < θ →
+      (∀ ν < θ, Order.succ ν < θ) →
+        ∀ {V : Set ZFSet.{u_1}} {κ : Ordinal.{u_1}},
+          (∀ (δ : Ordinal.{u_1}), MainCoitPart.NormalAt V κ δ) →
+            κ < θ.ord →
+              ∃ A x,
+                ∃ (x_1 : WellFoundedLT A),
+                  ∃ c,
+                    ∃ (hE : MainCoitPart.Ample (Ordinal.type fun x1 x2 => x1 < x2)) (H :
+                      MainCoitPart.NormalAt V (MainCoitPart.place c) (Ordinal.type fun x1 x2 => x1 < x2)),
+                      ∃ μ,
+                        MainCoitPart.place c = κ ∧
+                          (Ordinal.type fun x1 x2 => x1 < x2) = μ.ord ∧
+                            μ < θ ∧
+                              (∃ s, StrictMono s ∧ (∀ (b : ↑(Set.Iio κ)), s b < μ.ord) ∧ ∀ x < μ.ord, ∃ b, x < s b) ∧
+                                ∀ (I : Type u_1) [inst : LinearOrder I],
+                                  MainCoitPart.LosAll hE H I ∧ MainCoitPart.CstElem hE H I
+@MainCoitPart.one_step : ∀ {A : Type u_1} [inst : LinearOrder A] [inst_1 : WellFoundedLT A] {c : A}
+  {V : Set ZFSet.{u_1}} (hE : MainCoitPart.Ample (Ordinal.type fun x1 x2 => x1 < x2))
+  (H : MainCoitPart.NormalAt V (MainCoitPart.place c) (Ordinal.type fun x1 x2 => x1 < x2)) {μ : Cardinal.{u_1}},
+  Cardinal.aleph0 < μ →
+    (Ordinal.type fun x1 x2 => x1 < x2) = μ.ord →
+      ∀ (I : Type u_1) [inst_2 : LinearOrder I] [Unique I] [WellFoundedLT (MainCoitPart.Stg.OI hE H I)],
+        MainCoitPart.CofK c V →
+          (∀ (J : Type u_1) [inst_5 : LinearOrder J] [Nonempty J], ¬MainCoitPart.CstElem hE H J) ∧
+            ∀ (W : Type u_1) [inst_5 : LinearOrder W] [WellFoundedLT W] (a b : W) (l : a ≤ b) (n : ℕ)
+              (φ : MainCoitPart.Rel.F n) (x : Fin n → MainCoitPart.SIter hE H (I ⊕ₗ ↑(Set.Iio a))),
+              (MainCoitPart.TrI hE H (I ⊕ₗ ↑(Set.Iio b)) φ fun i => MainCoitPart.SIter.map hE H ⋯ (x i)) ↔
+                MainCoitPart.TrI hE H (I ⊕ₗ ↑(Set.Iio a)) φ x
+Axioms EXIT 0
