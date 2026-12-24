@@ -16,7 +16,7 @@ Order: by what an answer would bring to the programme, as we see it.
 
 **Statement, for `NamesC`.** `∃ B : ℕ → Pat, Computable B ∧ AtomsOk epsStep B ∧ ∀ a, phiOmTop ≤ ε_ a → ε_ a < coreBound → ∃ n, Block (B n) (ε_ a)`, where `phiOmTop` = φ(ω,φ(ω,0)). `AtomsOk`: for every k there are e, n with `Block (B k) (ε_ e)` and `Reaches (family epsStep n) (stem ++ Product.advance (B k))`.
 
-**Better, for `OrdE` as well** (`jump-on-names/TABLE-CONDITION.md`, [hand], no Lean proof yet; our agent D works on the proof). A computable B such that for every k there are e, n with
+**Better, for `OrdE` as well** (`jump-on-names/TABLE-CONDITION.md`; that it is enough is proved [Lean, `RoadCrossRootJump.ordE_of_startTab`, `start_of_feed`]; once `NamesC` is known by any route, it is enough that such blocks exist in the gap, without a table: `ordE_of_gap`). A computable B such that for every k there are e, n with
 1. `Block (B k) (ε_ e)`, and
 2. `Reaches (family epsStep n) (stem ++ (B k ++ feed2 (slot (B k))))`, where `feed2 p = [stub p, back p (p+1)]`; only the last row differs from `AtomsOk`;
 
@@ -26,7 +26,7 @@ and for every ε_c in the gap some B k has a rank ε_e with e ≤ c < e + ε_e. 
 
 **Start.** The index rules `emitOm_spec` and `emitK_spec` there. Blocks with condition 2 occur, by D's note, in `seq_atom_seg_place` and `seq_feed_seg_place` at k = 0 (step `hW1`). Next goals named in Gemini's memo: φ(ω+1,0) and Γ₀.
 
-**Yes.** `NamesC` (`namesC_of_phiOmTop_gap`), so names for A, B and C (`namesA_iff_namesC`, `namesB_iff_namesC`); also `NextP` and names for `OrdJ` (`next_of_table`, `ordJ_of_table`; written with the bound φ(ω,0), so join `phiOmTopTab` first). With the better table also `JumpP` [hand], so names for `OrdE` (`ordE_iff : Names OrdE ↔ NamesC ∧ JumpP`). Not the main question. **No.** Only this way is closed; that `NamesC` gives the table is not proved.
+**Yes.** `NamesC` (`namesC_of_phiOmTop_gap`), so names for A, B and C (`namesA_iff_namesC`, `namesB_iff_namesC`); also `NextP` and names for `OrdJ` (`ordJ_of_table_top`). With the better table also `JumpP`, so names for `OrdE` [Lean] (`ordE_iff : Names OrdE ↔ NamesC ∧ JumpP`). Not the main question. **No.** Only this way is closed; that `NamesC` gives the table is not proved.
 
 ## 2. The step at limit tapes (CROSS-ROOT, row 32; copied)
 
@@ -102,7 +102,7 @@ and for every ε_c in the gap some B k has a rank ε_e with e ≤ c < e + ε_e. 
 
 ## 8. Two smaller questions around `OrdE` (CROSS-ROOT, row 1)
 
-**(a) `NamesC → NextP`? Taken, not offered** (our agent D, claim `2026-12-24-1622-claude-opus56-jump-on-names-2.md`). `NextP`: a computable g that turns a name of x ≥ ω into a name of the next epsilon number above x. Proved: `ordJ_iff : Names OrdJ ↔ NamesC ∧ NextP`; `next_known`, a program that is never wrong and answers if the last epsilon number up to x is below φ(ω,0) or at least C. A wrong candidate can be found by search; for a right one no search is known [hand]. Yes: `OrdJ` has names exactly if C has. No: C has names and `OrdJ` has none. Start: `RoadCrossRootNamesOrdEJump`, N:jump-on-names.
+**(a) `NamesC → NextP`?** Our agent D is done with it: yes, if each epsilon number in the gap has some block with its ε-jump in the cone (`next_of_exists` [Lean]); whether they have is open. Free to take. `NextP`: a computable g that turns a name of x ≥ ω into a name of the next epsilon number above x. Proved: `ordJ_iff : Names OrdJ ↔ NamesC ∧ NextP`; `next_known`, a program that is never wrong and answers if the last epsilon number up to x is below φ(ω,φ(ω,0)) or at least C (`next_known_top`). A wrong candidate can be found by search; for a right one no search is known [hand]. Yes: `OrdJ` has names exactly if C has. No: C has names and `OrdJ` has none. Start: `RoadCrossRootNamesOrdEJump`, N:jump-on-names.
 
 **(b) `¬ OrdE (stem ++ insV)`?** Proved (`insT_spec`): the tape `stem ++ insU`, 24 rows, is in `Wide.OrdW`, is a limit tape, and its entry number 0 is `stem ++ insV`, valid and of rank below H. Computation only: a search with the steps of the test for `OrdE` ends with no (8 blocks, 489 words, `limit-entries/scratch/Cert.lean`). The draft `limit-entries/scratch/DraftOut.lean` is meant to prove it; four builds were stopped at our limit of 6 GB. **One build with more memory could decide it, or `one_step` split by blocks** (one block alone: about 6 s, 0.5 GB). This is left to others now. Yes: a call can lead out of `OrdE`, so induction along calls does not stay in the class. No: this example is none; nothing more.
 
