@@ -1,0 +1,6 @@
+bigrun: exit 0, peak 2837 MB
+leanchecker RoadMixedFastRows RoadMixedFastWord: exit 0
+bigrun: exit 0, peak 1620 MB
+leanchecker RoadMixedFastParse RoadMixedFastEval: exit 0
+bigrun: exit 0, peak 5165 MB
+leanchecker RoadMixedFastExpr RoadMixedFastTape: exit 0

@@ -1,0 +1,6 @@
+✔ [5853/5856] Built LogicUnity.CrossRepo.RoadMixedFastEval (4.5s)
+✔ [5854/5856] Built LogicUnity.CrossRepo.RoadMixedFastParse (5.1s)
+✔ [5855/5856] Built LogicUnity.CrossRepo.RoadMixedFastExpr (4.8s)
+✔ [5856/5856] Built LogicUnity.CrossRepo.RoadMixedFastTape (9.4s)
+Build completed successfully (5856 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 553188 kB

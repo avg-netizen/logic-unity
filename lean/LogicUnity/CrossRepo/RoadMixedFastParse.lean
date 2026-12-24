@@ -154,9 +154,9 @@ def Run {α : Type} (x : M α) (a : α) (m c : ℕ) : Prop := ∀ s, Good val do
 
 variable {val dom μ C} {α β : Type} {x : M α} {a : α} {b : β} {m c c' : ℕ} {k : α → M β}
 
-theorem Run.pure (a : α) : Run val dom μ C (M.pure a) a 0 0 := fun s h => ⟨rfl, h, le_rfl, le_rfl, fun _ h => .inl h⟩
+theorem Run.pure (a : α) : Run val dom μ C (M.pure a) a 0 0 := fun _ h => ⟨rfl, h, le_rfl, le_rfl, fun _ h => .inl h⟩
 
-theorem Run.tick (n : ℕ) : Run val dom μ C (M.tick n) () 0 n := fun s h => ⟨rfl, h, le_rfl, le_rfl, fun _ h => .inl h⟩
+theorem Run.tick (n : ℕ) : Run val dom μ C (M.tick n) () 0 n := fun _ h => ⟨rfl, h, le_rfl, le_rfl, fun _ h => .inl h⟩
 
 theorem Run.mono {m' : ℕ} (h : Run val dom μ C x a m c) (hm : m ≤ m') (hc : c ≤ c') : Run val dom μ C x a m' c' := by
   intro s g

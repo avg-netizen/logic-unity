@@ -1,0 +1,57 @@
+454 declarations, other axioms: []
+'LogicUnity.CrossRepo.RoadMixedFast.eps_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadMixedFast.decodeFast_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadMixedFast.decodeFast_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadMixedFast.readF_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadMixedFast.readF_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadMixedFast.exprF_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadMixedFast.exprF_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadMixedFast.tidyF_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadMixedFast.printF_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadMixedFast.rewriteFast_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadMixedFast.rewriteFast_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadMixedFast.compareFast_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadMixedFast.compareFast_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadMixedFast.canonQi_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadMixedFast.canonQi_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadMixedFast.cmpQi_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadMixedFast.cmpQi_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+@decodeFast_eq : ∀ {B : LogicUnity.TrackA.Raw.Pat},
+  Base (LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Parse.extendBase B) →
+    ∀ (U : LogicUnity.TrackA.Raw.Pat),
+      (decodeFast B U).1 = LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Parse.decode B U
+@decodeFast_cost : ∀ {B : LogicUnity.TrackA.Raw.Pat},
+  Base (LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Parse.extendBase B) →
+    ∀ (U : LogicUnity.TrackA.Raw.Pat), (decodeFast B U).2 ≤ 20 * (2 * List.length U + List.length B + 20) ^ 6
+@exprF_cost : ∀ {B U : LogicUnity.TrackA.Raw.Pat} {p : LogicUnity.CrossRepo.PointerCover.Stack.Mixed},
+  Base (LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Parse.extendBase B) →
+    LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Parse.decode B U = some p → (exprF p 0).2 ≤ 1400 * List.length U ^ 6
+@rewriteFast_eq : ∀ {B D : LogicUnity.TrackA.Raw.Pat},
+  Base (LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Parse.extendBase B) →
+    Seg D →
+      ∀ (U : LogicUnity.TrackA.Raw.Pat),
+        (rewriteFast B D U).1 = LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.rewriteTape B D U
+@rewriteFast_cost : ∀ {B D : LogicUnity.TrackA.Raw.Pat},
+  Base (LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Parse.extendBase B) →
+    Seg D →
+      ∀ (U : LogicUnity.TrackA.Raw.Pat),
+        (rewriteFast B D U).2 ≤
+          43 * (2 * List.length U + List.length B + 20) ^ 6 + 30 * ((List.length D + 1) * List.length U) ^ 5
+@compareFast_eq : ∀ {B D : LogicUnity.TrackA.Raw.Pat},
+  Base (LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Parse.extendBase B) →
+    Base (LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Parse.extendBase D) →
+      ∀ (U V : LogicUnity.TrackA.Raw.Pat),
+        (compareFast B D U V).1 = LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Parse.compareTapes B D U V
+@compareFast_cost : ∀ {B D : LogicUnity.TrackA.Raw.Pat},
+  Base (LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Parse.extendBase B) →
+    Base (LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Parse.extendBase D) →
+      ∀ (U V : LogicUnity.TrackA.Raw.Pat),
+        (compareFast B D U V).2 ≤ 85 * (2 * (List.length U + List.length V) + List.length B + List.length D + 20) ^ 6
+canonQi_cost : ∀ (U : LogicUnity.TrackA.Raw.Pat),
+  (rewriteFast (LogicUnity.CrossRepo.BOPath.Above.Product.epsStep 5)
+        (LogicUnity.CrossRepo.BOPath.Above.Product.epsStep 5) U).2 ≤
+    54 * (2 * List.length U + 22) ^ 6
+cmpQi_cost : ∀ (U V : LogicUnity.TrackA.Raw.Pat),
+  (compareFast (LogicUnity.CrossRepo.BOPath.Above.Product.epsStep 5)
+        (LogicUnity.CrossRepo.BOPath.Above.Product.epsStep 5) U V).2 ≤
+    85 * (2 * (List.length U + List.length V) + 24) ^ 6
