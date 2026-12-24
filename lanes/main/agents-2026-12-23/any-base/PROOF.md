@@ -74,6 +74,8 @@ With B.3 in place of U.2 and U.5 the proofs of U.6, U.7, Theorem U, A.1, A.2 and
 
 ## 6. What is in Lean
 
+*Added later on 24 December:* section 4 and the link to `Segment` are now in Lean as well, and the canonical tapes over T are a set of the model there; `../any-base-2/NOTE.md`. What follows describes the modules `RoadWeakBaseBas*`.
+
 Modules `LogicUnity/CrossRepo/RoadWeakBaseBas{Row,Read,Ord}`, namespace `WeakBase.Bas`, for every model of RCA₀. A step is a structure `Stp`: a function T of the model with (S1) and (S2) for all j, and (S3) for j ≥ 4.
 
 | here | Lean |
