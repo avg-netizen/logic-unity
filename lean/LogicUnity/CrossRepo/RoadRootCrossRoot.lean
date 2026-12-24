@@ -1,4 +1,3 @@
-import LogicUnity.CrossRepo.RoadCrossRootJump
 import LogicUnity.CrossRepo.RoadCrossRootBasesCopyList
 import LogicUnity.CrossRepo.RoadCrossRootBasesCutB
 import LogicUnity.CrossRepo.RoadCrossRootBasesTameCount
@@ -10,6 +9,7 @@ import LogicUnity.CrossRepo.RoadCrossRootDigitsRun
 import LogicUnity.CrossRepo.RoadCrossRootEpsNext
 import LogicUnity.CrossRepo.RoadCrossRootFastWalk
 import LogicUnity.CrossRepo.RoadCrossRootGenIff
+import LogicUnity.CrossRepo.RoadCrossRootJump
 import LogicUnity.CrossRepo.RoadCrossRootLeafEx
 import LogicUnity.CrossRepo.RoadCrossRootLeastFour
 import LogicUnity.CrossRepo.RoadCrossRootLimitEntriesCalls
@@ -24,14 +24,12 @@ import LogicUnity.CrossRepo.RoadCrossRootMainStageThreeIter
 import LogicUnity.CrossRepo.RoadCrossRootMainStageThreeLev
 import LogicUnity.CrossRepo.RoadCrossRootMainStageThreePat
 import LogicUnity.CrossRepo.RoadCrossRootMixEx
-import LogicUnity.CrossRepo.RoadCrossRootNamesOrdEJump
 import LogicUnity.CrossRepo.RoadCrossRootNamesPhiOm
 import LogicUnity.CrossRepo.RoadCrossRootOpsCountNf
 import LogicUnity.CrossRepo.RoadCrossRootOpsCountNine
 import LogicUnity.CrossRepo.RoadCrossRootOpsHighOrd
 import LogicUnity.CrossRepo.RoadCrossRootOpsInv
 import LogicUnity.CrossRepo.RoadCrossRootOpsTab
-import LogicUnity.CrossRepo.RoadCrossRootOrdETestComp
 import LogicUnity.CrossRepo.RoadCrossRootOrdETestOut
 import LogicUnity.CrossRepo.RoadCrossRootPlainBaseProof
 import LogicUnity.CrossRepo.RoadCrossRootPlainRootProof
@@ -42,12 +40,13 @@ import LogicUnity.CrossRepo.RoadCrossRootPlainWitOld
 import LogicUnity.CrossRepo.RoadCrossRootPlainWitRun
 import LogicUnity.CrossRepo.RoadCrossRootPlainWitSlow
 import LogicUnity.CrossRepo.RoadCrossRootSameShort
-import LogicUnity.CrossRepo.RoadCrossRootStandInsSquare
+import LogicUnity.CrossRepo.RoadCrossRootTailOrder
+import LogicUnity.CrossRepo.RoadCrossRootTailSeven
 import LogicUnity.CrossRepo.RoadCrossRootThirdCallRows
 import LogicUnity.CrossRepo.RoadCrossRootToolMain
 import LogicUnity.CrossRepo.RoadCrossRootTreeGapRows
 import LogicUnity.CrossRepo.RoadCrossRootWalkNameQRun
-import LogicUnity.CrossRepo.RoadCrossRootWqoEOrd
+import LogicUnity.CrossRepo.RoadCrossRootWqoECompAgree
 import LogicUnity.CrossRepo.RoadCrossRootWqoEgap
 import LogicUnity.CrossRepo.RoadCrossRootWqoOpen
 import LogicUnity.CrossRepo.RoadCrossRootWqoPlay
@@ -55,15 +54,14 @@ import LogicUnity.CrossRepo.RoadCrossRootWqoVrow
 import LogicUnity.CrossRepo.GeminiCrossRootOmegaNonIsolated
 import LogicUnity.CrossRepo.GeminiCrossRootRestDecided
 import LogicUnity.CrossRepo.GeminiCrossRootThirdCallSevenLean
-import LogicUnity.CrossRepo.GeminiCrossRootEpsTransfinite
 /-!
 # Root file: CROSS-ROOT (`lanes/main/cross-root/EXPOSITION.md`), without the modules of Track A and of one measure
 
-Imports the 53 end modules of the track and proves nothing: whoever builds this file builds all 738 modules of the track, 5098 modules of the project in all (4 of Mixed, 98 of OneMeasure among them).
+Imports the 53 end modules of the track and proves nothing: whoever builds this file builds all 752 modules of the track, 5200 modules of the project in all (81 of WeakBase, 4 of Mixed, 98 of OneMeasure among them).
 Written by `lanes/main/agents-2026-12-23/check-gemini-3/scratch/roots.py`; run it again when a module is added. An end module is one that no other module of the track imports.
 
-**By other agents.** Imported by name, as results of their own: `GeminiCrossRootOmegaNonIsolated`, `GeminiCrossRootRestDecided`, `GeminiCrossRootThirdCallSevenLean`, `GeminiCrossRootEpsTransfinite` (by Gemini, statements checked by us; no module of ours uses them). All others by Gemini or Dot come in through modules of ours. To come in means that a module is imported, not that a result of the track rests on it, and building it is no reading of its statements.
-* Gemini, by the name of the module: `GeminiCrossRootEpsBlocks`, `GeminiCrossRootEpsLevel`, `GeminiCrossRootEpsTransfinite`, `GeminiCrossRootFreeBaseVeblen`, `GeminiCrossRootNamesBridge`, `GeminiCrossRootOmegaNonIsolated`, `GeminiCrossRootRestDecide`, `GeminiCrossRootRestDecide2`, `GeminiCrossRootRestDecided`, `GeminiCrossRootRowOrder`, `GeminiCrossRootRowOrderMonotone`, `GeminiCrossRootThirdCallSevenLean`.
+**By other agents.** Imported by name, as results of their own: `GeminiCrossRootOmegaNonIsolated`, `GeminiCrossRootRestDecided`, `GeminiCrossRootThirdCallSevenLean` (by Gemini, statements checked by us; no module of ours uses them). All others by Gemini or Dot come in through modules of ours. To come in means that a module is imported, not that a result of the track rests on it, and building it is no reading of its statements.
+* Gemini, by the name of the module: `GeminiCrossRootEpsBlocks`, `GeminiCrossRootEpsLevel`, `GeminiCrossRootEpsTransfinite`, `GeminiCrossRootFreeBaseVeblen`, `GeminiCrossRootNamesBridge`, `GeminiCrossRootOmegaNonIsolated`, `GeminiCrossRootRestDecide`, `GeminiCrossRootRestDecide2`, `GeminiCrossRootRestDecided`, `GeminiCrossRootRowOrder`, `GeminiCrossRootRowOrderMonotone`, `GeminiCrossRootThirdCallSevenLean`, `GeminiFiniteProofL1`, `GeminiFiniteProofL2`, `GeminiFiniteProofS2`, `GeminiFiniteProofWired`.
 * Gemini, by the author line of a note (`tracks/A-reflection-algebra/notes`), 116; a lower bound:
 AlgebraGappedShift AnswerCoreFirstChainThreshold AppFiniteCriticalAction AppFiniteLimitTransport AppFiniteMTransport AppFiniteSourceSupply
 AppMovingJumpValuation AppSingleLevelPathBudget AppSingleLevelQiEvaluator CarlsonRankedBetaCalculus CoiterateSmallMeasures CompilerUniformJump

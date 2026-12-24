@@ -1,33 +1,34 @@
-import LogicUnity.CrossRepo.RoadWeakBaseFiniteSets
-import LogicUnity.CrossRepo.RoadWeakBaseWoKruskalSen
 import LogicUnity.CrossRepo.RoadWeakBaseBatStd
 import LogicUnity.CrossRepo.RoadWeakBaseClnNat
 import LogicUnity.CrossRepo.RoadWeakBaseCvbSen
 import LogicUnity.CrossRepo.RoadWeakBaseFinLinStd
+import LogicUnity.CrossRepo.RoadWeakBaseFiniteTerms
 import LogicUnity.CrossRepo.RoadWeakBaseFnlStd
+import LogicUnity.CrossRepo.RoadWeakBaseGfSen
 import LogicUnity.CrossRepo.RoadWeakBaseGtsStd
 import LogicUnity.CrossRepo.RoadWeakBaseGtzCtl
 import LogicUnity.CrossRepo.RoadWeakBaseGtzHilStd
 import LogicUnity.CrossRepo.RoadWeakBaseKrsMain
-import LogicUnity.CrossRepo.RoadWeakBaseKswSen
 import LogicUnity.CrossRepo.RoadWeakBaseLopStd
 import LogicUnity.CrossRepo.RoadWeakBaseMifStd
 import LogicUnity.CrossRepo.RoadWeakBaseNtySen
 import LogicUnity.CrossRepo.RoadWeakBaseOnlSen
 import LogicUnity.CrossRepo.RoadWeakBaseOnlStd
+import LogicUnity.CrossRepo.RoadWeakBaseOrdACov
 import LogicUnity.CrossRepo.RoadWeakBasePitSen
+import LogicUnity.CrossRepo.RoadWeakBaseRamTrm
 import LogicUnity.CrossRepo.RoadWeakBaseRetDep
 import LogicUnity.CrossRepo.RoadWeakBaseSocKrs
 import LogicUnity.CrossRepo.RoadWeakBaseSynPar
-import LogicUnity.CrossRepo.GeminiWeakBaseAnyStepCover
+import LogicUnity.CrossRepo.RoadWeakBaseWoBackIff
 /-!
 # Root file: RCA₀ (`lanes/main/weak-base/EXPOSITION.md`)
 
-Imports the 19 end modules of the track and proves nothing: whoever builds this file builds all 299 modules of the track, 3844 modules of the project in all (6 of Mixed, 101 of OneMeasure, 478 of CrossRoot among them).
+Imports the 23 end modules of the track and proves nothing: whoever builds this file builds all 317 modules of the track, 3997 modules of the project in all (6 of Mixed, 101 of OneMeasure, 608 of CrossRoot among them).
 Written by `lanes/main/agents-2026-12-23/check-gemini-3/scratch/roots.py`; run it again when a module is added. An end module is one that no other module of the track imports.
 
-**By other agents.** Imported by name, as results of their own: `GeminiWeakBaseAnyStepCover` (by Gemini, statements checked by us; no module of ours uses them). All others by Gemini or Dot come in through modules of ours. To come in means that a module is imported, not that a result of the track rests on it, and building it is no reading of its statements.
-* Gemini, by the name of the module: `GeminiFiniteProofL1`, `GeminiFiniteProofL2`, `GeminiFiniteProofS2`, `GeminiFiniteProofWired`, `GeminiWeakBaseAnyStepCover`.
+**By other agents.** No module by Gemini or Dot is named here; these come in through others. To come in means that a module is imported, not that a result of the track rests on it, and building it is no reading of its statements.
+* Gemini, by the name of the module: `GeminiCrossRootEpsBlocks`, `GeminiCrossRootNamesBridge`, `GeminiCrossRootRowOrder`, `GeminiCrossRootRowOrderMonotone`, `GeminiFiniteProofL1`, `GeminiFiniteProofL2`, `GeminiFiniteProofS2`, `GeminiFiniteProofWired`, `GeminiWeakBaseAnyStepCover`.
 * Gemini, by the author line of a note (`tracks/A-reflection-algebra/notes`), 95; a lower bound:
 AlgebraGappedShift AnswerCoreFirstChainThreshold AppFiniteCriticalAction AppFiniteLimitTransport AppFiniteMTransport AppFiniteSourceSupply
 AppSingleLevelPathBudget AppSingleLevelQiEvaluator CarlsonRankedBetaCalculus ConeBuchholzLevels ConeBuchholzLower ConeBuchholzNCardinal
@@ -45,6 +46,6 @@ RnNodeFaithfulBNestWQO RnNodeFaithfulNestBoundary RnNodeFaithfulUnitFree RnPatte
 RnRowKComponents RnSharpGammaZero RnSharpWilkenLandmarks RnSigmaBackAndForth RnSigmaExactUnconditional RnSigmaOmegaBound RnSigmaRefutation
 RnSmallVeblenOrdinal RnWilken2018Independence SubtlePlainGamma0 TriplesMeasureSeeds UnitNotationCompilerPowOmega WilkenBridgeFullBelowBHO
 WilkenBridgeRelativeFirstBand WilkenBridgeRelativeGammaZero WilkenBridgeRelativeSvoAndLvo
-* Dot, 404, by the first word: DotWilken* 246, DotRelative* 35, DotCone* 32, DotLink* 26, DotCross* 21, DotAnswer* 10, DotCompiler* 9, DotSecond* 9, DotBuchholz* 8, DotDouble* 5, DotBetween* 2, DotJoint* 1.
+* Dot, 405, by the first word: DotWilken* 246, DotRelative* 35, DotCone* 32, DotLink* 26, DotCross* 22, DotAnswer* 10, DotCompiler* 9, DotSecond* 9, DotBuchholz* 8, DotDouble* 5, DotBetween* 2, DotJoint* 1.
 Full lists: `through.txt` beside the program.
 -/

@@ -39,7 +39,7 @@ Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. T
 for i,(n,_) in enumerate(SEC):
     if G[i]: o.append(f'### 5.{len([x for x in range(i+1) if G[x]])} {n} ({len(G[i])})\n\n'+'\n'.join(G[i])+'\n')
 
-# Filed results by Gemini, statements checked by one of ours (notes integrate-gemini-1 to -4), filed since clean-up-3; lines by hand.
+# Filed results by Gemini, statements checked by one of ours (notes integrate-gemini-1 to -5), filed since clean-up-3; lines by hand.
 GEM=[('GeminiClosureEFirstLimit','CLOSURE on E: the first limit of walls that the older laws do not pass is no wall; where the next wall is','next_wall_eq_l_add_D','row 26','1'),
 ('GeminiClosureELimitWalls','CLOSURE on E: the same step after every (ε₀·ω²)·n, and that it breaks down at ε₀·ω³','not_wall_lOm_le_add_D','row 5','2'),
 ('GeminiClosureEWallTower','CLOSURE on E: the next wall after every ε₀·ω^(k+2), and that nothing from ε₀·ω^ω to below ε₀·ω^ω+ε₀·ω+ω is guarded','not_wall_LT_lt_WT','row 5','4'),
@@ -52,6 +52,7 @@ GEM=[('GeminiClosureEFirstLimit','CLOSURE on E: the first limit of walls that th
 ('GeminiCrossRootThirdCallSevenLean','No tape of the recursive class has a row of more than 6 entries; the bound L+16 ≤ 3p for one call, from L = 22 on','treeIn_le_six','row 15','4'),
 ('GeminiMeasLongOrders','One measure: one moving map with sums along longer orders','one_mover_long_orders_equiv','row 21','2'),
 ('GeminiMeasSmallClassAudit','One measure: single steps of the program for one moving map; the theorem itself stays by hand',None,'row 29','2'),
+('GeminiMeasSmallClassLean','One measure: copies of a pattern with sums and at most one moving map shrink to bounded seeds; the program itself stays by hand','oneMover_shrink_bounded_seeds','row 29','5'),
 ('GeminiMeasThreeMovers','One measure: three moving maps with sums, the reduction','compile3_iff_nat','row 21','2'),
 ('GeminiRecoverTwoPoints','RECOVER: two points and unrelated movers, equivalent to equal tables for every n','two_recover_iff_from_six','row 24','3'),
 ('GeminiTrackAExactTransfer','Track A: transfer between pairs, more settled pairs','exactAt_root_0_11_iff_0_7','row 28','1'),

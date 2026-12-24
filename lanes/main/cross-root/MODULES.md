@@ -1129,9 +1129,9 @@ Each of the ten was compiled once without the import, without an error. Nothing 
 
 ## 5. The other modules, all tracks
 
-Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. This section lists the 894 other modules `Road*.lean`, one line each: the title in the head of the file and the first theorem or definition named there. It is made by `lanes/main/agents-2026-12-23/clean-up-4/scratch/modules.py`; what rests on these modules is not computed. "+" means: added after 24 December, 11:27. Whose draft or operations a module uses is said for the modules with "+", and for a few others, where the head of the file or a note says it; some modules of the last part, from before 22 December, may be by other agents. For what is by Gemini or Dot among the *imports*, see the heads of the root files `RoadRoot*.lean`; these build whole tracks, `RoadRootRest` the modules outside the five tracks, and are not listed here.
+Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. This section lists the 926 other modules `Road*.lean`, one line each: the title in the head of the file and the first theorem or definition named there. It is made by `lanes/main/agents-2026-12-23/clean-up-4/scratch/modules.py`; what rests on these modules is not computed. "+" means: added after 24 December, 11:27. Whose draft or operations a module uses is said for the modules with "+", and for a few others, where the head of the file or a note says it; some modules of the last part, from before 22 December, may be by other agents. For what is by Gemini or Dot among the *imports*, see the heads of the root files `RoadRoot*.lean`; these build whole tracks, `RoadRootRest` the modules outside the five tracks, and are not listed here.
 
-### 5.1 CROSS-ROOT without one measure and Track A (55)
+### 5.1 CROSS-ROOT without one measure and Track A (69)
 
 - **`BackBlocks`** + Blocks that go back over a call by rule 5. `BlkX.block`
 - **`BackBlocksCls`** + The class `OrdB`, with blocks that go back over rule 5. `inB_halts`
@@ -1147,6 +1147,9 @@ Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. T
 - **`EpsTabNames`** + What the table from C on gives for names. `tabU_spec`
 - **`EpsZeta`** + A table of blocks for the epsilon numbers from ζ₀ up to ζ_ω. `zblk_rank` *(blocks built with operations by Dot)*
 - **`EpsZetaNames`** + The table from ζ₀ up to ζ_ω is computable; the joined table. `zetaOmTab_spec`
+- **`Jump`** + All epsilon steps on names, from starting tapes. `jump_of_starts`
+- **`JumpChain`** + Starting tapes for index runs, from C on. `spine_above`
+- **`JumpLow`** + Starting tapes for index runs, below φ(ω,φ(ω,0)). `spine_below`
 - **`LeastFour`** + The ranks of the valid tapes with at most four rows; 5 is the least number of rows for ε₀. `four_ranks`
 - **`LeastFourTri`** + A class of tapes with rows of five entries, all with a rank. `Tri.ranked`
 - **`LimitEntries`** + The entries of limit tapes that leave the class, and the class `OrdJ`. `farP_shape`
@@ -1184,8 +1187,19 @@ Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. T
 - **`StandInsIdle`** + Tapes with idle rows have the ranks of tapes without them, 2: idle rows. `WStep.close`
 - **`StandInsList`** + Tapes with idle rows have the ranks of tapes without them, 3: sixteen tapes with seven rows. `same_rank`
 - **`StandInsSquare`** + Rows that square a factor, and closing rows over them. `Mult`
+- **`TailClass`** + Tails of rows (h,j,·,·)/1, 2: the class `OrdG`. `St.good`
+- **`TailComp`** + Tails of rows (h,j,·,·)/1, 4: the test for `OrdG` as one partial recursive function. `ordG_test`
+- **`TailFinds`** + Tails of rows (h,j,·,·)/1, 5: from a tape of `OrdG` a tape of `OrdE` of the same rank, by one program. `finds_ordG`
+- **`TailLaws`** + Tails of rows (h,j,·,·)/1 and closing rows, 1: the laws. `idle_tail`
+- **`TailOrder`** + Tails of rows (h,j,·,·)/1, 6: the order for `OrdG`. `orderG`
+- **`TailSeven`** + Tails of rows (h,j,·,·)/1, 7: tapes with four and with seven rows. `seven_in`
+- **`TailTest`** + Tails of rows (h,j,·,·)/1, 3: a test for `OrdG` that also gives the stand-in. `yes_right`
 - **`ThirdCall`** + One call into the recursive class, the count. `M_grows`
 - **`ThirdCallRows`** + One call into the recursive class, flat or not. `one_call`
+- **`WqoEComp`** + `covE` and `covA` are partial recursive. `covE_partrec`
+- **`WqoECompAgree`** + `covE` and `covA` agree on the tapes of `OrdA` that are read early. `agree`
+- **`WqoECompBudget`** + One budget for each tape, and the answers of `covE` and `covA`. `budget_mattersE`
+- **`WqoECompOrder`** + The orders behind `covE` and `covA` as computable functions. `c_oLp`
 - **`WqoEGen`** + A well-quasi-order on terms with words, and when it is monotone for the values. `tl_wqo`
 - **`WqoEOrd`** + A decidable well-quasi-order on `OrdE` (and `OrdB`), monotone for the rank. `covE_wqo`
 
@@ -1623,7 +1637,7 @@ Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. T
 - **`MainTrackTwrProgram`** A program for the rule. `run_read`
 - **`MainTrackTwrRule`** The rule on finite diagrams for the towered action. `Tower.map_id`
 
-### 5.7 RCA₀ and stronger theories (WEAK BASE) (299)
+### 5.7 RCA₀ and stronger theories (WEAK BASE) (317)
 
 - **`RoadWeakBaseBasOrd`** Tapes over any base step, part 3: the order of the canonical tapes, in every model of RCA₀. `tp_lin`
 - **`RoadWeakBaseBasRead`** Tapes over any base step, part 2: unique reading over the step S, in every model of RCA₀. `unique_reading`
@@ -1694,6 +1708,13 @@ Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. T
 - **`RoadWeakBaseFinSum`** Finite objects: the operations on sums in every model of RCA₀ (section 6 of the paper proof).
 - **`RoadWeakBaseFinTidy`** Finite objects: tidy keeps the value, and equivalent tidy expressions are equal, in every model of RCA₀ (sections 8a and 9 of the paper proof). `tid_eq`
 - **`RoadWeakBaseFinTree`** Finite objects: trees as codes, the embedding relation, KT(Σ).
+- **`RoadWeakBaseFiniteSets`** + The finite form of covering and the system with variables for sets. `s_of_flm`
+- **`RoadWeakBaseFiniteSetsCode`** + The system S with set variables: bounds for the values of terms, set terms and formulas, in every model of RCA₀. `ev_leS`
+- **`RoadWeakBaseFiniteSetsSlow`** + Slowing down a descent of notations with φ_0 and φ_1, in every model of RCA₀. `clock`
+- **`RoadWeakBaseFiniteSetsTape`** + The number of rows of the tapes for the notations of the system S, in every model of RCA₀. `Lo`
+- **`RoadWeakBaseFiniteSetsTree`** + The system S with set variables: the size of the trees in the reduction, in every model of RCA₀. `step_wg`
+- **`RoadWeakBaseFiniteTerms`** + The finite form of Kruskal's theorem for terms with symbols of 1 and 3 places, and the system with variables for sets. `ftmSent`
+- **`RoadWeakBaseFiniteTermsMap`** + The finite form for terms, part 1: symbols, and descents of notations as sequences of small terms, in every model of RCA₀. `sy_Qs`
 - **`RoadWeakBaseFnfAri`** The finite form of covering as a sentence without a set variable. `ffmArSent`
 - **`RoadWeakBaseFnfArl`** Formulas without set variables: lists, scripts, sources, the tree of a source, the embedding.
 - **`RoadWeakBaseFnfArp`** Formulas without set variables: the parser, recognized tapes, covering.
@@ -1716,6 +1737,7 @@ Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. T
 - **`RoadWeakBaseFosList`** One formula for all models: lists.
 - **`RoadWeakBaseFosNot`** One formula for all models: notations, the comparator, the operations on sums.
 - **`RoadWeakBaseFosScr`** One formula for all models: scripts, read, sources, the order of sources. `dsLt`
+- **`RoadWeakBaseGfSen`** + Kruskal's theorem for one constant and symbols with 1 and 3 places in place of KT(Σ). `nd_stp0WO_prv`
 - **`RoadWeakBaseGtsDrv`** + The system S with set variables and its derivations as codes, in every model of RCA₀. `Der`
 - **`RoadWeakBaseGtsDv`** + The system S: derived rules, and A, ¬A for every formula, inside every model of RCA₀. `Dv`
 - **`RoadWeakBaseGtsFml`** + The system S with set variables: which numbers are formulas, and their values, in every model of RCA₀. `Fm`
@@ -1833,6 +1855,7 @@ Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. T
 - **`RoadWeakBaseOnlSrv`** ξ ↦ β + ξ: worlds with the same patterns have the same lists. `ord_iff`
 - **`RoadWeakBaseOnlStd`** On ℕ, `Lies` and `Few` of the models against `Level.Lies` and `Level.Few` of `rep S`. `cop_dat`
 - **`RoadWeakBaseOnlTwo`** ξ ↦ β + ξ: exactly when one list serves two worlds. `srv_top`
+- **`RoadWeakBaseOrdACov`** + Weak base: the covering of tapes on the larger class `OrdA`, against the one for recognized tapes. `covA_cone`
 - **`RoadWeakBasePitArl`** + Decidable relations: lists, scripts, sources, the tree of a source, the embedding.
 - **`RoadWeakBasePitArp`** + Decidable relations: the parser, recognized tapes, covering.
 - **`RoadWeakBasePitArr`** + Decidable relations, one bounded formula for all models of RCA₀. `PfF.rec1`
@@ -1841,6 +1864,8 @@ Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. T
 - **`RoadWeakBasePitFin`** + A bound for the finite sequences of tapes, in every model of RCA₀. `le_rp`
 - **`RoadWeakBasePitPat`** + "d is a derivation of PAT" and "d is a derivation of the usual Peano arithmetic" are decidable. `aDer`
 - **`RoadWeakBasePitSen`** + The two consistency sentences as ∀x θ with bounded θ, and the four sentences together. `flmPi2_patPi1_prv`
+- **`RoadWeakBaseRamSum`** + The natural sum, ω^(a+1) and ε_(a+1) on all notations with the ternary Veblen function, in every model of RCA₀. `ti_cut`
+- **`RoadWeakBaseRamTrm`** + The system S + TI: terms and formulas as codes, in every model of RCA₀. `mk`
 - **`RoadWeakBaseRcmBlk`** Covering by the rows, part 7: all kid blocks, in every model of RCA₀. `blks`
 - **`RoadWeakBaseRcmGood`** Covering by the rows, part 11: the theorems for canonical codes, in every model of RCA₀. `rcv_clash`
 - **`RoadWeakBaseRcmKid`** Covering by the rows, part 6: one kid block, in every model of RCA₀. `Blk.rd`
@@ -1924,6 +1949,13 @@ Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. T
 - **`RoadWeakBaseUrdRead`** Unique reading, part 4: legal sources with the same rows have the same value, in every model of RCA₀ (sections 1 to 5 of the proof). `unique_reading`
 - **`RoadWeakBaseUrdRow`** Unique reading, part 2: the first entries in the rows of a source, in every model of RCA₀ (section 1 of the proof). `fr_RR`
 - **`RoadWeakBaseUrdSum`** Unique reading, part 3: the sum of a word depends only on its links and on the values that its letters name (U.7), in every model of RCA₀. `sum_eq`
+- **`RoadWeakBaseWoBackIff`** + Over RCA₀ the well-order of the canonical codes is a case of Kruskal's theorem. `gf_nd_iff_prv`
+- **`RoadWeakBaseWoBackName`** + From the canonical codes back to Kruskal's theorem, part 2: names for sets of terms. `quo_mem`
+- **`RoadWeakBaseWoBackOrd`** + From the canonical codes back to Kruskal's theorem, part 1: insertion into sums, and the raise on expressions. `ins_cmp`
+- **`RoadWeakBaseWoBackSen`** + From the canonical codes back to Kruskal's theorem, part 4: the derivation in RCA₀. `nd_good_tgf`
+- **`RoadWeakBaseWoBackVal`** + From the canonical codes back to Kruskal's theorem, part 3: the values of the names. `V_quo`
+- **`RoadWeakBaseWoKruskalMap`** + Kruskal's theorem for one constant and symbols with 1 and 3 places gives the well-order of the canonical codes, part 1: a map from expressions to terms, in every model of RCA₀. `QQ_refl`
+- **`RoadWeakBaseWoKruskalSen`** + Kruskal's theorem for one constant and symbols with 1 and 3 places gives the well-order of the canonical codes, part 2: the sentences, and derivations in RCA₀. `gf_nd_prv`
 
 ### 5.8 Mixed (55)
 
@@ -2052,7 +2084,7 @@ Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. T
 - **`RoadmapStep`** What the one-step inequality in REPLY actually tests. `test_iff`
 - **`RoadmapTriples`** Extra universal laws for canonical ternary reflection. `fixedPair`
 
-### 5.10 Results by Gemini, filed on 24 December after 14:47 (19)
+### 5.10 Results by Gemini, filed on 24 December after 14:47 (20)
 
 Statements checked by one of our sessions (N:integrate-gemini-1, -2, -3, -4); the proofs by Lean. Earlier files `Gemini*` are not listed here.
 
@@ -2068,6 +2100,7 @@ Statements checked by one of our sessions (N:integrate-gemini-1, -2, -3, -4); th
 - **`GeminiCrossRootThirdCallSevenLean`** No tape of the recursive class has a row of more than 6 entries; the bound L+16 ≤ 3p for one call, from L = 22 on. `treeIn_le_six` *(row 15, N:integrate-gemini-4)*
 - **`GeminiMeasLongOrders`** One measure: one moving map with sums along longer orders. `one_mover_long_orders_equiv` *(row 21, N:integrate-gemini-2)*
 - **`GeminiMeasSmallClassAudit`** One measure: single steps of the program for one moving map; the theorem itself stays by hand. *(row 29, N:integrate-gemini-2)*
+- **`GeminiMeasSmallClassLean`** One measure: copies of a pattern with sums and at most one moving map shrink to bounded seeds; the program itself stays by hand. `oneMover_shrink_bounded_seeds` *(row 29, N:integrate-gemini-5)*
 - **`GeminiMeasThreeMovers`** One measure: three moving maps with sums, the reduction. `compile3_iff_nat` *(row 21, N:integrate-gemini-2)*
 - **`GeminiRecoverTwoPoints`** RECOVER: two points and unrelated movers, equivalent to equal tables for every n. `two_recover_iff_from_six` *(row 24, N:integrate-gemini-3)*
 - **`GeminiTrackAExactTransfer`** Track A: transfer between pairs, more settled pairs. `exactAt_root_0_11_iff_0_7` *(row 28, N:integrate-gemini-1)*
