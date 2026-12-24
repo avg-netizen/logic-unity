@@ -1,0 +1,21 @@
+E over a critical cut 3751
+E over a critical cut, n = 0 429
+critical cut, other 235
+critical cut, set formula 4106
+derivations 6000
+ends in a true axiom 13522
+left out: long ordinal 4478
+max bound 7
+max n at E 13
+rule ALL 7066
+rule EX 4840
+rule all 1369
+rule and 2723
+rule ax 183
+rule cut 2868
+rule ex 2781
+rule ind 1335
+rule or 3222
+rule set 1078
+steps 378435
+FAILURES {}

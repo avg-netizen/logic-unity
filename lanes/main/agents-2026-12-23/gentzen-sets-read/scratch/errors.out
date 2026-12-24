@@ -1,0 +1,36 @@
+== axS=1
+E over a critical cut 329
+E over a critical cut, n = 0 44
+critical cut, other 24
+critical cut, set formula 551
+FAILURES {"Bad('ordinal does not fall')": 1135}
+== e=w
+E over a critical cut 497
+E over a critical cut, n = 0 64
+critical cut, other 38
+critical cut, set formula 732
+FAILURES {"Bad('ordinal does not fall')": 433}
+== R-1
+E over a critical cut 542
+E over a critical cut, n = 0 110
+critical cut, other 39
+critical cut, set formula 692
+FAILURES {"Bad('bound rises')": 432}
+== YinF
+E over a critical cut 588
+E over a critical cut, n = 0 64
+critical cut, other 70
+critical cut, set formula 478
+FAILURES {"Bad('end sequent')": 88}
+== raw
+E over a critical cut 979
+E over a critical cut, n = 0 115
+critical cut, other 62
+critical cut, set formula 1008
+FAILURES {"Bad('end sequent')": 43}
+== oneindex
+E over a critical cut 708
+E over a critical cut, n = 0 88
+critical cut, other 38
+critical cut, set formula 782
+FAILURES {"Bad('end sequent')": 483}

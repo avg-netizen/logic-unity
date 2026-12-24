@@ -1,0 +1,7 @@
+end sequent {('ALL', ('or', ('in', ('n', 0), ('BV', 0)), ('ni', ('n', 0), ('FV', 0))))}
+end sequent ('or', ('in', ('n', 0), ('set', ('ne', ('bv', 0), ('bv', 0)))), ('ni', ('n', 0), ('set', ('eq', ('bv', 0), ('bv', 0)))))
+end sequent of the whole: set()
+step 4 : end sequent
+end sequent {('all', ('EX', ('all', ('and', ('or', ('ni', ('bv', 0), ('BV', 0)), ('in', ('+', ('bv', 0), ('bv', 1)), ('set', ('ex', ('eq', ('bv', 1), ('*', ('bv', 0), ('n', 2))))))), ('or', ('ni', ('+', ('bv', 0), ('bv', 1)), ('set', ('ex', ('eq', ('bv', 1), ('*', ('bv', 0), ('n', 2)))))), ('in', ('bv', 0), ('BV', 0)))))))} closed True
+2 2 {'steps': 13408, 'critical cut, other': 442, 'ends in a true axiom': 300, 'E over a critical cut': 300, 'max n at E': 5, 'left out: long ordinal': 300}
+orders: 200000 triples, 65253 with a, b < g: no failure
