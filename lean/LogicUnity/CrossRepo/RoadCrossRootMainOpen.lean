@@ -188,7 +188,7 @@ theorem compareC_iff : CompareC ↔ ∀ P Q, OrdC P → OrdC Q → (HasN tabS P 
 
 /-- A computable test decides `RestK` on the valid tapes of `K` with a rank. -/
 def RestTest (K : Pat → Prop) : Prop := ∃ f : Pat → Bool, Computable f ∧ ∀ P, K P → Valid P → Ranked P → (f P = true ↔ RestK P)
-/-- **OPEN**: a computable test decides `RestK` on the valid tapes with a rank. (A program in Lean that decides `RestK` for all tapes is `GeminiCrossRootRestDecide3.decRestK`, by Gemini, statement read by N:rest-computable; that it is `Computable` is not proved.) -/
+/-- **PROVED** (`GeminiCrossRootRestDecided.restDecided`, by Gemini, statement checked, N:integrate-gemini-1; for all tapes: `restK_computable`): a computable test decides `RestK` on the valid tapes with a rank. (A program in Lean that decides `RestK` is `GeminiCrossRootRestDecide3.decRestK`, by Gemini, statement read by N:rest-computable.) -/
 def RestDecided : Prop := RestTest fun _ => True
 /-- **Known**, by definition of `RestK`: on the tapes that do not fall under rule 4 the answer is no. -/
 theorem rest_known : RestTest fun P => Raw.case P ≠ .limit := ⟨fun _ => false,Computable.const false,fun _ c _ _ => ⟨(fun h => Bool.noConfusion h),fun h => absurd h.1 c⟩⟩
