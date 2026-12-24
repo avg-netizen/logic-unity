@@ -1,0 +1,10 @@
+bigrun: exit 0, peak 629 MB
+leanchecker RoadCrossRootMainMeasFrlGreedy RoadCrossRootMainMeasFrlRel: exit 0
+bigrun: exit 0, peak 2148 MB
+leanchecker RoadCrossRootMainMeasFrlDef RoadCrossRootMainMeasFrlPat: exit 0
+bigrun: exit 0, peak 2449 MB
+leanchecker RoadCrossRootMainMeasFrlRep RoadCrossRootMainMeasFrlMaps: exit 0
+bigrun: exit 0, peak 1797 MB
+leanchecker RoadCrossRootMainMeasFrlLeast RoadCrossRootMainMeasFrlProg: exit 0
+bigrun: exit 0, peak 1810 MB
+leanchecker RoadCrossRootMainBenchFrlDef RoadCrossRootMainBenchFrlSub: exit 0

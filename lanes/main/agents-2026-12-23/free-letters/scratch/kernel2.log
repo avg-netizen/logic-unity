@@ -1,0 +1,6 @@
+bigrun: exit 0, peak 1986 MB
+leanchecker RoadCrossRootMainMeasFrlLeast RoadCrossRootMainBenchFrlDef: exit 0
+bigrun: exit 0, peak 3438 MB
+leanchecker RoadCrossRootMainBenchFrlSub RoadCrossRootMainBenchFrlRaw: exit 0
+bigrun: exit 0, peak 3944 MB
+leanchecker RoadCrossRootMainBench: exit 0
