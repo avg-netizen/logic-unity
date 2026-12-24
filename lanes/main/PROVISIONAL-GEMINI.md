@@ -2,6 +2,8 @@
 
 **Rule (user, 24 December 2026):** some agents found that Gemini over-claims. No statement that rests on a Gemini result goes onto a page or into `ROADMAP.md` or `ROADMAP-DETAILS.md` until an agent has actually checked the work. Until then it stands only here. "Builds" is not "checked": Lean checks the proof of the statement in the file, not that this statement is the target, that its hypotheses are met, or that the summary says the same.
 
+This is a rule for pages and roadmaps. Agents may read and use these results as the starting point of new work, and check what they rely on.
+
 **To check a row:** (1) read the main statement with all its definitions and hypotheses; (2) compare it with the target as the roadmap states it; (3) print the axioms and build it; (4) test it for being empty (hypotheses that nothing meets, a definition that makes it trivial); (5) say in words what is really proved. The checker is not Gemini. Rows of `BLOCKED-OPUS56.md` cannot be checked by our Opus 5.6 agents; they need another model or a person.
 
 Result of a check: *holds as stated*, *holds, but says less* (with the right words), or *does not hold*. Only then the text moves to its page, with the checker's name.
