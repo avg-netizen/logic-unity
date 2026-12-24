@@ -37,7 +37,7 @@ In the rows, X is a well-order unless "linear" is said; for ω·ξ it is ω + Y.
 |---|---|---|---|---|---|
 | 1 | the order of the names, S on the names (X linear) | RCA₀ | RCA₀ | RCA₀ | RCA₀ |
 | 2 | each finite set has a finite least closed superset (X linear) | RCA₀ | RCA₀ | RCA₀ | RCA₀ |
-| 3 | copies = finite closed sets; one pattern iff isomorphic; `Lies`, `Few` (X linear) | RCA₀ | RCA₀ [the first two: Lean, `../omega-rest/NOTE.md`] | RCA₀ [the first two: Lean, `../omega-rest/NOTE.md`] | RCA₀ |
+| 3 | copies = finite closed sets; one pattern iff isomorphic; `Lies`, `Few` (X linear) | RCA₀ | RCA₀ [Lean, `../omega-rest/NOTE.md`, `../list-names/NOTE.md`] | RCA₀ [Lean, `../omega-rest/NOTE.md`, `../list-names/NOTE.md`] | RCA₀ |
 | 4 | maps that keep copies = embeddings (X linear) | RCA₀ | RCA₀ | RCA₀ | RCA₀ |
 | 5 | **each pattern with a copy has a least copy** | RCA₀ | RCA₀ | **⇔ BΣ⁰₂** | RCA₀ |
 | 6 | **one function compares the least copies of all patterns; one function decides occurrence** | RCA₀ | RCA₀ | **⇔ IΣ⁰₂** | RCA₀ |

@@ -14,7 +14,7 @@
 2. **The comparison covers the worlds that have names**: ω^(ω + κ) for ω·ξ and ω^κ for β + ξ, κ the order type of a well-order on a set of numbers, and β < ω^κ. `rep S` has all ordinals as worlds. `RebB` also allows a list for each well-order and each β, while `closed_parts` has one list for all worlds.
 3. **For β + ξ the patterns are not shown to form a set of the model.** `rep_add` says "the datum of a closed tuple over the numbers, for some β₀". For ω·ξ it is one set (`rep_mul`).
 4. In a model an isomorphism is a code h of a map of places. By `iso_idn` it is the identity, so the statement says: the same length, and the same relations place by place. This is also the content of `IsoS` for finite sets.
-5. `Lies` and `Few`, which stand in the same row as representation in `../named-strength/NOTE.md`, have no theorem in the models. They stay [hand] there.
+5. `Lies` and `Few`, which stand in the same row as representation in `../named-strength/NOTE.md`, have no theorem in the models. They stay [hand] there. (Added 24 December: points 1, 3 and 5 are done in `../list-names/NOTE.md`.)
 6. `LeaFM` starts from a closed tuple, not from a datum. The form for data is not stated.
 7. The statements on types of points ask for m ≥ 1 points.
 8. The derivations in RCA₀ exist by the completeness theorem. They are not written down.
