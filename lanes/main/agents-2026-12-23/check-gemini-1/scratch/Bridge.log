@@ -1,0 +1,18 @@
+'CheckBridge.main_twoTapes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheckBridge.ordK_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheckBridge.cmp_trivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheckBridge.laws_met' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheckBridge.namesC_if' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.GeminiCrossRootNamesBridge.namesA_iff_comparesOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.GeminiCrossRootNamesBridge.namesC_iff_comparesOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.GeminiCrossRootFourRanked.short_prefix_rank_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.GeminiCrossRootFourRanked.fourRanked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.GeminiCrossRootFourRanked.out4_rank_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
