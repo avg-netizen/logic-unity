@@ -1129,9 +1129,9 @@ Each of the ten was compiled once without the import, without an error. Nothing 
 
 ## 5. The other modules, all tracks
 
-Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. This section lists the 833 other modules `Road*.lean`, one line each: the title in the head of the file and the first theorem or definition named there. It is made by `lanes/main/agents-2026-12-23/clean-up-2/scratch/modules.py`; what rests on these modules is not computed. "+" means: added after 24 December, 11:27. Whose draft or operations a module uses is said for the modules with "+", and for a few others, where the head of the file or a note says it; some modules of the last part, from before 22 December, may be by other agents. For what is by Gemini or Dot among the *imports*, see the heads of the root files `RoadRoot*.lean`; these build whole tracks and are not listed here.
+Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. This section lists the 839 other modules `Road*.lean`, one line each: the title in the head of the file and the first theorem or definition named there. It is made by `lanes/main/agents-2026-12-23/clean-up-3/scratch/modules.py`; what rests on these modules is not computed. "+" means: added after 24 December, 11:27. Whose draft or operations a module uses is said for the modules with "+", and for a few others, where the head of the file or a note says it; some modules of the last part, from before 22 December, may be by other agents. For what is by Gemini or Dot among the *imports*, see the heads of the root files `RoadRoot*.lean`; these build whole tracks and are not listed here. Left out: `RoadClosureICofinal`, in work when the list was made.
 
-### 5.1 CROSS-ROOT without one measure and Track A (25)
+### 5.1 CROSS-ROOT without one measure and Track A (27)
 
 - **`EpsLow`** + A table of blocks for the epsilon numbers below ζ₀. `zetaTab_all` *(on a draft by Gemini; blocks by Dot)*
 - **`EpsLowNames`** + The table below ζ₀ is computable; what the joined table gives. `zetaTab_computable`
@@ -1158,6 +1158,8 @@ Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. T
 - **`MainOrdSysPull`** A solvable system has a solution below ω^(ω^(J+1)).
 - **`MainStageThreeGame`** The filter game: easy cases, and what the one strategy says. `one_step`
 - **`MainStageThreePat`** Stage 3: what decomposed patterns keep. `copies_iff`
+- **`ThirdCall`** + One call into the recursive class, the count. `M_grows`
+- **`ThirdCallRows`** + One call into the recursive class, flat or not. `one_call`
 
 ### 5.2 One measure: iterates and levels (167)
 
@@ -1805,7 +1807,7 @@ Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. T
 - **`RoadWeakBasePitArp`** + Decidable relations: the parser, recognized tapes, covering.
 - **`RoadWeakBasePitArr`** + Decidable relations, one bounded formula for all models of RCA₀. `PfF.rec1`
 - **`RoadWeakBasePitArw`** + Decidable relations: rows, bases, the rows of a source.
-- **`RoadWeakBasePitCov`** + The finite forms of covering as sentences ∀k ∃n θ with bounded θ. `flmPi2`
+- **`RoadWeakBasePitCov`** + The finite forms of covering as sentences ∀k ∃w θ with bounded θ. `flmPi2`
 - **`RoadWeakBasePitFin`** + A bound for the finite sequences of tapes, in every model of RCA₀. `le_rp`
 - **`RoadWeakBasePitPat`** + "d is a derivation of PAT" and "d is a derivation of the usual Peano arithmetic" are decidable. `aDer`
 - **`RoadWeakBasePitSen`** + The two consistency sentences as ∀x θ with bounded θ, and the four sentences together. `flmPi2_patPi1_prv`
@@ -1949,8 +1951,12 @@ Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. T
 - **`RoadMixedSetFit`** Mixed sets, part 3: a chart does not show its tape. `outside`
 - **`RoadMixedSetLink`** Mixed sets, part 1: rows that follow from rows. `link`
 
-### 5.9 Other rows of the roadmap (39)
+### 5.9 Other rows of the roadmap (43)
 
+- **`RoadClosureETwoPins`** + One row of E with two fixed low pins. `two_wall`
+- **`RoadClosureEWalls`** + From one wall of E to a larger one. `wall_add`
+- **`RoadClosureICore`** + A failure of `S = K` with a last cut and `S` a positive core: one gained row. `last_cut_row` *(uses theorems by Dot and Gemini)*
+- **`RoadClosureIHead`** + Class I: a failure of `S = K` always shows at a head that is a positive core in [a, S). `eq_iff_core_heads_kept` *(uses theorems by Dot and Gemini)*
 - **`RoadELeast`** Parameter closure of `E` through least realizations: what the route needs, and where the second hypothesis can fail. `core_iff_low`
 - **`RoadFiniteProofAudNota`** FINITE PROOF: arithmetic of the notations below ε₀ by induction on notations.
 - **`RoadFiniteProofAudOrder`** FINITE PROOF: the canonical order is a strict linear order, without ranks.
