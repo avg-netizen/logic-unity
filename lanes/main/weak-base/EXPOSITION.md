@@ -197,7 +197,7 @@ For β + ξ the list may depend on the well-order and on β. In general it canno
 
 ## 6. What is not claimed
 
-- **The strength of KT(Σ)** is not known here. It is only a hypothesis that is enough. One consequence is proved: RCA₀ derives that, if no sequence of canonical codes descends, no sequence of Cantor normal forms below ε₀ descends [`nd_eps_prv` in `RoadWeakBaseLoeSen.lean`; no second reader].
+- **The strength of KT(Σ)** is not known here. It is only a hypothesis that is enough. About the conclusion, the well-order of the canonical codes, one implication is proved: RCA₀ derives that, if no sequence of canonical codes descends, no sequence of Cantor normal forms below ε₀ descends [`nd_eps_prv` in `RoadWeakBaseLoeSen.lean`; read by `audit-combined-29`]. In a model with nonstandard numbers these forms include nonstandard ones.
 - **The strength of KT_ℓ(3)** is quoted, not checked: over RCA₀ it is equivalent to "if X is a well-order, so is ϑ(Ω³·X)" *(source: Theorem 3.1 of the paper named above)*.
 - **No reverse direction** in section 2: it is not shown that the well-order of the canonical tapes implies KT(Σ), nor that KT(Σ) implies KT_ℓ(3).
 - **No independence** and no consistency strength: it is not claimed that KT(Σ) is needed for the well-order of the canonical tapes, or that RCA₀ alone does not prove it.

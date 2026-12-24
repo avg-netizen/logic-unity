@@ -1,0 +1,18 @@
+lean-slot: waiting for a free slot (0s so far, 18 GB available); this run starts by itself, do not start it again
+Std.cn_oadd : ∀ (e : ONote) (n : ℕ+) (a : ONote),
+  Std.cn (e.oadd n a) =
+    om (Std.cn e)
+      (have this := n.natPred;
+      this)
+      (Std.cn a)
+'LogicUnity.CrossRepo.WeakBase.AudLoe.nf_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.AudLoe.lt_om' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.AudLoe.below_tower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Std.eps_type' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Std.nf_std' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Uni.nd_eps_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Uni.cod_eps_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Uni.eps_wo_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Uni.eps_map_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Uni.erevSent_not' depends on axioms: [propext, Classical.choice, Quot.sound]
+AudLoe EXIT 0 in 6 s
