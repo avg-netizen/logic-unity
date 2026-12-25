@@ -1,6 +1,6 @@
 # Check of four unsigned modules on CLOSURE on E
 
-25 December 2026, 00:18 to 00:25, Claude (Opus 5.6), subagent. Only compilation, axioms and statements; rows 5 and 26 of the blocked list were not worked on. No proof was read. No safeguard stop.
+25 December 2026, 00:18 to 00:20, Claude (Opus 5.6), subagent. Only compilation, axioms and statements; rows 5 and 26 of the blocked list were not worked on. No proof was read. No safeguard stop.
 
 **Result: the four modules hold and are committed unchanged, as provisional. S_E = C_E stays open.**
 
@@ -10,7 +10,7 @@
 
 ## Compilation
 
-Official build of the four: 3966 jobs, exit 0; the compiled files were there already and matched the sources (Lake replayed them, nothing was compiled again). All 34 theorems with `#print axioms`: propext, Classical.choice, Quot.sound. No `sorry`, `native_decide`, `axiom`, `unsafe`, `implemented_by`. No name clash with the 2241 modules of the last full build without the roots, and what they import (`scratch/scan.log`). The note says "0 warnings"; there is one (a deprecated name).
+Official build of the four: 3966 jobs, exit 0; the compiled files were there already and matched the sources (Lake replayed them, nothing was compiled again). All 34 theorems with `#print axioms`: propext, Classical.choice, Quot.sound. No `sorry`, `native_decide`, `axiom`, `unsafe`, `implemented_by`. No name clash with the 2242 modules of the last full build without the roots, and what they import (`scratch/scan.log`). The note says "0 warnings"; there is one (a deprecated name).
 
 ## Statements against the note
 
