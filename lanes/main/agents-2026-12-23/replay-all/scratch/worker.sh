@@ -1,5 +1,5 @@
 #!/bin/bash
-# worker.sh N RUN: one of the three replay workers; modules N, N+3, N+6, … of list.txt, one at a time. Working files in wN/ (done.tsv, big.txt, fail.log, out.txt, peak.txt, run.lock, run.out).
+# worker.sh N RUN: one of the three replay workers; modules N, N+3, N+6, … of list.txt (or of $LIST), one at a time. Working files in wN/ (done.tsv, big.txt, fail.log, out.txt, peak.txt, run.lock, run.out).
 # Skipped: a module with a line OK in any done.tsv with the present size and time of its olean, or in a big.txt. No new module is started while a Lean run of the lanes is at the shared guard.
 # A failure writes the file stop-RUN: all workers of this RUN stop before their next module. For a new start take a new RUN.
 cd "$(dirname "$0")"; S=$PWD; N=$1; RUN=$2; W=$S/w$N; mkdir -p $W; touch $W/done.tsv $W/big.txt; LIMIT=6000
@@ -24,5 +24,5 @@ while read m <&3; do
   [ $c = 75 ] && fail "$m: no memory on the machine five times"
   printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' $m $r $c $t "$k" $n $h $(date +%H:%M) >> $W/done.tsv
   [ $r = FAIL ] && { { echo "== $m exit $c $(date)"; grep -v '^replaying' $W/out.txt | head -60; } >> $W/fail.log; fail "$m: exit $c"; }
-done 3< <(awk -v n=$N 'NR%3==n%3' list.txt)
+done 3< <(awk -v n=$N 'NR%3==n%3' ${LIST:-list.txt})
 end "END $(date +%F_%H:%M) $RUN" 0

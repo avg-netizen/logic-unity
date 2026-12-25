@@ -1,8 +1,8 @@
-"""state.py: how far the replay is (replay.sh, then worker.sh 1 to 3; all parts together). A module counts only if its last line in done.tsv is OK and the olean is still the one that was replayed. Exit 0 only if all modules of list.txt count or stand in big.txt."""
+"""state.py [list]: how far the replay is (replay.sh, then worker.sh 1 to 3; all parts together). A module counts only if its last line in done.tsv is OK and the olean is still the one that was replayed. Exit 0 only if all modules of list.txt count or stand in big.txt."""
 import os,sys,glob
 B='/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/build/lib/lean/'
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
-L=open('list.txt').read().split(); last={}
+L=open(sys.argv[1] if sys.argv[1:] else 'list.txt').read().split(); last={}
 for l in sorted((l for p in ['done.tsv']+sorted(glob.glob('w?/done.tsv')) for l in open(p)),key=lambda l:l.split('\t')[1]!='FAIL' and l.split('\t')[1]=='OK'):
     f=l.rstrip('\n').split('\t'); last[f[0]]=f
 big={m for p in ['big.txt']+glob.glob('w?/big.txt') for m in open(p).read().split()}; ok=[];ch=[];fail=[];empty=[]

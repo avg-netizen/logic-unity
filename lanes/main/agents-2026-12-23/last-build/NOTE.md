@@ -73,3 +73,14 @@ Passed on the main machine, **state db369e2**: six roots, 16974 jobs, exit 0; 0 
 ## Build of 25 December, 03:12 to 03:13, with the additive patterns
 
 Passed on the main machine, **state 83ceb55**: six roots, 16981 jobs, exit 0; 0 name clashes over 19235 modules, before the build (19228 modules) also 0; one import of all 2313 modules of `own.txt`; axioms of all their constants (246068 reached, 173242 of them theorems): propext, Classical.choice, Quot.sound. New since db369e2: 7 modules, `RoadPatMatAdd{Core,Sum,Refl,Step,Top,Diag,F4}`; of `RoadPatOrd*` only `RoadPatOrdTrans` exists, and it was in the build before. Not in it: `GeminiCrossRootOrdECallOut` (memory) and everything uncommitted.
+
+## Kernel replay of the new modules and of the modules underneath, 25 December, 03:13 to 04:27
+
+**Passed: 1497 modules, exit code 0 for each, no failure, none over the limit of 6 GB.** With this every module of `own.txt` at 83ceb55 (2307 without the six root files) and every one of the 5650 modules of this project under them has been through `leanchecker` or, on 23 December, through the same function of the kernel replay (`recheck/scratch/Whole.lean`).
+
+* **New own modules:** the 7 `RoadPatMatAdd*`.
+* **Underneath:** 5650 modules `LogicUnity.*` (by `import` lines). 4160 count from 23 December: replayed then, and their compiled files and those of all project modules under them are byte for byte the same now (compared with the copies `recheck-two` to `recheck-six`). The other 1490 were replayed now: 1448 were in no round of 23 December, 42 had been left out there because they cannot be loaded together with the rest. No module replayed on 23 December has a changed compiled file.
+* **Compiled files against sources:** for the 5650 and the 7 the hashes agree with the trace of the build, 0 differences (`../replay-all/scratch/fresh-c.log`).
+* **Cost:** three side by side, 11074 seconds of run time; at most 128 seconds (`WilkenBridgePostLandmarkFirstBandNativeWalls`) and 3.7 GB (`GeminiCrossRootEpsTransfinite`).
+* **Still trusted:** Mathlib, the toolchain and the neighbouring projects (437 modules of these are used; their compiled files are the ones that were replayed on 23 December, but their sources were not compared). The limits of `leanchecker` named above hold here too. Not in it: `GeminiCrossRootOrdECallOut` and what was committed after 83ceb55.
+* **Files:** `../replay-all/scratch/`: `under.py` (finds the modules underneath and what is due), `under.txt`, `todo.tsv` (with reasons), `list-c.txt`, `results-c.tsv`. For another list: `LIST=<file> worker.sh N <new letter>`, `state.py <file>`.
