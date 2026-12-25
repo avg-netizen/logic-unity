@@ -96,13 +96,13 @@ The reading has room for error. By the same argument Π¹₂-CA₀ proves that t
 
 * May be said: with the outside theorem, Core(R₂⁺) has order type at least |Π¹₂-CA₀|; we do not see how this fits the sentence of 2021, and ask.
 * Not to be said: that an argument of Wilken's is wrong. No argument is printed in the texts opened. The conjecture on his slides of 2015 ("Core(R₂⁺) reaches beyond |KPI|") agrees with ours.
-* ~~Not known: any upper bound for Core(R₂⁺) by a theory.~~ Out of date since the evening of 25 December: Core(R₂⁺) ≤ |Π¹₂-CA₀| [hand, read twice], see section 6.
+* ~~Not known: any upper bound for Core(R₂⁺) by a theory.~~ Out of date since the afternoon of 25 December: Core(R₂⁺) ≤ |Π¹₂-CA₀| [hand, read twice], see section 6.
 
 ## Not done
 
 No proof of others was read. Carlson 2009 and 2011 were read in the authors' files, at the places named, not as a whole. Nobody outside has seen this.
 
-## 6. The upper bound for n = 2 in the text (claim `additive-text-2`, 25 December, from 16:05)
+## 6. The upper bound for n = 2 in the text (claim `additive-text-2`, 25 December, afternoon)
 
 **What changed in `TEXT.md`.** It now has two theorems: the bound from below for all n [Lean], and Core(R₂⁺) ≤ |Π¹₂-CA₀| [hand, read twice by the same model], with the proof in words (new section 5). Sources: `../chains-two/NOTE.md`, section 2 (lane B), with the repairs of `../read-chains-two/NOTE.md` (lane D), `../compensation/NOTE.md`, sections 2 and 3 (lane A), and `../carlson-variant/NOTE.md` (lane C). The question (section 7) now goes to Wilken and to Carlson, with both bounds on the table. It says that no argument for the sentence of 2021 was found, and does not speak of an error. Nothing has been sent.
 
