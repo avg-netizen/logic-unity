@@ -41,4 +41,4 @@ The statements of the conditions inside `TLx` come from RCA₀, since they have 
 
 ## 3. Files
 
-`lean/LogicUnity/CrossRepo/RoadWeakBaseSepG{Thy,Pi,Main,End,Sep}.lean` (`End`: the same from the statement `Con` on the reduction; `Sep`: without it). Axioms of all main theorems: propext, Classical.choice, Quot.sound. Kernel replay: REPLAY. Sources and scripts: `scratch/`.
+`lean/LogicUnity/CrossRepo/RoadWeakBaseSepG{Thy,Pi,Main,End,Sep}.lean` (`End`: the same from the statement `Con` on the reduction; `Sep`: without it). Axioms of all main theorems: propext, Classical.choice, Quot.sound. Kernel replay of `Thy`, `Pi`, `Main`, `End` (and the unused `Ord`): exit 0. No replay of `Sep`. Sources and scripts: `scratch/`.

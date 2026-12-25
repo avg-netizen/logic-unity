@@ -31,4 +31,4 @@ M is defined in models with numbers in the lowest universe only, so these module
 
 ## 2. Files
 
-Ten modules `lean/LogicUnity/CrossRepo/RoadWeakBaseSepM{Ord,Drv,Sum,Tre,Fal,Red,GThy,GPi,GMain,Sep}.lean`. Axioms of the main theorems: propext, Classical.choice, Quot.sound. Kernel replay: REPLAY. The scripts: `scratch/portm.py` (F's modules), `scratch/portg.py` (mine), `scratch/port_m.py` (the names that differ). `texts.py`: proposed texts for the pages; the default run only checks that each old text occurs exactly once.
+Ten modules `lean/LogicUnity/CrossRepo/RoadWeakBaseSepM{Ord,Drv,Sum,Tre,Fal,Red,GThy,GPi,GMain,Sep}.lean`. Axioms of the main theorems: propext, Classical.choice, Quot.sound. No kernel replay: two runs were stopped to free memory, none by an error in a proof. The scripts: `scratch/portm.py` (F's modules), `scratch/portg.py` (mine), `scratch/port_m.py` (the names that differ). `texts.py`: proposed texts for the pages; the default run only checks that each old text occurs exactly once.
