@@ -3,7 +3,7 @@
 25 December 2026, Claude Opus 5.6 (subagent, lane E), claim `kappa-upper`. All by hand, no Lean, no program. No safeguard stopped this work.
 
 **Result.**
-1. *Without a hypothesis:* every pattern of order N has a covering below σ_N, so **κ_N ≤ σ_N**, and all κ_N are ≤ β₀. Here σ_N and β₀ are the heights of the least β-models of Π¹_{N+1}-CA₀ and of Z₂. These are *heights of models*, not proof-theoretic ordinals; they lie far above ω₁^CK.
+1. *Without a hypothesis:* every pattern of order N has a covering below σ_N, so **κ_N ≤ σ_N**, and all κ_N are ≤ β₀. Here σ_N is the least β such that L_β has cofinally many Σ_N-elementary L_α below it, and β₀ is the least β with L_β ⊨ ZF without power set. These are *heights of models*, not proof-theoretic ordinals; they lie far above ω₁^CK.
 2. *With one hypothesis:* if the rules of `pattern-order` decide the order of the values (its conjecture C_N), then **κ_N < |Π¹_{N+1}-CA₀|**, so κ₃ < |Π¹₄-CA₀|. A weaker hypothesis is enough (H_N, section 3). If H_N holds for each N, then sup κ_N ≤ |Z₂|, and with the lower bound by citation sup κ_N = |Z₂|.
 3. *The obstacle:* the way through L gives coverings, but no description of the order of the values by an arithmetical relation. Without one, no bound by the proof-theoretic ordinal of a theory follows. We could not even show that κ₃ is a recursive ordinal.
 
@@ -13,7 +13,7 @@ Grades: [hand] ours, no second reader; [memory] from the literature, not opened;
 
 - No unconditional bound by a proof-theoretic ordinal for N ≥ 3.
 - C_N and H_N are open for N ≥ 3. C₃ agrees with all tests with at most 4 points (`../pattern-order/NOTE.md`).
-- The facts on β-models in section 1 are from memory: Simpson, *Subsystems of Second Order Arithmetic*, chapter VII. They should be looked up before anything goes out.
+- The facts on β-models were looked up on 25 December, but not in Simpson's book itself: we opened papers that quote it with theorem numbers (section 1a).
 - For N = 1, 2 this way misses the known values by two steps of comprehension (section 4).
 
 ## 1. Coverings from L
@@ -32,11 +32,20 @@ So it is enough to find finite chains with L_{δᵢ} ≺_{Σ_N} L_{δⱼ} for i 
 
 κ_N is the order type of a set of ordinals below σ_N, so it is at most σ_N. For all N together take β₀, the least β with L_β ⊨ ZF without power set. By the reflection theorem in L_β₀ there are cofinally many α < β₀ with L_α ≺_{Σ_N} L_β₀, for each N. So all values of patterns lie below β₀, and sup κ_N ≤ β₀.
 
-*What these ordinals are* [memory]. σ₁ is the least nonprojectible ordinal. L_{σ_N} ∩ P(ω) is the least β-model of Π¹_{N+1}-CA₀, and L_β₀ ∩ P(ω) that of Z₂.
+*What these ordinals are.* L_{σ_N} ∩ P(ω) is a β-model of Π¹_{N+1}-CA₀ [hand: a Σ¹_{N+1} condition on numbers is Σ_N over L_{σ_N}, and it can be evaluated in a Σ_N-elementary L_α that contains the parameters]. σ₁ is the least nonprojectible ordinal [memory], and that is the height of the least β-model of Π¹₂-CA₀ [source c]. That σ_N is this height for N ≥ 2, too, was claimed in the first version from memory; it is not needed, and it was not looked up.
 
-**What a theory proves** [hand, from facts in memory]. Π¹_{N+1}-CA₀ proves: for every m there is a chain of length m as above. Inside L the theory proves that every set lies in a coded β_{N+1}-model. Such a model is Σ_N-elementary in the hereditarily countable sets of L. Take m of them, each an element of the next; their heights form the chain. So:
+**What a theory proves** [hand, from sources a and b]. For k ≥ 1 let SDC_k be the system called strong Σ¹ₖ-DC₀. It proves that every set lies in a coded βₖ-model. Take k = N+1, and m such models M₀, …, M_{m−1}, each an element of the next. Let δᵢ be the supremum of the well-orders in Mᵢ. A Σ_N statement over the L_γ, γ a countable well-order, is Σ¹_{N+1} [standard]. So each L_{δᵢ} is Σ_N-elementary in the union of these L_γ, and the δᵢ form a chain. That each pattern of order N has a covering in some R_ω↾δ, δ a well-order, is a Σ¹₂ statement, and SDC_{N+1} is conservative over Π¹_{N+1}-CA₀ for Π¹₄ statements. So:
 
 > **Theorem A′.** Π¹_{N+1}-CA₀ proves that every pattern of order N has a covering in some R_ω↾δ, δ a well-order. So it proves that the value e(P) exists for every pattern P of order N.
+
+### 1a. Sources for the β-models
+
+- **a.** J. P. Aguilera, Y. Suzuki, K. Yokoyama, *On some subtheories of strong dependent choice*, arXiv 2411.17415, Theorem 2.7, there quoted as Simpson VII.7.4 and VII.7.6: for i > 0, over ACA₀, strong Σ¹ᵢ-DC₀ is equivalent to "every X lies in a coded βᵢ-model".
+- **b.** The same paper, proof of Corollary 2.15, quoted as Simpson VII.6.20: strong Σ¹ᵢ-DC₀ is Π¹₄-conservative over Π¹ᵢ-CA₀.
+- **c.** *Ranking theories via encoded β-models*, arXiv 2503.20470, Corollary 8.5(2) with Theorem 8.4: the least height for Π¹₂-CA₀ is the least nonprojectible ordinal.
+- Compared: *Determinacy and reflection principles in second-order arithmetic*, arXiv 2209.04082, section 1.1: a as above; strong Σ¹ᵢ-DC₀ is equivalent to Π¹ᵢ-CA₀ for i = 1, 2, and for all i under V = L.
+
+Opened were these papers, at the places named; not Simpson's book. The first version of this note argued inside L; with b that is not necessary.
 
 ## 2. Where Carlson's relation and the relation in L part
 
@@ -92,12 +101,12 @@ So the bounds are true for N = 1, 2 and too large by two steps. Both steps come 
 
 1. **H₃ instead of C₃.** For given Q: do the patterns that the rules put below Q have the same supremum as all values below e(Q)? The program of `pattern-order` can look for a Q where this fails. A proof of H₃ would give the first bound for κ₃.
 2. A relation between Carlson's and that in L: definable with fewer quantifiers than L allows, and with x ≤₁ y possible at small ordinals. No candidate so far.
-3. Look up in Simpson, chapter VII, the two facts used for Theorem A′.
+3. (Done: section 1a.)
 
-## 6. Texts (not applied; TEXT.md belongs to `patterns-text`)
+## 6. Texts (final wording; not applied, TEXT.md belongs to `patterns-text`)
 
 `../patterns-text/TEXT.md`, section 5. Old: "**N ≥ 3.** We know no upper bound, except that κ_N is countable." New:
 
-"**N ≥ 3.** We know only a rough upper bound [hand; no second reader]. If L_α is Σ_N-elementary in L_β, for α < β that are limits of admissible ordinals, then α ≤_N β. So κ_N is at most the height of the least β-model of Π¹_{N+1}-CA₀, and all κ_N are at most that of the least β-model of Z₂. These are not proof-theoretic ordinals; they are larger than all recursive ordinals. If the rules of N:pattern-order decide the order of the values, then κ_N < |Π¹_{N+1}-CA₀|, and sup κ_N = |Z₂| by the citations above. Without a hypothesis we do not know whether κ₃ is a recursive ordinal."
+"**N ≥ 3.** We know only a rough upper bound [hand; no second reader]. If L_α is Σ_N-elementary in L_β, for α < β that are limits of admissible ordinals, then α ≤_N β. So κ_N ≤ σ_N, where σ_N is the least β such that the α < β with L_α Σ_N-elementary in L_β are cofinal in β. And all κ_N lie at or below the least β for which L_β satisfies ZF without the power set axiom. These are not proof-theoretic ordinals; they are larger than all recursive ordinals. Π¹_{N+1}-CA₀ proves that each pattern of order N has a covering [hand; two theorems of Simpson's book are used, as quoted in arXiv 2411.17415]. If moreover the rules of N:pattern-order decide the order of the values, then κ_N < |Π¹_{N+1}-CA₀|; if they do so for every N, then sup κ_N = |Z₂| by the citations above. Without a hypothesis we do not know whether κ₃ is a recursive ordinal."
 
 Same file, "Open", point 2. Old: "Any upper bound for κ₃ by a theory or a notation system." New: "An upper bound for κ₃ by the proof-theoretic ordinal of a theory, or by a notation system; it would follow from point 3 with sound rules (N:kappa-upper)."
