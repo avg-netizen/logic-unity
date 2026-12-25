@@ -27,7 +27,8 @@ Formalizes Timothy J. Carlson, *Elementary Patterns of Resemblance* (APAL 108, 2
    `thm_6_7_exists`, `thm_6_7_unique`):
    existence and uniqueness (up to isomorphism preserving the embeddings) of
    amalgamations of covered patterns, cleanly parameterized over the §5 core interface
-   `Sec5CoreInterface`.
+   `Sec5CoreInterface`. **This record has no instance** (`RoadEmptyHypotheses.sec5_empty`), so the
+   theorems that take it, here and in item 6, say nothing as they stand.
 6. **Definition 6.8, Lemma 6.9, Theorem 6.10 & Corollary 6.11** (`PointedPattern`,
    `c1_eq`/`c1_lt`/`c1_lt1`/`c1_add`/`c1_zero`, `lemma_6_9`, `thm_6_10_*`,
    `cor_6_11_quotient_equiv`):

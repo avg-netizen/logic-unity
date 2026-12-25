@@ -20,6 +20,7 @@ Part II (§§2–3) prerequisites actually invoked in the proof of Theorem 4.4.
 
 All theorems are kernel-checked in Lean 4 with only standard axioms
 (`propext`, `Classical.choice`, `Quot.sound`), **conditional on `Thm44Context`**.
+**This record has no instance** (`RoadEmptyHypotheses.thm44_empty`), so they say nothing as they stand.
 No `sorry`, no `native_decide`, no repository files edited.
 -/
 
