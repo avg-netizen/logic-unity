@@ -171,8 +171,17 @@ theorem survives_short {X : Diagram} {C r : DRow} {b : ℕ} (s : Row.source r b 
   have : List.find? (fun x => decide (x < Row.pivot C)) [b] = none := by simp; omega
   rw [this]
 
+/-- T is covered by X, but of its last row only the first point and the pairs -/
+structure PreCov (φ : ℕ → ℕ) (T X : Diagram) : Prop where
+  mono : StrictMono φ
+  zero : φ 0 = 0
+  one : φ 1 = 1
+  rows : ∀ v, 0 < v → v < T.length → RowOK φ T X v
+  first : ∀ m, First (row T T.length) m → First (row X (φ T.length)) (φ m)
+  pair : ∀ x y, Pair (row T T.length) x y → Pair (row X (φ T.length)) (φ x) (φ y)
+
 /-- **Lemma 4.** -/
-theorem cover_bare {φ : ℕ → ℕ} {T X : Diagram} (cov : Cov φ T X) (T0 : 0 < T.length) (hN : φ T.length = X.length)
+theorem cover_bare {φ : ℕ → ℕ} {T X : Diagram} (cov : PreCov φ T X) (T0 : 0 < T.length) (hN : φ T.length = X.length)
     (shT : ∀ v, 0 < v → v ≤ T.length → Shape (row T v) v) (shX : ∀ v, 0 < v → v ≤ X.length → Shape (row X v) v)
     (p0 : 0 < Row.pivot (last T))
     (gT : ∀ v, Row.pivot (last T) ≤ v → v < Row.lim (last T) → Good (last T) (row T v).pts)
@@ -187,9 +196,9 @@ theorem cover_bare {φ : ℕ → ℕ} {T X : Diagram} (cov : Cov φ T X) (T0 : 0
   have sC' : Shape (last X) N := shX N X0 le_rfl
   have lX0 : row X (φ n) = last X := by rw [hN]; rfl
   have Rp : ∀ x y, Pair (last T) x y → Pair (last X) (φ x) (φ y) := fun x y p => by
-    rw [← lX0]; exact (cov.rows n T0 le_rfl).pair x y p
+    rw [← lX0]; exact cov.pair x y p
   have Rf : ∀ m, First (last T) m → First (last X) (φ m) := fun m p => by
-    rw [← lX0]; exact (cov.rows n T0 le_rfl).first m p
+    rw [← lX0]; exact cov.first m p
   set a := Row.pivot (last T) with ha
   set b := Row.lim (last T) with hb
   have ab : a < b := sC.pivot_lim
@@ -244,7 +253,7 @@ theorem cover_bare {φ : ℕ → ℕ} {T X : Diagram} (cov : Cov φ T X) (T0 : 0
   intro v v0 vl
   rw [lT] at vl
   by_cases vn : v < n
-  · refine (cov.rows v v0 vn.le).congr (shT v v0 vn.le) (fun x hx => o1 x (by omega)) (bare_old v0 vn)
+  · refine (cov.rows v v0 vn).congr (shT v v0 vn.le) (fun x hx => o1 x (by omega)) (bare_old v0 vn)
       (cov.mono (Nat.lt_succ_self v)) fun w w1 w2 => ?_
     have : 0 < φ v := lt_of_le_of_lt (Nat.zero_le _) (cov.mono v0)
     refine bare_old (by omega) ?_

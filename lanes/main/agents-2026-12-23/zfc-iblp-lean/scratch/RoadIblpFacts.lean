@@ -51,6 +51,8 @@ structure Facts (D : Diagram) : Prop where
   acc : Acc Child D
   /-- outside `sound030.ofPath`, `Sound.rows` -/
   shape : ∀ X, Reach D X → ∀ v, 0 < v → v ≤ X.length → Shape (row X v) v
+  /-- outside `Sound.indexed`, `Checked.window`: marks are points of their row -/
+  marks : ∀ X, Reach D X → ∀ v, 0 < v → v ≤ X.length → (row X v).marks ⊆ (row X v).pts
   /-- (U): outside `Sound.always` (`Allowed`) with `Ready` -/
   ready : ∀ X, Reach D X → 0 < Row.pivot (last X) → ∀ m, Ready (copies X m)
   /-- (Strict): outside `allRows030`, `allCopies030`, `Bare.lookup`; see `MarkFacts` -/
