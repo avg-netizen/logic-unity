@@ -1,4 +1,4 @@
-import LogicUnity.CrossRepo.RoadWallsAddCore
+import LogicUnity.CrossRepo.RoadWallsAddUniqueCore
 import LogicUnity.CrossRepo.RoadPatMatAddChain
 
 /-!
@@ -7,9 +7,8 @@ import LogicUnity.CrossRepo.RoadPatMatAddChain
 `Chain R n L g`: points `g 0 < … < g L` with `g i ≤ₖ g j` for all `i < j`, `1 ≤ k ≤ n`.
 
 * `chain_cov`: a finite set, closed under summands, with fewer than `L` points has a covering below `g (L-1)`.
-* `core_lt_chain`: so each point of the core lies below the last but one point of every long chain. Hypothesis `LeastBelow`:
-  least sets lie pointwise below all their coverings (Carlson 2009, Theorem 14.10; not proved here).
-* `core_two_lt`: for order 2 the core lies below `Λ` as soon as there are chains of each finite length below `Λ`.
+* `core_lt_chain`: for orders 2 and 3 each point of the core lies below the last but one point of every long chain.
+* `core_two_lt_iff`: for order 2 the core lies below `Λ` if and only if there are chains of each finite length below `Λ`.
 -/
 
 namespace LogicUnity.CrossRepo.RoadChainsTwo
@@ -82,28 +81,38 @@ theorem chain_cov (hR : presents (· ≤ n) true R) (h1 : 1 ≤ n) (hV : AddClos
   · obtain ⟨i, rfl⟩ := (F.rng x).1 hx
     rw [ef]; exact top i
 
-/-- Every least set lies pointwise below all its coverings (Carlson 2009, Theorem 14.10, for order 2 with addition). -/
-def LeastBelow (R : Rows) (n : ℕ) : Prop := ∀ V, MinSet R n V → ∀ f, ACov R n V f → ∀ x ∈ V, x ≤ f x
+/-- For orders 2 and 3 a least set lies pointwise below all its coverings (from `least_add`). -/
+theorem le_cov (hR : presents (· ≤ n) true R) (n2 : 2 ≤ n) (n3 : n ≤ 3) (hV : MinSet R n V) {f : O → O} (c : ACov R n V f) :
+    ∀ x ∈ V, x ≤ f x := by
+  obtain ⟨e, ce, le⟩ := RoadWallsAddUnique.least_add hR n2 n3 hV.1
+  intro x hx
+  have := hV.fix ce (fun y hy => le id (cov_id V) y hy) x hx
+  exact this.symm.le.trans (le f c x hx)
 
 /-- **Every point of the core lies below the last but one point of each long chain.** -/
-theorem core_lt_chain (hR : presents (· ≤ n) true R) (h1 : 1 ≤ n) (least : LeastBelow R n) {x : O} (hx : Core R n x) :
+theorem core_lt_chain (hR : presents (· ≤ n) true R) (n2 : 2 ≤ n) (n3 : n ≤ 3) {x : O} (hx : Core R n x) :
     ∃ L, ∀ g : ℕ → O, Chain R n L g → x < g (L - 1) := by
   obtain ⟨V, hV, xV⟩ := hx
   refine ⟨V.card + 1, fun g hg => ?_⟩
-  obtain ⟨f, cf, lf⟩ := chain_cov hR h1 hV.1 hg (Nat.lt_succ_self _)
-  exact (least V hV f cf x xV).trans_lt (lf x xV)
+  obtain ⟨f, cf, lf⟩ := chain_cov hR (by omega) hV.1 hg (Nat.lt_succ_self _)
+  exact (le_cov hR n2 n3 hV cf x xV).trans_lt (lf x xV)
 
-/-- **Order 2: the core is bounded by `Λ` as soon as below `Λ` there is a chain of each finite length.** With
-`sourceCore_chains` (the core contains such chains) the supremum of the core is the supremum of the least chains. -/
-theorem core_two_lt (hR : presents (· ≤ 2) true R) (least : LeastBelow R 2) {Λ : O}
-    (h : ∀ L, ∃ g, Chain R 2 L g ∧ ∀ i ≤ L, g i < Λ) : ∀ x ∈ sourceCore 2 true R, x < Λ := by
+/-- **Order 2: the core lies below `Λ` as soon as there are chains of each finite length below `Λ`.** -/
+theorem core_two_lt (hR : presents (· ≤ 2) true R) {Λ : O} (h : ∀ L, ∃ g, Chain R 2 L g ∧ ∀ i ≤ L, g i < Λ) :
+    ∀ x ∈ sourceCore 2 true R, x < Λ := by
   intro x hx
-  obtain ⟨L, hL⟩ := core_lt_chain hR (by omega) least ((core_eq_two hR x).2 hx)
+  obtain ⟨L, hL⟩ := core_lt_chain hR le_rfl (by omega) ((core_eq_two hR x).2 hx)
   obtain ⟨g, hg, hl⟩ := h L
   exact (hL g hg).trans (hl _ (Nat.sub_le _ _))
 
+/-- **The supremum of the core of order 2 is the supremum of the least chains**: `Λ` bounds the core strictly if and only
+if there are chains of each finite length below `Λ`. -/
+theorem core_two_lt_iff (hR : presents (· ≤ 2) true R) {Λ : O} :
+    (∀ x ∈ sourceCore 2 true R, x < Λ) ↔ ∀ L, ∃ g, Chain R 2 L g ∧ ∀ i ≤ L, g i < Λ :=
+  ⟨fun h L => let ⟨g, hg, hm⟩ := PatMat.Add.sourceCore_chains hR L; ⟨g, hg, fun i hi => h _ (hm i hi)⟩, core_two_lt hR⟩
+
 end LogicUnity.CrossRepo.RoadChainsTwo
 
-#print axioms LogicUnity.CrossRepo.RoadChainsTwo.core_two_lt
+#print axioms LogicUnity.CrossRepo.RoadChainsTwo.core_two_lt_iff
 #print axioms LogicUnity.CrossRepo.RoadChainsTwo.chain_cov
 #print axioms LogicUnity.CrossRepo.RoadChainsTwo.core_lt_chain
