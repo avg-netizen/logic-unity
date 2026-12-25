@@ -44,7 +44,7 @@ So ⊲₃ ⊆ ⊲₂ ⊆ ⊲₁. The new row is the second one, and it comes fro
 
 A *realization* of a matrix with n+1 rows is a strictly increasing map from its columns to ordinals > 0 such that i a k-ancestor of j gives f(i) ⊲ₖ f(j). For a nonempty matrix A let v(A) be the least possible value of the last column.
 
-> **Theorem** [hand]. Let n = 1 or 2, and let A be a nonempty matrix with n+1 rows, standard or not.
+> **Theorem** [hand; part 3 now in Lean, for all n ≥ 1: `PatMat.Add.type_std_le_core`, see `../additive-lean/PLAN.md`]. Let n = 1 or 2, and let A be a nonempty matrix with n+1 rows, standard or not.
 > 1. A has a realization, and v(A) lies in Core(R_n⁺).
 > 2. If A[k] is not empty, then v(A[k]) < v(A).
 > 3. So the standard matrices with n+1 rows have order type at most that of Core(R_n⁺).
@@ -105,19 +105,19 @@ What the programs do not check: (R1), (R2), and the choice of X, D and η in the
 
 ## 5. What follows
 
-1. **Core(R₂⁺) has at least the order type of the three-row matrices** [hand, with (R1), (R2) and the isominimal copy from Carlson 2009].
+1. **Core(R₂⁺) has at least the order type of the three-row matrices** [Lean, `type_three_rows`; for the elementary relations, without Carlson 2009].
 2. With the outside theorem and the readings of section 1, that is at least |Π¹₂-CA₀|. Then the claim that notations from the first ω weakly inaccessible cardinals cover Core(R₂⁺) would fail. The compensation conjecture is no longer needed for the conflict, and nothing here speaks against it. The slides' weaker sentence, that Core(R₂⁺) reaches beyond |KPI|, agrees with 1.
 3. The links of this chain, and what each rests on:
 
 | Link | Grade |
 |---|---|
-| three rows ≤ Core(R₂⁺) | hand, one reader (the author) |
-| (R1), (R2), isominimal copies | source, Carlson 2009 |
+| three rows ≤ Core(R₂⁺), with (R1), (R2) and the copy in the core | Lean, for our `presents` and `sourceCore` |
+| our definitions are Carlson's and Wilken's R₂⁺ and core | reading |
 | three rows ≥ Π¹₂-CA₀ | outside theorem, Kreisel's theorem, comparison by reading |
 | ω weakly inaccessibles < Π¹₂-CA₀ | reading, from Arai 2022 and the Stanford Encyclopedia |
 
-Nothing of 2 should go into a text for outside while the first link is by hand only.
+Point 2 still rests on three links that are not in our Lean. Whether it goes into a text for outside is not decided here.
 
-**A proof in Lean.** Target: `Ordinal.type (PatMat.StdLt 3) ≤ canonicalCoreType 2 true`. The copy laws (`RoadPatMatCopy`) and the frame of `RoadPatMatVal` can be used. New are the relations ⊲ₖ, (S), (U), and (R1), (R2) for closed sets from `presents (· ≤ 2) true`. The case with two rows and `canonicalCoreType 1 true` would come first; it needs no ≤₂.
+**In Lean** since `additive-lean`: `Ordinal.type (PatMat.StdLt (n+1)) ≤ canonicalCoreType n true` for n ≥ 1.
 
-**Open.** Whether R_n⁺ reaches n+2 or more rows for n = 2; whether it reaches n+1 rows for n ≥ 3 (a row k+1 with <ₖ between last terms needs, in the step, y <ⱼ c to pass to the copies for 2 ≤ j < k; not studied).
+**Open.** Whether R_n⁺ reaches n+2 or more rows for n = 2. (n+1 rows for all n: proved, lanes D, F, B.)

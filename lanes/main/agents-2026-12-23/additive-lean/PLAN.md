@@ -30,3 +30,19 @@ Hand proof: `additive-rows/NOTE.md`. Namespace `LogicUnity.CrossRepo.PatMat.Add`
 | `RoadPatMatAddTop` | `copy_top`: copies below the last term of c, for a row k ≥ 2 | D |
 | `RoadPatMatAddStep` | realizations, the step, for every row | B |
 | `RoadPatMatAddCore` | existence, value, core, the two theorems | B |
+
+## State: done (25 December 2026)
+
+| Theorem (namespace `LogicUnity.CrossRepo.PatMat.Add`) | Module |
+|---|---|
+| `type_std_le_core`: for n ≥ 1, the standard matrices with n+1 rows have type ≤ `canonicalCoreType n true` | `RoadPatMatAddCore` |
+| `type_two_rows`, `type_three_rows`: the cases n = 1, 2 | `RoadPatMatAddCore` |
+| `add_step`, `rz_expand`: a realization passes to each expansion, below its last value | `RoadPatMatAddStep`, `RoadPatMatAddCore` |
+| `core_rz`: each realization has one in the core, pointwise ≤ it | `RoadPatMatAddCore` |
+| `copy_one`; `copy_top` | `RoadPatMatAddRefl` (F); `RoadPatMatAddTop` (D) |
+
+Official build passed (`scratch/build.log`), axioms propext, Classical.choice, Quot.sound. No step of the hand proof failed. Differences from it: the shift lemma needs no condition on δ; closed sets are replaced by leading terms; the relations from r to later copies follow from the law for copies, so (F4) is not used in the step.
+
+Not in Lean: that `canonicalCore 2 true` is the core that Carlson and Wilken mean [reading: elementary relations, graph of +, minimal realizations closed under summands], and all sizes of matrices in terms of theories.
+
+`scratch/AddStub.lean`, `AddStep.lean`, `AddCore.lean`, `TopStub.lean` are the drafts against stubs; they are not used.
