@@ -4,12 +4,11 @@
 
 ## What is missing
 
-1. **The separation in section 2 rests on two quoted theorems.** That the first of them applies here is an argument by hand.
-2. **No person outside the project has read the proofs or the definitions.** The authors and readers of the results in the table of section 4 are sessions of one language model, Claude (Opus 5.6); some older modules that four of the proofs use come from other models (section 4). For section 1 a second session compared the unprovability statements with their definitions; for most of section 2 this has not been done yet (table in section 4).
-3. **The exact strength of the finite statement is not proved.** One of two directions is; section 5 says which.
-4. The order type of the first system is proved in Lean for certain finite tables of numbers that stand for the expressions. That the expressions have the same type is proved by hand, from lemmas in Lean (section 2).
-5. The names φ(1,0,1,0) and φ(1,1,1,0) are not in Lean. The first is a rewriting by hand of a theorem in Lean. The second is only read off the form of the notations.
-6. Several original papers were not opened (list at the end of section 4).
+1. **No person outside the project has read the proofs or the definitions.** The authors and readers of the results in the table of section 4 are sessions of one language model, Claude (Opus 5.6); some older modules that four of the proofs use come from other models (section 4). For section 1 a second session compared the unprovability statements with their definitions; for most of section 2 this has not been done yet (table in section 4).
+2. **The exact strength of the finite statement is not proved.** One of two directions is; section 5 says which.
+3. The order type of the first system is proved in Lean for certain finite tables of numbers that stand for the expressions. That the expressions have the same type is proved by hand, from lemmas in Lean (section 2).
+4. The names φ(1,0,1,0) and φ(1,1,1,0) are not in Lean. The first is a rewriting by hand of a theorem in Lean. The second is only read off the form of the notations.
+5. Several original papers were not opened (list at the end of section 4).
 
 **Grades.** [Lean]: proved in Lean 4. [hand]: proof on paper, by us. [source]: quoted from a paper that one of our agents has opened. [memory]: quoted without opening a source.
 
@@ -66,10 +65,15 @@ The meaning of the right side of 1 on ℕ is proved in Lean for an inductive typ
 
 **A finite form for N₁.** RCA₀ derives: (F) holds if and only if for every k there is n such that no n of the tables descend where the table number i has at most k + i rows [Lean].
 
-**The two cases are different: ACA₀ does not derive (K₁) ⟹ (K₂)** [Lean + source + hand]. Let E be the nested Cantor normal forms, that is, sums of powers of ω, over 0, one ε-number ε_u for each u in N₁ (the same one for u ≡ v), and one further ε-number K above them. Let E₀ be the part of E without K.
+**The two cases are different: ACA₀ does not derive (K₁) ⟹ (K₂)** [Lean]. No theorem is quoted for this. Let E be the nested Cantor normal forms, that is, sums of powers of ω, over 0, one ε-number ε_u for each u in N₁ (the same one for u ≡ v), and one further ε-number K above them. Let E₀ be the part of E without K. (In Lean the tables stand in place of the expressions of N₁.)
 - RCA₀ derives: if (K₂), then E is a well-order; and if E₀ is a well-order, then (K₁) [Lean]. So if ACA₀ derived (K₁) ⟹ (K₂), then ACA₀ + "E₀ is a well-order" would derive "E is a well-order" [Lean].
-- By J. Walsh, "Reflection ranks via infinitary derivations" (arXiv 2107.03521), Theorem 3.1, ACA₀ + "E is a well-order" proves the consistency of ACA₀ + "E₀ is a well-order" [source; the works cited in its proof were not opened]. His conditions on the order are not met word for word; an isomorphic copy meets them [hand].
-- ACA₀ + "E₀ is a well-order" is consistent, since it is true [Lean]. By Gödel's second theorem [memory; for this system not in Lean] it does not prove its own consistency.
+- Let P be Peano arithmetic with transfinite induction along E₀ for all its formulas. Each sentence without set variables that ACA₀ + "E₀ is a well-order" derives is derivable in P [Lean].
+- Let P* be the coded sequent calculus PAT with a rule for transfinite induction along E₀. RCA₀ derives: if E is a well-order, then P* has no derivation of the empty sequent [Lean]. This is Gentzen's reduction, with notations in E: a derivation of the empty sequent would give a descending sequence in E.
+- By Gödel's second theorem, with all its conditions proved in Lean for P and P*, P does not derive that P* has no derivation of the empty sequent [Lean]. So ACA₀ + "E₀ is a well-order" does not derive "E is a well-order".
+
+This says nothing about ACA₀ with induction for all formulas: whether that system derives (K₁) ⟹ (K₂) is not shown here. The argument with E does not carry over, since there "E is a well-order" follows from "E₀ is a well-order" [hand].
+
+A theorem of J. Walsh, "Reflection ranks via infinitary derivations" (arXiv 2107.03521), Theorem 3.1, gives the same separation, together with Gödel's second theorem for ACA₀ + "E₀ is a well-order" [source; that it applies to an isomorphic copy of E: hand]. The proof in Lean does not use it.
 
 **What was known.** That a case of Kruskal's theorem is equivalent over RCA₀ to a well-order is a known kind of result: for binary trees and ε₀ see Freund, Remark 6.10, where it is ascribed to de Jongh [source]; for trees with labels in a well-partial-order see Buriola and Weiermann, arXiv 2511.11196, Theorem 3.1 [source]. We have not found the two equivalences above, or their separation, stated in this form. The search was short.
 
@@ -117,16 +121,17 @@ All names are in the Lean namespace `LogicUnity.CrossRepo.WeakBase`, except the 
 | ACA₀, also with full induction, does not derive "no descent of tables" | `Unprov.eps_unprov`, `Gts.Unp.sox_nd` | yes |
 | Π¹₁-CA₀ derives (F), (K₁), (K₂), no descent of tables and none in N₂; ACA₀ none of them | `Unprov.between` | no |
 | RCA₀: (K₂) ⟺ no descent in N₂; the same with exchange in h | `Uni.fo_mo_iff_prv`, `Uni.sw_mo_iff_prv` | no |
-| ACA₀ does not derive (K₁) ⟹ (K₂), *if* ACA₀ + "E₀ is a well-order" does not derive "E is a well-order" | `Uni.sep_of` | no |
-| ACA₀ + "E₀ is a well-order" is consistent | `Uni.nzer_consistent` | no |
+| ACA₀ does not derive (K₁) ⟹ (K₂) | `SepG.sep` | no |
+| ACA₀ + "E₀ is a well-order" does not derive "E is a well-order" | `SepG.next_not` | no |
+| RCA₀: E is a well-order ⟹ P* has no derivation of the empty sequent; P does not derive this conclusion | `Sep.con_of_next`, `SepG.tlx_con` | no |
 | The two laws of section 3: notations to terms, for N₁ and N₂ | `WoK.QQ_refl`, `Swo.QM_refl` | no |
 | The two lemmas on names: allowed terms, descent | `Wob.quo_mem`, `Wob.V_quo` | no |
 | Completeness of the calculus | `Syn.prv_iff` | yes |
 | Order type for N₁, as tables | `LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.Calibration.qi_type` | none found in our notes |
 
-**Older parts by other models.** By a trace of the constants that the proofs use, four theorems of the table rest in part on modules that the project ascribes to other language models: `Ftm.ftm_nat` (truth of (F)) and `Uni.nzer_consistent` (the consistency used in the separation) on one such module, `Unprov.between` on one, `qi_type` on at least thirty. Lean checks these proofs like all others.
+**Older parts by other models.** By a trace of the constants that the proofs use, four theorems of the table rest in part on modules that the project ascribes to other language models: `Ftm.ftm_nat` (truth of (F)) and `SepG.sep` (the separation) on one such module, `Unprov.between` on one, `qi_type` on at least thirty. Lean checks these proofs like all others.
 
-**By hand:** that N₁ and the tables have the same order type; the name φ(1,0,1,0); that Walsh's theorem applies. **Quoted:** Walsh's theorem; Gödel's second theorem for ACA₀ + "E₀ is a well-order"; everything under "What was known". No other statement in the table depends on a quoted theorem.
+**By hand:** that N₁ and the tables have the same order type; the name φ(1,0,1,0); that Walsh's theorem gives the separation too. **Quoted:** everything under "What was known", and Walsh's theorem. No statement in the table depends on a quoted theorem.
 
 **How to check.** The repository is private; one needs a copy of it. Lean 4.32.0-rc1 with mathlib; in the folder `lean`:
 
@@ -146,5 +151,5 @@ One direction of the theorem for N₁, from (K₁) to the well-order, has a comp
 - **No bound** for n in (F), and nothing on how fast n grows with k.
 - **Not the fewest symbols, not the smallest bound.** For the terms over c and f alone nothing is said about ACA₀ with induction for all formulas.
 - **The unprovability is proved in Lean,** with its usual means, not in RCA₀.
-- **The separation is not a theorem of Lean.** In Lean it has the hypothesis stated in the table.
+- **The separation is for ACA₀** and the systems it contains, not for ACA₀ with induction for all formulas.
 - **Only these symbols.** Nothing is said here about Kruskal's theorem for other finite lists of symbols, or for all finite trees.
