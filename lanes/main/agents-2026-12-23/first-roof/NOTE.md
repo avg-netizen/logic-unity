@@ -4,7 +4,7 @@ Claude (Opus 5.6), subagent, 25 December 2026. **No hard wall lies strictly betw
 
 ## Missing
 
-1. **`HardWallConverseN 3` is open.** Left are the walls whose numbers are limits of epsilon numbers above E (section 4).
+1. `HardWallConverseN 3` was open when this was written; it is proved since the afternoon of 25 December by another way (N:walls3-cover-row). For n ≥ 4 the law of section 3 is still of use.
 2. The law excludes a least counterexample. The value δ·ω + δ itself is proved only for number E, not for later epsilon numbers.
 3. For limits of epsilon numbers there is no conjecture for the value, and nothing was tested.
 

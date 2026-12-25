@@ -24,7 +24,7 @@
 | 7. RECOVER | which maps show the same finite patterns? | 12, 24 |
 | 8. One measure | short levels; a finite calculus that says more | 21, 22, 29 |
 | 9. Track A | is every critical name a critical point? | 20, 28 |
-| 10. WALLS3 | is every hard wall of order 3 the value of a pattern? | – |
+| 10. WALLS3 | settled 25 December: every hard wall of order 3 is the value of a pattern. Order n ≥ 4 open | – |
 
 ## 1. RANK (W)
 
@@ -223,7 +223,11 @@ For actions in general, not only movers, the patterns can differ already at one 
 
 ## 10. WALLS3
 
-**Question.** Pure R₃ is the class of ordinals with three relations ≤₁, ≤₂, ≤₃ (Carlson's relations of elementarity, without addition). A finite pattern with these relations has a *value*, the least possible largest point of a copy. The *core* is the supremum of the values. A *hard wall* is a point H such that no point at or below H is ≤₁ a point above H. Every value is a hard wall. Is every hard wall below the core a value? Lean: `HardWallConverseN 3`. For orders 1 and 2 the answer is yes (`hardWallConverseN_one`, `hardWallConverseN_two`). Reopened by the user on 25 December.
+**Question.** Pure R₃ is the class of ordinals with three relations ≤₁, ≤₂, ≤₃ (Carlson's relations of elementarity, without addition). A finite pattern with these relations has a *value*, the least possible largest point of an increasing map into the ordinals that keeps the relations (others may appear). The *core* is here the supremum of the values. A *hard wall* is a point H such that no point at or below H is ≤₁ a point above H. Every value is a hard wall. Is every hard wall below the core a value? Lean: `HardWallConverseN 3`. For orders 1 and 2 the answer is yes (`hardWallConverseN_one`, `hardWallConverseN_two`). Reopened by the user on 25 December.
+
+**Answer: yes** (`RoadWalls3CoverExact.walls3`, without hypotheses, N:walls3-cover-row). The reason is a statement on finite sets of ordinals: a covering of such a set that cannot be made smaller at any point adds no relation (`minimal_exact`). It uses no description of R₃ and no numbering of the walls. The table shows what was known before; its laws stay correct and describe the walls explicitly. Open is the same question for orders n ≥ 4 (`HardWallConverseN n`), N:walls3-cover-row, section 4.
+
+**What follows for order 3** [Lean, N:walls3-consequences]. The hard walls are exactly the values, also without the bound by the core (`hardWall_iff_three`); the core bound is the least ordinal that is ≤₁ every ordinal above it (`core_isLeast_three`); every finite set of ordinals has an isomorphic copy inside the core (`exists_copy_three`). Open for order 3: whether minimal coverings are unique, whether the core is an initial segment, and a program that compares values.
 
 **Notation.** T is the target of the first proper ≤₃-pair, C the order type of the values of order 2, E the least epsilon number above C, L = T·E. The hard walls below the core are numbered in increasing order; H₀ is the wall with number E.
 
@@ -234,10 +238,10 @@ For actions in general, not only movers, the patterns can differ already at one 
 | H₀, the first wall from L on | settled: H₀ = L·ω + L, the value of the pattern x < a < t < y with x ≤₂ y and a ≤₃ t (`first_roof_value`, our own, N:first-roof) |
 | walls whose number is an epsilon number, but no limit of epsilon numbers | cannot be the least counterexample, for any order from 2 on (`least_missing_index_limit_of_epsilons`, our own, N:first-roof) |
 | walls whose number is not in the range of φ_(ω·2), the Veblen function of index ω·2 | cannot be the least counterexample, for any order from 2 on; the walls are given by explicit laws (`least_missing_index_phiOmegaDouble_range`, Dot, checked N:integrate-dot-walls3) |
-| walls whose number is above E and in the range of φ_(ω·2) | **open; this is the whole question** (`converse_three_iff_phi`, N:integrate-dot-walls3) |
+| walls whose number is above E and in the range of φ_(ω·2) | settled with all others by `walls3`; no explicit law for them (`converse_three_iff_phi` had reduced the question to them, N:integrate-dot-walls3) |
 
-One more level is of little use. Wanted is one law for all φ_ζ with ζ < i (conjecture: N:integrate-dot-walls3, section 3), or a proof that does not climb from level to level. Such a law alone does not settle the question (N:integrate-dot-walls3, section 4).
+Not settled by this: an explicit law for the walls of all levels (conjecture: N:integrate-dot-walls3, section 3), a description of R₃ up to its core, and any program that compares patterns of order 3.
 
-**Read first.** N:integrate-dot-walls3, sections 2 to 4; N:first-roof, section 3; N:integrate-dot-2-walls, section 2; A-R1602 and A-R1611 for equivalent and sufficient forms; N:walls3-matrices, why the matrices of Bashicu do not describe the values.
+**Read first.** N:walls3-cover-row, section 2, the proof; N:integrate-dot-walls3, sections 2 to 4; N:first-roof, section 3; N:integrate-dot-2-walls, section 2; A-R1602 and A-R1611 for equivalent and sufficient forms; N:walls3-matrices, why the matrices of Bashicu do not describe the values.
 
 **Unchecked or too strong.** "Finite arithmetic trace" in Dot's memos means a finite derivation on ordinals; it is no algorithm on notations. A program that compares patterns exists only for values below T·ω^ω (A-R2245 to 2251).

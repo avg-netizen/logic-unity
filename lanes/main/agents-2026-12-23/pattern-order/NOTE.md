@@ -81,7 +81,7 @@ Between x ≤₃ y, T finds pairs ≤₃, but only T⁺ says that x ≤₂ holds
 
 ## 5. What this gives for `HardWallConverseN 3`
 
-Nothing directly. The rules carry only positive information (coverings), and C₃ would decide the order of the code values. `HardWallConverseN 3` says that there are no other hard walls, and a hard wall is
+(`HardWallConverseN 3` is proved since 25 December, without these rules: N:walls3-cover-row.) Nothing directly. The rules carry only positive information (coverings), and C₃ would decide the order of the code values. `HardWallConverseN 3` says that there are no other hard walls, and a hard wall is
 defined by relations that fail. By A-R1602 the missing step is that reflection of coverings gives ≤₁; no rule here says that. A list of all values with explicit sequences below each would only name
 the places where a counterexample could lie: between the supremum of the values below a value β and β itself.
 
@@ -219,6 +219,6 @@ So the next question is: **are limits of ≤₃-successors that have a ≤₂-su
 - **None of the four can be decided by D, W, R, T⁺** (`GeminiPatOrdFourPairs.all_four_pairs_undecided_by_DWRT`). This contains the theorem of section 8 and the three pairs that had only a random test. The same file proves (T) and (Re) for the relations after a step, for all N and all sizes (`stepRel_trans`, `stepRel_respect`).
 - **For every N ≥ 3** there are patterns Q_N with t+5 and B_N with t+3 points, t = ⌊(N−3)/2⌋, with equal values, Q_N ⊢ B_N, and neither Q_N ⊢ B_N⊕• nor B_N ⊢ Q_N (`GeminiPatOrdRefuteAllCN`: `canonicalValue_QN_eq_BN`, `QN_covers_BN`, `QN_not_strict_BN`, `BN_not_covers_QN`).
 - **The new sound rule** (`limit_source_reflection`; for higher rows `limit_source_reflection_tower`): if a₀ ≤ₘ a₁ ≤₁ a₂, m ≥ 3, there is, above any bound below a₀, a point p₀ < a₀ with p₀ ≤₂ a₀, such that a₀ and every d with a₀ ≤₂ d are limits of ≤ₘ-successors of p₀. This is what was missing in P.
-- **By hand:** the Lean theorems speak of stages by R and T⁺ and one covering at the end; that D and W can be done last is 6.2(a).
+- **Derivations in any order:** the theorems above speak of stages by R and T⁺ and one covering at the end. That D and W can be done last (6.2(a)) is now in Lean, with the rules as in section 1 and closure under the laws (`RoadPatOrdNotCN.derives_iff_covered`), and with it the full statement that C_N is false for N ≥ 3 (`not_CN`; N:walls3-cover-row).
 - **Open:** whether the rules with the new one are complete, for N = 3 or any N ≥ 3. So a program that compares the values for N ≥ 3 is not given. H_N (blocked row 33) is neither proved nor refuted; that C_N implies it helps for N ≤ 2 only.
 - **The threshold** (`limit_closure_threshold_iff`): a limit β of ≤ₘ-successors δ of a with δ ≤ᵣ β is always a ≤ₘ-successor of a if and only if m ≤ r + 2 (r ≤ m, m ≥ 2; r = 0 means no condition). So for ≤₃ the condition δ ≤₁ β is enough, as guessed above, and for ≤₄ it is not.
