@@ -199,5 +199,8 @@ Candidate A (Qi's tapes and what is built on them, `I1-PROGRAMME.md`, section 2;
 | 6 (7). Does `mmp` count as a level with moving maps? | no; the condition `Own` is no longer proposed |
 | 7 (1, 2). Does the side line on one measure end: no new levels, ONE MEASURE (a) closed? | yes |
 | 8 (6). Does work on two measures start? | no, not now |
+| 9 (new, 25 December). May the comparison of Qi's tapes with the outside iBLP order go on, on the upper side (ranks without a large cardinal; next to the shelved block)? | yes, as one trial with a fixed end |
+| 10 (new). May the comparison of patterns of order 3 by rules (C₃) go on? It implies the statement of blocked row 33. | yes, C₃ only; at the first stop it goes to another model |
+| 11 (new). Do the texts for outside go out, and after which checks? | the one on Laver algebras first, after two checks; the others later |
 
 Dropped: 5 (a separate Lean project), because its purpose has been reached without it (`kt_cod_prv`).
