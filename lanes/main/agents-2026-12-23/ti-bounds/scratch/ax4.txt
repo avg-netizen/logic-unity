@@ -1,0 +1,10 @@
+'LogicUnity.CrossRepo.WeakBase.Rac.Tib.fnd_rft₀' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Rac.Tib.ftm_rft₀' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Rac.Tib.strength' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Exact.ndx_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Exact.tp_of_ndx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Exact.condND' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Exact.fnd_bn_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Exact.ndx_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Exact.aca_nd_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+bigrun: exit 0, peak 5298 MB
