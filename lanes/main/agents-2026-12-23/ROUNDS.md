@@ -126,6 +126,8 @@ Common rules for this stretch: work on `main`; read `lanes/main/BLOCKED-OPUS56.m
 | C | the count of the strength for the computable relation itself: is the isomorphism `iso_run` provable in the theory? | `count-program` | done 17:27 [hand]: the computable order itself is proved well-ordered in the theory, the passage needs ACA₀ only; C rests |
 | B | second reading of the count (`count-two`, `count-program`), the only hand part of the main result | `read-count` | done 17:34: both counts hold, one repair (sums over a well-order) and three additions; B rests |
 | E | the repairs of `read-count` into `additive-text/TEXT.md`, section 6 | `additive-text-4` | done 17:36; E rests |
+| C | one tape whose rank is at least the ordinal of Z₂? the obstacle (d) of `zfc-one-tape` is false, so the search is open again | `one-tape-2` | running |
+| B | what the well-orderedness of all C_k^∞ says over a weak theory: not provable in Π¹₂-CA₀, equivalent to a reflection principle? | `chains-reverse` | running |
 | F | new Gemini files since 16:49: order of patterns (row 35) and RECOVER | `integrate-gemini-11` | done 17:27: eleven RECOVER modules filed, the question stays open; PatOrdLSRIncomplete (row 35) had no memo yet |
 | E | `additive-text/TEXT.md` as one text on the exact strength of order 2 with addition | `additive-text-3` | done 16:56: one text, main theorem on order 2 with addition; E rests |
 | D | the core of R_ω and the ordinal of Z₂, from end to end in the sandbox (so far by citation) | `romega-z2` | running |
