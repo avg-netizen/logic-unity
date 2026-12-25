@@ -1,0 +1,11 @@
+import LogicUnity.CrossRepo.GeminiMeasTermCalculus
+open LogicUnity.CrossRepo.GeminiMeasTermCalculus
+#print axioms termPresented_occurs_iff
+#print axioms termPresented_has_least_copy
+#print axioms termPresented_least_compare_iff
+#print axioms termHull_recovery
+#print axioms termDiag_determines_occurs
+#print axioms termDiag_determines_compare
+#print axioms charFn_sees_measure
+#print axioms ki_termPresented_has_least_copy
+#print axioms ki_unary_swap_no_least_copy

@@ -1,0 +1,3 @@
+info: LogicUnity/CrossRepo/GeminiPatOrdRefuteAllCN.lean:2347:0: 'LogicUnity.CrossRepo.GeminiPatOrdRefuteAllCN.BN_not_covers_QN' depends on axioms: [propext, choice, Quot.sound]
+Build completed successfully (3918 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 1435380 kB

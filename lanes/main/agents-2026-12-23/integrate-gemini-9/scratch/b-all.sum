@@ -1,0 +1,4 @@
+Some required targets logged failures:
+- LogicUnity.CrossRepo.GeminiTrackAInvPullback
+error: build failed
+EXIT 1 ; PEAK anonymous memory of a descendant: 6056624 kB

@@ -1,0 +1,29 @@
+'LogicUnity.CrossRepo.GeminiMeasTermCalculus.termPresented_occurs_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.GeminiMeasTermCalculus.termPresented_has_least_copy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.GeminiMeasTermCalculus.termPresented_least_compare_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.GeminiMeasTermCalculus.termHull_recovery' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.GeminiMeasTermCalculus.termDiag_determines_occurs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.GeminiMeasTermCalculus.termDiag_determines_compare' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.GeminiMeasTermCalculus.charFn_sees_measure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.GeminiMeasTermCalculus.ki_termPresented_has_least_copy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.GeminiMeasTermCalculus.ki_unary_swap_no_least_copy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+bigrun: exit 0, peak 38 MB
+EXIT 0
