@@ -130,3 +130,31 @@ not use Qi's bound. It says nothing on ZFC, and not whether the periods are unbo
 - Axioms of all theorems named in 5a and 5b: `propext`, `Classical.choice`, `Quot.sound`.
 - Kernel replay from nothing, with everything imported (`leanchecker --fresh`): `Successor` (with `IBLP030`) 114 s with waiting, `ZConclusion` 112 s; both exit 0.
 - Text search as in section 3: nothing found in the files used.
+
+## 6. How the results fit, and what is of use here
+
+- The two results on ordinals use one definition of presentation, one coding of the matrices and one order; the second project imports the first. Together:
+  |ACA₀| = ε₀ = 1 row, |Π¹ₙ-CA₀| = n+1 rows for every n, and |Z₂| = all matrices, strictly increasing in n (`pto_strictMono`, `fragment_lt_full_bms`).
+  The value for two rows agrees with the known one, ψ₀(Ω_ω) for Π¹₁-CA₀ (known from the literature, not proved there).
+- Citable for I-1 and I-2, with "Lean, built and replayed by us as stated in this note": the calibration by rows. So the question "patterns of order n against
+  matrices of n rows" (`literature-problems/NOTE.md`, section 2) now has a fixed second side: a map between patterns of order n and matrices with h
+  rows, in either direction, gives a comparison with Π¹ₕ₋₁-CA₀. Whether there is such a map I have not examined.
+- `Segment.independent_all`: the minimum principle for the matrices below (0^{n+2})(1^{n+2}), in the coding given there, is independent of Π¹ₙ-CA₀.
+- The Zermelo result bears on `CONJECTURES.md`, LU-A-T3, and on nos. 1 and 4 of `literature-problems/NOTE.md`. If the periods of all Laver
+  algebras tended to infinity provably in PA (Conjecture 1 of Aguilera and Iannella as printed), PA would prove that the first-row periods of the tables of size 2^m
+  are unbounded; now not even Z with all true Π⁰₁ sentences proves that. That argument (restrict to sizes 2^m) is by hand. It replaces the use of
+  Qi's bound there. For "A_∞ is free" one needs in addition that its equivalence with unbounded periods is provable in Z (Dougherty and Jech; not looked up).
+- None of this may be copied: no licence covers the parts named. Adam P. Goucher and hzyhhzy are to be cited with the commit; both projects say that a language model did
+  much of the work.
+
+## 7. What was not checked
+
+- The proofs themselves were not read, only the statements and the definitions they rest on. For the proofs we rely on Lean's kernel.
+- Kreisel's step from this definition of the ordinal to the usual one (sections 3 and 4): by hand, from the literature.
+- Hunter's Definition 1.1 was compared from memory and by two computed values, not with the paper open.
+- The checker is the kernel of the same toolchain, not an independent one. The compiled Mathlib files are those of Mathlib's own cache.
+- The authors' own build commands (`lake build`, `check.py`, `verify.py`) were not run, see section 2.
+- Of the other files in `laver-table-results` (large cardinals, q(5), Z₂, Busy Beaver) nothing was built. The proof of 5a was looked at only in outline.
+- iBLP against DEN2, and the paper on Z₃.
+
+Everything is still in `~/outside/` on the T14 (sources, compiled files, logs, scripts); it can be deleted as a whole.
