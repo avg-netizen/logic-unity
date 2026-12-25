@@ -84,3 +84,13 @@ Passed on the main machine, **state 83ceb55**: six roots, 16981 jobs, exit 0; 0 
 * **Cost:** three side by side, 11074 seconds of run time; at most 128 seconds (`WilkenBridgePostLandmarkFirstBandNativeWalls`) and 3.7 GB (`GeminiCrossRootEpsTransfinite`).
 * **Still trusted:** Mathlib, the toolchain and the neighbouring projects (437 modules of these are used; their compiled files are the ones that were replayed on 23 December, but their sources were not compared). The limits of `leanchecker` named above hold here too. Not in it: `GeminiCrossRootOrdECallOut` and what was committed after 83ceb55.
 * **Files:** `../replay-all/scratch/`: `under.py` (finds the modules underneath and what is due), `under.txt`, `todo.tsv` (with reasons), `list-c.txt`, `results-c.tsv`. For another list: `LIST=<file> worker.sh N <new letter>`, `state.py <file>`.
+
+## Build of 25 December, 14:14 to 14:16, with the inbox of 25 December
+
+Passed on the main machine, **state 5d700f4**: six roots, 17334 jobs, exit 0; 0 name clashes over 19588 modules, before the build (19581 modules) also 0; one import of all 2643 modules of `own.txt`; axioms of all their constants (271541 reached, 194437 of them theorems): propext, Classical.choice, Quot.sound. New since 83ceb55: 330 modules.
+
+* **Ours, 43:** `RoadIblp*` (20, end `RoadIblpFive`), `RoadWalls3*` (4, `RoadWalls3SecondLimit`), `RoadDisplay*` (3), `RoadMatrix*` (3), `MatrixTape*` with `ParentMatrix` (10, `MatrixTapeCore`), `MatrixValue`, `QiControl`, `QiUnprovable`. The last 13 do not begin with `Road` and are now in `scratch/filed.txt`, so that they count.
+* **Dot, 235:** `DotWalls3EpsilonRoof*` (132), `DotWalls3Transfinite*` (30), `DotRankD2Outer*` (22), `DotRankRelativeMacro*` (16), `DotWitness{ForkRecord,GeneralRecord}*` (24), `DotIClosureCorePredecessor*` (11).
+* **Gemini, 52:** 23 `GeminiRecover*`, the 28 end modules of N:integrate-gemini-9, `GeminiPatOrdLimitThreeAdditive`.
+
+The end modules by Dot and Gemini stand by name in the root files (`roots.py`, `rest.py`). Section 5 of `MODULES.md` has the single lines, and in 5.12 one line per group. Not in it: `GeminiCrossRootOrdECallOut` (memory), `RoadPatMatAddChain` and `RoadPatOrdNotCN` (committed during the build), and everything uncommitted.

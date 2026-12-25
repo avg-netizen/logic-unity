@@ -1129,7 +1129,7 @@ Each of the ten was compiled once without the import, without an error. Nothing 
 
 ## 5. The other modules, all tracks
 
-Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. This section lists the 1327 other modules `Road*.lean`, one line each: the title in the head of the file and the first theorem or definition named there. It is made by `lanes/main/agents-2026-12-23/last-build/scratch/modules.py`; what rests on these modules is not computed. "+" means: added after 24 December, 11:27. Whose draft or operations a module uses is said for the modules with "+", and for a few others, where the head of the file or a note says it; some modules of the last part, from before 22 December, may be by other agents. For what is by Gemini or Dot among the *imports*, see the heads of the root files `RoadRoot*.lean`; these build whole tracks, `RoadRootRest` the modules outside the five tracks, and are not listed here.
+Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. This section lists the 1357 other modules `Road*.lean`, one line each: the title in the head of the file and the first theorem or definition named there. It is made by `lanes/main/agents-2026-12-23/last-build/scratch/modules.py`; what rests on these modules is not computed. "+" means: added after 24 December, 11:27. Whose draft or operations a module uses is said for the modules with "+", and for a few others, where the head of the file or a note says it; some modules of the last part, from before 22 December, may be by other agents. For what is by Gemini or Dot among the *imports*, see the heads of the root files `RoadRoot*.lean`; these build whole tracks, `RoadRootRest` the modules outside the five tracks, and are not listed here.
 
 ### 5.1 CROSS-ROOT without one measure and Track A (69)
 
@@ -2393,16 +2393,16 @@ Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. T
 - **`RoadMixedSetFit`** Mixed sets, part 3: a chart does not show its tape. `outside`
 - **`RoadMixedSetLink`** Mixed sets, part 1: rows that follow from rows. `link`
 
-### 5.9 Other rows of the roadmap (89)
+### 5.9 Other rows of the roadmap (119)
 
 - **`RoadClosureETwoPins`** + One row of E with two fixed low pins. `two_wall`
 - **`RoadClosureEWalls`** + From one wall of E to a larger one. `wall_add`
 - **`RoadClosureICofinal`** + Cuts cofinal below S: a changed row is one row with a single high point, the same for all late copies.
 - **`RoadClosureICore`** + A failure of `S = K` with a last cut and `S` a positive core: one gained row. `last_cut_row` *(uses theorems by Dot and Gemini)*
 - **`RoadClosureIHead`** + Class I: a failure of `S = K` always shows at a head that is a positive core in [a, S). `eq_iff_core_heads_kept` *(uses theorems by Dot and Gemini)*
-- **`RoadDisplayLongChart`** Finite charts with long extensions give displays of every finite size. `available_of_longCharts`
-- **`RoadDisplayWeak`** What the rank of a whole width needs: weak displays, long lists, certificates; at width four only reflection is left. `ranked_of_weak`, `weak_four`
-- **`RoadDisplayWidth`** One display with n+1 points gives a rank to every valid tape of width at most n; the converse question. `ranked_of_display`, `Converse`
+- **`RoadDisplayLongChart`** + Finite charts with long extensions give displays of every finite size. `available_of_longCharts`
+- **`RoadDisplayWeak`** + What the rank of a whole width needs: weak displays, long lists, certificates; at width four only reflection is left. `ranked_of_weak`, `weak_four`
+- **`RoadDisplayWidth`** + One display with n+1 points gives a rank to every valid tape of width at most n; the converse question. `ranked_of_display`, `Converse`
 - **`RoadELeast`** Parameter closure of `E` through least realizations: what the route needs, and where the second hypothesis can fail. `core_iff_low`
 - **`RoadFiniteProofAudNota`** FINITE PROOF: arithmetic of the notations below ε₀ by induction on notations.
 - **`RoadFiniteProofAudOrder`** FINITE PROOF: the canonical order is a strict linear order, without ranks.
@@ -2413,6 +2413,29 @@ Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. T
 - **`RoadFiniteProofSec`** FINITE PROOF, second reading: recursive predicates, and a fold in place of a nested recursion. `ex`
 - **`RoadFiniteProofUpChain`** FINITE PROOF, upper bound: the covering of recognized tapes is a pullback of the tree embedding.
 - **`RoadFiniteProofUpType`** FINITE PROOF, lower end: the order type of the canonical order is above ε₀.
+- **`RoadIblpCall`** + Rule M: the tape's own scan, the cut of the diagram, and one covered call (`cover_M`).
+- **`RoadIblpCopy`** + Lemma 4 of `iblp-trial/HAND.md`: the bare copy of a covered tape is covered by the bare copy.
+- **`RoadIblpCover`** + The covering of a tape by a diagram, and Lemma 7 of `iblp-trial/HAND.md` as a whole: if the bare copies are covered, with ladders, then so are the completed ones (`cover_scan`).
+- **`RoadIblpD`** + Every tape covers itself; the tape D.
+- **`RoadIblpDiagram`** + Diagrams of the iBLP system and their operation, own definitions from the published text (`way_before_native`).
+- **`RoadIblpFacts`** + The outside facts, as hypotheses in our own words, and what they give at every stage of a scan. `Facts`
+- **`RoadIblpFive`** + The covered five-row tapes of `zfc-iblp`, section 4: a decidable form of the covering, and the 37 tapes that were on the list without a theorem. `five_ranked`
+- **`RoadIblpLadder`** + One row of a ladder under both completions: the core of Lemma 7 of `iblp-trial/HAND.md`.
+- **`RoadIblpLimit`** + The limit rule (Lemma 8 of `iblp-trial/HAND.md`): repeated copies by a control row {a, n} of step 1.
+- **`RoadIblpMarks`** + The new pairs of a completion by marks: the j-th point of the record of a mark b is paired with b+j (`markC_new_pair`).
+- **`RoadIblpNative`** + The native completion of a row: every old pair stays a pair of every member of the family, and the new pairs.
+- **`RoadIblpOrder`** + Lemma 6 of `iblp-trial/HAND.md`: completing from the last row to the first (`Fd`) gives the same as completing from the first to the last (`Gw`, `scanG nativeT`).
+- **`RoadIblpRank`** + The three kinds of calls together, and the end of every run. `covered_acc`
+- **`RoadIblpRaw`** + Raw tapes as diagrams without marks: rows, validity, and the bare copy.
+- **`RoadIblpRows`** + Rows of iBLP diagrams as finite sets of points, own definitions (from the published text, `sources/qi-repo-definitions-of-iblp.txt`).
+- **`RoadIblpRuleE`** + The limit rule of raw tapes is `callE`, and the end: from the outside facts, every valid, settled, covered raw tape has a rank. `covered_ranked`
+- **`RoadIblpRuleM`** + Rule M of raw tapes is `callM`; settled tapes stay settled.
+- **`RoadIblpRungs`** + Ladders: after both completions of all rows a ladder is again a ladder (`Ladder.final`).
+- **`RoadIblpScan`** + What the completion of a whole diagram does: the scan written as one statement on places (`Done`).
+- **`RoadIblpWays`** + Tools for the ladder lemma: renamed rows, ways, what `between` contains, and all pairs of a member of the family of a medium row.
+- **`RoadMatrixBridge`** + Bashicu matrices: number form and parent form. `form_expand`
+- **`RoadMatrixCovers`** + Covers of matrices in parent form, and calls. `expansionsEnd_of_callsEnd`
+- **`RoadMatrixTapeTypes`** + The ranks of the matrix tapes and the order types of the standard matrices. `rankWitness_type`
 - **`RoadOneMeasureBelow`** + One measure: all short levels below θ, if some κ₀ < θ has a long measure. `clubs_in`
 - **`RoadOneMeasureBelowMap`** + Below a long measure on θ: the next cardinal of κ in L[V] is below θ. `plus_lt`
 - **`RoadOneMeasureInside`** + One measure: a short first level on κ < κ' that lies in L[V']. `crit_tail`
@@ -2473,6 +2496,10 @@ Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. T
 - **`RoadStem256`** The triple 2 ↦ 4 ↦ 256.
 - **`RoadStem256Base`** Rows of sixteen numerals from one saturated orbit.
 - **`RoadStem256Levels`** The four base levels 0, 4, 8, 12 and the numeral 15.
+- **`RoadWalls3EpsLaw`** + The law for walls after an epsilon number; the converse need only be shown for limits of epsilon numbers. `converse_iff_limit_of_epsilons`
+- **`RoadWalls3FirstRoof`** + What is left of `HardWallConverseN 3` after Dot's modules `DotWalls3Transfinite*`. `converse_iff_epsilon`
+- **`RoadWalls3FirstRoofValue`** + The first new wall of order 3. `first_roof_value`
+- **`RoadWalls3SecondLimit`** + The wall converse after the exact laws for the first limit of the Veblen functions and the finite steps after it (Dot). `converse_iff_phi`
 - **`RoadWilkenSvo`** Agreement at all indices below the small Veblen ordinal.
 - **`RoadWilkenSvoNative`** The first native parameter and the wall at a finite-arity Veblen value with small index.
 - **`RoadWilkenSvoRepaired`** The repaired wall at a finite-arity Veblen value, and the list version of the residual test.
@@ -2488,9 +2515,9 @@ Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. T
 - **`RoadmapStep`** What the one-step inequality in REPLY actually tests. `test_iff`
 - **`RoadmapTriples`** Extra universal laws for canonical ternary reflection. `fixedPair`
 
-### 5.10 Results by Gemini, filed on 24 December after 14:47 (34)
+### 5.10 Results by Gemini, filed since 24 December, 14:47 (86)
 
-Statements checked by one of our sessions (N:integrate-gemini-1, -2, -3, -4, -5, -7); the proofs by Lean. Earlier files `Gemini*` are not listed here.
+Statements checked by one of our sessions (N:integrate-gemini-1, -2, -3, -4, -5, -7, -8, -9); the proofs by Lean. Earlier files `Gemini*` are not listed here.
 
 - **`GeminiClosureEFirstLimit`** CLOSURE on E: the first limit of walls that the older laws do not pass is no wall; where the next wall is. `next_wall_eq_l_add_D` *(row 26, N:integrate-gemini-1)*
 - **`GeminiClosureELimitWalls`** CLOSURE on E: the same step after every (ε₀·ω²)·n, and that it breaks down at ε₀·ω³. `not_wall_lOm_le_add_D` *(row 5, N:integrate-gemini-2)*
@@ -2499,23 +2526,48 @@ Statements checked by one of our sessions (N:integrate-gemini-1, -2, -3, -4, -5,
 - **`GeminiClosureEWallTower`** CLOSURE on E: the next wall after every ε₀·ω^(k+2), and that nothing from ε₀·ω^ω to below ε₀·ω^ω+ε₀·ω+ω is guarded. `not_wall_LT_lt_WT` *(row 5, N:integrate-gemini-4)*
 - **`GeminiClosureIBrokenSuitable`** CLOSURE on I: a row that breaks the closure is suitable; exact form of a failure at a limit of cuts. `broken_suitable` *(row 4, N:integrate-gemini-7)*
 - **`GeminiClosureILastCutHeads`** CLOSURE on I: the last cut with S a positive core, which facts a copy has to keep. `posCore_lastCut_eq_iff_kept` *(row 4, N:integrate-gemini-3)*
+- **`GeminiCrossRootCmpCTabU`** `cmpC` with the table `tabU` answers exactly if both tapes have a name. `cmpC_of_mid` *(row 17, N:integrate-gemini-9)*
+- **`GeminiCrossRootCovECovADisagree`** `covA` yes and `covE` no for a pair in `OrdA` with 7 and 9 rows. `not_covE_eq_covA_on_ordA` *(row 18, N:integrate-gemini-9)*
+- **`GeminiCrossRootD3ExactRank`** The rank of the pointer over D₃ is ν, the rank of `gainLimit`. `omegaPointer_D₃_exact_rank` *(row 7, N:integrate-gemini-9)*
 - **`GeminiCrossRootEpsLevel`** Names up to φ(ω,0), a computable table of blocks. `names_tabPhiOm` *(row 25, N:integrate-gemini-1)*
 - **`GeminiCrossRootEpsPhiOmegaPlusOne`** Names up to φ(ω+1,0), a computable table of blocks. `names_tabOmPlusOne` *(rows 13, 25, N:integrate-gemini-7)*
 - **`GeminiCrossRootEpsTransfinite`** Names up to φ(ω,φ(ω,0)), a computable table of blocks. `names_tabTrans` *(rows 13, 25, N:integrate-gemini-4)*
 - **`GeminiCrossRootOmegaNonIsolated`** The rank of ω-pointers over certain bodies that are not isolated. *(row 7, N:integrate-gemini-2)*
 - **`GeminiCrossRootOmegaNonIsolatedGeneral`** The a·ω law for ω-pointers fails for a body with two rows. `not_forall_nonisolated_omegaPointer_mul_omega` *(row 7, N:integrate-gemini-7)*
+- **`GeminiCrossRootOneCopyTriple`** The ranks with 0, 1, 2 copies do not fix the rank of a limit tape; infinitely many such pairs. `refute_one_copy_triple_family` *(row 32, N:integrate-gemini-9)*
 - **`GeminiCrossRootRestDecided`** `RestK` and `OrdR` are decided by a program. *(row 14, N:integrate-gemini-1)*
 - **`GeminiCrossRootRowOrderMonotone`** A well-quasi-order on `OrdA` along which the rank is monotone. *(row 18, N:integrate-gemini-2)*
 - **`GeminiCrossRootThirdCallExact`** The exact bound L+16 ≤ 3p for one call, for every L ≥ 14 but L = 15. `third_one_call_ge_14_ne_15` *(row 15, N:integrate-gemini-7)*
+- **`GeminiCrossRootThirdCallFifteen`** The bound (L+16)/3 for one call for all L ≥ 14. `third_one_call_ge_14` *(row 15, N:integrate-gemini-9)*
 - **`GeminiCrossRootThirdCallSevenLean`** No tape of the recursive class has a row of more than 6 entries; the bound L+16 ≤ 3p for one call, from L = 22 on. `treeIn_le_six` *(row 15, N:integrate-gemini-4)*
 - **`GeminiCrossRootThirdTwoCalls`** Two calls lead from p rows to at most 4p−9; the factor 4 is needed. `treeIn_two_calls_four` *(row 15, N:integrate-gemini-7)*
 - **`GeminiMeasLongOrders`** One measure: one moving map with sums along longer orders. `one_mover_long_orders_equiv` *(row 21, N:integrate-gemini-2)*
 - **`GeminiMeasSmallClassAudit`** One measure: single steps of the program for one moving map; the theorem itself stays by hand. *(row 29, N:integrate-gemini-2)*
 - **`GeminiMeasSmallClassLean`** One measure: copies of a pattern with sums and at most one moving map shrink to bounded seeds; the program itself stays by hand. `oneMover_shrink_bounded_seeds` *(row 29, N:integrate-gemini-5)*
+- **`GeminiMeasTermCalculus`** One measure: patterns in which every point is named by a term: occurrence, least copies, comparison, recovery. `ki_termPresented_has_least_copy` *(row 22, N:integrate-gemini-9)*
 - **`GeminiMeasThreeMovers`** One measure: three moving maps with sums, the reduction. `compile3_iff_nat` *(row 21, N:integrate-gemini-2)*
+- **`GeminiMixedDescentThreshold`** Mixed: least place to which a word 4 ↦ 256 can send 8 and 16. `triple_seed_act_16_ge_65536` *(rows 11, 30, N:integrate-gemini-9)*
+- **`GeminiMixedPairWordFourMinima`** Mixed: which words 4 ↦ 256 cannot lead to a smaller chart. `pairWord_four_minima` *(rows 11, 30, N:integrate-gemini-9)*
+- **`GeminiMixedReturns256Lt16`** Mixed: which r < 16 have `Returns 256 r`. `returns_256_iff_lt_sixteen` *(rows 11, 30, N:integrate-gemini-9)*
+- **`GeminiMixedReturns65536`** Mixed: `Returns y 4` with y > 256 needs y > 65536 (`GeminiMixedReturnsFourFar` says more). `not_returns_65536_four` *(rows 11, 30, N:integrate-gemini-9)*
+- **`GeminiMixedReturnsBarrier`** Mixed: `Returns y 1` exactly for y = 2^(2^k). `returns_one_iff` *(rows 11, 30, N:integrate-gemini-9)*
+- **`GeminiMixedReturnsFiveToFifteen`** Mixed: which y have `Returns y r`, r = 5 to 15, below 2^(2^2059). `not_returns_five_to_fifteen_gt_256_lt_tower` *(rows 11, 30, N:integrate-gemini-9)*
+- **`GeminiMixedReturnsFourFar`** Mixed: no y with 256 < y < 2^(2^2059) and `Returns y 4`. `not_returns_four_lt_tower` *(rows 11, 30, N:integrate-gemini-9)*
+- **`GeminiMixedReturnsFourLtTower`** Mixed: `Returns y 4` below 2^(2^2059) for y = 5, 6, 8, 16, 256 only. `returns_four_iff_lt_tower` *(rows 11, 30, N:integrate-gemini-9)*
+- **`GeminiMixedReturnsFullBandFar`** Mixed: for 2 ≤ r < 256 no y with 256 < y < 2^(2^2059) and `Returns y r`. `not_returns_below_256_lt_tower` *(rows 11, 30, N:integrate-gemini-9)*
+- **`GeminiMixedReturnsThreeLtTower`** Mixed: `Returns y 3` below 2^(2^2059) for y = 4, 256 only. `returns_three_iff_lt_tower` *(rows 11, 30, N:integrate-gemini-9)*
+- **`GeminiMixedReturnsTwoBarrier`** Mixed: `Returns y 2` for y ≤ 65536. `returns_two_le_65536_iff` *(rows 11, 30, N:integrate-gemini-9)*
 - **`GeminiMixedSeedPlaces`** Mixed: places 7 to 10 of a least chart of the seed, bounds and necessary conditions. *(row 11, N:integrate-gemini-7)*
+- **`GeminiMixedSeedUpperJ13J14`** Mixed: named upper bounds for the sixth number v of the seed, under total F. `least_seed_upper_bounds` *(row 11, N:integrate-gemini-9)*
+- **`GeminiMixedTripleCompose`** Mixed: if c ↦ i ↦ e and i ↦ e ↦ t, then c ↦ e ↦ t. *(row 30, N:integrate-gemini-9)*
+- **`GeminiMixedTripleNonMono`** Mixed: a larger middle number can allow a smaller last one. `triple_not_monotone_in_second` *(row 30, N:integrate-gemini-9)*
+- **`GeminiPatOrdFourPairs`** Patterns: none of the four open pairs of order 3 is decided by the rules. `all_four_pairs_undecided_by_DWRT` *(row 35, N:integrate-gemini-9)*
+- **`GeminiPatOrdHigherLSR`** Patterns: the rule for higher rows, with a chain condition; a pair for N = 4. `canonicalValue_Q_eq_B` *(row 35, N:integrate-gemini-9)*
+- **`GeminiPatOrdLimitClosureThreshold`** Patterns: limits β of ≤ₘ-successors δ of a with δ ≤ᵣ β are ≤ₘ-successors of a exactly for m ≤ r+2. `limit_closure_threshold_iff` *(row 35, N:integrate-gemini-9)*
+- **`GeminiPatOrdLimitThreeAdditive`** Patterns: limits of ≤₃-successors for pure and additive patterns; the limit question answered with no. *(row 35, N:check-limit-three)*
+- **`GeminiPatOrdPairPA`** Patterns: the four pairs have equal values, for all rows m ≥ 3 in place of 3. `canonicalValue_three_all_four_pairs` *(row 35, N:integrate-gemini-9)*
+- **`GeminiPatOrdRefuteAllCN`** Patterns: C_N is false for every N ≥ 3: a pair with equal values that the rules D, W, R, T⁺ leave undecided. `canonicalValue_QN_eq_BN` *(rows 33, 35, N:integrate-gemini-9)*
 - **`GeminiRankWideSideFiveRows`** RANK (W): 11 of 23 tapes with five rows and width 6 give no rank above width 5; the other 12 are reduced to 9 limit tapes. *(row 3, N:integrate-gemini-7)*
-- **`GeminiRecoverMultiPoints`** RECOVER: any finite number of points, patterns without a word between points and patterns with one word. `fin_invariant_singleton` *(row 12, N:integrate-gemini-7)*
 - **`GeminiRecoverAppCoinc`** RECOVER: two points: when a·b and a agree at a point, and the words wᵐ and wᵐ·wᵏ. `two_invariant_compPow_app_compPow` *(row 12, N:integrate-gemini-8)*
 - **`GeminiRecoverAppCompTowerCoinc`** RECOVER: two points: where a·b and a∘b agree, and pairs of words of this kind. `two_invariant_pair_app_comp` *(row 12, N:integrate-gemini-8)*
 - **`GeminiRecoverAppPrefixCancel`** RECOVER: any finite number of points: a common word in front does not change the question. `recover_image_app_iff` *(row 12, N:integrate-gemini-8)*
@@ -2528,6 +2580,7 @@ Statements checked by one of our sessions (N:integrate-gemini-1, -2, -3, -4, -5,
 - **`GeminiRecoverLowerBand`** RECOVER: every n, points below μ. `lowerBandAtlas_eq` *(row 12, N:integrate-gemini-8)*
 - **`GeminiRecoverMuBandEight`** RECOVER: n = 8, points in [μ, γ(2)). `r4BandAtlas_eight_eq` *(row 12, N:integrate-gemini-8)*
 - **`GeminiRecoverMuBandSeven`** RECOVER: n = 7, points in [μ, γ(2)). `r4BandAtlas_seven_eq` *(row 12, N:integrate-gemini-8)*
+- **`GeminiRecoverMultiPoints`** RECOVER: any finite number of points, patterns without a word between points and patterns with one word. `fin_invariant_singleton` *(row 12, N:integrate-gemini-7)*
 - **`GeminiRecoverR5BandEight`** RECOVER: n = 8, points in [γ(2), σ). `r5BandAtlas_eight_eq` *(row 12, N:integrate-gemini-8)*
 - **`GeminiRecoverR5BandSeven`** RECOVER: n = 7, points in [γ(2), σ). `r5BandAtlas_seven_eq` *(row 12, N:integrate-gemini-8)*
 - **`GeminiRecoverR6BandSeven`** RECOVER: n = 7, points in [σ, γ(3)). `r6BandAtlas_seven_eq` *(row 12, N:integrate-gemini-8)*
@@ -2538,14 +2591,17 @@ Statements checked by one of our sessions (N:integrate-gemini-1, -2, -3, -4, -5,
 - **`GeminiRecoverThirdBandEven`** RECOVER: even n: which rows are live at 2^(n−3). `live_at_sub_three_even_subset` *(row 12, N:integrate-gemini-8)*
 - **`GeminiRecoverTowerMonoid`** RECOVER: two points: words composed from w, w·w, w·(w·w), …. `two_invariant_towerMonoid` *(row 12, N:integrate-gemini-8)*
 - **`GeminiRecoverTwoCodeSingleEdge`** RECOVER: two points, two words: patterns in which no pair of points is joined by both words. `two_invariant_two_codes_single_edge` *(row 12, N:integrate-gemini-8)*
-- **`GeminiRecoverUpperBandParity`** RECOVER: every n ≥ 4, points from γ(n−2) on. `upperBandAtlas_eq_unconditional` *(row 12, N:integrate-gemini-8)*
 - **`GeminiRecoverTwoPoints`** RECOVER: two points and unrelated movers, equivalent to equal tables for every n. `two_recover_iff_from_six` *(row 24, N:integrate-gemini-3)*
+- **`GeminiRecoverUpperBandParity`** RECOVER: every n ≥ 4, points from γ(n−2) on. `upperBandAtlas_eq_unconditional` *(row 12, N:integrate-gemini-8)*
 - **`GeminiSeedTransport`** Mixed: one word cannot carry a small failure of the seed over to 4 and 256. `transport_destroys_failure` *(row 30, N:integrate-gemini-7)*
 - **`GeminiTrackAExactTransfer`** Track A: transfer between pairs, more settled pairs. `exactAt_root_0_11_iff_0_7` *(row 28, N:integrate-gemini-1)*
 - **`GeminiTrackAInvAndI2`** Track A: what transfer gives for i = 2. `no_rangeU_2_transfer_other_above_12` *(row 20, N:integrate-gemini-2)*
+- **`GeminiTrackAInvBandExclusion`** Track A: a word in `Inv i` moves no number to a new place from κᵢ on and below κᵢ₊₁. `no_inv_transfer_in_band_root` *(rows 20, 28, N:integrate-gemini-9)*
 - **`GeminiTrackAInvObstructions`** Track A: W 66 and W 108 are not in `Inv 0`. `W66_not_mem_inv_0` *(rows 20, 28, N:integrate-gemini-7)*
 - **`GeminiTrackAInvSeparation`** Track A: equal tables up to κ₄ do not decide `Inv`. `dyadic_4_separates_above_kappa4` *(rows 20, 28, N:integrate-gemini-7)*
 - **`GeminiWeakBaseAnyStepCover`** WEAK BASE: covering statements without the condition on the first row. *(row 23, N:integrate-gemini-1)*
+- **`GeminiWitnessForwardD4ThirtyTwo`** WITNESSES (F): d = 4, n ≤ 32, under total F. `four_every_through_thirtytwo` *(rows 2, 8, 27, N:integrate-gemini-9)*
+- **`GeminiWitnessForwardD4Tower2059`** WITNESSES (F): d = 4, all n with q + n < 2^2059. `four_every_lt_tower2059` *(rows 2, 8, 27, N:integrate-gemini-9)*
 - **`GeminiWitnessForwardFirstCase`** WITNESSES (F): the raised family at n = 4d, first cases. `not_triple_16_256_65536` *(row 8, N:integrate-gemini-3)*
 - **`GeminiWitnessForwardFiveD`** WITNESSES (F): the raised family for d = 4 and n < 32. `every_d4_lt_32` *(rows 2, 8, 27, N:integrate-gemini-7)*
 - **`GeminiWitnessForwardSplitBoundComplete`** WITNESSES (F): the three results that `GeminiWitnessForwardSplitBound` left unproved. *(row 8, N:integrate-gemini-3)*
@@ -2569,7 +2625,23 @@ Statements checked by one of our sessions (N:integrate-dot-1, where all modules 
 - **`DotWitnessRaisedBandFork`** WITNESSES (F): the raised family for d = 4, n = 16. `every_four_sixteen`
 - **`DotWitnessRaisedBandSourceClass`** WITNESSES (F): where a second source can lie. `no_source_between`
 
-### 5.12 Provisional and left out
+### 5.12 Groups filed on 25 December (11)
+
+One line per group; the modules `Road*` among them stand singly above as well. A theorem is named with its module.
+
+- **`MatrixTape*, ParentMatrix`** (10 modules, ours) Bashicu matrices given by their parents, and one explicit family of tapes `rankWitness K`: all standard matrices have only finite paths of expansions iff each of these tapes has a rank; if every valid tape has a rank, no good matrix has an infinite path; the ranks have the same supremum as the seeds and lie below the cores of the additive patterns. `MatrixTapeEnd.standard_end_iff_ranked`, `MatrixTapeOrder.rankWitness_size`, `MatrixTapeCore.rankWitness_lt_core` *(N:zfc-lower-lean)*
+- **`MatrixValue, QiControl, QiUnprovable`** (3 modules, ours) Qi's f on matrices is monotone under covers; no good matrix has an infinite path of calls, without hypothesis; expansions with growing indices are bounded by f; the search for a bound of f has no certificate of the kind that a proof in Z₂ would give. The theorem on proofs in Z₂ stands outside Lean. `MatrixValue.callsEnd`, `MatrixValue.Value.le_cover`, `QiControl.walk_le`, `QiUnprovable.no_certificate` *(N:zfc-total-f)*
+- **`RoadMatrix*`** (3 modules, ours) Calls on matrices and expansions, compared by covers (idea: hzyhhzy); the parent form is BM4; each `rankWitness K` has a rank, without hypothesis. `RoadMatrixCovers.expansionsEnd_of_callsEnd`, `RoadMatrixBridge.form_expand`, `RoadMatrixTapeTypes.rankWitness_type` *(N:zfc-matrix-bridge)*
+- **`RoadDisplay*`** (3 modules, ours) One display with n+1 points ranks all valid tapes of width at most n; what the proof really needs; long charts give displays. No display is shown to exist. `RoadDisplayWidth.ranked_of_display`, `RoadDisplayWeak.ranked_of_weak`, `RoadDisplayLongChart.available_of_longCharts` *(N:zfc-displays-lean, N:zfc-weak-displays)*
+- **`RoadIblp*`** (20 modules, ours) Tapes covered by diagrams of the iBLP system have ranks, among them D and 37 tapes with five rows: **under the hypothesis `Facts D`**, facts from an outside file that is not in this repository. `RoadIblpRuleE.covered_ranked`, `RoadIblpRuleE.rawD_ranked`, `RoadIblpFive.five_ranked` *(N:zfc-iblp-lean, N:zfc-facts)*
+- **`RoadWalls3*`** (4 modules, ours, on modules by Dot) Hard walls of order n ≥ 2: the first new wall of order 3 is a value; a least hard wall that is no value has an index in the range of φ_(ω·2). The converse for n = 3 is open. `RoadWalls3FirstRoofValue.first_roof_value`, `RoadWalls3SecondLimit.converse_iff_phi`, `RoadWalls3SecondLimit.converse_three_iff_phi` *(N:first-roof, N:integrate-dot-walls3)*
+- **`DotWalls3EpsilonRoof*`** (132 modules, by Dot, statements checked by one of ours) The exact values of hard walls whose index is an epsilon number, a fixed point of φ_r, a value of φ_ω or a fixed point of φ_(ω+r), if all earlier walls are values. *(N:integrate-dot-walls3)*
+- **`DotWalls3Transfinite*`** (30 modules, by Dot, statements checked by one of ours) Pure R₃ below L·ω, L = T·E: walls, values and a comparison by a finite reduction. *(N:integrate-dot-2-walls)*
+- **`DotWitness{ForkRecord, GeneralRecord}*`** (24 modules, by Dot, statements checked by one of ours) WITNESSES (F): under total F: the raised family for d = 8, n ≤ 64; the finite form of (F) for every tape. *(N:integrate-dot-2)*
+- **`Dot{RankD2Outer, RankRelativeMacro}*`** (38 modules, by Dot, statements checked by one of ours) RANK: certificates for further rows of D₂; whether D₂ has a rank stays open. `DotRankD2OuterFourthRoute.D2_fourth_route`, `DotRankRelativeMacroD2Rich.D2_stripes_rich` *(N:integrate-dot-2)*
+- **`DotIClosureCorePredecessor*`** (11 modules, by Dot, statements checked by one of ours) CLOSURE on I, S no positive core, b a positive core with a pin from the last cut: three possibilities are left. `DotIClosureCorePredecessorWideBarrier.core_predecessor_wide_barrier`, `DotIClosureCorePredecessorDisplacedRoot.nonpin_core_long_gap` *(N:integrate-gemini-9)*
+
+### 5.13 Provisional and left out
 
 By Gemini, delivered on 16 December, filed on 24 December after small repairs of proofs; only the lists of theorems were compared, no second reader, and no target uses them (N:integrate-old). The heads of the files say what is missing.
 

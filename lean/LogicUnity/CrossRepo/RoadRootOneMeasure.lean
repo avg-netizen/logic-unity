@@ -53,14 +53,15 @@ import LogicUnity.CrossRepo.GeminiMeasLongOrders
 import LogicUnity.CrossRepo.GeminiMeasSmallClassAudit
 import LogicUnity.CrossRepo.GeminiMeasSmallClassLean
 import LogicUnity.CrossRepo.GeminiMeasThreeMovers
+import LogicUnity.CrossRepo.GeminiMeasTermCalculus
 /-!
 # Root file: stage 3, one measure (`lanes/main/stage-3/EXPOSITION.md`)
 
-Imports the 51 end modules of the track and proves nothing: whoever builds this file builds all 525 modules of the track, 3958 modules of the project in all (4 of Mixed, 480 of CrossRoot among them).
+Imports the 51 end modules of the track and proves nothing: whoever builds this file builds all 525 modules of the track, 3959 modules of the project in all (4 of Mixed, 480 of CrossRoot among them).
 Written by `lanes/main/agents-2026-12-23/check-gemini-3/scratch/roots.py`; run it again when a module is added. An end module is one that no other module of the track imports.
 
-**By other agents.** Imported by name, as results of their own: `GeminiMeasLongOrders`, `GeminiMeasSmallClassAudit`, `GeminiMeasSmallClassLean`, `GeminiMeasThreeMovers` (by Gemini, statements checked by us; no module of ours uses them). All others by Gemini or Dot come in through modules of ours. To come in means that a module is imported, not that a result of the track rests on it, and building it is no reading of its statements.
-* Gemini, by the name of the module: `GeminiMeasBothOmega`, `GeminiMeasLongOrders`, `GeminiMeasSmallClassAudit`, `GeminiMeasSmallClassLean`, `GeminiMeasThreeMovers`.
+**By other agents.** Imported by name, as results of their own: `GeminiMeasLongOrders`, `GeminiMeasSmallClassAudit`, `GeminiMeasSmallClassLean`, `GeminiMeasThreeMovers`, `GeminiMeasTermCalculus` (by Gemini, statements checked by us; no module of ours uses them). All others by Gemini or Dot come in through modules of ours. To come in means that a module is imported, not that a result of the track rests on it, and building it is no reading of its statements.
+* Gemini, by the name of the module: `GeminiMeasBothOmega`, `GeminiMeasLongOrders`, `GeminiMeasSmallClassAudit`, `GeminiMeasSmallClassLean`, `GeminiMeasTermCalculus`, `GeminiMeasThreeMovers`.
 * Gemini, by the author line of a note (`tracks/A-reflection-algebra/notes`), 95; a lower bound:
 AlgebraGappedShift AnswerCoreFirstChainThreshold AppFiniteCriticalAction AppFiniteLimitTransport AppFiniteMTransport AppFiniteSourceSupply
 AppSingleLevelPathBudget AppSingleLevelQiEvaluator CarlsonRankedBetaCalculus ConeBuchholzLevels ConeBuchholzLower ConeBuchholzNCardinal

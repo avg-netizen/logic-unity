@@ -11,7 +11,7 @@ H={name(p):p for p in fs}
 old=[l for l in open('lanes/main/agents-2026-12-23/unprovable-rest/scratch/own.txt').read().split('\n') if l]
 LEFT={C+'RoadFiniteProofOrder'}   # does not compile, nothing may import it
 own=sorted(set(old)|{m for m in H if m.startswith(C+'Road') and m not in LEFT}); new=[m for m in own if m not in set(old)]
-filed=[C+l for l in open(W+'filed.txt').read().split()]; own=sorted(set(own)|set(filed)); new=[m for m in own if m not in set(old)]   # filed.txt: modules by Dot and Gemini and three old ones, filed on 24 December, evening, and four on CLOSURE on E by an unknown author
+filed=[C+l for l in open(W+'filed.txt').read().split()]; own=sorted(set(own)|set(filed)); new=[m for m in own if m not in set(old)]   # filed.txt: modules by Dot and Gemini and three old ones, filed on 24 December, evening, four on CLOSURE on E by an unknown author, and since the seventh build all of Dot and Gemini filed on 25 December and our own MatrixTape*, ParentMatrix, MatrixValue, QiControl, QiUnprovable
 bad=[m for m in own if m not in H]
 imp=[(m,i) for m in own if m in H for i in re.findall(r'^(?:public )?import (LogicUnity\.\S+)',open(H[m],errors='replace').read(),re.M) if i not in H]
 dirty=[l for l in git('status','--porcelain','--untracked-files=no','--','lean').split('\n') if l]
