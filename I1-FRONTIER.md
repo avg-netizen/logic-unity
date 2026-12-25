@@ -104,6 +104,8 @@
 
 ## SHELVED (user, 2026-12-17): do not pick up
 
+**REOPENED (user, 2026-12-25, about 04:32), the whole block: optional, not needed by I-1, but of interest in itself. Claude's lanes work on it now (claims `zfc-*`).** 
+
 This block overrides every `[open]` tag on the same subject in this file and in the notes.
 
 - rank existence for all valid patterns in ZFC alone (a "ZFC supplier");

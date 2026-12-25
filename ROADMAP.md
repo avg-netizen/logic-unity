@@ -157,7 +157,7 @@ The row with the user's decisions, word for word:
 
 | Pruned | Why | Reopens if |
 |---|---|---|
-| **Standing user decisions.** The SHELVED block (ZFC rank existence, G35(a,b), G38, weaker rank hypotheses); WALLS3 parked (2026-12-18), reopened (2026-12-25); `A = C` demoted (2026-12-18, since proved) | user decisions | the user asks, or the stated reopening condition is met (WALLS3: a description of pure R₃ on `[T·ω^ω, coreBoundN 3)`; there is one now below T·E·ω, not up to `coreBoundN 3`, N:integrate-dot-2-walls) |
+| **Standing user decisions.** The block shelved on 17 December (ZFC rank existence, G35(a,b), G38, weaker rank hypotheses) is reopened (user, 2026-12-25) as an optional target of its own interest, N:zfc-review; WALLS3 parked (2026-12-18), reopened (2026-12-25); `A = C` demoted (2026-12-18, since proved) | user decisions | the user asks, or the stated reopening condition is met (WALLS3: a description of pure R₃ on `[T·ω^ω, coreBoundN 3)`; there is one now below T·E·ω, not up to `coreBoundN 3`, N:integrate-dot-2-walls) |
 
 ## Decisions of the user, 23 December 2026
 
