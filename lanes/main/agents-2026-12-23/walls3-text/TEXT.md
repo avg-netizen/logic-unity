@@ -268,7 +268,7 @@ Let now + belong to the language, and call a finite set of ordinals *closed* if 
 
 ## 12. The steps and their Lean names
 
-`P` stands for `RoadWalls3Patterns` (abstract patterns), `E` for `RoadWalls3CoverExact` (the first version, for finite sets of ordinals), `V` for `RoadWalls3Values`, `Q` for `RoadWalls3Unique` (the files `RoadWalls3Unique` and `RoadWalls3UniqueCore`), `Gap` for `RoadWalls3CoreGap`; with addition `A3`, `AC`, `AQ`, `AG` for `RoadWallsAdd` followed by `Three`, `Core`, `Unique`, `Gap`, and for abstract patterns `RoadWallsAddPat.min_exact`, `occurs`, `occurs_iff`. All use the axioms propext, Classical.choice, Quot.sound only.
+All theorems of this text are stated from plain definitions, with mathlib only, in `RoadOrderThreePlain` and proved in `RoadOrderThreePlainProof` (`orderThree`). In the table `P` stands for `RoadWalls3Patterns` (abstract patterns), `E` for `RoadWalls3CoverExact` (the first version, for finite sets of ordinals), `V` for `RoadWalls3Values`, `Q` for `RoadWalls3Unique` (the files `RoadWalls3Unique` and `RoadWalls3UniqueCore`), `Gap` for `RoadWalls3CoreGap`; with addition `A3`, `AC`, `AQ`, `AG` for `RoadWallsAdd` followed by `Three`, `Core`, `Unique`, `Gap`, and for abstract patterns `RoadWallsAddPat.min_exact`, `occurs`, `occurs_iff`. All use the axioms propext, Classical.choice, Quot.sound only.
 
 | Step | Lean |
 |---|---|
