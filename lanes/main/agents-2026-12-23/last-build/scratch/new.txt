@@ -136,6 +136,13 @@ LogicUnity.CrossRepo.JointPinsClosureOmegaMulTower
 LogicUnity.CrossRepo.JointPinsClosureOmegaSqCompression
 LogicUnity.CrossRepo.JointPinsClosureTransfiniteEngine
 LogicUnity.CrossRepo.JointPinsClosureWallLimit
+LogicUnity.CrossRepo.RoadPatMatAddCore
+LogicUnity.CrossRepo.RoadPatMatAddDiag
+LogicUnity.CrossRepo.RoadPatMatAddF4
+LogicUnity.CrossRepo.RoadPatMatAddRefl
+LogicUnity.CrossRepo.RoadPatMatAddStep
+LogicUnity.CrossRepo.RoadPatMatAddSum
+LogicUnity.CrossRepo.RoadPatMatAddTop
 LogicUnity.CrossRepo.RoadPatMatAnc
 LogicUnity.CrossRepo.RoadPatMatCopy
 LogicUnity.CrossRepo.RoadPatMatCov

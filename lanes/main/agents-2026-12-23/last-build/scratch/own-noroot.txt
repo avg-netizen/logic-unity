@@ -1546,6 +1546,13 @@ LogicUnity.CrossRepo.RoadOneMeasureNormalShortCol
 LogicUnity.CrossRepo.RoadOneMeasureNormalShortRest
 LogicUnity.CrossRepo.RoadOneMeasureShort
 LogicUnity.CrossRepo.RoadOneMeasureShortClub
+LogicUnity.CrossRepo.RoadPatMatAddCore
+LogicUnity.CrossRepo.RoadPatMatAddDiag
+LogicUnity.CrossRepo.RoadPatMatAddF4
+LogicUnity.CrossRepo.RoadPatMatAddRefl
+LogicUnity.CrossRepo.RoadPatMatAddStep
+LogicUnity.CrossRepo.RoadPatMatAddSum
+LogicUnity.CrossRepo.RoadPatMatAddTop
 LogicUnity.CrossRepo.RoadPatMatAnc
 LogicUnity.CrossRepo.RoadPatMatCopy
 LogicUnity.CrossRepo.RoadPatMatCov

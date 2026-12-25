@@ -7,6 +7,8 @@ import LogicUnity.CrossRepo.RoadFiniteProofUpChain
 import LogicUnity.CrossRepo.RoadFiniteProofUpType
 import LogicUnity.CrossRepo.RoadOneMeasureBelow
 import LogicUnity.CrossRepo.RoadOneMeasureNormalShortRest
+import LogicUnity.CrossRepo.RoadPatMatAddCore
+import LogicUnity.CrossRepo.RoadPatMatAddF4
 import LogicUnity.CrossRepo.RoadPatMatCovVal
 import LogicUnity.CrossRepo.RoadPatMatCovWqo
 import LogicUnity.CrossRepo.RoadPatMatGap
@@ -61,7 +63,7 @@ import LogicUnity.CrossRepo.JointPinsClosureOmegaSqCompression
 /-!
 # Root file: the modules `Road*` outside the five tracks
 
-Imports the 29 end modules of this group and proves nothing: whoever builds this file builds all 81 modules of the group, 6653 modules of the project in all.
+Imports the 31 end modules of this group and proves nothing: whoever builds this file builds all 88 modules of the group, 6660 modules of the project in all.
 Written by `lanes/main/agents-2026-12-23/clean-up-3/scratch/rest.py`; run it again when a module is added. An end module is one that no other module of the group imports.
 
 **Left out:** `RoadFiniteProofOrder`, does not compile.
@@ -74,5 +76,5 @@ GeminiFiniteProofL2 GeminiFiniteProofS2 GeminiFiniteProofWired GeminiRankNoSuccC
 GeminiRankWidthFiveCompression GeminiRankWidthThreshold GeminiRankWidthW GeminiRecoverAtlasBridge GeminiRecoverMultiPoints GeminiRecoverTwoPoints
 GeminiRecoverUnrelatedMovers GeminiRecoverUnrelatedMovers2 GeminiWitnessForwardBand GeminiWitnessForwardContest GeminiWitnessForwardFirstCase
 GeminiWitnessForwardFirstFork GeminiWitnessForwardFiveD GeminiWitnessForwardSplitBoundComplete GeminiWitnessForwardWindow
-* Dot, 1137, by the first word: DotWilken* 755, DotI* 136, DotRank* 47, DotRecover* 38, DotRelative* 35, DotCone* 32, DotLink* 26, DotCross* 21, DotAnswer* 10, DotSecond* 9, DotCompiler* 9, DotBuchholz* 8, DotDouble* 5, DotWitness* 3, DotBetween* 2, DotJoint* 1.
+* Dot, 1137, by the first word: DotWilken* 755, DotI* 136, DotRank* 47, DotRecover* 38, DotRelative* 35, DotCone* 32, DotLink* 26, DotCross* 21, DotAnswer* 10, DotCompiler* 9, DotSecond* 9, DotBuchholz* 8, DotDouble* 5, DotWitness* 3, DotBetween* 2, DotJoint* 1.
 -/

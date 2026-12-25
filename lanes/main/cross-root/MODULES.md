@@ -1129,7 +1129,7 @@ Each of the ten was compiled once without the import, without an error. Nothing 
 
 ## 5. The other modules, all tracks
 
-Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. This section lists the 1320 other modules `Road*.lean`, one line each: the title in the head of the file and the first theorem or definition named there. It is made by `lanes/main/agents-2026-12-23/last-build/scratch/modules.py`; what rests on these modules is not computed. "+" means: added after 24 December, 11:27. Whose draft or operations a module uses is said for the modules with "+", and for a few others, where the head of the file or a note says it; some modules of the last part, from before 22 December, may be by other agents. For what is by Gemini or Dot among the *imports*, see the heads of the root files `RoadRoot*.lean`; these build whole tracks, `RoadRootRest` the modules outside the five tracks, and are not listed here.
+Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. This section lists the 1327 other modules `Road*.lean`, one line each: the title in the head of the file and the first theorem or definition named there. It is made by `lanes/main/agents-2026-12-23/last-build/scratch/modules.py`; what rests on these modules is not computed. "+" means: added after 24 December, 11:27. Whose draft or operations a module uses is said for the modules with "+", and for a few others, where the head of the file or a note says it; some modules of the last part, from before 22 December, may be by other agents. For what is by Gemini or Dot among the *imports*, see the heads of the root files `RoadRoot*.lean`; these build whole tracks, `RoadRootRest` the modules outside the five tracks, and are not listed here.
 
 ### 5.1 CROSS-ROOT without one measure and Track A (69)
 
@@ -2393,7 +2393,7 @@ Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. T
 - **`RoadMixedSetFit`** Mixed sets, part 3: a chart does not show its tape. `outside`
 - **`RoadMixedSetLink`** Mixed sets, part 1: rows that follow from rows. `link`
 
-### 5.9 Other rows of the roadmap (82)
+### 5.9 Other rows of the roadmap (89)
 
 - **`RoadClosureETwoPins`** + One row of E with two fixed low pins. `two_wall`
 - **`RoadClosureEWalls`** + From one wall of E to a larger one. `wall_add`
@@ -2422,6 +2422,13 @@ Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. T
 - **`RoadOneMeasureNormalShortRest`** + One measure: short levels that `short_normal` does not cover. `short_not_long`
 - **`RoadOneMeasureShort`** + One measure: a short first level on κ < κ', compared without moving the second level. `agree_iff_stationary`
 - **`RoadOneMeasureShortClub`** + One measure: a short first level on κ < κ', if a club of critical points is in L[V']. `club_large`
+- **`RoadPatMatAddCore`** + Standard matrices with n+1 rows and the core of the additive patterns of order n.
+- **`RoadPatMatAddDiag`** + Reflection of finite diagrams with addition. `dg_one`
+- **`RoadPatMatAddF4`** + The bad root in earlier copies. `copy_first`
+- **`RoadPatMatAddRefl`** + Copies of finite sets with the relations between sums.
+- **`RoadPatMatAddStep`** + Additive patterns: the step.
+- **`RoadPatMatAddSum`** + Last terms, leading terms, and the relations between sums. `T_shift`
+- **`RoadPatMatAddTop`** + Copies below the target of a row `k ≥ 2`, with relations to the target.
 - **`RoadPatMatAnc`** + Patterns and Bashicu matrices: the ancestors of a column. `Anc.of_prev`
 - **`RoadPatMatCopy`** + Patterns and Bashicu matrices: the ancestors after an expansion. `copy_within`
 - **`RoadPatMatCov`** + Patterns and Bashicu matrices: covering of matrices. `covOrd_iff`
