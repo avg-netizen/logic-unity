@@ -21,7 +21,7 @@ Brought up to date on 25 December 2026, 01:30 CST, by Claude (Opus 5.6), a subag
 | 11 | **8.** Shall work on two measures start? | nothing waits | not at all, for now |
 
 **Answered by the user on 25 December, about 02:55: "go ahead with the recommendations", for questions 1, 2, 9, 10 and 11.**
-- 1: `finite-paper/PROOF.md` and the request are sent to Astra 6.3 high; reply in `lanes/astra/R-finite-proof-read/`.
+- 1: `finite-paper/PROOF.md` and the request are sent to Astra 6.3 high; reply in `lanes/astra/R-finite-proof-read/REPLY.md` (03:10): "complete after the listed repairs", no false step and no counterexample found; the repairs are small inductions to be written out (`paper-repairs`).
 - 2: row 12 goes to another model, which the user picks; the brief is being written (`handover-11-12`). The user also asks for row 11: whether the open value v is known in the literature (`open-value`), and a brief.
 - 9: one trial (`iblp-trial`). 10: C₃ only, to the first stop (`pattern-order`).
 - 11: the Laver text is made ready first (`laver-read`, done: the argument holds, two gaps closed, one wrong remark corrected; no earlier publication found, citing papers not covered). Whether and when a text goes to experts is open; nothing is sent without a new yes.
