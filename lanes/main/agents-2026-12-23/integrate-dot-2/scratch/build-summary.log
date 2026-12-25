@@ -1,0 +1,6 @@
+build-fork: 16 modules of these rounds built
+Build completed successfully (4524 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 439420 kB
+build-rest: 48 modules of these rounds built
+Build completed successfully (6627 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 361264 kB

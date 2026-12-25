@@ -1,0 +1,489 @@
+modules 62 constants in them 1256 reached 16171 theorems among these 11346 modules imported 8913 axioms [Quot.sound, propext, Classical.choice]
+@LogicUnity.CrossRepo.DotWitnessForkRecord.eight_every_through_sixtyfour : ∀ {q n : ℕ},
+  LogicUnity.CrossRepo.RealizeCompletion.Raised.Range q 8 n →
+    ∀ (H : LogicUnity.CrossRepo.AppDyadicCritical.Leveled),
+      n ≤ 64 → LogicUnity.CrossRepo.RealizeCompletion.Raised.Every H q 8 n
+'LogicUnity.CrossRepo.DotWitnessForkRecord.eight_every_through_sixtyfour' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@LogicUnity.CrossRepo.DotWitnessForkRecord.every_fourfold_through_eight_of_unscaled : ∀ {q k n : ℕ},
+  1 ≤ k →
+    LogicUnity.CrossRepo.RealizeCompletion.Raised.Range q (2 ^ (k + 2)) n →
+      ∀ (H : LogicUnity.CrossRepo.AppDyadicCritical.Leveled),
+        n ≤ 8 * 2 ^ (k + 2) →
+          LogicUnity.CrossRepo.RealizeCompletion.Raised.Fork 0 (2 ^ k) (4 * 2 ^ k) →
+            LogicUnity.CrossRepo.RealizeCompletion.Raised.Every H q (2 ^ (k + 2)) n
+'LogicUnity.CrossRepo.DotWitnessForkRecord.every_fourfold_through_eight_of_unscaled' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@LogicUnity.CrossRepo.DotWitnessForkRecord.large_source_strict_price : ∀ {q k c z : ℕ},
+  2 ^ (k + 4) ∣ q →
+    LogicUnity.CrossRepo.RealizeCompletion.Raised.Fork (q + 2 ^ (k + 2)) (2 ^ k) (4 * 2 ^ k) →
+      4 * 2 ^ (q + 2 ^ (k + 2)) ≤ c →
+        c < 2 ^ (q + 2 ^ (k + 2) + 2 ^ (k + 2)) →
+          2 ^ (q + 2 ^ (k + 2) + 2 ^ (k + 2)) < z →
+            LogicUnity.CrossRepo.RealizeTapePointwise.Triple c (2 ^ (q + 2 ^ (k + 2) + 2 ^ (k + 2))) z →
+              2 ^ (q + 8 * 2 ^ (k + 2)) < z
+'LogicUnity.CrossRepo.DotWitnessForkRecord.large_source_strict_price' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@LogicUnity.CrossRepo.DotWitnessForkRecord.bad_four_iff_midpoint : ∀ {q k : ℕ},
+  LogicUnity.CrossRepo.RealizeCompletion.Raised.Range q (2 ^ (k + 2)) (4 * 2 ^ (k + 2)) →
+    LogicUnity.CrossRepo.AppDyadicCritical.Leveled →
+      ∀ {J a : ℕ},
+        2 ^ q < J →
+          J < 2 ^ (q + 2 ^ (k + 2)) →
+            4 * 2 ^ q ≤ a →
+              a < J →
+                LogicUnity.CrossRepo.RealizeTapePointwise.Triple (2 ^ q) J (2 ^ (q + 2 ^ (k + 2))) →
+                  LogicUnity.CrossRepo.RealizeTapePointwise.Triple a J (2 ^ (q + 2 ^ (k + 2))) →
+                    LogicUnity.CrossRepo.RealizeTapePointwise.Returns (2 ^ (q + 2 ^ (k + 2))) J →
+                      (LogicUnity.CrossRepo.DotWitnessForkRecord.BadAtFour q (2 ^ (k + 2)) ↔
+                        LogicUnity.CrossRepo.RealizeTapePointwise.Triple (2 ^ (q + 2 ^ (k + 2) + 2 ^ (k + 1)))
+                          (2 ^ (q + 2 ^ (k + 2) + 2 ^ (k + 2))) (2 ^ (q + 4 * 2 ^ (k + 2))))
+'LogicUnity.CrossRepo.DotWitnessForkRecord.bad_four_iff_midpoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@LogicUnity.CrossRepo.DotWitnessForkRecord.live_record : ∀ {p n c : ℕ},
+  LogicUnity.CrossRepo.RealizeTapePointwise.Returns (2 ^ (p + n)) (2 ^ p) →
+    LogicUnity.CrossRepo.RealizeTapePointwise.Returns (2 ^ (p + n + n)) (2 ^ p) →
+      0 < c →
+        c < 2 ^ (p + n) →
+          LogicUnity.CrossRepo.RealizeTapePointwise.Triple c (2 ^ (p + n)) (2 ^ (p + n + n)) →
+            LogicUnity.CrossRepo.RealizeTapePointwise.Triple (2 ^ (p + n)) (2 ^ (p + n + n)) (2 ^ (p + n + n + n + n)) →
+              ∀ (g : LogicUnity.CrossRepo.LaverFBridge.LTerm),
+                LogicUnity.CrossRepo.LaverFBridge.evalL (2 ^ (p + n + n) + 1) g < 2 ^ 2 ^ (p + n) - 2 ^ c →
+                  2 ^ (p + n + n) <
+                    LogicUnity.CrossRepo.AppFiniteCriticalAction.actN (2 ^ (p + n + n) + 1) g (2 ^ (p + n))
+'LogicUnity.CrossRepo.DotWitnessForkRecord.live_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LogicUnity.CrossRepo.DotWitnessForkRecord.first_record : ∀ {p n c : ℕ},
+  LogicUnity.CrossRepo.RealizeTapePointwise.Returns (2 ^ (p + n)) (2 ^ p) →
+    0 < c →
+      c < 2 ^ (p + n) →
+        LogicUnity.CrossRepo.RealizeTapePointwise.Triple c (2 ^ (p + n)) (2 ^ (p + n + n)) →
+          (¬LogicUnity.CrossRepo.DotWitnessForkRecord.EarlierLive (2 ^ (p + n)) (2 ^ (p + n + n)) c ↔
+            IsLeast
+              {j |
+                0 < j ∧
+                  j ≤ 2 ^ (2 ^ (p + n + n) + 1) ∧
+                    LogicUnity.CrossRepo.RealizeTapePointwise.Width.cell (2 ^ (p + n + n) + 1) j (2 ^ 2 ^ (p + n)) <
+                      2 ^ (2 ^ (p + n + n) + 1)}
+              (2 ^ 2 ^ (p + n) - 2 ^ c))
+'LogicUnity.CrossRepo.DotWitnessForkRecord.first_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LogicUnity.CrossRepo.DotWitnessForkRecord.earlier_iff_alt_or_relative : ∀ {p n J : ℕ},
+  0 < p →
+    2 ≤ n →
+      2 * n ≤ p →
+        LogicUnity.CrossRepo.RealizeTapePointwise.Returns (2 ^ p) 1 →
+          LogicUnity.CrossRepo.RealizeTapePointwise.Returns (2 ^ p) 0 →
+            LogicUnity.CrossRepo.RealizeTapePointwise.Returns (2 ^ (p + n)) (2 ^ p) →
+              2 ^ p < J →
+                J < 2 ^ (p + n) →
+                  LogicUnity.CrossRepo.RealizeTapePointwise.Triple (2 ^ p) J (2 ^ (p + n)) →
+                    LogicUnity.CrossRepo.RealizeTapePointwise.Returns (2 ^ (p + n)) J →
+                      (LogicUnity.CrossRepo.DotWitnessForkRecord.EarlierLive (2 ^ (p + n)) (2 ^ (p + n + n)) (2 ^ p) ↔
+                        LogicUnity.CrossRepo.DotWitnessForkRecord.AlternativeSource p n ∨
+                          LogicUnity.CrossRepo.DotWitnessForkRecord.RelativeLive p n J)
+'LogicUnity.CrossRepo.DotWitnessForkRecord.earlier_iff_alt_or_relative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@LogicUnity.CrossRepo.DotWitnessForkRecord.two_scales_record : ∀ {q k : ℕ},
+  (∃ j, q = 2 ^ j) →
+    2 ^ (k + 4) ≤ q →
+      LogicUnity.CrossRepo.RealizeCompletion.Raised.Fork q (2 ^ k) (4 * 2 ^ k) →
+        ¬LogicUnity.CrossRepo.DotWitnessForkRecord.EarlierLive (2 ^ (q + 2 ^ (k + 2)))
+            (2 ^ (q + 2 ^ (k + 2) + 2 ^ (k + 2))) (2 ^ q)
+'LogicUnity.CrossRepo.DotWitnessForkRecord.two_scales_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity.CrossRepo.RealizeCompletion.Step.universal_iff_numeric : ∀
+  (H : LogicUnity.CrossRepo.AppDyadicCritical.Leveled),
+  LogicUnity.CrossRepo.RealizeCompletion.DyadicTests.Universal H ↔
+    ∀ (P : LogicUnity.TrackA.Raw.Pat) (k : ℕ) (s : LogicUnity.CrossRepo.RealizeCompletion.Step P k),
+      ∀ xs ∈ LogicUnity.CrossRepo.RoadmapFront.front H P,
+        Minimal
+          (LogicUnity.CrossRepo.DotWitnessGeneralRecord.Feasible (s.stepSignature xs) (s.requestVector xs) (s.roof xs))
+          (LogicUnity.CrossRepo.DotWitnessGeneralRecord.Reply (s.requestVector xs) (s.roof xs)
+            (LogicUnity.CrossRepo.LaverFBridge.evalL (s.roof xs + 1)
+              (LogicUnity.CrossRepo.RealizeCompletion.choice P k xs)))
+'LogicUnity.CrossRepo.RealizeCompletion.Step.universal_iff_numeric' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@LogicUnity.CrossRepo.RealizeCompletion.Step.every_step_first : ∀ {P : LogicUnity.TrackA.Raw.Pat} {k : ℕ} {xs : List ℕ}
+  (s : LogicUnity.CrossRepo.RealizeCompletion.Step P k),
+  LogicUnity.CrossRepo.AppDyadicCritical.Leveled →
+    LogicUnity.CrossRepo.RealizeTapeRecognition.Admitted P xs →
+      LogicUnity.CrossRepo.DotWitnessGeneralRecord.First (s.stepSignature xs) (s.roof xs)
+        (LogicUnity.CrossRepo.LaverFBridge.evalL (s.roof xs + 1) (LogicUnity.CrossRepo.RealizeCompletion.choice P k xs))
+'LogicUnity.CrossRepo.RealizeCompletion.Step.every_step_first' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@LogicUnity.CrossRepo.RealizeCompletion.Step.every_reply_recurs : ∀ {P : LogicUnity.TrackA.Raw.Pat} {k : ℕ}
+  {xs : List ℕ} (s : LogicUnity.CrossRepo.RealizeCompletion.Step P k),
+  LogicUnity.CrossRepo.AppDyadicCritical.Leveled →
+    LogicUnity.CrossRepo.RealizeTapeRecognition.Admitted P xs →
+      ∀ {p x : ℕ},
+        LogicUnity.CrossRepo.DotWitnessGeneralRecord.Bounded (s.stepSignature xs) p →
+          LogicUnity.CrossRepo.DotWitnessGeneralRecord.Slice (s.stepSignature xs) p x →
+            ∀ (N : ℕ),
+              ∃ t > N,
+                ∃ y,
+                  LogicUnity.CrossRepo.DotWitnessGeneralRecord.Low (s.stepSignature xs) t y ∧
+                    LogicUnity.CrossRepo.DotWitnessGeneralRecord.Reply (s.requestVector xs) t y =
+                      LogicUnity.CrossRepo.DotWitnessGeneralRecord.Reply (s.requestVector xs) p x
+'LogicUnity.CrossRepo.RealizeCompletion.Step.every_reply_recurs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@LogicUnity.CrossRepo.DotWitnessGeneralRecord.eventual_front_eq : ∀
+  {s : LogicUnity.CrossRepo.DotWitnessGeneralRecord.Signature} {n b : ℕ} {req : Fin n → ℕ},
+  LogicUnity.CrossRepo.DotWitnessGeneralRecord.Bounded s b →
+    LogicUnity.CrossRepo.DotWitnessGeneralRecord.ReqsBelow s req →
+      ∃ B ≥ b,
+        ∀ p ≥ B,
+          {v | Minimal (LogicUnity.CrossRepo.DotWitnessGeneralRecord.Feasible s req p) v} =
+            {v | Minimal (LogicUnity.CrossRepo.DotWitnessGeneralRecord.Ever s req) v}
+'LogicUnity.CrossRepo.DotWitnessGeneralRecord.eventual_front_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@LogicUnity.CrossRepo.DotWitnessGeneralRecord.eventual_first_test : ∀
+  {s : LogicUnity.CrossRepo.DotWitnessGeneralRecord.Signature} {n b : ℕ} {req : Fin n → ℕ},
+  LogicUnity.CrossRepo.DotWitnessGeneralRecord.Bounded s b →
+    LogicUnity.CrossRepo.DotWitnessGeneralRecord.ReqsBelow s req →
+      ∃ B ≥ b,
+        ∀ p ≥ B,
+          ∀ (x : ℕ),
+            LogicUnity.CrossRepo.DotWitnessGeneralRecord.First s p x →
+              (Minimal (LogicUnity.CrossRepo.DotWitnessGeneralRecord.Feasible s req p)
+                  (LogicUnity.CrossRepo.DotWitnessGeneralRecord.Reply req p x) ↔
+                Minimal (LogicUnity.CrossRepo.DotWitnessGeneralRecord.Ever s req)
+                  (LogicUnity.CrossRepo.DotWitnessGeneralRecord.Reply req p x))
+'LogicUnity.CrossRepo.DotWitnessGeneralRecord.eventual_first_test' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@LogicUnity.CrossRepo.DotWitnessGeneralRecord.First.latest_reply : ∀
+  {s : LogicUnity.CrossRepo.DotWitnessGeneralRecord.Signature} {n b p x : ℕ} {req : Fin n → ℕ},
+  LogicUnity.CrossRepo.DotWitnessGeneralRecord.Bounded s b →
+    b ≤ p →
+      LogicUnity.CrossRepo.DotWitnessGeneralRecord.ReqsBelow s req →
+        LogicUnity.CrossRepo.DotWitnessGeneralRecord.First s p x →
+          ∃ z y,
+            b ≤ z ∧
+              z ≤ p ∧
+                LogicUnity.CrossRepo.DotWitnessGeneralRecord.First s z y ∧
+                  (z = b ∨ LogicUnity.CrossRepo.DotWitnessGeneralRecord.Low s z y) ∧
+                    (∀ (t : ℕ), z < t → t ≤ p → ¬LogicUnity.CrossRepo.DotWitnessGeneralRecord.Record s t) ∧
+                      x = LogicUnity.CrossRepo.RealizeCompletion.Raised.move z p y ∧
+                        LogicUnity.CrossRepo.DotWitnessGeneralRecord.Reply req p x =
+                          LogicUnity.CrossRepo.DotWitnessGeneralRecord.Reply req z y
+'LogicUnity.CrossRepo.DotWitnessGeneralRecord.First.latest_reply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.LinkFrame.dot_flex_good_pair : ∀
+  {K :
+    LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.DotMacroClass}
+  {x :
+    LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.LinkFrame.Loc}
+  {i k n : ℕ} {W : LogicUnity.TrackA.Raw.Pat},
+  LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.LinkFrame.DotFlexGood
+      K x i k W →
+    k + List.length W = n →
+      LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.LinkFrame.DotFlexGood
+        K x i k (W ++ [LogicUnity.Lanes.AstraA7.Stages.pair x.base i n])
+'LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.LinkFrame.dot_flex_good_pair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.LinkFrame.dot_root_face_copies : ∀
+  {x :
+    LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.LinkFrame.DotRootLoc}
+  {a j n : ℕ} {D : LogicUnity.TrackA.Raw.Pat},
+  LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Block
+      LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.LinkFrame.dotRootWorld
+      x a j D →
+    j + List.length D = n →
+      x.root < a →
+        a < j →
+          ∀ (m : ℕ),
+            LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Block
+              LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.LinkFrame.dotRootWorld
+              x a j
+              (D ++
+                LogicUnity.CrossRepo.RawTransientClosure.copies n
+                  [LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.LinkFrame.dotRelativeFace
+                      x.loc x.root a j n]
+                  m)
+'LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.LinkFrame.dot_root_face_copies' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.LinkFrame.dot_root_rep_block : ∀
+  {K :
+    LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.DotMacroClass}
+  {E : LogicUnity.TrackA.Raw.Pat}
+  {x :
+    LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.LinkFrame.DotRootLoc}
+  {a n : ℕ} {T : LogicUnity.TrackA.Raw.Pat},
+  LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.LinkFrame.DotFlexRep
+      K x.loc x.root a T →
+    LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Block
+        LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.LinkFrame.dotRootWorld
+        x a n E →
+      a + List.length T = n →
+        0 < List.length T →
+          LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.LinkFrame.DotFlexRep
+            K x.loc x.root a (T ++ E)
+'LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.LinkFrame.dot_root_rep_block' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.LinkFrame.DotD2.D2_stripes_ready : ∀
+  (m : ℕ),
+  LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Ready
+    (LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Site.up
+      LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.LinkFrame.DotD2.deck16)
+    (List.drop 15 LogicUnity.CrossRepo.DotRankMovingHeaderD2.prefix19 ++
+      LogicUnity.CrossRepo.RawTransientClosure.copies 20 LogicUnity.CrossRepo.DotRankMovingHeaderD2.stripe m)
+'LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.LinkFrame.DotD2.D2_stripes_ready' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.LinkFrame.DotD2.D2_stripes_red : ∀
+  (m : ℕ),
+  LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Red
+    LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.LinkFrame.DotD2.world1
+    LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.LinkFrame.DotD2.ctx1
+    14 15
+    (List.drop 14 LogicUnity.CrossRepo.DotRankMovingHeaderD2.prefix19 ++
+      LogicUnity.CrossRepo.RawTransientClosure.copies 20 LogicUnity.CrossRepo.DotRankMovingHeaderD2.stripe m)
+'LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.LinkFrame.DotD2.D2_stripes_red' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.LinkFrame.DotD2.D2_stripes_rich : ∀
+  (m : ℕ),
+  LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.AnchorRich
+    (LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Site.up
+      LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.LinkFrame.DotD2.deck16)
+    (List.drop 15 LogicUnity.CrossRepo.DotRankMovingHeaderD2.prefix19 ++
+      LogicUnity.CrossRepo.RawTransientClosure.copies 20 LogicUnity.CrossRepo.DotRankMovingHeaderD2.stripe m)
+'LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.LinkFrame.DotD2.D2_stripes_rich' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.LinkFrame.DotD2.D2_stripes_stem : ∀
+  (m : ℕ),
+  LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Stem
+    LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.LinkFrame.DotD2.deck16.M.world
+    LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.LinkFrame.DotD2.deck16.x
+    LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.LinkFrame.DotD2.deck16.h
+    LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.LinkFrame.DotD2.deck16.b
+    LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.LinkFrame.DotD2.deck16.c
+    (List.drop 15 LogicUnity.CrossRepo.DotRankMovingHeaderD2.prefix19 ++
+      LogicUnity.CrossRepo.RawTransientClosure.copies 20 LogicUnity.CrossRepo.DotRankMovingHeaderD2.stripe m)
+'LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.LinkFrame.DotD2.D2_stripes_stem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.LinkFrame.dot_excess0_rich : ∀
+  {K :
+    LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.DotMacroClass}
+  {x :
+    LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.LinkFrame.DotRootLoc}
+  {h k b : ℕ} {S R W T : LogicUnity.TrackA.Raw.Pat},
+  x.loc.base = x.loc.d.c →
+    x.root < h →
+      h < b →
+        LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.rooted 0
+            (LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Site.up
+              x.loc.d)
+            [] S →
+          x.loc.d.c + List.length S = x.root →
+            LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.LinkFrame.DotFlexRoot
+                K
+                (LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Site.up
+                  x.loc.d)
+                [] x.root R →
+              k = x.root + List.length R →
+                k + List.length W = h →
+                  h + List.length T = b →
+                    LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.LinkFrame.DotFlexGood
+                        K x.loc x.root k W →
+                      LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.LinkFrame.DotFlexRep
+                          K x.loc x.root h T →
+                        LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.AnchorRich
+                          (LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Site.up
+                            x.loc.d)
+                          (S ++ (R ++ W ++ T) ++
+                            LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.proposedStage
+                              (LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Site.up
+                                x.loc.d)
+                              [h, x.root] b 0)
+'LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.LinkFrame.dot_excess0_rich' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.LinkFrame.dot_direct_two_aim_rich : ∀
+  {K :
+    LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.DotMacroClass}
+  {x :
+    LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.LinkFrame.DotRootLoc}
+  {h k b : ℕ} {S R W T : LogicUnity.TrackA.Raw.Pat} {r : LogicUnity.TrackA.Raw.Row × ℕ},
+  x.loc.base = x.loc.d.c →
+    x.root < h →
+      h < b →
+        LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.rooted 0
+            (LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Site.up
+              x.loc.d)
+            [] S →
+          x.loc.d.c + List.length S = x.root →
+            LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.LinkFrame.DotFlexRoot
+                K
+                (LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Site.up
+                  x.loc.d)
+                [] x.root R →
+              k = x.root + List.length R →
+                k + List.length W = h →
+                  h + List.length T = b →
+                    LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.LinkFrame.DotFlexGood
+                        K x.loc x.root k W →
+                      LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.LinkFrame.DotFlexRep
+                          K x.loc x.root h T →
+                        LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.RootHead
+                            x.root T →
+                          LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.DotLooseDirectMode
+                              (LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Site.up
+                                x.loc.d)
+                              [h, x.root] b r →
+                            LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.AnchorRich
+                              (LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Site.up
+                                x.loc.d)
+                              (S ++ (R ++ W ++ T) ++ [r])
+'LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.LinkFrame.dot_direct_two_aim_rich' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.LinkFrame.dot_direct_close_alias_rich : ∀
+  {x :
+    LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.LinkFrame.DotRootLoc}
+  {S : LogicUnity.TrackA.Raw.Pat} {r mid z : LogicUnity.TrackA.Raw.Row × ℕ},
+  x.loc.base = x.loc.d.c →
+    LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.rooted 0
+        (LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Site.up x.loc.d)
+        [] S →
+      x.loc.d.c + List.length S = x.root →
+        LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.DotLooseDirectMode
+            (LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Site.up
+              x.loc.d)
+            [] x.root r →
+          LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.LinkFrame.DotFlexRep
+              LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.dotLooseDirectClass
+              x.loc x.root (x.root + 1) [mid] →
+            LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.RootHead
+                x.root [mid] →
+              LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.DotCloseMode
+                  (LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Site.up
+                    x.loc.d)
+                  x.loc.base x.root (x.root + 1) z →
+                LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.AnchorRich
+                  (LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Site.up
+                    x.loc.d)
+                  (S ++ [r, mid, z])
+'LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.LinkFrame.dot_direct_close_alias_rich' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.LinkFrame.alias_close2_grow : ∀
+  {K :
+    LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.DotMacroClass}
+  {d : LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Deck} {L : List ℕ}
+  {S H W : LogicUnity.TrackA.Raw.Pat} {i a : ℕ} {r mid : LogicUnity.TrackA.Raw.Row × ℕ},
+  K.mode (LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Site.up d) L i
+      r →
+    LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.rooted
+        L.length
+        (LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Site.up d) L S →
+      L.headD d.c < i →
+        List.length H + 1 = i →
+          3 ≤ i →
+            i + ([r] ++ W).length = a →
+              LogicUnity.CrossRepo.RoadRank.LinkFrame.RowsFit (L.headD d.c) i (i + 1) W →
+                LogicUnity.CrossRepo.RawBLPWellFormed.Valid
+                    (H ++ ([r] ++ W) ++ [mid, LogicUnity.CrossRepo.DotRankWidthFiveReplay.close2 (L.headD d.c) i a]) →
+                  LogicUnity.Lanes.AstraA2.Stable (H ++ ([r] ++ W) ++ [mid]) →
+                    have b := L.headD d.c;
+                    have g := LogicUnity.CrossRepo.DotRankWidthFiveReplay.move2 b i a;
+                    K.mode
+                        (LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Site.up
+                          d)
+                        (a :: i :: L) (a + 1) (LogicUnity.TrackA.Raw.mapRow g r) ∧
+                      (∀ u < b, g u = u) ∧
+                        g b = a ∧
+                          g i = a + 1 ∧
+                            LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Tail
+                                (i + 1) g ∧
+                              LogicUnity.TrackA.Raw.case
+                                    (H ++ ([r] ++ W) ++
+                                      [mid, LogicUnity.CrossRepo.DotRankWidthFiveReplay.close2 b i a]) =
+                                  LogicUnity.TrackA.Raw.Case.M ∧
+                                LogicUnity.TrackA.Raw.M
+                                    (H ++ ([r] ++ W) ++
+                                      [mid, LogicUnity.CrossRepo.DotRankWidthFiveReplay.close2 b i a]) =
+                                  some
+                                    (H ++ ([r] ++ W) ++ [mid] ++
+                                      ([LogicUnity.TrackA.Raw.mapRow g r] ++
+                                        LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.tr
+                                          g W))
+'LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.LinkFrame.alias_close2_grow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.LinkFrame.DotD2.D2_first_close_rich : LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.AnchorRich
+  (LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Site.up
+    LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.LinkFrame.DotD2.deck10Plus)
+  (List.drop 9 (List.take 13 LogicUnity.CrossRepo.DotRankMovingHeaderD2.prefix19))
+'LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.LinkFrame.DotD2.D2_first_close_rich' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.LinkFrame.DotD2.D2_first_close_red : LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Red
+  LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.LinkFrame.DotD2.deck10Plus.M.world
+  LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.LinkFrame.DotD2.deck10Plus.x
+  8 9 (List.drop 8 (List.take 13 LogicUnity.CrossRepo.DotRankMovingHeaderD2.prefix19))
+'LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.LinkFrame.DotD2.D2_first_close_red' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.LinkFrame.DotD2.D2_fourth_route : LogicUnity.TrackA.Raw.case
+      LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.LinkFrame.DotD2.fourthClose =
+    LogicUnity.TrackA.Raw.Case.M ∧
+  LogicUnity.TrackA.Raw.M
+      LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.LinkFrame.DotD2.fourthClose =
+    some
+      (List.take 13 LogicUnity.CrossRepo.DotRankMovingHeaderD2.prefix19 ++
+        LogicUnity.Lanes.AstraA7.Stages.block [10, 11, 12] 13 14 1 0)
+'LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.LinkFrame.DotD2.D2_fourth_route' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.dot_close_alias_route : ∀
+  {X :
+    LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.DotCloseDonor}
+  {o : LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Site} {b i a : ℕ}
+  {V P : LogicUnity.TrackA.Raw.Pat} {C : LogicUnity.TrackA.Raw.Row} {z : ℕ},
+  LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.DotClosePrior
+      X o →
+    o.c ≤ b →
+      b < i →
+        i < a →
+          o.real V →
+            V <+: P →
+              List.length P + 1 = a + 1 →
+                LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.PredRoute
+                    P a C z →
+                  z ≤ i →
+                    LogicUnity.CrossRepo.RawBLPWellFormed.Valid
+                        (P ++
+                          [LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.dotCloseAlias
+                              X o b i a]) →
+                      LogicUnity.Lanes.AstraA2.Stable P →
+                        LogicUnity.TrackA.Raw.case
+                              (P ++
+                                [LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.dotCloseAlias
+                                    X o b i a]) =
+                            LogicUnity.TrackA.Raw.Case.M ∧
+                          have T := List.takeWhile (fun u => decide (i < u)) C;
+                          LogicUnity.TrackA.Raw.M
+                              (P ++
+                                [LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.dotCloseAlias
+                                    X o b i a]) =
+                            some
+                              (P ++
+                                LogicUnity.Lanes.AstraA7.Stages.block
+                                  ([b, i] ++ List.insertionSort (fun x1 x2 => x1 ≤ x2) T) a (a + 1) T.length 0)
+'LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.dot_close_alias_route' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
