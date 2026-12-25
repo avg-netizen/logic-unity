@@ -1,0 +1,106 @@
+AtlasSix: 0 in memo, same 0, differ [], not in file []
+CompPowers: 1 in memo, same 0, differ ['fin_invariant_comp_powers'], not in file []
+   M fin_invariant_comp_powers {o:Ordinal.{u}}{ho:IsSuccPrelimito}{o':Ordinal.{v}}{ho':IsSuccPrelimito'}{I:Typew}[FiniteI](z:Selfho)(z':Selfho')(w₀:Code)(W:SetCode)(hW:∀u∈W,∃d,IsCompPowerw₀ud)(P:PatternI):Observes(universeCompho)zWP↔Observes(universeCompho')z'WP
+   L fin_invariant_comp_powers {I:Typew}[FiniteI](z:Selfho)(z':Selfho')(w₀:Code)(W:SetCode)(hW:∀u∈W,∃d,IsCompPowerw₀ud)(P:PatternI):ObservesCmpzWP↔ObservesCmp'z'WP
+TwoCodeSingleEdge: 3 in memo, same 3, differ [], not in file []
+UpperBand: 7 in memo, same 1, differ ['topBandAtlas_eq', 'separating_lt_gamma_sub_one', 'upperBandAtlas_eq_branchA', 'separating_lt_gamma_sub_two_branchA', 'upperBandAtlas_eq_branchB', 'separating_lt_gamma_sub_two_branchB'], not in file []
+   M topBandAtlas_eq {o:Ordinal.{u}}{ho:IsSuccPrelimito}{o':Ordinal.{v}}{ho':IsSuccPrelimito'}(z:Selfho)(z':Selfho'){n:ℕ}(hn:1≤n):TopBandAtlaszn=TopBandAtlasz'n
+   L topBandAtlas_eq (z:Selfho)(z':Selfho'){n:ℕ}(hn:1≤n):TopBandAtlaszn=TopBandAtlasz'n
+   M separating_lt_gamma_sub_one {o:Ordinal.{u}}{ho:IsSuccPrelimito}{o':Ordinal.{v}}{ho':IsSuccPrelimito'}(z:Selfho)(z':Selfho'){n:ℕ}(hn:1≤n){x:Set.Iioo}(hx:sigznx∉Atlasz'n):x<gamma(universeAlgebraho)z(n-1)
+   L separating_lt_gamma_sub_one (z:Selfho)(z':Selfho'){n:ℕ}(hn:1≤n){x:Set.Iioo}(hx:sigznx∉Atlasz'n):x<gamma(universeAlgebraho)z(n-1)
+   M upperBandAtlas_eq_branchA {o:Ordinal.{u}}{ho:IsSuccPrelimito}{o':Ordinal.{v}}{ho':IsSuccPrelimito'}(z:Selfho)(z':Selfho'){n:ℕ}(hn:4≤n)(hdead:value(2^n)(2^(n-3))(2^(n-2))=2^n)(hval:value(2^(n+1))(2^(n-2))(2^(n-1))=2^n):UpperBandAtlaszn=UpperBandAtlasz'n
+   L upperBandAtlas_eq_branchA (z:Selfho)(z':Selfho'){n:ℕ}(hn:4≤n)(hdead:value(2^n)(2^(n-3))(2^(n-2))=2^n)(hval:value(2^(n+1))(2^(n-2))(2^(n-1))=2^n):UpperBandAtlaszn=UpperBandAtlasz'n
+   M separating_lt_gamma_sub_two_branchA {o:Ordinal.{u}}{ho:IsSuccPrelimito}{o':Ordinal.{v}}{ho':IsSuccPrelimito'}(z:Selfho)(z':Selfho'){n:ℕ}(hn:4≤n)(hdead:value(2^n)(2^(n-3))(2^(n-2))=2^n)(hval:value(2^(n+1))(2^(n-2))(2^(n-1))=2^n){x:Set.Iioo}(hx:sigznx∉Atlasz'n):x<gamma(universeAlgebraho)z(n-2)
+   L separating_lt_gamma_sub_two_branchA (z:Selfho)(z':Selfho'){n:ℕ}(hn:4≤n)(hdead:value(2^n)(2^(n-3))(2^(n-2))=2^n)(hval:value(2^(n+1))(2^(n-2))(2^(n-1))=2^n){x:Set.Iioo}(hx:sigznx∉Atlasz'n):x<gamma(universeAlgebraho)z(n-2)
+   M upperBandAtlas_eq_branchB {o:Ordinal.{u}}{ho:IsSuccPrelimito}{o':Ordinal.{v}}{ho':IsSuccPrelimito'}(z:Selfho)(z':Selfho'){n:ℕ}(hn:4≤n)(hS:ShiftMatchesn):UpperBandAtlaszn=UpperBandAtlasz'n
+   L upperBandAtlas_eq_branchB (z:Selfho)(z':Selfho'){n:ℕ}(hn:4≤n)(hS:ShiftMatchesn):UpperBandAtlaszn=UpperBandAtlasz'n
+   M separating_lt_gamma_sub_two_branchB {o:Ordinal.{u}}{ho:IsSuccPrelimito}{o':Ordinal.{v}}{ho':IsSuccPrelimito'}(z:Selfho)(z':Selfho'){n:ℕ}(hn:4≤n)(hS:ShiftMatchesn){x:Set.Iioo}(hx:sigznx∉Atlasz'n):x<gamma(universeAlgebraho)z(n-2)
+   L separating_lt_gamma_sub_two_branchB (z:Selfho)(z':Selfho'){n:ℕ}(hn:4≤n)(hS:ShiftMatchesn){x:Set.Iioo}(hx:sigznx∉Atlasz'n):x<gamma(universeAlgebraho)z(n-2)
+EighthPeriod: 8 in memo, same 6, differ ['upperBandAtlas_eq_between_half_periods', 'upperBandAtlas_eq_of_half_period_and_self'], not in file []
+   M upperBandAtlas_eq_between_half_periods {o:Ordinal.{u}}{ho:IsSuccPrelimito}{o':Ordinal.{v}}{ho':IsSuccPrelimito'}(z:Selfho)(z':Selfho'){n:ℕ}(hn:5≤n)(hp_prev:FirstHit(2^(n-1))(2^(n-4))(2^(n-2)))(hp_next:FirstHit(2^(n+1))(2^(n-2))(2^n)):UpperBandAtlaszn=UpperBandAtlasz'n
+   L upperBandAtlas_eq_between_half_periods (z:Selfho)(z':Selfho'){n:ℕ}(hn:5≤n)(hp_prev:FirstHit(2^(n-1))(2^(n-4))(2^(n-2)))(hp_next:FirstHit(2^(n+1))(2^(n-2))(2^n)):UpperBandAtlaszn=UpperBandAtlasz'n
+   M upperBandAtlas_eq_of_half_period_and_self {o:Ordinal.{u}}{ho:IsSuccPrelimito}{o':Ordinal.{v}}{ho':IsSuccPrelimito'}(z:Selfho)(z':Selfho'){n:ℕ}(hn:5≤n)(hp:FirstHit(2^n)(2^(n-3))(2^(n-1)))(hself_next:value(2^(n+1))(2^(n-3))(2^(n-3))=2^(n-2)):UpperBandAtlaszn=UpperBandAtlasz'n
+   L upperBandAtlas_eq_of_half_period_and_self (z:Selfho)(z':Selfho'){n:ℕ}(hn:5≤n)(hp:FirstHit(2^n)(2^(n-3))(2^(n-1)))(hself_next:value(2^(n+1))(2^(n-3))(2^(n-3))=2^(n-2)):UpperBandAtlaszn=UpperBandAtlasz'n
+UpperBandParity: 5 in memo, same 5, differ [], not in file []
+ThirdBand: 5 in memo, same 5, differ [], not in file []
+LowerBand: 6 in memo, same 6, differ [], not in file []
+AppCoinc: 8 in memo, same 8, differ [], not in file []
+SelfAppPair: 2 in memo, same 2, differ [], not in file []
+BandSeparated: 1 in memo, same 1, differ [], not in file []
+ThirdBandEven: 8 in memo, same 8, differ [], not in file []
+CompCoinc: 5 in memo, same 5, differ [], not in file []
+MuBandSeven: 9 in memo, same 4, differ ['act_mu_eq_mu_app', 'act_num_mu_eq_mu_succ', 'act_num_two_pow_add_ge', 'mu_twelve_gt_gamma_seven', 'mu_thirtytwo_gt_gamma_seven'], not in file []
+   M act_mu_eq_mu_app {o:Ordinal.{u}}{ho:IsSuccPrelimito}(gh:Selfho):(universeAlgebraho).actg(muh)=mu((universeAlgebraho).appgh)
+   L act_mu_eq_mu_app (gh:Selfho):(Alg).actg(muh)=mu((Alg).appgh)
+   M act_num_mu_eq_mu_succ {o:Ordinal.{u}}{ho:IsSuccPrelimito}(z:Selfho){a:ℕ}(ha:0<a):(universeAlgebraho).act(num(universeAlgebraho)za)(muz)=mu(num(universeAlgebraho)z(a+1))
+   L act_num_mu_eq_mu_succ (z:Selfho){a:ℕ}(ha:0<a):(Alg).act(num(Alg)za)(muz)=mu(num(Alg)z(a+1))
+   M act_num_two_pow_add_ge {α:Type*}[LinearOrderα][WellFoundedLTα](E:EmbeddingAlgebraα)(j:E.A){krm:ℕ}(hr:0<r)(hr_le:r≤2^k)(hm:m≤k+2){x:α}(hx:x<gammaEjk)(hge:gammaEjm≤E.act(numEjr)x):gammaEjm≤E.act(numEj(2^k+r))x
+   L act_num_two_pow_add_ge {krm:ℕ}(hr:0<r)(hr_le:r≤2^k)(hm:m≤k+2){x:α}(hx:x<gammaEjk)(hge:gammaEjm≤E.act(numEjr)x):gammaEjm≤E.act(numEj(2^k+r))x
+   M mu_twelve_gt_gamma_seven {o:Ordinal.{u}}{ho:IsSuccPrelimito}(z:Selfho):gamma(universeAlgebraho)z7<(universeAlgebraho).act(num(universeAlgebraho)z11)(muz)
+   L mu_twelve_gt_gamma_seven (z:Selfho):gamma(Alg)z7<(Alg).act(num(Alg)z11)(muz)
+   M mu_thirtytwo_gt_gamma_seven {o:Ordinal.{u}}{ho:IsSuccPrelimito}(z:Selfho):gamma(universeAlgebraho)z7<(universeAlgebraho).act(num(universeAlgebraho)z31)(muz)
+   L mu_thirtytwo_gt_gamma_seven (z:Selfho):gamma(Alg)z7<(Alg).act(num(Alg)z31)(muz)
+BarrierBand: 4 in memo, same 2, differ ['bandAtlas_eq_of_atlas_eq', 'bandAtlas_eq_of_le_five'], not in file []
+   M bandAtlas_eq_of_atlas_eq {oo':Ordinal.{u}}{ho:IsSuccPrelimito}{ho':IsSuccPrelimito'}(z:Selfho)(z':Selfho'){nm:ℕ}(hmn:m<n)(hnonmult:∀a,0<a→a≤2^n→¬(2^m∣a)→value(2^n)a(2^m)=2^n)(hiter:∀j,1≤j→j<2^(n-m)→value(2^(n+1))(j*2^m)(2^m)=(j+1)*2^m)(hatlas:Atlas(num(universeAlgebraho)z(2^m))(n-m)=Atlas(num(universeAlgebraho')z'(2^m))(n-m)):BandAtlasznm=BandAtlasz'nm
+   L bandAtlas_eq_of_atlas_eq (z:Selfho)(z':Selfho'){nm:ℕ}(hmn:m<n)(hnonmult:∀a,0<a→a≤2^n→¬(2^m∣a)→value(2^n)a(2^m)=2^n)(hiter:∀j,1≤j→j<2^(n-m)→value(2^(n+1))(j*2^m)(2^m)=(j+1)*2^m)(hatlas:Atlas(num(universeAlgebraho)z(2^m))(n-m)=Atlas(num(universeAlgebraho')z'(2^m))(n-m)):BandAtlasznm=BandAtlasz'nm
+   M bandAtlas_eq_of_le_five {oo':Ordinal.{u}}{ho:IsSuccPrelimito}{ho':IsSuccPrelimito'}(z:Selfho)(z':Selfho'){nm:ℕ}(hmn:m<n)(hk:n-m≤5)(hnonmult:∀a,0<a→a≤2^n→¬(2^m∣a)→value(2^n)a(2^m)=2^n)(hiter:∀j,1≤j→j<2^(n-m)→value(2^(n+1))(j*2^m)(2^m)=(j+1)*2^m):BandAtlasznm=BandAtlasz'nm
+   L bandAtlas_eq_of_le_five (z:Selfho)(z':Selfho'){nm:ℕ}(hmn:m<n)(hk:n-m≤5)(hnonmult:∀a,0<a→a≤2^n→¬(2^m∣a)→value(2^n)a(2^m)=2^n)(hiter:∀j,1≤j→j<2^(n-m)→value(2^(n+1))(j*2^m)(2^m)=(j+1)*2^m):BandAtlasznm=BandAtlasz'nm
+BandThreeSeven: 4 in memo, same 1, differ ['upperBand3Atlas_seven_eq_canonical', 'upperBand3Atlas_seven_eq', 'separating_not_in_mu4_gamma4_stage_seven'], not in file []
+   M upperBand3Atlas_seven_eq_canonical {o:Ordinal.{u}}{ho:IsSuccPrelimito}(z:Selfho):UpperBand3Atlasz=(canonicalUpperBand3Atlas7:Set(Signature7))
+   L upperBand3Atlas_seven_eq_canonical (z:Selfho):UpperBand3Atlasz=(canonicalUpperBand3Atlas7:Set(Signature7))
+   M upperBand3Atlas_seven_eq {o:Ordinal.{u}}{ho:IsSuccPrelimito}{o':Ordinal.{v}}{ho':IsSuccPrelimito'}(z:Selfho)(z':Selfho'):UpperBand3Atlasz=UpperBand3Atlasz'
+   L upperBand3Atlas_seven_eq (z:Selfho)(z':Selfho'):UpperBand3Atlasz=UpperBand3Atlasz'
+   M separating_not_in_mu4_gamma4_stage_seven {o:Ordinal.{u}}{ho:IsSuccPrelimito}{o':Ordinal.{v}}{ho':IsSuccPrelimito'}(z:Selfho)(z':Selfho'){x:Set.Iioo}(hlo:mu4z≤x)(hhi:x<γz4):sigz7x∈Atlasz'7
+   L separating_not_in_mu4_gamma4_stage_seven (z:Selfho)(z':Selfho'){x:Set.Iioo}(hlo:mu4z≤x)(hhi:x<γz4):sigz7x∈Atlasz'7
+R6BandSeven: 4 in memo, same 4, differ [], not in file []
+LaverScalingEmbed: 12 in memo, same 12, differ [], not in file []
+R5BandSeven: 4 in memo, same 3, differ ['r5BandAtlas_seven_eq_canonical'], not in file []
+   M r5BandAtlas_seven_eq_canonical {o:Ordinal.{u}}{ho:IsSuccPrelimito}(z:Selfho):R5BandAtlasz7=(canonicalR5Atlas7:Set(Signature7))
+   L r5BandAtlas_seven_eq_canonical (z:Selfho):R5BandAtlasz7=(canonicalR5Atlas7:Set(Signature7))
+ScalingEmbedEven: 10 in memo, same 10, differ [], not in file []
+ScaledBand: 5 in memo, same 5, differ [], not in file []
+MuBandEight: 5 in memo, same 5, differ [], not in file []
+R6BandEight: 3 in memo, same 0, differ ['r6BandAtlas_eight_eq', 'act_z_gamma_three'], not in file ['r6BandAtlas_eight_eq_canonical']
+   M r6BandAtlas_eight_eq {o:Ordinal.{u}}{ho:IsSuccPrelimito}(z:Selfho){o':Ordinal.{v}}{ho':IsSuccPrelimito'}(z':Selfho'):R6BandAtlasz8=R6BandAtlasz'8
+   L r6BandAtlas_eight_eq {o:Ordinal.{u}}{ho:IsSuccPrelimito}{o':Ordinal.{v}}{ho':IsSuccPrelimito'}(z:Selfho)(z':Selfho'):R6BandAtlasz8=R6BandAtlasz'8
+   M act_z_gamma_three {o:Ordinal.{u}}{ho:IsSuccPrelimito}(z:Selfho):(universeAlgebraho).actz(gamma(universeAlgebraho)z3)=gamma(universeAlgebraho)z8
+   L act_z_gamma_three (z:Selfho):(Alg).actz(gamma(Alg)z3)=gamma(Alg)z8
+AppCompTowerCoinc: 15 in memo, same 15, differ [], not in file []
+BandSeparatedPowers: 1 in memo, same 1, differ [], not in file []
+FourthBandNine: 8 in memo, same 8, differ [], not in file []
+RightTower: 6 in memo, same 4, differ ['app_tower_of_le', 'act_tower_eq_iff_mem_range_iter'], not in file []
+   M app_tower_of_le (g:Selfho):∀{jk:ℕ},j≤k→(Alg).app(towergj)(towergk)=towerg(k+1)
+   L app_tower_of_le (g:Selfho):∀{jk:ℕ},j≤k→(Alg).app(towergj)(towergk)=towerg(k+1)|0,_,_=>rfl|j+1,k+1,hjk=>bychange(Alg).app((Alg).appg(towergj))((Alg).appg(towergk))=(Alg).appg(towerg(k+1))rw[←(Alg).ldg(towergj)(towergk),app_tower_of_leg(Nat.le_of_succ_le_succhjk)]
+   M act_tower_eq_iff_mem_range_iter (g:Selfho):∀(dj:ℕ)(x:Set.Iioo),(Alg).act(towerg(j+d))x=(Alg).act(towergj)x↔x∈Set.range(((Alg).act(towergj))^[d])
+   L act_tower_eq_iff_mem_range_iter (g:Selfho):∀(dj:ℕ)(x:Set.Iioo),(Alg).act(towerg(j+d))x=(Alg).act(towergj)x↔x∈Set.range(((Alg).act(towergj))^[d])|0,j,x=>bysimponly[Nat.add_zero,Function.iterate_zero,Set.range_id,Set.mem_univ]|d+1,j,x=>byhavehapp:(Alg).app(towergj)(towerg(j+d))=towerg(j+d+1)
+R5BandEight: 4 in memo, same 3, differ ['r5BandAtlas_eight_eq_canonical'], not in file []
+   M r5BandAtlas_eight_eq_canonical {o:Ordinal.{u}}{ho:IsSuccPrelimito}(z:Selfho):R5BandAtlasz8=(canonicalR5Atlas8:Set(Signature8))
+   L r5BandAtlas_eight_eq_canonical (z:Selfho):R5BandAtlasz8=(canonicalR5Atlas8:Set(Signature8))
+ScalingEmbedLift: 6 in memo, same 6, differ [], not in file []
+AppPrefixCancel: 14 in memo, same 10, differ ['coinc_app_left_iff', 'coinc_appList_left_iff', 'coinc_self_app_iff', 'coinc_self_rightApp_iff'], not in file []
+   M coinc_app_left_iff {o:Ordinal.{u}}{ho:IsSuccPrelimito}(ab₁b₂:Selfho):Coinc((universeAlgebraho).appab₁)((universeAlgebraho).appab₂)↔Coincb₁b₂
+   L coinc_app_left_iff (ab₁b₂:Selfho):Coinc((Alg).appab₁)((Alg).appab₂)↔Coincb₁b₂
+   M coinc_appList_left_iff {o:Ordinal.{u}}{ho:IsSuccPrelimito}(l:List(Selfho))(b₁b₂:Selfho):Coinc(l.foldr(universeAlgebraho).appb₁)(l.foldr(universeAlgebraho).appb₂)↔Coincb₁b₂
+   L coinc_appList_left_iff (l:List(Selfho))(b₁b₂:Selfho):Coinc(l.foldr(Alg).appb₁)(l.foldr(Alg).appb₂)↔Coincb₁b₂
+   M coinc_self_app_iff {o:Ordinal.{u}}{ho:IsSuccPrelimito}(ab:Selfho):Coinca((universeAlgebraho).appab)↔Coincab
+   L coinc_self_app_iff (ab:Selfho):Coinca((Alg).appab)↔Coincab
+   M coinc_self_rightApp_iff {o:Ordinal.{u}}{ho:IsSuccPrelimito}(ab:Selfho)(r:ℕ):Coinca(rightAppMoverabr)↔Coincab
+   L coinc_self_rightApp_iff (ab:Selfho)(r:ℕ):Coinca(rightAppMoverabr)↔Coincab
+RightTowerPowers: 5 in memo, same 5, differ [], not in file []
+ScalingEmbedTwo: 12 in memo, same 12, differ [], not in file []
+TowerMonoid: 6 in memo, same 0, differ ['two_invariant_towerMonoid', 'exists_ez_normal_form', 'ez_normal_form_unique', 'evalFaceAct_eq_iff', 'evalFaceAct_eq_iff_ez', 'coinc_evalFaceAct_iff'], not in file []
+   M two_invariant_towerMonoid {o:Ordinal.{u}}{ho:IsSuccPrelimito}{o':Ordinal.{v}}{ho':IsSuccPrelimito'}(z:Selfho)(z':Selfho')(w:Code)(W:SetCode)(hW:∀u∈W,IsTowerMonoidwu)(P:Pattern(Fin2)):Observes(universeCompho)zWP↔Observes(universeCompho')z'WP
+   L two_invariant_towerMonoid {o':Ordinal.{v}}{ho':IsSuccPrelimito'}(z:Selfho)(z':Selfho')(w:Code)(W:SetCode)(hW:∀u∈W,IsTowerMonoidwu)(P:Pattern(Fin2)):Observes(universeCompho)zWP↔Observes(universeCompho')z'WP
+   M exists_ez_normal_form {o:Ordinal.{u}}{ho:IsSuccPrelimito}(g:Selfho){x:Set.Iioo}(hx:kappa(universeAlgebraho)g0≤x):∃(U:Finsetℕ)(p:Set.Iioo),IsPrimitivegp∧U⊆Finset.range(bandgx)∧x=evalFaceActgUp
+   L exists_ez_normal_form (g:Selfho){x:Set.Iioo}(hx:kappaAlgg0≤x):∃(U:Finsetℕ)(p:Set.Iioo),IsPrimitivegp∧U⊆Finset.range(bandgx)∧x=evalFaceActgUp
+   M ez_normal_form_unique {o:Ordinal.{u}}{ho:IsSuccPrelimito}(g:Selfho){U₁U₂:Finsetℕ}{p₁p₂:Set.Iioo}(hp₁:IsPrimitivegp₁)(hp₂:IsPrimitivegp₂)(hU₁:U₁⊆Finset.range(faceMapU₁(bandgp₁)))(hU₂:U₂⊆Finset.range(faceMapU₂(bandgp₂)))(heq:evalFaceActgU₁p₁=evalFaceActgU₂p₂):U₁=U₂∧p₁=p₂
+   L ez_normal_form_unique (g:Selfho){U₁U₂:Finsetℕ}{p₁p₂:Set.Iioo}(hp₁:IsPrimitivegp₁)(hp₂:IsPrimitivegp₂)(hU₁:U₁⊆Finset.range(faceMapU₁(bandgp₁)))(hU₂:U₂⊆Finset.range(faceMapU₂(bandgp₂)))(heq:evalFaceActgU₁p₁=evalFaceActgU₂p₂):U₁=U₂∧p₁=p₂
+   M evalFaceAct_eq_iff {o:Ordinal.{u}}{ho:IsSuccPrelimito}(g:Selfho)(ST:Finsetℕ):(∀x:Set.Iioo,evalFaceActgSx=evalFaceActgTx)↔S=T
+   L evalFaceAct_eq_iff (g:Selfho)(ST:Finsetℕ):(∀x:Set.Iioo,evalFaceActgSx=evalFaceActgTx)↔S=T
+   M evalFaceAct_eq_iff_ez {o:Ordinal.{u}}{ho:IsSuccPrelimito}(g:Selfho)(S:Finsetℕ){UV:Finsetℕ}{pq:Set.Iioo}(hp:IsPrimitivegp)(hq:IsPrimitivegq)(hU:U⊆Finset.range(faceMapU(bandgp)))(hV:V⊆Finset.range(faceMapV(bandgq))):evalFaceActgS(evalFaceActgUp)=evalFaceActgVq↔p=q∧faceComp(effFaceS(faceMapU(bandgp)))U=V
+   L evalFaceAct_eq_iff_ez (g:Selfho)(S:Finsetℕ){UV:Finsetℕ}{pq:Set.Iioo}(hp:IsPrimitivegp)(hq:IsPrimitivegq)(hU:U⊆Finset.range(faceMapU(bandgp)))(hV:V⊆Finset.range(faceMapV(bandgq))):evalFaceActgS(evalFaceActgUp)=evalFaceActgVq↔p=q∧faceComp(effFaceS(faceMapU(bandgp)))U=V
+   M coinc_evalFaceAct_iff {o:Ordinal.{u}}{ho:IsSuccPrelimito}(g:Selfho)(ST:Finsetℕ){U:Finsetℕ}{p:Set.Iioo}(hp:IsPrimitivegp)(hU:U⊆Finset.range(faceMapU(bandgp))):evalFaceActgS(evalFaceActgUp)=evalFaceActgT(evalFaceActgUp)↔faceComp(effFaceS(faceMapU(bandgp)))U=faceComp(effFaceT(faceMapU(bandgp)))U
+   L coinc_evalFaceAct_iff (g:Selfho)(ST:Finsetℕ){U:Finsetℕ}{p:Set.Iioo}(hp:IsPrimitivegp)(hU:U⊆Finset.range(faceMapU(bandgp))):evalFaceActgS(evalFaceActgUp)=evalFaceActgT(evalFaceActgUp)↔faceComp(effFaceS(faceMapU(bandgp)))U=faceComp(effFaceT(faceMapU(bandgp)))U
+FifthBandNine: 7 in memo, same 7, differ [], not in file []
+SelfAppSemigroup: 2 in memo, same 2, differ [], not in file []
+ScalingEmbedFour: 9 in memo, same 0, differ [], not in file ['scalingEmbed_seven_four', 'scalingEmbed_eight_four', 'scalingEmbed_four_of_le_eight', 'scalingEmbed_four_eight', 'scalingEmbed_five_eight', 'value_thirteen_240_16', 'not_scalingEmbed_four_of_nine_le', 'scalingEmbed_four_right_iff', 'num_mul_agree_eight_four']

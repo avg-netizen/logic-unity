@@ -1,0 +1,386 @@
+== AppCoinc: 27 declarations; same in: {'AppCompTowerCoinc': 5, 'CompCoinc': 4, 'TwoCodeSingleEdge': 4, 'BandSeparated': 2, 'BandSeparatedPowers': 2, 'AppPrefixCancel': 1}
+    crit_app_ne_self | same: AppPrefixCancel | name only: 
+    act_app_eq_act_iff_exists | same:  | name only: 
+    coincident_app_moved_iff | same:  | name only: 
+    two_invariant_pair_app_iff_coinc | same:  | name only: 
+    two_invariant_compPow_app_compPow | same:  | name only: 
+    two_invariant_rightSelfIter | same:  | name only: 
+    two_invariant_pair_app_comp_right | same:  | name only: 
+    two_invariant_pair_app_comp_left | same:  | name only: 
+== AppCompTowerCoinc: 54 declarations; same in: {'CompCoinc': 7, 'TwoCodeSingleEdge': 6, 'AppCoinc': 5, 'BandSeparated': 4, 'BandSeparatedPowers': 4, 'AppPrefixCancel': 2}
+    act_app_eq_act_comp_iff | same:  | name only: 
+    coinc_app_comp_iff | same:  | name only: 
+    coinc_comp_left_iff | same:  | name only: AppPrefixCancel
+    coinc_self_app_comp_right_iff | same:  | name only: 
+    coinc_self_app_comp_left_iff | same:  | name only: 
+    rightSelfMover_simplicial | same:  | name only: 
+    rightSelfMover_antitone | same:  | name only: 
+    coinc_rightSelfMover | same:  | name only: 
+    coinc_compPow_rightSelfMover_iff | same:  | name only: 
+    two_invariant_pair_app_comp | same:  | name only: 
+    two_invariant_pair_app_comp_right_uncond | same:  | name only: 
+    two_invariant_pair_app_comp_left_uncond | same:  | name only: 
+    two_invariant_rightSelfIter_pair | same:  | name only: 
+    two_invariant_compPow_rightSelfIter | same:  | name only: 
+    two_invariant_comp_left_of_lt_crit | same:  | name only: 
+    two_invariant_comp_left_cancel_iff_general | same:  | name only: 
+== AppPrefixCancel: 48 declarations; same in: {'AppCompTowerCoinc': 2, 'AppCoinc': 1}
+    observes_image_app_iff | same:  | name only: 
+    observes_image_appPrefixList_iff | same:  | name only: 
+    recover_image_app_iff | same:  | name only: 
+    recover_image_appPrefixList_iff | same:  | name only: 
+    recover_appPrefixList_pair_iff | same:  | name only: 
+    coinc_app_left_iff | same:  | name only: 
+    coinc_appList_left_iff | same:  | name only: 
+    coinc_self_app_iff | same:  | name only: AppCompTowerCoinc
+    coinc_self_rightApp_iff | same:  | name only: 
+    two_invariant_pair_of_crit_ne_iff_coinc | same:  | name only: 
+    two_invariant_pair_rightApp_iff_coinc | same:  | name only: 
+    two_invariant_pair_rightApp_compPow | same:  | name only: 
+    two_invariant_pair_rightApp_comp_right | same:  | name only: 
+    two_invariant_pair_rightApp_comp_left | same:  | name only: 
+== AtlasSix: 198 declarations; same in: {'BandThreeFourSeven': 27, 'BandThreeSeven': 26, 'MuBandSeven': 23, 'R6BandEight': 23, 'R5BandSeven': 22, 'R6BandSeven': 20}
+    canonicalAtlas6_card | same:  | name only: 
+    act_sup_of_strict_sup | same: BandThreeFourSeven,BandThreeSeven,MuBandEight,MuBandSeven,R5BandSeven,R6BandEight,R6BandSeven | name only: 
+    act_mu_eq_mu_app | same: BandThreeFourSeven,BandThreeSeven,MuBandEight,MuBandSeven,R5BandSeven,R6BandEight,R6BandSeven | name only: 
+    atlas_eq_canonical6 | same:  | name only: 
+    atlas_six_eq | same:  | name only: 
+    atlas_eq_through_six | same:  | name only: 
+    recover_iff_from_seven | same:  | name only: 
+    failure_iff_first_missing_from_six | same:  | name only: 
+    eqBandAtlas_six_eq | same:  | name only: 
+    eqBandAtlas_eq_through_six | same:  | name only: 
+    two_invariant_below_gamma_six | same:  | name only: 
+    two_recover_iff_from_seven | same:  | name only: 
+== BandSeparated: 62 declarations; same in: {'BandSeparatedPowers': 44, 'TwoCodeSingleEdge': 15, 'AppCompTowerCoinc': 4, 'CompCoinc': 4, 'AppCoinc': 2, 'RightTower': 1}
+== BandSeparatedPowers: 72 declarations; same in: {'BandSeparated': 44, 'TwoCodeSingleEdge': 15, 'AppCompTowerCoinc': 4, 'CompCoinc': 4, 'RightTowerPowers': 4, 'AppCoinc': 2}
+    isCompPower_eval_act | same: RightTowerPowers | name only: CompPowers
+    isCompPower_crit | same:  | name only: 
+    interior_act_iterate_iff | same:  | name only: 
+    top_act_iterate_iff | same:  | name only: 
+    crit_image_finite_transfer | same:  | name only: 
+    fin_transfer_band_separated_powers | same:  | name only: 
+    fin_invariant_band_separated_powers | same:  | name only: 
+    fin_invariant_band_separated_comp_union | same:  | name only: 
+    fin_invariant_comp_powers_cor | same:  | name only: 
+    fin_invariant_band_separated_cor | same:  | name only: 
+== BandThreeFourSeven: 134 declarations; same in: {'AtlasSix': 27, 'R5BandSeven': 27, 'R6BandSeven': 23, 'R5BandEight': 20, 'R6BandEight': 14, 'ThirdBand': 12}
+    sig_seven_add_gamma_three | same:  | name only: 
+    band3LowAtlas_seven_eq | same:  | name only: 
+    separating_not_in_band3_low_stage_seven | same:  | name only: 
+== BandThreeSeven: 142 declarations; same in: {'AtlasSix': 26, 'MuBandSeven': 22, 'R5BandSeven': 11, 'R6BandEight': 11, 'R6BandSeven': 11, 'MuBandEight': 7}
+    gamma_num16_three | same:  | name only: 
+    act_num_three_mu4 | same:  | name only: 
+    act_num_twelve_mu4 | same:  | name only: 
+    act_num_four_lt_gamma_seven_iff | same:  | name only: 
+    act_num_eight_lt_gamma_seven_iff | same:  | name only: 
+    act_num_three_lt_gamma_seven_iff | same:  | name only: 
+    act_num_twelve_lt_gamma_seven_iff | same:  | name only: 
+    act_num_nineteen_lt_gamma_seven_iff | same:  | name only: 
+    act_num_twentyeight_lt_gamma_seven_iff | same:  | name only: 
+    act_num_thirtyfive_lt_gamma_seven_iff | same:  | name only: 
+    act_num_fortyfour_lt_gamma_seven_iff | same:  | name only: 
+    act_num_fiftytwo_lt_gamma_seven_iff | same:  | name only: 
+    act_num_fiftysix_lt_gamma_seven_iff | same:  | name only: 
+    act_num_two_lt_gamma_seven_iff | same:  | name only: 
+    canonicalUpperBand3Atlas7_card | same:  | name only: 
+    upperBand3Atlas_seven_eq_canonical | same:  | name only: 
+    upperBand3Atlas_seven_eq | same:  | name only: 
+    separating_not_in_mu4_gamma4_stage_seven | same:  | name only: 
+== BarrierBand: 47 declarations; same in: {'R6BandEight': 21, 'FifthBandNine': 18, 'FourthBandNine': 18, 'ScaledBand': 18, 'MuBandEight': 13, 'ScalingEmbedFour': 10}
+    value_top_block_shift | same:  | name only: LaverScalingEmbed,ScalingEmbedEven,ScalingEmbedFive,ScalingEmbedFour,ScalingEmbedLift,ScalingEmbedTwo
+    value_block_shift_of_nonmult | same:  | name only: 
+    value_upper_half | same: FifthBandNine,FourthBandNine,MuBandEight,R6BandEight,ScaledBand | name only: ScalingEmbedFour
+    bandAtlas_eq_of_atlas_eq | same:  | name only: 
+    bandAtlas_eq_of_le_five | same:  | name only: 
+    bandAtlas_eight_four_eq | same:  | name only: 
+    separating_lt_gamma_four_stage_eight | same:  | name only: 
+== CompCoinc: 22 declarations; same in: {'AppCompTowerCoinc': 7, 'TwoCodeSingleEdge': 7, 'AppCoinc': 4, 'BandSeparated': 4, 'BandSeparatedPowers': 4, 'RightTower': 1}
+    coincident_comp_right_iff | same:  | name only: 
+    coincident_comp_left_iff | same:  | name only: 
+    two_invariant_pair_iff_coinc | same:  | name only: AppCompTowerCoinc
+    two_invariant_pair_comp_right | same:  | name only: 
+    two_invariant_pair_comp_left | same:  | name only: 
+    two_invariant_of_named_coinc | same:  | name only: 
+    two_invariant_comp_left_cancel_iff | same:  | name only: 
+== CompPowers: 18 declarations; same in: {'AppCoinc': 1, 'BandSeparatedPowers': 1, 'RightTowerPowers': 1}
+    isCompPower_eval_act | same:  | name only: BandSeparatedPowers,RightTowerPowers
+    critGrid_iterate | same:  | name only: 
+    fin_transfer_comp_powers | same:  | name only: 
+    fin_invariant_comp_powers | same:  | name only: 
+    fin_invariant_compPow_set | same:  | name only: 
+    fin_invariant_all_comp_powers | same:  | name only: 
+    fin_invariant_gen_powers | same:  | name only: 
+== EighthPeriod: 68 declarations; same in: {'ThirdBandModFour': 62, 'UpperBand': 54, 'UpperBandParity': 54, 'ThirdBand': 32, 'ThirdBandEven': 22, 'ScalingEmbedEven': 20}
+    eighth_period_dichotomy | same: ThirdBand,ThirdBandModFour | name only: 
+    eighth_self_iff_half_period | same: ThirdBand,ThirdBandModFour | name only: 
+    eighth_self_iff_quarter_period | same: ThirdBand,ThirdBandModFour | name only: 
+    no_consecutive_half_period_eighth | same: ThirdBand,ThirdBandModFour | name only: 
+    dead_next_of_half_period | same: ThirdBand,ThirdBandModFour | name only: 
+    eighth_next_step_and_three_eighths | same: ThirdBand,ThirdBandModFour | name only: 
+    shiftMatches_of_half_period_and_self | same:  | name only: 
+    branchA_hypotheses_between_half_periods | same:  | name only: 
+    upperBandAtlas_eq_between_half_periods | same:  | name only: 
+    separating_lt_gamma_sub_two_between_half_periods | same:  | name only: 
+    upperBandAtlas_eq_of_half_period_and_self | same:  | name only: 
+    separating_lt_gamma_sub_two_of_half_period_and_self | same:  | name only: 
+== FifthBandNine: 121 declarations; same in: {'FourthBandNine': 86, 'ScaledBand': 64, 'ScalingEmbedFour': 56, 'ScalingEmbedTwo': 19, 'BarrierBand': 18, 'R6BandEight': 14}
+    value_pred_two_pow_of_blockShift | same:  | name only: 
+    value_fifteen_stage_nine | same:  | name only: 
+    value_fifteen_stage_ten | same:  | name only: 
+    firstHit_fifteen_stage_nine | same:  | name only: 
+    value_fifteen_sub_four_eq | same:  | name only: 
+    live_at_sixteen_stage_nine | same:  | name only: 
+    live_sub_five_eq_fifteen_or_dvd_sixteen | same:  | name only: 
+    noLowLive_sub_five_ne_fifteen | same:  | name only: 
+    sig9_B4a_ne_sig9_B4b | same:  | name only: 
+    sig_five_of_Ico | same:  | name only: 
+    sig9_bandFourFive_eq | same:  | name only: 
+    sig9_gamma_four_eq | same:  | name only: 
+    exists_mem_bandFourFive_B4b | same:  | name only: 
+    bandFourFiveAtlas_nine_eq_pair | same:  | name only: 
+    bandFourFiveAtlas_nine_eq | same:  | name only: 
+    fifthBandAtlas_nine_eq | same:  | name only: 
+    separating_lt_gamma_four_stage_nine | same:  | name only: 
+    eqBandSig_nine_mem_of_ge_gamma_four | same:  | name only: 
+== FourthBandNine: 86 declarations; same in: {'FifthBandNine': 86, 'ScaledBand': 64, 'ScalingEmbedFour': 56, 'ScalingEmbedTwo': 19, 'BarrierBand': 18, 'R6BandEight': 14}
+    live_at_sixteen_stage_eight | same: FifthBandNine,ScalingEmbedFour | name only: 
+    live_sub_four_div_sixteen | same: FifthBandNine,ScalingEmbedFour | name only: 
+    noLowLive_sub_four_lt_sixteen | same: FifthBandNine,ScalingEmbedFour | name only: 
+    scalingEmbed_iff_blockShift | same: FifthBandNine,LaverScalingEmbed,ScalingEmbedEven,ScalingEmbedFive,ScalingEmbedFour,ScalingEmbedLift,ScalingEmbedTwo | name only: 
+    blockShift_upper_half_of_blockShift | same: FifthBandNine | name only: 
+    scalingEmbed_succ_of_lower_half | same: FifthBandNine | name only: ScalingEmbedFour
+    blockShift_five_four | same: FifthBandNine,ScalingEmbedFour | name only: 
+    scalingEmbed_five_four | same: FifthBandNine,ScalingEmbedFour | name only: 
+    blockShift_six_four | same: FifthBandNine,ScalingEmbedFour | name only: 
+    scalingEmbed_six_four | same: FifthBandNine,ScalingEmbedFour | name only: 
+    num_mul_agree_of_scalingEmbed | same: FifthBandNine | name only: LaverScalingEmbed,ScalingEmbedEven,ScalingEmbedFive,ScalingEmbedFour,ScalingEmbedLift,ScalingEmbedTwo
+    eqBandSig_mem_of_sig_mem | same: FifthBandNine | name only: 
+    eqBandSig_mem_of_scaledBand | same: FifthBandNine | name only: 
+    fourthBandAtlas_nine_eq | same: FifthBandNine | name only: 
+    separating_lt_gamma_five_stage_nine | same: FifthBandNine | name only: 
+    eqBandSig_nine_mem_of_ge_gamma_five | same: FifthBandNine | name only: 
+    fourthBandAtlas_ten_eq_of_atlas_six | same: FifthBandNine | name only: 
+== LaverScalingEmbed: 30 declarations; same in: {'ScalingEmbedEven': 27, 'ScalingEmbedFive': 27, 'ScalingEmbedFour': 27, 'ScalingEmbedLift': 27, 'ScalingEmbedTwo': 27, 'FifthBandNine': 10}
+    period_le_two_pow_mul_proj | same: FifthBandNine,FourthBandNine,ScaledBand,ScalingEmbedEven,ScalingEmbedFive,ScalingEmbedFour,ScalingEmbedLift,ScalingEmbedTwo | name only: 
+    divisibility_propagates_up | same: ScalingEmbedEven,ScalingEmbedFive,ScalingEmbedFour,ScalingEmbedLift,ScalingEmbedTwo | name only: FifthBandNine,FourthBandNine,ScaledBand
+    noLowLiveEven_of_allLiveMult | same: ScalingEmbedEven,ScalingEmbedFive,ScalingEmbedFour,ScalingEmbedLift,ScalingEmbedTwo | name only: 
+    scalingEmbed_iff_blockShift | same: FifthBandNine,FourthBandNine,ScalingEmbedEven,ScalingEmbedFive,ScalingEmbedFour,ScalingEmbedLift,ScalingEmbedTwo | name only: 
+    blockShift_iff_iterAppLinear | same: ScalingEmbedEven,ScalingEmbedFive,ScalingEmbedFour,ScalingEmbedLift,ScalingEmbedTwo | name only: 
+    scalingEmbed_firstHit_iff | same: ScalingEmbedEven,ScalingEmbedFive,ScalingEmbedFour,ScalingEmbedLift,ScalingEmbedTwo | name only: 
+    blockShift_upper_half_of_scalingEmbed | same: ScalingEmbedEven,ScalingEmbedFive,ScalingEmbedFour,ScalingEmbedLift,ScalingEmbedTwo | name only: 
+    scalingEmbed_succ_iff_lower_half | same: ScalingEmbedEven,ScalingEmbedFive,ScalingEmbedFour,ScalingEmbedLift,ScalingEmbedTwo | name only: 
+    scalingEmbed_one | same: ScalingEmbedEven,ScalingEmbedFive,ScalingEmbedFour,ScalingEmbedLift,ScalingEmbedTwo | name only: 
+    scalingEmbed_two | same: ScalingEmbedEven,ScalingEmbedFive,ScalingEmbedFour,ScalingEmbedLift,ScalingEmbedTwo | name only: 
+    scalingEmbed_three_iff_self | same: ScalingEmbedEven,ScalingEmbedFive,ScalingEmbedFour,ScalingEmbedLift,ScalingEmbedTwo | name only: 
+    num_mul_agree_of_scalingEmbed | same: ScalingEmbedEven,ScalingEmbedFive,ScalingEmbedFour,ScalingEmbedLift,ScalingEmbedTwo | name only: FifthBandNine,FourthBandNine
+    shiftMatches4_iff_scalingEmbed_five | same: ScalingEmbedEven,ScalingEmbedFive,ScalingEmbedFour,ScalingEmbedLift,ScalingEmbedTwo | name only: 
+== LowerBand: 79 declarations; same in: {'MuBandSeven': 6, 'MuBandEight': 4}
+    initialBandAtlas_eq_canonical | same:  | name only: 
+    initialBandAtlas_eq | same:  | name only: 
+    separating_ge_gamma_one | same:  | name only: 
+    lowerBandAtlas_eq_canonical | same:  | name only: 
+    lowerBandAtlas_eq | same:  | name only: 
+    separating_ge_mu | same:  | name only: 
+    canonicalInitialAtlas_card | same:  | name only: 
+    canonicalLowerAtlas_card_two | same:  | name only: 
+    canonicalLowerAtlas_card | same:  | name only: 
+== MuBandEight: 78 declarations; same in: {'MuBandSeven': 22, 'R6BandEight': 20, 'BarrierBand': 13, 'AtlasSix': 8, 'FifthBandNine': 8, 'FourthBandNine': 8}
+    act_num_mersenne_shift_eq | same:  | name only: 
+    dead_mu_eight | same:  | name only: 
+    sig8_R4 | same:  | name only: 
+    r4BandAtlas_eight_eq_singleton | same:  | name only: 
+    r4BandAtlas_eight_eq | same:  | name only: 
+    separating_not_mem_r4_eight | same:  | name only: 
+== MuBandSeven: 68 declarations; same in: {'AtlasSix': 23, 'BandThreeSeven': 22, 'MuBandEight': 22, 'R5BandSeven': 7, 'R6BandEight': 7, 'R6BandSeven': 7}
+    act_mu_eq_mu_app | same: AtlasSix,BandThreeFourSeven,BandThreeSeven,MuBandEight,R5BandSeven,R6BandEight,R6BandSeven | name only: 
+    act_num_mu_eq_mu_succ | same: MuBandEight | name only: 
+    value_quarter_row | same: LowerBand,MuBandEight | name only: EighthPeriod,LaverScalingEmbed,ScalingEmbedEven,ScalingEmbedFive,ScalingEmbedFour,ScalingEmbedLift,ScalingEmbedTwo,ThirdBand,ThirdBandEven,ThirdBandModFour,UpperBand,UpperBandParity
+    act_num_two_pow_add_ge | same: MuBandEight | name only: 
+    mu_twelve_gt_gamma_seven | same:  | name only: 
+    mu_thirtytwo_gt_gamma_seven | same:  | name only: 
+    sig7_R4 | same:  | name only: 
+    r4BandAtlas_seven_eq | same:  | name only: 
+    separating_not_mem_r4_seven | same:  | name only: 
+== R5BandEight: 99 declarations; same in: {'R5BandSeven': 48, 'BandThreeFourSeven': 20, 'R6BandSeven': 17, 'R6BandEight': 13, 'ThirdBand': 10, 'AtlasSix': 7}
+    canonicalR5Atlas8_card | same:  | name only: 
+    r5BandAtlas_eight_eq_canonical | same:  | name only: 
+    r5BandAtlas_eight_eq | same:  | name only: 
+    not_separating_in_R5_stage_eight | same:  | name only: 
+== R5BandSeven: 123 declarations; same in: {'R6BandSeven': 69, 'R5BandEight': 48, 'R6BandEight': 29, 'BandThreeFourSeven': 27, 'AtlasSix': 22, 'ThirdBand': 13}
+    canonicalR5Atlas7_card | same:  | name only: 
+    r5BandAtlas_seven_eq_canonical | same:  | name only: 
+    r5BandAtlas_seven_eq | same:  | name only: 
+    not_separating_in_R5_stage_seven | same:  | name only: 
+== R6BandEight: 108 declarations; same in: {'R6BandSeven': 33, 'R5BandSeven': 29, 'AtlasSix': 23, 'BarrierBand': 21, 'MuBandEight': 20, 'BandThreeFourSeven': 14}
+    act_sup_of_strict_sup | same: AtlasSix,BandThreeFourSeven,BandThreeSeven,MuBandEight,MuBandSeven,R5BandSeven,R6BandSeven | name only: 
+    act_mu_eq_mu_app | same: AtlasSix,BandThreeFourSeven,BandThreeSeven,MuBandEight,MuBandSeven,R5BandSeven,R6BandSeven | name only: 
+    act_z_gamma_three | same:  | name only: 
+    act_num_sixteen_lt_act_num_fifteen_tau | same:  | name only: 
+    act_num_fifteen_tau_lt_act_num_two_mu3 | same:  | name only: 
+    act_num_eighteen_lt_act_z_sigma | same:  | name only: 
+    sig_eight_eq_rk8_R6 | same:  | name only: 
+    r6BandAtlas_eight_eq_singleton | same:  | name only: 
+    r6BandAtlas_eight_eq | same:  | name only: 
+    not_separating_in_R6_stage_eight | same:  | name only: 
+== R6BandSeven: 83 declarations; same in: {'R5BandSeven': 69, 'R6BandEight': 33, 'BandThreeFourSeven': 23, 'AtlasSix': 20, 'R5BandEight': 17, 'ThirdBand': 13}
+    act_sup_of_strict_sup | same: AtlasSix,BandThreeFourSeven,BandThreeSeven,MuBandEight,MuBandSeven,R5BandSeven,R6BandEight | name only: 
+    act_mu_eq_mu_app | same: AtlasSix,BandThreeFourSeven,BandThreeSeven,MuBandEight,MuBandSeven,R5BandSeven,R6BandEight | name only: 
+    act_num_fifteen_gamma_three | same: R5BandEight,R5BandSeven,R6BandEight | name only: 
+    gamma_shifted_sixteen_three | same: R5BandSeven | name only: 
+    act_num_three_mu4_eq_mu16 | same: R6BandEight | name only: 
+    mu16_lt_act_num_two_sigma | same: R6BandEight | name only: 
+    gamma_seven_lt_act_z_sigma | same: R6BandEight | name only: 
+    act_z_lt_gamma_seven_iff | same:  | name only: 
+    act_num_sixteen_lt_act_num_fifteen_sigma | same: R5BandSeven,R6BandEight | name only: 
+    sig_seven_eq_rk7_R6 | same:  | name only: 
+    r6BandAtlas_seven_eq_singleton | same:  | name only: 
+    r6BandAtlas_seven_eq | same:  | name only: 
+    not_separating_in_R6_stage_seven | same:  | name only: 
+== RightTower: 36 declarations; same in: {'RightTowerPowers': 24, 'SelfAppPair': 8, 'SelfAppSemigroup': 8, 'TowerMonoid': 7, 'AppCoinc': 1, 'AppCompTowerCoinc': 1}
+    app_tower_of_le | same: RightTowerPowers | name only: TowerMonoid
+    mem_range_tower_and_iff | same:  | name only: 
+    tower_lt_tower_iff_adj | same:  | name only: 
+    act_tower_eq_iff_mem_range_iter | same:  | name only: RightTowerPowers
+    tower_move_contiguous | same:  | name only: 
+    fin2_transfer_tower | same:  | name only: 
+    two_invariant_rightSelfIter_tower | same:  | name only: 
+== RightTowerPowers: 47 declarations; same in: {'RightTower': 24, 'SelfAppPair': 8, 'SelfAppSemigroup': 8, 'TowerMonoid': 6, 'BandSeparatedPowers': 4, 'AppCoinc': 1}
+    app_tower_of_le | same: RightTower | name only: TowerMonoid
+    comp_tower_of_le | same:  | name only: 
+    act_tower_iterate_kappa | same:  | name only: 
+    rk_act_tower_iterate | same:  | name only: 
+    act_tower_iterate_antitone | same:  | name only: 
+    act_tower_iterate_eq_iff | same:  | name only: 
+    tower_iterate_move_contiguous | same:  | name only: 
+    fin2_transfer_tower_powers | same:  | name only: 
+    two_invariant_rightSelfIter_powers | same:  | name only: 
+== ScaledBand: 69 declarations; same in: {'FifthBandNine': 64, 'FourthBandNine': 64, 'ScalingEmbedFour': 44, 'BarrierBand': 18, 'ScalingEmbedTwo': 16, 'R6BandEight': 14}
+    period_le_two_pow_mul_proj | same: FifthBandNine,FourthBandNine,LaverScalingEmbed,ScalingEmbedEven,ScalingEmbedFive,ScalingEmbedFour,ScalingEmbedLift,ScalingEmbedTwo | name only: 
+    divisibility_propagates_up | same: FifthBandNine,FourthBandNine | name only: LaverScalingEmbed,ScalingEmbedEven,ScalingEmbedFive,ScalingEmbedFour,ScalingEmbedLift,ScalingEmbedTwo
+    value_upper_half | same: BarrierBand,FifthBandNine,FourthBandNine,MuBandEight,R6BandEight | name only: ScalingEmbedFour
+    isGeGamma_iff | same: FifthBandNine,FourthBandNine | name only: 
+    gamma_shifted_eq | same: FifthBandNine,FourthBandNine | name only: 
+    sig_eq_liftScaledSig | same: FifthBandNine,FourthBandNine | name only: 
+    scaledBandAtlas_eq_of_atlas_eq | same: FifthBandNine,FourthBandNine | name only: 
+    scaledBandAtlas_eq_of_le_five | same: FifthBandNine,FourthBandNine | name only: 
+    separating_lt_gamma_of_scaledBand | same: FifthBandNine,FourthBandNine | name only: 
+    live_at_sixteen_stage_seven | same:  | name only: 
+    live_sub_three_div_sixteen | same:  | name only: 
+    iter_step_stage_nine | same: FifthBandNine,FourthBandNine,ScalingEmbedFour | name only: 
+    thirdBandAtlas_nine_eq | same:  | name only: 
+    separating_lt_gamma_six_stage_nine | same:  | name only: 
+== ScalingEmbedEven: 79 declarations; same in: {'ScalingEmbedFive': 79, 'ScalingEmbedTwo': 79, 'ScalingEmbedFour': 63, 'ScalingEmbedLift': 63, 'UpperBandParity': 42, 'ThirdBandModFour': 41}
+    scalingEmbed_zero | same: ScalingEmbedFive,ScalingEmbedTwo | name only: 
+    scalingEmbed_mono_left | same: ScalingEmbedFive,ScalingEmbedTwo | name only: ScalingEmbedFour
+    scalingEmbed_three_iff_even | same: ScalingEmbedFive,ScalingEmbedTwo | name only: 
+    scalingEmbed_four_iff_even | same: ScalingEmbedFive,ScalingEmbedTwo | name only: 
+    scalingEmbed_not_of_odd | same: ScalingEmbedFive,ScalingEmbedTwo | name only: 
+    num_mul_agree_three_of_even | same: ScalingEmbedFive,ScalingEmbedTwo | name only: 
+    num_mul_agree_four_of_even | same: ScalingEmbedFive,ScalingEmbedTwo | name only: 
+    shiftMatches4_iff_scalingEmbed_five_of_even | same: ScalingEmbedFive,ScalingEmbedTwo | name only: 
+    blockShift_five_even_of_ge_four | same: ScalingEmbedFive,ScalingEmbedTwo | name only: 
+    scalingEmbed_five_even_iff_three_entries | same: ScalingEmbedFive,ScalingEmbedTwo | name only: 
+    three_step_iff_period_eight | same: ScalingEmbedFive,ScalingEmbedTwo | name only: 
+    scalingEmbed_five_even_iff_three_periods | same: ScalingEmbedFive,ScalingEmbedTwo | name only: 
+== ScalingEmbedFive: 100 declarations; same in: {'ScalingEmbedEven': 79, 'ScalingEmbedTwo': 79, 'ScalingEmbedFour': 63, 'ScalingEmbedLift': 63, 'UpperBandParity': 42, 'ThirdBandModFour': 41}
+    scalingEmbed_five_iff_dvd_four | same:  | name only: 
+    firstHit_five_mod4_two | same:  | name only: 
+    eighth_sub_two_pow_mod4 | same:  | name only: 
+    shiftMatches4_even_iff_dvd_four | same:  | name only: 
+    num_mul_agree_five_of_dvd_four | same:  | name only: 
+== ScalingEmbedFour: 143 declarations; same in: {'ScalingEmbedTwo': 75, 'ScalingEmbedLift': 73, 'ScalingEmbedEven': 63, 'ScalingEmbedFive': 63, 'FifthBandNine': 56, 'FourthBandNine': 56}
+== ScalingEmbedLift: 73 declarations; same in: {'ScalingEmbedFour': 73, 'ScalingEmbedEven': 63, 'ScalingEmbedFive': 63, 'ScalingEmbedTwo': 63, 'UpperBandParity': 42, 'ThirdBandModFour': 41}
+    value_sub_four_linear_of_even | same: ScalingEmbedFour | name only: 
+    value_sub_four_hit_of_even | same: ScalingEmbedFour | name only: 
+    blockShift_of_linear_anchor | same: ScalingEmbedFour | name only: 
+    scalingEmbed_succ_iff_quarter | same: ScalingEmbedFour | name only: 
+    scalingEmbed_succ_iff_eighth | same: ScalingEmbedFour | name only: 
+    scalingEmbed_succ_iff_sixteenth_of_even | same: ScalingEmbedFour | name only: 
+    scalingEmbed_six_even_iff_three_entries | same: ScalingEmbedFour | name only: 
+    num_mul_agree_succ_of_quarter | same: ScalingEmbedFour | name only: 
+    num_mul_agree_succ_of_eighth | same: ScalingEmbedFour | name only: 
+    num_mul_agree_succ_of_sixteenth_of_even | same: ScalingEmbedFour | name only: 
+== ScalingEmbedTwo: 110 declarations; same in: {'ScalingEmbedEven': 79, 'ScalingEmbedFive': 79, 'ScalingEmbedFour': 75, 'ScalingEmbedLift': 63, 'UpperBandParity': 42, 'ThirdBandModFour': 41}
+    value_128_12_4 | same:  | name only: 
+    value_128_8_8 | same:  | name only: 
+    firstHit_128_8_16 | same:  | name only: 
+    firstHit_128_12_16 | same:  | name only: 
+    firstHit_128_4_16 | same:  | name only: 
+    positiveResidue_128_value_12_4 | same:  | name only: 
+    value_12_4_ne_16 | same:  | name only: 
+    not_scalingEmbed_five_two | same:  | name only: 
+    not_scalingEmbed_of_ge_five_two | same:  | name only: 
+    scalingEmbed_two_iff_le_four | same:  | name only: 
+    scalingEmbed_odd_iff_le_two | same:  | name only: 
+    not_shiftMatches4_six | same:  | name only: 
+    firstHit_sub_four_of_even | same:  | name only: 
+    firstHit_sub_four_odd_dichotomy | same:  | name only: 
+    value_sub_four_odd_cases | same:  | name only: 
+    firstHit_sub_four_odd_iff_diag | same:  | name only: 
+    firstHit_sub_four_odd_short_iff_diag | same:  | name only: 
+== SelfAppPair: 90 declarations; same in: {'SelfAppSemigroup': 86, 'RightTower': 8, 'RightTowerPowers': 8, 'TowerMonoid': 3, 'AppCoinc': 1, 'AppCompTowerCoinc': 1}
+    fin_transfer_self_app_movers | same:  | name only: 
+    fin_transfer_self_app_pair | same:  | name only: 
+    fin_invariant_self_app_pair | same:  | name only: 
+== SelfAppSemigroup: 110 declarations; same in: {'SelfAppPair': 86, 'RightTower': 8, 'RightTowerPowers': 8, 'TowerMonoid': 3, 'AppCoinc': 1, 'AppCompTowerCoinc': 1}
+    act_selfAppWord_eq | same:  | name only: 
+    fin_transfer_selfAppSemigroup_movers | same:  | name only: 
+    fin_transfer_selfAppSemigroup | same:  | name only: 
+    multi_invariant_selfAppSemigroup | same:  | name only: 
+    multi_invariant_full_selfAppSemigroup | same:  | name only: 
+== ThirdBand: 65 declarations; same in: {'ThirdBandModFour': 43, 'EighthPeriod': 32, 'UpperBand': 24, 'UpperBandParity': 24, 'ThirdBandEven': 23, 'ScalingEmbedEven': 20}
+    firstHit_upper_half | same: ThirdBandModFour | name only: 
+    live_at_sub_three_ge_eighth | same: ThirdBandModFour | name only: 
+    iterApp_sub_three_all | same: ThirdBandModFour | name only: 
+    thirdBandAtlas_eq | same: ThirdBandModFour | name only: 
+    separating_lt_gamma_sub_three | same: ThirdBandModFour | name only: 
+    thirdBandAtlas_seven_eq | same:  | name only: 
+    separating_lt_gamma_four_stage_seven | same:  | name only: 
+== ThirdBandEven: 103 declarations; same in: {'ThirdBandModFour': 41, 'UpperBandParity': 41, 'ScalingEmbedEven': 39, 'ScalingEmbedFive': 39, 'ScalingEmbedFour': 39, 'ScalingEmbedLift': 39}
+    live_at_sub_three_even_subset | same:  | name only: 
+    thirdBandAtlas_eq_of_shiftMatches4 | same:  | name only: 
+    separating_lt_gamma_sub_three_of_shiftMatches4 | same:  | name only: 
+    thirdBandAtlas_eq_even_of_shiftMatches4_and_no_low | same:  | name only: 
+    separating_lt_gamma_sub_three_even | same:  | name only: 
+    no_low_live_eight | same:  | name only: 
+    shiftMatches4_eight | same:  | name only: 
+    thirdBandAtlas_eight_eq | same:  | name only: 
+    separating_eight_lt_gamma_five | same:  | name only: 
+== ThirdBandModFour: 126 declarations; same in: {'UpperBandParity': 75, 'EighthPeriod': 62, 'UpperBand': 54, 'ThirdBand': 43, 'ScalingEmbedEven': 41, 'ScalingEmbedFive': 41}
+    lower_live_mod_four | same:  | name only: 
+    eighth_sub_two_pow | same:  | name only: 
+    dead_below_eighth_mod_four_three | same:  | name only: 
+    thirdBandAtlas_eq_mod_four_three | same:  | name only: 
+    separating_lt_gamma_sub_three_mod_four_three | same:  | name only: 
+== TowerMonoid: 126 declarations; same in: {'RightTower': 7, 'RightTowerPowers': 6, 'SelfAppPair': 3, 'SelfAppSemigroup': 3, 'AppCoinc': 1, 'AppCompTowerCoinc': 1}
+    evalFaceAct_comp | same:  | name only: 
+    evalFaceAct_eq_iff | same:  | name only: 
+    exists_ez_normal_form | same:  | name only: 
+    ez_normal_form_unique | same:  | name only: 
+    evalFaceAct_eq_iff_ez | same:  | name only: 
+    coinc_evalFaceAct_iff | same:  | name only: 
+    two_invariant_towerMonoid | same:  | name only: 
+== TwoCodeSingleEdge: 24 declarations; same in: {'BandSeparated': 15, 'BandSeparatedPowers': 15, 'CompCoinc': 7, 'AppCompTowerCoinc': 6, 'AppCoinc': 4, 'RightTower': 1}
+    exists_kappa_lt_crit_le_act | same: AppCoinc,AppCompTowerCoinc,CompCoinc | name only: AppPrefixCancel
+    exists_ge_max_crit_act_ne | same: AppCoinc,AppCompTowerCoinc,CompCoinc | name only: AppPrefixCancel
+    act_kappa_add_crit_ne | same:  | name only: 
+    two_invariant_two_codes_single_edge | same:  | name only: 
+    two_invariant_two_codes_single_edge_of_crit_ne | same:  | name only: 
+    fin_invariant_two_codes_passive_lower_crit | same:  | name only: 
+== UpperBand: 54 declarations; same in: {'EighthPeriod': 54, 'ThirdBandModFour': 54, 'UpperBandParity': 54, 'ThirdBand': 24, 'ThirdBandEven': 22, 'ScalingEmbedEven': 20}
+    live_at_sub_two_subset | same: EighthPeriod,ScalingEmbedEven,ScalingEmbedFive,ScalingEmbedFour,ScalingEmbedLift,ScalingEmbedTwo,ThirdBand,ThirdBandEven,ThirdBandModFour,UpperBandParity | name only: 
+    topBandAtlas_eq | same: EighthPeriod,ThirdBandModFour,UpperBandParity | name only: 
+    separating_lt_gamma_sub_one | same: EighthPeriod,ThirdBandModFour,UpperBandParity | name only: 
+    upperBandAtlas_eq_branchA | same: EighthPeriod,ThirdBandModFour,UpperBandParity | name only: 
+    separating_lt_gamma_sub_two_branchA | same: EighthPeriod,ThirdBandModFour,UpperBandParity | name only: 
+    upperBandAtlas_eq_branchB | same: EighthPeriod,ThirdBandModFour,UpperBandParity | name only: 
+    separating_lt_gamma_sub_two_branchB | same: EighthPeriod,ThirdBandModFour,UpperBandParity | name only: 
+== UpperBandParity: 79 declarations; same in: {'ThirdBandModFour': 75, 'EighthPeriod': 54, 'UpperBand': 54, 'ScalingEmbedEven': 42, 'ScalingEmbedFive': 42, 'ScalingEmbedFour': 42}
+    eighth_row_parity | same: ScalingEmbedEven,ScalingEmbedFive,ScalingEmbedFour,ScalingEmbedLift,ScalingEmbedTwo,ThirdBandEven,ThirdBandModFour | name only: 
+    quarter_sub_two_pow_parity | same: ScalingEmbedEven,ScalingEmbedFive,ScalingEmbedFour,ScalingEmbedLift,ScalingEmbedTwo,ThirdBandEven,ThirdBandModFour | name only: 
+    branchA_of_even | same: ScalingEmbedEven,ScalingEmbedFive,ScalingEmbedFour,ScalingEmbedLift,ScalingEmbedTwo,ThirdBandModFour | name only: 
+    forbidden_band_even | same: ScalingEmbedEven,ScalingEmbedFive,ScalingEmbedFour,ScalingEmbedLift,ScalingEmbedTwo,ThirdBandModFour | name only: 
+    branchB_of_odd | same:  | name only: 
+    upperBandAtlas_eq_unconditional | same:  | name only: 
+    separating_lt_gamma_sub_two_unconditional | same:  | name only: 

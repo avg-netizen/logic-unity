@@ -1,0 +1,24 @@
+8 GeminiRecoverAppCoinc
+16 GeminiRecoverAppCompTowerCoinc
+14 GeminiRecoverAppPrefixCancel
+7 GeminiRecoverCompCoinc
+6 GeminiRecoverTwoCodeSingleEdge
+10 GeminiRecoverBandSeparatedPowers
+5 GeminiRecoverSelfAppSemigroup
+7 GeminiRecoverTowerMonoid
+12 GeminiRecoverAtlasSix
+9 GeminiRecoverLowerBand
+7 GeminiRecoverUpperBandParity
+9 GeminiRecoverMuBandSeven
+4 GeminiRecoverR5BandSeven
+13 GeminiRecoverR6BandSeven
+18 GeminiRecoverBandThreeSeven
+7 GeminiRecoverThirdBand
+9 GeminiRecoverThirdBandEven
+7 GeminiRecoverBarrierBand
+6 GeminiRecoverMuBandEight
+4 GeminiRecoverR5BandEight
+18 GeminiRecoverFifthBandNine
+10 GeminiRecoverScalingEmbedLift
+17 GeminiRecoverScalingEmbedTwo
+sum 223 bad [] errors []
