@@ -9,7 +9,7 @@ open IBLP.WF030 (Sound)
 
 /-- our diagram D is the translation of the outside one -/
 theorem D_T : TX IBLP.D = RoadIblpD.D := by
-  simp only [TX, IBLP.D, IBLP.B, IBLP.four, IBLP.base, RoadIblpD.D, List.map, List.append_eq, List.cons_append,
+  simp only [TX, IBLP.D, IBLP.B, IBLP.four, IBLP.base, RoadIblpD.D, List.map, List.cons_append,
     List.nil_append, T]
   simp only [List.toFinset_cons, List.toFinset_nil, insert_empty_eq]
 

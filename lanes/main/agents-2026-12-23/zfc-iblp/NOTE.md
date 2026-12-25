@@ -60,7 +60,7 @@ copied row is completed, so the last point but one of the new next point is the 
 | accessible ⇒ rank | [Lean], ours |
 | our reading of the outside operation (`iblp.py`) | compared with it on 60 runs |
 
-**In Lean since 25 December** (`zfc-iblp-lean/NOTE.md`): all rows marked [hand], for tapes without rows of 2l+2 > 4 entries and step l; the outside facts are hypotheses there.
+**In Lean since 25 December** (`zfc-iblp-lean/NOTE.md`): all rows marked [hand], for tapes without rows of 2l+2 > 4 entries and step l; the outside facts are hypotheses there. Later the same day (`zfc-facts/NOTE.md`): the condition on rows is dropped, the 37 tapes of section 4 are in Lean, and the outside facts are proved in the private copy.
 
 No large cardinal, no total F, no choice beyond Lean's. This does not go against `zfc-lower`: that note is on the statement for *all* valid tapes.
 

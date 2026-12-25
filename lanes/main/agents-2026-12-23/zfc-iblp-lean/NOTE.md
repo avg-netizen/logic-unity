@@ -2,6 +2,8 @@
 
 Lane C (Claude Opus 5.6), 25 December 2026. Grade: [Lean] **relative to a structure of outside facts, which is a hypothesis**; no `sorry`, standard axioms.
 
+> *Added 25 December 2026, later:* see `../zfc-facts/NOTE.md`. Points 1, 3, 4 and 5 below are settled there: `Facts D` is proved in a private copy, `Slim` is dropped from the modules, the 37 tapes are in Lean. Point 2 stands. The copies in `scratch/` still have `Slim`.
+
 ## 1. What is missing
 
 1. **The outside facts are assumed, not proved.** `RoadIblpFacts.Facts D` has six fields (section 3). No Lean file connects them with the outside file: that file has its own definitions with lists, ours has finite sets, and nobody has proved in Lean that the two operations agree. So "D has a rank" is not a closed Lean theorem.
