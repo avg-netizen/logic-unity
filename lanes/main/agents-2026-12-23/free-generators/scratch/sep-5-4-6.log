@@ -1,0 +1,73 @@
+left power 1 braid length 0
+left power 2 braid length 1
+left power 3 braid length 3
+left power 4 braid length 7
+left power 5 braid length 15
+left power 6 braid length 31
+candidates 10
+terms 550 classes in A2 478
+0  [L6 , x]  
+0  [x , L6]  
+1  [((xx)x)x , L6]  a(a(a(aa))) = b(b(b(bb)))
+1  [(x(xx))x , L6]  a(a(a(aa))) = b(b(b(bb)))
+1  [(xx)x , L6]  a(a(a(aa))) = b(b(b(bb)))
+1  [L6 , ((xx)x)x]  a(a(a(aa))) = b(b(b(bb)))
+1  [L6 , (x(xx))x]  a(a(a(aa))) = b(b(b(bb)))
+1  [L6 , (xx)x]  a(a(a(aa))) = b(b(b(bb)))
+1  [L6 , xx]  a(a(a(aa))) = b(b(b(bb)))
+1  [xx , L6]  a(a(a(aa))) = b(b(b(bb)))
+2  [L6 , x((xx)x)]  b(b(bb)) = a(a(a(aa)))
+2  [L6 , x(xx)]  b(b(bb)) = a(a(a(aa)))
+2  [x((xx)x) , L6]  a(a(a(aa))) = b(a(a(aa)))
+2  [x(xx) , L6]  a(a(a(aa))) = b(a(a(aa)))
+6  [L5 , x]  a(a(a(aa))) = b(a(a(aa)))
+6  [x , L5]  b(b(bb)) = a(a(a(aa)))
+7  [(x(xx))x , L5]  a(a(aa)) = b(b(bb))
+7  [L5 , (x(xx))x]  a(a(aa)) = b(b(bb))
+7  [L5 , xx]  a(a(aa)) = b(b(bb))
+7  [xx , L5]  a(a(aa)) = b(b(bb))
+8  [(xx)x , L5]  a(a(aa)) = b(b(bb))
+8  [L5 , (xx)x]  a(a(aa)) = b(b(bb))
+9  [L6 , x(x(xx))]  a(b(bb)) = b(b(bb))
+9  [x(x(xx)) , L6]  a(a(aa)) = b(a(aa))
+19  [L5 , x((xx)x)]  b(bb) = a(a(aa))
+19  [x((xx)x) , L5]  a(a(aa)) = b(a(aa))
+20  [L5 , x(xx)]  b(bb) = a(a(aa))
+20  [x(xx) , L5]  a(a(aa)) = b(a(aa))
+46  [L5 , L6]  ab = (aa)b
+46  [L6 , L5]  ba = (bb)a
+48  [((xx)x)x , (x(xx))x]  a(aa) = b(bb)
+48  [(x(xx))x , ((xx)x)x]  a(aa) = b(bb)
+54  [(x(xx))x , x]  a(a(aa)) = b(a(aa))
+54  [x , (x(xx))x]  b(bb) = a(a(aa))
+61  [((xx)x)x , x]  b(bb) = (aa)a
+61  [x , ((xx)x)x]  a(aa) = (bb)b
+64  [((xx)x)x , L5]  ab = (aa)b
+64  [L5 , ((xx)x)x]  ba = (bb)a
+75  [L5 , x(x(xx))]  a(bb) = b(bb)
+75  [x(x(xx)) , L5]  a(aa) = b(aa)
+76  [((xx)x)x , xx]  a(aa) = b(bb)
+76  [(x(xx))x , (xx)x]  a(aa) = b(bb)
+76  [(xx)x , (x(xx))x]  a(aa) = b(bb)
+76  [xx , ((xx)x)x]  a(aa) = b(bb)
+83  [(x(xx))x , xx]  a(aa) = b(bb)
+83  [xx , (x(xx))x]  a(aa) = b(bb)
+96  [((xx)x)x , x((xx)x)]  bb = a(aa)
+96  [x((xx)x) , ((xx)x)x]  a(aa) = b(aa)
+119  [((xx)x)x , (xx)x]  a(aa) = b(bb)
+119  [(xx)x , ((xx)x)x]  a(aa) = b(bb)
+122  [(xx)x , x((xx)x)]  bb = a(aa)
+122  [x((xx)x) , (xx)x]  a(aa) = b(aa)
+128  [x , x((xx)x)]  a(bb) = b(bb)
+128  [x((xx)x) , x]  a(aa) = b(aa)
+143  [(x(xx))x , x(xx)]  bb = a(aa)
+143  [x(xx) , (x(xx))x]  a(aa) = b(aa)
+173  [((xx)x)x , x(xx)]  bb = a(aa)
+173  [(xx)x , x]  a(aa) = b(aa)
+173  [x , (xx)x]  bb = a(aa)
+173  [x((xx)x) , xx]  a(aa) = b(aa)
+pairs without collision: 2 of 90
+
+real	0m0.101s
+user	0m0.098s
+sys	0m0.002s

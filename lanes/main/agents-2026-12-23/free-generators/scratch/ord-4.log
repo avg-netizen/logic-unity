@@ -1,0 +1,15 @@
+[x , ((R4*x)*x)]  sign -1: 2142  sign 1: 2229
+[x , ((R5*x)*x)]  sign -1: 2142  sign 1: 2229
+[x , ((R6*x)*x)]  sign -1: 2142  sign 1: 2229
+[x , ((R7*x)*x)]  sign -1: 2142  sign 1: 2229
+[x , L5]  sign -1: 2296  sign 1: 2075
+[x , L6]  sign -1: 2304  sign 1: 2067
+[x , L7]  sign -1: 2304  sign 1: 2067
+[x , L8]  sign -1: 2304  sign 1: 2067
+changes 0 -> 1 : 0 
+changes 1 -> 2 : 0 
+changes 2 -> 3 : 0 
+changes 3 -> 4 : 686  ; b ? a(aa) -1->1 ; ba ? a(aa) -1->1 ; bb ? a(aa) -1->1 ; a(aa) ? b(aa) 1->-1 ; a(ab) ? b(ab) 1->-1 ; ab ? b(ba) -1->1 ; a(ba) ? b(ba) -1->1 ; a(bb) ? b(ba) -1->1
+changes 4 -> 5 : 16  ; a(ab) ? b(b(ba)) 1->-1 ; a(a(ba)) ? b(b(ba)) 1->-1 ; a(a(bb)) ? b(b(ba)) 1->-1 ; a((aa)b) ? b(b(ba)) 1->-1 ; a((ab)a) ? b(b(ba)) 1->-1 ; a((ab)b) ? b(b(ba)) 1->-1 ; a(ab) ? b(b(bb)) 1->-1 ; a(a(ba)) ? b(b(bb)) 1->-1
+changes 5 -> 6 : 0 
+changes 6 -> 7 : 0 

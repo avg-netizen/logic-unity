@@ -1,0 +1,15 @@
+terms up to size 7: 20134, classes in A2 15662
+[x , ((R7*x)*x)] collisions by size: 0 0 0 0 0 0 0  
+[x , ((R8*x)*x)] collisions by size: 0 0 0 0 0 0 0  
+[x , L8] collisions by size: 0 0 0 0 0 0 0  
+[x , L9] collisions by size: 0 0 0 0 0 0 0  
+
+real	0m2.067s
+user	0m1.932s
+sys	0m0.133s
+terms up to size 8: 129958, classes in A2 96702
+[x , ((R9*x)*x)] collisions by size: 0 0 0 0 0 0 0 0  
+
+real	0m1.965s
+user	0m1.773s
+sys	0m0.191s

@@ -1,0 +1,29 @@
+[x , ((R3*x)*x)]  sign -1: 91  sign 1: 140
+a < aa < (aa)a < a(aa) < b < ba < (ba)a < (ba)b < b(aa) < bb < (bb)a < (bb)b < b(ba) < b(bb) < ab < (ab)a < a(ba) < (ab)b < a(bb) < (aa)b < a(ab) < b(ab) < 
+[x , ((R4*x)*x)]  sign -1: 91  sign 1: 140
+a < aa < (aa)a < a(aa) < b < ba < (ba)a < (ba)b < b(aa) < bb < (bb)a < (bb)b < b(ba) < b(bb) < ab < (ab)a < a(ba) < (ab)b < a(bb) < (aa)b < a(ab) < b(ab) < 
+[x , ((R5*x)*x)]  sign -1: 91  sign 1: 140
+a < aa < (aa)a < a(aa) < b < ba < (ba)a < (ba)b < b(aa) < bb < (bb)a < (bb)b < b(ba) < b(bb) < ab < (ab)a < a(ba) < (ab)b < a(bb) < (aa)b < a(ab) < b(ab) < 
+[x , ((R6*x)*x)]  sign -1: 91  sign 1: 140
+a < aa < (aa)a < a(aa) < b < ba < (ba)a < (ba)b < b(aa) < bb < (bb)a < (bb)b < b(ba) < b(bb) < ab < (ab)a < a(ba) < (ab)b < a(bb) < (aa)b < a(ab) < b(ab) < 
+[x , ((R7*x)*x)]  sign -1: 91  sign 1: 140
+a < aa < (aa)a < a(aa) < b < ba < (ba)a < (ba)b < b(aa) < bb < (bb)a < (bb)b < b(ba) < b(bb) < ab < (ab)a < a(ba) < (ab)b < a(bb) < (aa)b < a(ab) < b(ab) < 
+[x , L4]  sign -1: 93  sign 0: 1  sign 1: 137
+a < aa < (aa)a < b < ba < (ba)a < (ba)b < b(aa) < bb < (bb)a < (bb)b < a(aa) < ab < (ab)a < a(ba) < (ab)b < a(bb) < (aa)b < b(ba) < b(bb) < b(ab) < a(ab) < 
+[x , L5]  sign -1: 94  sign 1: 137
+a < aa < (aa)a < b < ba < (ba)a < (ba)b < b(aa) < bb < (bb)a < (bb)b < a(aa) < ab < (ab)a < a(ba) < (ab)b < a(bb) < (aa)b < b(ba) < b(bb) < b(ab) < a(ab) < 
+[x , L6]  sign -1: 94  sign 1: 137
+a < aa < (aa)a < b < ba < (ba)a < (ba)b < b(aa) < bb < (bb)a < (bb)b < a(aa) < ab < (ab)a < a(ba) < (ab)b < a(bb) < (aa)b < b(ba) < b(bb) < b(ab) < a(ab) < 
+[x , L7]  sign -1: 94  sign 1: 137
+a < aa < (aa)a < b < ba < (ba)a < (ba)b < b(aa) < bb < (bb)a < (bb)b < a(aa) < ab < (ab)a < a(ba) < (ab)b < a(bb) < (aa)b < b(ba) < b(bb) < b(ab) < a(ab) < 
+[x , L8]  sign -1: 94  sign 1: 137
+a < aa < (aa)a < b < ba < (ba)a < (ba)b < b(aa) < bb < (bb)a < (bb)b < a(aa) < ab < (ab)a < a(ba) < (ab)b < a(bb) < (aa)b < b(ba) < b(bb) < b(ab) < a(ab) < 
+changes 0 -> 1 : 0 
+changes 1 -> 2 : 0 
+changes 2 -> 3 : 0 
+changes 3 -> 4 : 0 
+changes 4 -> 5 : 21  ; b ? a(aa) -1->1 ; ba ? a(aa) -1->1 ; bb ? a(aa) -1->1 ; a(aa) ? b(aa) 1->-1 ; a(ab) ? b(ab) 1->-1 ; ab ? b(ba) -1->1 ; a(ba) ? b(ba) -1->1 ; a(bb) ? b(ba) -1->1
+changes 5 -> 6 : 1  ; a(aa) ? (bb)b 0->-1
+changes 6 -> 7 : 0 
+changes 7 -> 8 : 0 
+changes 8 -> 9 : 0 
