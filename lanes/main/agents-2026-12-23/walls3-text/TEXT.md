@@ -30,7 +30,7 @@ Say that an ordinal H is *passed* if u ≤₁ y for some u ≤ H < y. The *core*
 
 > **Theorem 5** [Lean]. The core is not an initial segment of the ordinals. The same holds for every Rₙ with n ≥ 3.
 
-For R₃ the statement of Theorem 5 is known (Carlson 2009, section 16; Wilken 2020); the proof in section 10 is short. Theorems 1, 4 and 5 also hold with addition, for closed finite sets of ordinals, but the counterpart of Theorem 3 (a) fails there (section 11).
+For R₃ the statement of Theorem 5 is known (Carlson 2009, section 16; Wilken 2020, p. 438); the proof in section 10 is short. Theorems 1, 4 and 5 also hold with addition, for closed finite sets of ordinals, but the counterpart of Theorem 3 (a) fails there (section 11).
 
 ## 2. What is used about ≤ₖ
 
@@ -247,14 +247,14 @@ A finite set U is called isominimal here if g(x) ≥ x for every covering g of U
 
 **The theorem.** Let b be the least ordinal with b <₃ c for some c, and c the least one for this b. (There are such pairs, see Corollary 2.)
 
-1. *b is a limit of ordinals x with x ≤₂ b.* Let q < b. Consider "there is w > q such that for each y > w there is z > y with w ≤₂ z". It is Σ₃. It holds in c with w = b: by (L5) there are cofinally many z < c with z ≤₁ c, and b ≤₂ z by (L2). So it holds in b, and w ≤₂ b by (L4). (This is Lemma 21.15 of Wilken 2020.)
+1. *b is a limit of ordinals x with x ≤₂ b.* Let q < b. Consider "there is w > q such that for each y > w there is z > y with w ≤₂ z". It is Σ₃. It holds in c with w = b: by (L5) there are cofinally many z < c with z ≤₁ c, and b ≤₂ z by (L2). So it holds in b, and w ≤₂ b by (L4). (This is Lemma 21.15 of Wilken 2020, for his R₃.)
 2. *There is a < b that is a limit of ordinals x with x ≤₂ a.* "There is w > 0 such that for each p < w there is x with p < x < w and x ≤₂ w" is Σ₃, and holds in c with w = b by 1. So it holds in b.
 3. *a does not lie in the core.* By the choice of b, no ordinal below b has a proper ≤₃-successor. So Lemma F applies with k = 2.
 4. *b lies in the core.* Let g be a covering of {b, c}. Then g(b) ≥ b by the choice of b. If g(b) = b, then g(c) ≥ c by the choice of c. If b < g(b) and g(c) < c, then by b ≤₁ c there is a pair as g(b) <₃ g(c) below b, against the choice of b. So {b, c} is isominimal.
 
 So a < b, b is in the core, and a is not. In Rₙ with n ≥ 4 the proof is the same, since each relation of a row above three is one of row three. ∎
 
-This gives one missing ordinal. For R₃ Wilken 2020 shows more: with his notation the whole interval from υ_ω to υ_(ω²) contains no point of the core [source; not in our Lean files].
+This gives one missing ordinal. For R₃ Wilken 2020 states more (p. 438): with his notation no point of the interval [υ_ω, υ_(ω²)) lies in the core. He refers to his Theorem 21.16, by which υ_(ω²) <₃ υ_(ω²+2) is the least pair of <₃; the step from there to the whole interval is not written out [source; not in our Lean files].
 
 ## 11. With addition
 
@@ -303,17 +303,21 @@ Let now + belong to the language, and call a finite set of ordinals *closed* if 
 
 **Order 2.** Carlson 2009 [source], over an arithmetic structure: Theorem 14.10, a covered pattern has an isomorphic isominimal copy, pointwise below every closed covering; Theorem 14.14, the core is the least κ ≤₁ ∞, or all ordinals. Wilken 2018 [source], pure: Corollary 4.8, every respecting forest of order 2 has a unique isominimal realization; by the introduction these are "pointwise minimal among all covers of the given forest". So each forest is a pure pattern. Both give more than Theorem 1 for order 2, namely uniqueness.
 
-**Order 3 and above.** We did not find Theorem 1 or Corollary 2 for order 3 in the places where we searched. That is no claim that they are new. For Theorem 4 we made no search of its own. Carlson 2009, section 16 [source], sketches an extension to all finite orders at once. For the standard relations, he says, the core "will not generally be an initial segment of the ordinals (e.g. if one assumes ZF)". This is the statement of Theorem 5, as a remark on all finite orders together; he gives no proof there. Wilken 2020 [source], a first step into R₃ with the standard relations, closes with the observation that the core of R₃ "is not an initial segment of the ordinals", "communicated to the author by Carlson some time ago", and "confirmed by our results here (Theorem 21.16), as the interval [υ_ω, υ_(ω²)) and Core(R₃) are disjoint" (p. 438). We read this in the chapter itself. Carlson then passes to *changed* ("collapsed") relations and names, as the main gap there, part 8 of his Lemma 14.8. Our theorem is about the standard relations and does not fill this gap. Wilken 2021 [source] calls a detailed arithmetical analysis of R₃ "the subject of ongoing work". koteitan, in a comparison of Bashicu matrices with patterns (repository bms-elem-pattern, September 2026) [source], uses that each respecting forest has a unique isominimal realization below every covering, and writes that this step "is not known for order 3". Corollary 2 and Theorem 4 together give it.
+**Order 3 and above.** We did not find Theorem 1, Corollary 2, Theorem 3 or Theorem 4 for order 3 in the places where we searched, among them Wilken's chapter of 2020, read in full. That is no claim that they are new. Coverings are known to exist: Carlson, in the draft of 2008 of *Generalizing Kruskal's theorem to pairs of cohabitating trees*, section 5 [source], says that every pattern, of any finite order, has a covering into R_ω, since each ≤ᵢ has arbitrarily long finite chains. He takes the lexicographically least one and does not say that it is an exact copy or that it is pointwise least. He adds that the comparison of patterns by the largest points of these coverings is computable for order 2, and that "modifications of the arguments there generalize to patterns of order 3". The journal version of 2016 does not have this passage. Carlson 2009, section 16 [source], sketches an extension to all finite orders at once. For the standard relations, he says, the core "will not generally be an initial segment of the ordinals (e.g. if one assumes ZF)". This is the statement of Theorem 5, as a remark on all finite orders together; he gives no proof there. Wilken 2020 [source], a first step into R₃ with the standard relations, closes with the observation that the core of R₃ "is not an initial segment of the ordinals", "communicated to the author by Carlson some time ago", and "confirmed by our results here (Theorem 21.16), as the interval [υ_ω, υ_(ω²)) and Core(R₃) are disjoint" (p. 438). He defines this core as "the union of isominimal realizations of all finite isomorphism types of R₃". That such realizations exist and are unique he quotes for orders 1 and 2 only (p. 417 and 421); for order 3 the chapter has no statement about it. In 2009 Carlson then passes to *changed* ("collapsed") relations and names, as the main gap there, part 8 of his Lemma 14.8. Our theorem is about the standard relations and does not fill this gap. Wilken calls a detailed arithmetical analysis of R₃ "the subject of ongoing work", in 2020 (p. 422) and in 2021 [source]. On his slides of 2015 the theorem on unique isominimal copies is stated for n = 1, 2 [source]. koteitan, in a comparison of Bashicu matrices with patterns (repository bms-elem-pattern, September 2026) [source], uses that each respecting forest has a unique isominimal realization below every covering, and writes that this step "is not known for order 3". Corollary 2 and Theorem 4 together give it. With it his argument goes through for three rows [Lean, `RoadStrength.label_order`]: the last value of the least label follows the order of the standard matrices. So these are not longer than the patterns of order 3; whether they are as long is open.
+
+**With addition.** For order 1 Carlson 2001, for order 2 Carlson 2009 (Theorem 14.10; from section 5 on with modified relations ≤₁, ≤₂). For the elementary relations of order 2 Wilken 2020 announces that the core is an initial segment ("as will be shown for R₂⁺ (work in preparation)", p. 438). For order 3 with addition we found nothing.
 
 **Open for us.**
 1. *Which ordinals are missing in the core of order 3?* Lemma F gives a sufficient condition only.
 2. *Order n ≥ 4.* In Rₙ a minimal covering of a finite set of ordinals adds no relation in rows one to three [Lean, `E.minimal_exact_three`]. For the rows from four on we have no proof and no counterexample, and we did not look at uniqueness for them.
-3. *A way to compute.* The proofs take minimal elements among the ordinals. They give no program that compares two patterns.
+3. *A way to compute.* The proofs take minimal elements among the ordinals. They give no program that compares two patterns. (See Carlson's remark of 2008 above.)
 
 ## References
 
 - T. J. Carlson, *Elementary patterns of resemblance*, Ann. Pure Appl. Logic 108 (2001), 19–77.
 - T. J. Carlson, *Patterns of resemblance of order 2*, Ann. Pure Appl. Logic 158 (2009), 90–124.
+- T. J. Carlson, *Generalizing Kruskal's theorem to pairs of cohabitating trees*, author's draft of 6 October 2008; journal version Arch. Math. Logic 55 (2016).
+- G. Wilken, *Pattern notations*, slides, Singapore, April 2015.
 - G. Wilken, *Pure patterns of order 2*, 2018, arXiv 1608.08421.
 - G. Wilken, *A glimpse of Σ₃-elementarity*, in: R. Kahle, M. Rathjen (eds.), The Legacy of Kurt Schütte, Springer 2020, 415–441, doi 10.1007/978-3-030-49424-7_21.
 - G. Wilken, *Pure Σ₂-elementarity beyond the core*, 2021, arXiv 1710.01870.

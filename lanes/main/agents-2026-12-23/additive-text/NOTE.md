@@ -13,7 +13,7 @@ What is left outside Lean, in the order of my doubt:
 1. The proof of the outside theorem on matrices and Π¹₂-CA₀ (hzyhhzy) has been read by nobody here. We built it and read its definitions.
 2. That the notations from the first ω weakly inaccessible cardinals have the strength of "a limit of models of KPi" is taken from Wilken's own words. "The notation system" is not defined in his paper.
 3. That the matrices there are ours: compared by reading, and by program up to 7 columns (`../conflict-links`).
-4. Wilken's text of 2020, which he cites for the claim, could not be opened.
+4. Wilken's text of 2020, which he cites for the claim, could not be opened. **Settled 25 December, afternoon** (`../novelty/WALLS3-LITERATURE-2.md`, section 4): read in full. It has the same sentence, "We claim that …" (p. 421), without proof, and calls the analysis future work. The conflict stands as before.
 
 `../conflict-links/NOTE.md` (lane D) had judged three links before, with the same result. I found it after I had read the definitions, not before. New here are the Lean module, section 2 on the supremum, and a second, shorter proof in section 4.
 
