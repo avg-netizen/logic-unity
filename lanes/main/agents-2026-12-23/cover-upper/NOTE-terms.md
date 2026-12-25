@@ -1,10 +1,10 @@
 # cover-upper, sections 2 and 4 of `cover-order/PROOF.md` in Lean: terms, names with boxes, Lemma 5
 
-State 2026-12-24, 21:25. Lane of B; section 3 is C's (`NOTE.md` of C, if there), Lemma 6 and the End are D's.
+State 2026-12-24, 22:20. Lane of B; section 3 is C's (`NOTE.md` of C, if there), Lemma 6 and the End are D's.
 
-## Missing
+## State
 
-The list of what is left, in order, is in `NOTE.md`, section 4: two drafts to check, Lemma 6 in kind 2 with the induction, the last assembly.
+Finished. `Dw` (Lemma 6 for the good names) and the last step, `Uni.ml_covc`, are D's, in `RoadWeakBaseCovUpEndFin` (commit d0c168f); see `NOTE.md`.
 
 ## Modules (`lean/LogicUnity/CrossRepo/RoadWeakBaseCovUp…`), in every model of RCA₀
 
@@ -18,8 +18,9 @@ The list of what is left, in order, is in `NOTE.md`, section 4: two drafts to ch
 | `BoxKeep` | `Ok S W`; `in_N`; **`keep5`**: Lemma 5 |
 | `BoxOk` | `ok_qq`: W/t has allowed sets of labels only; `mem_top` |
 | `Lab` | `kt b`: my labels to C's trees; `emb_of_lt`; `theLS K`: C's sets of labels as an `LS` |
-| `BoxMl` | `ml_V`: the values of the good names are in M_ℓ (checked directly, not built) |
-| `Sys` | `upSys`: D's `UpSys` from four hypotheses: `QK`, `hml`, `first`, `down` (checked directly, not built) |
+| `BoxMl` | `ml_V`: the values of the good names are in M_ℓ |
+| `BoxTop` | `nm_first`: W₀/t is a good name for each term t |
+| `Sys` | `upSys`: D's `UpSys` from one hypothesis, `Dw`: Lemma 6 for the good names. `Uni.ml_covc_of_down` |
 
 ## Where the Lean text differs from PROOF.md
 
@@ -34,4 +35,4 @@ No step of sections 2 and 4 failed in this part.
 
 ## Checks
 
-Axioms of `keep5`: propext, Classical.choice, Quot.sound. No kernel replay (by order).
+Axioms of `keep5` and `Uni.ml_covc_of_down`: propext, Classical.choice, Quot.sound. No kernel replay (by order).

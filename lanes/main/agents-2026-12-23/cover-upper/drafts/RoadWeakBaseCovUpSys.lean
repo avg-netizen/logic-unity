@@ -1,4 +1,4 @@
--- DRAFT, NOT CHECKED (2026-12-24, 21:22): no Lean run after the last changes. See ../NOTE.md, section 4.
+-- OLD DRAFT. The checked module is lean/LogicUnity/CrossRepo/RoadWeakBaseCovUpSys.lean.
 import LogicUnity.CrossRepo.RoadWeakBaseCovUpTmEnd
 import LogicUnity.CrossRepo.RoadWeakBaseCovUpLab
 import LogicUnity.CrossRepo.RoadWeakBaseCovUpBoxOk
