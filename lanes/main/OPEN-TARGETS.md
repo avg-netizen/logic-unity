@@ -229,6 +229,8 @@ For actions in general, not only movers, the patterns can differ already at one 
 
 **What follows for order 3** [Lean, N:walls3-consequences]. The hard walls are exactly the values, also without the bound by the core (`hardWall_iff_three`); the core bound is the least ordinal that is ≤₁ every ordinal above it (`core_isLeast_three`); every finite set of ordinals has an isomorphic copy inside the core (`exists_copy_three`). Every abstract pattern of order 3 occurs as a finite set of ordinals in pure R₃, below any covering of it (`RoadWalls3Patterns.exists_exact_below`, `pattern_occurs`, N:walls3-text). Open for order 3: whether minimal coverings are unique, whether the core is an initial segment, and a program that compares values.
 
+**With addition** [Lean, N:walls3-additive]. In R₃ with addition a minimal covering of a finite set closed under summands adds no relation either (`RoadWallsAddThree.minimal_exact_add`), so below every covering there is an isomorphic copy inside the core (`RoadWallsAddCore.exists_copy`). For the walls the answer is different: the values are the hard walls that lie in the core (`value_iff`), and all hard walls below the supremum of the core are values exactly if the core has no gap (`walls_are_values_iff`): with a hard wall κ also κ + x is one for x < κ, and it is no value if x is a gap (`gap_wall`). Whether the core of R₃ with addition has a gap is open; Carlson expects gaps in general for the elementary definition [source: Carlson 2009, section 16].
+
 **Notation.** T is the target of the first proper ≤₃-pair, C the order type of the values of order 2, E the least epsilon number above C, L = T·E. The hard walls below the core are numbered in increasing order; H₀ is the wall with number E.
 
 | Part | State |
