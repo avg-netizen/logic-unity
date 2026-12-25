@@ -10,7 +10,7 @@ The project has a language of finite tables (*Mixed*), and calculi of finite set
 
 **What is not proved.**
 
-- Whether the answer for Mixed needs its hypothesis, a case of Kruskal's theorem for finite trees. The smallest case known to be enough has one constant and symbols with one and three places (section 2).
+- How strong the hypothesis of the answer for Mixed is, exactly. It is a case of Kruskal's theorem for finite trees. One cannot do without a hypothesis: ACA₀ does not derive the well-order of the canonical tapes, Π¹₁-CA₀ does (table at the end of section 2).
 - That RCA₀ does *not* prove the principles to which some statements below are equivalent. This is standard; it is quoted here, not proved.
 - Anything about measures, embeddings or large cardinals: the objects here are finite tables and names for ordinals.
 - No derivation in RCA₀ is written down; it is proved that derivations exist (section 5).
@@ -94,6 +94,7 @@ The well-order of the canonical tapes is used here once more, as a hypothesis. R
 | **The same if no sequence of canonical tapes descends** | | yes, `nd_pat_prv` | `gentzen-page` |
 | What the usual Peano arithmetic derives, PAT derives | `Std.pa_pat` | no | `gentzen-page` |
 | The same for coded derivations, in every model of RCA₀ | `Hil.hder_der` | no | `reader-1` |
+| Conversely, what PAT derives, the usual system derives on codes; so "PAT has no derivation of the empty sequent" and "the usual system does not derive ⊥" are equivalent | `Hil.der_hv`, `Hil.pat_iff` | the equivalence: yes, `Unprov.pa_pat_iff_prv` in `RoadWeakBaseUnprovPaCon.lean` | no second reader yet |
 | If no sequence of Cantor normal forms below ε₀ descends, or if no sequence of canonical tapes descends, the usual system does not derive ⊥ | | yes, `Hil.eps_pa_prv`, `Hil.nd_pa_prv` | `reader-1` |
 | **If no sequence of canonical tapes descends, the usual system with variables for sets, and comprehension for formulas without quantifiers over sets, does not derive ⊥** | | yes, `Gts.Hil.nd_u2_prv` | `read-gentzen-sets` |
 | Both follow from Kruskal's theorem for the terms over one constant and symbols with one and three places | | yes, `Uni.gf_pa_prv`, `Uni.gf_u2_prv` in `RoadWeakBaseGfSen.lean` | no second reader yet |
@@ -185,7 +186,7 @@ The end sequent is {1 = 1} in each row, the value of S0 = S0. In row 5 the proce
 
 **Controls.** Without the condition on the variable a the same construction gives a sentence that RCA₀ refutes [`looseSent_not`]: from the axiom a = 0, a ≠ 0 one would get ∀x x = 0, ∀x x ≠ 0, and two cuts remove both. On the usual numbers `patSent` is true [`patSent_nat`].
 
-**What is not proved.** There is no converse: it is not shown that from "PAT has no derivation of the empty sequent" anything follows about normal forms or tapes. Nothing is said about what RCA₀ derives without the hypothesis. In a model with nonstandard numbers d ranges over all its numbers, so also over derivations of nonstandard size.
+**What is not proved.** There is no converse: it is not shown that from "PAT has no derivation of the empty sequent" anything follows about normal forms or tapes. Without the hypothesis RCA₀ does not derive that PAT has no derivation of the empty sequent, nor does ACA₀ [`Unprov.between`; no second reader yet]. In a model with nonstandard numbers d ranges over all its numbers, so also over derivations of nonstandard size.
 
 **With variables for sets.** The last row of the table is about a larger system: RCA₀ derives that, if no sequence of canonical tapes descends, it does not derive ⊥ [`Gts.Hil.nd_u2_prv`]. Its formulas also have variables X for sets of numbers, with t ∈ X and ∀X. The axioms and rules of the usual arithmetic hold for all these formulas; so induction is allowed also with ∀X. New are: if s = t and s ∈ Y, then t ∈ Y; ∀X F(X) implies F(Y); generalization for X; and *comprehension*: for each formula A(x) in which no ∀X occurs there is a set whose members are exactly the x with A(x). Such an A may contain further variables for numbers and for sets [`Gts.Hil.HDer`].
 
@@ -212,7 +213,7 @@ The *large* tape has 24 rows: these eight and then sixteen more, from `(3,4,9,10
 | **The finite form implies that PAT has no derivation of the empty sequent** | `pat_of_flm` | yes, `flmAr_patAr_prv` | `reader-1` |
 | **The finite form implies that the usual Peano arithmetic, on codes, does not derive ⊥** | | yes, `flmAr_paAr_prv` | `reader-1` |
 | **The finite form implies that the usual system with variables for sets, and comprehension for formulas without quantifiers over sets, does not derive ⊥** | | yes, `Gts.Fns.flmAr_u2_prv` | |
-| **Neither Peano arithmetic nor ACA₀ derives the finite form**, with the bound k + i or 2^(k^(i+1)) | | (a statement about derivations) `Unprov.finite_unprov` | |
+| **Neither Peano arithmetic nor ACA₀, also with induction for all formulas, derives the finite form**, with the bound k + i or 2^(k^(i+1)) | | (a statement about derivations) `Unprov.finite_unprov`, `Gts.Unp.sox_finite` | `read-unprovable` |
 | The finite form with the larger bound 2^(k^(i+1)) in place of k + i implies the one with k + i | `flm_of_ffm` | yes, `ffmAr_flmAr_prv` | `reader-1` |
 | The finite form with the bound 2^(k^(i+1)) implies that PAT has no derivation of the empty sequent | `pat_of_ffm` | yes, `ffmAr_patAr_prv` | `reader-1` |
 | Without a bound on the rows the statement is false | `unbounded_not` | no | `reader-1` |
@@ -229,16 +230,39 @@ For k + i the descent is made slower [`slow`]. In place of the one notation aᵢ
 
 *With variables for sets* the same bound is enough, though the notations are larger. A formula put in for a set variable can make the formulas in a derivation larger, but at a leaf of a tree this happens only inside a part of the given derivation; so the exponent in the bound for the values does not change with i. The new step replaces a part of the tree by two parts and adds as many nodes as the rank of the new cut formula. This rank is at most the weight of the tree plus such a value, if the ranks of the cut formulas are counted in the weight. So again the tree at the place i has a weight of at most 2^(k^(i+1)) [`Gts.Fns.seq_wg`], and the tape of its notation has at most a fixed number of rows for each unit of weight [`Gts.Fns.leng_fT`, `Gts.Fns.lo_tO`].
 
-**The same without tapes.** *For every k there is n such that among any n terms t₀, …, tₙ₋₁ over a constant c, a symbol g with one place and a symbol f with three places, where tᵢ has at most k + i symbols, an earlier one is embedded in a later one.* RCA₀ derives that this, too, implies that the system with variables for sets does not derive ⊥ [`Ftm.ftm_u2_prv`]; for the usual Peano arithmetic the terms over c and f are enough [`Ftm.ftc_pa_prv`]. This last implication has no variables for sets, and Peano arithmetic derives it, too [`Unprov.ftc_pa_pax`], because whatever RCA₀ derives without variables for sets is derivable there [`Unprov.cons_rca`]. But neither Peano arithmetic nor ACA₀ derives the finite statement, for the terms over c and f or over c, g and f [`Unprov.finite_unprov`; no second reader yet]. The reason is Gödel's second theorem: Peano arithmetic does not derive that the coded system PAT has no derivation of the empty sequent [`Unprov.pax_pat`], and the finite statement implies this. ACA₀ with induction for all formulas does not derive the finite statement for the terms over c, g and f either [`Gts.Unp.sox_finite`; no second reader yet]; here the coded system is the sequent system S with set terms, and it does not derive that S has no derivation of the empty sequent [`Gts.Unp.sox_s`]. The finite statement is true [`Ftm.ftm_nat`], and it is a special case of a finite form of Kruskal's theorem due to Friedman (Theorem 5.1 in Gallier's survey); what is added here is the proof in RCA₀ for these few symbols, checked by machine. [Modules `RoadWeakBaseFiniteTerms*.lean`.]
+**The same without tapes.** *For every k there is n such that among any n terms t₀, …, tₙ₋₁ over a constant c, a symbol g with one place and a symbol f with three places, where tᵢ has at most k + i symbols, an earlier one is embedded in a later one.* RCA₀ derives that this, too, implies that the system with variables for sets does not derive ⊥ [`Ftm.ftm_u2_prv`]; for the usual Peano arithmetic the terms over c and f are enough [`Ftm.ftc_pa_prv`]. This last implication has no variables for sets, and Peano arithmetic derives it, too [`Unprov.ftc_pa_pax`], because whatever RCA₀ derives without variables for sets is derivable there [`Unprov.cons_rca`]. But neither Peano arithmetic nor ACA₀ derives the finite statement, for the terms over c and f or over c, g and f [`Unprov.finite_unprov`; read by `read-unprovable`]. Here Peano arithmetic is a list of sentences in 0, 1, +, · and <: the eight elementary axioms of RCA₀, and induction for every formula without variables for sets [`Unprov.PAx`]; and "does not derive" means that no derivation from finitely many axioms exists. The reason is Gödel's second theorem: Peano arithmetic does not derive that the coded system PAT has no derivation of the empty sequent [`Unprov.pax_pat`], and the finite statement implies this. For ACA₀ it follows, because what ACA₀ derives without variables for sets, Peano arithmetic derives [`Unprov.cons_aca`]. ACA₀ with induction for all formulas, also those with ∀X, does not derive the finite statement for the terms over c, g and f either [`Gts.Unp.sox_finite`; read by `read-unprovable`]. The proof is the same with the system S from the part on variables for sets in place of PAT: ACA₀ with this induction does not derive that S has no derivation of the empty sequent [`Gts.Unp.sox_s`]. For the terms over c and f alone nothing is said about this larger system. The finite statement is true [`Ftm.ftm_nat`], and it is a special case of a finite form of Kruskal's theorem due to Friedman (Theorem 5.1 in Gallier's survey); what is added here is the proof in RCA₀ for these few symbols, checked by machine. [Modules `RoadWeakBaseFiniteTerms*.lean`.]
 
 **The two finite forms compared.** *For every k there is n such that no sequence of n canonical codes descends in which the code number i has at most k + i rows.* RCA₀ derives that this is equivalent to the finite form for terms [`Feq.ftm_fnd_iff_prv`], and that both follow from the finite form for tapes [`Feq.flm_fnd_prv`, `Feq.flm_ftm_prv`]. The codes that belong to a bad sequence of terms grow faster than k + i, but a descent of that speed can be slowed down to k + i. Whether the form for terms implies the one for tapes is open. That finite forms of this kind for a well-partial-order and for its ordinal notations are equivalent over ACA₀ is a theorem of Friedman and Smith (Theorem 2.1 in Lee, J. Korean Math. Soc. 51, 2014); here the proof is direct, in RCA₀, for these terms and codes. [Modules `RoadWeakBaseFiniteEq*.lean`; no second reader yet.]
+
+**More than freedom from contradiction.** Let θ be a formula with bounded quantifiers only and without set variables. RCA₀ derives from the finite statement on terms, or on codes: if ∃x θ has a derivation in the coded Peano arithmetic PAT, then ∃x θ is true [`Sound.fnd_sound`, `Sound.ftm_sound`]. The same holds for ∀y ∃x θ [`Sound.fnd_sound_all`], and with a parameter: for all y, if ∃x θ(x, y) with the numeral of y has a derivation, then ∃x θ(x, y) [`Sound.fnd_rfn`]. This is one theorem for each θ, not one sentence for all θ. The proof is the old reduction: if ∃x θ is false, each step has a premise that again consists of false formulas, so the notations descend for ever. By the theorem of Friedman and Smith quoted above, the finite statement should be equivalent to the same property (1-consistency) of a much stronger system: ACA₀ together with "the codes below c are a well-order" for each code c. That is not proved here; a proof by hand of the easy direction, from this property to the finite statement, is in N:finite-strength. [Modules `RoadWeakBaseSound*.lean`; no second reader yet.]
 
 **What is not claimed.**
 
 - No bound for n, and nothing about how fast n grows with k.
 - No converse: it is not shown that the finite form follows from "PAT has no derivation of the empty sequent", nor that the form with k + i implies the one with 2^(k^(i+1)).
-- Whether RCA₀ derives the finite form is not said, and nothing about its strength.
+- The exact strength of the finite form: ACA₀ does not derive it, Π¹₁-CA₀ does (next table).
 - The number of rows is bounded, not the size of the code of a tape.
+
+### Which system derives what
+
+For a statement φ, "no" means: it is proved in Lean that no derivation of φ from the axioms of the system exists; "yes": that one exists. Whatever RCA₀ derives, the two others derive; whatever ACA₀ derives, Π¹₁-CA₀ derives.
+
+| Statement | Equivalent over RCA₀: no sequence descends in … | RCA₀ | ACA₀ | Π¹₁-CA₀ | Lean |
+|---|---|---|---|---|---|
+| The canonical tapes are linearly ordered | | yes | yes | yes | `Uni.lin_prv` |
+| For every well-order X, N(X) is a well-order (section 3) | equivalent to ACA₀ | no *(standard)* | yes | yes | `Syn.wo_prv`, `Syn.wo_prv_aca` |
+| Kruskal's theorem for the terms over c, g, f; the well-order of the tapes over every base | the canonical tapes | no | no | yes | `gf_nd_iff_prv`, `nd_stp0WO_prv` |
+| Kruskal's theorem for the terms over c, g, h, f, also with exchange in h | the system M | no | no | yes | `fo_mo_iff_prv`, `sw_mo_iff_prv` |
+| Covering for canonical tapes | open | no | no | yes | `covc_mnext_prv`: a lower bound |
+| Covering for recognized tapes; Kruskal's theorem for a class of terms over c, g, h, k, f | open | no | no | yes | `cov_nt_prv` |
+| KT(Σ) | open | no | no | yes | `pi1_kt` |
+| No sequence of notations descends below ε₀; below Γ₀; below φ(1,0,0,0) | these notations | no | no | yes | `epsSent`, `gamSent`, `phiSent` |
+| The finite form for terms over c, g, f; for descents of canonical tapes; the two are equivalent | | no | no | yes | `Feq.ftm_fnd_iff_prv` |
+| The finite form for terms over c, f; for tapes with the bound k + i; with 2^(k^(i+1)) | | no | no | yes | `ftcSent`, `flmArSent`, `ffmArSent` |
+| PAT has no derivation of the empty sequent; the usual Peano arithmetic, on codes, does not derive ⊥; the two are equivalent | | no | no | yes | `Unprov.pa_pat_iff_prv`, `Unprov.pa_con_unprov` |
+| S has no derivation of the empty sequent | | no | no | yes | `sSent` |
+
+"No" and "yes" for ACA₀ and Π¹₁-CA₀ in the rows from the third on are one theorem about a list of 21 sentences [`Unprov.between` in `RoadWeakBaseUnprovRest.lean`], for the usual Peano arithmetic on codes `Unprov.pa_con_unprov`. The reason for every "no" is the same: RCA₀ derives from the statement that PAT has no derivation of the empty sequent, and by Gödel's second theorem ACA₀ does not derive this. It is not shown that Π¹₁-CA₀ is needed for any row, and nothing is said about systems between the two, except that ACA₀ with induction for all formulas does not derive the well-order of the canonical tapes or the finite form for tapes either [`Gts.Unp.sox_nd`, `Gts.Unp.sox_finite`]. The sentences without variables for sets are not all listed for Peano arithmetic: for it "no" is proved for the finite forms for terms and for tapes, and for the last row but one [`Unprov.finite_unprov`, `Unprov.pa_con_unprov`]. [No second reader yet for this table.]
 
 ## 3. Closed sets of points of one measure
 
@@ -371,7 +395,7 @@ For β + ξ the list may depend on the well-order and on β. In general it canno
   4. ACA₀ with "N₀ is a well-order" is consistent, since it holds in the usual numbers [Lean: `nzer_consistent`]. So by Gödel's second theorem *(standard)* it does not prove its own consistency, and with 3 it does not derive "N is a well-order".
 
   The same holds with Kruskal's theorem for the terms over c, g, f in place of W, and with KT(Σ) in place of C, since KT(Σ) implies C. Theorems of this point: `RoadWeakBaseNextEpsNot.lean`, `RoadWeakBaseNextEpsMap.lean`, `RoadWeakBaseNextEpsSen.lean`; no second reader yet.
-- **No independence** beyond the last point, and no consistency strength: it is not claimed that RCA₀ alone does not prove the well-order of the canonical tapes.
+- **Independence** is shown only where Gödel's second theorem gives it: neither RCA₀ nor ACA₀, also with induction for all formulas, derives that no sequence of canonical tapes descends [`Unprov.eps_unprov`, `Gts.Unp.sox_nd`; read by `read-unprovable`], and neither RCA₀ nor ACA₀ derives the finite forms in section 2. The last point is a further case, with two quoted theorems. For 21 principles together: table at the end of section 2. No exact consistency strength is claimed, and nothing is said about systems between ACA₀ with this induction and Π¹₁-CA₀.
 - **Moving maps:** for the calculi whose patterns speak about maps that move points, nothing is proved over RCA₀, except for the arithmetical form of the one named map in section 4.
 - **Nothing about measures, embeddings or large cardinals** follows. The objects are finite tables and names.
 
