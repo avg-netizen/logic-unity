@@ -89,6 +89,14 @@ Copies of all unfinished drafts, those of 23 December too, are in `agents-2026-1
 
 **Two later files whose claims were still open at 22:56 on 24 December** (not in `lean/`; copies in `agents-2026-12-23/integrate-gemini-7/drafts/`; both build with the three standard axioms, statements compared, N:integrate-gemini-7): `GeminiCrossRootStandIns19` (14 of the 19 tapes with seven rows that had no answer have the rank of a tape in `OrdE`; memo without the list of axioms), `GeminiCrossRootEpsPhiOmegaTwo` (the table up to φ(ω+1,φ(ω,0)); its claim aims at φ(ω·2,0), which is not reached; no memo).
 
+**Three old deliveries of 16 December, filed on 24 December (N:integrate-old).** They did not compile; small repairs in proofs, no statement changed; standard axioms. No target uses them and no page cites them. For all three the summary in the header says more than the file holds; the filed copies say so. Only the lists of theorems were compared, nobody has read them as a second reader.
+
+| Module | What is there | What the summary claims and the file does not have |
+|---|---|---|
+| `TransfiniteVeblenFundSys` | arithmetic on the codes below the large Veblen ordinal; for every good limit code a computable, strictly increasing sequence of codes with supremum its value | the Bachmann property and the `FundSys` instance |
+| `Wilken2026FundSeq` | `fseq` after Wilken (2026), its values at sums, theta terms and five examples; statements on the Bachmann property, regularity and the Hardy hierarchy for abstract systems | that `fseq` is such a system |
+| `HardyVisibilitySVO` | a `FundSys` with the Bachmann property up to the small Veblen ordinal; validity of the `InF5` tapes | domination, surjectivity, and Hardy visibility up to that ordinal |
+
 ## 3. Drafted texts that wait
 
 The exact old and new wordings are in `agents-2026-12-23/explore-1/C.md`, section 3 (all seven texts and the table), and `explore-1/D.md`, section 3 (points 2 to 5, and the reports in point 6). None of them has been entered.
