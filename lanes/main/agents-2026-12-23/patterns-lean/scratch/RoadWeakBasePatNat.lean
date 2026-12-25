@@ -9,8 +9,8 @@ So the words of `Lw` are all patterns of this kind (`code_of`), and only these (
 -/
 
 namespace LogicUnity.CrossRepo.WeakBase.PatN
-open LogicUnity.CrossRepo.WeakBase LogicUnity.CrossRepo.WeakBase.Syn Uni PatR
-open PatM (An Bn Cn tr Lw CovM Cv)
+open LogicUnity.CrossRepo.WeakBase LogicUnity.CrossRepo.WeakBase.Syn Uni PatR WeakBase.Std
+open LogicUnity.CrossRepo.WeakBase.PatM (An Bn Cn tr Lw CovM Cv)
 
 set_option autoImplicit false
 set_option linter.unusedVariables false
@@ -33,10 +33,10 @@ theorem lw_nat (w : ℕ) : Lw (𝔐 := standard) w ↔ ∀ k, k < ln w → Q w k
 theorem r1_nat (w i j : ℕ) : PatM.R1 (𝔐 := standard) w i j ↔ S1 w i j := and_congr (le_std _ _) Iff.rfl
 
 /-- The word w is the pattern P. -/
-def Codes {n : ℕ} (w : ℕ) (P : Pat n) : Prop := ln w = n ∧ ∀ x y : Fin n, (P.r1 x y ↔ S1 w x y) ∧ (P.r2 x y ↔ S2 w x y)
+def Codes {n : ℕ} (w : ℕ) (P : PatR.Pat n) : Prop := ln w = n ∧ ∀ x y : Fin n, (P.r1 x y ↔ S1 w x y) ∧ (P.r2 x y ↔ S2 w x y)
 
 /-- **Each lawful word is a pattern of the kind described.** -/
-theorem pat_of (w : ℕ) (o : ∀ k, k < ln w → Q w k (ln w)) : ∃ P : Pat (ln w), Small P ∧ Codes w P := by
+theorem pat_of (w : ℕ) (o : ∀ k, k < ln w → Q w k (ln w)) : ∃ P : PatR.Pat (ln w), Small P ∧ Codes w P := by
   refine ⟨{ r1 := fun x y => S1 w x y, r2 := fun x y => S2 w x y, po1 := ?_, po2 := ?_, sub1 := fun x y h => h.1, resp1 := fun x y z a b h => ⟨a, lt_of_le_of_lt b h.2⟩, sub2 := fun x y h => ?_, resp2 := fun x y z a b h => ?_ }, ⟨?_, ?_⟩, rfl, fun x y => ⟨Iff.rfl, Iff.rfl⟩⟩
   · exact { refl := fun x => ⟨le_rfl, by have := (o x x.2).1; omega⟩
             trans := fun x y z h k => by
@@ -92,7 +92,7 @@ theorem pat_of (w : ℕ) (o : ∀ k, k < ln w → Q w k (ln w)) : ∃ P : Pat (l
     unfold S2 at h1 h2 h3; omega
 
 /-- The ≤₁-block of a point. -/
-theorem blk {n : ℕ} (P : Pat n) (x : Fin n) : ∃ a, 0 < a ∧ (x : ℕ) + a ≤ n ∧ ∀ y : Fin n, P.r1 x y ↔ (x : ℕ) ≤ y ∧ (y : ℕ) < x + a := by
+theorem blk {n : ℕ} (P : PatR.Pat n) (x : Fin n) : ∃ a, 0 < a ∧ (x : ℕ) + a ≤ n ∧ ∀ y : Fin n, P.r1 x y ↔ (x : ℕ) ≤ y ∧ (y : ℕ) < x + a := by
   classical
   have := P.po1
   have ex : ∃ a, 0 < a ∧ ∀ h : (x : ℕ) + a < n, ¬ P.r1 x ⟨x + a, h⟩ := ⟨n, by have := x.2; omega, fun h => by omega⟩
@@ -101,7 +101,7 @@ theorem blk {n : ℕ} (P : Pat n) (x : Fin n) : ∃ a, 0 < a ∧ (x : ℕ) + a �
   generalize Nat.find ex = a at a0 ha mn
   have low (j : ℕ) (h : j < a) : ∃ l : (x : ℕ) + j < n, P.r1 x ⟨x + j, l⟩ := by
     by_cases j0 : j = 0
-    · subst j0; exact ⟨x.2, IsRefl.refl (r := P.r1) x⟩
+    · subst j0; exact ⟨x.2, _root_.Std.Refl.refl (r := P.r1) x⟩
     · have := mn j h; push Not at this; exact this (by omega)
   refine ⟨a, a0, ?_, fun y => ⟨fun h => ⟨P.sub1 _ _ h, ?_⟩, fun h => ?_⟩⟩
   · obtain ⟨l, -⟩ := low (a - 1) (by omega); omega
@@ -111,9 +111,9 @@ theorem blk {n : ℕ} (P : Pat n) (x : Fin n) : ∃ a, 0 < a ∧ (x : ℕ) + a �
   · obtain ⟨l, r⟩ := low (y - x) (by omega)
     rwa [show (⟨(x : ℕ) + (y - x), l⟩ : Fin n) = y from Fin.ext (by simp only; omega)] at r
 /-- The at most two <₂-successors of a point. -/
-theorem two {n : ℕ} {P : Pat n} (s : Small P) (x : Fin n) : ∃ b c : ℕ, (x : ℕ) + b < n ∧ (x : ℕ) + c < n ∧ ∀ y : Fin n, P.r2 x y ↔ (y : ℕ) = x ∨ (¬ b = 0 ∧ (y : ℕ) = x + b) ∨ (¬ c = 0 ∧ (y : ℕ) = x + c) := by
+theorem two {n : ℕ} {P : PatR.Pat n} (s : Small P) (x : Fin n) : ∃ b c : ℕ, (x : ℕ) + b < n ∧ (x : ℕ) + c < n ∧ ∀ y : Fin n, P.r2 x y ↔ (y : ℕ) = x ∨ (¬ b = 0 ∧ (y : ℕ) = x + b) ∨ (¬ c = 0 ∧ (y : ℕ) = x + c) := by
   have := P.po2
-  have rf : P.r2 x x := IsRefl.refl (r := P.r2) x
+  have rf : P.r2 x x := _root_.Std.Refl.refl (r := P.r2) x
   have up (y : Fin n) (h : P.r2 x y) : (x : ℕ) ≤ y := P.sub1 _ _ (P.sub2 _ _ h)
   by_cases h1 : ∃ y, P.r2 x y ∧ y ≠ x
   swap
@@ -150,7 +150,7 @@ theorem two {n : ℕ} {P : Pat n} (s : Small P) (x : Fin n) : ∃ b c : ℕ, (x 
     · rw [show v = z from Fin.ext (by omega)]; exact hz
 
 /-- **Each pattern of the kind described is a lawful word.** -/
-theorem code_of {n : ℕ} (P : Pat n) (s : Small P) : ∃ w : ℕ, (∀ k, k < ln w → Q w k (ln w)) ∧ Codes w P := by
+theorem code_of {n : ℕ} (P : PatR.Pat n) (s : Small P) : ∃ w : ℕ, (∀ k, k < ln w → Q w k (ln w)) ∧ Codes w P := by
   have := P.po1
   choose a a0 an ha using blk P
   choose b c bn cn hbc using two s
@@ -158,7 +158,7 @@ theorem code_of {n : ℕ} (P : Pat n) (s : Small P) : ∃ w : ℕ, (∀ k, k < l
   let w : ℕ := cl l
   have hl : l.length = n := List.length_ofFn
   have hw : ln w = n := (leng_std l).trans hl
-  have hn (x : Fin n) : nth (𝔐 := standard) w (x : ℕ) = tr (𝔐 := standard) (a x) (b x) (c x) := (nth_std l x (by rw [hl]; exact x.2)).trans (by simp [l])
+  have hn (x : Fin n) : nth (𝔐 := standard) w (x : ℕ) = tr (𝔐 := standard) (a x) (b x) (c x) := (nth_std l x (lt_of_lt_of_eq x.2 hl.symm)).trans (List.getElem_ofFn _)
   have A (x : Fin n) : a1 w x = a x := (PatM.abc (hn x)).1
   have B (x : Fin n) : b1 w x = b x := (PatM.abc (hn x)).2.1
   have C (x : Fin n) : c1 w x = c x := (PatM.abc (hn x)).2.2
@@ -214,13 +214,18 @@ theorem code_of {n : ℕ} (P : Pat n) (s : Small P) : ∃ w : ℕ, (∀ k, k < l
     have := re x ⟨x + j, by omega⟩ ⟨x + c x, cn x⟩ (by simp only; omega) (by simp only; omega) ((hbc x _).mpr (.inr (.inr ⟨by omega, rfl⟩))) fun q => by have := (hbc x _).mp q; simp only at this; omega
     simp only at this; omega
 
+noncomputable def en (w i : ℕ) : ℕ := nth (𝔐 := standard) w i
+theorem cov_nat (w v : ℕ) : CovM (𝔐 := standard) w v ↔ ∃ H : ℕ, (∀ i j : ℕ, i < j → j < ln w → en H i < en H j) ∧ (∀ i : ℕ, i < ln w → en H i < ln v) ∧
+    (∀ i j : ℕ, i < ln w → j < ln w → S1 w i j → S1 v (en H i) (en H j)) ∧ ∀ i j : ℕ, i < ln w → j < ln w → S2 w i j → S2 v (en H i) (en H j) :=
+  exists_congr fun H => and_congr Iff.rfl <| and_congr Iff.rfl <| and_congr (forall_congr' fun i => forall_congr' fun j => imp_congr Iff.rfl <| imp_congr Iff.rfl <| imp_congr (r1_nat _ _ _) (r1_nat _ _ _)) Iff.rfl
 /-- **Covering of words is covering of patterns.** -/
-theorem cov_iff {n m : ℕ} {P : Pat n} {R : Pat m} {w v : ℕ} (hw : Codes w P) (hv : Codes v R) : CovM (𝔐 := standard) w v ↔ Cov P R := by
+theorem cov_iff {n m : ℕ} {P : PatR.Pat n} {R : PatR.Pat m} {w v : ℕ} (hw : Codes w P) (hv : Codes v R) : CovM (𝔐 := standard) w v ↔ PatR.Cov P R := by
+  rw [cov_nat]
   obtain ⟨rfl, hw⟩ := hw; obtain ⟨rfl, hv⟩ := hv
   constructor
   · rintro ⟨H, a, b, c, d⟩
-    have mo : ∀ x y : Fin (ln w), x < y → (nth (𝔐 := standard) H (x : ℕ) : ℕ) < nth (𝔐 := standard) H (y : ℕ) := fun x y l => a x y l y.2
-    refine ⟨fun x => ⟨nth (𝔐 := standard) H (x : ℕ), b x x.2⟩, fun x y e => ?_, fun x y l => ?_, fun x y r => ?_, fun x y r => ?_⟩
+    have mo : ∀ x y : Fin (ln w), x < y → en H x < en H y := fun x y l => a x y l y.2
+    refine ⟨fun x => ⟨en H x, b x x.2⟩, fun x y e => ?_, fun x y l => ?_, fun x y r => ?_, fun x y r => ?_⟩
     · have e := congrArg Fin.val e
       rcases lt_trichotomy x y with l | l | l
       · exact absurd e (mo x y l).ne
@@ -229,23 +234,22 @@ theorem cov_iff {n m : ℕ} {P : Pat n} {R : Pat m} {w v : ℕ} (hw : Codes w P)
     · rcases l.lt_or_eq with l | rfl
       · exact Fin.le_def.mpr (mo x y l).le
       · exact le_rfl
-    · exact (hv _ _).1.mpr ((r1_nat _ _ _).mp (c x y x.2 y.2 ((r1_nat _ _ _).mpr ((hw x y).1.mp r))))
+    · exact (hv _ _).1.mpr (c x y x.2 y.2 ((hw x y).1.mp r))
     · exact (hv _ _).2.mpr (d x y x.2 y.2 ((hw x y).2.mp r))
   · rintro ⟨h, inj, a, c, d⟩
     let l : List ℕ := List.ofFn fun x : Fin (ln w) => (h x : ℕ)
     have hl : l.length = ln w := List.length_ofFn
-    have hn (i : ℕ) (hi : i < ln w) : nth (𝔐 := standard) (cl l) i = (h ⟨i, hi⟩ : ℕ) := (nth_std l i (by rw [hl]; exact hi)).trans (by simp [l])
+    have hn (i : ℕ) (hi : i < ln w) : en (cl l) i = (h ⟨i, hi⟩ : ℕ) := (nth_std l i (lt_of_lt_of_eq hi hl.symm)).trans (List.getElem_ofFn _)
     refine ⟨cl l, fun i j ij hj => ?_, fun i hi => ?_, fun i j hi hj r => ?_, fun i j hi hj r => ?_⟩
-    · have ij : i < j := ij
-      have hi : i < ln w := lt_trans ij hj
+    · have hi : i < ln w := lt_trans ij hj
       rw [hn i hi, hn j hj]
       exact lt_of_le_of_ne (Fin.le_def.mp (a ⟨i, hi⟩ ⟨j, hj⟩ (Fin.le_def.mpr ij.le))) fun e => ij.ne (congrArg Fin.val (inj (Fin.ext e)))
     · rw [hn i hi]; exact (h _).2
-    · rw [hn i hi, hn j hj]; exact (r1_nat _ _ _).mpr ((hv _ _).1.mp (c ⟨i, hi⟩ ⟨j, hj⟩ ((hw _ _).1.mpr ((r1_nat _ _ _).mp r))))
+    · rw [hn i hi, hn j hj]; exact (hv _ _).1.mp (c ⟨i, hi⟩ ⟨j, hj⟩ ((hw ⟨i, hi⟩ ⟨j, hj⟩).1.mpr r))
     · rw [hn i hi, hn j hj]; exact (hv _ _).2.mp (d ⟨i, hi⟩ ⟨j, hj⟩ ((hw ⟨i, hi⟩ ⟨j, hj⟩).2.mpr r))
 
 /-- **What `patSent` says on ℕ**, with the patterns and coverings of part 1. -/
-theorem pat_std : Tru standard PatM.patSent ↔ ∀ (n : ℕ → ℕ) (P : ∀ i, Pat (n i)), (∀ i, Small (P i)) → ∃ i j, i < j ∧ Cov (P i) (P j) := by
+theorem pat_std : Tru standard PatM.patSent ↔ ∀ (n : ℕ → ℕ) (P : ∀ i, PatR.Pat (n i)), (∀ i, Small (P i)) → ∃ i j, i < j ∧ PatR.Cov (P i) (P j) := by
   rw [PatM.tru_patSent]
   constructor
   · intro W n P s

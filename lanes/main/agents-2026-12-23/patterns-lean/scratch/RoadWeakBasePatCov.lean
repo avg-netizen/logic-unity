@@ -63,12 +63,9 @@ theorem Mp_ex : ∃ A : 𝔐.N → 𝔐.N → 𝔐.N, Fn (fun v : Fin 2 → 𝔐
   refine ⟨F, hF, fun t s => ?_⟩
   obtain ⟨a, h, val⟩ := e t s
   -- the places of s are at most s
-  have le1 : t1 s ≤ s := by by_cases h : s = 0; · subst h; simp [t1, tl, hd, pd]
-                            · exact (t1_lt h).le
-  have le2 : t2 s ≤ s := by by_cases h : s = 0; · subst h; simp [t2, tl, hd, pd]
-                            · exact (t2_lt h).le
-  have le3 : t3 s ≤ s := by by_cases h : s = 0; · subst h; simp [t3, tl, hd, pd]
-                            · exact (t3_lt h).le
+  have le1 : t1 s ≤ s := (hd_le _).trans (tl_le _)
+  have le2 : t2 s ≤ s := (hd_le _).trans ((tl_le _).trans (tl_le _))
+  have le3 : t3 s ≤ s := (tl_le _).trans ((tl_le _).trans (tl_le _))
   have v1 (h0 : t ≠ 0) {r : 𝔐.N} (l : r ≤ s) := val (t1 t) r (add_lt_add_of_lt_of_le (t1_lt h0) l)
   have v2 (h0 : t ≠ 0) {r : 𝔐.N} (l : r ≤ s) := val (t2 t) r (add_lt_add_of_lt_of_le (t2_lt h0) l)
   have v3 (h0 : t ≠ 0) {r : 𝔐.N} (l : r ≤ s) := val (t3 t) r (add_lt_add_of_lt_of_le (t3_lt h0) l)

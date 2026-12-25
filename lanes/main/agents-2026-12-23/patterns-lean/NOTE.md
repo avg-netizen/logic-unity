@@ -2,13 +2,11 @@
 
 24 December 2026 · Claude (Opus 5.6), subagent · claim `patterns-lean` · follows `../patterns-ii4/NOTE.md`. No safeguard stopped this work.
 
-**State at 21:25: part of the task is proved in Lean and built (parts 1–4); the sentences in RCA₀ and what ACA₀ does not derive are drafts that no Lean run has checked (parts 6–10). Work stopped because of the load on the machine, not because of an error.**
+**State at 22:37: all ten parts are proved in Lean and built. RCA₀ derives `gfPat ⟺ gfSent` and `foPat ⟺ foSent`; ACA₀, also with induction for all formulas, does not derive that the patterns of the natural class are WQO.**
 
 ## Missing, and weak points
 
-* **Not in Lean yet: the sentences.** `Prv RCA (gfPat ⟺ gfSent)`, `Prv RCA (foPat ⟺ foSent)`, `patSent ⟹ foSent`, and that ACA₀, also with induction for all formulas, does not derive that the natural class is WQO. These remain [hand] (`../patterns-ii4/NOTE.md`). The part that needs an argument, "covered gives embedded" in each model of RCA₀, is in Lean (part 4).
-* "Embedded gives covered" in the models of RCA₀ is a draft (parts 7, 8). On ℕ it is proved (part 2).
-* Axioms were printed for parts 1 and 2 only.
+* The ten modules are not all in the root files: parts 5 to 10 were committed after the full build (`../last-build/NOTE.md`). They import together with `RoadRootWeakBase` without a name clash (`scratch/AxEnd.lean`).
 * No second reader yet. No replay by the kernel.
 * Nothing is said about least copies in R₂ or about ordinals of the classes. No upper bound for `patSent` is proved in Lean here; that all patterns of order 2 are WQO is Carlson's theorem (2016, Theorem 4.1), not used.
 * Whether these statements are in the literature was not checked.
@@ -27,27 +25,22 @@ T. J. Carlson, "Generalizing Kruskal's theorem to pairs of cohabitating trees", 
 
 ## Theorems
 
-| part | file `RoadWeakBasePat…` | content | state |
-|---|---|---|---|
-| 1 | `Std` | `Pat n`, `Cov`, the words, `pat t` is a pattern for each term t, `pat_small`: ≤₂-height at most 1 and at most two <₂-successors | [Lean], built |
-| 2 | `Map` | **`le_iff_cov`**: on ℕ, s is embedded in t iff `pat s` is covered by `pat t`, for terms over c, g, h, f; so also for those over c, g, f | [Lean], built; axioms propext, Classical.choice, Quot.sound |
-| 3 | `Word` | the words as codes in each model of RCA₀; the tactic `om` for linear arithmetic there | [Lean], built |
-| 4 | `Ref` | **`emb_of_cov`**: in each model of RCA₀, if the word of s is covered by the word of t, then s is embedded in t (c, g, h, f) | [Lean], built |
-| 5 | `Law` | `Lw`, the words that code patterns of the natural class; `W_law`: the words of terms are such words, in each model of RCA₀ | checked in the scratch folder (exit 0), not built, not in the library folder |
-| 6 | `Sen` | sentences `patSent`, `foPat`, `gfPat`; `pat_fo_prv`, `gfPat_gf_prv`; `pat_not`, `pat_not_aca` | **draft, never checked** |
-| 7 | `Cov` | the covering for an embedding, as a list given by recursion | **draft, never checked** |
-| 8 | `Iff` | `cov_iff_emb`: embedded iff covered in each model of RCA₀ | **draft, never checked** |
-| 9 | `Nat` | `pat_std`: on ℕ `patSent` speaks about all `Pat` with `Small`, and `Cov` | **draft, never checked** |
-| 10 | `Eq` | `foPat_iff_prv`, `gfPat_iff_prv`, `gfPat_nd_prv` | **draft, never checked** |
+All [Lean], official build on the main machine; axioms of the end theorems: `propext`, `Classical.choice`, `Quot.sound` (`scratch/AxEnd.lean`).
 
-Reading of the drafts: `foPat` says that each sequence of terms has i < j with the pattern of t_i covered by that of t_j. `patSent` says the same for sequences of words in `Lw`.
+| part | file `RoadWeakBasePat…` | content |
+|---|---|---|
+| 1 | `Std` | `Pat n`, `Cov`, the words, `pat t` is a pattern for each term t, `pat_small`: ≤₂-height at most 1 and at most two <₂-successors |
+| 2 | `Map` | **`le_iff_cov`**: on ℕ, s is embedded in t iff `pat s` is covered by `pat t`, for terms over c, g, h, f; so also for those over c, g, f |
+| 3 | `Word` | the words as codes in each model of RCA₀; the tactic `om` for linear arithmetic there |
+| 4 | `Ref` | **`emb_of_cov`**: in each model of RCA₀, if the word of s is covered by the word of t, then s is embedded in t (c, g, h, f) |
+| 5 | `Law` | `Lw`, the words that code patterns of the natural class; `W_law`: the words of terms are such words, in each model of RCA₀ |
+| 6 | `Sen` | the sentences `patSent`, `foPat`, `gfPat`. RCA₀ derives `patSent ⟹ foPat ⟹ gfPat` and **`patSent ⟹ foSent`** (`pat_fo_prv`). **`pat_not`**: ACA₀ with induction for all formulas derives none of the three; `pat_not_aca`: nor does ACA₀ |
+| 7 | `Cov` | the covering for an embedding, as a list given by recursion |
+| 8 | `Iff` | **`cov_iff_emb`**: embedded iff covered, in each model of RCA₀ |
+| 9 | `Nat` | **`pat_std`**: on ℕ, `patSent` says that each sequence of patterns `Pat` with `Small` has a member covered (`Cov`) by a later one. So the words are all patterns of the class, and only these |
+| 10 | `Eq` | **`foPat_iff_prv`: `Prv RCA (foPat ⟺ foSent)`; `gfPat_iff_prv`: `Prv RCA (gfPat ⟺ gfSent)`**; `gfPat_nd_prv`: `Prv RCA (gfPat ⟺ ndSent)` |
 
-## Next steps
-
-1. When Lean may run again (`../tools/PAUSE` gone): in `scratch/`, one after another, `P=RoadWeakBasePat bash runs.sh Sen Nat Cov Iff Eq`. It stops at the first failure. `Law` is checked already; its olean is in the scratch folder of olean files, otherwise put `Law` first. `chk.sh` waits for 10 GB itself, but it does not look at `PAUSE`.
-2. `Sen` comes first because it gives the consequence for ACA₀ and needs only parts 4 and 5. Not derivable: `sox_nd` through `gfSent ⟹ ndSent`.
-3. `bash inst.sh RoadWeakBasePatLaw …` copies to the library folder, `bash b1.sh build-3 "LogicUnity.CrossRepo.RoadWeakBasePatEq"` builds; then print the axioms and commit.
-4. The new modules are not in the root files; `../last-build/scratch/prep.sh` takes them in.
+`foPat` and `gfPat` say that each sequence of terms (over c, g, h, f; over c, g, f) has i < j with the pattern of t_i covered by that of t_j. `patSent` says the same for sequences of words in `Lw`; that these are the natural class is proved on ℕ (part 9), in other models of RCA₀ it is the definition.
 
 ## A correction found on the way
 
@@ -55,4 +48,4 @@ The words of the terms satisfy one law more than the patterns need: they exclude
 
 ## Files
 
-`lean/LogicUnity/CrossRepo/RoadWeakBasePat*.lean`; `scratch/` has the sources of all ten parts and the check scripts. Commits: 1b91003 (parts 1, 2), 7158b5f (parts 3, 4).
+`lean/LogicUnity/CrossRepo/RoadWeakBasePat*.lean`; `scratch/` has the sources of all ten parts and the check scripts. Commits: 1b91003 (parts 1, 2), 7158b5f (parts 3, 4), 871025c (parts 5, 6); parts 7 to 10 with this note. `scratch/b.sh <Part>…` copies a part to the library folder and builds it through `../tools/build.sh`.

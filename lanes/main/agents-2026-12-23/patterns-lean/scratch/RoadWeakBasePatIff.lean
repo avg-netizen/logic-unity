@@ -26,11 +26,11 @@ theorem cw_gg {p x m : 𝔐.N} (hp : Fou p) (c : Cw p x m) : Cw (gg p) (gg x) (m
   have A := at_self H
   rw [← e, mG, at_cons, at_cons, at_app, at_cons, leng_shl, c.1] at A
   obtain ⟨H0, H1, S, H2, -⟩ := A
-  rw [e] at H0 H1 S H2
+  rw [mG] at e; rw [e] at H0 H1 S H2
   simp only [_root_.zero_add] at H1 S H2
   have S (k : 𝔐.N) (hk : k < sz p) : nth H (1 + 1 + k) = 1 + 1 + nth m k := shl_at S (by rw [c.1]; exact hk)
   have H2 : nth H (sz p + 1 + 1) = sz x + 1 + 1 := by rw [← H2]; congr 1; ac_rfl
-  have hl : leng H = sz p + 1 + 1 + 1 := by rw [← e, mG]; simp only [leng_cons, Skl.leng_app, leng_shl, leng_nil, c.1, _root_.zero_add]; ac_rfl
+  have hl : leng H = sz p + 1 + 1 + 1 := by rw [← e]; simp only [leng_cons, Skl.leng_app, leng_shl, leng_nil, c.1, _root_.zero_add]
   obtain ⟨e0, e1, P, e2⟩ := sits_gg (sits_self (gg p)); obtain ⟨f0, f1, X, f2⟩ := sits_gg (sits_self (gg x))
   simp only [_root_.zero_add] at e1 P e2 f1 X f2
   have z := sz_pos hp
@@ -41,11 +41,12 @@ theorem cw_gg {p x m : 𝔐.N} (hp : Fou p) (c : Cw p x m) : Cw (gg p) (gg x) (m
     obtain ⟨k, rfl⟩ := exists_add_of_le (show 1 + 1 ≤ i by om i0 i1)
     exact .inr (.inr (.inl ⟨k, by om l i2, rfl⟩))
   have rg (i : 𝔐.N) (l : i < sz (gg p)) : nth H i < sz (gg x) := by
+    have c3 : ∀ k, k < sz p → nth m k < sz x := c.2.2.1
     rw [sz_gg] at l ⊢; generalize sz x = q at *
     rcases cs i l with rfl | rfl | ⟨k, hk, rfl⟩ | rfl
     · rw [H0]; om q
     · rw [H1]; om q
-    · have := c.2.2.1 k hk; rw [S k hk]; om this
+    · have := c3 k hk; rw [S k hk]; om this
     · rw [H2]; om q
   have R (i j : 𝔐.N) (l : i < sz (gg p)) (l' : j < sz (gg p)) : (R1 (W (gg p)) i j → R1 (W (gg x)) (nth H i) (nth H j)) ∧ (R2 (W (gg p)) i j → R2 (W (gg x)) (nth H i) (nth H j)) := by
     rw [sz_gg] at l
@@ -75,12 +76,12 @@ theorem cw_hh {p q x y m m' : 𝔐.N} (hp : Fou p) (hq : Fou q) (c : Cw p x m) (
   have A := at_self H
   rw [← e, mH, at_cons, at_app, at_cons, leng_shl, c.1] at A
   obtain ⟨H0, S, H1, S'⟩ := A
-  rw [e] at H0 S H1 S'
+  rw [mH] at e; rw [e] at H0 S H1 S'
   simp only [_root_.zero_add] at S H1 S'
   have S (k : 𝔐.N) (hk : k < sz p) : nth H (1 + k) = 1 + nth m k := shl_at S (by rw [c.1]; exact hk)
   have H1 : nth H (sz p + 1) = sz x + 1 := by rw [← H1]; congr 1; ac_rfl
   have S' (k : 𝔐.N) (hk : k < sz q) : nth H (sz p + 1 + 1 + k) = sz x + 1 + 1 + nth m' k := by rw [← shl_at S' (by rw [c'.1]; exact hk)]; congr 1; ac_rfl
-  have hl : leng H = sz p + sz q + 1 + 1 := by rw [← e, mH]; simp only [leng_cons, Skl.leng_app, leng_shl, leng_nil, c.1, c'.1, _root_.zero_add]; ac_rfl
+  have hl : leng H = sz p + sz q + 1 + 1 := by rw [← e]; simp only [leng_cons, Skl.leng_app, leng_shl, leng_nil, c.1, c'.1, _root_.zero_add]; ac_rfl
   obtain ⟨e0, P, e1, Q⟩ := sits_hh (sits_self (hh p q)); obtain ⟨f0, X, f1, Y⟩ := sits_hh (sits_self (hh x y))
   simp only [_root_.zero_add] at e1 P Q f1 X Y
   have z := sz_pos hp; have z' := sz_pos hq
@@ -128,14 +129,14 @@ theorem cw_ff {p q s x y z m m' m'' : 𝔐.N} (hp : Fou p) (hq : Fou q) (hs : Fo
   have A := at_self H
   rw [← e, mF, at_cons, at_app, at_cons, at_app, at_cons, leng_shl, leng_shl, c.1, c'.1] at A
   obtain ⟨H0, S, H1, S', H2, S''⟩ := A
-  rw [e] at H0 S H1 S' H2 S''
+  rw [mF] at e; rw [e] at H0 S H1 S' H2 S''
   simp only [_root_.zero_add] at S H1 S' H2 S''
   have S (k : 𝔐.N) (hk : k < sz p) : nth H (1 + k) = 1 + nth m k := shl_at S (by rw [c.1]; exact hk)
   have H1 : nth H (sz p + 1) = sz x + 1 := by rw [← H1]; congr 1; ac_rfl
   have S' (k : 𝔐.N) (hk : k < sz q) : nth H (sz p + 1 + 1 + k) = sz x + 1 + 1 + nth m' k := by rw [← shl_at S' (by rw [c'.1]; exact hk)]; congr 1; ac_rfl
   have H2 : nth H (sz p + sz q + 1 + 1) = sz x + sz y + 1 + 1 := by rw [← H2]; congr 1; ac_rfl
   have S'' (k : 𝔐.N) (hk : k < sz s) : nth H (sz p + sz q + 1 + 1 + 1 + k) = sz x + sz y + 1 + 1 + 1 + nth m'' k := by rw [← shl_at S'' (by rw [c''.1]; exact hk)]; congr 1; ac_rfl
-  have hl : leng H = sz p + sz q + sz s + 1 + 1 + 1 := by rw [← e, mF]; simp only [leng_cons, Skl.leng_app, leng_shl, leng_nil, c.1, c'.1, c''.1, _root_.zero_add]; ac_rfl
+  have hl : leng H = sz p + sz q + sz s + 1 + 1 + 1 := by rw [← e]; simp only [leng_cons, Skl.leng_app, leng_shl, leng_nil, c.1, c'.1, c''.1, _root_.zero_add]; ac_rfl
   obtain ⟨e0, P, e1, Q, e2, U⟩ := sits_ff (sits_self (ff p q s)); obtain ⟨f0, X, f1, Y, f2, Z⟩ := sits_ff (sits_self (ff x y z))
   simp only [_root_.zero_add] at e1 P Q e2 U f1 X Y f2 Z
   have z1 := sz_pos hp; have z2 := sz_pos hq; have z3 := sz_pos hs
@@ -211,7 +212,7 @@ theorem mp_cw : ∀ t s : 𝔐.N, Fou s → Fou t → Emb s t → Cw s t (Mp t s
       · exact absurd h nc
       · exact absurd h nc
       · exact absurd h k
-      · rw [show t3 (gg p) = p from t3_node]; exact cw_gg hp (ih x L.2.2 p hp hx h)
+      · rw [show t3 (gg p) = p from t3_node _ _ _ _]; exact cw_gg hp (ih x L.2.2 p hp hx h)
     · rcases emb_nn.mp h with (h | h | h) | ⟨h, -⟩
       exacts [absurd h nc, absurd h nc, absurd h k, absurd h n3]
     · rcases emb_nn.mp h with (h | h | h) | ⟨h, -⟩
@@ -231,7 +232,7 @@ theorem mp_cw : ∀ t s : 𝔐.N, Fou s → Fou t → Emb s t → Cw s t (Mp t s
       · exact absurd h k
       · exact absurd h k'
       · exact absurd h nc
-      · rw [show t1 (hh p q) = p from t1_node, show t2 (hh p q) = q from t2_node]; exact cw_hh hp hq (ih x L.1 p hp hx h) (ih y L.2.1 q hq hy h')
+      · rw [show t1 (hh p q) = p from t1_node _ _ _ _, show t2 (hh p q) = q from t2_node _ _ _ _]; exact cw_hh hp hq (ih x L.1 p hp hx h) (ih y L.2.1 q hq hy h')
     · rcases emb_nn.mp h with (h | h | h) | ⟨h, -⟩
       exacts [absurd h k, absurd h k', absurd h nc, absurd h.symm n2]
   · have L := lt_node (1 + 1) x y z
@@ -252,7 +253,7 @@ theorem mp_cw : ∀ t s : 𝔐.N, Fou s → Fou t → Emb s t → Cw s t (Mp t s
       · exact absurd h k
       · exact absurd h k'
       · exact absurd h k''
-      · rw [show t1 (ff p q r) = p from t1_node, show t2 (ff p q r) = q from t2_node, show t3 (ff p q r) = r from t3_node]
+      · rw [show t1 (ff p q r) = p from t1_node _ _ _ _, show t2 (ff p q r) = q from t2_node _ _ _ _, show t3 (ff p q r) = r from t3_node _ _ _ _]
         exact cw_ff hp hq hr (ih x L.1 p hp hx h) (ih y L.2.1 q hq hy h') (ih z L.2.2 r hr hz h'')
 /-- **Embedded iff covered**, in every model of RCA₀, for the terms over c, g, h, f. -/
 theorem cov_iff_emb {s t : 𝔐.N} (hs : Fou s) (ht : Fou t) : CovM (W s) (W t) ↔ Emb s t := ⟨emb_of_cov hs ht, fun h => ⟨_, (mp_cw t s hs ht h).cv⟩⟩

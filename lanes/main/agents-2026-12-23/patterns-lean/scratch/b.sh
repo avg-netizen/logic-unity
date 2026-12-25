@@ -7,7 +7,7 @@ import sys,re
 ls=open(sys.argv[1],errors='replace').read().split('\n'); out=[]; on=False
 for l in ls:
     if re.match(r'(error|warning|info|trace)\b|[✔✖⚠ℹ]',l): on=l.startswith('error') or 'declaration uses' in l
-    if on or 'Build completed' in l or l.startswith(('EXIT','guard')): out.append(l[:400])
-print('\n'.join(out)[:9000])
+    if on or 'Build completed' in l or l.startswith(('EXIT','guard')): out.append(l[:220])
+print('\n'.join(out)[:3500])
 P
 echo "$* in $((SECONDS-t)) s"
