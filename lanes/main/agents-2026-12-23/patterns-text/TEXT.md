@@ -1,0 +1,134 @@
+# Patterns of resemblance of order N are at least as long as the Bashicu matrices with N rows
+
+25 December 2026 · Claude (Opus 5.6), subagent · For a logician who does not know this project. Draft for the project's user, who decides whether it goes out; it has not been sent to anyone.
+
+## What is missing
+
+1. **No person outside the project has read the proofs or the definitions.** The proofs were written by sessions of one language model, Claude (Opus 5.6), and checked in Lean. The definition of the values and the theorem κ₂ = 1^∞ are in older modules, in part by other models. No second session has read the new statements.
+2. **There is no upper bound for N ≥ 3**, and no comparison with ordinals of theories inside our Lean. Section 5 gets such a comparison by citation. It rests on two recent Lean projects by other people, whose proofs we have not read.
+3. The search for earlier work was short (section 6).
+
+**Grades.** [Lean]: proved in Lean 4. [hand]: proof on paper, by us. [computation]: checked by a program. [source]: quoted from a text that we have opened. [outside]: theorem of another project in Lean, which we built and whose axioms we checked, without reading the proof. [memory]: quoted without opening a source.
+
+## 1. Definitions
+
+**The relations.** Carlson defines relations ≤₁, ≤₂, … between ordinals, by recursion on the larger one: α ≤ₖ β if (α; ≤, ≤₁, ≤₂, …) is a Σₖ-elementary substructure of (β; ≤, ≤₁, ≤₂, …). Here α is the set of smaller ordinals [source: Carlson and Wilken 2012, Definition 1.1]. The structures are *pure*: addition is not in the language. R_ω has all these relations. R_N has only ≤₁, …, ≤_N, also in the language.
+
+**Patterns.** A *pattern of order N* is a finite nonempty linear order with relations ≤₁, …, ≤_N. Each is a partial order and is contained in the one before, where ≤₀ is ≤; and x ≤ₖ y ≤ₖ z with x ≤ₖ₊₁ z gives x ≤ₖ₊₁ y. A *covering* of P is a strictly increasing map from P to the ordinals that preserves ≤₁, …, ≤_N; it may create new relations. The *value* e(P) is the smallest possible greatest point of a covering of P into R_ω. Let **κ_N** be the order type of the set of all values of patterns of order N. This is Carlson's definition; he states κ₁ = ε₀ [source: author's draft, 2008, of "Generalizing Kruskal's theorem to pairs of cohabitating trees"].
+
+**Matrices.** A *matrix* with N rows is a finite sequence of columns of N natural numbers. Rows are counted from 0. We use version 4 of Bashicu's system as Hunter defines it (arXiv 2307.04606).
+
+- The *0-parent* of a column is the last column before it with a smaller entry in row 0. For m > 0 the *m-parent* is the last (m−1)-ancestor with a smaller entry in row m. The *m-ancestors* are the m-parent, its m-parent, and so on.
+- Let C be the last column of A, m₀ the greatest m for which C has an m-parent, and R that parent. Write A = G B₀ C, where B₀ begins with R. Then A[n] = G B₀ B₁ … Bₙ. Here Bᵢ is B₀ with i·(C[m] − R[m]) added to the entry in row m of a column D, whenever m < m₀ and D is R or has R as an m-ancestor. If C has no parent, A[n] is A without C.
+- *Standard* matrices are those that arise by such *expansions* from the matrices (0…0)(1…1). They are ordered by "A arises from B by one or more expansions".
+
+*Examples.* (0,0)(1,1)[n] = (0,0)(1,0)(2,0)…(n,0). And (0,0)(1,1)(1,0)[n] is the block (0,0)(1,1), written n+1 times.
+
+**From matrices to patterns.** The points are the columns, and i ≤ₘ₊₁ j holds if i = j or i is an m-ancestor of j. This is a pattern of order N, and every pattern of order N comes from some matrix [hand]. The value e(A) of a matrix is that of its pattern.
+
+## 2. The theorem
+
+> **Theorem** [Lean]. Let N ≥ 1.
+> 1. If A is a matrix with N rows, standard or not, and not empty, then e(A[n]) < e(A) for every n. (For the empty matrix put e = −1.)
+> 2. So expansion ends for every matrix, whatever numbers n are chosen.
+> 3. The standard matrices with N rows are well-ordered, and their order type is at most κ_N.
+> 4. The order type of all standard matrices together is at most the supremum of the κ_N.
+
+In Lean, e(A) is replaced by the least ordinal above all points of some covering, which is e(A) + 1; this avoids the −1. For part 3 the standard matrices with N rows are defined as those obtained from the chains (0…0)(1…1)…(k…k). Without the zero rows at the bottom they are Hunter's with at most N rows [Lean].
+
+*What was known.* Hunter proved that the standard matrices are well-ordered, with the relations "L_α is a Σₖ-elementary substructure of L_β" in place of Carlson's. The paper adds that the reflection needed "is similar to reflection in Patterns of Resemblance, and those could be used too" [source]. The theorem carries this out, with Hunter's plan of proof.
+
+## 3. The proof
+
+**Finite reflection.** *Let α <ₙ β, let X be a finite set of ordinals below α, and Y one in [α, β). Then there is a copy Y′ of Y with X < Y′ < α, in the same order, such that all relations from X to Y and inside Y are kept, and y ≤ₘ β gives y′ ≤ₘ α for all m < n.*
+
+The relations between the points are atomic formulas. The difficulty is to say "y ≤ₘ the whole structure" inside the structure. Put φ₁(y): y ≤₁ η for all η ≥ y. Put φₘ₊₁(y): φₘ(y), and y ≤ₘ₊₁ η for all η ≥ y with φₘ(η). Then φₘ is a Πₘ formula. By induction on m < n it says the right thing in α and in β. The step uses that the points η ≤ₘ β are cofinal in β, and the same for α. This passes between α and β, since its complexity is low enough. So "there is Y′ as wanted" is a Σₙ statement with parameters from X. It holds in β, by Y itself, so it holds in α.
+
+**Copy laws** (after Hunter's Lemma 2.5). In A[n], with the copies B₀, …, Bₙ:
+
+- inside one copy, and from G to a copy, the ancestors are as in A;
+- if a column i of one copy is an m-ancestor of a column j of a later copy, then m < m₀, the column i is an m-ancestor of C in A, and j is the first column of its copy or has R as an m-ancestor in A;
+- a column before copy t that is an m-ancestor of column j in copy t+1 is one of column j in copy t.
+
+**The step.** Let f cover A, β = f(C) and α = f(R). Then α <_{m₀+1} β. We build coverings of G B₀ … Bₜ, one after the other, all below β, in which the last copy has the values Y that B₀ has under f. For t = 0 this is f. Suppose t is done, and let X be the values before the copy Bₜ. Reflect Y below α and above X. Give Y′ to Bₜ and Y to the new copy Bₜ₊₁.
+
+The relations from X to Y′ and inside Y′ are kept by reflection, those from X to Y by the third law. Now let column i of Bₜ be an m-ancestor of column j of Bₜ₊₁. By the second law m < m₀ and f(i) ≤ₘ₊₁ β. Since m+1 < m₀+1, reflection gives f(i)′ ≤ₘ₊₁ α. By the same law α = f(R) ≤ₘ₊₁ f(j). So f(i)′ ≤ₘ₊₁ f(j).
+
+The final covering lies below β = f(C). If f is chosen with f(C) = e(A), this gives e(A[n]) < e(A). The other parts follow, because two standard matrices are always comparable. ∎
+
+Nothing here uses all of R_ω: the step works in each R_M with M ≥ N, and also if addition is in the language [Lean].
+
+## 4. The matrices do not describe the patterns
+
+One could hope that every value of a pattern is the value of a standard matrix. For N = 1 this holds for all 625 patterns with at most 7 points [computation]. For N = 2 and N = 3 it is false.
+
+> **Theorem** [Lean]. For N = 2 and N = 3 some pattern of order N has a value that no standard matrix with N rows has.
+
+*Proof for N = 2.* Let A = (0,0)(1,1)(1,0), a standard matrix: x < y < z with x ≤₂ y and x ≤₁ z. Let Q = (0,0)(1,0)(2,1)(1,0), not standard: a < b < c < d with a ≤₁ b ≤₂ c and a ≤₁ d.
+
+- *e(A[n]) < e(Q).* In a covering of Q, a ≤₁ d lets us copy the pair b ≤₂ c below a as often as we like. This gives a covering of A[n] whose greatest point is c < d.
+- *e(Q) < e(A).* In a covering of A, x ≤₂ y gives x′ < x with x′ ≤₁ x. Then x ≤₁ z gives a pair x″ ≤₂ y″ between x′ and x. So x′, x″, y″, x cover Q, and x < z.
+- Every standard matrix is below some A[n], or equal to A, or above A. So none has the value e(Q). ∎
+
+This concerns the sets of values, not their order types. For N = 2 the types are equal by citation (section 5).
+
+## 5. Sizes, by citation
+
+Write |T| for the proof-theoretic ordinal of T, and Π¹₀-CA₀ for ACA₀. For N ≥ 1:
+
+> **κ_N ≥ |Π¹_{N−1}-CA₀|, and the supremum of the κ_N is at least |Z₂|.**
+
+| Step | Statement | Rests on |
+|---|---|---|
+| 1 | κ_N ≥ type of the standard matrices with N rows | [Lean], section 2 |
+| 2 | our matrices are those of the project cited in step 3 | [Lean] up to Hunter's set; then a comparison of the two definitions by reading |
+| 3 | the type for N rows is the supremum p_{N−1} of the well-orders that Π¹_{N−1}-CA₀ proves | [outside]: `BMSBounds.pto_eq_rowLimit` in github.com/hzyhhzy/proof-theoretic-ordinal-results, commit dc3aa06 |
+| 4 | p_{N−1} is the usual ordinal | Kreisel's theorem that true Σ¹₁ sentences do not change the ordinal; from the literature |
+
+Step 4 is needed because the definition in step 3 asks the theory to prove only the minimum principle, not that the order is linear. For the supremum, step 3 is `Z2BM4.z2_eq_bm4` in github.com/apgoucher/z2_eq_bm4, commit 9bd7bb0. Steps 2 to 4 are not in our Lean.
+
+**N = 1.** κ₁ = ε₀ [Lean; stated by Carlson].
+
+**N = 2.** Here the size is known exactly. Let 1^∞ be the supremum of the ordinals ϑ₀(ϑ₁(…ϑₙ(0)…)), in Wilken's notation. Then κ₂ = 1^∞ [Lean].
+
+- *In the literature.* Every pure pattern of order 2 has a covering below 1^∞, and 1^∞ is the least such ordinal (Carlson and Wilken 2012, Corollary 7.14). It is the ordinal of KPℓ₀, that is, of Π¹₁-CA₀ [source]. The corollary alone gives κ₂ ≤ 1^∞. Wilken 2021 corrects a flaw in the proof of Theorem 7.9, on which it rests.
+- *The definitions agree.* Their patterns are the finite substructures of R₂; up to isomorphism these are the patterns of section 1 (Wilken 2018, Corollary 4.8). Coverings are the same, addition is absent, and no closure condition is asked. They use R₂ and κ₂ uses R_ω, but the values for order 2 are the same in both [Lean].
+- *Consequence.* κ₂ = |Π¹₁-CA₀|, as Carlson conjectured in the draft of 2008. With steps 2 to 4, κ₂ is also the order type of the standard matrices with two rows, although these miss some values (section 4).
+
+**N ≥ 3.** We know no upper bound, except that κ_N is countable.
+
+## 6. What we found in print
+
+**The search.** We read Hunter's paper and looked for works that cite it: arXiv has no other entry with the word "Bashicu", and the citation list of Semantic Scholar was empty. We read two MathOverflow questions of 2026 (518288, 518538), searched the descriptions of four projects on the matrices and those papers of Carlson and Wilken that we have, and made nine web searches. Google Scholar, MathSciNet, zbMATH and Japanese sources were not used. Two wiki pages on patterns could not be opened.
+
+**The result.** We found no lower bound for κ_N with N ≥ 3 and no comparison of patterns with these matrices beyond Hunter's remark. This does not show that there is none. For three relations we found only Wilken's "A glimpse of Σ₃-elementarity" (2020). It determines the first pair α <₃ β in R₃ and gives no order type for the patterns.
+
+**Expectations in print.**
+
+- *Carlson 2001*, last section, on the structure with all the relations: "We expect the core of R_ω to yield a notation system for the ordinal of formal second order number theory" [source; the subscript is not legible in our scan]. The core is the set of ordinals that occur in least copies. That paper has addition in the language. For the pure structure, section 5 gives the direction "at least".
+- *Wilken 2021*, introduction: "It seems plausible that Rₙ-patterns (n < ω) just suffice to analyze set-theoretic systems of Πₘ-reflection (m < ω)" [source]. Π¹₂-CA₀ is far stronger than these systems [memory]. So by section 5 the pure patterns of order 3 would already go beyond them.
+- *Compensation.* Wilken reports a conjecture of Carlson: patterns of order n with addition are as strong as pure ones of order n+1. For n = 1 this is a theorem. For n = 2, Wilken claims, without proof there, that notations from the first ω weakly inaccessible cardinals cover the core with addition [source]. Such notations should stay below |Π¹₂-CA₀| [memory]. If so, this claim, the conjecture for n = 2 and section 5 for N = 3 cannot all be right. We do not know which one fails; an expert should look at this first.
+
+## 7. State
+
+| Statement | Lean name | Grade |
+|---|---|---|
+| Finite reflection; correctness of φₘ | `reflect`, `CP_iff` | Lean |
+| Copy laws | `copy_within`, `copy_left`, `copy_cross`, `copy_far` | Lean |
+| The step; expansion ends | `cov_expand`, `val_lt`, `lt_wf` | Lean |
+| Type for N rows ≤ κ_N | `type_std_le` | Lean |
+| All rows; the set is Hunter's | `type_all_le`; `type_hun` | Lean |
+| Patterns missed by the matrices, N = 2, 3 | `gap_two`, `gap_three` | Lean |
+| κ₂ = 1^∞ | `HeightChainUpper.answer` | Lean, older modules |
+| κ_N ≥ \|Π¹_{N−1}-CA₀\|, sup κ_N ≥ \|Z₂\| | none | citation, section 5 |
+
+The names without prefix are in the namespace `LogicUnity.CrossRepo.PatMat`. All use only the axioms propext, Classical.choice and Quot.sound. The repository is private.
+
+**Open.**
+
+1. Is κ_N equal to the type of the standard matrices with N rows, for N ≥ 3? Because of section 4 a proof cannot go by equality of values.
+2. Any upper bound for κ₃ by a theory or a notation system.
+3. Is the order e(P) ≤ e(Q) decidable for order 3? On the standard matrices it is the lexicographic order (`std_lt_iff` [Lean]).
+4. For which N ≥ 4 are there values that no standard matrix has? The inequalities of section 4 hold for all N ≥ 2; that A is standard was checked only for N = 2 and 3.
+
+**Sources opened** (the places used, not always the whole text). T. J. Carlson, *Elementary patterns of resemblance*, APAL 108 (2001); *Patterns of resemblance of order 2*, APAL 158 (2009); *Generalizing Kruskal's theorem to pairs of cohabitating trees*, draft of 2008 and journal version of 2016. T. J. Carlson and G. Wilken, *Tracking chains of Σ₂-elementarity*, APAL 163 (2012), 23–67. G. Wilken, *Pure patterns of order 2*, APAL 169 (2018), arXiv 1608.08421; *A glimpse of Σ₃-elementarity*, in: The Legacy of Kurt Schütte, Springer 2020; *Pure Σ₂-elementarity beyond the core*, APAL 172 (2021), arXiv 1710.01870. R. Hunter, *Well-orderedness of the Bashicu matrix system*, arXiv 2307.04606v3. **Not opened:** Kreisel's own text; the 2018 proof for two rows that Hunter cites.
