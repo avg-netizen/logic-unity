@@ -53,7 +53,7 @@ not a run of the authors' own build command.
 - `#print axioms Z2BM4.z2_eq_bm4`: `propext`, `Classical.choice`, `Quot.sound`.
 - Text search: no `sorry`, `axiom`, `native_decide`, `implemented_by`, `extern`, `unsafe`, `opaque`, no option that switches a check off. The macros are
   local tactics; the notations are local.
-- Kernel replay: not done yet.
+- Kernel replay from nothing, Mathlib's part included (`leanchecker --fresh Z2BM4`): exit 0, 222 s.
 
 **End theorem:** `Z2BM4.z2_eq_bm4 : z2Ordinal = bm4Ordinal`, both of type `Ordinal.{0}`, no hypotheses.
 
@@ -92,7 +92,8 @@ hypothesis of some lemmas, is proved for every n ≥ 1 in `positive_reflection`.
 - Axioms of `pto_eq_rowLimit`, `primitivePto_eq_pto`, `aca_eq_epsilon`, `pi11_eq_two_rows`, `Segment.independent_all`: `propext`,
   `Classical.choice`, `Quot.sound`. No other axiom in any of the 362 axiom reports of the build.
 - Text search as in section 3, also on the 35 written modules: nothing found; higher `maxHeartbeats` and `maxRecDepth` only.
-- Kernel replay: open.
+- Kernel replay from nothing (`leanchecker --fresh Forest`, which holds `pto_eq_rowLimit` and all it needs): exit 0, 242 s. `Primitive` and
+  `SeedIndependence` were not replayed. These two long replays ran under the memory limit but without the lock, so as not to hold up builds.
 
 **Judgement: holds as said**, with the same step outside Lean (Kreisel) between this definition of the ordinal and the usual one.
 
