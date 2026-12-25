@@ -1,0 +1,4 @@
+labels {'pairs': 304194, 'embedded': 71204, 'false': 0, 'outside': 0}
+control, one binary symbol for labels {'pairs': 304194, 'embedded': 84837, 'false': 5873, 'outside': 0}
+terms {'pairs': 411278, 'embedded': 56937, 'false': 0, 'outside': 0}
+control, all labels equal {'pairs': 411278, 'embedded': 107523, 'false': 23731, 'outside': 0}
