@@ -87,7 +87,8 @@ Common rules for this stretch: work on `main`; read `lanes/main/BLOCKED-OPUS56.m
 | E | novelty of the lower bound for ranks and of patterns with addition | `novelty` | done 13:54: n ≥ 2 with addition and the size of the ranks not found in the places searched; one more credit to hzyhhzy; `SHORTLIST.md`, a draft for the user |
 | F | one law for all walls with numbers i of level ζ < i, in place of level after level | `walls3-all-levels` | running |
 | B | (1) the step by hand in the refutation of C_N in Lean; (2) the full question of WALLS3 without levels: copies below a point give isomorphic copies (`coverRowOneN`) | `walls3-cover-row` | running |
-| E | text for outside readers on patterns with addition and the conflict for n = 2 (not sent); then priority searches for four results of logic-lineages (read only) | `additive-text` | running |
+| E | text for outside readers on patterns with addition and the conflict for n = 2 (not sent); then priority searches for four results of logic-lineages (read only) | `additive-text` | done 14:17: no joint for n = 2 gives way, bound for every reading of "core" (`RoadPatMatAddChain`), `TEXT.md` not sent; papers 01 and 03 of logic-lineages need credits to earlier work (`novelty/PRIORITY.md`) |
 | C | (1) `GeminiTrackAInvPullback` on the T14; (2) converse for D: does a rank of D give the well-foundedness of iBLP below D, and with it a lower bound by |Z_3|? | `zfc-d-lower` | running |
 | A | the other half of Carlson's compensation conjecture: patterns of order n with addition are no longer than the pure ones of order n+1 (n = 1 is known; n = 2 first) | `compensation` | running |
+| E | corrections for papers 01 and 03 as proposals; priority searches for the other public papers of logic-lineages (read only) | `novelty` | running |
 | build | seventh full build and replay, after A, B and F have filed | `last-build` | running since 14:06 (state with A, B, F filed) |

@@ -109,9 +109,9 @@ Write |T| for the proof-theoretic ordinal of T, and Π¹₀-CA₀ for ACA₀. Fo
 | 1 | κ_N ≥ type of the standard matrices with N rows | [Lean], section 2 |
 | 2 | our matrices are those of the project cited in step 3 | [Lean] up to Hunter's set; then a comparison of the two definitions by reading |
 | 3 | the type for N rows is the supremum p_{N−1} of the well-orders that Π¹_{N−1}-CA₀ proves | [outside]: `BMSBounds.pto_eq_rowLimit` in github.com/hzyhhzy/proof-theoretic-ordinal-results, commit dc3aa06 |
-| 4 | p_{N−1} is the usual ordinal | Kreisel's theorem that true Σ¹₁ sentences do not change the ordinal; from the literature |
+| 4 | p_{N−1} is at least the usual ordinal | immediate: step 3 admits more orders. That they are equal is Kreisel's theorem that true Σ¹₁ sentences do not change the ordinal; from the literature |
 
-Step 4 is needed because the definition in step 3 asks the theory to prove only the minimum principle, not that the order is linear. For the supremum, step 3 is `Z2BM4.z2_eq_bm4` in github.com/apgoucher/z2_eq_bm4, commit 9bd7bb0. Steps 2 to 4 are not in our Lean.
+Step 4 is there because the definition in step 3 asks the theory to prove only the minimum principle, not that the order is linear. For the supremum, step 3 is `Z2BM4.z2_eq_bm4` in github.com/apgoucher/z2_eq_bm4, commit 9bd7bb0. Steps 2 to 4 are not in our Lean.
 
 **N = 1.** κ₁ = ε₀ [Lean; stated by Carlson].
 
