@@ -87,3 +87,15 @@ less than 6 GB is left on the machine. Official builds stay one at a time throug
 - Being worked on by Gemini at that time: rows 5, 7, 12, 15, 17 to 22. No new target of ours there.
 
 **Gemini's finished results (user, 24 December, 15:35 CST; replaces "nothing until the user says that Gemini is done").** Gemini's work is not one run to wait for. As soon as a result memo says DONE, its result may be checked, used and integrated if it is useful. Unchanged: before a text goes onto a page, one of us checks what the Lean statement really says (Gemini over-claims; "DONE" in a memo is not enough), and Gemini is named. Claims without a memo, and files still being written, are left alone.
+
+## Where Lean runs (24 December, 23:05)
+
+Work is on branch `main`. Three machines, each with one run of ours at a time; measured with the same module of 300 lines:
+
+| Machine | Command | One module, transfer included | Use |
+|---|---|---|---|
+| here | `tools/check.sh`, `tools/build.sh` | about 5 s | first choice; official builds |
+| T14 | `tools/t14.sh check`, `build` | about 5.5 s | when a run would wait here |
+| WSL | `tools/wsl.sh check FILE.lean` | about 6 s | checks of `RoadWeakBase*` modules when both others are busy; at most 9 GB |
+
+The WSL has a copy of the compiled `RoadWeakBase*` modules and all they import. After a build here, `tools/wsl.sh sync` sends the new ones (some seconds). "Unknown identifier" or "object file does not exist" there usually means: sync first. Only a build here counts as official.
