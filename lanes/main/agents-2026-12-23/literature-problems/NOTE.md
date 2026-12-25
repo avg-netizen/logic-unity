@@ -44,7 +44,7 @@ the relations ≤₁, …, ≤ₙ of the same kind on ordinals. **So the natural
 patterns of order n with the matrices of n rows.** This question is mine. I did not find it in
 print, and I have not examined it.
 
-**Added 24 December 2026, 23:25: further repositories, pointed out by the user.** READMEs read, nothing built or checked. The laver-table README says that an AI model obtained most of its results; the column-ordinal-notations README credits its notation systems to one.
+**Added 24 December 2026, 23:13: further repositories, pointed out by the user.** READMEs read, nothing built or checked. The laver-table README says that an AI model obtained most of its results; the column-ordinal-notations README credits its notation systems to one.
 
 | Repository | Claim that matters here | Bears on |
 |---|---|---|
