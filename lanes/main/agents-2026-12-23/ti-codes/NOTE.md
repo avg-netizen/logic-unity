@@ -56,3 +56,5 @@ Not covered: `ucSent` (the converse of `tcSent ⟹ ucSent` was not made), the fi
 ## Files
 
 Scripts in `scratch/`: `mkssum.py` (Sum), `mkras.py` (all others from the `Ram` modules, and Cla, Snt), `mkunp.py` (`UnpTc*` from `UnpTi*`); `RoadWeakBaseRasTab.lean` and `RoadWeakBaseRasUni.lean`, `RoadWeakBaseUnpTcCod.lean` are written by hand. `texts.py`: the texts for the pages. `scratch/old/` has the scripts for `Rac*`.
+
+Kernel replay: all 22 modules, one at a time, exit 0 (`replay1.log`, script `scratch/rep1.sh`).
