@@ -75,7 +75,7 @@ So φₘ is correct in α and in β for all m ≤ n−1, and the wanted statemen
 | N | patterns of order N, κ_N | matrices with N rows |
 |---|---|---|
 | 1 | ε₀ (Carlson; in our Lean) | ε₀ (Hunter, introduction) |
-| 2 | at most the ordinal of KPℓ₀: every pattern has a covering below it, and it is the least such ordinal (Carlson–Wilken 2012, Corollary 7.14) | the ordinal of Π¹₁-CA₀, the same (Hunter, introduction, from a wiki page) [outside] |
+| 2 | [corrected 25 December: exactly, κ₂ = C = 1^∞ in our Lean, N:patterns-text] at most the ordinal of KPℓ₀: every pattern has a covering below it, and it is the least such ordinal (Carlson–Wilken 2012, Corollary 7.14) | the ordinal of Π¹₁-CA₀, the same (Hunter, introduction, from a wiki page) [outside] |
 | 3 | register: κ₃ ≥ τ·ω^(ω+2), with τ the ordinal of order 2; **now: ≥ the three-row matrices** | the ordinal of Π¹₂-CA₀ [outside: hzyhhzy] |
 | N | **≥ the matrices with N rows** | the ordinal of Π¹_{N−1}-CA₀ [outside: hzyhhzy] |
 
