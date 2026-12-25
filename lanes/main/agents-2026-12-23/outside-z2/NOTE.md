@@ -6,7 +6,7 @@
 | The ordinal of Π¹ₙ-CA₀ is the order type of the matrices with at most n+1 rows; ACA₀ at n = 0 (hzyhhzy) | `BMSBounds.pto_eq_rowLimit` | the same |
 | Zermelo set theory with all true Π⁰₁ sentences does not prove that the first-row periods of the Laver tables are unbounded (hzyhhzy) | `Zerm.Z_truePiOne_not_proves` | holds as said |
 | The iBLP diagrams up to I[0][3][0] are well-ordered (hzyhhzy) | `IBLP.WF030.iblp030`, `successor030` | holds for the system as defined there |
-| Their order type below I[0][3][0] is the ordinal of Z₃ (hzyhhzy) | none | not established: a paper only, which says so itself |
+| Their order type below I[0][3][0] is the ordinal of Z₃ (hzyhhzy) | none | not established by this project: a paper only, which says so itself. Later found: zball-bz/IBLP-PTO-Lean, commit `22a16f5`, says that it has this in Lean (`lean/ZThree/Equality.lean`); not built by us (N:novelty) |
 
 All four Lean parts compile, use only `propext`, `Classical.choice` and `Quot.sound`, and contain no `sorry`. The theorems have no hypotheses.
 

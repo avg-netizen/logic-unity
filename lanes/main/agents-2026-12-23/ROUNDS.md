@@ -84,7 +84,8 @@ Common rules for this stretch: work on `main`; read `lanes/main/BLOCKED-OPUS56.m
 | B | the remaining results of Gemini and Dot since 24 Dec, 23:04 (returns, witnesses, cross-root, patterns, Track A, displaced roots), checked and filed | `integrate-gemini-9` | done 13:51: 39 modules filed; C_N false for all N ≥ 3 (one step by hand); no main target settled; `GeminiTrackAInvPullback` needs more than 16 GB, a run on the T14 waits for C |
 | C | `Facts D` from the outside file, in the private copy on the T14; then `Slim`; then the 37 tapes | `zfc-facts` | running |
 | D | statement (d) of `zfc-one-tape`; then Theorem 2 on Qi's f | `zfc-total-f` | running |
-| E | novelty of the lower bound for ranks and of patterns with addition | `novelty` | running |
+| E | novelty of the lower bound for ranks and of patterns with addition | `novelty` | done 13:54: n ≥ 2 with addition and the size of the ranks not found in the places searched; one more credit to hzyhhzy; `SHORTLIST.md`, a draft for the user |
 | F | one law for all walls with numbers i of level ζ < i, in place of level after level | `walls3-all-levels` | running |
 | B | (1) the step by hand in the refutation of C_N in Lean; (2) the full question of WALLS3 without levels: copies below a point give isomorphic copies (`coverRowOneN`) | `walls3-cover-row` | running |
+| E | text for outside readers on patterns with addition and the conflict for n = 2 (not sent); then priority searches for four results of logic-lineages (read only) | `additive-text` | running |
 | build | seventh full build and replay, after A, B and F have filed | `last-build` | waits |

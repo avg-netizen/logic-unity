@@ -12,7 +12,7 @@
 
 | Part | Grade |
 |---|---|
-| Propositions 1, 2 (a tape carries out the expansion of a Bashicu matrix) | [hand], and [computation]: 8,486 and 27,055 random expansions, no exception. The idea of the encoding for Proposition 1 is hzyhhzy's (`balanced-ribbon-bridge.md`); Proposition 2 is a change of it made here |
+| Propositions 1, 2 (a tape carries out the expansion of a Bashicu matrix) | [hand], and [computation]: 8,486 and 27,055 random expansions, no exception. The idea of the encoding for Proposition 1 is hzyhhzy's (`balanced-ribbon-bridge.md`); Proposition 2 is a change of it made here. The idea to put successor and limit rows on such a ribbon, so that the index depends on m, is earlier: hzyhhzy, `lift-participating-bms-spare` (15 October 2026), in an auxiliary calculus with other rows, without a statement on ranks; found only afterwards (N:novelty) |
 | Order type of BM4 = ordinal of Z₂ | outside [Lean], Goucher, built by us (`outside-z2/NOTE.md`, section 3); from its definition of the ordinal to the usual one: Kreisel's theorem [literature] |
 | Lemmas A–C, Theorem 1 | [hand], one author. Lemmas B and C use three constructions for step [1] which are outside [Lean] (hzyhhzy, folder `laver_table_lower_bounds/lean`), read as text, **not built by us** |
 | Theorem 2 | [hand] on top of outside [Lean] (hzyhhzy, folder `first-row-unprovability/lean`), read as text, **not built by us** |
