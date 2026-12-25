@@ -70,7 +70,10 @@ The meaning of the right side of 1 on ℕ is proved in Lean for an inductive typ
 - Let P* be the coded sequent calculus PAT with a rule for transfinite induction along E₀. RCA₀ derives: if E is a well-order, then P* has no derivation of the empty sequent [Lean]. This is Gentzen's reduction, with notations in E: a derivation of the empty sequent would give a descending sequence in E.
 - By Gödel's second theorem, with all its conditions proved in Lean for P and P*, P does not derive that P* has no derivation of the empty sequent [Lean]. So ACA₀ + "E₀ is a well-order" does not derive "E is a well-order".
 
-This says nothing about ACA₀ with induction for all formulas: whether that system derives (K₁) ⟹ (K₂) is not shown here. The argument with E does not carry over, since there "E is a well-order" follows from "E₀ is a well-order" [hand].
+**The same holds for ACA₀ with induction for all formulas** [Lean]. The argument with E does not carry over, since there "E is a well-order" follows from "E₀ is a well-order" [hand]. In its place, let Q be this system with transfinite induction along the tables for all formulas, also those with set variables, and let Q* be the coded sequent calculus with set variables and a rule for this induction.
+- Q derives that no sequence of tables descends, so it derives (K₁) [Lean].
+- RCA₀ derives: if no sequence in N₂ descends, then Q* has no derivation of the empty sequent [Lean]. The tables go into N₂ below one expression, with the order kept, and the notations of the derivations are taken above it.
+- By Gödel's second theorem, with its conditions proved in Lean for Q and Q*, Q does not derive that Q* has no derivation of the empty sequent [Lean]. So Q does not derive (K₂), and ACA₀ with induction for all formulas does not derive (K₁) ⟹ (K₂).
 
 A theorem of J. Walsh, "Reflection ranks via infinitary derivations" (arXiv 2107.03521), Theorem 3.1, gives the same separation, together with Gödel's second theorem for ACA₀ + "E₀ is a well-order" [source; that it applies to an isomorphic copy of E: hand]. The proof in Lean does not use it.
 
@@ -122,6 +125,8 @@ All names are in the Lean namespace `LogicUnity.CrossRepo.WeakBase`, except the 
 | Π¹₁-CA₀ derives (F), (K₁), (K₂), no descent of tables and none in N₂; ACA₀ none of them | `Unprov.between` | no |
 | RCA₀: (K₂) ⟺ no descent in N₂; the same with exchange in h | `Uni.fo_mo_iff_prv`, `Uni.sw_mo_iff_prv` | no |
 | ACA₀ does not derive (K₁) ⟹ (K₂) | `SepG.sep` | no |
+| nor does ACA₀ with induction for all formulas; Q derives "no descent of tables" and not "no descent in N₂" | `Gts.SepFG.full`, `Gts.SepFG.tco_mo` | no |
+| RCA₀: no descent in N₂ ⟹ Q* has no derivation of the empty sequent; Q does not derive this conclusion | `Gts.SepF.con_of_mo`, `Gts.SepFG.tco_con` | no |
 | ACA₀ + "E₀ is a well-order" does not derive "E is a well-order" | `SepG.next_not` | no |
 | RCA₀: E is a well-order ⟹ P* has no derivation of the empty sequent; P does not derive this conclusion | `Sep.con_of_next`, `SepG.tlx_con` | no |
 | The two laws of section 3: notations to terms, for N₁ and N₂ | `WoK.QQ_refl`, `Swo.QM_refl` | no |
@@ -137,8 +142,8 @@ All names are in the Lean namespace `LogicUnity.CrossRepo.WeakBase`, except the 
 
 **How to check.** The repository is private; one needs a copy of it. Lean 4.32.0-rc1 with mathlib; in the folder `lean`:
 
-1. `lake build LogicUnity.CrossRepo.RoadRootWeakBase LogicUnity.CrossRepo.RoadWeakBaseSepGSep LogicUnity.CrossRepo.RoadWeakBaseExprCodType LogicUnity.CrossRepo.RoadWeakBaseMTypeRank LogicUnity.CrossRepo.RoadWeakBaseTibCAca`
-2. A file that imports these five modules, with `#print axioms` for each name of the table. On 24 December this was run against the existing build for all names of the table: each uses only propext, Classical.choice and Quot.sound, the three usual axioms.
+1. `lake build LogicUnity.CrossRepo.RoadRootWeakBase LogicUnity.CrossRepo.RoadWeakBaseSepGSep LogicUnity.CrossRepo.RoadWeakBaseSepFGEnd LogicUnity.CrossRepo.RoadWeakBaseExprCodType LogicUnity.CrossRepo.RoadWeakBaseMTypeRank LogicUnity.CrossRepo.RoadWeakBaseTibCAca`
+2. A file that imports these six modules, with `#print axioms` for each name of the table. On 24 December this was run against the existing build for all names of the table: each uses only propext, Classical.choice and Quot.sound, the three usual axioms.
 3. Lean does not check that the sentences say what this text says. For that, read the definitions: formulas and axiom systems in `RoadWeakBaseSynDef.lean`, the calculus in `RoadWeakBaseDrvDef.lean`, Peano arithmetic (`PAx`) in `RoadWeakBaseUnprovCons.lean`, (F) in `RoadWeakBaseFiniteTerms.lean`, N₁ and its order in `RoadWeakBaseExprCodStd.lean` (`Ok`, `IsOrd`), N₂ (`Mo`) in `RoadWeakBaseSwapOrdNot.lean`, and the theorems `…_std`, `tru_…`, which restate a sentence in ordinary terms.
 
 One direction of the theorem for N₁, from (K₁) to the well-order, has a complete proof on paper that does not mention Lean: `finite-paper/PROOF.md`. It defines the order as here (its section 2), and also the tables. Its section 18 has instructions for an independent reader. Such a reading has not taken place.
@@ -153,5 +158,5 @@ One direction of the theorem for N₁, from (K₁) to the well-order, has a comp
 - **No bound** for n in (F), and nothing on how fast n grows with k.
 - **Not the fewest symbols, not the smallest bound.** For the terms over c and f alone nothing is said about ACA₀ with induction for all formulas.
 - **The unprovability is proved in Lean,** with its usual means, not in RCA₀.
-- **The separation is for ACA₀** and the systems it contains, not for ACA₀ with induction for all formulas.
+- **The separation is for Q**, so for ACA₀ with induction for all formulas and the systems it contains. Π¹₁-CA₀ derives both cases; nothing is said about systems between Q and it.
 - **Only these symbols.** Nothing is said here about Kruskal's theorem for other finite lists of symbols, or for all finite trees.
