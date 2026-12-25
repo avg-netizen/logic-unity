@@ -1,0 +1,122 @@
+/-- **The quotients of the name of all terms are names of this kind.** -/
+theorem nm_top5 (h : Fu t) (tc : t ≠ cc) : Nm (qq t top5) := by
+  revert h tc
+  refine strong1 (R := fun t => Fu t → t ≠ cc → Nm (qq t top5)) (.imp sig_fu (.imp (Fn.eqF (.var 0) (.const _)).not (sig_nm.ap1 (fn_qq.app2 (.var 0) (.const _))))) (fun t ih h tc => ?_) t
+  have T0 : (top5 : 𝔐.N) ≠ 0 := cons_ne _ _
+  have hd0 : hd (top5 : 𝔐.N) = bg := hd_cons _ _
+  have tl0 : tl (top5 : 𝔐.N) = cons bh (cons bk (cons bf 0)) := tl_cons _ _
+  have T1 : tl (top5 : 𝔐.N) ≠ 0 := by rw [tl0]; exact cons_ne _ _
+  have tl1 : tl (tl (top5 : 𝔐.N)) = cons bk (cons bf 0) := by rw [tl0, tl_cons]
+  have T2 : tl (tl (top5 : 𝔐.N)) ≠ 0 := by rw [tl1]; exact cons_ne _ _
+  have tl2 : tl (tl (tl (top5 : 𝔐.N))) = cons bf 0 := by rw [tl1, tl_cons]
+  have T3 : tl (tl (tl (top5 : 𝔐.N))) ≠ 0 := by rw [tl2]; exact cons_ne _ _
+  have L1 : tl (top5 : 𝔐.N) ≤ top5 := tl_le _
+  have L2 : tl (tl (top5 : 𝔐.N)) ≤ top5 := (tl_le _).trans L1
+  have L3 : tl (tl (tl (top5 : 𝔐.N))) ≤ top5 := (tl_le _).trans L2
+  obtain ⟨F, T⟩ := tail_ex (fu_ne h) tc top5
+  have m := mem_top5 h
+  obtain ⟨n0, n1, n2, n3⟩ := A_nil (𝔐 := 𝔐)
+  -- a new place for a part x of t
+  have P {x : 𝔐.N} (l : x < t) (hx : Fu x) (v : Q x top5 ≠ 1) : pd (Q x top5) ≠ 0 ∧ Pn (pd (Q x top5)) := by
+    have xc := (Q_one (fu_ne hx)).not.mp v
+    rw [pd_Q (fu_ne hx) xc (mem_top5 hx)]
+    exact ⟨succ_ne_zero _, pn_succ.mpr (ih x l hx xc)⟩
+  -- the sums of the boxes that stay
+  have f3 : A 3 (cons bf 0 : 𝔐.N) = cons (at' (gE 0)) 0 := by rw [A_cons (by omega), fr_bf, if_pos rfl, n3, ins_nil, fr3 fr_bf]
+  have f2 : A 2 (cons bf 0 : 𝔐.N) = 0 := by rw [A_cons (by omega), fr_bf, if_neg (by omega), n2]
+  have f1 : A 1 (cons bf 0 : 𝔐.N) = 0 := by rw [A_cons (by omega), fr_bf, if_neg (by omega), n1]
+  have k3 : A 3 (cons bk (cons bf 0) : 𝔐.N) = cons (at' (gE 0)) 0 := by rw [A_cons (by omega), fr_bk, if_neg (by omega), f3]
+  have k2 : A 2 (cons bk (cons bf 0) : 𝔐.N) = cons (at' aa) 0 := by rw [A_cons (by omega), fr_bk, if_pos rfl, f2, ins_nil, mE_bk]
+  have k1 : A 1 (cons bk (cons bf 0) : 𝔐.N) = 0 := by rw [A_cons (by omega), fr_bk, if_neg (by omega), f1]
+  rcases fu_iff.mp h with rfl | ⟨x, y, rfl, hx, hy⟩ | ⟨x, y, rfl, hx, hy⟩ | ⟨x, y, z, rfl, hx, hy, hz⟩ | ⟨x, rfl, hx⟩
+  · exact absurd rfl tc
+  · obtain ⟨l1, l2, -⟩ := lt_node 0 x y cc
+    have ng : ¬ ht Q (hh x y) top5 (hd top5) := by
+      rw [hd0]; rintro ⟨e, -⟩
+      rw [bg, hh, lb_node, lb_node] at e
+      exact three_ne.1 e
+    obtain ⟨a, e⟩ := T.miss top5 le_rfl T0 ng (T.mem.mp m)
+    have g : ht Q (hh x y) top5 (hd (tl top5)) := by
+      rw [tl0, hd_cons]; simp only [ht, bh, hh, lb_node, t1_node, t2_node, t3_node, Q_cc, pl_zero]
+      exact ⟨trivial, mem_top5 hx, mem_top5 hy, one_ne⟩
+    rw [T.quo, e, pd_succ, T.hit _ L1 T1 g, pd_succ, hd0, tl1, tl0, hd_cons]
+    simp only [nx, bh, hh, t1_node, t2_node, t3_node, Q_cc, pl_zero, put_one, u1, u2, lb_node]
+    refine ⟨he_cons.mpr ⟨hb_bg, he_put (fun v => ?_) (he_put (fun v => ?_) (he_cons.mpr ⟨hb_bk, he_cons.mpr ⟨hb_bf, he_nil⟩⟩))⟩, fun _ => ⟨?_, .inr (.inl ?_)⟩⟩
+    · simp only [Hb, t1_node, t2_node, t3_node]; exact ⟨(P l1 hx v).2, pn_zero, pn_one⟩
+    · simp only [Hb, t1_node, t2_node, t3_node]; exact ⟨pn_zero, (P l2 hy v).2, pn_one⟩
+    · rw [A_cons (by omega), fr_bg, if_neg (by omega), A_no (by omega) fun v => ?_, A_no (by omega) fun v => ?_, k3]
+      · simp only [fr, t1_node, t2_node, t3_node, (P l2 hy v).1, one_ne, if_true, if_false]; omega
+      · simp only [fr, t1_node, t2_node, t3_node, (P l1 hx v).1, one_ne, if_true, if_false]; omega
+    · rw [A_cons (by omega), fr_bg, if_neg (by omega), A_no (by omega) fun v => ?_, A_no (by omega) fun v => ?_, k2, cC_refl]
+      · simp only [fr, t1_node, t2_node, t3_node, (P l2 hy v).1, one_ne, if_true, if_false]; omega
+      · simp only [fr, t1_node, t2_node, t3_node, (P l1 hx v).1, one_ne, if_true, if_false]; omega
+  · obtain ⟨l1, l2, -⟩ := lt_node 1 x y cc
+    have ng : ¬ ht Q (kk x y) top5 (hd top5) := by
+      rw [hd0]; rintro ⟨e, -⟩
+      rw [bg, kk, lb_node, lb_node] at e
+      exact three_ne.2.1 e
+    have ng' : ¬ ht Q (kk x y) top5 (hd (tl top5)) := by
+      rw [tl0, hd_cons]; rintro ⟨e, -⟩
+      rw [bh, kk, lb_node, lb_node] at e
+      exact one_ne e.symm
+    obtain ⟨a, e⟩ := T.miss top5 le_rfl T0 ng (T.mem.mp m)
+    obtain ⟨-, e'⟩ := T.miss _ L1 T1 ng' a
+    have g : ht Q (kk x y) top5 (hd (tl (tl top5))) := by
+      rw [tl1, hd_cons]; simp only [ht, bk, kk, lb_node, t1_node, t2_node, t3_node, Q_cc, pl_zero]
+      exact ⟨trivial, mem_top5 hx, mem_top5 hy, one_ne⟩
+    rw [T.quo, e, pd_succ, e', pd_succ, T.hit _ L2 T2 g, pd_succ, hd0, tl2, tl1, tl0, hd_cons, hd_cons]
+    simp only [nx, bk, kk, t1_node, t2_node, t3_node, Q_cc, pl_zero, put_one, u1, u2, lb_node]
+    refine ⟨he_cons.mpr ⟨hb_bg, he_cons.mpr ⟨hb_bh, he_put (fun v => ?_) (he_put (fun v => ?_) (he_cons.mpr ⟨hb_bf, he_nil⟩))⟩⟩, fun _ => ⟨?_, .inr (.inl ?_)⟩⟩
+    · simp only [Hb, t1_node, t2_node, t3_node]; exact ⟨(P l1 hx v).2, pn_zero, pn_one⟩
+    · simp only [Hb, t1_node, t2_node, t3_node]; exact ⟨pn_zero, (P l2 hy v).2, pn_one⟩
+    · rw [A_cons (by omega), fr_bg, if_neg (by omega), A_cons (by omega), fr_bh, if_neg (by omega), A_no (by omega) fun v => ?_, A_no (by omega) fun v => ?_, f3]
+      · simp only [fr, t1_node, t2_node, t3_node, (P l2 hy v).1, one_ne, if_true, if_false]; omega
+      · simp only [fr, t1_node, t2_node, t3_node, (P l1 hx v).1, one_ne, if_true, if_false]; omega
+    · rw [A_cons (by omega), fr_bg, if_neg (by omega), A_cons (by omega), fr_bh, if_pos rfl, A_no (by omega) fun v => ?_, A_no (by omega) fun v => ?_, f2, ins_nil, mE_bh, cC_refl]
+      · simp only [fr, t1_node, t2_node, t3_node, (P l2 hy v).1, one_ne, if_true, if_false]; omega
+      · simp only [fr, t1_node, t2_node, t3_node, (P l1 hx v).1, one_ne, if_true, if_false]; omega
+  · obtain ⟨l1, l2, l3⟩ := lt_node (1 + 1) x y z
+    have ng : ¬ ht Q (ff x y z) top5 (hd top5) := by
+      rw [hd0]; rintro ⟨e, -⟩
+      rw [bg, ff, lb_node, lb_node] at e
+      exact three_ne.2.2 e
+    have ng' : ¬ ht Q (ff x y z) top5 (hd (tl top5)) := by
+      rw [tl0, hd_cons]; rintro ⟨e, -⟩
+      rw [bh, ff, lb_node, lb_node] at e
+      exact two_ne.1 e.symm
+    have ng2 : ¬ ht Q (ff x y z) top5 (hd (tl (tl top5))) := by
+      rw [tl1, hd_cons]; rintro ⟨e, -⟩
+      rw [bk, ff, lb_node, lb_node] at e
+      exact two_ne.2 e.symm
+    obtain ⟨a, e⟩ := T.miss top5 le_rfl T0 ng (T.mem.mp m)
+    obtain ⟨a', e'⟩ := T.miss _ L1 T1 ng' a
+    obtain ⟨-, e2⟩ := T.miss _ L2 T2 ng2 a'
+    have g : ht Q (ff x y z) top5 (hd (tl (tl (tl top5)))) := by
+      rw [tl2, hd_cons]; simp only [ht, bf, ff, lb_node, t1_node, t2_node, t3_node, pl_zero]
+      exact ⟨trivial, mem_top5 hx, mem_top5 hy, mem_top5 hz⟩
+    rw [T.quo, e, pd_succ, e', pd_succ, e2, pd_succ, T.hit _ L3 T3 g, pd_succ, hd0, tl2, tl1, tl0, hd_cons, hd_cons, hd_cons, tl_cons]
+    simp only [nx, bf, ff, t1_node, t2_node, t3_node, pl_zero, u1, u2, u3, lb_node]
+    refine ⟨he_cons.mpr ⟨hb_bg, he_cons.mpr ⟨hb_bh, he_cons.mpr ⟨hb_bk, he_put (fun v => ?_) (he_put (fun v => ?_) (he_put (fun v => ?_) he_nil))⟩⟩⟩, fun k => absurd ?_ k⟩
+    · simp only [Hb, t1_node, t2_node, t3_node]; exact ⟨(P l1 hx v).2, pn_zero, pn_zero⟩
+    · simp only [Hb, t1_node, t2_node, t3_node]; exact ⟨pn_zero, (P l2 hy v).2, pn_zero⟩
+    · simp only [Hb, t1_node, t2_node, t3_node]; exact ⟨pn_zero, pn_zero, (P l3 hz v).2⟩
+    · rw [A_cons (by omega), fr_bg, if_neg (by omega), A_cons (by omega), fr_bh, if_neg (by omega), A_cons (by omega), fr_bk, if_neg (by omega), A_no (by omega) fun v => ?_, A_no (by omega) fun v => ?_, A_no (by omega) fun v => ?_, n3]
+      · simp only [fr, t1_node, t2_node, t3_node, (P l3 hz v).1, if_true, if_false]; omega
+      · simp only [fr, t1_node, t2_node, t3_node, (P l2 hy v).1, if_true, if_false]; omega
+      · simp only [fr, t1_node, t2_node, t3_node, (P l1 hx v).1, if_true, if_false]; omega
+  · have l := (lt_node (1 + 1 + 1) cc cc x).2.2
+    have g : ht Q (gg x) top5 (hd top5) := by
+      rw [hd0]; simp only [ht, bg, gg, lb_node, t1_node, t2_node, t3_node, Q_cc, pl_zero]
+      exact ⟨trivial, one_ne, one_ne, mem_top5 hx⟩
+    rw [T.quo, T.hit top5 le_rfl T0 g, pd_succ, hd0, tl0]
+    simp only [nx, bg, gg, t1_node, t2_node, t3_node, Q_cc, pl_zero, put_one, u3, lb_node]
+    have hb : Q x top5 ≠ 1 → Hb (node (1 + 1 + 1) 1 1 (pd (Q x top5))) := fun v => by
+      simp only [Hb, t1_node, t2_node, t3_node]; exact ⟨pn_one, pn_one, (P l hx v).2⟩
+    refine ⟨he_put hb (he_cons.mpr ⟨hb_bh, he_cons.mpr ⟨hb_bk, he_cons.mpr ⟨hb_bf, he_nil⟩⟩⟩), fun _ => ?_⟩
+    have base (k : ℕ) (k4 : k < 4) (k0 : k ≠ 0) : A k (put (Q x top5) (node (1 + 1 + 1) 1 1 (pd (Q x top5))) (cons bh (cons bk (cons bf 0)))) = A k (cons bh (cons bk (cons bf 0))) :=
+      A_no k4 fun v => by simp only [fr, t1_node, t2_node, t3_node, one_ne, (P l hx v).1, if_false]; omega
+    refine ⟨?_, .inr (.inr ⟨?_, ?_⟩)⟩
+    · rw [base 3 (by omega) (by omega), A_cons (by omega), fr_bh, if_neg (by omega), k3]
+    · rw [base 2 (by omega) (by omega), A_cons (by omega), fr_bh, if_pos rfl, k2, mE_bh, dd, cC_refl]
+    · rw [base 1 (by omega) (by omega), A_cons (by omega), fr_bh, if_neg (by omega), k1]
+

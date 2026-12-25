@@ -1,0 +1,19 @@
+✔ [7208/7273] Built LogicUnity.CrossRepo.RoadWeakBaseFuUpName (3.2s)
+✔ [7212/7273] Built LogicUnity.CrossRepo.RoadWeakBaseFuUpVal (19s)
+ℹ [7213/7273] Built LogicUnity.CrossRepo.RoadWeakBaseFuUpSen (2.4s)
+info: LogicUnity/CrossRepo/RoadWeakBaseFuUpSen.lean:61:0: 'LogicUnity.CrossRepo.WeakBase.Uni.ft_fu' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadWeakBaseFuUpSen.lean:62:0: 'LogicUnity.CrossRepo.WeakBase.Uni.fu_iff_ft' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7273/7273] Built LogicUnity.CrossRepo.RoadWeakBaseFuUpSep (3.2s)
+info: LogicUnity/CrossRepo/RoadWeakBaseFuUpSep.lean:23:0: 'LogicUnity.CrossRepo.WeakBase.Gts.OrdBG.tft_fu' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadWeakBaseFuUpSep.lean:24:0: 'LogicUnity.CrossRepo.WeakBase.Gts.OrdBG.full_fu' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (7273 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 1196256 kB
+ℹ [5966/6139] Replayed LogicUnity.CrossRepo.RoadWeakBaseFuUpSen
+info: LogicUnity/CrossRepo/RoadWeakBaseFuUpSen.lean:61:0: 'LogicUnity.CrossRepo.WeakBase.Uni.ft_fu' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadWeakBaseFuUpSen.lean:62:0: 'LogicUnity.CrossRepo.WeakBase.Uni.fu_iff_ft' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7273/7273] Built LogicUnity.CrossRepo.RoadWeakBaseFuUpSep (2.0s)
+info: LogicUnity/CrossRepo/RoadWeakBaseFuUpSep.lean:31:0: 'LogicUnity.CrossRepo.WeakBase.Gts.OrdBG.tft_fu' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadWeakBaseFuUpSep.lean:32:0: 'LogicUnity.CrossRepo.WeakBase.Gts.OrdBG.full_fu' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadWeakBaseFuUpSep.lean:33:0: 'LogicUnity.CrossRepo.WeakBase.Gts.OrdBG.full_cov' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (7273 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 331432 kB

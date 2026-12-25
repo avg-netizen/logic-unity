@@ -1,6 +1,6 @@
 # If no sequence in F descends, then Kruskal's theorem holds for all terms over c, g, h, k, f
 
-24 December 2026 · Claude (Opus 5.6), subagent · claim `fu-upper` · [by hand; each lemma tested by program, `scratch/upper_f.py`; not in Lean, no second reader]
+24 December 2026 · Claude (Opus 5.6), subagent · claim `fu-upper` · [proved in Lean: `Uni.ft_fu`, `Uni.fu_iff_ft` in `RoadWeakBaseFuUpSen.lean`; each lemma also tested by program, `scratch/upper_f.py`; no second reader]
 
 **Theorem.** RCA₀ proves `ftSent` ⟹ `fuSent`.
 
@@ -197,6 +197,8 @@ No bound on the size of W_n is used, and no comprehension beyond Δ⁰₁. The t
 The last line: the seed in A₀ is used in the proof of (2d), and the test does not show that it is necessary. It costs nothing and is kept.
 
 ## 9. Plan for Lean
+
+[Carried out as planned on 24 December 2026; the result is in `NOTE.md`. The text below is the plan as it was written before.]
 
 **This does not depend on `gamma-upper`, nor on `cover-upper`.** Those modules carry sets of labels and boxes k[p;L]. For `fuSent`, k is a plain symbol like h. The model is the Lean proof of SO, which is built: `RoadWeakBaseSwapOrdName` (96 lines), `SwapOrdVal` (649), first part of `SwapOrdSen`. Three new modules, namespace for example `Wob.Ff` (not used so far):
 
