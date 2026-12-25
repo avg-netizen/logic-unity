@@ -1,0 +1,5 @@
+lower covering checked: (0,0)(1,0)(2,1)(2,0)(1,1) ((e(w+1), w), (e(w+1)))
+lower covering checked: (0,0)(1,1)(2,0)(2,0) ((phi(w^(2),0), w^(w^(2))), (w^(phi(w^(2),0)+2)), (2))
+lower covering checked: (0,0)(1,0)(1,1)(2,0)(2,0) ((phi(w^(2),0), w^(w^(2))), (w^(phi(w^(2),0)+2)), (2))
+lower covering checked: (0,0)(1,0)(2,1)(3,0)(1,0) ((w^(phi(w,0)+1)), (phi(w,0)+1))
+patterns 151 values 55 classes 55 pairs 11325 differ 0

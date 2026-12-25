@@ -12,7 +12,7 @@ for i,a in enumerate(k):
         x=(v[a][:2]>v[b][:2])-(v[a][:2]<v[b][:2]); y=(r[a]>r[b])-(r[a]<r[b])
         if x!=y:
             bad+=1
-            if bad<20: print('differ',a,r[a],v[a],'|',b,r[b],v[b])
+            if bad<200: print('differ',a,r[a],v[a],'|',b,r[b],v[b])
         elif x: lt+=1
         else: eq+=1
 print('patterns compared',len(k),'different values',len({v[a][:2] for a in k}),'classes',len({r[a] for a in k}),'pairs: strict',lt,'equal',eq,'differ',bad)
