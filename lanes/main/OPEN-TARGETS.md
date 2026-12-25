@@ -224,11 +224,12 @@ For actions in general, not only movers, the patterns can differ already at one 
 |---|---|
 | below L·ω | settled: all hard walls are values, and any two points are compared by a finite reduction to order 2 and the first ≤₃-pair (`local_hardWallConverse_root_omega`, `R3_compare_through_epsilon_root_omega`, Dot, checked N:integrate-dot-2-walls) |
 | walls whose number is no epsilon number | cannot be the least counterexample, for any order from 2 on (`least_missing_wall_index_epsilon`, Dot, checked N:integrate-dot-2-walls) |
-| H₀, the first wall from L on | **first open case.** L·ω < H₀ ≤ v, where v is the value of the pattern x < a < t < y with x ≤₂ y and a ≤₃ t (`first_roof_gt`, `first_roof_le_nested`, our own). It is enough to show that no hard wall lies strictly between L·ω and v (`first_roof_eq_nested`, our own). Conjecture: H₀ = v = L·ω + L |
-| walls with a larger epsilon number | open. Together with H₀ this is the whole question (`converse_three_iff`, our own) |
+| H₀, the first wall from L on | settled: H₀ = L·ω + L, the value of the pattern x < a < t < y with x ≤₂ y and a ≤₃ t (`first_roof_value`, our own, N:first-roof) |
+| walls whose number is an epsilon number, but no limit of epsilon numbers | cannot be the least counterexample, for any order from 2 on (`least_missing_index_limit_of_epsilons`, our own, N:first-roof) |
+| walls whose number is a limit of epsilon numbers above E | **open; this is the whole question** (`converse_three_iff_limit`, our own, N:first-roof). First case: the supremum of the first ω epsilon numbers after C |
 
-A yes for H₀ alone moves the first open case only to the next epsilon number.
+The first case alone is of little use. Wanted is one law for all limits of epsilon numbers.
 
-**Read first.** N:integrate-dot-2-walls, sections 2 and 3; A-R1602 and A-R1611 for equivalent and sufficient forms; N:walls3-matrices, why the matrices of Bashicu do not describe the values.
+**Read first.** N:first-roof, sections 3 and 4; N:integrate-dot-2-walls, section 2; A-R1602 and A-R1611 for equivalent and sufficient forms; N:walls3-matrices, why the matrices of Bashicu do not describe the values.
 
 **Unchecked or too strong.** "Finite arithmetic trace" in Dot's memos means a finite derivation on ordinals; it is no algorithm on notations. A program that compares patterns exists only for values below T·ω^ω (A-R2245 to 2251).
