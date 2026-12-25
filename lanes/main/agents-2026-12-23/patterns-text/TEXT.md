@@ -74,7 +74,7 @@ For n = 1 the core has the length of the ordinal of KPℓ₀ (Carlson 2001 [sour
 | 2 | also last(y) < last(y′) | addition |
 | k+1, for 2 ≤ k ≤ n | also last(y) ≤ₖ last(y′) | ≤ₖ |
 
-*Example.* Let g ≤₂ r and r ≤₁ r + r. Then there is r* < r with g ≤₂ r*, and the points g, r, r + r* realize (0,0,0)(1,1,1)(2,1,1). With ≤₂ between the points themselves, r + r* would not do, because a point β with α <₂ β is never a sum of smaller ordinals.
+*Example.* Let 0 < g < r, g ≤₂ r and r ≤₁ r + r. Then there is r* < r with g ≤₂ r*, and the points g, r, r + r* realize (0,0,0)(1,1,1)(2,1,1). With ≤₂ between the points themselves, r + r* would not do, because a point β with α <₂ β is never a sum of smaller ordinals.
 
 **The step.** Let f realize A in these relations, a = last(f(R)), c = f(C) and t = last(c). Let b = v for the pair f(R), c in row 1, so a ≤₁ b. Reflection from b to a copies finite sets below a and keeps sums. Adding a common left summand changes none of the relations, so the copies can be put where they are needed:
 
