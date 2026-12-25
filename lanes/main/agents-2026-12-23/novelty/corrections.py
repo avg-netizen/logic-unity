@@ -2,10 +2,12 @@
 """Reads PROPOSED-CORRECTIONS.md. Never writes into the papers repository.
   corrections.py --check DIR   every old passage occurs exactly once in DIR
   corrections.py --apply DIR   the same, then writes the new passages (use a copy)
+A third argument names another file of this folder in the same format,
+e.g. PROPOSED-CORRECTIONS-ALEXANDER.md for alexander-open-problems-results.
 DIR is a tree of logic-lineages-papers, e.g. made with git archive."""
 import re, sys
 from pathlib import Path
-F = Path(__file__).with_name('PROPOSED-CORRECTIONS.md').read_text()
+F = Path(__file__).with_name(sys.argv[3] if len(sys.argv) > 3 else 'PROPOSED-CORRECTIONS.md').read_text()
 P = re.compile(r'^### (\S+) · `([^`]+)`[^\n]*\nOLD\n```\n(.*?)\n```\nNEW\n```\n(.*?)\n```$', re.S | re.M)
 items = P.findall(F)
 assert len(items) == len(re.findall(r'^OLD$', F, re.M)), 'a passage was not parsed'

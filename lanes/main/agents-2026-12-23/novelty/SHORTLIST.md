@@ -14,6 +14,7 @@
 | A4 | Two small cases of Kruskal's theorem equivalent over RCA₀ to well-orders; finite form not provable in ACA₀ with full induction | [Lean] | *own*; the kind of theorem is known (Friedman; Rathjen–Weiermann) | searched (`../novelty-search`): four of six types known; the equivalences for one finite signature not found | A shorter text. `../kruskal-text/TEXT.md` is long and says itself that the unprovability is not new in kind. Schmidt's text to be opened |
 | A5 | Finite forms for coverings of tapes, equivalent over RCA₀ to finite forms for descents (`../finite-tapes-exact`, `../finite-codes-exact`) | [Lean] | *own* | open | Reason why an outsider should care; belongs to A4 or stays inside |
 | A6 | Upper bounds for patterns of order N | [hand]; the good bound only under a hypothesis that is open for N ≥ 3 | *intended*, in part | open | Not ready |
+| A7 | WALLS3: in pure R₃ minimal coverings of finite sets are isomorphic copies, and every hard wall below the supremum of the core is a value | [Lean] | *intended*, in part: the step that koteitan marks "not known for order 3" | searched (`WALLS3-LITERATURE.md`): orders 1 and 2 known with uniqueness (Carlson, Wilken); order 3 not found | Uniqueness of minimal coverings; order n ≥ 4 |
 
 ## B. logic-lineages
 
