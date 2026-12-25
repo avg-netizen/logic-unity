@@ -1,4 +1,4 @@
-import Kreisel
+import SigmaPath
 import LogicUnity.CrossRepo.QiForm
 import LogicUnity.CrossRepo.RawValidCallOrder
 
@@ -19,18 +19,22 @@ open Item1IntrinsicArithmeticLeaves (Arithmetic)
 open Item1IntrinsicSevenChallenger (FormulaR sentence)
 open Z2BM4.DiagramFormula (N S)
 
-/-- The relation of φ contains the calls of all valid tapes; `code` assigns tapes to numbers. -/
-def HasCalls (code : ℕ → Option Pat) (φ : FormulaR) : Prop :=
-  ∀ e T, code e = some T → Valid T → ∀ i T', rawStep T i = some T' → ∃ e', code e' = some T' ∧ Rel fullModel φ e' e
+/-- The relation of φ contains the calls of all tapes in the class `K`; `code` assigns tapes to numbers. -/
+def HasCallsOn (K : Pat → Prop) (code : ℕ → Option Pat) (φ : FormulaR) : Prop :=
+  ∀ e T, code e = some T → K T → ∀ i T', rawStep T i = some T' → ∃ e', code e' = some T' ∧ Rel fullModel φ e' e
 
-theorem rank_le {code : ℕ → Option Pat} {φ : FormulaR} (hφ : HasCalls code φ) {T : Pat} {α : Ordinal.{0}} (h : HasRankRaw T α) :
-    Valid T → ∀ e, code e = some T → ∀ a : Acc (Rel fullModel φ) e, α ≤ a.rank := by
+/-- The same for all valid tapes. -/
+abbrev HasCalls (code : ℕ → Option Pat) (φ : FormulaR) : Prop := HasCallsOn Valid code φ
+
+theorem rank_le {K : Pat → Prop} (closed : ∀ T i T', K T → rawStep T i = some T' → K T') {code : ℕ → Option Pat} {φ : FormulaR}
+    (hφ : HasCallsOn K code φ) {T : Pat} {α : Ordinal.{0}} (h : HasRankRaw T α) :
+    K T → ∀ e, code e = some T → ∀ a : Acc (Rel fullModel φ) e, α ≤ a.rank := by
   have child : ∀ {T T' : Pat} {i : ℕ}, rawStep T i = some T' → ∀ {β : Ordinal.{0}},
-      (Valid T' → ∀ e, code e = some T' → ∀ a : Acc (Rel fullModel φ) e, β ≤ a.rank) → Valid T →
+      (K T' → ∀ e, code e = some T' → ∀ a : Acc (Rel fullModel φ) e, β ≤ a.rank) → K T →
       ∀ e, code e = some T → ∀ a : Acc (Rel fullModel φ) e, β < a.rank := by
     intro T T' i st β ih vT e he a
     obtain ⟨e', h1, h2⟩ := hφ e T he vT i T' st
-    exact (ih (raw_call_valid vT st) e' h1 (a.inv h2)).trans_lt (Acc.rank_lt_of_rel a h2)
+    exact (ih (closed T i T' vT st) e' h1 (a.inv h2)).trans_lt (Acc.rank_lt_of_rel a h2)
   induction h with
   | zero _ => intro _ _ _ _; exact zero_le
   | @del p α c _ ih => intro vT e he a; exact (child (i := 0) (by simp [rawStep, c]) ih vT e he a).le
@@ -54,7 +58,7 @@ theorem ranks_not_provable {T : Sentence sig → Prop} (hT : ∀ s, T s → HasP
   have v : Valid (MatrixTape.rankWitness (K + 2)) := MatrixTape.rankWitness_valid (by omega)
   obtain ⟨e, he⟩ := onto _ v
   obtain ⟨a, ha⟩ := bd e
-  exact absurd ((rank_le hφ (h1 K) v e he a).trans ha) (not_le.2 hK)
+  exact absurd ((rank_le (fun _ _ _ v st => raw_call_valid v st) hφ (h1 K) v e he a).trans ha) (not_le.2 hK)
 
 /-! ### The sentence -/
 
@@ -137,13 +141,13 @@ theorem calls_true {φ : FormulaR} (h : ∀ e' e : ℕ, Rel fullModel φ e' e �
   constructor
   · intro acc T vT
     rw [ranked_iff_acc vT]
-    obtain ⟨e, he⟩ := QiUnprovable.code_onto T
-    have key : ∀ e' : ℕ, Acc (Rel fullModel φ) e' → ∀ T, QiUnprovable.code e' = some T → Valid T → Acc (StepR rawStep) T := fun e a => by
+    obtain ⟨e₀, he⟩ := QiUnprovable.code_onto T
+    have key : ∀ e' : ℕ, Acc (Rel fullModel φ) e' → ∀ T, QiUnprovable.code e' = some T → Valid T → Acc (StepR rawStep) T := fun _ a => by
       induction a with
       | intro e _ ih =>
         intro T he vT
         refine ⟨_, fun T' ⟨i, st⟩ => ih (Encodable.encode T' : ℕ) ((h _ _).2 ⟨T, T', i, he, vT, st, rfl⟩) T' (Encodable.encodek T') (raw_call_valid vT st)⟩
-    exact key e (acc e) T he vT
+    exact key e₀ (acc e₀) T he vT
   · intro ra x
     refine ⟨_, fun y hy => ?_⟩
     obtain ⟨T, T', i, _, vT, st, rfl⟩ := (h _ _).1 hy
@@ -167,6 +171,45 @@ theorem theorem_one {T : Sentence sig → Prop} (hT : ∀ s, T s → HasPath s) 
   obtain ⟨φ, h1, h2⟩ := calls_form
   exact ⟨φ, h1, calls_true h2, ranks_not_provable hT (fun T _ => QiUnprovable.code_onto T) h1 (hasCalls_of_called h2)⟩
 
+/-- **Theorem 1 for Z₂ with all true Σ¹₁ sentences**, for any coding of the tapes and any arithmetical formula whose relation contains the calls. -/
+theorem sigma_not_proves {code : ℕ → Option Pat} (onto : ∀ T, Valid T → ∃ e, code e = some T) {φ : FormulaR} (ar : Arithmetic φ)
+    (hφ : HasCalls code φ) : ¬ Nonempty (HilbertDerivation (Plus fun s => Sigma11 s ∧ s.TrueIn fullModel) [] (sentence φ)) :=
+  ranks_not_provable (fun _ h => hasPath_sigma h.1 h.2) onto ar hφ
+
+/-- **There is a sentence of second order arithmetic that is true if and only if every valid tape has a rank, and that is not derivable from Z₂ with
+all true Σ¹₁ sentences as further axioms.** -/
+theorem main_ranks : ∃ s : Sentence sig, (s.TrueIn fullModel ↔ ∀ T, Valid T → Ranked T) ∧
+    ¬ Nonempty (HilbertDerivation (Plus fun s => Sigma11 s ∧ s.TrueIn fullModel) [] s) := by
+  obtain ⟨φ, _, h1, h2⟩ := theorem_one (T := fun s => Sigma11 s ∧ s.TrueIn fullModel) fun _ h => hasPath_sigma h.1 h.2
+  exact ⟨sentence φ, h1, h2⟩
+
+/-! ### Two consequences -/
+
+/-- Arithmetical sentences are among the Σ¹₁ sentences here. So in `main_ranks` all true arithmetical sentences may be added, among them "f is total",
+if f is total. -/
+theorem sigma_of_arithmetic {s : Sentence sig} (h : Arithmetic s) : Sigma11 s := by
+  have : ∀ {B F : SortContext sig} (A : Formula sig B F), Arithmetic A → NoSets A := by
+    intro B F A
+    induction A with
+    | falsum | truth | rel => exact fun _ => trivial
+    | equal => exact id
+    | neg _ ih => exact ih
+    | conj _ _ ih jh | disj _ _ ih jh | imp _ _ ih jh | iff _ _ ih jh => exact fun h => ⟨ih h.1, jh h.2⟩
+    | forallE _ _ ih | existsE _ _ ih => exact fun h => ⟨h.1, ih h.2⟩
+  exact .base (this s h)
+
+/-- **One tape.** Let the tape T have a rank α that is not less than the ordinal of Z₂ (no such T is known here). Then Z₂ with all true Σ¹₁ sentences
+does not derive that the calls in a class K with T, closed under calls, are well-founded; K may consist of the tapes reached from T. -/
+theorem one_tape {T : Pat} {α : Ordinal.{0}} (h : HasRankRaw T α) (big : Z2BM4.z2Ordinal ≤ α) {K : Pat → Prop} (hT : K T)
+    (closed : ∀ T i T', K T → rawStep T i = some T' → K T') {code : ℕ → Option Pat} {e : ℕ} (he : code e = some T) {φ : FormulaR}
+    (ar : Arithmetic φ) (hφ : HasCallsOn K code φ) :
+    ¬ Nonempty (HilbertDerivation (Plus fun s => Sigma11 s ∧ s.TrueIn fullModel) [] (sentence φ)) := by
+  rintro ⟨D⟩
+  obtain ⟨o, ho, bd⟩ := bounded_of_true_sigma ar D
+  obtain ⟨a, ha⟩ := bd e
+  exact absurd ((big.trans (rank_le closed hφ h hT e he a)).trans ha) (not_le.2 ho)
+
 end QiOutside
 
-#print axioms QiOutside.theorem_one
+#print axioms QiOutside.sigma_of_arithmetic
+#print axioms QiOutside.one_tape
