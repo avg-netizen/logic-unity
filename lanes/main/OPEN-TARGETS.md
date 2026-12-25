@@ -146,7 +146,7 @@ Every ordinal below H is the rank of some tape in `OrdK` (`ordK_ranks`, checked 
 | Place in the chart | State |
 |---|---|
 | 1 to 5 | a least chart, if there is one, begins 0, 1, 2, 4, 256 |
-| 6 | then comes v, the least t such that one word of the tables first moves 4, sends 4 to 256 and 256 to t (`gain_six`). v ≥ 2^(2^2059). The exact value is not known here; by our older notes it is open in the literature (Dougherty, *Critical points in an algebra of elementary embeddings II*, section 8; the paper was not opened again) |
+| 6 | then comes v, the least t such that one word of the tables first moves 4, sends 4 to 256 and 256 to t (`gain_six`). v ≥ 2^(2^2059). The exact value is open; no source found asks for it (N:open-value; some older papers were not opened). Named upper bound: v ≤ N with γ_N = j₍₁₃₎(γ₁₆) [source: github.com/hzyhhzy/laver-table-results, commit e293216, under I3; the critical sequence rechecked by hand]. Dougherty's possible value 2^(2^2059) was for j₍₁₁₎(γ₄) and is refuted (Qi, arXiv 2501.06733v5, Prop. 1.3) |
 | 7 | then comes w, the least s such that one word first moves 4 and sends 4 to 256, 256 to v and v to s (`gain_seven_least`, our own, not checked). Open: whether a number larger than v at place 6 allows one smaller than w here; then there is no least chart (`no_least_of_smaller`) |
 | 8 to 10 | one word each (`eight_iff`, `nine_iff`, `ten_iff`, `RoadMixedSeedCriterion`, our own, not checked). The least values one after another give a chart G. The seed has a least chart exactly if at none of the places 6 to 10 a larger number earlier allows one smaller than in G (`seed_criterion`); all five are open |
 

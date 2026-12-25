@@ -24,6 +24,7 @@ Conditions on x₅, …, x₉ behind [0,1,2,4,256] (`gainLimit_base_iff`, Gemini
 
 - Behind [0,1,2,4,256] the sixth address may be t exactly if `Triple 4 256 t` (`six_iff`, no hypothesis).
 - Under `Leveled`: v exists (`triple_exists`), and a least chart of the seed begins [0,1,2,4,256,v], with v ≤ the sixth address of every chart (`gain_six`). So if some chart has a sixth address below v, the seed has no least chart.
+- *Corrected 25 December (`../open-value/NOTE.md`): "expected value" below is out of date. Dougherty's possible value was for another critical point and is refuted by Qi; v is open, with a named upper bound.*
 - v ≥ 2^(2^2059) (`four_far`, older). Whether v is this number is open: the older notes report it as Dougherty's expected value (Critical points in an algebra of elementary embeddings II, §8, arXiv math/9503204), proved by him one level lower only. I did not open the paper again.
 
 Two things would still be needed after v: that no chart, also none that begins otherwise, has a sixth address below v; and the same question at the addresses 6 to 9.
