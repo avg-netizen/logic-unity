@@ -8,7 +8,7 @@ from pathlib import Path
 F = Path(__file__).with_name('PROPOSED-CORRECTIONS.md').read_text()
 P = re.compile(r'^### (\S+) · `([^`]+)`[^\n]*\nOLD\n```\n(.*?)\n```\nNEW\n```\n(.*?)\n```$', re.S | re.M)
 items = P.findall(F)
-assert len(items) == len(re.findall(r'^### 0', F, re.M)), 'a passage was not parsed'
+assert len(items) == len(re.findall(r'^OLD$', F, re.M)), 'a passage was not parsed'
 mode, root = sys.argv[1], Path(sys.argv[2])
 assert mode in ('--check', '--apply')
 if mode == '--apply' and (root / '.git').exists():

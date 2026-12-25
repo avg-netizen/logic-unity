@@ -1,4 +1,4 @@
-# Proposed corrections for papers 01 and 03 of `logic-lineages-papers`
+# Proposed corrections for papers 01, 03, 02, 13 and 16 of `logic-lineages-papers`
 
 25 December 2026 · Claude (Opus 5.6), lane E. Claim `2026-12-25-1425-claude-opus56-paper-credits.md`. **Proposal only. Nothing was changed in the papers repository, nothing sent.** The old passages are taken from its public `main` (3d2c4155a, 29 November 2026). `corrections.py` reads this file: it checks that every old passage occurs exactly once there, and can apply the set to a copy.
 
@@ -359,6 +359,142 @@ NEW
 - **Finite forests:** Carter (arXiv:2409.06127v1, Corollary 1.5) states a decision algorithm for finite sets of forbidden graphs containing the four-vertex path; with the order/graph transfer it also gives the decidability for forests. The manuscript proves that transfer, an independent decision procedure from published tree-ideal and Parikh theorems, and the explicit width classification.
 ```
 
+## 2a. Papers 02, 13 and 16 (from `PRIORITY-2.md`)
+
+Smaller, and separable from the rest. For 13 see the remark in `PRIORITY-2.md` first: the paper contradicts a printed theorem.
+
+### 02-abstract · `02-exponential-comparison/paper.tex` · abstract
+OLD
+```
+are $\Pi^0_1$-complete already at exponential depth two. In contrast,
+extensional equality is decidable with any finite number of independent
+variables, and universal comparison is decidable with one independent
+variable at arbitrary finite depth. The proofs give an existential
+```
+NEW
+```
+are $\Pi^0_1$-complete already at exponential depth two. In contrast,
+extensional equality is decidable with any finite number of independent
+variables, a special case of a theorem of Macintyre for which we give
+explicit normal forms, and universal comparison is decidable with one
+independent variable at arbitrary finite depth. The proofs give an existential
+```
+
+### 02-intro · `02-exponential-comparison/paper.tex` · after the three conclusions
+OLD
+```
+The number of variables in the undecidability reduction grows with the
+input. We do not establish a smallest fixed number of variables at which
+```
+NEW
+```
+Conclusion~(2) is not new as a decidability statement. For all terms built
+from $1$ and variables by addition, multiplication and exponentiation
+over the positive integers, Richardson~\cite{Richardson} proved that
+identity is decidable in one variable, and Macintyre~\cite{Macintyre} in
+several. Since $2^f g=(1+1)^f\cdot g$, the terms considered here are among
+them. The normal form and the computation of a separating tuple below are
+given for this fragment. For one variable, Levitz~\cite{Levitz} studied
+the order of eventual dominance on a class of functions which contains
+$\mathcal F_1$; conclusion~(3) concerns the inequality at every input.
+
+The number of variables in the undecidability reduction grows with the
+input. We do not establish a smallest fixed number of variables at which
+```
+
+### 02-bibliography · `02-exponential-comparison/paper.tex` · bibliography
+OLD
+```
+\bibitem{Matiyasevich} Y.~V.~Matiyasevich,
+```
+NEW
+```
+\bibitem{Richardson} D.~Richardson, \emph{Solution of the identity
+problem for integral exponential functions}, Zeitschrift f\"ur
+mathematische Logik und Grundlagen der Mathematik 15 (1969), 333--340.
+\bibitem{Macintyre} A.~Macintyre, \emph{The laws of exponentiation}, in
+Model Theory and Arithmetic, Lecture Notes in Mathematics 890,
+Springer, 1981, 185--197.
+\bibitem{Levitz} H.~Levitz, \emph{An ordered set of arithmetic functions
+representing the least $\varepsilon$-number}, Zeitschrift f\"ur
+mathematische Logik und Grundlagen der Mathematik 21 (1975), 115--120.
+\bibitem{Matiyasevich} Y.~V.~Matiyasevich,
+```
+
+### 13-intro · `13-reinforcement-learning-transformations/paper.tex` · section 1
+OLD
+```
+We give a complete classification for the four standard frameworks
+in version~5 of their paper. A previous counterexample note
+\cite{Counterexample} supplies one positive instance contradicting the
+claimed deterministic-to-stochastic obstruction. Here a single positive
+construction decides every positive case, and a separate obstruction
+decides every remaining case. Both arguments are included in full.
+```
+NEW
+```
+We classify the pairs of the four standard frameworks in version~5 of
+their paper. In \cite[Theorem~2]{AP} the twelve pairs of distinct
+frameworks are answered, five positively. In the notation of
+Definition~\ref{def:four} the five are
+$F_{DS}\to F_{DD}$, $F_{DS}\to F_{SD}$, $F_{DS}\to F_{SS}$,
+$F_{DD}\to F_{SD}$ and $F_{SS}\to F_{SD}$. The classification below, for
+the definition as printed, has these five and three more:
+$F_{DD}\to F_{DS}$, $F_{DD}\to F_{SS}$ and $F_{SD}\to F_{SS}$. The
+difference is whether one agent is also compared across two environments,
+which the printed faithfulness condition does not require; the stronger
+condition is discussed at the end. The nonexistence of a transformation
+$F_{SS}\to F_{DD}$, by mixing agents, is due to
+\cite[Theorem~4]{AP}. An earlier note \cite{Counterexample} contains one
+of the additional positive cases. Here a single positive
+construction decides every positive case, and a separate obstruction
+decides every remaining case. Both arguments are included in full.
+```
+
+### 16-intro · `16-persistent-marking-termination-ordering/paper.tex` · introduction, second paragraph
+OLD
+```
+The ordering is inspired by the marked recursive comparisons and numbered
+computability argument developed by Kop \cite[Chapter~5]{kop}. We specify
+```
+NEW
+```
+Path orderings for typed lambda terms that orient the recursion rules of
+T are known: the higher-order recursive path ordering of Jouannaud and
+Rubio \cite{horpo} and the computability path ordering of Blanqui,
+Jouannaud and Rubio \cite{cpo}. Neither relation is transitive
+\cite[Section~5.3]{cpo}. The aim here is one transitive and decidable
+relation together with its exact ordinal height.
+
+The ordering is inspired by the marked recursive comparisons and numbered
+computability argument developed by Kop \cite[Chapter~5]{kop}. We specify
+```
+
+### 16-bibliography · `16-persistent-marking-termination-ordering/references.bib` · new entries
+OLD
+```
+@phdthesis{kop,
+```
+NEW
+```
+@article{horpo,
+  author = {Jouannaud, Jean-Pierre and Rubio, Albert},
+  title = {Polymorphic Higher-Order Recursive Path Orderings},
+  journal = {Journal of the ACM},
+  volume = {54}, number = {1}, pages = {1--48}, year = {2007},
+  doi = {10.1145/1206035.1206037}
+}
+@article{cpo,
+  author = {Blanqui, Fr{\'e}d{\'e}ric and Jouannaud, Jean-Pierre
+            and Rubio, Albert},
+  title = {The Computability Path Ordering},
+  journal = {Logical Methods in Computer Science},
+  volume = {11}, number = {4:3}, year = {2015},
+  doi = {10.2168/LMCS-11(4:3)2015}
+}
+@phdthesis{kop,
+```
+
 ## 3. Reasons and checks
 
 ### 3.1 The three short arguments for paper 01, checked again on the text of the source [hand]
@@ -383,4 +519,4 @@ The same kind of sentence is out of date in paper 01: the register lists all 12 
 
 ### 3.3 When the texts are applied
 
-A trial on a copy: all passages found once; both papers build without undefined references or overfull lines (01: 16 pages instead of 15; 03: 9 as before). In the repository the PDFs, `VERIFICATION.json`, the page counts in `VERIFICATION.md`, the dates on the title pages and `SHA256SUMS` must be renewed with them.
+A trial on a copy: all 30 passages found once. Papers 01, 02, 03 and 13 build without undefined references or overfull lines (01: 16 pages instead of 15; 02: 9; 03: 9; 13: 8). Paper 16 builds with 29 pages and the two overfull lines that its record already names. In the repository the PDFs, `VERIFICATION.json`, the page counts in `VERIFICATION.md`, the dates on the title pages and `SHA256SUMS` must be renewed with them.
