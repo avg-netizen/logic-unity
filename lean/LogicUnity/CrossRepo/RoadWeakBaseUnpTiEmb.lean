@@ -9,12 +9,14 @@ The codes of the terms, formulas and derivations of S are codes of S + TI, with 
 * `insT_emb`, `ins_emb`, `ng_emb`, `sh_emb`, `oc_emb`, `fm_emb`, `st_emb`: on formulas of S the operations of S + TI are those of S, and these are formulas of S + TI.
 * **`der_emb`**: a derivation of S is, as the same number, a derivation of S + TI with the same end sequent, for each list V of axioms. **`dv_emb`**: so S + TI derives what S derives.
 
+The same is in `RoadWeakBaseRamEmb`, made at the same time; **that file is the one in use**. This one has its own namespace `Ram.Twice`, and nothing imports it.
+
 In every model of RCA₀. The way is that of `RoadWeakBaseUnpSetEmb` (PAT in S).
 -/
 
 universe u
 
-namespace LogicUnity.CrossRepo.WeakBase.Ram
+namespace LogicUnity.CrossRepo.WeakBase.Ram.Twice
 open LogicUnity.CrossRepo.WeakBase LogicUnity.CrossRepo.WeakBase.Gtz RCA0
 variable {𝔐 : Model.{u}} [RCA0 𝔐]
 
@@ -237,4 +239,4 @@ theorem dv_emb (V : 𝔐.N) {Γ : Set 𝔐.N} (h : Gts.Dv Γ) : DV V Γ := by
   obtain ⟨d, h, m⟩ := h
   obtain ⟨a, b, -⟩ := der_emb V h
   exact ⟨d, a, fun X x => m X (b ▸ x)⟩
-end LogicUnity.CrossRepo.WeakBase.Ram
+end LogicUnity.CrossRepo.WeakBase.Ram.Twice
