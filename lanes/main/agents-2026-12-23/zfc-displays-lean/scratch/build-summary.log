@@ -1,0 +1,9 @@
+ℹ [5748/5749] Built LogicUnity.CrossRepo.RoadDisplayWidth (2.0s)
+info: LogicUnity/CrossRepo/RoadDisplayWidth.lean:75:0: 'LogicUnity.CrossRepo.DisplayWidth.ranked_of_display' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadDisplayWidth.lean:76:0: 'LogicUnity.CrossRepo.DisplayWidth.rank_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadDisplayWidth.lean:77:0: 'LogicUnity.CrossRepo.DisplayWidth.converse_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5749/5749] Built LogicUnity.CrossRepo.RoadDisplayLongChart (3.1s)
+info: LogicUnity/CrossRepo/RoadDisplayLongChart.lean:202:0: 'LogicUnity.CrossRepo.DisplayLongChart.full_of_longCharts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadDisplayLongChart.lean:203:0: 'LogicUnity.CrossRepo.DisplayLongChart.available_of_longCharts' depends on axioms: [propext,
+Build completed successfully (5749 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 310244 kB

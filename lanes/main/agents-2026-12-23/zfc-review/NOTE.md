@@ -65,10 +65,10 @@ In short: the frames are the only one of these that gave ranks to new tapes. The
 | Statement | Enough | Reference |
 |---|---|---|
 | all valid tapes ranked | **displays of every finite size**: for each k an image system on the ordinals, which may depend on k, and k+1 points on which all its facts hold | `ranked_of_available`, A-R2090, 2092 [Lean] |
-| all valid tapes of width at most n, any number of rows | **one display with n+1 points** in one image system | certificate and bound on the calls: `narrow_cert`, `narrow_calls` [Lean]; the rank then by `ranked_of_imageCert` [one step, not written in Lean] |
+| all valid tapes of width at most n, any number of rows | **one display with n+1 points** in one image system | certificate and bound on the calls: `ranked_of_display` in `RoadDisplayWidth` [Lean, added later the same day] |
 | all valid tapes of width at most 4 | **nothing** | `short_prefix_ranked` [Lean] |
 
-- The first line is the weakest hypothesis on file. A normal measure gives it [Lean, `fullFactDemand_realizable_of_normalMeasure`]. The finite charts with long extensions (A-R1360) give it too [hand: `long_fact` says that all facts hold on such a chart; then carry the well-order to the ordinals].
+- The first line is the weakest hypothesis on file. A normal measure gives it [Lean, `fullFactDemand_realizable_of_normalMeasure`]. The finite charts with long extensions (A-R1360) give it too (`available_of_longCharts` in `RoadDisplayLongChart` [Lean, added later the same day, N:zfc-displays-lean]).
 - It speaks only of countable things: it is equivalent to one system below a countable ordinal (`countable_iff` [Lean]). So it has the form Σ¹₂ and is absolute between L and V [hand, Shoenfield].
 - I3 gives a normal measure and so all ranks (A-R1839 [Lean]). This is stronger than what was known, so no progress on this question.
 - The lines on n-iterable, n-ineffable, weak Chang and weakly Mahlo cardinals stand as they are. Nothing new was found on them, nor on G35 and G38.
@@ -77,7 +77,7 @@ In short: the frames are the only one of these that gave ranks to new tapes. The
 
 ## 4. Proposal: two routes
 
-1. **Displays as the measure of the question.** First two short Lean modules: the line for width n, and "long charts give displays". Then the converse: do ranks for all tapes of width n give a display with n+1 points, in a system built from the tapes? If yes, rank existence and displays are the same question, for each width separately. *Test:* n = 4, where all ranks are there without hypotheses. *Early sign of failure:* no system with five points can be built from the tapes at n = 4, or it needs more than their ranks. No such system has been built so far (N:rank-b).
+1. **Displays as the measure of the question.** First two short Lean modules: the line for width n, and "long charts give displays" (both done, N:zfc-displays-lean). Then the converse: do ranks for all tapes of width n give a display with n+1 points, in a system built from the tapes? If yes, rank existence and displays are the same question, for each width separately. *Test:* n = 4, where all ranks are there without hypotheses. *Early sign of failure:* no system with five points can be built from the tapes at n = 4, or it needs more than their ranks. No such system has been built so far (N:rank-b).
 2. **Tapes that never complete a row** (no row of odd length ≥ 5). The class is closed under calls, every rank in it is 0, only termination is open. *Start:* rows of length 6 added to the proof of `short_prefix_ranked`; first tape (0,1,2)(0,1,2,3)(0,3,4)(0,1,2,3,4,5)/2(3,5,6). *Early sign of failure:* the first tapes run into the same replay of a whole list of aims as D₂; or the class contains copies of all tapes, so that it is no easier. Termination of all plain calls has at least the strength Γ₀ (A-R1384, 1385), so a short induction will not do for that larger class; for this one no bound was looked for.
 
 Both lie next to row 36, whose title is broad. Not proposed for our agents: constructing displays with few points from the canonical relation T, which is the subject of that row. The coordinator decides whether route 2 counts as part of it. The two Lean modules of route 1 do not touch it.
