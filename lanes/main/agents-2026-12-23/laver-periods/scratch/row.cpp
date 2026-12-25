@@ -1,0 +1,3 @@
+#include "lav.hpp"
+// row.  args: r N...
+int main(int c,char**v){int r=atoi(v[1]);for(int j=2;j<c;j++){int n=atoi(v[j]);Table t(n);printf("N=%d (%d):",n,t.per(r));for(int i=1;i<=t.per(r)&&i<=40;i++)printf(" %d",t.T(r,i));puts("");}}
