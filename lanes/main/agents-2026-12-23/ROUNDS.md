@@ -31,13 +31,13 @@ The user: "yes, start the lanes again, beginning with the M_Γ link". No end was
 
 | Slot | Targets since then |
 |---|---|
-| A | patterns-matrices: patterns of order n against Bashicu matrices with n rows (running); the next full build when Dot's files are in |
-| B | gamma-upper, section 3: the labels are ranked below Γ (running) |
-| C | gamma-upper, the names and "each term is in W/t", done 23:15 (a032dee, 2a97ad7) |
-| D | gamma-upper, lead: definitions, the value falls, the end mgSent ⟹ ntSent (running) |
-| E | finite-tapes-strength: does smlSent imply flmArSent? (running) |
-| F | fu-upper: "no descent in F" ⟹ fuSent, complete by hand and program, done 23:02 (no step fails); fu-upper-lean, done 23:15 (952da31: `Uni.fu_iff_ft`; KT(Σ) follows neither from fuSent nor from covSent, over ACA₀ with induction for all formulas) |
-| inbox | integrate-gemini-7, done 23:03 (15 modules checked, 2 drafts, one false "DONE"); integrate-old, done 23:04 (3 modules provisional); integrate-dot-1, done 23:08 (119 modules, all built, statements compared); the full build with all of these (running) |
+| A | patterns-matrices, done 23:19 (5490aff; by hand: κ_N ≥ the matrices with N rows); matrix-lower: this in Lean, with B (running) |
+| B | gamma-upper, section 3: the labels are ranked below Γ, done 23:16; matrix-lower, the expansion of matrices (running) |
+| C | gamma-upper, the names and "each term is in W/t", done 23:15 (a032dee, 2a97ad7); next-needs-3: what the inbox results open for the main targets (running) |
+| D | gamma-upper, lead: definitions, the value falls, the end mgSent ⟹ ntSent, done 23:27 (2f01cdb: `Uni.nt_iff_mg`); size bound for its names, with E (running) |
+| E | finite-tapes-strength, done 23:16 (d7982bb: no; the right system is M_Γ); finite-tapes-exact: smgSent ⟹ flmArSent (running) |
+| F | fu-upper: "no descent in F" ⟹ fuSent, complete by hand and program, done 23:02 (no step fails); fu-upper-lean, done 23:15 (952da31: `Uni.fu_iff_ft`; KT(Σ) follows neither from fuSent nor from covSent, over ACA₀ with induction for all formulas); kt-upper: the well-order of K ⟹ KT(Σ) (running) |
+| inbox | integrate-gemini-7, done 23:03 (15 modules checked, 2 drafts, one false "DONE"); integrate-old, done 23:04 (3 modules provisional); integrate-dot-1, done 23:08 (119 modules, all built, statements compared); the full build with all of these, done 23:28 (16873 jobs, 2205 own modules); the next one with the lanes' new modules (running) |
 | literature | laver-periods: a conjecture of Aguilera and Iannella (running); outside-z2: two outside Lean projects in isolation on the T14, then laver-table-results (zermelo, iblp/030), agreed by the user (running) |
 
 On 24 December, 23:07, the eight old branches `work/…` on GitHub were deleted at the user's word; each was contained in `main`. Their last commits: general-i1 6ddb9c87, i1-recovery a0fb0341, i1-witnesses 0f531003, unity-continuation f4570aea, unity-frontier 5935b699, unity-protected-reflection 9095b2a3, unity-structural-bridges c86e1756, unity-transfer ca07b85a.

@@ -39,3 +39,7 @@ Needed: the coordinator's word. Default is the main machine (its processor is ab
 7. If something fails: do not commit the root files; report the module and the message. A name clash appears in the build of the roots or in `All.log` as an import error ("environment already contains"), and `scan.log` names the two modules. The previous root files are in git (852f4fe), so `git diff` shows what `prep.sh write` changed.
 
 For comparison, the build before this one: 16466 jobs, 18720 modules in one import, 1824 of our own, at most 10.6 GB.
+
+## Build of 24 December, 23:14 to 23:28, with the inbox
+
+Passed on the main machine: six roots, 16873 jobs, exit 0; 0 name clashes over 19127 modules; one import of all 2205 own modules; axioms of all their constants: propext, Classical.choice, Quot.sound. New since e6750b9: Dot's 119 modules of 24 December, 14 of Gemini's 15 (not `GeminiCrossRootOrdECallOut`, which needs 12.3 GB), three old ones, `patterns-lean`. Not in it: `gamma-upper`, `fu-upper`, `finite-tapes-strength`. The agent that ran it was cut off before its report; the numbers are read from `scratch/{build-tail.txt,scan.log,All.log}`. No kernel replay.

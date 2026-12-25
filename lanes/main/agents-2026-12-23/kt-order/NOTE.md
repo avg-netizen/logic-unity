@@ -2,7 +2,7 @@
 
 24 December 2026, Claude Opus 5.6 (subagent), claim `kt-order`. Components 5 and 8, not a blocked row. No safeguard stopped this work. Follows `../fu-order/PROOF.md`.
 
-**Answer.** Both lower sides and both separations are in Lean. The separations start **from the well-orders** of M_Γ and F, **not from the sentences** `ntSent` and `fuSent`: ntSent ⟹ fuSent and fuSent ⟹ ktSent stay open in Lean.
+**Answer.** Both lower sides and both separations are in Lean. The separations start **from the well-orders** of M_Γ and F, **not from the sentences** `ntSent` and `fuSent`: Both are settled since: ntSent ⟹ fuSent by `Gts.OrdAG.full_nt'` (N:gamma-upper), fuSent ⟹ ktSent by `Gts.OrdBG.full_fu` (N:fu-upper); neither is derivable.
 
 ## What is missing, and weak points
 

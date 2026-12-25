@@ -2,10 +2,11 @@
 # "+": added after commit c8c9c2b (24 December, 11:27). Run it again when a module is added; it replaces section 5 only.
 import subprocess,re,sys,os,collections
 os.chdir('/home/other/storage/projects/palace2/projects/logic-unity')
+BASE=os.environ.get('BASE','HEAD'); SKIP=re.compile(os.environ.get('SKIP','$^'))   # set by prep.sh: the commit that is built, and modules of running lanes that stay out
 D='lean/LogicUnity/CrossRepo/'; MF='lanes/main/cross-root/MODULES.md'
 git=lambda *a: subprocess.run(['git',*a],capture_output=True,text=True,check=True).stdout.split()
-fs=[p[len(D):-5] for p in git('ls-tree','--name-only','HEAD',D) if p.endswith('.lean')]
-new={p[len(D):-5] for p in git('diff','--name-only','--diff-filter=A','c8c9c2b','HEAD','--',D)}
+fs=[p[len(D):-5] for p in git('ls-tree','--name-only',BASE,D) if p.endswith('.lean') and not SKIP.search(p)]
+new={p[len(D):-5] for p in git('diff','--name-only','--diff-filter=A','c8c9c2b',BASE,'--',D)}
 M=open(MF).read().split('\n## 5. ')[0].rstrip('\n')+'\n'
 SRC={'RoadClosureICore':'uses theorems by Dot and Gemini','RoadClosureIHead':'uses theorems by Dot and Gemini','RoadCrossRootEpsLow':'on a draft by Gemini; blocks by Dot','RoadCrossRootEpsTab':'on a draft by Gemini','RoadCrossRootEpsTabAll':'on a draft by Gemini','RoadCrossRootEpsZeta':'blocks built with operations by Dot',
  'RoadMixedLeastSix':'two statements first written in a draft by Gemini, the proofs are separate','RoadMixedPage':'some theorems copied from lane files by Astra','RoadmapAudit3':'theorems by Astra','RoadFiniteProofOrder':'by agy; does not compile, nothing may import it'}
@@ -29,6 +30,7 @@ def line(f):
     if f in TH: assert re.search(r'(theorem|def|abbrev) (\S*\.)?'+TH[f]+r'(?!\w)',t),(f,TH[f]); return ti,TH[f]
     return ti,thms[0] if thms else None
 LEFT=set()
+RUN=[p[len(D):-5] for p in git('ls-tree','--name-only',BASE,D) if p.endswith('.lean') and SKIP.search(p) and '/Road' in p]
 miss=[f for f in fs if f not in LEFT and f.startswith('Road') and not f.startswith('RoadRoot') and not re.search(r'(?<![A-Za-z0-9])('+re.escape(f)+'|'+re.escape(f.replace('RoadCrossRoot',''))+r')(?![A-Za-z0-9])',M)]
 G=collections.defaultdict(list); nt=[]
 for f in miss:
@@ -44,7 +46,7 @@ Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. T
 for i,(n,_) in enumerate(SEC):
     if G[i]: o.append(f'### 5.{len([x for x in range(i+1) if G[x]])} {n} ({len(G[i])})\n\n'+'\n'.join(G[i])+'\n')
 
-# Filed results by Gemini, statements checked by one of ours (notes integrate-gemini-1 to -5), filed since clean-up-3; lines by hand.
+# Filed results by Gemini, statements checked by one of ours (notes integrate-gemini-1 to -5 and -7), filed since clean-up-3; lines by hand.
 GEM=[('GeminiClosureEFirstLimit','CLOSURE on E: the first limit of walls that the older laws do not pass is no wall; where the next wall is','next_wall_eq_l_add_D','row 26','1'),
 ('GeminiClosureELimitWalls','CLOSURE on E: the same step after every (ε₀·ω²)·n, and that it breaks down at ε₀·ω³','not_wall_lOm_le_add_D','row 5','2'),
 ('GeminiClosureEWallTower','CLOSURE on E: the next wall after every ε₀·ω^(k+2), and that nothing from ε₀·ω^ω to below ε₀·ω^ω+ε₀·ω+ω is guarded','not_wall_LT_lt_WT','row 5','4'),
@@ -64,9 +66,44 @@ GEM=[('GeminiClosureEFirstLimit','CLOSURE on E: the first limit of walls that th
 ('GeminiTrackAInvAndI2','Track A: what transfer gives for i = 2','no_rangeU_2_transfer_other_above_12','row 20','2'),
 ('GeminiWeakBaseAnyStepCover','WEAK BASE: covering statements without the condition on the first row',None,'row 23','1'),
 ('GeminiWitnessForwardFirstCase','WITNESSES (F): the raised family at n = 4d, first cases','not_triple_16_256_65536','row 8','3'),
-('GeminiWitnessForwardSplitBoundComplete','WITNESSES (F): the three results that `GeminiWitnessForwardSplitBound` left unproved',None,'row 8','3')]
-for f,_,th,_,_ in GEM: assert f in fs and (th is None or re.search(r'theorem (\S*\.)?'+th+r'(?!\w)',open(D+f+'.lean').read())),(f,th)
-o.append(f"### 5.{sum(1 for x in range(len(SEC)) if G[x])+1} Results by Gemini, filed on 24 December after 14:47 ({len(GEM)})\n\nStatements checked by one of our sessions (N:integrate-gemini-1, -2, -3, -4); the proofs by Lean. Earlier files `Gemini*` are not listed here.\n\n"+'\n'.join(f"- **`{f}`** {ti}."+(f' `{th}`' if th else '')+f' *({r}, N:integrate-gemini-{n})*' for f,ti,th,r,n in GEM)+'\n')
+('GeminiWitnessForwardSplitBoundComplete','WITNESSES (F): the three results that `GeminiWitnessForwardSplitBound` left unproved',None,'row 8','3'),
+('GeminiClosureEOmegaPowOmega', 'CLOSURE on E: the first wall after ε₀·ω^ω and the period of the walls after it', 'wall_WOm', 'rows 5, 26', '7'),
+('GeminiClosureEOmegaAddKTower', 'CLOSURE on E: the first wall after every ε₀·ω^(ω+k) and after ε₀·ω^(ω·2), with the periods', 'wall_WOmK', 'rows 5, 26', '7'),
+('GeminiClosureIBrokenSuitable', 'CLOSURE on I: a row that breaks the closure is suitable; exact form of a failure at a limit of cuts', 'broken_suitable', 'row 4', '7'),
+('GeminiCrossRootEpsPhiOmegaPlusOne', 'Names up to φ(ω+1,0), a computable table of blocks', 'names_tabOmPlusOne', 'rows 13, 25', '7'),
+('GeminiCrossRootOmegaNonIsolatedGeneral', 'The a·ω law for ω-pointers fails for a body with two rows', 'not_forall_nonisolated_omegaPointer_mul_omega', 'row 7', '7'),
+('GeminiCrossRootThirdCallExact', 'The exact bound L+16 ≤ 3p for one call, for every L ≥ 14 but L = 15', 'third_one_call_ge_14_ne_15', 'row 15', '7'),
+('GeminiCrossRootThirdTwoCalls', 'Two calls lead from p rows to at most 4p−9; the factor 4 is needed', 'treeIn_two_calls_four', 'row 15', '7'),
+('GeminiMixedSeedPlaces', 'Mixed: places 7 to 10 of a least chart of the seed, bounds and necessary conditions', None, 'row 11', '7'),
+('GeminiSeedTransport', 'Mixed: one word cannot carry a small failure of the seed over to 4 and 256', 'transport_destroys_failure', 'row 30', '7'),
+('GeminiRankWideSideFiveRows', 'RANK (W): 11 of 23 tapes with five rows and width 6 give no rank above width 5; the other 12 are reduced to 9 limit tapes', None, 'row 3', '7'),
+('GeminiRecoverMultiPoints', 'RECOVER: any finite number of points, patterns without a word between points and patterns with one word', 'fin_invariant_singleton', 'row 12', '7'),
+('GeminiTrackAInvObstructions', 'Track A: W 66 and W 108 are not in `Inv 0`', 'W66_not_mem_inv_0', 'rows 20, 28', '7'),
+('GeminiTrackAInvSeparation', 'Track A: equal tables up to κ₄ do not decide `Inv`', 'dyadic_4_separates_above_kappa4', 'rows 20, 28', '7'),
+('GeminiWitnessForwardFiveD', 'WITNESSES (F): the raised family for d = 4 and n < 32', 'every_d4_lt_32', 'rows 2, 8, 27', '7')]
+GEM.sort()
+DOT=[('DotIClosurePositiveRepairFiniteTargetLower','CLOSURE on I, S no positive core: the chain that narrows the first failure','lower_to_finite_target'),
+('DotRankWidthFiveReplayOver','RANK: the call of one row over a pair, with any rows between','over_grow'),
+('DotRankWidthFiveReplayPlainFrame','RANK: movable blocks as frames','dotPlainPairAllows'),
+('DotRankWidthFiveReplaySeamCopy','RANK: copies of a word beside the seam stay aligned','copied_aligned'),
+('DotRankWidthFiveReplaySeamRanked','RANK: words with aliases over a fixed prefix have a rank','ladder_decorated_ranked'),
+('DotRankMovingHeaderDouble','RANK: movable blocks are closed under the second relay','dot_block_double'),
+('DotRankMovingHeaderNativePair','RANK: a native pair is allowed','dot_native_unit_allows'),
+('DotRankMovingHeaderRouteReturn','RANK: the route returns, and its length','route_return_len'),
+('DotRankMovingHeaderAliasClass','RANK: aliases of rows with a recorded donor, to every depth','dotAnyMacroClass'),
+('DotRankMovingHeaderLooseAliasClass','RANK: the same with less asked of the donor','dotLooseAnyMacroClass'),
+('DotRankMovingHeaderPairAlias','RANK: aliases of a pair lead back to the pair; no rank statement','dotAnyPairClass'),
+('DotRankMovingHeaderD2Reduction','RANK: D₂ has a rank iff every tape of one family has one','D2_rank_iff_stripes'),
+('DotWitnessRaisedBandFork','WITNESSES (F): the raised family for d = 4, n = 16','every_four_sixteen'),
+('DotWitnessRaisedBandSourceClass','WITNESSES (F): where a second source can lie','no_source_between')]
+OLDG=[('TransfiniteVeblenFundSys','Fundamental sequences for codes below the large Veblen ordinal; no Bachmann property','fsL1_strictMono'),
+('Wilken2026FundSeq','`fseq` after Wilken (2026), defined, with values; not shown to be a system of fundamental sequences','fseq_phi_omega_0'),
+('HardyVisibilitySVO','Fundamental sequences with the Bachmann property up to the small Veblen ordinal; no Hardy visibility','bachmannS')]
+for f,_,th,_,_ in GEM+[(a,b,c,0,0) for a,b,c in DOT+OLDG]: assert f in fs and (th is None or re.search(r'(theorem|lemma|def|abbrev|instance) (\S*\.)?'+th+r'(?!\w)',open(D+f+'.lean').read())),(f,th)
+o.append(f"### 5.{sum(1 for x in range(len(SEC)) if G[x])+1} Results by Gemini, filed on 24 December after 14:47 ({len(GEM)})\n\nStatements checked by one of our sessions (N:integrate-gemini-1, -2, -3, -4, -5, -7); the proofs by Lean. Earlier files `Gemini*` are not listed here.\n\n"+'\n'.join(f"- **`{f}`** {ti}."+(f' `{th}`' if th else '')+f' *({r}, N:integrate-gemini-{n})*' for f,ti,th,r,n in GEM)+'\n')
+NS=sum(1 for x in range(len(SEC)) if G[x]); FD=[f for f in open('lanes/main/agents-2026-12-23/integrate-dot-1/scratch/own.txt').read().split()]
+o.append(f"### 5.{NS+2} Results by Dot, filed on 24 December, evening ({len(FD)} modules, {len(DOT)} end modules)\n\nStatements checked by one of our sessions (N:integrate-dot-1, where all modules stand by group); the proofs by Lean. Here only the modules that no other of them imports. Earlier files `Dot*` are not listed.\n\n"+'\n'.join(f"- **`{f}`** {ti}. `{th}`" for f,ti,th in DOT)+'\n')
+o.append(f"### 5.{NS+3} Provisional and left out\n\nBy Gemini, delivered on 16 December, filed on 24 December after small repairs of proofs; only the lists of theorems were compared, no second reader, and no target uses them (N:integrate-old). The heads of the files say what is missing.\n\n"+'\n'.join(f"- **`{f}`** {ti}. `{th}`" for f,ti,th in OLDG)+"\n\nIn `lean/`, but in no root file:\n\n- **`GeminiCrossRootOrdECallOut`** A call leads out of `OrdE`. `call_leads_out` *(row 1, N:integrate-gemini-7)* Lean needs up to 12.3 GB for this file and `tools/build.sh` stops at 6 GB, so it was checked alone (`tools/bigrun.sh`), with the three standard axioms, and has no compiled form in the build folder. Statement checked.\n"+(f"- Modules of running lanes, committed but not finished: {', '.join('`'+x+'`' for x in RUN)}.\n" if RUN else ''))
 txt='\n'.join(o)
 print(len(miss),'modules; new',sum(f in new for f in miss),'; no title',nt,'; without a theorem',sum('`' not in l.split('**')[2] for v in G.values() for l in v),{SEC[i][0]:len(G[i]) for i in G}, len(txt))
 if 'write' in sys.argv: open(MF,'w').write(txt)

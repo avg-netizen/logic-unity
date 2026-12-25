@@ -29,20 +29,44 @@ import LogicUnity.CrossRepo.GeminiClosureILastCutHeads
 import LogicUnity.CrossRepo.GeminiRecoverTwoPoints
 import LogicUnity.CrossRepo.GeminiWitnessForwardFirstCase
 import LogicUnity.CrossRepo.GeminiWitnessForwardSplitBoundComplete
+import LogicUnity.CrossRepo.GeminiClosureEOmegaPowOmega
+import LogicUnity.CrossRepo.GeminiClosureEOmegaAddKTower
+import LogicUnity.CrossRepo.GeminiClosureIBrokenSuitable
+import LogicUnity.CrossRepo.GeminiRankWideSideFiveRows
+import LogicUnity.CrossRepo.GeminiRecoverMultiPoints
+import LogicUnity.CrossRepo.GeminiWitnessForwardFiveD
+import LogicUnity.CrossRepo.DotIClosurePositiveRepairFiniteTargetLower
+import LogicUnity.CrossRepo.DotRankWidthFiveReplayOver
+import LogicUnity.CrossRepo.DotRankWidthFiveReplayPlainFrame
+import LogicUnity.CrossRepo.DotRankWidthFiveReplaySeamCopy
+import LogicUnity.CrossRepo.DotRankWidthFiveReplaySeamRanked
+import LogicUnity.CrossRepo.DotRankMovingHeaderDouble
+import LogicUnity.CrossRepo.DotRankMovingHeaderNativePair
+import LogicUnity.CrossRepo.DotRankMovingHeaderRouteReturn
+import LogicUnity.CrossRepo.DotRankMovingHeaderAliasClass
+import LogicUnity.CrossRepo.DotRankMovingHeaderLooseAliasClass
+import LogicUnity.CrossRepo.DotRankMovingHeaderPairAlias
+import LogicUnity.CrossRepo.DotRankMovingHeaderD2Reduction
+import LogicUnity.CrossRepo.DotWitnessRaisedBandFork
+import LogicUnity.CrossRepo.DotWitnessRaisedBandSourceClass
+import LogicUnity.CrossRepo.TransfiniteVeblenFundSys
+import LogicUnity.CrossRepo.Wilken2026FundSeq
+import LogicUnity.CrossRepo.HardyVisibilitySVO
 /-!
 # Root file: the modules `Road*` outside the five tracks
 
-Imports the 24 end modules of this group and proves nothing: whoever builds this file builds all 65 modules of the group, 5683 modules of the project in all.
+Imports the 24 end modules of this group and proves nothing: whoever builds this file builds all 65 modules of the group, 6328 modules of the project in all.
 Written by `lanes/main/agents-2026-12-23/clean-up-3/scratch/rest.py`; run it again when a module is added. An end module is one that no other module of the group imports.
 
 **Left out:** `RoadFiniteProofOrder`, does not compile.
 
-**By other agents.** Some modules of the group from before 22 December may be by other agents; the authors are not recorded. Imported by name, as results of their own: `GeminiClosureEFirstLimit`, `GeminiClosureELimitWalls`, `GeminiClosureEWallTower`, `GeminiClosureILastCutHeads`, `GeminiRecoverTwoPoints`, `GeminiWitnessForwardFirstCase`, `GeminiWitnessForwardSplitBoundComplete` (by Gemini, statements checked by us; no module of ours uses them). The others below come in through others. To come in means that a module is imported, not that a result rests on it, and building it is no reading of its statements.
-* Gemini, by the name of the module, 23; modules by Gemini with other names are not counted here:
-GeminiClosureEFirstLimit GeminiClosureELimitWalls GeminiClosureEWallTower GeminiClosureILastCutHeads GeminiClosureIPosCoreLastCut
-GeminiFiniteProofL1 GeminiFiniteProofL2 GeminiFiniteProofS2 GeminiFiniteProofWired GeminiRankWidthAllNarrowClosure GeminiRankWidthFiveCompression
-GeminiRankWidthThreshold GeminiRankWidthW GeminiRecoverAtlasBridge GeminiRecoverTwoPoints GeminiRecoverUnrelatedMovers GeminiRecoverUnrelatedMovers2
-GeminiWitnessForwardBand GeminiWitnessForwardContest GeminiWitnessForwardFirstCase GeminiWitnessForwardFirstFork
-GeminiWitnessForwardSplitBoundComplete GeminiWitnessForwardWindow
-* Dot, 978, by the first word: DotWilken* 755, DotI* 48, DotRecover* 38, DotRelative* 35, DotCone* 32, DotLink* 26, DotAnswer* 10, DotSecond* 9, DotCompiler* 9, DotBuchholz* 8, DotDouble* 5, DotBetween* 2, DotJoint* 1.
+**By other agents.** Some modules of the group from before 22 December may be by other agents; the authors are not recorded. Imported by name, as results of their own: `GeminiClosureEFirstLimit`, `GeminiClosureELimitWalls`, `GeminiClosureEWallTower`, `GeminiClosureILastCutHeads`, `GeminiRecoverTwoPoints`, `GeminiWitnessForwardFirstCase`, `GeminiWitnessForwardSplitBoundComplete`, `GeminiClosureEOmegaPowOmega`, `GeminiClosureEOmegaAddKTower`, `GeminiClosureIBrokenSuitable`, `GeminiRankWideSideFiveRows`, `GeminiRecoverMultiPoints`, `GeminiWitnessForwardFiveD` (by Gemini, statements checked by us; no module of ours uses them); `DotIClosurePositiveRepairFiniteTargetLower`, `DotRankWidthFiveReplayOver`, `DotRankWidthFiveReplayPlainFrame`, `DotRankWidthFiveReplaySeamCopy`, `DotRankWidthFiveReplaySeamRanked`, `DotRankMovingHeaderDouble`, `DotRankMovingHeaderNativePair`, `DotRankMovingHeaderRouteReturn`, `DotRankMovingHeaderAliasClass`, `DotRankMovingHeaderLooseAliasClass`, `DotRankMovingHeaderPairAlias`, `DotRankMovingHeaderD2Reduction`, `DotWitnessRaisedBandFork`, `DotWitnessRaisedBandSourceClass` (by Dot, statements checked by us, N:integrate-dot-1); `TransfiniteVeblenFundSys`, `Wilken2026FundSeq`, `HardyVisibilitySVO` (by Gemini, **provisional**: only the lists of theorems were compared, N:integrate-old; their heads say what is missing). The others below come in through others. To come in means that a module is imported, not that a result rests on it, and building it is no reading of its statements.
+* Gemini, by the name of the module, 31; modules by Gemini with other names are not counted here:
+GeminiClosureEFirstLimit GeminiClosureELimitWalls GeminiClosureEOmegaAddKTower GeminiClosureEOmegaPowOmega GeminiClosureEWallTower
+GeminiClosureIBrokenSuitable GeminiClosureILastCutHeads GeminiClosureIObstructions GeminiClosureIPosCoreLastCut GeminiFiniteProofL1
+GeminiFiniteProofL2 GeminiFiniteProofS2 GeminiFiniteProofWired GeminiRankNoSuccCollapse GeminiRankWideSideFiveRows GeminiRankWidthAllNarrowClosure
+GeminiRankWidthFiveCompression GeminiRankWidthThreshold GeminiRankWidthW GeminiRecoverAtlasBridge GeminiRecoverMultiPoints GeminiRecoverTwoPoints
+GeminiRecoverUnrelatedMovers GeminiRecoverUnrelatedMovers2 GeminiWitnessForwardBand GeminiWitnessForwardContest GeminiWitnessForwardFirstCase
+GeminiWitnessForwardFirstFork GeminiWitnessForwardFiveD GeminiWitnessForwardSplitBoundComplete GeminiWitnessForwardWindow
+* Dot, 1137, by the first word: DotWilken* 755, DotI* 136, DotRank* 47, DotRecover* 38, DotRelative* 35, DotCone* 32, DotLink* 26, DotCross* 21, DotAnswer* 10, DotCompiler* 9, DotSecond* 9, DotBuchholz* 8, DotDouble* 5, DotWitness* 3, DotBetween* 2, DotJoint* 1.
 -/

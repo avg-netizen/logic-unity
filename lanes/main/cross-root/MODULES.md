@@ -1129,7 +1129,7 @@ Each of the ten was compiled once without the import, without an error. Nothing 
 
 ## 5. The other modules, all tracks
 
-Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. This section lists the 1217 other modules `Road*.lean`, one line each: the title in the head of the file and the first theorem or definition named there. It is made by `lanes/main/agents-2026-12-23/last-build/scratch/modules.py`; what rests on these modules is not computed. "+" means: added after 24 December, 11:27. Whose draft or operations a module uses is said for the modules with "+", and for a few others, where the head of the file or a note says it; some modules of the last part, from before 22 December, may be by other agents. For what is by Gemini or Dot among the *imports*, see the heads of the root files `RoadRoot*.lean`; these build whole tracks, `RoadRootRest` the modules outside the five tracks, and are not listed here.
+Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. This section lists the 1223 other modules `Road*.lean`, one line each: the title in the head of the file and the first theorem or definition named there. It is made by `lanes/main/agents-2026-12-23/last-build/scratch/modules.py`; what rests on these modules is not computed. "+" means: added after 24 December, 11:27. Whose draft or operations a module uses is said for the modules with "+", and for a few others, where the head of the file or a note says it; some modules of the last part, from before 22 December, may be by other agents. For what is by Gemini or Dot among the *imports*, see the heads of the root files `RoadRoot*.lean`; these build whole tracks, `RoadRootRest` the modules outside the five tracks, and are not listed here.
 
 ### 5.1 CROSS-ROOT without one measure and Track A (69)
 
@@ -1637,7 +1637,7 @@ Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. T
 - **`MainTrackTwrProgram`** A program for the rule. `run_read`
 - **`MainTrackTwrRule`** The rule on finite diagrams for the towered action. `Tower.map_id`
 
-### 5.7 RCA₀ and stronger theories (WEAK BASE) (608)
+### 5.7 RCA₀ and stronger theories (WEAK BASE) (614)
 
 - **`RoadWeakBaseBasOrd`** Tapes over any base step, part 3: the order of the canonical tapes, in every model of RCA₀. `tp_lin`
 - **`RoadWeakBaseBasRead`** Tapes over any base step, part 2: unique reading over the step S, in every model of RCA₀. `unique_reading`
@@ -1986,8 +1986,14 @@ Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. T
 - **`RoadWeakBaseOnlStd`** On ℕ, `Lies` and `Few` of the models against `Level.Lies` and `Level.Few` of `rep S`. `cop_dat`
 - **`RoadWeakBaseOnlTwo`** ξ ↦ β + ξ: exactly when one list serves two worlds. `srv_top`
 - **`RoadWeakBaseOrdACov`** + Weak base: the covering of tapes on the larger class `OrdA`, against the one for recognized tapes. `covA_cone`
+- **`RoadWeakBasePatCov`** + Patterns of resemblance of order 2 and Kruskal's theorem, part 7: embedded gives covered, in every model of RCA₀.
+- **`RoadWeakBasePatEq`** + Patterns of resemblance of order 2 and Kruskal's theorem, part 10: the equivalences in RCA₀. `gfPat_iff_prv`
+- **`RoadWeakBasePatIff`** + Patterns of resemblance of order 2 and Kruskal's theorem, part 8: embedded iff covered, in every model of RCA₀. `cov_iff_emb`
+- **`RoadWeakBasePatLaw`** + Patterns of resemblance of order 2 and Kruskal's theorem, part 5: the words that code patterns, in every model of RCA₀. `W_law`
 - **`RoadWeakBasePatMap`** + Patterns of resemblance of order 2 and Kruskal's theorem, part 2: embedded iff covered, on ℕ. `le_iff_cov`
+- **`RoadWeakBasePatNat`** + Patterns of resemblance of order 2 and Kruskal's theorem, part 9: what `patSent` says on ℕ. `pat_std`
 - **`RoadWeakBasePatRef`** + Patterns of resemblance of order 2 and Kruskal's theorem, part 4: covered gives embedded, in every model of RCA₀. `emb_of_cov`
+- **`RoadWeakBasePatSen`** + Patterns of resemblance of order 2 and Kruskal's theorem, part 6: the sentences, and what ACA₀ does not derive. `patSent`
 - **`RoadWeakBasePatStd`** + Patterns of resemblance of order 2 and Kruskal's theorem, part 1: the map from terms to patterns, on ℕ. `pat_small`
 - **`RoadWeakBasePatWord`** + Patterns of resemblance of order 2 and Kruskal's theorem, part 3: the words, in every model of RCA₀.
 - **`RoadWeakBasePitArl`** + Decidable relations: lists, scripts, sources, the tree of a source, the embedding.
@@ -2375,27 +2381,73 @@ Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. T
 - **`RoadmapStep`** What the one-step inequality in REPLY actually tests. `test_iff`
 - **`RoadmapTriples`** Extra universal laws for canonical ternary reflection. `fixedPair`
 
-### 5.10 Results by Gemini, filed on 24 December after 14:47 (20)
+### 5.10 Results by Gemini, filed on 24 December after 14:47 (34)
 
-Statements checked by one of our sessions (N:integrate-gemini-1, -2, -3, -4); the proofs by Lean. Earlier files `Gemini*` are not listed here.
+Statements checked by one of our sessions (N:integrate-gemini-1, -2, -3, -4, -5, -7); the proofs by Lean. Earlier files `Gemini*` are not listed here.
 
 - **`GeminiClosureEFirstLimit`** CLOSURE on E: the first limit of walls that the older laws do not pass is no wall; where the next wall is. `next_wall_eq_l_add_D` *(row 26, N:integrate-gemini-1)*
 - **`GeminiClosureELimitWalls`** CLOSURE on E: the same step after every (ε₀·ω²)·n, and that it breaks down at ε₀·ω³. `not_wall_lOm_le_add_D` *(row 5, N:integrate-gemini-2)*
+- **`GeminiClosureEOmegaAddKTower`** CLOSURE on E: the first wall after every ε₀·ω^(ω+k) and after ε₀·ω^(ω·2), with the periods. `wall_WOmK` *(rows 5, 26, N:integrate-gemini-7)*
+- **`GeminiClosureEOmegaPowOmega`** CLOSURE on E: the first wall after ε₀·ω^ω and the period of the walls after it. `wall_WOm` *(rows 5, 26, N:integrate-gemini-7)*
 - **`GeminiClosureEWallTower`** CLOSURE on E: the next wall after every ε₀·ω^(k+2), and that nothing from ε₀·ω^ω to below ε₀·ω^ω+ε₀·ω+ω is guarded. `not_wall_LT_lt_WT` *(row 5, N:integrate-gemini-4)*
+- **`GeminiClosureIBrokenSuitable`** CLOSURE on I: a row that breaks the closure is suitable; exact form of a failure at a limit of cuts. `broken_suitable` *(row 4, N:integrate-gemini-7)*
 - **`GeminiClosureILastCutHeads`** CLOSURE on I: the last cut with S a positive core, which facts a copy has to keep. `posCore_lastCut_eq_iff_kept` *(row 4, N:integrate-gemini-3)*
 - **`GeminiCrossRootEpsLevel`** Names up to φ(ω,0), a computable table of blocks. `names_tabPhiOm` *(row 25, N:integrate-gemini-1)*
+- **`GeminiCrossRootEpsPhiOmegaPlusOne`** Names up to φ(ω+1,0), a computable table of blocks. `names_tabOmPlusOne` *(rows 13, 25, N:integrate-gemini-7)*
 - **`GeminiCrossRootEpsTransfinite`** Names up to φ(ω,φ(ω,0)), a computable table of blocks. `names_tabTrans` *(rows 13, 25, N:integrate-gemini-4)*
 - **`GeminiCrossRootOmegaNonIsolated`** The rank of ω-pointers over certain bodies that are not isolated. *(row 7, N:integrate-gemini-2)*
+- **`GeminiCrossRootOmegaNonIsolatedGeneral`** The a·ω law for ω-pointers fails for a body with two rows. `not_forall_nonisolated_omegaPointer_mul_omega` *(row 7, N:integrate-gemini-7)*
 - **`GeminiCrossRootRestDecided`** `RestK` and `OrdR` are decided by a program. *(row 14, N:integrate-gemini-1)*
 - **`GeminiCrossRootRowOrderMonotone`** A well-quasi-order on `OrdA` along which the rank is monotone. *(row 18, N:integrate-gemini-2)*
+- **`GeminiCrossRootThirdCallExact`** The exact bound L+16 ≤ 3p for one call, for every L ≥ 14 but L = 15. `third_one_call_ge_14_ne_15` *(row 15, N:integrate-gemini-7)*
 - **`GeminiCrossRootThirdCallSevenLean`** No tape of the recursive class has a row of more than 6 entries; the bound L+16 ≤ 3p for one call, from L = 22 on. `treeIn_le_six` *(row 15, N:integrate-gemini-4)*
+- **`GeminiCrossRootThirdTwoCalls`** Two calls lead from p rows to at most 4p−9; the factor 4 is needed. `treeIn_two_calls_four` *(row 15, N:integrate-gemini-7)*
 - **`GeminiMeasLongOrders`** One measure: one moving map with sums along longer orders. `one_mover_long_orders_equiv` *(row 21, N:integrate-gemini-2)*
 - **`GeminiMeasSmallClassAudit`** One measure: single steps of the program for one moving map; the theorem itself stays by hand. *(row 29, N:integrate-gemini-2)*
 - **`GeminiMeasSmallClassLean`** One measure: copies of a pattern with sums and at most one moving map shrink to bounded seeds; the program itself stays by hand. `oneMover_shrink_bounded_seeds` *(row 29, N:integrate-gemini-5)*
 - **`GeminiMeasThreeMovers`** One measure: three moving maps with sums, the reduction. `compile3_iff_nat` *(row 21, N:integrate-gemini-2)*
+- **`GeminiMixedSeedPlaces`** Mixed: places 7 to 10 of a least chart of the seed, bounds and necessary conditions. *(row 11, N:integrate-gemini-7)*
+- **`GeminiRankWideSideFiveRows`** RANK (W): 11 of 23 tapes with five rows and width 6 give no rank above width 5; the other 12 are reduced to 9 limit tapes. *(row 3, N:integrate-gemini-7)*
+- **`GeminiRecoverMultiPoints`** RECOVER: any finite number of points, patterns without a word between points and patterns with one word. `fin_invariant_singleton` *(row 12, N:integrate-gemini-7)*
 - **`GeminiRecoverTwoPoints`** RECOVER: two points and unrelated movers, equivalent to equal tables for every n. `two_recover_iff_from_six` *(row 24, N:integrate-gemini-3)*
+- **`GeminiSeedTransport`** Mixed: one word cannot carry a small failure of the seed over to 4 and 256. `transport_destroys_failure` *(row 30, N:integrate-gemini-7)*
 - **`GeminiTrackAExactTransfer`** Track A: transfer between pairs, more settled pairs. `exactAt_root_0_11_iff_0_7` *(row 28, N:integrate-gemini-1)*
 - **`GeminiTrackAInvAndI2`** Track A: what transfer gives for i = 2. `no_rangeU_2_transfer_other_above_12` *(row 20, N:integrate-gemini-2)*
+- **`GeminiTrackAInvObstructions`** Track A: W 66 and W 108 are not in `Inv 0`. `W66_not_mem_inv_0` *(rows 20, 28, N:integrate-gemini-7)*
+- **`GeminiTrackAInvSeparation`** Track A: equal tables up to κ₄ do not decide `Inv`. `dyadic_4_separates_above_kappa4` *(rows 20, 28, N:integrate-gemini-7)*
 - **`GeminiWeakBaseAnyStepCover`** WEAK BASE: covering statements without the condition on the first row. *(row 23, N:integrate-gemini-1)*
 - **`GeminiWitnessForwardFirstCase`** WITNESSES (F): the raised family at n = 4d, first cases. `not_triple_16_256_65536` *(row 8, N:integrate-gemini-3)*
+- **`GeminiWitnessForwardFiveD`** WITNESSES (F): the raised family for d = 4 and n < 32. `every_d4_lt_32` *(rows 2, 8, 27, N:integrate-gemini-7)*
 - **`GeminiWitnessForwardSplitBoundComplete`** WITNESSES (F): the three results that `GeminiWitnessForwardSplitBound` left unproved. *(row 8, N:integrate-gemini-3)*
+
+### 5.11 Results by Dot, filed on 24 December, evening (119 modules, 14 end modules)
+
+Statements checked by one of our sessions (N:integrate-dot-1, where all modules stand by group); the proofs by Lean. Here only the modules that no other of them imports. Earlier files `Dot*` are not listed.
+
+- **`DotIClosurePositiveRepairFiniteTargetLower`** CLOSURE on I, S no positive core: the chain that narrows the first failure. `lower_to_finite_target`
+- **`DotRankWidthFiveReplayOver`** RANK: the call of one row over a pair, with any rows between. `over_grow`
+- **`DotRankWidthFiveReplayPlainFrame`** RANK: movable blocks as frames. `dotPlainPairAllows`
+- **`DotRankWidthFiveReplaySeamCopy`** RANK: copies of a word beside the seam stay aligned. `copied_aligned`
+- **`DotRankWidthFiveReplaySeamRanked`** RANK: words with aliases over a fixed prefix have a rank. `ladder_decorated_ranked`
+- **`DotRankMovingHeaderDouble`** RANK: movable blocks are closed under the second relay. `dot_block_double`
+- **`DotRankMovingHeaderNativePair`** RANK: a native pair is allowed. `dot_native_unit_allows`
+- **`DotRankMovingHeaderRouteReturn`** RANK: the route returns, and its length. `route_return_len`
+- **`DotRankMovingHeaderAliasClass`** RANK: aliases of rows with a recorded donor, to every depth. `dotAnyMacroClass`
+- **`DotRankMovingHeaderLooseAliasClass`** RANK: the same with less asked of the donor. `dotLooseAnyMacroClass`
+- **`DotRankMovingHeaderPairAlias`** RANK: aliases of a pair lead back to the pair; no rank statement. `dotAnyPairClass`
+- **`DotRankMovingHeaderD2Reduction`** RANK: D₂ has a rank iff every tape of one family has one. `D2_rank_iff_stripes`
+- **`DotWitnessRaisedBandFork`** WITNESSES (F): the raised family for d = 4, n = 16. `every_four_sixteen`
+- **`DotWitnessRaisedBandSourceClass`** WITNESSES (F): where a second source can lie. `no_source_between`
+
+### 5.12 Provisional and left out
+
+By Gemini, delivered on 16 December, filed on 24 December after small repairs of proofs; only the lists of theorems were compared, no second reader, and no target uses them (N:integrate-old). The heads of the files say what is missing.
+
+- **`TransfiniteVeblenFundSys`** Fundamental sequences for codes below the large Veblen ordinal; no Bachmann property. `fsL1_strictMono`
+- **`Wilken2026FundSeq`** `fseq` after Wilken (2026), defined, with values; not shown to be a system of fundamental sequences. `fseq_phi_omega_0`
+- **`HardyVisibilitySVO`** Fundamental sequences with the Bachmann property up to the small Veblen ordinal; no Hardy visibility. `bachmannS`
+
+In `lean/`, but in no root file:
+
+- **`GeminiCrossRootOrdECallOut`** A call leads out of `OrdE`. `call_leads_out` *(row 1, N:integrate-gemini-7)* Lean needs up to 12.3 GB for this file and `tools/build.sh` stops at 6 GB, so it was checked alone (`tools/bigrun.sh`), with the three standard axioms, and has no compiled form in the build folder. Statement checked.
+- Modules of running lanes, committed but not finished: `RoadWeakBaseGamUpBoxDef`, `RoadWeakBaseGamUpBoxKeep`, `RoadWeakBaseGamUpBoxMg`, `RoadWeakBaseGamUpBoxTop`, `RoadWeakBaseGamUpEnd`, `RoadWeakBaseGamUpNm`, `RoadWeakBaseGamUpVal`.

@@ -7,7 +7,7 @@
 ## What is missing
 
 1. **covcSent ⟹ ntSent: settled since.** `full_covc` needs that RCA₀ derives mlSent ⟹ covcSent. This is in Lean since 24 December, 22:17 (`Uni.ml_covc`, N:cover-upper); `full_covc'` has no hypothesis.
-2. **mgSent ⟹ ntSent is by hand**, tested by program. So "exactly M_Γ" is Lean from one side only.
+2. **mgSent ⟹ ntSent: settled since**, in Lean (`Uni.mg_nt`, `Uni.nt_iff_mg`, N:gamma-upper).
 3. The readings Γ₀, φ(1,1,Γ₀+1,0) are not proved and not used.
 4. No second reader. No kernel replay.
 
@@ -21,7 +21,7 @@
 | **ACA₀ with induction for all formulas does not derive mlSent ⟹ ψ** for ψ = `mgSent`, `ntSent`, `covSent`, `fuSent`, `ktSent`: `Gts.SepKG.full` | Lean |
 | With transfinite induction along M_ℓ for all formulas (`TMl`) it derives mlSent and not mgSent: `Gts.SepKG.tml_mg` | Lean |
 | The same as `full` from covcSent: `Gts.SepKG.full_covc'` | Lean, no hypothesis |
-| mgSent ⟹ ntSent | by hand; program |
+| mgSent ⟹ ntSent: `Uni.mg_nt` (N:gamma-upper) | Lean |
 
 Modules: `lean/LogicUnity/CrossRepo/RoadWeakBaseNtOrd{Sys,Map}.lean` (851 lines). Axioms: propext, Classical.choice, Quot.sound. Official build: exit 0 (`scratch/log/b1.log`). Commits 0bf36d0, c065907. Most of the two modules is made by script (`scratch/sys.py`, `map.py`) from `RoadWeakBaseCovLowSys{Def,Sen}` and `RoadWeakBaseCovLowMap`; by hand are the comparison with Γ and the labels.
 
@@ -41,10 +41,10 @@ Modules: `lean/LogicUnity/CrossRepo/RoadWeakBaseNtOrd{Sys,Map}.lean` (851 lines)
 | ntSent ⟹ covcSent | RCA₀ derives it | `Uni.nt_covc_prv` |
 | covcSent ⟹ mlSent; ntSent ⟹ mgSent ⟹ mlSent | RCA₀ derives them | `Uni.covc_ml`, `Uni.nt_mg`, `Uni.mg_ml_prv` |
 | mlSent ⟹ covcSent | Lean | `Uni.ml_covc` (N:cover-upper) |
-| mgSent ⟹ ntSent | by hand, not in Lean | `PROOF.md` |
+| mgSent ⟹ ntSent | RCA₀ derives it | `Uni.mg_nt` (N:gamma-upper) |
 | mlSent ⟹ any of mgSent, ntSent, covSent, fuSent, ktSent | ACA₀ with full induction does not derive it | `Gts.SepKG.full` |
 | covcSent ⟹ any of these five | the same | `Gts.SepKG.full_covc'` |
-| **ntSent ⟹ fuSent; fuSent ⟹ ktSent; ntSent ⟹ ktSent** | **open** | only for a direct way: if covSent holds, no function maps all terms to those of `ntSent` with embeddings reflected (`Uni.nomap_prv`) |
+| ntSent ⟹ fuSent; ntSent ⟹ ktSent; fuSent ⟹ ktSent | ACA₀ with full induction derives none of them | `Gts.OrdAG.full_nt'` (N:gamma-upper), `Gts.OrdBG.full_fu` (N:fu-upper) |
 
 ## Programs (`scratch/`)
 
@@ -58,7 +58,7 @@ Modules: `lean/LogicUnity/CrossRepo/RoadWeakBaseNtOrd{Sys,Map}.lean` (851 lines)
 ## Next steps
 
 1. Done: `full_covc'` (`RoadWeakBaseCovUpEndSep`) is `full_covc` without its hypothesis.
-2. mgSent ⟹ ntSent in Lean, after `PROOF.md`, sections 3 and 4.
+2. Done: mgSent ⟹ ntSent in Lean (N:gamma-upper).
 3. The open rows of the ladder: ntSent against fuSent and KT(Σ). Not looked at here.
 
 ## For the pages

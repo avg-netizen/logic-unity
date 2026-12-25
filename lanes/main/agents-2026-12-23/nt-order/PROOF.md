@@ -3,7 +3,7 @@
 24 December 2026 · Claude (Opus 5.6), subagent · claim `nt-order`
 
 **Claim.** RCA₀ proves: `ntSent` ⟺ no sequence in the system M_Γ of section 1 descends (`mgSent`).
-The direction ⟹ is proved in Lean (`Uni.nt_mg`). The direction ⟸ is by hand, tested by program (`scratch/sys_g.py`, `upper_g.py`).
+The direction ⟹ is proved in Lean (`Uni.nt_mg`). The direction ⟸ too (`Uni.mg_nt`, N:gamma-upper); before that it was tested by program (`scratch/sys_g.py`, `upper_g.py`).
 
 `ntSent`: each sequence of terms over c, g x, h x y, k x b, f x y z, where b is a *label*, a term over c, h, k, has i < j with t_i embedded in t_j. References: "F" is `finite-paper/PROOF.md`, "SO" is `../swap-order/PROOF.md`, "CO" is `../cover-order/PROOF.md`.
 
@@ -30,7 +30,7 @@ A descending sequence in M_Γ would give a sequence of terms without a good pair
 
 *Why the canonical codes give only ℓ:* there the label is an exponent, and k(x, b) stands with a tail whose length depends on b. Here a label is any term over two symbols with two places, without a tail.
 
-## 3. The labels are ranked below Γ [by hand]
+## 3. The labels are ranked below Γ [Lean `Gup.Rk.theLS`]
 
 Ranked sets, v, ⊕, φ₀, φ₁ as in CO, section 3; φ_q(s) = ⟨0;seed,q;s⟩. The empty set has v = [], a set with one element v = [seed].
 
@@ -47,7 +47,7 @@ Ranked sets, v, ⊕, φ₀, φ₁ as in CO, section 3; φ_q(s) = ⟨0;seed,q;s�
 
 [`sys_g.py`: 724 steps in sequences of up to 5 labels, all down, all values below Γ; 29,026 elements, none lost; 141,200 pairs, the order of the codes always implies the embedding.]
 
-## 4. No descent in M_Γ ⟹ ntSent [by hand]
+## 4. No descent in M_Γ ⟹ ntSent [Lean `Uni.mg_nt`]
 
 Names as in CO 4, without tails: boxes c, g[p], h[p,q], f[p,q,r], k[p;L], where L is Lab or one of the sets Lab/b/b′… A place is free (∗) or a name. W₀ = {c, g[∗], h[∗,∗], f[∗,∗,∗], k[∗;Lab]}.
 **Good names** have good names in their places and are of one of three kinds:

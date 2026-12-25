@@ -18,7 +18,8 @@ import LogicUnity.CrossRepo.RoadWeakBaseNtySen
 import LogicUnity.CrossRepo.RoadWeakBaseOnlSen
 import LogicUnity.CrossRepo.RoadWeakBaseOnlStd
 import LogicUnity.CrossRepo.RoadWeakBaseOrdACov
-import LogicUnity.CrossRepo.RoadWeakBasePatRef
+import LogicUnity.CrossRepo.RoadWeakBasePatEq
+import LogicUnity.CrossRepo.RoadWeakBasePatNat
 import LogicUnity.CrossRepo.RoadWeakBaseRetDep
 import LogicUnity.CrossRepo.RoadWeakBaseSepFGEnd
 import LogicUnity.CrossRepo.RoadWeakBaseSepGOrd
@@ -35,13 +36,14 @@ import LogicUnity.CrossRepo.RoadWeakBaseUnpSetUCon
 import LogicUnity.CrossRepo.RoadWeakBaseUnpTiEach
 import LogicUnity.CrossRepo.RoadWeakBaseUnpTiEmb
 import LogicUnity.CrossRepo.RoadWeakBaseUnprovPaCon
+import LogicUnity.CrossRepo.GeminiWeakBaseAnyStepCover
 /-!
 # Root file: RCA₀ (`lanes/main/weak-base/EXPOSITION.md`)
 
-Imports the 37 end modules of the track and proves nothing: whoever builds this file builds all 608 modules of the track, 4295 modules of the project in all (6 of Mixed, 101 of OneMeasure, 608 of CrossRoot among them).
+Imports the 38 end modules of the track and proves nothing: whoever builds this file builds all 614 modules of the track, 4301 modules of the project in all (6 of Mixed, 101 of OneMeasure, 608 of CrossRoot among them).
 Written by `lanes/main/agents-2026-12-23/check-gemini-3/scratch/roots.py`; run it again when a module is added. An end module is one that no other module of the track imports.
 
-**By other agents.** No module by Gemini or Dot is named here; these come in through others. To come in means that a module is imported, not that a result of the track rests on it, and building it is no reading of its statements.
+**By other agents.** Imported by name, as results of their own: `GeminiWeakBaseAnyStepCover` (by Gemini, statements checked by us; no module of ours uses them). All others by Gemini or Dot come in through modules of ours. To come in means that a module is imported, not that a result of the track rests on it, and building it is no reading of its statements.
 * Gemini, by the name of the module: `GeminiCrossRootEpsBlocks`, `GeminiCrossRootNamesBridge`, `GeminiCrossRootRowOrder`, `GeminiCrossRootRowOrderMonotone`, `GeminiFiniteProofL1`, `GeminiFiniteProofL2`, `GeminiFiniteProofS2`, `GeminiFiniteProofWired`, `GeminiWeakBaseAnyStepCover`.
 * Gemini, by the author line of a note (`tracks/A-reflection-algebra/notes`), 95; a lower bound:
 AlgebraGappedShift AnswerCoreFirstChainThreshold AppFiniteCriticalAction AppFiniteLimitTransport AppFiniteMTransport AppFiniteSourceSupply
