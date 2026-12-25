@@ -13,6 +13,7 @@ consists of the points of least sets, the values (`Value`) are their largest poi
 * `walls_are_values_iff`: the hard walls below the supremum of the core are the values if and only if the core has no gap.
 * `gap_wall`: from a gap `x` of the core, a hard wall below a point of the core that is no value.
 * `core_eq`, `core_eq_two`: for orders 3 and 2 this core is `sourceCore`, the one by isomorphic copies (uses `minimal_exact_add`).
+* `exists_copy`: for order 3, below every covering there is an isomorphic copy inside the core.
 -/
 
 namespace LogicUnity.CrossRepo.RoadWallsAddCore
@@ -481,8 +482,40 @@ theorem core_eq (hR : presents (· ≤ 3) true R) (x : O) : Core R 3 x ↔ x ∈
 theorem core_eq_two (hR : presents (· ≤ 2) true R) (x : O) : Core R 2 x ↔ x ∈ sourceCore 2 true R :=
   core_eq_of_exact hR (fun _ _ hU m => minimal_exact_add_two hR hU m) x
 
+/-- The image of a minimal covering is a least set. -/
+theorem image_minSet (hU : AddClosed (U : Set O)) (m : AMin R n U f) : MinSet R n (U.image f) := by
+  have mem : ∀ {x}, x ∈ U → f x ∈ U.image f := fun h => Finset.mem_image_of_mem f h
+  refine ⟨fun z hz d => ?_, cov_id _, fun g c le z hz => ?_⟩
+  · obtain ⟨x, hx, rfl⟩ := Finset.mem_image.1 (Finset.mem_coe.1 hz)
+    have h0 : x ≠ 0 := fun h => by
+      obtain ⟨a, _, l, -⟩ := d
+      rw [h, m.1.zero (h ▸ hx)] at l; exact absurd l not_lt_zero
+    have ni : ¬ Ind x := fun hi => by
+      obtain ⟨a, b, l1, l2, e⟩ := d
+      exact Ind.not_split (m.1.ind x hx hi) l1 l2 e
+    obtain ⟨a, ha, b, hb, l1, l2, e⟩ := hU x hx (split h0 ni)
+    exact ⟨_, mem ha, _, mem hb, m.1.mono a ha x hx l1, m.1.mono b hb x hx l2, m.1.add a ha b hb x hx e⟩
+  · obtain ⟨x, hx, rfl⟩ := Finset.mem_image.1 hz
+    refine m.2 (g ∘ f) ⟨fun x hx y hy l => c.mono _ (mem hx) _ (mem hy) (m.1.mono x hx y hy l), fun h => ?_, ?_, ?_, ?_⟩
+      (fun y hy => le _ (mem hy)) x hx
+    · have := m.1.zero h
+      exact (congrArg g this).trans (c.zero (this ▸ mem h))
+    · exact fun x hx y hy z hz e => c.add _ (mem hx) _ (mem hy) _ (mem hz) (m.1.add x hx y hy z hz e)
+    · exact fun x hx i => c.ind _ (mem hx) (m.1.ind x hx i)
+    · exact fun x hx y hy k k1 kn r => c.row _ (mem hx) _ (mem hy) k k1 kn (m.1.row x hx y hy k k1 kn r)
+
+/-- **Order 3 with addition: below every covering of a closed finite set there is an isomorphic copy, and it lies in the core.** -/
+theorem exists_copy (hR : presents (· ≤ 3) true R) (hU : AddClosed (U : Set O)) (c : ACov R 3 U f) :
+    ∃ u, AMin R 3 U u ∧ (∀ x ∈ U, u x ≤ f x) ∧ (∀ x ∈ U, u x ∈ sourceCore 3 true R) ∧
+      (∀ x ∈ U, ∀ y ∈ U, ∀ k, 1 ≤ k → k ≤ 3 → (R k (u x) (u y) ↔ R k x y)) ∧
+      ∀ x ∈ U, ∀ y ∈ U, ∀ z ∈ U, u x + u y = u z ↔ x + y = z := by
+  obtain ⟨u, m, le⟩ := exists_min_below c
+  exact ⟨u, m, le, fun x hx => (core_eq hR _).1 ⟨_, image_minSet hU m, Finset.mem_image_of_mem u hx⟩,
+    minimal_exact_add hR hU m, fun x hx y hy z hz => add_iff hU m.1 hx hy hz⟩
+
 #print axioms value_iff
 #print axioms walls_are_values_iff
 #print axioms core_eq
+#print axioms exists_copy
 
 end LogicUnity.CrossRepo.RoadWallsAddCore
