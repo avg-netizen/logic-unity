@@ -1,0 +1,89 @@
+FACTS  
+  cases  a: 61500, b: 56617, c: 60838, d: 20891, d, first difference p: 2786, d, first difference q: 2782, d, first difference s: 1158, d, first difference stage: 14165 
+  FAILED none
+FACTS without the conditions in (b), (d) 
+  cases  a: 61500, b: 60838, c: 60838, d: 28492, d, first difference p: 2786, d, first difference q: 2782, d, first difference s: 1158, d, first difference stage: 21766 
+  FAILED b: 152, d: 7601
+STEP (as in the proof) 
+  cases  5: 13307, 6: 480, allowed: 382935, names: 6071, random names: 1920 
+  FAILED none
+    W0/f kind 0                  63
+    W0/g kind 3                  123
+    W0/h kind 2                  150
+    W0/k kind 2                  144
+    kind 0  f  0 free            129
+    kind 0  f  1 free            170
+    kind 0  f  2 free            241
+    kind 0  g  0 free            347
+    kind 0  g  1 free            494
+    kind 0  h  0 free            226
+    kind 0  h  1 free            495
+    kind 0  h  2 free            288
+    kind 0  k  0 free            175
+    kind 0  k  1 free            421
+    kind 0  k  2 free            303
+    kind 1  f  0 free            145
+    kind 1  f  1 free            211
+    kind 1  f  3 free            493
+    kind 1  g  0 free            345
+    kind 1  g  1 free            392
+    kind 1  h  0 free            246
+    kind 1  h  1 free            619
+    kind 1  k  0 free            338
+    kind 1  k  1 free            668
+    kind 1 -> 0 by f             493
+    kind 1 -> 1 by f             356
+    kind 1 -> 1 by g             737
+    kind 1 -> 1 by h             865
+    kind 1 -> 1 by k             1006
+    kind 2  f  0 free            103
+    kind 2  f  1 free            166
+    kind 2  f  3 free            451
+    kind 2  g  0 free            209
+    kind 2  g  1 free            378
+    kind 2  h  0 free            186
+    kind 2  h  1 free            347
+    kind 2  h  2 free            528
+    kind 2  k  0 free            184
+    kind 2  k  1 free            371
+    kind 2  k  2 free            582
+    kind 2 -> 0 by f             451
+    kind 2 -> 1 by h             528
+    kind 2 -> 1 by k             582
+    kind 2 -> 2 by f             269
+    kind 2 -> 2 by g             587
+    kind 2 -> 2 by h             533
+    kind 2 -> 2 by k             555
+    kind 3  f  0 free            127
+    kind 3  f  3 free            338
+    kind 3  g  0 free            338
+    kind 3  h  0 free            301
+    kind 3  h  2 free            821
+    kind 3  k  0 free            290
+    kind 3  k  2 free            841
+    kind 3 -> 0 by f             338
+    kind 3 -> 2 by h             821
+    kind 3 -> 2 by k             841
+    kind 3 -> 3 by f             127
+    kind 3 -> 3 by g             338
+    kind 3 -> 3 by h             301
+    kind 3 -> 3 by k             290
+STEP nostage3 
+  cases  5: 3314, 6: 120, allowed: 93638, names: 1516, random names: 480 
+  FAILED 3a new box: l free and m < m(B), or fewer free: 112, 3b values in a new box < V(W): 419, 4b sum l falls: 112, 4c atoms below l are < V(W): 375, 5b V(W/t) < V(W): 626
+STEP noq2 
+  cases  5: 3314, 6: 120, allowed: 93638, names: 1516, random names: 480 
+  FAILED 2d atoms of A0,A1,A2 < V(W): 156, 3a new box: l free and m < m(B), or fewer free: 464, 3b values in a new box < V(W): 580, 4b sum l falls: 464, 4c atoms below l are < V(W): 491, 5b V(W/t) < V(W): 1012
+STEP noseed 
+  cases  5: 3314, 6: 120, allowed: 93638, names: 1516, random names: 480 
+  FAILED none
+STEP loose 
+  cases  5: 3300, 6: 120, allowed: 92636, names: 1516, random names: 480 
+  FAILED 2d atoms of A0,A1,A2 < V(W): 20, 3b values in a new box < V(W): 225, 4c atoms below l are < V(W): 230, 5b V(W/t) < V(W): 298
+STEP lose 
+  cases  5: 3184, 6: 120, allowed: 84470, names: 1437, random names: 480 
+  FAILED A allowed term lost: 3870
+
+real	1m6.196s
+user	1m5.574s
+sys	0m0.317s

@@ -21,7 +21,7 @@ M_Γ is the part with q ≤ Γ at stage 2 and without stage 3. In words F ends a
 
 I u in I v ⟹ u ≤ v: SO, Lemma D. The stages 0 and 1 are the same, the last stage is as stage 2 there, and the new stage 2 is as stage 1 with k for h. Between two different symbols of h, k, g nothing goes in at the root, so a term goes into a part, and the parts are images of q′ ≤ v and of ⟨0;seed,q′;s′⟩ ≤ v. ∎
 
-**Upper side.** Names as in SO 2, with boxes c, g[p], h[p,q], k[p,q], f[p,q,r]. A_i, m(b), R as there. Kinds and values:
+**Upper side.** [Written out completely in `../fu-upper/PROOF.md`; what follows is the sketch.] Names as in SO 2, with boxes c, g[p], h[p,q], k[p,q], f[p,q,r]. A_i, m(b), R as there. Kinds and values:
 
 | Kind | In W | V(W) |
 |---|---|---|
