@@ -31,7 +31,7 @@ The user: "yes, start the lanes again, beginning with the M_Γ link". No end was
 
 | Slot | Targets since then |
 |---|---|
-| A | patterns-matrices, done 23:19 (5490aff; by hand: κ_N ≥ the matrices with N rows); matrix-lower: this in Lean, with B (running) |
+| A | patterns-matrices, done 23:19 (5490aff; by hand: κ_N ≥ the matrices with N rows); matrix-lower: this in Lean, with B, done 25 December 00:25 (`PatMat.type_std_le`); walls3-matrices: WALLS3, reopened (running) |
 | B | gamma-upper, section 3: the labels are ranked below Γ, done 23:16; matrix-lower, the expansion of matrices, done 25 December 00:22 (5fc9f51: Lemma 2.5, order of the standard matrices); kt-upper, the lower side for K⁺ (running) |
 | C | gamma-upper, the names and "each term is in W/t", done 23:15 (a032dee, 2a97ad7); next-needs-3, done 25 December (215b236, `NOTE-2.md`: only RANK and part (a) of "One measure" have a free step of their own); matrix-tapes: Bashicu matrices into valid tapes, two rows first (running) |
 | D | gamma-upper, lead: definitions, the value falls, the end mgSent ⟹ ntSent, done 23:27 (2f01cdb: `Uni.nt_iff_mg`); size bound for its names, with E (running) |

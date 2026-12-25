@@ -138,7 +138,7 @@ A level counts as finished only with both, or with a representation theorem for 
 
 *Has:* Partial order-three comparison when either value is below (b+1)·ω^ω (A-R2245–2251); signed positions (A-R2233–2238); WQO criteria on height ideals (A-R2229–2231).
 
-*Lacks:* Global recognition and comparison. WALLS3 is parked until `matrix-lower` is proved in Lean, and is then reopened (user, 2026-12-25).
+*Lacks:* Global recognition and comparison. WALLS3 is reopened (user, 2026-12-25; claim `walls3-matrices`): the patterns of order N are at least as long as the standard Bashicu matrices with N rows (`PatMat.type_std_le` [Lean], N:matrix-lower), so for N = 3 there are named points in the open interval.
 
 ### 2a. Native E and I
 
@@ -609,7 +609,7 @@ Upper part [Lean, no ordinals] (`RoadFiniteProofUpChain`, `covers_iff_emb`). Low
 
 *Target:* Order-three pairs with both values outside the proved interval; additive base
 
-*Gate:* a moving consumer, or the WALLS3 reopening condition
+*Gate:* a moving consumer, or WALLS3, reopened 2026-12-25
 
 ### NAMES FORGOTTEN
 
@@ -647,7 +647,7 @@ Results stay available. Each row says what would reopen it.
 
 | Pruned | Why | Reopens if |
 |---|---|---|
-| **Standing user decisions.** The SHELVED block (ZFC rank existence, G35(a,b), G38, weaker rank hypotheses); WALLS3 parked (2026-12-18), to be reopened when `matrix-lower` is proved in Lean (user, 2026-12-25); `A = C` demoted (2026-12-18, since proved) | user decisions | the user asks, or the stated reopening condition is met (WALLS3: a description of pure R₃ on `[T·ω^ω, coreBoundN 3)`) |
+| **Standing user decisions.** The SHELVED block (ZFC rank existence, G35(a,b), G38, weaker rank hypotheses); WALLS3 parked (2026-12-18), reopened (2026-12-25); `A = C` demoted (2026-12-18, since proved) | user decisions | the user asks, or the stated reopening condition is met (WALLS3: a description of pure R₃ on `[T·ω^ω, coreBoundN 3)`) |
 | CONE (`B = O`) | done: `rank_bo`, A-R1800, no large-cardinal premise | never; an inverse decoder from ranks to walks would be a new target with its own consumer |
 | HEIGHT (`C = W`), `W = O`, `A = C` | done: A-R1805, 1816, 1819 | never |
 | ALGEBRA as posed (between-seed mover on the old iterate) | answered: no global solution for that pair (A-R1589); application exists on an enlargement (A-R1660), in the initial model under total F (A-R1625–1629) and on actual rank maps (A-R1841) | never as posed; what survives is RECOVER and WITNESSES |

@@ -28,7 +28,7 @@ Repository: `/home/other/storage/projects/palace2/projects/logic-unity` (own git
 4. Claims: your claim file is already filed in `/home/other/storage/projects/palace2/_Inbox/gemini/logic-unity/claims/`. At the end set
    `Status: DONE` or `RELEASED` in it and add `End:` and `Result [Lean]:` lines. Never delete or rename claim files. Stay out of targets
    others hold: rows reader for `rows_rank` and uninscribed steps (Gemini), crossing-omega and unstable bodies (Dot), RECOVER (Gemini),
-   RANK width six (Dot). Do not take up: SHELVED items, WALLS3 (until `matrix-lower` is proved in Lean; then reopened by the user, 25 December, and given out by the coordinator), WILKEN-BRIDGE, the "Later" table, MIXED-MINIMA, WITNESSES (F),
+   RANK width six (Dot). Do not take up: SHELVED items, WALLS3 (reopened by the user, 25 December; only lane A and whom it is given to by the coordinator), WILKEN-BRIDGE, the "Later" table, MIXED-MINIMA, WITNESSES (F),
    parts/letters/steps of rank below C.
 5. Never delete anything under `palace2` (its rules say archive, not delete); do not run `rm` there. Do not edit or commit files you did
    not create, except `ROADMAP.md` through the tool. Never `git add -A`, never push, no branches, no stash, no reset.
