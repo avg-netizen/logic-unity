@@ -1,0 +1,1 @@
+21:23, 24 December 2026: memory and swap are used up. While this file is here, check.sh and build.sh wait. The main thread moves it away (to PAUSE.off) when Lean may run again.
