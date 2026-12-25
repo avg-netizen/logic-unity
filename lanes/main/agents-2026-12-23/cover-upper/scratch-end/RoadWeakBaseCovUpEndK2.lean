@@ -1,4 +1,4 @@
--- DRAFT, NOT CHECKED (2026-12-24): the last complete run gave one error, in `down2` (an unknown name); it was replaced afterwards, but no run has passed.
+-- SUPERSEDED (2026-12-24): the built version is lean/LogicUnity/CrossRepo/RoadWeakBaseCovUpEndK2.lean.
 import RoadWeakBaseCovUpEndHit
 
 /-!

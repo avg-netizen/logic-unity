@@ -1,4 +1,4 @@
--- Checked once with Lean (exit 0, standard axioms, 2026-12-24 21:10); not in the library: no official build yet.
+-- SUPERSEDED (2026-12-24): the built version is lean/LogicUnity/CrossRepo/RoadWeakBaseCovUpEndHit.lean.
 import RoadWeakBaseCovUpEndCn
 import LogicUnity.CrossRepo.RoadWeakBaseCovUpBoxKeep
 

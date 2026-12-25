@@ -1,4 +1,4 @@
--- DRAFT, NOT CHECKED (2026-12-24): never run in Lean; needs RoadWeakBaseCovUpEndK2 (also a draft) and lane B's RoadWeakBaseCovUpSys with `Dw`.
+-- SUPERSEDED (2026-12-24): the built version is lean/LogicUnity/CrossRepo/RoadWeakBaseCovUpEndFin.lean.
 import RoadWeakBaseCovUpEndK2
 import LogicUnity.CrossRepo.RoadWeakBaseCovUpSys
 
