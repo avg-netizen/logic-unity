@@ -1,0 +1,9 @@
+import LogicUnity.CrossRepo.RoadRootWeakBase
+import LogicUnity.CrossRepo.RoadWeakBaseSepGSep
+import LogicUnity.CrossRepo.RoadWeakBaseSepFGEnd
+import LogicUnity.CrossRepo.RoadWeakBaseExprCodType
+import LogicUnity.CrossRepo.RoadWeakBaseMTypePhi
+import LogicUnity.CrossRepo.RoadWeakBaseTibCAca
+import LogicUnity.CrossRepo.RoadWeakBaseFinSepMain
+#print axioms LogicUnity.CrossRepo.WeakBase.FinSep.finite_sep
+#print axioms LogicUnity.CrossRepo.WeakBase.FinSep.fou_ftm_prv
