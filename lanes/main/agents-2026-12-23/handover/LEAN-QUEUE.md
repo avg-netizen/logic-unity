@@ -8,6 +8,6 @@ In this order:
 2. **The full build** (`last-build/NOTE.md`): needs 20 GB. If 1 is done first, it is included.
 3. **Patterns of order 2** (`patterns-lean/NOTE.md`): drafts `Sen`, `Nat`, `Cov`, `Iff`, `Eq`.
 4. **The form with h does not give the one for tapes: done**, 24 December, 22:18 (fcc5c55, 11f3b5f; claim `finite-tapes-h`). `FinTap.flm_sep`, `flm_sep_pa` are built on the main machine.
-5. **The two highest separations** (`kt-order/NOTE.md`): module `Top` and the two ports, 21 modules written by scripts.
+5. **The two highest separations: done**, 24 December, 22:25 (1da1043, fef2b01, e6750b9; claim `kt-order`), from the well-orders of M_Γ and F, not from the sentences. `Gts.OrdAG.full`, `Gts.OrdBG.full` are built on the main machine; axioms propext, Classical.choice, Quot.sound.
 
 Nothing in a draft may be cited before Lean has accepted it.
