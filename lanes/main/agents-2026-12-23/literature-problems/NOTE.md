@@ -54,6 +54,8 @@ print, and I have not examined it.
 | Phyrion1343/WO-PTO-Lean | Lean: exact ordinals of some theories as ranks of single 1-Y expressions | no. 7 |
 | hzyhhzy/column-ordinal-notations-hzy | many notation systems with well-ordering proofs, some up to the ordinal of Z_ω; also candidates and pseudo-orders | background only |
 
+**Worked out since:** no. 1 in N:laver-periods (`../laver-periods/NOTE.md`, `TEXT.md`); section 2 in N:patterns-matrices; the outside projects in N:outside-z2.
+
 ## 3. The ten best
 
 Ordered by strength of the connection and by how soon present methods could reach the problem.
