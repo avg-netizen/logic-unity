@@ -47,7 +47,7 @@ Can the well-ordered model itself serve? Let E be a well-order with ⊑₁, ⊑�
 
 **It cannot be repaired by better rules.**
 
-> **Proposition** [hand, from Lean]. For no set of sound rules is it true that P^∞ is isomorphic to an initial segment of R₃⁺ for every least set P.
+> **Proposition** [Lean since 25 December, later: `RoadRulesGap.no_generation`, all n ≥ 3, pure and with addition; `../rules-gap/NOTE.md`]. For no set of sound rules is it true that P^∞ is isomorphic to an initial segment of R₃⁺ for every least set P.
 
 *Proof.* The core of R₃⁺ has a gap: a < b, b in the core, a not (`RoadOrderThreePlainProof.gap`). Let P be a least set with b ∈ P, and h an isomorphism of P^∞ onto an initial segment λ. A covering g of Pₙ extends to an increasing map of P^∞ into the ordinals, so h ≤ g on Pₙ. So each h[Pₙ] lies below all its coverings, and all ordinals < λ are in the core. The identity is a covering of P, so h ≤ id on P; and h is a covering of the least set P, so h = id on P. So a < b < λ, and a is in the core. Contradiction. ∎
 
@@ -110,6 +110,6 @@ Here 𝕂 is the class of models with marks for row one only, in which the point
 ## 6. What could be done without touching the closed rows
 
 - Write out section 4. Result: "the generated part of Core(R₃⁺) has type |Π¹₃-CA₀|", and the conditional theorem with the right theory.
-- The proposition of section 2 in Lean; it is short, from `gap` and `least_add`.
+- (Done: the proposition of section 2 in Lean, `../rules-gap/NOTE.md`.)
 
 Page texts: `texts.py` (not applied).
