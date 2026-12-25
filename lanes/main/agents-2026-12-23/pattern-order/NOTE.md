@@ -209,3 +209,7 @@ P satisfies (T): its only ≤₃ are p₁ ≤₃ p₂ and p₀ ≤₃ p₃, and 
 
 For rows 1 and 2 the set of ≤ₘ-successors of a point is closed under limits. For row 3 I have no proof and no counterexample: if z ≤₃ δᵢ and the δᵢ tend to δ, a Π₂ statement true in δ need not hold in the δᵢ, unless δᵢ ≤₁ δ. In P the copies of p₃ have no ≤₁ to p₁, since p₃ has none to p₄.
 So the next question is: **are limits of ≤₃-successors that have a ≤₂-successor themselves ≤₃-successors?** Yes gives a new sound rule. No would need a rule that produces P from A. This says nothing on row 33.
+
+**Answer (25 December, N:check-limit-three): no.** There are a < β < γ with β a limit of ≤₃-successors of a, β ≤₃ γ (so β ≤₂ γ), and not a ≤₃ β, in the pure structure and in the one with addition
+(`rowThree_limit_with_rowThree_succ_false_all` [Lean, by Gemini, second reader N:check-limit-three]). So the relation p₀ ≤₃ p₁ may not be added at the same points as a law. The pair (A, P) is not decided by this: the example is not shown to be the least covering of P,
+and equality is possible, not proved.
