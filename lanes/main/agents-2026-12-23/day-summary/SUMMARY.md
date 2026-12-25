@@ -118,7 +118,7 @@ From 23 December 22:09 to 24 December 22:10 CST. **State of this page: 24 Decemb
 | | nor the covering of all recognized tapes from the well-order of M_ℓ | `Gts.SepKG.full` | ours | no | none |
 | | covering of the canonical codes → well-order of M_ℓ; covering of all recognized tapes → well-order of M_Γ | `Uni.covc_ml`, `Uni.nt_mg` | ours | no | none |
 | | the finite statement with h does not follow from the one without | `FinSep.finite_sep`, `finite_sep_pa`, `infinite_sep` | ours | no | none |
-| | the finite form for tapes implies the finite statement with h; that the converse is not derivable is only an unchecked draft | `flm_fou_prv`, `tape_sep` | ours | no | none |
+| | the finite form for tapes implies the finite statement with h; ACA₀ with induction for all formulas does not derive the converse | `flm_fou_prv`, `flm_sep` | ours | no | none |
 | | order types φ(1,0,1,0) and φ(1,1,1,0) of the two systems of point 1 | `Std.expr_type`, `Std.Mt.mo_type`, `Std.Mt.xi_eq` | ours; the first uses modules by other models | no | none |
 | | the finite statement on terms is true; it implies no contradiction in the system with set variables | `ftm_nat`, `ftm_u2_prv` | ours | the statement: read-unprovable; the implication: no | none |
 | | it is equivalent to a finite statement on descents of codes | `ftm_fnd_iff_prv` | ours | no | none |
