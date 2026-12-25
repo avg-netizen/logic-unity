@@ -1,12 +1,12 @@
 # What the run of 23 to 24 December 2026 brought
 
-From 23 December 22:09 to 24 December 22:10 CST. **State of this page: 24 December, 21:12.** Claude (Opus 5.6). No research of its own: every line repeats a project page or a Lean statement.
+From 23 December 22:09 to 24 December 22:10 CST. **State of this page: 24 December, 21:23.** Claude (Opus 5.6). No research of its own: every line repeats a project page or a Lean statement.
 
 ## Missing, and open
 
 * **None of the nine open main targets was closed** (section 1).
-* A few lanes still run until 22:10 (list at the end of the next section). What they hand back later is not in this page.
-* **Most results of this evening have no second reader yet**, "no" in section 2: nobody but the author has compared the statement with the text. Lean has checked the proofs.
+* All Lean runs of ours were stopped at 21:22, because the computer had no memory left. Four pieces of work are unfinished (list at the end of the next section).
+* **Most results of this evening have no second reader yet**, "no" in section 2: nobody but the author has compared the statement with the text. Lean has checked the proofs, except where a line says "by hand" or "not checked".
 * All second readers were sessions of Claude, with one exception (Gemini, for one proof by hand). No person and no outside model has read the work.
 * Open after this evening: whether Π¹₁-CA₀ is needed for any of the statements in points 1 to 7; the converses by hand in the table of point 7, in Lean; whether the last two steps of that table are strict; one sentence, in place of a list with one sentence for each θ, for the exact strength in point 5.
 
@@ -26,27 +26,28 @@ From 23 December 22:09 to 24 December 22:10 CST. **State of this page: 24 Decemb
    |---|---|---|---|---|
    | Kruskal's theorem, terms over c, g, f | canonical codes | Lean | Lean | |
    | the same with h | M | Lean | Lean | Lean (`Gts.SepFG.full`) |
-   | covering of the canonical codes | M_ℓ | Lean (`covc_ml`) | by hand; in work in Lean, see below | Lean (`Gts.SepHG.full`) |
+   | covering of the canonical codes | M_ℓ | Lean (`covc_ml`) | by hand; in Lean but for one lemma, see below | Lean (`Gts.SepHG.full`) |
    | covering of all recognized tapes | M_Γ | Lean (`nt_mg`) | by hand | from the well-order of M_ℓ: Lean (`Gts.SepKG.full`); from the covering: as soon as the ⟸ above is in Lean |
    | Kruskal's theorem, all terms over c, g, h, k, f | F | Lean (`fu_ft_prv`) | by hand | open |
    | Kruskal's theorem for Σ, the hypothesis of the finite proof | K | Lean (`kt_kk_prv`) | by hand | open |
 
    "By hand" also means tested by program. That F is longer than M_Γ, and K longer than F, is by hand as well. No row has a second reader. Notes: N:cover-order, N:cover-upper, N:nt-order, N:fu-order.
-8. **Patterns of resemblance** [by hand and by program, N:patterns-ii4; that covered words are embedded terms is in Lean for models of RCA₀, the rest in work, N:patterns-lean]. There are two classes of patterns of order 2 whose covering is as strong as the two cases of Kruskal's theorem in point 1. They were made for this purpose; for the natural class only bounds are known.
+8. **Patterns of resemblance** [by hand and by program, N:patterns-ii4; the map between terms and patterns is in Lean, the equivalences are not, N:patterns-lean]. There are two classes of patterns of order 2 whose covering is as strong as the two cases of Kruskal's theorem in point 1. They were made for this purpose; for the natural class only bounds are known.
 9. **CROSS-ROOT: a larger class of tapes, `OrdG`** [Lean]. It adds rows that keep the rank or only raise a factor ω. One program finds for each tape of `OrdG` a tape of the class `OrdE` with the same rank (`finds_ordG`); so names for the two classes are one question, still open. Of the 336 tapes with 7 rows 19 stay outside.
 10. **The Gemini run of these days ended at 16:48** (N:integrate-gemini-6). A new one began this evening; nothing of it is in this page. Of its 121 claims since 22 December 84 are done, 32 withdrawn, 5 cut off; the five drafts prove nothing that we could use. Not read by us: the result on row 30 and twenty older claims; no page may use them before a check. The user decides about row 30.
 11. **A text for a logician outside the project** on points 1 to 3: [`kruskal-text/TEXT.md`](../kruskal-text/TEXT.md). The user decides whether it goes out; nothing was sent.
 12. **A search for published open problems near the programme**, asked for by the user: N:literature-problems. 47 problems, ten of them described in detail. None is solved by our results as its authors probably mean it; one conjecture seems to fail as printed, by a published bound and a proof of ours by hand. The note also names two projects by others, of December 2026, with Lean proofs on Bashicu matrices and full second-order arithmetic; we have read their descriptions and not checked the proofs.
 
-**In work until 22:10**
+**Unfinished at the stop**
 
 | Lane | Question | State |
 |---|---|---|
-| `cover-upper` | The ⟸ of the third row in point 7, in Lean | Done: the ranked sets of labels, with values that go down; the terms and tapes behind it; the names with boxes. `quo_keep` (the quotient of a set of labels loses nothing), and Lemma 5. Missing at 21:12: Lemma 6 (names go down) in kind 2; that the values of good names are in M_ℓ; the first name; the theorem itself |
-| `patterns-lean` | Point 8 in Lean | one direction is done |
-| `finite-tapes-h` | The finite form of covering for tapes, compared with the longer systems | a first step in Lean: the finite form for descents in M_ℓ implies that a system with transfinite induction along M has no contradiction |
+| `cover-upper` | The ⟸ of the third row in point 7, in Lean | In Lean: the terms and tapes behind it, the names with boxes and Lemma 5, that a quotient of a set of labels is smaller and loses nothing (`quo_lt`, `quo_keep`), and that the values are in M_ℓ (`ml_V`). Written, not checked: the first name, and the rest of Lemma 6 (each step makes the name smaller), which is the only hypothesis left |
+| `kt-order` | The last two rows in point 7 | The ⟹ is in Lean for both. That ACA₀ does not derive one row from the row before is not carried out |
+| `patterns-lean` | Point 8 in Lean | The map between terms and patterns is in Lean, on ℕ and in models of RCA₀. The equivalences as sentences are not |
+| `last-build` | A full build of all modules | Not run since 17:40; prepared in N:last-build |
 
-**Interruptions.** At 20:16 and at 21:03 the memory and the swap of the computer were used up. The first time a helper script of one of our lanes had a part in it. The second time all our own Lean runs were stopped and repeated later; no result was lost. Our tools now start a run only when 10 GB are free.
+**Interruptions.** The memory and the swap of the computer were used up at 20:16, at 21:02 and from 21:12 to 21:22. The first time a helper script of one of our lanes had a part in it. At 21:22 all our Lean runs were stopped.
 
 ## 1. The main targets
 
@@ -193,12 +194,12 @@ After rows 31 and 32 the other trials on the same targets were ended by us; two 
 
 ## 4. Numbers
 
-At 21:12, for all agents on this branch. `bash lanes/main/agents-2026-12-23/day-summary/counts.sh` prints them again; it counts up to 22:10 or to the time given.
+At 21:23, for all agents on this branch. `bash lanes/main/agents-2026-12-23/day-summary/counts.sh` prints them again; it counts up to 22:10 or to the time given.
 
 | Number | Value | Command |
 |---|---|---|
-| commits | 1185 | `git rev-list --count 1d835ea..3bbbef1 -- .` |
-| new Lean files | 1066: 893 `Road*`, 47 `Gemini*`, 124 `Dot*`, 2 others | `git diff --diff-filter=A --no-renames --name-only 1d835ea 3bbbef1 -- lean` |
+| commits | 1191 | `git rev-list --count 1d835ea..e858abb -- .` |
+| new Lean files | 1067: 894 `Road*`, 47 `Gemini*`, 124 `Dot*`, 2 others | `git diff --diff-filter=A --no-renames --name-only 1d835ea e858abb -- lean` |
 | stops by a safeguard | 10 (rows 23 to 32) | `counts.sh` |
 | last full build | 16466 jobs, exit 0, at commit 4ad90e5 (17:40) | `cat lanes/main/agents-2026-12-23/unprovable-rest/scratch/build-tail.txt` |
 | own modules that import together | 1824, with the three usual axioms only | `wc -l lanes/main/agents-2026-12-23/unprovable-rest/scratch/own.txt` |
