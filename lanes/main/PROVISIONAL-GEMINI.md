@@ -70,7 +70,7 @@ Result of a check: *holds as stated*, *holds, but says less* (with the right wor
 
 **Checked 24 December, N:check-rank-width:** `GeminiRankWidthFiveContinuation` holds as stated, and no rank occurs in it. `GeminiRankWidthAllNarrowClosure` holds; the part on R was known (A-R2047), the version at fixed width n ≥ 6 is new, the alternatives at width 5 say less than the header. Neither decides (W) at any width; the first open width is 5.
 
-**Dot's results that import Gemini modules** are provisional for the same reason: the 69 modules on I (24 December, not filed). The main statements of the 48 on E are checked and hold; the final chain there uses nothing of Gemini's (N:check-closure-e).
+**Dot's results of 24 December are filed, and their statements are checked** (N:integrate-dot-1): 69 modules on I, 47 on rows of width 5, 3 on the raised family of (F). The Gemini modules that they use were checked before. Only by hand, not read, so provisional: Dot's memo 2020 on header ladders with longer intervals. The main statements of the 48 on E are checked and hold; the final chain there uses nothing of Gemini's (N:check-closure-e).
 
 **Unfinished drafts of Gemini, 24 December. The run is over (17:25), so these five are cut off for good** (claims still CLAIMED, no memo; not filed; only the header was compared with the list of theorems, N:integrate-gemini-6). Somebody else can take them up. All in `_Inbox/gemini/logic-unity/`:
 
