@@ -34,11 +34,10 @@ theorem mapR_first {f : ℕ → ℕ} (m : StrictMono f) {r : DRow} {a : ℕ} (h 
   obtain ⟨y, hy, rfl⟩ := mem_image.mp hx
   exact m.monotone (h.2 y hy)
 
-theorem mapR_shape {f : ℕ → ℕ} (m : StrictMono f) {r : DRow} {N : ℕ} (h : Shape r N) : Shape (mapR f r) (f N) := by
-  refine ⟨⟨mem_image_of_mem f h.top.1, fun x hx => ?_⟩, h.pos, ?_, ?_⟩
+theorem mapR_shape {f : ℕ → ℕ} (m : StrictMono f) {r : DRow} {N : ℕ} (h : Form r N) : Form (mapR f r) (f N) := by
+  refine ⟨⟨mem_image_of_mem f h.top.1, fun x hx => ?_⟩, h.pos, ?_⟩
   · obtain ⟨y, hy, rfl⟩ := mem_image.mp hx; exact m.monotone (h.top.2 y hy)
   · rw [mapR_card m]; exact h.len
-  · rw [mapR_card m]; exact h.kind
 
 theorem _root_.LogicUnity.CrossRepo.RoadIblpNative.First.uniq {r : DRow} {a b : ℕ} (h : First r a) (k : First r b) : a = b :=
   le_antisymm (h.2 b k.1) (k.2 a h.1)
@@ -47,23 +46,23 @@ theorem exists_first {r : DRow} {N : ℕ} (h : N ∈ r.pts) : ∃ m, First r m :
   ⟨r.pts.min' ⟨N, h⟩, min'_mem _ _, fun x hx => min'_le _ x hx⟩
 
 /-- pivot and next point as points -/
-theorem _root_.LogicUnity.CrossRepo.RoadIblpFacts.Shape.pivot {r : DRow} {N : ℕ} (h : Shape r N) :
+theorem _root_.LogicUnity.CrossRepo.RoadIblpFacts.Form.pivot {r : DRow} {N : ℕ} (h : Form r N) :
     Row.pivot r ∈ r.pts ∧ cnt r.pts (Row.pivot r) = r.step := by
   obtain ⟨x, hx, c⟩ := exists_cnt h.len
   rw [Row.pivot, nth_eq hx c]; exact ⟨hx, c⟩
 
-theorem _root_.LogicUnity.CrossRepo.RoadIblpFacts.Shape.lim {r : DRow} {N : ℕ} (h : Shape r N) :
+theorem _root_.LogicUnity.CrossRepo.RoadIblpFacts.Form.lim {r : DRow} {N : ℕ} (h : Form r N) :
     Row.lim r ∈ r.pts ∧ cnt r.pts (Row.lim r) = r.step - 1 := by
   obtain ⟨x, hx, c⟩ := exists_cnt (show r.step - 1 < _ from lt_of_le_of_lt (Nat.sub_le _ _) h.len)
   rw [Row.lim, nth_eq hx c]; exact ⟨hx, c⟩
 
-theorem _root_.LogicUnity.CrossRepo.RoadIblpFacts.Shape.pivot_lim {r : DRow} {N : ℕ} (h : Shape r N) : Row.pivot r < Row.lim r :=
+theorem _root_.LogicUnity.CrossRepo.RoadIblpFacts.Form.pivot_lim {r : DRow} {N : ℕ} (h : Form r N) : Row.pivot r < Row.lim r :=
   lt_of_cnt (A := r.pts) (by have := h.pivot.2; have := h.lim.2; have := h.pos; omega)
 
-theorem _root_.LogicUnity.CrossRepo.RoadIblpFacts.Shape.pivot_pair {r : DRow} {N : ℕ} (h : Shape r N) : Pair r (Row.pivot r) N :=
+theorem _root_.LogicUnity.CrossRepo.RoadIblpFacts.Form.pivot_pair {r : DRow} {N : ℕ} (h : Form r N) : Pair r (Row.pivot r) N :=
   ⟨h.pivot.1, h.top.1, by rw [h.pivot.2, cnt_top h.top.2]; omega⟩
 
-theorem _root_.LogicUnity.CrossRepo.RoadIblpFacts.Shape.lim_lt {r : DRow} {N : ℕ} (h : Shape r N) (two : 2 ≤ r.step) : Row.lim r < N := by
+theorem _root_.LogicUnity.CrossRepo.RoadIblpFacts.Form.lim_lt {r : DRow} {N : ℕ} (h : Form r N) (two : 2 ≤ r.step) : Row.lim r < N := by
   refine lt_of_le_of_ne (h.top.2 _ h.lim.1) fun e => ?_
   have := h.lim.2; rw [e, cnt_top h.top.2] at this; omega
 
@@ -132,12 +131,12 @@ theorem mem_between {X : Diagram} (t : Tops X) (stop : ℕ) : ∀ f x, x ≤ f �
           · exact .inr ⟨h1, l, p⟩
 
 /-- what a native completion inserts -/
-theorem mem_native {X : Diagram} (t : Tops X) {r : DRow} {N : ℕ} (h : Shape r N) (two : 2 ≤ r.step)
-    (N1 : N ≤ X.length + 1) (y : ℕ) :
+theorem mem_native {X : Diagram} (t : Tops X) {r : DRow} {N : ℕ} (h : Form r N) (two : 2 ≤ r.step)
+    (nl : r.pts.card ≤ 2 * r.step) (N1 : N ≤ X.length + 1) (y : ℕ) :
     y ∈ native X r ↔ Row.pivot r < y ∧ y < Row.lim r ∧ OnWay X (Row.lim r) y := by
   have := h.lim_lt two
   unfold native
-  rw [if_neg (by have := h.kind; omega)]
+  rw [if_neg (by omega)]
   exact mem_between t _ _ _ le_rfl (by omega) y
 
 /-! ### All pairs of a member of the family of a medium row -/

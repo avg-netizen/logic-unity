@@ -13,13 +13,19 @@ inductive Reach (D : Diagram) : Diagram → Prop
 
 def Child (Y X : Diagram) : Prop := X ≠ [] ∧ ∃ n, Y = op X n
 
-/-- Outside `Shape`: strictly increasing points, last point = place, step > 0, more points than the step,
-and step 1, medium, or short. -/
-structure Shape (r : DRow) (N : ℕ) : Prop where
+/-- last point = place, step > 0, more points than the step -/
+structure Form (r : DRow) (N : ℕ) : Prop where
   top : N ∈ r.pts ∧ ∀ x ∈ r.pts, x ≤ N
   pos : 0 < r.step
   len : r.step < r.pts.card
+
+/-- Outside `Shape`: strictly increasing points, last point = place, step > 0, more points than the step,
+and step 1, medium, or short. -/
+structure Shape (r : DRow) (N : ℕ) : Prop extends Form r N where
   kind : r.step = 1 ∨ r.pts.card = 2 * r.step ∨ r.pts.card + 1 = 2 * r.step
+
+theorem Shape.notLong {r : DRow} {N : ℕ} (h : Shape r N) (two : 2 ≤ r.step) : r.pts.card ≤ 2 * r.step := by
+  have := h.kind; omega
 
 /-- Outside `Ready`, (U): every point of a copied row between the first point of the control row and its
 pivot is a source of the control row. -/

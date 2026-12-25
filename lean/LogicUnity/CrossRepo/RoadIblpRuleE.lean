@@ -142,19 +142,14 @@ theorem blocks_double {T X : Diagram} {a k : ℕ} (mT : ∀ v, (row T v).marks =
     rw [old _ (by omega) (by omega)]; exact h.high i o y h1 h2
 
 theorem estep_dg {T : Diagram} {a k : ℕ} {q Q : Pat} (mT : ∀ v, (row T v).marks = ∅) (a0 : 0 < a) (l : a < T.length)
-    (v : Valid q) (s : Slim q) (h : Blocks T a k (dg q)) (run : Estep a q = some Q) :
-    Blocks T a (2 * k + 1) (dg Q) ∧ Valid Q ∧ Slim Q := by
+    (v : Valid q) (h : Blocks T a k (dg q)) (run : Estep a q = some Q) :
+    Blocks T a (2 * k + 1) (dg Q) ∧ Valid Q := by
   have hl := h.len
   rw [dg_length] at hl
   have b2 := v.base_len
   have vs := valid_snoc v (expansionTag_at (a := a) (n := q.length) (by omega))
   have run' : copied (q ++ [expansionTag a q.length]) = some Q := run
   have size : 2 < (q ++ [expansionTag a q.length]).length := by rw [List.length_append, List.length_singleton]; omega
-  have ss : Slim (q ++ [expansionTag a q.length]) := by
-    intro r hr
-    rcases List.mem_append.mp hr with k | k
-    · exact s r k
-    · rw [List.mem_singleton.mp k]; intro _; rfl
   have c := copied_dg vs size run'
   have ed : dg (q ++ [expansionTag a q.length]) = dg q ++ [⟨{a, (dg q).length + 1}, 1, ∅⟩] := by
     rw [dg_length]; unfold dg; rw [List.map_append, List.map_singleton]
@@ -165,7 +160,7 @@ theorem estep_dg {T : Diagram} {a k : ℕ} {q Q : Pat} (mT : ∀ v, (row T v).ma
     have := Ends.withEnd_ends (T := dg q ++ [⟨∅, 0, ∅⟩]) (a := a) (by simp) a0 (by rw [List.length_append, dg_length, List.length_singleton]; omega)
     unfold withEnd at this
     rwa [List.dropLast_concat, List.length_append, List.length_singleton] at this
-  refine ⟨?_, copied_valid vs run', slim_copied ss size run'⟩
+  refine ⟨?_, copied_valid vs run'⟩
   rw [c.2, ed]
   have es : span (dg q ++ [⟨{a, (dg q).length + 1}, 1, ∅⟩]) = (dg q).length + 1 - a := by
     unfold span; rw [en.lim, en.pivot, List.length_append, List.length_singleton]
@@ -173,20 +168,20 @@ theorem estep_dg {T : Diagram} {a k : ℕ} {q Q : Pat} (mT : ∀ v, (row T v).ma
   exact blocks_double mT a0 l h en
 
 theorem eiter_dg {T : Diagram} {a : ℕ} (mT : ∀ v, (row T v).marks = ∅) (a0 : 0 < a) (l : a < T.length) :
-    ∀ (m k : ℕ) (q Q : Pat), Valid q → Slim q → Blocks T a k (dg q) → Eiter a m q = some Q →
-      Blocks T a ((k + 1) * 2 ^ m - 1) (dg Q) ∧ Valid Q ∧ Slim Q := by
+    ∀ (m k : ℕ) (q Q : Pat), Valid q → Blocks T a k (dg q) → Eiter a m q = some Q →
+      Blocks T a ((k + 1) * 2 ^ m - 1) (dg Q) ∧ Valid Q := by
   intro m
   induction m with
   | zero =>
-    intro k q Q v s h run
+    intro k q Q v h run
     have : q = Q := Option.some.inj run
     subst this
-    rw [pow_zero, Nat.mul_one, Nat.add_sub_cancel]; exact ⟨h, v, s⟩
+    rw [pow_zero, Nat.mul_one, Nat.add_sub_cancel]; exact ⟨h, v⟩
   | succ m ih =>
-    intro k q Q v s h run
+    intro k q Q v h run
     obtain ⟨U, h1, h2⟩ := Option.bind_eq_some_iff.mp run
-    obtain ⟨b, vU, sU⟩ := estep_dg mT a0 l v s h h1
-    have := ih (2 * k + 1) U Q vU sU b h2
+    obtain ⟨b, vU⟩ := estep_dg mT a0 l v h h1
+    have := ih (2 * k + 1) U Q vU b h2
     rwa [show (2 * k + 1 + 1) * 2 ^ m = (k + 1) * 2 ^ (m + 1) by ring] at this
 
 /-- shifted blocks of a settled tape are settled -/
@@ -332,28 +327,19 @@ theorem callE_eq {T Z : Diagram} {a k : ℕ} (tT : Tape T) (a0 : 0 < a) (l : a <
 
 /-! ### Together -/
 
-/-- a valid raw tape without long rows of step > 1, and settled, condition (a) -/
+/-- a valid raw tape that is settled, condition (a) -/
 structure Good' (P : Pat) : Prop where
   valid : Valid P
-  slim : Slim P
   settled : Settled (dg P)
-
-theorem slim_of_tape {P : Pat} (v : Valid P) (t : Tape (dg P)) : Slim P := by
-  intro r hr l
-  obtain ⟨i, hi, rfl⟩ := List.getElem_of_mem hr
-  have f := (t.fine (i + 1) (by omega) (by rw [dg_length]; exact hi)).shape.kind
-  rw [row_dg hi, ent_card (v.rows i hi)] at f
-  have e : (ent P[i]).step = P[i].2 := rfl
-  rw [e] at f; omega
 
 /-- **Every call of a raw tape is a call of the diagram form, and keeps the conditions.** -/
 theorem raw_call {P Q : Pat} (g : Good' P) {j : ℕ} (h : rawStep P j = some Q) : Call (dg Q) (dg P) ∧ Good' Q := by
   have vQ := raw_call_valid g.valid h
-  have tP := dg_tape g.valid g.slim
+  have tP := dg_tape g.valid
   have dropCase : 2 < P.length → Q = P.dropLast → Call (dg Q) (dg P) ∧ Good' Q := by
     rintro size rfl
     have e : dg P.dropLast = (dg P).dropLast := by simp [dg, List.map_dropLast]
-    refine ⟨e ▸ .drop (by rw [dg_length]; exact size), vQ, fun r hr => g.slim r (List.mem_of_mem_dropLast hr), ?_⟩
+    refine ⟨e ▸ .drop (by rw [dg_length]; exact size), vQ, ?_⟩
     rw [e]; exact settled_prefix tP (List.dropLast_prefix _) g.settled
   have size : Raw.case P ≠ .zero → 2 < P.length := case_nonzero_size g.valid
   unfold rawStep at h
@@ -370,8 +356,8 @@ theorem raw_call {P Q : Pat} (g : Good' P) {j : ℕ} (h : rawStep P j = some Q) 
   · next c =>
     split at h
     · have s := size (by rw [c]; decide)
-      obtain ⟨cp, e, t, st⟩ := M_dg g.valid g.slim s g.settled h
-      exact ⟨e ▸ .copy (by rw [dg_length]; exact s) cp, vQ, slim_of_tape vQ t, st⟩
+      obtain ⟨cp, e, t, st⟩ := M_dg g.valid s g.settled h
+      exact ⟨e ▸ .copy (by rw [dg_length]; exact s) cp, vQ, st⟩
     · contradiction
   · next c =>
     have s := size (by rw [c]; decide)
@@ -384,19 +370,18 @@ theorem raw_call {P Q : Pat} (g : Good' P) {j : ℕ} (h : rawStep P j = some Q) 
       have := (blocks_copies tP.marks lr.pos lr.lt 0).1
       have dw : (copies (withEnd (dg P) a) 0).dropLast = (dg P).dropLast := List.dropLast_concat
       rw [dw] at this; rw [e]; exact this
-    obtain ⟨b, vq, sq⟩ := eiter_dg tP.marks lr.pos lr.lt (j + 1) 0 _ Q (g.valid.dropLast s)
-      (fun r hr => g.slim r (List.mem_of_mem_dropLast hr)) b0 run
-    have tQ := dg_tape vq sq
+    obtain ⟨b, vq⟩ := eiter_dg tP.marks lr.pos lr.lt (j + 1) 0 _ Q (g.valid.dropLast s) b0 run
+    have tQ := dg_tape vq
     have k0 : 0 < (0 + 1) * 2 ^ (j + 1) - 1 := by
       have : 2 ^ 1 ≤ 2 ^ (j + 1) := Nat.pow_le_pow_right (by omega) (by omega)
       omega
     have ce := callE_eq tP lr.pos lr.lt g.settled b tQ
-    exact ⟨ce ▸ .limit (by rw [dg_length]; exact s) lr k0, vQ, sq, blocks_settled tP lr.pos lr.lt g.settled b tQ⟩
+    exact ⟨ce ▸ .limit (by rw [dg_length]; exact s) lr k0, vQ, blocks_settled tP lr.pos lr.lt g.settled b tQ⟩
 
 /-- **From the outside facts for D: every good raw tape that is covered from D has a rank.** -/
 theorem covered_ranked {D : Diagram} (F : Facts D) {P : Pat} (g : Good' P) (c : Covered D (dg P)) : Ranked P := by
   rw [ranked_iff_acc g.valid]
-  have acc := covered_acc F (dg_tape g.valid g.slim) c
+  have acc := covered_acc F (dg_tape g.valid) c
   suffices H : ∀ T, Acc Call T → ∀ P, dg P = T → Good' P → Acc (StepR rawStep) P from H _ acc P rfl g
   intro T acc
   induction acc with
@@ -413,7 +398,7 @@ def rawD : Pat := [([0,1,2],1), ([0,1,2,3],1), ([0,1,2,3,4],2), ([2,3,4,5],1), (
 theorem rawD_dg : dg rawD = RoadIblpD.D := by simp [dg, rawD, RoadIblpD.D, ent]
 
 theorem rawD_good : Good' rawD := by
-  refine ⟨valid_iff_syntax.mpr (by decide), by unfold Slim; decide, fun v a b => ?_⟩
+  refine ⟨valid_iff_syntax.mpr (by decide), fun v a b => ?_⟩
   rw [dg_length] at b
   have b : v ≤ 6 := b
   rw [rawD_dg]

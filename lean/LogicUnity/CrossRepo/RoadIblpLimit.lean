@@ -58,7 +58,7 @@ theorem cover_go {D Y P : Diagram} {src : List DRow} {φ : ℕ → ℕ} {k : ℕ
   have l : (strip A').length = A'.length := by simp [strip]
   rw [row_strip]
   have := fA' v a (by rwa [l] at b)
-  exact ⟨⟨this.shape.top, this.shape.pos, this.shape.len, this.shape.kind⟩, this.plump⟩
+  exact ⟨⟨this.shape.top, this.shape.pos, this.shape.len⟩, this.plump⟩
 
 /-- the last row is {lo, n} with step 1 -/
 structure Ends (X : Diagram) (lo : ℕ) : Prop where
@@ -90,9 +90,9 @@ theorem Ends.low : Row.low (last X) = lo := by
   refine nth_eq (by rw [e.pts]; simp) ?_
   rw [e.cnts.1, e.pts, card_pair (by have := e.lt; omega)]
 
-theorem Ends.shape : Shape (last X) X.length := by
+theorem Ends.shape : Form (last X) X.length := by
   have := e.lt
-  refine ⟨⟨by rw [e.pts]; simp, fun x hx => ?_⟩, by rw [e.step]; omega, ?_, .inl e.step⟩
+  refine ⟨⟨by rw [e.pts]; simp, fun x hx => ?_⟩, by rw [e.step]; omega, ?_⟩
   · rw [e.pts] at hx; simp only [mem_insert, mem_singleton] at hx; omega
   · rw [e.pts, e.step, card_pair (by omega)]; omega
 
@@ -207,14 +207,14 @@ theorem Run.bare {φ₀ : ℕ → ℕ} {n : ℕ} {T X : Diagram} (R : Run φ₀ 
       φ (copy T).length = (copy X).length ∧ ∃ lo, Ends T lo ∧ Ends X (φ lo) ∧ φ T.length = X.length := by
   obtain ⟨φ, lo, eT, eX, pc, hN, ag⟩ := R.ends
   have T0 : 0 < T.length := by have := R.two; omega
-  have shT : ∀ v, 0 < v → v ≤ T.length → Shape (row T v) v := fun v a b => by
+  have shT : ∀ v, 0 < v → v ≤ T.length → Form (row T v) v := fun v a b => by
     rcases Nat.eq_or_lt_of_le b with q | q
     · rw [q]; exact eT.shape
     · exact (R.fine v a q).1.shape
-  have shX : ∀ v, 0 < v → v ≤ X.length → Shape (row X v) v := fun v a b => by
+  have shX : ∀ v, 0 < v → v ≤ X.length → Form (row X v) v := fun v a b => by
     rcases Nat.eq_or_lt_of_le b with q | q
     · rw [q]; exact eX.shape
-    · exact (R.shape v a q).1
+    · exact (R.shape v a q).1.toForm
   obtain ⟨φ', c, o, o2⟩ := cover_bare pc T0 hN shT shX (by rw [eT.pivot]; exact eT.pos) (fun v _ _ => eT.good _) (fun v _ _ => eX.good _)
   rw [eT.lim, eT.pivot, eX.pivot, ← eT.copy_dropLast, ← eX.copy_dropLast] at c
   have ol : φ' lo = φ lo := o lo (by have := eT.lt; omega)
@@ -237,10 +237,10 @@ theorem Run.step {φ₀ : ℕ → ℕ} {n : ℕ} {T X : Diagram} (R : Run φ₀ 
     change ((row T w).marks.filter _).image _ = ∅
     rw [(R.fine w b a).2]; rfl
   refine ⟨⟨φ, T.length, nT, hN ▸ nX, ⟨c.mono, c.zero, c.one, fun v a b => ?_, ?_, ?_⟩, hl, ag⟩, ?_, ?_, ?_, ?_⟩
-  · have shv : Shape (row (copy T).dropLast v) v := by
+  · have shv : Form (row (copy T).dropLast v) v := by
       rw [row_dropLast a b]
-      refine (eT.rows (G := fun r v => Shape r v) (fun v a b => (R.fine v a b).1.shape) (fun w a b => ?_)) v a b
-      have := (moved_transfer T (last T) (row T w)).shape (ren_mono eT.shape (eT.good _)) (R.fine w (by have := eT.pos; omega) b).1.shape
+      refine (eT.rows (G := fun r v => Form r v) (fun v a b => (R.fine v a b).1.shape) (fun w a b => ?_)) v a b
+      have := (moved_transfer T (last T) (row T w)).form (ren_mono eT.shape (eT.good _)) (R.fine w (by have := eT.pos; omega) b).1.shape
       rwa [eT.shift a] at this
     refine (c.rows v a (by omega)).congr shv (fun _ _ => rfl) (row_dropLast a b).symm (c.mono (Nat.lt_succ_self v)) fun w w1 w2 => ?_
     have := c.mono a; have := c.mono.monotone (show v + 1 ≤ (copy T).length from b)
@@ -255,7 +255,7 @@ theorem Run.step {φ₀ : ℕ → ℕ} {n : ℕ} {T X : Diagram} (R : Run φ₀ 
     have w0 : 0 < w := by have := eT.pos; omega
     have mo := ren_mono eT.shape (eT.good (row T w).pts)
     have m := moved_transfer T (last T) (row T w)
-    have := m.shape mo (R.fine w w0 b).1.shape
+    have := m.form mo (R.fine w w0 b).1.shape
     rw [eT.shift a] at this
     exact ⟨⟨this, m.plump mo (R.fine w w0 b).1.plump⟩, sT w b w0⟩
   · refine eX.rows (G := fun r v => Shape r v ∧ r.marks ⊆ r.pts) R.shape fun w a b => ?_

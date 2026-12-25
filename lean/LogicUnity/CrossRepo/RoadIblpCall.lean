@@ -8,7 +8,7 @@ open Finset RoadIblpRows RoadIblpDiagram RoadIblpMarks RoadIblpNative RoadIblpSc
 
 /-- a tape row at place v -/
 structure Fine (r : DRow) (v : ℕ) : Prop where
-  shape : Shape r v
+  shape : Form r v
   plump : Plump r
 
 theorem mapR_fine {f : ℕ → ℕ} (m : StrictMono f) {r : DRow} {v : ℕ} (h : Fine r v) : Fine (mapR f r) (f v) :=
@@ -28,7 +28,7 @@ theorem family_fine {X : Diagram} (t : Tops X) {r : DRow} (h : Fine r (X.length 
     by_contra k
     have one : r.step = 1 := by have := h.shape.pos; omega
     exact e (en.trans (if_pos (.inl one)))
-  have mem := mem_native t h.shape two le_rfl
+  have mem := mem_native t h.shape two med.le le_rfl
   rw [← en] at mem
   have s : Site (X.length + 1) r (nativeT X r) (Row.pivot r) (Row.lim r) :=
     ⟨h.shape.top, two, by omega, h.shape.pivot, h.shape.lim, fun x hx => ⟨((mem x).mp hx).1, ((mem x).mp hx).2.1⟩⟩
@@ -38,11 +38,8 @@ theorem family_fine {X : Diagram} (t : Tops X) {r : DRow} (h : Fine r (X.length 
     split
     · exact Nat.add_le_add_right two j
     · exact Nat.add_le_add_right (two.trans (Nat.le_succ _)) j
-  refine ⟨⟨s.member_top j, by omega, ?_, ?_⟩, ?_⟩
+  refine ⟨⟨s.member_top j, by omega, ?_⟩, ?_⟩
   · split at cm <;> omega
-  · split at cm
-    · right; right; omega
-    · right; left; omega
   · right
     split at cm
     · next k =>
@@ -205,8 +202,8 @@ theorem cover_M {D X T : Diagram} {φ : ℕ → ℕ} (F : Facts D) (h : Reach D 
     rw [lY]; have := c.mono (show 1 < T.length by omega); rw [c.one] at this; omega
   have shT := fun v a b => (tp.fine v a b).shape
   have shY := F.shape Y rY
-  have sC : Shape (last T) T.length := shT _ T1 le_rfl
-  have sC' : Shape (last Y) Y.length := shY _ (by omega) le_rfl
+  have sC : Form (last T) T.length := shT _ T1 le_rfl
+  have sC' : Form (last Y) Y.length := (shY _ (by omega) le_rfl).toForm
   -- pivots correspond
   have ea : Row.pivot (last Y) = φ (Row.pivot (last T)) := by
     have q := pc.pair _ _ sC.pivot_pair
@@ -219,7 +216,7 @@ theorem cover_M {D X T : Diagram} {φ : ℕ → ℕ} (F : Facts D) (h : Reach D 
   change Ready Y at R0
   have gY : ∀ v, Row.pivot (last Y) ≤ v → v ≤ Y.length → Good (last Y) (row Y v).pts :=
     fun v a b x hx l1 l2 => R0.src v a b x hx l1 l2
-  obtain ⟨φ₁, c1, _, _⟩ := cover_bare pc T1 lY.symm shT shY cp.pos cp.good gY
+  obtain ⟨φ₁, c1, _, _⟩ := cover_bare pc T1 lY.symm shT (fun v a b => (shY v a b).toForm) cp.pos cp.good gY
   -- the bare rows of T
   have ab : Row.pivot (last T) < Row.lim (last T) := sC.pivot_lim
   have bn : Row.lim (last T) ≤ T.length := sC.top.2 _ sC.lim.1
@@ -236,7 +233,7 @@ theorem cover_M {D X T : Diagram} {φ : ℕ → ℕ} (F : Facts D) (h : Reach D 
       have f := tp.fine (Row.pivot (last T) + (v - T.length)) (by have := cp.pos; omega) (by omega)
       have m := moved_transfer T (last T) (row T (Row.pivot (last T) + (v - T.length)))
       have mo := ren_mono sC g
-      have s := m.shape mo f.shape
+      have s := m.form mo f.shape
       rw [ren_high sC (by omega)] at s
       have q := m.plump mo f.plump
       rw [show T.length + (v - T.length) = Row.pivot (last T) + (v - T.length) + (T.length - Row.pivot (last T)) by omega]
@@ -335,6 +332,6 @@ theorem cover_M {D X T : Diagram} {φ : ℕ → ℕ} (F : Facts D) (h : Reach D 
   · have l : (callM T).length = A'.length := by unfold callM; simp [strip, hA', hsA]
     unfold callM; rw [row_strip]
     have := fA' v a (by rwa [l] at b)
-    exact ⟨⟨this.shape.top, this.shape.pos, this.shape.len, this.shape.kind⟩, this.plump⟩
+    exact ⟨⟨this.shape.top, this.shape.pos, this.shape.len⟩, this.plump⟩
 
 end LogicUnity.CrossRepo.RoadIblpCall

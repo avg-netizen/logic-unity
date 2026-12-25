@@ -76,18 +76,18 @@ theorem Comp.rows' (C : Comp nat n B Z ψ U rec) (v : ℕ) (a : n ≤ v) (b : v 
     row Z (ψ v + j) = member (ψ v) (C.base v) (U v) j := C.rows v a b j h
 
 theorem Comp.fits' (C : Comp nat n B Z ψ U rec) {v : ℕ} (a : n ≤ v) (b : v ≤ B.length)
-    (sh : Shape (row B v) v) (two : 2 ≤ (row B v).step) : Fits (mapR ψ (row B v)) (rec v) := by
+    (sh : Form (row B v) v) (two : 2 ≤ (row B v).step) (nl : (row B v).pts.card ≤ 2 * (row B v).step) : Fits (mapR ψ (row B v)) (rec v) := by
   rcases C.fits v a b with e | f
   · refine ⟨sh.pos, ?_, fun b hb => absurd (e ▸ hb) (notMem_empty _)⟩
-    rw [mapR_card C.mono]; have := sh.kind; simp only [mapR]; omega
+    rw [mapR_card C.mono]; exact nl
   · exact f
 
 /-- everything about the family at place v, for a row of step at least 2 -/
 theorem Comp.site (C : Comp nat n B Z ψ U rec) (tz : Tops Z) {v : ℕ} (a : n ≤ v) (b : v ≤ B.length)
-    (sh : Shape (row B v) v) (two : 2 ≤ (row B v).step) (hn : U v = native Z (C.base v)) :
+    (sh : Form (row B v) v) (two : 2 ≤ (row B v).step) (nl : (row B v).pts.card ≤ 2 * (row B v).step) (hn : U v = native Z (C.base v)) :
     Site (ψ v) (C.base v) (U v) (ψ (Row.pivot (row B v))) (ψ (Row.lim (row B v))) ∧
     (∀ y, y ∈ U v ↔ ψ (Row.pivot (row B v)) < y ∧ y < ψ (Row.lim (row B v)) ∧ OnWay Z (ψ (Row.lim (row B v))) y) := by
-  have f := C.fits' a b sh two
+  have f := C.fits' a b sh two nl
   have shr := mapR_shape C.mono sh
   have hp : ψ (Row.pivot (row B v)) ∈ (mapR ψ (row B v)).pts ∧
       cnt (mapR ψ (row B v)).pts (ψ (Row.pivot (row B v))) = (mapR ψ (row B v)).step :=
@@ -99,17 +99,15 @@ theorem Comp.site (C : Comp nat n B Z ψ U rec) (tz : Tops Z) {v : ℕ} (a : n �
   have st : (C.base v).step = (row B v).step + ∑ b ∈ (mapR ψ (row B v)).marks, (rec v b).card := rfl
   have cd := card_markC f
   rw [mapR_card C.mono] at cd
-  have shs : Shape (C.base v) (ψ v) := by
-    refine ⟨markC_top f shr.top, by omega, ?_, ?_⟩
-    · have := sh.len; change (C.base v).step < (markC _ _).pts.card; omega
-    · have := sh.kind
-      right; change (markC _ _).pts.card = _ ∨ (markC _ _).pts.card + 1 = _
-      omega
+  have shs : Form (C.base v) (ψ v) := by
+    refine ⟨markC_top f shr.top, by omega, ?_⟩
+    have := sh.len; change (C.base v).step < (markC _ _).pts.card; omega
+  have nls : (C.base v).pts.card ≤ 2 * (C.base v).step := by change (markC _ _).pts.card ≤ _; omega
   have ep : Row.pivot (C.base v) = ψ (Row.pivot (row B v)) := nth_eq (mem_union_left _ hp.1) e.1
   have ea : Row.lim (C.base v) = ψ (Row.lim (row B v)) := nth_eq (mem_union_left _ ha.1) e.2
   have mem : ∀ y, y ∈ U v ↔ Row.pivot (C.base v) < y ∧ y < Row.lim (C.base v) ∧ OnWay Z (Row.lim (C.base v)) y := fun y => by
     rw [hn]
-    exact mem_native tz shs (by omega) (by have := (C.inZ a b (Nat.zero_le _)).2; omega) y
+    exact mem_native tz shs (by omega) nls (by have := (C.inZ a b (Nat.zero_le _)).2; omega) y
   rw [ep, ea] at mem
   refine ⟨(ladder_row f two shr.top hp ha fun x hx => ?_).1, mem⟩
   have := (mem x).mp hx; exact ⟨this.1, this.2.1⟩
@@ -170,8 +168,8 @@ theorem Ladder.data {R : ℕ} (hR : R ∈ S) :
   have b : R ≤ B.length := by omega
   have := C.pos
   have sh := shB R (by omega) b
-  have s := C.site tz a b sh (L.two R hR) (C.nat R a b)
-  exact ⟨a, b, sh, s.1, s.2, C.fits' a b sh (L.two R hR)⟩
+  have s := C.site tz a b sh.toForm (L.two R hR) (sh.notLong (L.two R hR)) (C.nat R a b)
+  exact ⟨a, b, sh, s.1, s.2, C.fits' a b sh.toForm (L.two R hR) (sh.notLong (L.two R hR))⟩
 
 /-- **Lemma 7, the ladder of X after the completions.** -/
 theorem Ladder.final : Ladder Z (fun x y => ∃ x' y', Q x' y' ∧ x = ψ x' ∧ y = ψ y')

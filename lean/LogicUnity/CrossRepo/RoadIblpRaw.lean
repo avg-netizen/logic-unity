@@ -13,9 +13,6 @@ def ent (r : Raw.Row × ℕ) : DRow := ⟨r.1.dropLast.toFinset, r.2, ∅⟩
 
 def dg (P : Pat) : Diagram := P.map ent
 
-/-- no row with an even number 2l+2 > 4 of entries (more than one long pair) -/
-def Slim (P : Pat) : Prop := ∀ r ∈ P, r.1.length = 2 * r.2 + 2 → r.2 = 1
-
 theorem mem_ent {r : Raw.Row × ℕ} {x : ℕ} : x ∈ (ent r).pts ↔ ∃ j, ∃ h : j < r.1.length - 1, r.1[j]'(by omega) = x := by
   simp only [ent, List.mem_toFinset, List.mem_iff_getElem, List.length_dropLast, List.getElem_dropLast]
 
@@ -55,7 +52,7 @@ theorem ent_card {i : ℕ} {r : Raw.Row × ℕ} (row : RowAt i r) : (ent r).pts.
   rw [List.toFinset_card_of_nodup, List.length_dropLast]
   exact (row.increasing.sublist (List.dropLast_sublist _)).imp fun h => ne_of_lt h
 
-theorem ent_fine {i : ℕ} {r : Raw.Row × ℕ} (row : RowAt i r) (s : r.1.length = 2 * r.2 + 2 → r.2 = 1) : Fine (ent r) i := by
+theorem ent_fine {i : ℕ} {r : Raw.Row × ℕ} (row : RowAt i r) : Fine (ent r) i := by
   have n3 := row.nontrivial
   have top := ent_end row (k := 2) (by omega) (by omega)
   rw [row.own] at top
@@ -63,11 +60,10 @@ theorem ent_fine {i : ℕ} {r : Raw.Row × ℕ} (row : RowAt i r) (s : r.1.lengt
   have st : (ent r).step = r.2 := rfl
   have sp := row.step
   have pos := row.step_pos
-  refine ⟨⟨⟨top.1, fun x hx => ?_⟩, by rw [st]; exact pos, ?_, ?_⟩, ?_⟩
+  refine ⟨⟨⟨top.1, fun x hx => ?_⟩, by rw [st]; exact pos, ?_⟩, ?_⟩
   · by_contra b
     have := cnt_lt (not_le.mp b) hx; have := top.2; omega
   · rw [c, st]; have := row.step_fits; omega
-  · rw [c, st]; unfold StepAllowed at sp; omega
   · unfold Plump; rw [c, st]; unfold StepAllowed at sp; omega
 
 theorem ent_pivot {i : ℕ} {r : Raw.Row × ℕ} (row : RowAt i r) : Row.pivot (ent r) = fromEnd r.1 (r.2 + 2) := by
@@ -95,7 +91,7 @@ theorem row_dg {P : Pat} {i : ℕ} (h : i < P.length) : row (dg P) (i + 1) = ent
 
 theorem dg_length (P : Pat) : (dg P).length = P.length := by simp [dg]
 
-theorem dg_tape {P : Pat} (v : Valid P) (s : Slim P) : Tape (dg P) := by
+theorem dg_tape {P : Pat} (v : Valid P) : Tape (dg P) := by
   constructor
   · intro w a b
     rw [dg_length] at b
@@ -104,7 +100,7 @@ theorem dg_tape {P : Pat} (v : Valid P) (s : Slim P) : Tape (dg P) := by
     rw [this]
     have R := v.rows (w - 1) (by omega)
     rw [show w - 1 + 1 = w by omega] at R
-    exact ent_fine R (s _ (List.getElem_mem _))
+    exact ent_fine R
   · refine marks_fine fun w a b => ?_
     rw [dg_length] at b
     have := row_dg (P := P) (i := w - 1) (by omega)

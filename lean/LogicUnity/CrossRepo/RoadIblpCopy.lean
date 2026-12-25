@@ -47,19 +47,21 @@ theorem Moved.first (h : Moved f r r') (m : StrictMonoOn f r.pts) {a : ℕ} (k :
   obtain ⟨y, hy, rfl⟩ := mem_image.mp hx
   exact (m.le_iff_le k.1 hy).mpr (k.2 y hy)
 
-theorem Moved.shape (h : Moved f r r') (m : StrictMonoOn f r.pts) {N : ℕ} (k : Shape r N) : Shape r' (f N) := by
-  refine ⟨⟨by rw [h.1]; exact mem_image_of_mem f k.top.1, fun x hx => ?_⟩, by rw [h.2]; exact k.pos, ?_, ?_⟩
+theorem Moved.form (h : Moved f r r') (m : StrictMonoOn f r.pts) {N : ℕ} (k : Form r N) : Form r' (f N) := by
+  refine ⟨⟨by rw [h.1]; exact mem_image_of_mem f k.top.1, fun x hx => ?_⟩, by rw [h.2]; exact k.pos, ?_⟩
   · rw [h.1] at hx
     obtain ⟨y, hy, rfl⟩ := mem_image.mp hx; exact (m.le_iff_le hy k.top.1).mpr (k.top.2 y hy)
   · rw [h.card m, h.2]; exact k.len
-  · rw [h.card m, h.2]; exact k.kind
 
-theorem Moved.pivot (h : Moved f r r') (m : StrictMonoOn f r.pts) {N : ℕ} (k : Shape r N) :
+theorem Moved.shape (h : Moved f r r') (m : StrictMonoOn f r.pts) {N : ℕ} (k : Shape r N) : Shape r' (f N) :=
+  ⟨h.form m k.toForm, by rw [h.card m, h.2]; exact k.kind⟩
+
+theorem Moved.pivot (h : Moved f r r') (m : StrictMonoOn f r.pts) {N : ℕ} (k : Form r N) :
     Row.pivot r' = f (Row.pivot r) := by
   refine nth_eq (by rw [h.1]; exact mem_image_of_mem f k.pivot.1) ?_
   rw [h.1, h.2, cnt_image_on m k.pivot.1]; exact k.pivot.2
 
-theorem Moved.lim (h : Moved f r r') (m : StrictMonoOn f r.pts) {N : ℕ} (k : Shape r N) :
+theorem Moved.lim (h : Moved f r r') (m : StrictMonoOn f r.pts) {N : ℕ} (k : Form r N) :
     Row.lim r' = f (Row.lim r) := by
   refine nth_eq (by rw [h.1]; exact mem_image_of_mem f k.lim.1) ?_
   rw [h.1, h.2, cnt_image_on m k.lim.1]; exact k.lim.2
@@ -71,7 +73,7 @@ theorem Moved.med (h : Moved f r r') (m : StrictMonoOn f r.pts) : Med r' ↔ Med
   unfold Med; rw [h.card m, h.2]
 end
 
-theorem Shape.low {C : DRow} {N : ℕ} (h : Shape C N) : First C (Row.low C) := by
+theorem Form.low {C : DRow} {N : ℕ} (h : Form C N) : First C (Row.low C) := by
   obtain ⟨x, hx, c⟩ := exists_cnt (A := C.pts) (k := C.pts.card - 1) (by have := h.len; omega)
   rw [Row.low, nth_eq hx c]
   refine ⟨hx, fun y hy => ?_⟩
@@ -85,13 +87,13 @@ def Good (C : DRow) (P : Finset ℕ) : Prop :=
   ∀ x ∈ P, Row.low C ≤ x → x < Row.pivot C → x ∈ C.pts ∧ C.step ≤ cnt C.pts x
 
 section
-variable {C : DRow} {N : ℕ} (h : Shape C N)
+variable {C : DRow} {N : ℕ} (h : Form C N)
 include h
 
 theorem ren_low {x : ℕ} (l : x < Row.low C) : Row.ren C N x = x := if_pos l
 
 theorem ren_high {x : ℕ} (l : Row.pivot C ≤ x) : Row.ren C N x = x + (N - Row.pivot C) := by
-  have := (Shape.low h).2 _ h.pivot.1
+  have := (Form.low h).2 _ h.pivot.1
   rw [Row.ren, if_neg (by omega), if_pos l]
 
 theorem ren_mid {x : ℕ} (a : Row.low C ≤ x) (b : x < Row.pivot C) (c : x ∈ C.pts ∧ C.step ≤ cnt C.pts x) :
@@ -182,7 +184,7 @@ structure PreCov (φ : ℕ → ℕ) (T X : Diagram) : Prop where
 
 /-- **Lemma 4.** -/
 theorem cover_bare {φ : ℕ → ℕ} {T X : Diagram} (cov : PreCov φ T X) (T0 : 0 < T.length) (hN : φ T.length = X.length)
-    (shT : ∀ v, 0 < v → v ≤ T.length → Shape (row T v) v) (shX : ∀ v, 0 < v → v ≤ X.length → Shape (row X v) v)
+    (shT : ∀ v, 0 < v → v ≤ T.length → Form (row T v) v) (shX : ∀ v, 0 < v → v ≤ X.length → Form (row X v) v)
     (p0 : 0 < Row.pivot (last T))
     (gT : ∀ v, Row.pivot (last T) ≤ v → v < Row.lim (last T) → Good (last T) (row T v).pts)
     (gX : ∀ v, Row.pivot (last X) ≤ v → v ≤ X.length → Good (last X) (row X v).pts) :
@@ -193,8 +195,8 @@ theorem cover_bare {φ : ℕ → ℕ} {T X : Diagram} (cov : PreCov φ T X) (T0 
     rw [← hN]; exact lt_of_le_of_lt (Nat.zero_le _) (cov.mono T0)
   set n := T.length with hn
   set N := X.length with hNN
-  have sC : Shape (last T) n := shT n T0 le_rfl
-  have sC' : Shape (last X) N := shX N X0 le_rfl
+  have sC : Form (last T) n := shT n T0 le_rfl
+  have sC' : Form (last X) N := shX N X0 le_rfl
   have lX0 : row X (φ n) = last X := by rw [hN]; rfl
   have Rp : ∀ x y, Pair (last T) x y → Pair (last X) (φ x) (φ y) := fun x y p => by
     rw [← lX0]; exact cov.pair x y p
@@ -209,7 +211,7 @@ theorem cover_bare {φ : ℕ → ℕ} {T X : Diagram} (cov : PreCov φ T X) (T0 
     rw [hN] at q
     refine nth_eq q.1 ?_
     have := q.2.2; rwa [cnt_top sC'.top.2, Nat.zero_add] at this
-  have el : Row.low (last X) = φ (Row.low (last T)) := (Shape.low sC').uniq (Rf _ (Shape.low sC))
+  have el : Row.low (last X) = φ (Row.low (last T)) := (Form.low sC').uniq (Rf _ (Form.low sC))
   have aN : φ a < N := by rw [← hN]; exact cov.mono (by omega)
   rw [ea] at gX ⊢
   have pa : 0 < φ a := lt_of_le_of_lt (Nat.zero_le _) (cov.mono p0)
@@ -234,7 +236,7 @@ theorem cover_bare {φ : ℕ → ℕ} {T X : Diagram} (cov : PreCov φ T X) (T0 
     intro v av vb x hx
     by_cases x1 : x < Row.low (last T)
     · rw [ren_low sC x1, ren_low sC' (by rw [el]; exact cov.mono x1), o1]
-      have := (Shape.low sC).2 _ sC.pivot.1; omega
+      have := (Form.low sC).2 _ sC.pivot.1; omega
     by_cases x2 : a ≤ x
     · rw [ren_high sC x2, ren_high sC' (by rw [ea]; exact cov.mono.monotone x2), ea]; exact o2 x x2
     · have g := gT v av vb x hx (by omega) (by omega)
@@ -298,7 +300,7 @@ theorem cover_bare {φ : ℕ → ℕ} {T X : Diagram} (cov : PreCov φ T X) (T0 
     obtain ⟨m0, h0⟩ := exists_first sy.top.1
     obtain ⟨S, L⟩ := Ry.lad ((mT.med monT).mp md) m0 h0
     have inS : ∀ R ∈ S, φ a ≤ R ∧ R < N := fun R hR => by have := L.bd R hR; omega
-    have shR : ∀ R ∈ S, Shape (row X R) R := fun R hR => shX R (by have := inS R hR; omega) (inS R hR).2.le
+    have shR : ∀ R ∈ S, Form (row X R) R := fun R hR => shX R (by have := inS R hR; omega) (inS R hR).2.le
     have hf : ∀ R ∈ S, Row.ren (last X) N R = R + (N - φ a) := fun R hR => by
       rw [ren_high sC' (by rw [ea]; exact (inS R hR).1), ea]
     have mR : ∀ R ∈ S, StrictMonoOn (Row.ren (last X) N) (row X R).pts := fun R hR => monX R (inS R hR).1 (inS R hR).2.le

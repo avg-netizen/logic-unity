@@ -365,7 +365,7 @@ where
           have one : r.step = 1 := by have := f.shape.pos; omega
           exact z ((if_pos med).trans (if_pos (.inl one)))
         have en : T = native A r := if_pos med
-        have mem := mem_native tt f.shape two le_rfl
+        have mem := mem_native tt f.shape two med.le le_rfl
         rw [← en] at mem
         have s : Site (A.length + 1) r T (Row.pivot r) (Row.lim r) :=
           ⟨f.shape.top, two, by omega, f.shape.pivot, f.shape.lim, fun x hx => ⟨((mem x).mp hx).1, ((mem x).mp hx).2.1⟩⟩
@@ -394,7 +394,9 @@ where
           split
           · exact two.trans (Nat.le_add_right _ _)
           · exact (two.trans (Nat.le_succ _)).trans (Nat.le_add_right _ _)
-        have q := (mem_native tt' fj.shape two' (by rw [List.length_append, fam_length]; omega) y).mp hy
+        have nl : (member (A.length + 1) r T j).pts.card ≤ 2 * (member (A.length + 1) r T j).step := by
+          rw [if_neg fun k => k.2 last] at cm; omega
+        have q := (mem_native tt' fj.shape two' nl (by rw [List.length_append, fam_length]; omega) y).mp hy
         have e1 : Row.pivot (⟨(member (A.length + 1) r T j).pts, (member (A.length + 1) r T j).step, ∅⟩ : DRow) = t0 := ep
         have e2 : Row.lim (⟨(member (A.length + 1) r T j).pts, (member (A.length + 1) r T j).step, ∅⟩ : DRow) = Row.lim r := el
         rw [e1, e2] at q
@@ -473,43 +475,15 @@ theorem rows_of {L S : Diagram} (t : Tape (L ++ S)) : Rows (L.length + 1) S := f
   rw [← e]
   exact ⟨t.marks _, t.fine _ (by omega) (by rw [List.length_append]; omega)⟩
 
-theorem slim_copied {P C : Pat} (s : Slim P) (size : 2 < P.length) (h : copied P = some C) : Slim C := by
-  have L : P.length - 1 < P.length := by omega
-  unfold copied at h
-  rw [if_neg (by omega), List.getLast?_eq_getElem?, List.getElem?_eq_getElem L] at h
-  set t := P[P.length - 1] with ht
-  change (if t.1.length < t.2 + 2 ∨ cutLo t < 1 then none else
-    (optMap (remap t) (spanRows P t)).map (P.dropLast ++ ·)) = some C at h
-  split at h
-  · contradiction
-  obtain ⟨E, hE, rfl⟩ := Option.map_eq_some_iff.mp h
-  have rel := optMap_rel _ hE
-  intro r hr
-  rcases List.mem_append.mp hr with k | k
-  · exact s r (List.mem_of_mem_dropLast k)
-  · obtain ⟨j, hj, rfl⟩ := List.getElem_of_mem k
-    have hj' : j < (spanRows P t).length := by rw [rel.length_eq]; exact hj
-    have g := rel.get hj' hj
-    simp only [List.get_eq_getElem] at g
-    have mem : (spanRows P t)[j] ∈ P := List.mem_of_mem_drop (List.mem_of_mem_take (List.getElem_mem hj'))
-    have q := s _ mem
-    unfold remap at g
-    obtain ⟨u, hu, e⟩ := Option.map_eq_some_iff.mp g
-    unfold ap at hu
-    split at hu
-    · contradiction
-    have len := (optMap_rel _ hu).length_eq
-    rw [← e]; simp only; rw [← len]; exact q
-
 /-- **Rule M of raw tapes.** -/
-theorem M_dg {P Q : Pat} (v : Valid P) (sl : Slim P) (size : 2 < P.length) (st : Settled (dg P)) (h : M P = some Q) :
+theorem M_dg {P Q : Pat} (v : Valid P) (size : 2 < P.length) (st : Settled (dg P)) (h : M P = some Q) :
     Copyable (dg P) ∧ dg Q = callM (dg P) ∧ Tape (dg Q) ∧ Settled (dg Q) := by
   unfold M at h
   obtain ⟨C, hC, hQ⟩ := Option.map_eq_some_iff.mp h
   obtain ⟨cp, eC⟩ := copied_dg v size hC
   have vC := copied_valid v hC
-  have tC := dg_tape vC (slim_copied sl size hC)
-  have tP := dg_tape v sl
+  have tC := dg_tape vC
+  have tP := dg_tape v
   refine ⟨cp, ?_⟩
   set L := (dg P).dropLast with hL
   set src := (bareCopy (dg P) (span (dg P))).drop ((dg P).length - 1) with hsrc

@@ -28,10 +28,10 @@ theorem marks_fine {X : Diagram} (h : ∀ v, 0 < v → v ≤ X.length → (row X
 theorem op_one {D Y : Diagram} (F : Facts D) (rY : Reach D Y) (N2 : 2 ≤ Y.length) {b : ℕ}
     (f0 : First (last Y) 0) (p0 : Pair (last Y) 0 b) (p1 : Pair (last Y) 1 Y.length) :
     ∃ r : DRow, op Y 1 = Y.dropLast ++ [r] ∧ r.pts = {b, Y.length} ∧ r.step = 1 := by
-  have sC : Shape (last Y) Y.length := F.shape Y rY _ (by omega) le_rfl
+  have sC : Form (last Y) Y.length := (F.shape Y rY _ (by omega) le_rfl).toForm
   have pv : Row.pivot (last Y) = 1 := nth_eq p1.1 (by rw [p1.2.2, cnt_top sC.top.2]; omega)
   have pY : 0 < Row.pivot (last Y) := by omega
-  have lo : Row.low (last Y) = 0 := (Shape.low sC).uniq f0
+  have lo : Row.low (last Y) = 0 := (Form.low sC).uniq f0
   have s1 := F.shape Y rY 1 (by omega) (by omega)
   have sub : (row Y 1).pts ⊆ {0, 1} := fun x hx => by
     have := s1.top.2 x hx; simp only [mem_insert, mem_singleton]; omega

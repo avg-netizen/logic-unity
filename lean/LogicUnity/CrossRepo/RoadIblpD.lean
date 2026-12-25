@@ -31,7 +31,7 @@ theorem D_tape : Tape D := by
   · intro v a b
     have b : v ≤ 6 := b
     interval_cases v <;>
-      exact ⟨⟨⟨by decide, by decide⟩, by decide, by decide, by decide⟩, by unfold Plump; decide⟩
+      exact ⟨⟨⟨by decide, by decide⟩, by decide, by decide⟩, by unfold Plump; decide⟩
   · refine marks_fine fun v a b => ?_
     have b : v ≤ 6 := b
     interval_cases v <;> rfl

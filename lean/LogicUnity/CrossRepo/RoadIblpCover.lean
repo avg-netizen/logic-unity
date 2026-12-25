@@ -51,7 +51,7 @@ theorem Ladder.congr {X X' : Diagram} {Q Q' : ℕ → ℕ → Prop} {m e a lo hi
 
 /-- `RowOK` only looks at places up to v+1, and at the rows of the block -/
 theorem RowOK.congr {φ φ' : ℕ → ℕ} {T T' X X' : Diagram} {v : ℕ} (h : RowOK φ T X v)
-    (sh : Shape (row T v) v) (e : ∀ x ≤ v + 1, φ' x = φ x) (t : row T' v = row T v) (m : φ v < φ (v + 1))
+    (sh : Form (row T v) v) (e : ∀ x ≤ v + 1, φ' x = φ x) (t : row T' v = row T v) (m : φ v < φ (v + 1))
     (x : ∀ w, φ v ≤ w → w < φ (v + 1) → row X' w = row X w) : RowOK φ' T' X' v := by
   have le : ∀ y ∈ (row T v).pts, φ' y = φ y := fun y hy => e y (by have := sh.top.2 y hy; omega)
   refine ⟨?_, ?_, ?_⟩
@@ -109,8 +109,8 @@ theorem _root_.LogicUnity.CrossRepo.RoadIblpRungs.Comp.keep (C : Comp native n B
   rw [Nat.add_zero] at r0
   rw [r0]
   by_cases two : 2 ≤ (row B v).step
-  · have s := (C.site tz a b sh two (C.nat v a b)).1
-    have f := C.fits' a b sh two
+  · have s := (C.site tz a b sh.toForm two (sh.notLong two) (C.nat v a b)).1
+    have f := C.fits' a b sh.toForm two (sh.notLong two)
     exact ⟨fun x y p => s.old_pair (Nat.zero_le _) (markC_pair f (mapR_pair C.mono p)),
       fun m h => s.member_first (markC_first f (mapR_first C.mono h)) 0⟩
   · have one : (row B v).step = 1 := by have := sh.pos; omega
@@ -129,7 +129,7 @@ theorem _root_.LogicUnity.CrossRepo.RoadIblpRungs.Comp.keep (C : Comp native n B
     exact ⟨fun x y p => mapR_pair C.mono p, fun m h => mapR_first C.mono h⟩
 end
 
-theorem father_pair {r : DRow} {v : ℕ} (sh : Shape r v) (pl : Plump r) :
+theorem father_pair {r : DRow} {v : ℕ} (sh : Form r v) (pl : Plump r) :
     ∃ x y, Pair r x y ∧ (Row.father r = x ∨ Row.father r = y) := by
   obtain ⟨q, hq, cq⟩ := exists_cnt (A := r.pts) (k := 1) (by have := sh.len; have := sh.pos; omega)
   have e : Row.father r = q := nth_eq hq cq
@@ -151,8 +151,8 @@ variable {nA nB : ℕ} {A A' B Z : Diagram} {ψA ψB : ℕ → ℕ} {UA UB : ℕ
 /-- **Lemma 7.** -/
 theorem cover_scan (CA : Comp nativeT nA A A' ψA UA recA) (CB : Comp native nB B Z ψB UB recB)
     (cov : Cov φ A B) (hn : φ nA = nB) (mkA : ∀ v, (row A v).marks = ∅)
-    (shA : ∀ v, 0 < v → v ≤ A.length → Shape (row A v) v) (shB : ∀ v, 0 < v → v ≤ B.length → Shape (row B v) v)
-    (shA' : ∀ v, 0 < v → v ≤ A'.length → Shape (row A' v) v) (shZ : ∀ v, 0 < v → v ≤ Z.length → Shape (row Z v) v)
+    (shA : ∀ v, 0 < v → v ≤ A.length → Form (row A v) v) (shB : ∀ v, 0 < v → v ≤ B.length → Shape (row B v) v)
+    (shA' : ∀ v, 0 < v → v ≤ A'.length → Form (row A' v) v) (shZ : ∀ v, 0 < v → v ≤ Z.length → Shape (row Z v) v)
     (plA' : ∀ v, 0 < v → v ≤ A'.length → Plump (row A' v)) (wz : Ways Z) :
     ∃ φ', Cov φ' A' Z ∧ (∀ u ≤ A.length + 1, φ' (ψA u) = ψB (φ u)) := by
   have tA : Tops A' := fun v a b => (shA' v a b).top
@@ -251,7 +251,7 @@ theorem cover_scan (CA : Comp nativeT nA A A' ψA UA recA) (CB : Comp native nB 
         rw [CA.nat v nv vA]; change nativeT A' (CA.base v) = _
         unfold nativeT; rw [if_pos]
         rw [eb, mapR_card CA.mono]; exact md.2
-      obtain ⟨sA, mA⟩ := CA.site tA nv vA shr md.1 nT
+      obtain ⟨sA, mA⟩ := CA.site tA nv vA shr md.1 md.2.le nT
       set p := Row.pivot (row A v) with hp
       set a := Row.lim (row A v) with ha
       have av : a < v := shr.lim_lt md.1

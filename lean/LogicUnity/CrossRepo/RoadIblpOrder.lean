@@ -125,7 +125,7 @@ theorem Sim.between {g : ℕ → ℕ} {X₁ X₂ : Diagram} (s : Sim g X₁ X₂
       congr 1
       exact ih f' _ (by omega) (by omega) (by have := s.mono fl; omega) (by omega)
 
-theorem Sim.native {g : ℕ → ℕ} {X₁ X₂ : Diagram} (s : Sim g X₁ X₂) {r : DRow} (h : Shape r (X₁.length + 1)) :
+theorem Sim.native {g : ℕ → ℕ} {X₁ X₂ : Diagram} (s : Sim g X₁ X₂) {r : DRow} (h : Form r (X₁.length + 1)) :
     nativeT X₂ (mapR g r) = (nativeT X₁ r).image g := by
   unfold nativeT
   rw [mapR_card s.mono]
@@ -243,7 +243,7 @@ theorem tape_grow {A : Diagram} (tA : Tape A) {r : DRow} (h : Fine r (A.length +
       have e := row_fam (X := A) (r := r) (T := nativeT A r) (j := v - (A.length + 1)) (by omega)
       rw [show A.length + 1 + (v - (A.length + 1)) = v by omega] at e f
       rw [e]
-      exact ⟨⟨⟨f.shape.top, f.shape.pos, f.shape.len, f.shape.kind⟩, f.plump⟩, rfl⟩
+      exact ⟨⟨⟨f.shape.top, f.shape.pos, f.shape.len⟩, f.plump⟩, rfl⟩
   exact ⟨fun v a b => (key v a b).1, marks_fine fun v a b => (key v a b).2⟩
 
 /-- completing commutes with renaming -/
@@ -365,7 +365,7 @@ theorem Fd_eq : ∀ (S : List DRow) (A : Diagram), A ≠ [] → Tape A → Rows 
             by_contra k
             have one : r.step = 1 := by have := f.shape.pos; omega
             exact z ((if_pos med).trans (if_pos (.inl one)))
-          have mem := mem_native (X := A) (fun v a b => (tA.fine v a b).shape.top) f.shape two le_rfl
+          have mem := mem_native (X := A) (fun v a b => (tA.fine v a b).shape.top) f.shape two med.le le_rfl
           have en : T = native A r := if_pos med
           refine Ripe.father_zero (N := A.length + 1) ⟨f.shape.top, two, by omega, fun x hx => ?_⟩ (by rwa [Ne, card_eq_zero])
           rw [en] at hx; exact ((mem x).mp hx).2.1
