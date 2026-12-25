@@ -1,0 +1,46 @@
+LOWER (as in the proof) 
+  embedded st: 7614, sv: 5554, ut: 20192, uv: 24751 
+  FAILED none
+LOWER seed is a1 
+  embedded st: 8531, sv: 5903, ut: 24705, uv: 31266 
+  FAILED st: 25, sv: 9, ut: 162, uv: 439
+BELOW {'short_K': 2788, 'not_below_w0': 0}
+STEP (as in the proof) 
+  cases  5: 14659, 6: 800, allowed: 191866, names: 7776, random names: 2800 
+  FAILED none
+    W0/constant kind 4           421
+    W0/node kind 3               379
+    kind 0  constant             1392
+    kind 0  node      0 free     209
+    kind 0  node      1 free     201
+    kind 0  node      2 free     256
+    kind 1  constant             1612
+    kind 1  node      0 free     199
+    kind 1  node      1 free     161
+    kind 1  node      2 free     430
+    kind 1  node      3 free     396
+    kind 2  constant             1854
+    kind 2  node      0 free     181
+    kind 2  node      1 free     125
+    kind 2  node      2 free     426
+    kind 2  node      3 free     813
+    kind 3  constant             1947
+    kind 3  node      0 free     219
+    kind 3  node      1 free     145
+    kind 3  node      2 free     293
+    kind 3  node      3 free     1272
+    kind 4  constant             1397
+    kind 4  node      3 free     1131
+STEP short 
+  cases  5: 3670, 6: 200, allowed: 48099, names: 1939, random names: 700 
+  FAILED 2 atoms of A0,A1,A2 < V(W): 60, 3a: 53, 3b: 48, 4b sum l falls: 53, 4c atoms below l are < V(W): 44, 5b V(W/t) < V(W): 401
+STEP oneconst 
+  cases  5: 3670, 6: 200, allowed: 48099, names: 1939, random names: 700 
+  FAILED 3a: 287, 3b: 300, 4b sum l falls: 287, 4c atoms below l are < V(W): 290, 5b V(W/t) < V(W): 838
+STEP lose 
+  cases  5: 3623, 6: 200, allowed: 46709, names: 1884, random names: 700 
+  FAILED A allowed tree lost: 1394
+
+real	0m17.478s
+user	0m17.246s
+sys	0m0.198s
