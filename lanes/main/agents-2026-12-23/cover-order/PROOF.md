@@ -97,6 +97,11 @@ So q ≤ ℓ and V(W) ∈ M_ℓ. For all labels but E, q < ℓ. Facts (a)–(d) 
 
 **End.** Let (t_n) be terms of canonical trees without i < j and t_i ⊑ t_j. No t_n is c but perhaps the last one, as c ⊑ all; so none is. W_{n+1} = W_n/t_n is defined, and V(W₁) > V(W₂) > … in M_ℓ. ∎
 
+**Corrections (2026-12-24, 20:40; from a critical reading of Lemmas 5 and 6 by lane D: no step fails).**
+1. Kind 2 uses G([]) < v(L), strictly, for each L in a box k[∗;L,∞]: if L/b is empty and the box is dropped, q goes from G([v(L)]) to G([G([])]). The text did not say it. If the box k[∗;L/b,∞] is kept also for an empty L/b, as in the Lean definitions, v(L/b) < v(L) is enough.
+2. The value of {n} is ⟨0; G([]), G([]); [G([]), seed]⟩, and not G([G([]), seed]). Nothing depends on it.
+3. One t can lie in several boxes of W. The text replaces each of them. The Lean text of SO replaces the first one in the list and keeps the others; W/t is then larger, Lemma 5 holds all the more, and the value still falls, because one member is replaced by smaller ones.
+
 ## 5. The labels take all values below ℓ
 
 **Terms T_v:** a constant o; a pair p(x,y); symbols v_m(x), m ≥ 2. Order ⊴: o ⊴ all; into a part; p(x,y) ⊴ p(x′,y′) straight or crosswise; v_m(x) ⊴ v_j(y) if m ≤ j, x ⊴ y.
