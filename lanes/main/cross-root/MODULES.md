@@ -2400,6 +2400,8 @@ Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. T
 - **`RoadClosureICofinal`** + Cuts cofinal below S: a changed row is one row with a single high point, the same for all late copies.
 - **`RoadClosureICore`** + A failure of `S = K` with a last cut and `S` a positive core: one gained row. `last_cut_row` *(uses theorems by Dot and Gemini)*
 - **`RoadClosureIHead`** + Class I: a failure of `S = K` always shows at a head that is a positive core in [a, S). `eq_iff_core_heads_kept` *(uses theorems by Dot and Gemini)*
+- **`RoadDisplayLongChart`** Finite charts with long extensions give displays of every finite size. `available_of_longCharts`
+- **`RoadDisplayWidth`** One display with n+1 points gives a rank to every valid tape of width at most n; the converse question. `ranked_of_display`, `Converse`
 - **`RoadELeast`** Parameter closure of `E` through least realizations: what the route needs, and where the second hypothesis can fail. `core_iff_low`
 - **`RoadFiniteProofAudNota`** FINITE PROOF: arithmetic of the notations below ε₀ by induction on notations.
 - **`RoadFiniteProofAudOrder`** FINITE PROOF: the canonical order is a strict linear order, without ranks.
