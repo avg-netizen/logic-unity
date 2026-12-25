@@ -33,7 +33,7 @@ def port(T,n,s):
         m='open LogicUnity.CrossRepo.WeakBase.%s (%s sig_%s)'%(RN,R,r); i=s.index('open LogicUnity.CrossRepo.WeakBase.%s (%s %ss'%(HN,H,H)); j=s.index('\n',i)
         assert m in s
         s=s.replace(m,'open LogicUnity.CrossRepo.WeakBase.%s (%s sig_%s)'%(RN,R,r))
-        s=s[:i]+'open LogicUnity.CrossRepo.WeakBase.%s (%s %ss %s %ss_iff %s_seed %ss_nil sig_%ss)\nopen LogicUnity.CrossRepo.WeakBase.Fto (%s %s %s %s)'%(HN,H,H,'' if T=='B' else 'ft_mv',h,h,h,h,d['kap'],d['top'],d['low'],d['sub'])+s[s.index('\n',s.index('open LogicUnity.CrossRepo.WeakBase.%s (%s %ss'%(HN,H,H))):]
+        s=s[:i]+'open LogicUnity.CrossRepo.WeakBase.%s (%s %ss %s%ss_iff %s_seed %ss_nil sig_%ss)\nopen LogicUnity.CrossRepo.WeakBase.Fto (%s %s %s %s)'%(HN,H,H,'' if T=='B' else 'ft_mv ',h,h,h,h,d['kap'],d['top'],d['low'],d['sub'])+s[s.index('\n',s.index('open LogicUnity.CrossRepo.WeakBase.%s (%s %ss'%(HN,H,H))):]
         if T=='B':
             i=s.index('theorem kk_uS'); 
             k=s.rfind('\n/--',0,i); k=k if '\n\n' not in s[k+1:i] and k>s.rfind('\ntheorem',0,i) else i-1
