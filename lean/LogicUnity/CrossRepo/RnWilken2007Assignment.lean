@@ -14,6 +14,10 @@ Formalizes Gunnar Wilken (2007), *Assignment of Ordinals to Patterns of Resembla
 
 ## Contents and honest scope grading
 
+**Note of 25 December 2026.** The record `Wilken2007SkolemBridge` of item 4 has no instance (`RoadCompensOneBridge.bridge_empty`): `RelPattern` admits patterns without any
+covering. So the theorems of item 4 that take the record as a hypothesis say nothing as they stand. Corollary 5.1 is proved without it (`RoadCompensOneBridge.inCore_iff`,
+`RoadCompensOne.core_one`); Theorem 3.2 is not proved.
+
 1. **Relativized additive order-1 patterns `P_{t; σ}` (Defs. 1.1, 1.2, 3.1) — unconditional `[Lean]`:**
    - `RelPattern`, `IsAddExt`, `IsCovering`, `IsRealization`, `PwLe`, `IsPwMinimalCovering`,
      `IsPwLeastCovering`, `IsIsominimal`, `maxR1`, `ht`.
