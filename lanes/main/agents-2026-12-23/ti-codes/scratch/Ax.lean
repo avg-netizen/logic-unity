@@ -1,5 +1,6 @@
 import LogicUnity.CrossRepo.RoadWeakBaseRasHilSen
 import LogicUnity.CrossRepo.RoadWeakBaseRasUni
+import LogicUnity.CrossRepo.RoadWeakBaseUnpTcCod
 open LogicUnity.CrossRepo.WeakBase
 #print axioms Ras.nd_tc_prv
 #print axioms Ras.gf_tc_prv
@@ -14,6 +15,15 @@ open LogicUnity.CrossRepo.WeakBase
 #print axioms Ras.Hil.ucSent_nat
 #print axioms Ras.Hil.hder_cx
 #print axioms Ras.Hil.ti1_prv
+#print axioms Ras.Unp.condTC
+#print axioms Ras.Unp.tcx_tc
+#print axioms Ras.Unp.tcx_nd
+#print axioms Ras.Unp.tcx_more
+#print axioms Ras.Unp.tcx_each_all
+#print axioms Ras.Unp.tcx_code_ti
+#print axioms Ras.Unp.dv_code_ti
+#print axioms Ras.Unp.tdx_all
+#check @Ras.Unp.tdx_all
 #check @Ras.Hil.nd_uc_prv
 #check @Ras.nd_tc_prv
 #check @Ras.sat_unique

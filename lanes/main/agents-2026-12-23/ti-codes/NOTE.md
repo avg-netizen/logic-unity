@@ -4,10 +4,10 @@ RCA₀ derives: if no sequence of canonical codes descends (`ndSent`), then seco
 
 ## Missing
 
-- **N is a sum of the comparator, not a code string.** In every model of RCA₀ each canonical code c is such a sum (`cx c`), each sum x has a canonical code (`codT x`), and both maps keep the order in both directions (`cx_lt`, `cLt_sh`) [Lean]. That the system itself derives transfinite induction along the strings below c from that along the sums below `cx c` is only [hand]: it needs the maps and these two facts inside the system.
+- **N is a sum of the comparator, not a code string.** In every model of RCA₀ each canonical code c is such a sum (`cx c`), each sum x has a canonical code (`codT x`), and both maps keep the order in both directions (`cx_lt`, `cLt_sh`) [Lean]. For each fixed code c of ℕ and each fixed formula φ of the language, the coded system derives transfinite induction for φ along the strings below c (`dv_code_ti`) [Lean]. For all codes and all formulas of the coded system at once, also nonstandard ones, this is only [hand]. So there is no sentence `ndSent ⟹ …` about a coded system whose rule itself has the code strings.
 - **That each true instance m ≺ n, or ¬ m ≺ n, for constants is derivable in S + TI from the clauses is only [hand]** (Section 2). In Lean: a function of a model of RCA₀ that satisfies the clauses has the value 1 exactly for m ≺ n (`sat_iff_lt`, `sat_unique`).
 - That arithmetic can define χ and prove the clauses is not shown. So the step to a system without the symbol χ, such as T of N:finite-strength, ACA₀ + {"the codes below c are a well-order" : c a canonical code}, is not made here.
-- **Sharpness is not shown here.** N:finite-strength says by hand, with sources, that T is the system that belongs to the finite forms. That S + TI along the sums does not derive `ndSent`, and that it derives the well-order below each code, would be the work of `godel-ti` for the modules `RoadWeakBaseRas*`; it is not done.
+- **Sharpness**: shown is that each initial piece of the order is derivable and the whole is not (Section 5). Not shown: that T of N:finite-strength is the system that belongs to `ndSent`; there this is [hand, with sources]. The finite forms are not treated for this system here.
 - The usual system has a constant for each number, with the axioms c_{n+1} = S c_n, as in N:ti-sentence.
 - No implication from `ftmSent` or `flmArSent`. No ω-jump.
 - Nothing here says how strong the system is. No second reader yet.
@@ -40,6 +40,19 @@ The parser of the code strings has too many parts to be written as clauses here.
 - **`nd_uc_prv`**, `gf_uc_prv`, `tc_uc_prv` (`RoadWeakBaseRasHilSen`): the same for the usual system, a Hilbert calculus without set terms, with comprehension and transfinite induction as axioms (`ucSent`, `tru_ucSent`). `ucSent_nat`: `ucSent` and `tcSent` are true on ℕ.
 - `hder_cx`: for each canonical code c, transfinite induction up to `cx c` is an axiom, for each formula A(x). Controls: `comp_prv`, `ti1_prv`, `comp_not`.
 
+## 5. Each initial piece, but not the whole [Lean]
+
+By script from D's modules (N:godel-ti), with changes where the order enters.
+
+- **`TCx`** (`RoadWeakBaseUnpTcThy`): ACA₀ with induction for all formulas, and transfinite induction for all formulas up to each sum N of ℕ. True on ℕ (`tcx_nat`); the order is well-founded there because no sequence of canonical codes descends (`wf_std`).
+- **`condTC`** (`RoadWeakBaseUnpTcMain`): all conditions for Gödel's second theorem, with the coded system S + TI. Hence **`tcx_tc`**, **`tcx_nd`**, `tcx_more`: `TCx` derives neither `tcSent` nor `ndSent`, `gfSent`, `moSent`, `ntSent`, `nzerSent`, `covcSent`.
+- **`TDx`** (`RoadWeakBaseUnpTcCod`): the same with transfinite induction along each fixed canonical code; no sum occurs in its axioms. `TCx` derives these axioms (`tcx_code_ti`). **`tdx_all`**: `TDx` derives "no sequence of canonical codes before c descends" for each canonical code c of ℕ, and derives neither `ndSent` nor `gfSent`. So the statement about the theory needs no passage from sums to codes; only the coded system behind it has sums.
+- `tcx_each`: every set with a sum below N has a smallest element, for each fixed N.
+
+*The step that is new against N:godel-ti.* The clauses use values of χ other than 1, namely the table. So in place of the set {(x, y) : x ≺ y} the graph {((x, y), χ(x, y))} is put in for the set variable (`GX`, `tot_dv`, `fnc_dv`, `cls_dv`), and RCA₀ derives: the graph of a function that satisfies the clauses contains ((x, y), 1) for all x ≺ y (`uq_prv`, from `sat_iff_lt`). "x is a sum" and the comparator are ∃z θ, θ bounded, in one form for all models (`pVn`, `pLt`).
+
+Not covered: `ucSent` (the converse of `tcSent ⟹ ucSent` was not made), the finite forms, `phiSent` (it is not considered whether `TCx` derives it).
+
 ## Files
 
-Scripts in `scratch/`: `mkssum.py` (Sum), `mkras.py` (all others from the `Ram` modules, and Cla, Snt); `RoadWeakBaseRasTab.lean` and `RoadWeakBaseRasUni.lean` are written by hand. `scratch/old/` has the scripts for `Rac*`.
+Scripts in `scratch/`: `mkssum.py` (Sum), `mkras.py` (all others from the `Ram` modules, and Cla, Snt), `mkunp.py` (`UnpTc*` from `UnpTi*`); `RoadWeakBaseRasTab.lean` and `RoadWeakBaseRasUni.lean`, `RoadWeakBaseUnpTcCod.lean` are written by hand. `texts.py`: the texts for the pages. `scratch/old/` has the scripts for `Rac*`.
