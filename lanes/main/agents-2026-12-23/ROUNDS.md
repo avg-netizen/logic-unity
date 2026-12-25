@@ -124,7 +124,7 @@ Common rules for this stretch: work on `main`; read `lanes/main/BLOCKED-OPUS56.m
 | C | the core of R₂⁺ as the supremum of the explicit generated orders C_k^∞, in Lean | `core-two-generated` | done 16:48: the core of R₂⁺ is the union of the generated orders C_k^∞, given by a program (`core_generated_prog`, `core_type_prog`, `cp_wo`); the upper bound no longer needs Carlson's theorems |
 | C | the same from plain definitions, with computability in mathlib's sense if cheap | `core-two-plain` | done 17:21: `RoadCoreTwoPlain.lean`, all statements proved (`coreTwo`), the orders computable uniformly in k (`Recursive`) |
 | C | the count of the strength for the computable relation itself: is the isomorphism `iso_run` provable in the theory? | `count-program` | done 17:27 [hand]: the computable order itself is proved well-ordered in the theory, the passage needs ACA₀ only; C rests |
-| B | second reading of the count (`count-two`, `count-program`), the only hand part of the main result | `read-count` | running |
+| B | second reading of the count (`count-two`, `count-program`), the only hand part of the main result | `read-count` | done 17:34: both counts hold, one repair (sums over a well-order) and three additions; B rests |
 | F | new Gemini files since 16:49: order of patterns (row 35) and RECOVER | `integrate-gemini-11` | done 17:27: eleven RECOVER modules filed, the question stays open; PatOrdLSRIncomplete (row 35) had no memo yet |
 | E | `additive-text/TEXT.md` as one text on the exact strength of order 2 with addition | `additive-text-3` | done 16:56: one text, main theorem on order 2 with addition; E rests |
 | D | the core of R_ω and the ordinal of Z₂, from end to end in the sandbox (so far by citation) | `romega-z2` | running |

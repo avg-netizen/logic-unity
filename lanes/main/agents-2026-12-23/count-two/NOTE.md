@@ -19,7 +19,7 @@ Lane D, 25 December 2026. Everything here is [hand], unless marked otherwise. It
 | `Str O`, models on an initial segment of the ordinals | N = (E, <, R1, R2, G), E ⊆ ℕ, < a linear order of E, R1 ⊆ E × (finite lists over E). One set. |
 | `Mod.E`: "E = {x : x < β}", and `Mod.cnt` | WO(N): < is a well-order of E. Countability is automatic. β disappears. |
 | Templates `Tm`, tasks `Tsk`, triples `Tri`, finite sets, maps g : Fin n → A | numbers |
-| `Sub N S`, literally an initial part | there is an *initial embedding* j : N → S (image an initial segment, relations and good points kept, clause `out`). For well-orders j is unique: at the least x with j(x) ≠ j′(x) both images would fail to be initial. So the maps commute. |
+| `Sub N S`, literally an initial part | there is an *initial embedding* j : N → S (image an initial segment, relations and good points kept, clause `out`). For well-orders j is unique: at the least x with j(x) ≠ j′(x) one of the two images would fail to be initial. So the maps commute. In general j is not arithmetical in N and S. But if N and S are in a β₂-model M, then j is in M, too. All notions of section 2 are invariant under isomorphisms, in ACA₀ for a given isomorphism (`../read-count/NOTE.md`, section 3). |
 | `rs S v`, `Mod.rs` | the part of S below v, arithmetical in S. The equalities `rs_part`, `rs_eq` become "j is an isomorphism onto this part". |
 | `lim c`, γ = sup βₙ | direct limit of a sequence of pairs (Nₙ, jₙ) that is given as one set. Points: pairs (n, x), x not in the image of jₙ₋₁. |
 | `collapse` in `Mod.extend` | not needed. The new model is C(Q/N) itself, with the embedding x ↦ `io x`. |
@@ -31,7 +31,7 @@ Lane D, 25 December 2026. Everything here is [hand], unless marked otherwise. It
 
 - the finite set Z of new points, and `hist`;
 - for each new q a finite list T_q of targets, with R1(q, l) ⇔ l is a sum over the stage, [q] < l, and l ≤ τ for some τ in T_q. For a point wᵢ inserted below d the list consists of its targets in P1 and, if i ∈ μ, of [d] and T_d;
-- for each new q a finite list of sources for R2 (`Inv.bas`), and the pairs from P2.
+- for each new q a finite list of sources for R2, old (`Inv.bas`) or new, and the pairs from P2.
 
 For old x the relations to new points are given by `Inv.gd` and `Inv.ng`: x is ⊑₁ a sum that begins with a new point if and only if x is good.
 
@@ -72,7 +72,7 @@ A, A′ stand for arithmetical formulas.
 
 Tools in ACA₀:
 
-- **(a)** If E is well-ordered, so are the non-increasing lists over E, lexicographically. *Proof.* Let l₀ > l₁ > … . The first entries do not increase, so they are finally constant, = a₀; from there on the second entries are finally constant, and so on. If this stops because the lists end, they are finally constant, a contradiction. Otherwise we get a₀ ≥ a₁ ≥ …, constant = a from place p on. Take a list l in the sequence after which the first p entries no longer change. In l only finitely many entries a follow, say m; then l ends or goes on with a smaller entry. A later list begins with a₀, …, a_{p−1} and m + 1 entries a, so it is larger than l. ∎ The aᵢ are arithmetical in the sequence.
+- **(a)** If E is well-ordered, so are the non-increasing lists over E, lexicographically. *Proof.* Let l₀ > l₁ > … . The first entries do not increase, so they are finally constant, = a₀; from there on the second entries are finally constant, and so on. If this stops because the lists end, they are finally constant, a contradiction. Otherwise we get a₀ ≥ a₁ ≥ …, constant = a from place p on. Take a list l in the sequence such that from l on the first p + 1 entries no longer change. In l the entry at place p is a, and from there on only finitely many entries a follow, say m; then l ends or goes on with a smaller entry. A later list begins with a₀, …, a_{p−1} and m + 1 entries a, so it is larger than l. ∎ The aᵢ are arithmetical in the sequence.
 - **(b)** Transfinite induction along a well-order for arithmetical formulas: the set of counterexamples exists.
 - **(c)** Induction on ℕ for arithmetical formulas. T has set induction only; nothing below uses induction for more complex formulas.
 
@@ -85,7 +85,7 @@ Tools in ACA₀:
 | Existence of C(Q/N) | `run`, `act`, `free` | section 1: recursion on numbers with an arithmetical step; "if `Move`" is a case distinction by the graph of φ | ACA₀ |
 | Extension of coverings (Fact 0) | `move_val`, `act_val`, `run_val`, `free_cov` | a covering of a stage is the identity on N (`Cv.id`), so it is a finite object. `ValAt` is arithmetical in (N, S, e); (c). `choose! nxt`: take the least code. D is `univ` or "< b", a formula. | ACA₀ |
 | Reflection in C(Q/N) | `free_ref1`, `free_ref2`, `free_up`, `free_up_old` | finitely many points lie in one stage; fairness. `choose q` is finite. | ACA₀ |
-| Pigeonhole on templates | `cof_full` | `choose! B` is over infinitely many y, but is used for the finitely many y in Y. | ACA₀ |
+| Pigeonhole on templates | `cof_full` | `choose! B` is over infinitely many y, but is used for the finitely many y in Y. The last clause of the statement speaks of all structures S; in T read instead: y realizes P, and F contains the parameters of P. | ACA₀ |
 | **Lemma 1** | `legal_of_real` | f′ from `free_cov`. A descending sequence in C(Q/N) goes to one in S. The conclusion holds for every e, so also `Leg`. | ACA₀, with WO(S) given |
 | Fair lists exist | `exists_fair`, `tm_set_countable`, `exists_often` | a numbering of the triples over E_N | RCA₀ |
 | Sums well-ordered | `vl_mono`, `pt_induction` | (a), (b) | ACA₀ |
@@ -95,7 +95,7 @@ Tools in ACA₀:
 | Lemma 2, one new point | `Leg.down`, `pt_leg`, `illegal_up` | `Mod.extend`, Lemma 1; WO of N with a point on top | ACA₀ |
 | Unions | `lim_sub`, `lim_laws`, `lim_mod` | the chain is given as a set. A descending sequence stays in the part where it begins. Certificates of the union: pointwise. | ACA₀ |
 | One step of a chain | `spec_step` | (t1), (t2) for the given N in M; the case distinctions are on true or false, pointwise | `Agr` |
-| **The chain** | `fair_chain`, `exists_limit` | the state is an index i of M. The relation "Mᵢ, task t, Mᵢ′ satisfy `Spec`" is a combination of Σ¹₂ statements on elements of M, so it is arithmetical in the code of M and exists as a set. `choose nxt`: least index. `choose en`: a fixed numbering of the tasks. Then recursion on numbers. | ACA₀ from the code of M |
+| **The chain** | `fair_chain`, `exists_limit` | the state is an index i of M, together with an index of the initial embedding of the model before it. So the chain exists as one set (Nₙ, jₙ). The relation "Mᵢ, task t, Mᵢ′ satisfy `Spec`" is a combination of Σ¹₂ statements on elements of M, so it is arithmetical in the code of M and exists as a set. `choose nxt`: least index. `choose en`: a fixed numbering of the tasks. Then recursion on numbers. | ACA₀ from the code of M |
 | Certificate of the top | `exists_limit`, third part | α_l = least point outside N_l. For (l, Q) one stage m, pointwise. If Q is legal over N_m, then C(Q/N_m) exists, so (t1) has a true instance. | ACA₀ and `Agr` |
 | `Star`, downwards | `exists_limit`, fourth part | N′ in 𝕂 is arbitrary, from outside M. It witnesses a Σ¹₂ statement with parameters N_m, T in M; the stage answered it. | `Agr` (t1) |
 | `Star`, upwards | `exists_limit`, fifth part | if P is illegal over some N′ in 𝕂, a stage made it illegal; against Lemma 1 | `Agr` (t2) |

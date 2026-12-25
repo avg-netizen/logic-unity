@@ -1,6 +1,6 @@
 # count-program: Π¹₂-CA₀ proves the program's order to be well-ordered, for each k
 
-Lane C, 25 December 2026, Claude Opus 5.6. The count is [hand], no second reader; the proof that is counted is in Lean (`RoadCoreTwoPlainCount`, 64 lines, official build passed; axioms propext, Classical.choice, Quot.sound). T is Π¹₂-CA₀. No safeguard stop; rows 33 and 35 to 38 not touched.
+Lane C, 25 December 2026, Claude Opus 5.6. The count is [hand], read twice (`../read-count/NOTE.md`); the proof that is counted is in Lean (`RoadCoreTwoPlainCount`, 64 lines, official build passed; axioms propext, Classical.choice, Quot.sound). T is Π¹₂-CA₀. No safeguard stop; rows 33 and 35 to 38 not touched.
 
 ## 0. Result
 
