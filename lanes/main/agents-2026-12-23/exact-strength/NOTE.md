@@ -7,7 +7,7 @@
 ## Missing
 
 1. **The converse**: that `fndSent` gives `RfT θ` for every bounded θ. It is not proved here (E works on it). Only with it the strength is exact.
-2. **T has induction for all formulas.** N:finite-strength names ACA₀ in place of S. That both have the same true ∃-sentences to offer is not proved.
+2. T has induction for all formulas; N:finite-strength names ACA₀ in place of S. **For that theory, T₀, the same direction is proved** (section 4). Its converse follows from the one for T (`rft_rft₀_prv`), so it is open as long as point 1 is.
 3. **One sentence for each θ**, not one sentence "T is 1-consistent". For the implication one formula is enough, that of `dkT`; but for this one alone the equivalence with `fndSent` says little (section 3).
 4. Not proved: that T itself is true on ℕ, as a statement on codes. For the one sentence `RfT dkT` it is (`rft_nat`).
 5. No second reader. No separate kernel replay.
@@ -44,3 +44,20 @@ Namespace `Exact`, modules `RoadWeakBaseExact{Dec,Tree,Main,Sen,Rfn}.lean`, 632 
 For the formula `dkT` T derives every instance. So "each derivable instance is true" says there just "each instance is true", and `rft_iff_prv` is immediate from step 4. It must not be quoted as the exact strength. The statement with content is: over RCA₀, `fndSent` is equivalent to the scheme `RFN`; proved here is `RFN` ⟹ `fndSent`.
 
 What is used of others: `cap`, `list_of` (`RoadWeakBasePitFin`), `konig` (`RoadWeakBaseKpiCap`), S on codes and `dv_of_prv` (N:godel-sets), `sig_comp` and `gen` (N:godel-d3). The proof by hand is N:finite-strength, section 2. Not new: the kind of theorem and the argument.
+
+## 4. The same for ACA₀ in place of S
+
+S₀ is S with one more condition on a derivation: the formula of each induction has no quantifier over sets (`sh A = 0`). T₀ is S₀ with the formulas for canonical c. Modules `RoadWeakBaseExact{Aca,AcaRfn}.lean`, commits fdbe2ba, be7d9e9.
+
+| Name | Statement |
+|---|---|
+| `Der₀`, `der_ax₀` … `der_as₀`, `Der₀.der` | the derivations of S₀, their clauses; each is a derivation of S |
+| `dv_of_prv₀` | what ACA₀ derives, S₀ derives on codes, in every model of RCA₀ |
+| `TP₀`, `RfT₀ θ`, `tru_RfT₀`, `ar_RfT₀` | as `TP`, `RfT`, with S₀ |
+| `rft₀_fnd_prv`, `rft₀_ftm_prv`, `rft₀_fnd_pa`, `rft₀_iff_prv` | as for S; the caution of section 3 holds here too |
+| `rfn₀_fnd`, `rfn₀_ftm` | RCA₀ with the scheme `RFN₀` derives `fndSent` and `ftmSent` |
+| `rft_rft₀_prv`, `rfn_rfn₀` | RCA₀ derives `RfT θ ⟹ RfT₀ θ` for each θ, so `RFN` gives `RFN₀` |
+
+**How the lemmas on S were carried over.** `RoadWeakBaseExactAca` defines a command `transport`. It copies the term of a proof with `Der`, `Dv` replaced by `Der₀`, `Dv₀`, and the lemmas on the way; Lean's kernel checks each copy as a new theorem. What uses the full induction rule cannot be copied and is proved by hand: `Dv₀.ind`, `cxi₀`, `dv_ax₀`, and `der_emb₀` for the derivations of PAT.
+
+**For the converse, inside S** (`RoadWeakBaseExactInd`, commit acbf7a4): with A(x) = "no sequence of codes below x descends", S derives ¬∀y(y < x → A(y)), A(x) for each closed code x of a term (`prog_seq`), and transfinite induction along c for A gives `Nd c` (`ti_nd_at`). E uses a shorter way, with one sentence on sets.
