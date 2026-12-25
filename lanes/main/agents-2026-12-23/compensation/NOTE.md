@@ -14,7 +14,7 @@
 
 - The step from Π¹₃ to Π¹₂. Section 4 says where each of three ways stops.
 - For n ≥ 3 there is no bound at all: result 1 uses Carlson's computability theorems, and they are for orders 1 and 2.
-- Result 1 has no second reader. It rests on two readings: that Carlson's variant of ≤ₖ gives the same core as the elementary one, and that `canonicalCoreType 2 true` is that core.
+- Result 1 has no second reader. It rests on two readings: that Carlson's variant of ≤ₖ gives the same core as the elementary one (since then: in print, arXiv 1104.1686, with its hypotheses in Lean, `../carlson-variant/NOTE.md`), and that `canonicalCoreType 2 true` is that core (compared there with Definition 2.6).
 - No tests by program. Small patterns cannot refute a statement on order types, and we have no program that computes values with addition independently of the rules. The small cases in section 5 are by hand.
 
 ## 1. The statements [Lean, `RoadCompens`]
