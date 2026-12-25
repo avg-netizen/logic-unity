@@ -55,7 +55,7 @@ Not proved: sup over n of the types of the cores of Rₙ⁺ ≤ |Z₂|, and sup 
 ## 5. Weak points
 
 - Finite sets are compared only if closed under summands, as in `RoadOrderThreePlain`. The version with all finite sets was not done for R_ω.
-- Carlson 2001, p. 63 [source, page seen]: R_ω is defined by α ≤ₙ β iff R_ω|α ⪯_Σₙ R_ω|β for n ∈ ω; its core is not defined separately on that page (the rest of the paper was not read again). Whether copies are to keep all relations or finitely many at a time is therefore our choice; both versions are here. The subscript of "the core of R_ω" is legible on this page; patterns-text said it was not.
+- Carlson 2001, p. 63 [source, page seen]: R_ω is defined by α ≤ₙ β iff R_ω|α ⪯_Σₙ R_ω|β for n ∈ ω; its core is not defined separately on that page. The general definition on p. 6, taken word for word, gives `Core`; but p. 5 speaks of structures for a finite language, so the paper does not settle whether copies are to keep all relations or finitely many at a time (`../romega-literature/NOTE.md`). Both versions are here. The subscript of "the core of R_ω" is legible on this page; patterns-text said it was not.
 - For single n (|Π¹ₙ-CA₀| ≤ type of the core of Rₙ⁺) the outside theorem is in another project (hzyhhzy) that was not compiled together with our library; this stays a citation.
 
 ## 6. Texts
