@@ -15,8 +15,8 @@ class T:
         s.t=s.t.replace('LogicUnity.CrossRepo.WeakBase.Cup.Box','LogicUnity.CrossRepo.WeakBase.Gup.Box')
         s.t=s.t.replace('variable (S : LS 𝔐)\n','variable [LS 𝔐]\n').replace('(S : LS 𝔐) ','')
         s.sub(r'\bS\.(sig_ok|sig_mem|fn_quo)\b',r'(LS.\1 (𝔐 := 𝔐))'); s.sub(r'(?<![\w.])S\.(\w+)',r'LS.\1')
-        s.t=s.t.replace('(Q S)','Q'); s.sub(r'\((\w+) S\)',r'\1'); s.sub(r'(?<=[\w)]) S(?=[ ),⟩\]\n])(?! ⟹)','')
+        s.t=s.t.replace('(Q S)','Q'); s.sub(r"\((\w+'?) S\)",r'\1'); s.sub(r"(?<=[\w)']) S(?=[ ),⟩\]\n])(?! ⟹)",'')
         s.sub(r'\bfn_v\.app1','(LS.fn_v (𝔐 := 𝔐)).app1'); s.sub(r'(?<![\w.])v (?=\(|L\b)','LS.v ')
     def save(s,name):
-        assert not re.search(r"(?<![\w.])S(?![\w.(])",s.t.split('-/\n\nnamespace')[1]), [m.group(0) for m in re.finditer(r".{40}(?<![\w.])S(?![\w.(]).{20}",s.t.split('-/\n\nnamespace')[1])]
+        assert not re.search(r"(?<![\w.])S(?![\w.(])",s.t.split('-/\n\nnamespace')[1]), [m.group(0) for m in re.finditer(r"(?s).{0,40}(?<![\w.])S(?![\w.(]).{0,20}",s.t.split('-/\n\nnamespace')[1])]
         open(O+name+'.lean','w').write(s.t)
