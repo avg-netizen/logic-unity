@@ -96,7 +96,7 @@ One could hope that every value of a pattern is the value of a standard matrix. 
 - *e(Q) < e(A).* In a covering of A, x ≤₂ y gives x′ < x with x′ ≤₁ x. Then x ≤₁ z gives a pair x″ ≤₂ y″ between x′ and x. So x′, x″, y″, x cover Q, and x < z.
 - Every standard matrix is below some A[n], or equal to A, or above A. So none has the value e(Q). ∎
 
-This concerns the sets of values, not their order types. For N = 2 the types are equal by citation (section 5).
+This concerns the sets of values, not their order types. For N = 2 the types are equal [Lean] (section 5).
 
 ## 5. Sizes, by citation
 
@@ -119,7 +119,7 @@ Step 4 is there because the definition in step 3 asks the theory to prove only t
 
 - *In the literature.* Every pure pattern of order 2 has a covering below 1^∞, and 1^∞ is the least such ordinal (Carlson and Wilken 2012, Corollary 7.14). It is the ordinal of KPℓ₀, that is, of Π¹₁-CA₀ [source]. The corollary alone gives κ₂ ≤ 1^∞. Wilken 2021 corrects a flaw in the proof of Theorem 7.9, on which it rests.
 - *The definitions agree.* Their patterns are the finite substructures of R₂; up to isomorphism these are the patterns of section 1 (Wilken 2018, Corollary 4.8). Coverings are the same, addition is absent, and no closure condition is asked. They use R₂ and κ₂ uses R_ω, but the values for order 2 are the same in both [Lean].
-- *Consequence.* κ₂ = |Π¹₁-CA₀|, as Carlson conjectured in the draft of 2008. With steps 2 to 4, κ₂ is also the order type of the standard matrices with two rows, although these miss some values (section 4).
+- *Consequence.* κ₂ = |Π¹₁-CA₀|, as Carlson conjectured in the draft of 2008. κ₂ is also the order type of the standard matrices with two rows [Lean], although these miss some values (section 4). That these matrices have the type of Buchholz's terms below D₀D_ω0 was known (P進大好きbot 2018, Naruyoko 2022, formalized by koteitan); our proof goes another way, by a translation for each bound on the subscripts.
 
 **N ≥ 3.** We know only a rough upper bound [hand; no second reader]. If L_α is Σ_N-elementary in L_β, for α < β that are limits of admissible ordinals, then α ≤_N β. So κ_N ≤ σ_N, where σ_N is the least β such that the α < β with L_α Σ_N-elementary in L_β are cofinal in β. And all κ_N lie at or below the least β for which L_β satisfies ZF without the power set axiom. These are not proof-theoretic ordinals; they are larger than all recursive ordinals.
 
@@ -153,6 +153,8 @@ Step 4 is there because the definition in step 3 asks the theory to prove only t
 | Three rows: the least label is an exact copy, and its last value follows the order of the standard matrices | `RoadStrength.exact_label`, `label_order` | Lean |
 | No standard matrix with three rows has a value number ε₀·ω, …, ε_ω | `RoadStrength.gap_numbers` | Lean |
 | κ₂ = 1^∞ | `HeightChainUpper.answer` | Lean, older modules |
+| Type for two rows = κ₂ | `RoadTwo.type_two` | Lean |
+| κ₂ + 1 is less than the type for three rows | `RoadTwo.first_case_true` | Lean |
 | κ_N ≥ \|Π¹_{N−1}-CA₀\|, sup κ_N ≥ \|Z₂\| | none | citation, section 5 |
 
 The names without prefix are in the namespace `LogicUnity.CrossRepo.PatMat`. All use only the axioms propext, Classical.choice and Quot.sound. The repository is private.
