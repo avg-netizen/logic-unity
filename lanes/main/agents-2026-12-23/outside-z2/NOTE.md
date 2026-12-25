@@ -1,6 +1,14 @@
-# Outside Lean projects on Z₂ and the Bashicu matrices: build and reading (24 December 2026)
+# Outside Lean projects on Z₂, the Bashicu matrices and Laver tables: build and reading (24 and 25 December 2026)
 
-Work in progress. State of each part is given; what is not listed as done is not done.
+| Claim | Theorem | Judgement |
+|---|---|---|
+| The ordinal of Z₂ is the order type of BM4 (Goucher) | `Z2BM4.z2_eq_bm4` | holds as said; the step to the textbook definition of the ordinal is Kreisel's theorem, by hand |
+| The ordinal of Π¹ₙ-CA₀ is the order type of the matrices with at most n+1 rows; ACA₀ at n = 0 (hzyhhzy) | `BMSBounds.pto_eq_rowLimit` | the same |
+| Zermelo set theory with all true Π⁰₁ sentences does not prove that the first-row periods of the Laver tables are unbounded (hzyhhzy) | `Zerm.Z_truePiOne_not_proves` | holds as said |
+| The iBLP diagrams up to I[0][3][0] are well-ordered (hzyhhzy) | `IBLP.WF030.iblp030`, `successor030` | holds for the system as defined there |
+| Their order type below I[0][3][0] is the ordinal of Z₃ (hzyhhzy) | none | not established: a paper only, which says so itself |
+
+All four Lean parts compile, use only `propext`, `Classical.choice` and `Quot.sound`, and contain no `sorry`. The theorems have no hypotheses.
 
 ## 1. Projects, commits, licence
 
@@ -56,7 +64,8 @@ not a run of the authors' own build command.
   **every** formula, with set quantifiers and with number and set parameters. This is the usual Z₂. The full model on ℕ satisfies
   it (proved there), so it is consistent.
 - `bm4Ordinal` is the order type of the matrices generated from the seeds (0^h)(1^h) by expansion, ordered by "reachable by a non-empty chain of
-  strict expansions". The definition of the expansion agrees with Hunter's Definition 1.1 as I know it. Two values that I computed with it
+  strict expansions". The definition of parent, ancestor, ascending element,
+  expansion and seeds agrees with Hunter's Definition 1.1 (arXiv 2307.04606v3), compared line by line. Two values that I computed with it
   agree with BM4 by hand: (0,0)(1,1)(2,1)(1,1)[2] = (0,0)(1,1)(2,1)(1,0)(2,1)(3,1)(2,0)(3,1)(4,1), and
   (0,0,0)(1,1,1)(2,1,1)(1,1,1)[1] = (0,0,0)(1,1,1)(2,1,1)(1,1,0)(2,2,1)(3,2,1). That the order is a well-order is proved, not assumed.
 
@@ -151,7 +160,6 @@ not use Qi's bound. It says nothing on ZFC, and not whether the periods are unbo
 
 - The proofs themselves were not read, only the statements and the definitions they rest on. For the proofs we rely on Lean's kernel.
 - Kreisel's step from this definition of the ordinal to the usual one (sections 3 and 4): by hand, from the literature.
-- Hunter's Definition 1.1 was compared from memory and by two computed values, not with the paper open.
 - The checker is the kernel of the same toolchain, not an independent one. The compiled Mathlib files are those of Mathlib's own cache.
 - The authors' own build commands (`lake build`, `check.py`, `verify.py`) were not run, see section 2.
 - Of the other files in `laver-table-results` (large cardinals, q(5), Z₂, Busy Beaver) nothing was built. The proof of 5a was looked at only in outline.
