@@ -225,15 +225,18 @@ theorem small_dsc {Λ d : 𝔐.N} (hΛ : Val Λ) (hd : Der Λ d) (h0 : need d = 
   · beta_reduce; rw [Fs]; exact (step_empty hΛ (p i 0).1 (fun X => (p i X).2.1) (p i 0).2.2).2.2.2
   · exact (lv_tO _ (p i 0).1).trans (seq_wg hΛ hF Fs (fun i => (p i 0).1) (D := d) (by rw [F0, lD_E, r1, lD_L]) (by rw [F0, lR_E, r2, lR_L, mx_zero]) le_self_add (by rw [F0, wg_E, r3, wg_L]; exact le_add_self) i)
 
-/-- The finite form for notations excludes a derivation of the empty sequent in S + TI, whatever valid sequents are added. -/
-theorem s_of_fnv (w : Fnv 𝔐) {Λ : 𝔐.N} (hΛ : Val Λ) : ¬ ∃ d : 𝔐.N, Der Λ d ∧ need d = 0 := by
-  rintro ⟨d, hd, h0⟩
-  obtain ⟨k, G, hG, nf, sm⟩ := small_dsc hΛ hd h0
+/-- The finite form for notations excludes such a descent. -/
+theorem no_dsc (w : Fnv 𝔐) {k : 𝔐.N} {G : 𝔐.N → 𝔐.N} (hG : Fn fun v : Fin 1 → 𝔐.N => G (v 0)) (nf : ∀ i, NFV (G i) ∧ vLt (G (i + 1)) (G i)) (sm : ∀ i, lv (G i) ≤ Fnl.hh k i) : False := by
   obtain ⟨n, hn⟩ := w k
   obtain ⟨-, -, val⟩ := mkS_spec (g := G) hG n
   obtain ⟨i, l, e⟩ := hn (mkS n G) fun i hi => by rw [val i hi]; exact ⟨(nf i).1, sm i⟩
   rw [val _ l, val i ((lt_succ_self i).trans l)] at e
   exact e (nf i).2
+/-- The finite form for notations excludes a derivation of the empty sequent in S + TI, whatever valid sequents are added. -/
+theorem s_of_fnv (w : Fnv 𝔐) {Λ : 𝔐.N} (hΛ : Val Λ) : ¬ ∃ d : 𝔐.N, Der Λ d ∧ need d = 0 := by
+  rintro ⟨d, hd, h0⟩
+  obtain ⟨k, G, hG, nf, sm⟩ := small_dsc hΛ hd h0
+  exact no_dsc w hG nf sm
 /-- **The finite form of Kruskal's theorem for terms over c, g, f with k + i symbols excludes a derivation of the empty sequent in S + TI**, whatever valid sequents are added, in every model of RCA₀. -/
 theorem s_of_ftm (w : Fin3 (𝔐 := 𝔐) Tgf) {Λ : 𝔐.N} (hΛ : Val Λ) : ¬ ∃ d : 𝔐.N, Der Λ d ∧ need d = 0 := s_of_fnv (fnv_of_ftm w) hΛ
 end LogicUnity.CrossRepo.WeakBase.Ram.Tib
