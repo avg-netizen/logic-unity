@@ -1,0 +1,4 @@
+labels {'n': 1286, 'L1': 0, 'L2': 0, 'L3': 0, 'L4': 0, 'L5': 0, 'N': 0, 'N1': 0, 'N2': 0} {'el ratio': 6.466666666666667, 'sl ratio / G': 0.06129032258064516, 'log ratio / (d wt)': 0.701838730514401}
+names {'n': 65167, 'L1': 0, 'L2': 0, 'L3': 0, 'L4': 0, 'L5': 0, 'N': 1809, 'N1': 0, 'N2': 0} {'el ratio': 6.467, 'sl ratio / G': 0.061, 'log ratio / (d wt)': 0.702, 'names: log ratio / wt': 0.224, 'names: ratio/wt': 0.573, 'largest N': 91301, 'largest D': 20736} junk calls 0
+
+names {'n': 66783, 'L1': 0, 'L2': 0, 'L3': 13298, 'L4': 28076, 'L5': 0, 'N': 1833, 'N1': 0, 'N2': 0} {'el ratio': 6.467, 'sl ratio / G': 0.061, 'log ratio / (d wt)': 0.702, 'names: log ratio / wt': 0.231, 'names: ratio/wt': 0.664, 'largest N': 95706, 'largest D': 32} junk calls 0

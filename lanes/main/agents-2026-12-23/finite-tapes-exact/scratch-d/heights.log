@@ -1,0 +1,2 @@
+label steps 129721 codes 114188 wrong {'B1': 0, 'B2': 0, 'B4': 0} least K 1.83
+names 2636 deepest 9 largest hw 128 B5 wrong with K=2: 0 worst ratio to (hw+1)wt^2 0.069 largest growth - wt 21 | control wrong 1871
