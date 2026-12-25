@@ -42,7 +42,9 @@ Length ωM gives Π_{2M+1} in both (their Prop. 5.6). So the case table of paper
 
 **What is left to paper 01**, as far as this search goes: lengths from ω² on; no pure Σ at all, and which d-Σ, for all countable α; the groups that are not reduced; the lower bounds against arbitrary (not only computable) sentences at the higher levels; the Lean proof of the full spectrum (`full_scott_spectrum_countable_p_groups`: exactly Π and d-Σ at countable successor levels; statement read, not rebuilt). For "which α" in 5.2 and the second half of Question 1 I found no other full answer.
 
-**Since then.** Works citing ACM (OpenAlex, Semantic Scholar): only GRT. Citing GRT: three of 2026, none on p-groups [title]. Of the 31 works OpenAlex lists as citing CHKM I saw the titles; none announces the transfinite case. ACM has a journal version (Annals of Pure and Applied Logic 2026, doi 10.1016/j.apal.2026.103727) that I could **not open**: its question section may differ and may already name CHKM. This must be looked at first.
+**Since then.** Works citing ACM (OpenAlex, Semantic Scholar): only GRT. Citing GRT: three of 2026, none on p-groups [title]. Of the 31 works OpenAlex lists as citing CHKM I saw the titles; none announces the transfinite case. ACM has a journal version (Annals of Pure and Applied Logic 2026, doi 10.1016/j.apal.2026.103727) that I could **not open**. Its reference list as deposited at Crossref has 13 entries and does not contain CHKM. Its question section may still differ from the arXiv version.
+
+**Finite length** (added later): their Lemmas 5.10, 5.12 and 5.14 hold for every oracle, so the whole of paper 01's Theorem 2 can be read off from them. The checks of points 1 to 3 are in `PROPOSED-CORRECTIONS.md`, 3.1.
 
 **Needed in paper 01:** cite CHKM next to the main theorem, say which rows are theirs, and rewrite the paragraph that credits the reduced classification with the negative answer to Question 5.1 (section "Answers to the source questions") and the introduction of the first example accordingly.
 
@@ -56,9 +58,9 @@ Length ωM gives Π_{2M+1} in both (their Prop. 5.6). So the case table of paper
 
 **The gap.** His section 3.2 derives 1.5 from the tree theorem by "G1 ⊆ G2 if and only if T1 ⪯ T2" for cotrees. Our notes (`logic-lineages-papers/03-…/repair/cotree/cotree-restriction.tex`) give small examples against this under two readings of "contains topologically", and say that they are not counterexamples to the result. Corollary 1.7 rests on a construction he says he omits; I did not check whether it avoids the gap. No later version and no citing work was found.
 
-**What is left to paper 03:** a complete proof that does not use Carter; the lemma on comparability graphs in this use; the explicit cases of small width; the Lean decision procedure (register, III-34). The register says that Lean proves a uniform decision procedure, while the README of paper 03 says that the algorithm is not formalized; the two may mean different algorithms, but the sentence in the README misleads.
+**What is left to paper 03:** a complete proof that does not use Carter; the lemma on comparability graphs in this use; the explicit cases of small width; the Lean decision procedure (register, III-34). The README of paper 03 says that the algorithm is not formalized; this is out of date (`PROPOSED-CORRECTIONS.md`, 3.2).
 
-**Needed in paper 03:** it now says "Related graph JEP decision questions were studied by Carter". It should say that his Corollary 1.5 with Lemma 1 already gives the decidability, name the step we could not follow, and present the paper as an independent complete proof. The step is a question to Carter, not a statement that he is wrong.
+**Needed in paper 03:** it now says "Related graph JEP decision questions were studied by Carter". It should say that his Corollary 1.5 with Lemma 1 already gives the decidability, and present the paper as an independent complete proof. What to do with the step is for the user (`USER-NOTE-CARTER.md`); it is not put into an outside text.
 
 ## 4. B5 and B6
 
