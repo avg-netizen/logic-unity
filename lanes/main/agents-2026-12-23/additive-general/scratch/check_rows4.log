@@ -1,0 +1,5 @@
+standard, rows 3 length <= 7 : 3480 matrices, ok 1 s
+standard, rows 4 length <= 6 : 3400 matrices, ok 1 s
+standard, rows 4 length <= 7 : 13965 matrices, ok 3 s
+standard, rows 5 length <= 6 : 8949 matrices, ok 2 s
+random matrices, standard or not: 160000 ok; (rows, row of the bad root counted from 1): [((4, 1), 13709), ((4, 2), 9900), ((4, 3), 11147), ((4, 4), 13061), ((4, None), 32183), ((5, 1), 12694), ((5, 2), 8424), ((5, 3), 6913), ((5, 4), 8303), ((5, 5), 8473), ((5, None), 35193)]
