@@ -1,0 +1,11 @@
+A c,g,f; g=ab(s)         size<=9 terms 243 points<=17 not lawful 0 pairs 59049 embedded 2910 | embedded, not covered 0 | covered, not embedded 0
+A c,g,f; g=ab(s)b'       size<=9 terms 243 points<=25 not lawful 0 pairs 59049 embedded 2910 | embedded, not covered 0 | covered, not embedded 0
+A control: g plain       size<=9 terms 243 points<=13 not lawful 0 pairs 59049 embedded 2910 | embedded, not covered 0 | covered, not embedded 717
+A c,g,h,f; g=ab(s)b'     size<=8 terms 471 points<=22 not lawful 0 pairs 221841 embedded 5292 | embedded, not covered 0 | covered, not embedded 0
+A control: g=ab(s), h    size<=8 terms 471 points<=15 not lawful 0 pairs 221841 embedded 5292 | embedded, not covered 0 | covered, not embedded 1213
+B points<=7 successors<=2 all order-2 patterns 47832 in the class 5049 pairs 25492401 covered 921554 | covered, value falls 0 (same value 27568) | q-terms embedded 99924, of these not covered 0
+B points<=7 successors<=3 all order-2 patterns 47832 in the class 5365 pairs 28783225 covered 992743 | covered, value falls 0 (same value 28201) | q-terms embedded 0, of these not covered 0
+
+real	0m47.171s
+user	0m44.971s
+sys	0m2.160s
