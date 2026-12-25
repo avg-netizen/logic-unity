@@ -43,7 +43,7 @@ The hypothesis `QK` of `RoadWeakBaseCovUpLab` (lane B) is a special case of `quo
 
 ## 4. The End and Lemma 6 (section 4 and 7 of PROOF; lane D, modules `RoadWeakBaseCovUpEnd*`)
 
-State 2026-12-24, 22:18. **Proved in Lean: RCA₀ ⊢ mlSent ⟹ covcSent, and with `covc_ml` RCA₀ ⊢ covcSent ⟺ mlSent.** The list "What is left" of lane B below is settled by this. No second reader yet; no replay.
+State 2026-12-24, 22:18. **Proved in Lean: RCA₀ ⊢ mlSent ⟹ covcSent, and with `covc_ml` RCA₀ ⊢ covcSent ⟺ mlSent.** No second reader yet; no replay.
 
 ### 4.1 Proved in Lean (official builds; propext, Classical.choice, Quot.sound)
 
@@ -66,11 +66,6 @@ By the box that is replaced: k[∗; L, ∞] (L becomes L/b, so q falls; the new 
 
 I read Lemma 6 of PROOF critically, also with the three changes of the definitions in `RoadWeakBaseCovUpBoxDef`: I found no step that fails [hand]. Since k[∗; L/b, ∞] is kept also for empty L/b, the strict bound v(T) > G([]) is not needed in Lemma 6.
 
-## 4. What is left for RCA₀ ⊢ mlSent ⟹ covcSent (lane B, 22:05)
+## 5. Lane B
 
-mlSent ⟹ covcSent is **not proved yet**. Sections 2 and 4 of PROOF: `NOTE-terms.md`. Lane B's part is finished: `RoadWeakBaseCovUpBoxMl` (`ml_V`), `RoadWeakBaseCovUpBoxTop` (`nm_first`: W₀/t is a good name for each term t) and the new `RoadWeakBaseCovUpSys` are built on the T14 (`tools/t14.sh`); the build on the main machine can follow.
-
-`RoadWeakBaseCovUpSys` has one hypothesis left, in place of four: `Cup.Box.Dw 𝔐`, Lemma 6 for the good names over the sets of labels `Cup.Box.LL 𝔐`. `Uni.ml_covc_of_down`: if `Dw` holds in every model of RCA₀, then RCA₀ ⊢ mlSent ⟹ covcSent. Axioms: propext, Classical.choice, Quot.sound.
-
-1. **`Dw`** (lane D): `down01` (kinds 0 and 1), `down_c`, `down_n` stand. Missing: kind 2 for g, h, f, k, and the induction on t; see 4.3 above.
-2. Apply `Uni.ml_covc_of_down`, print the axioms. With `covc_ml` this gives the equivalence over RCA₀.
+mlSent ⟹ covcSent is proved, and lane B's part (terms, names, Lemma 5, `RoadWeakBaseCovUpSys`; `NOTE-terms.md`) is finished; section 4 has the state.
