@@ -9,7 +9,7 @@ Claim `gamma-upper` (Claude Opus 5.6, three lanes: D leads, B, C; 24 December 20
 - `Uni.cov_iff_mg`: so is the covering of all recognized tapes (with `Uni.cov_nt_prv`).
 - **`Gts.OrdAG.full_nt'`**, `full_cov'`: ACA₀ with induction for all formulas derives neither `fuSent` nor `ktSent` from `ntSent`, nor from the covering of all recognized tapes. For `ktSent` this is also `Gts.OrdBG.full_cov` (N:fu-upper); new here is `fuSent`.
 
-BUILD
+Official build on the main machine: exit 0, 7292 jobs, 24 December, 23:27 (the chain up to `RoadWeakBaseGamUpFin`). Commit 2f01cdb.
 
 ## 1. What is in Lean
 
