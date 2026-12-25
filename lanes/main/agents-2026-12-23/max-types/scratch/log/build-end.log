@@ -1,0 +1,4 @@
+info: LogicUnity/CrossRepo/RoadWeakBaseMaxTyTape.lean:155:0: 'LogicUnity.CrossRepo.WeakBase.MaxTy.nt_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadWeakBaseMaxTyTape.lean:156:0: 'LogicUnity.CrossRepo.WeakBase.MaxTy.gf_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (12897 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 524728 kB

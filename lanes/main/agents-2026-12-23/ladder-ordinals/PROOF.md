@@ -77,7 +77,7 @@ No bound is contradicted. Two remarks.
 1. *KT(Σ).* The four constants are not comparable, so none of them is ∘. The trees over Σ are T(X³·4+4) without the tree ∘ and what contains it, so all four count, and the theorem gives φ(4,0,0,4) only. (With W = X³·4+3 the trees are the same, but a₀ is below every tree there; this order has more relations, so the bound for it says nothing about Σ.)
 2. For E Theorem 6 itself gives only ϑ(Ω²·2) = φ(0,2,0,0), which is larger than Γ₀. Two symbols with two places are one of the "exceptions" if o(E) = Γ₀. *This value is not proved here.*
 
-**Theorem 2** [by hand, from lemmas in Lean]. The largest order type of a linear extension of the trees over Σ with embedding is **φ(4,0,0,3)**; that of all terms over c, g, h, k, f is **φ(1,2,1,0)**.
+**Theorem 2** [by hand, from lemmas in Lean; since then proved in Lean: `MaxTy.kt_max`, `MaxTy.fu_max`, N:max-types]. The largest order type of a linear extension of the trees over Σ with embedding is **φ(4,0,0,3)**; that of all terms over c, g, h, k, f is **φ(1,2,1,0)**.
 *Proof for Σ.* ≥: for u, v in K⁺, "I u is embedded in I v" gives u ≤ v (the lemma behind `kp_of_kt`). So the order of K⁺ is a linear extension of embedding on the images of a set of representatives. ≤: S(W) is the set of a name W. For t in S(W), the trees of S(W) that t does not go into are in S(W/t) (`quo_memT`), and V(W/t) < V(W) (`V_quoT`). By the theorem of de Jongh and Parikh (Theorem 2 of the paper: o(X) is the least ordinal above all o({s : t ≰ s})) and induction, o(S(W)) ≤ r(V(W)). All trees t have W₀/t with a value in K⁺, so below φ(4,0,0,3). Hence o ≤ φ(4,0,0,3). The proof for F is the same, with `fu_ft_prv`'s map and `V_quo5`. ∎
 
 ## 6. Tests
