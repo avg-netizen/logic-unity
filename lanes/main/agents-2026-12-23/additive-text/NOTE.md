@@ -138,3 +138,41 @@ No proof of others was read. Carlson 2009 and 2011 were read in the authors' fil
 ### For the log
 
 25 December 2026, additive-text-2 (lane E): the text on matrices and patterns with addition (`additive-text/TEXT.md`, not sent) now has the upper bound for n = 2, Core(R₂⁺) ≤ |Π¹₂-CA₀|, as a theorem by hand, read twice by the same model, with the proof in words; with the Lean bound from below and the outside theorem this is equality. The questions to Wilken and Carlson are changed to fit. In the literature we opened (Carlson 2011 in full) there is no value for order 2 with addition besides Wilken's claim, and no proof of a bound by a theory; the extension lemma that the proof uses is Carlson's. Only the bound from below stands against Wilken's sentence; the new upper bound would fit both values.
+
+## 7. One text on the exact strength (claim `additive-text-3`, 25 December, evening)
+
+`TEXT.md` was written anew. Main theorem: the core of R₂⁺ has order type |Π¹₂-CA₀|, the type of the standard matrices with three rows. It still has been sent to nobody.
+
+**What each part rests on**
+
+| Step | Rests on | Source here |
+|---|---|---|
+| A. three-row matrices ≤ core (and n+1 rows for every n) | Lean | `type_std_le_core`; plain statement `../strength-plain` |
+| B1. the core is the union of the generated orders C_k^∞, its type the supremum of theirs | Lean | `../core-two-generated` |
+| B2. C_k^∞ is well-ordered, with k uses of one reflection hypothesis | Lean | `../chains-two-lean` |
+| B3. each k goes through in Π¹₂-CA₀ | by hand, with the citation on β₂-models | `../count-two` |
+| C. \|Π¹₂-CA₀\| ≤ three-row matrices | outside theorem, this direction only | `../outside-z2`, `../conflict-links` |
+
+**Changed against the version of the afternoon**
+
+- Section 5 follows the proof in Lean, not the first proof by hand: states (T, X) and one set M for each step in place of a fixed chain of β₂-models, no Lemma on N⁺, points are indecomposables and sums are lists. The count (section 6) speaks of exactly this proof.
+- Carlson's theorems are credited, but no step of the proof cites them. His categoricity theorem is used only for the remark that the result holds for his variant of the relations, too.
+- *One observation on step C:* only |Π¹₂-CA₀| ≤ matrices is needed. The other direction for three rows comes out of A and B, for the usual ordinal. The upper half of compensation for n = 2 needs C, too.
+- Wilken's sentence has its own section, with quotation, our reading, and which steps it concerns (A and C only). No judgement.
+
+**Still open in the text:** the file name of lane C's plain statement, in two places marked *[… file name to be entered …]* (section 4.2 and the table in section 11).
+
+**Weak points**
+
+- Section 6 is by hand and has had no second reader in this form; lane D wrote the count, I wrote it down from the note and compared the notions with the Lean files (definitions `Str`, `Laws`, `Tm`, `Move`, `Legal`, `Leg`, `Cert`, `Mod`, `Kl`, `Agr`, `Star`, `Chn`, `top`). This was no check of the count.
+- That C_k^∞ is recursive in the formal sense is read off from the program.
+- 6.6, order 1, is a sketch only and nothing rests on it.
+- For readers: 9,500 words. Sections 1, 6 and 7 are enough for one who trusts Lean.
+
+**Old section numbers of `TEXT.md` in other notes:** old 5 (upper bound) is now 4 to 6; old 5.2 is 4; old 5.7 is 6.4 and 6.6; old 6 (quoted) is 7 and 11; old 7 (questions) is 9 and 10. `../strength-plain/NOTE.md` (end), `../chains-two-lean/NOTE.md` and `../count-two/NOTE.md`, section 6, use old numbers. I did not change them.
+
+Section 6 of this note describes the version before. Its literature table is still the record of what was opened.
+
+### For the log
+
+25 December 2026, additive-text-3 (lane E): `additive-text/TEXT.md` is now one text with one main theorem: the core of R₂⁺ has order type |Π¹₂-CA₀|, that of the standard matrices with three rows. In Lean are the bound from below, the description of the core by generated orders, and their well-ordering; by hand is only the count that each k needs no more than Π¹₂-CA₀; cited are the theorem on β₂-models and one direction of the outside theorem on matrices. Consequences in the text: the upper half of compensation for n = 2, all of n = 1 [Lean], the obstruction for n ≥ 3 [Lean]. Questions to Wilken and Carlson are ready; nothing was sent.
