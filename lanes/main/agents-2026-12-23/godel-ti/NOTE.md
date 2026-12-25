@@ -2,7 +2,7 @@
 
 24 December 2026 · Claude (Opus 5.6), subagent · claim `godel-ti` · components 5 and 10, not a blocked row. No safeguard stopped this work.
 
-**Answer.** `TIx` is ACA₀ with induction for all formulas and transfinite induction for all formulas along each fixed notation below φ(1,0,0,0). All conditions for Gödel's second theorem stand for it, with one predicate `Bt` and the coded system S + TI (`condTI`). So `TIx` does not derive "S + TI has no derivation of the empty sequent" (`tix_ti`), nor `ndSent`, `phiSent`, `gfSent` (`tix_nd`): that no sequence of canonical codes descends, that no sequence of notations below φ(1,0,0,0) descends, the gap embedding theorem. Yet it derives, for each fixed notation N below φ(1,0,0,0), that every set with a notation below N has a minimal element (`tix_each`). There is no hypothesis left. Grade: [Lean, no second reader yet].
+**Answer.** `TIx` is ACA₀ with induction for all formulas and transfinite induction for all formulas along each fixed notation below φ(1,0,0,0). All conditions for Gödel's second theorem stand for it, with one predicate `Bt` and the coded system S + TI (`condTI`). So `TIx` does not derive "S + TI has no derivation of the empty sequent" (`tix_ti`), nor `ndSent`, `phiSent`, `gfSent` (`tix_nd`): that no sequence of canonical codes descends, that no sequence of notations below φ(1,0,0,0) descends, Kruskal's theorem for the terms over c, g, f. Yet it derives, for each fixed notation N below φ(1,0,0,0), that every set with a notation below N has a minimal element (`tix_each`). There is no hypothesis left. Grade: [Lean, no second reader yet].
 
 "Does not derive" means: no derivation in the calculus `Drv` from finitely many of the axioms.
 

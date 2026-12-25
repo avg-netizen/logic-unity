@@ -13,7 +13,7 @@ import LogicUnity.CrossRepo.RoadWeakBaseKtcSen
 * **`dv_ti`**: each axiom of transfinite induction has a derivation in S + TI on codes: by the rule `DV.ti`, `lam_lt`, and "the numeral of N = the constant N" from `VK N`. **`dv_of_tix`**: so what `TIx` derives, S + TI derives on codes, from `VK K` for some K.
 * **`Bt φ`**: "for some K the code of φ has a derivation in S + TI from `VK K`", a sentence ∃z θ with θ bounded. **`condTI`**: all the conditions `Cond TIx Bt tiPi1`. D3 comes from PAT through S, with the same number (`Gts.dv_emb`, `Ram.dv_emb`).
 * **`tix_ti`**: so `TIx` does not derive `tiPi1`, nor `tiSent` ("S + TI has no derivation of the empty sequent"). **`tix_not`**: it derives no sentence from which RCA₀ derives `tiSent`.
-* **`tix_nd`**: it does not derive `ndSent`, `phiSent`, `gfSent`: that no sequence of canonical codes descends, that no sequence of notations below φ(1,0,0,0) descends, the gap embedding theorem of `RoadWeakBaseGfSen`. `tix_more`: nor `moSent`, `ntSent`, `nzerSent`, `covcSent`.
+* **`tix_nd`**: it does not derive `ndSent`, `phiSent`, `gfSent`: that no sequence of canonical codes descends, that no sequence of notations below φ(1,0,0,0) descends, Kruskal's theorem for the terms over c, g, f (`RoadWeakBaseGfSen`). `tix_more`: nor `moSent`, `ntSent`, `nzerSent`, `covcSent`.
 
 "Does not derive" means: there is no derivation in the calculus `Drv` from finitely many of the axioms.
 Not claimed: the same for `utSent` (the usual system on codes: RCA₀ derives `tiSent ⟹ utSent`, the converse is not proved), for the finite forms, or for other theories; that these facts are derivable in RCA₀.
@@ -202,7 +202,7 @@ theorem tix_not {φ : Sentence} (h : Prv RCA (φ ⟹ tiSent)) : ¬ Prv TIx φ :=
 /-- What implies `ndSent` over RCA₀ is not derivable from `TIx`. -/
 theorem tix_not_nd {φ : Sentence} (h : Prv RCA (φ ⟹ Uni.ndSent)) : ¬ Prv TIx φ := fun p => tix_not nd_ti_prv (tix_mp h p)
 /-- **Transfinite induction for all formulas along each fixed notation below φ(1,0,0,0), with ACA₀ and induction for all formulas, does not derive that no sequence of canonical codes descends**,
-nor that no sequence of notations below φ(1,0,0,0) descends, nor the gap embedding theorem. -/
+nor that no sequence of notations below φ(1,0,0,0) descends, nor Kruskal's theorem for the terms over c, g, f. -/
 theorem tix_nd : ¬ Prv TIx Uni.ndSent ∧ ¬ Prv TIx Uni.phiSent ∧ ¬ Prv TIx Uni.gfSent := ⟨tix_not nd_ti_prv, tix_not phi_ti_prv, tix_not gf_ti_prv⟩
 /-- The same for four sentences that imply `ndSent` over RCA₀: `moSent` (`RoadWeakBaseSwapOrdSen`), `ntSent` (`RoadWeakBaseKtcSen`), `nzerSent` (`RoadWeakBaseNextEpsSen`), `covcSent` (`RoadWeakBaseSocTree`). -/
 theorem tix_more : ¬ Prv TIx Uni.moSent ∧ ¬ Prv TIx Uni.ntSent ∧ ¬ Prv TIx Uni.nzerSent ∧ ¬ Prv TIx Uni.covcSent :=
