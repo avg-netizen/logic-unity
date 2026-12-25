@@ -135,8 +135,8 @@ All names are in the Lean namespace `LogicUnity.CrossRepo.WeakBase`, except the 
 
 **How to check.** The repository is private; one needs a copy of it. Lean 4.32.0-rc1 with mathlib; in the folder `lean`:
 
-1. `lake build LogicUnity.CrossRepo.RoadRootWeakBase LogicUnity.CrossRepo.RoadWeakBaseExprCodType`
-2. A file that imports these two modules, with `#print axioms` for each name of the table. On 24 December this was run against the existing build for all names of the table: each uses only propext, Classical.choice and Quot.sound, the three usual axioms.
+1. `lake build LogicUnity.CrossRepo.RoadRootWeakBase LogicUnity.CrossRepo.RoadWeakBaseSepGSep LogicUnity.CrossRepo.RoadWeakBaseExprCodType`
+2. A file that imports these three modules, with `#print axioms` for each name of the table. On 24 December this was run against the existing build for all names of the table: each uses only propext, Classical.choice and Quot.sound, the three usual axioms.
 3. Lean does not check that the sentences say what this text says. For that, read the definitions: formulas and axiom systems in `RoadWeakBaseSynDef.lean`, the calculus in `RoadWeakBaseDrvDef.lean`, Peano arithmetic (`PAx`) in `RoadWeakBaseUnprovCons.lean`, (F) in `RoadWeakBaseFiniteTerms.lean`, N₁ and its order in `RoadWeakBaseExprCodStd.lean` (`Ok`, `IsOrd`), N₂ (`Mo`) in `RoadWeakBaseSwapOrdNot.lean`, and the theorems `…_std`, `tru_…`, which restate a sentence in ordinary terms.
 
 One direction of the theorem for N₁, from (K₁) to the well-order, has a complete proof on paper that does not mention Lean: `finite-paper/PROOF.md`. It defines the order as here (its section 2), and also the tables. Its section 18 has instructions for an independent reader. Such a reading has not taken place.
