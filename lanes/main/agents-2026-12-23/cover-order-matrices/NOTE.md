@@ -70,7 +70,7 @@ All patterns whose entries are numbers of ancestors, in the ranges of the logs i
 | standard ⟺ Max, N = 1, 2 | no exception up to 9 and 8 columns | `max` |
 | standard ⟺ Max, N = 3 | false: (0,0,0)(1,1,1)(2,0,0)(1,1,0)(2,2,1)(3,1,0) is Max and not standard; the only one up to 6 columns. N = 4: none up to 5 columns | `max` |
 | Max(B) ⟹ Max(B[n]), N = 3 | false for the same pattern, n = 1. For N = 2 this is the theorem of section 3 | `hered` |
-| B standard ⟹ B[n] Max, N = 3, 4 | no exception; it follows from the values | `hered` |
+| B standard ⟹ B[n] Max, N = 3 (up to 6 columns), N = 4 (up to 4), n = 1, 2, B[n] up to 11 columns | no exception. Not proved: `covOrd` by the values speaks only about covered matrices that are standard | `hered` |
 | a covering can be taken as the identity on the common beginning | false: (0)(1)(1)(1) in (0)(1)(2)(0)(1)(1)(1) | `inv` |
 | coverings are closed under minima | false: (0,0)(1,1) in (0,0)(1,1)(2,0)(3,1)(1,1) | `inv` |
 | a part of B[n] that is not smaller than B is covered by B | false: (0)(1)(1)(1), B = (0)(1)(1)(0)(1)(2), n = 2 | `step` |
@@ -79,7 +79,7 @@ All patterns whose entries are numbers of ancestors, in the ranges of the logs i
 | the same if no column in [p, q) is a row-1 ancestor of q, N = 2, property H | no exception up to 7 columns; it is Lemma T | `gap` |
 | Lemmas A and G, N = 2 | no exception up to 7 columns | `gap` |
 
-**N ≥ 3.** In the Theorem of section 3 the step to e uses that the type of e is at most that of C. For N ≥ 3 this holds only in the rows ≤ m₀: C has no ancestors in the rows above m₀, a copy of r can have some. In the example C = (3,1,0), its copy starts with (3,0,0), and the columns (1,1,0)(2,2,1)(3,0,0)(4,1,1) of B[1] form (0,0,0)(1,1,1)(2,0,0)(3,1,1), larger than B[1]. So for N ≥ 3 the induction needs a property of standard matrices that this pattern does not have. I did not find one.
+**N ≥ 3.** Open is also whether each standard matrix is Max (computed only). In the Theorem of section 3 the step to e uses that the type of e is at most that of C. For N ≥ 3 this holds only in the rows ≤ m₀: C has no ancestors in the rows above m₀, a copy of r can have some. In the example C = (3,1,0), its copy starts with (3,0,0), and the columns (1,1,0)(2,2,1)(3,0,0)(4,1,1) of B[1] form (0,0,0)(1,1,1)(2,0,0)(3,1,1), larger than B[1]. So for N ≥ 3 the induction needs a property of standard matrices that this pattern does not have. I did not find one.
 
 A term for each pattern (`term.cpp`), found on the way: each tree gets the largest value over its points y of "type of y, then the terms of the points after y"; terms are compared lexicographically. Covering does not decrease it (computed for all pairs in the ranges of `term.log`), and it grows strictly along the standard matrices there, N = 1, …, 4. It is the word of the largest part of the pattern, so it is Max in another form.
 
