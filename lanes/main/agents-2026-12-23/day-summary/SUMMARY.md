@@ -28,10 +28,10 @@ From 23 December 22:09 to 24 December 22:10 CST. **State of this page: 24 Decemb
    | the same with h | M | Lean | Lean | Lean (`Gts.SepFG.full`) |
    | covering of the canonical codes | M_ℓ | Lean (`covc_ml`) | Lean (`ml_covc`) | Lean (`Gts.SepHG.full`) |
    | covering of all recognized tapes | M_Γ | Lean (`nt_mg`) | by hand | Lean (`Gts.SepKG.full_covc'`) |
-   | Kruskal's theorem, all terms over c, g, h, k, f | F | Lean (`fu_ft_prv`) | by hand | open; from the well-order of M_Γ: Lean (`Gts.OrdAG.full`) |
-   | Kruskal's theorem for Σ, the hypothesis of the finite proof | K | Lean (`kt_kk_prv`) | by hand | open; from the well-order of F: Lean (`Gts.OrdBG.full`) |
+   | Kruskal's theorem, all terms over c, g, h, k, f | F | Lean (`fu_ft_prv`) | Lean (`ft_fu`) | open; from the well-order of M_Γ: Lean (`Gts.OrdAG.full`) |
+   | Kruskal's theorem for Σ, the hypothesis of the finite proof | K | Lean (`kt_kk_prv`) | by hand | Lean (`Gts.OrdBG.full_fu`) |
 
-   "By hand" also means tested by program. All of M_Γ lies below one member of F, and all of F below one member of K (`mg_kapF`, `ft_kapK`) [Lean]. In the last row the Lean results are about K without three of its members. In the last two rows the separation starts from the well-order of the system before, not from the statement before; the two would be the same if the "by hand" above it were in Lean. No row has a second reader. Notes: N:cover-order, N:cover-upper, N:nt-order, N:fu-order, N:kt-order.
+   "By hand" also means tested by program. All of M_Γ lies below one member of F, and all of F below one member of K (`mg_kapF`, `ft_kapK`) [Lean]. In the last row the Lean results are about K without three of its members. KT(Σ) does not follow from the covering of all recognized tapes either (`Gts.OrdBG.full_cov`) [Lean]. In the last row but one the separation starts from the well-order of the system before, not from the statement before; the two would be the same if the "by hand" above it were in Lean. No row has a second reader. Notes: N:cover-order, N:cover-upper, N:nt-order, N:fu-order, N:kt-order, N:fu-upper.
 8. **Patterns of resemblance** [Lean, no second reader yet; N:patterns-lean, N:patterns-ii4]. There are two classes of patterns of order 2 whose covering is as strong as the two cases of Kruskal's theorem in point 1. They were made for this purpose; for the natural class one direction is proved: its covering implies the case of the terms with h (`gfPat_iff_prv`, `foPat_iff_prv`, `pat_fo_prv`). ACA₀ with induction for all formulas derives none of the three (`pat_not`).
 9. **CROSS-ROOT: a larger class of tapes, `OrdG`** [Lean]. It adds rows that keep the rank or only raise a factor ω. One program finds for each tape of `OrdG` a tape of the class `OrdE` with the same rank (`finds_ordG`); so names for the two classes are one question, still open. Of the 336 tapes with 7 rows 19 stay outside.
 10. **The Gemini run of these days ended at 16:48** (N:integrate-gemini-6). A new one began this evening; nothing of it is in this page. Of its 121 claims since 22 December 84 are done, 32 withdrawn, 5 cut off; the five drafts prove nothing that we could use. Not read by us: the result on row 30 and twenty older claims; no page may use them before a check. The user decides about row 30.
@@ -108,7 +108,8 @@ From 23 December 22:09 to 24 December 22:10 CST. **State of this page: 24 Decemb
 | | nor the covering of the canonical codes from the larger case | `MSepG.msep`, `Gts.SepHG.full` | ours | no | none |
 | | nor the covering of all recognized tapes from the well-order of M_ℓ, or from the covering of the canonical codes | `Gts.SepKG.full`, `Gts.SepKG.full_covc'` | ours | no | none |
 | | nor the case of all terms over c, g, h, k, f from the well-order of M_Γ, nor KT(Σ) from the well-order of F | `Gts.OrdAG.full`, `Gts.OrdBG.full` | ours | no | none |
-| | case of all terms over c, g, h, k, f → well-order of F; KT(Σ) → well-order of K without three members | `Uni.fu_ft_prv`, `Uni.kt_kk_prv` | ours | no | none |
+| | nor KT(Σ) from the case of all terms over c, g, h, k, f, or from the covering of all recognized tapes | `Gts.OrdBG.full_fu`, `Gts.OrdBG.full_cov` | ours | no | none |
+| | case of all terms over c, g, h, k, f ↔ well-order of F; KT(Σ) → well-order of K without three members | `Uni.fu_iff_ft`, `Uni.kt_kk_prv` | ours | no | none |
 | | covering of the canonical codes ↔ well-order of M_ℓ | `Uni.covc_iff_ml` | ours | no | none |
 | | covering of all recognized tapes → well-order of M_Γ | `Uni.nt_mg` | ours | no | none |
 | | the finite statement with h does not follow from the one without | `FinSep.finite_sep`, `finite_sep_pa`, `infinite_sep` | ours | no | none |
