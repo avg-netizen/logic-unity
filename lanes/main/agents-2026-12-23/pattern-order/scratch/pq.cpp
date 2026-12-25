@@ -1,0 +1,52 @@
+// pq.cpp N K L [shown] : as po.cpp N K L 3, for larger K (weakenings generated locally, reachability by bit sets);  all patterns of order N with at most K points; edges "e(Q) <= e(P)" by sound rules only; then: is each pattern with at most L points
+// equivalent to exactly one standard matrix?   Rules (P has a covering with top g => Q has one with top <= g):
+//  D: Q is P without one point.  W: same points, fewer relations.
+//  R: a <=_n b in P, Y a nonempty subset of [a,b): copy Y' directly below a; X -> Y' as X -> Y; inside Y' as Y; y' <=_m a iff y <=_m b, m < n.
+//  U: a <=_n b, n >= 2, Y a nonempty subset of [a,b): copy Y'' directly below b; from points below a and inside as Y; y'' <=_m b iff y <=_m b, m <= n-2.
+#include <bits/stdc++.h>
+using namespace std; typedef unsigned long long u64;
+int N,K,L,RU=1; struct P{int n; u64 r[4];}; // r[m] bit j(j-1)/2+i : i<j and i <=_{m+1} j
+inline bool rl(const P&p,int m,int i,int j){ return i==j || (i<j && (m<0 || (p.r[m]>>(j*(j-1)/2+i)&1))); }
+inline void st(P&p,int m,int i,int j){ if(i<j) p.r[m]|=1ull<<(j*(j-1)/2+i); }
+struct H{ size_t operator()(const P&p)const{ u64 h=p.n; for(int m=0;m<N;m++) h=(h^p.r[m])*0x9E3779B97F4A7C15ull,h^=h>>29; return h; } }; struct Eq{ bool operator()(const P&a,const P&b)const{ if(a.n!=b.n) return false; for(int m=0;m<N;m++) if(a.r[m]!=b.r[m]) return false; return true; } };
+bool isPat(const P&p){ for(int m=0;m<N;m++) for(int x=0;x<p.n;x++) for(int y=x+1;y<p.n;y++){ if(rl(p,m,x,y)&&!rl(p,m-1,x,y)) return false; for(int z=y+1;z<p.n;z++){ if(rl(p,m,x,y)&&rl(p,m,y,z)&&!rl(p,m,x,z)) return false; if(rl(p,m-1,y,z)&&rl(p,m,x,z)&&!rl(p,m,x,y)) return false; } } return true; }
+// least pattern containing the given relations (all three laws are Horn)
+void close(P&p){ bool ch=true; while(ch){ ch=false; for(int m=0;m<N;m++) for(int x=0;x<p.n;x++) for(int y=x+1;y<p.n;y++){ if(m&&rl(p,m,x,y)&&!rl(p,m-1,x,y)){st(p,m-1,x,y);ch=true;} for(int z=y+1;z<p.n;z++){ if(rl(p,m,x,y)&&rl(p,m,y,z)&&!rl(p,m,x,z)){st(p,m,x,z);ch=true;} if(rl(p,m-1,y,z)&&rl(p,m,x,z)&&!rl(p,m,x,y)){st(p,m,x,y);ch=true;} } } } }
+typedef vector<int> Col; typedef vector<Col> Mat;
+Mat mat(const P&p){ Mat A(p.n,Col(N,0)); for(int m=0;m<N;m++) for(int j=0;j<p.n;j++) for(int i=0;i<j;i++) A[j][m]+=rl(p,m,i,j); return A; }
+string s(const Mat&A){ string t; for(auto&c:A){ t+="("; for(int m=0;m<N;m++){ if(m) t+=","; t+=to_string(c[m]); } t+=")"; } return t.empty()?"-":t; }
+int parent(const Mat&A,int m,int i,vector<vector<int>>&Q){ for(int j=i-1;j>=0;j--) if(A[j][m]<A[i][m]){ if(m==0) return j; int a=Q[m-1][i]; while(a>j) a=Q[m-1][a]; if(a==j) return j; } return -1; }
+vector<vector<int>> parents(const Mat&A){ vector<vector<int>> Q(N,vector<int>(A.size(),-1)); for(int m=0;m<N;m++) for(size_t i=0;i<A.size();i++) Q[m][i]=parent(A,m,i,Q); return Q; }
+Mat expand(const Mat&A,int n){ auto Q=parents(A); int c=A.size()-1,m0=-1; for(int m=0;m<N;m++) if(Q[m][c]>=0) m0=m; Mat B(A.begin(),A.end()-1); if(m0<0) return B; int r=Q[m0][c]; auto anc=[&](int m,int i,int j){ while(j>i) j=Q[m][j]; return j==i; };
+  for(int i=1;i<=n;i++) for(int d=r;d<c;d++){ Col D=A[d]; for(int m=0;m<m0;m++) if(anc(m,r,d)) D[m]+=i*(A[c][m]-A[r][m]); B.push_back(D);} return B; }
+bool standard(const Mat&A){ if(A.empty()) return true; Mat S; for(int i=0;i<=(int)A.size();i++) S.push_back(Col(N,i)); if(S<A) return false; while(S!=A){ if(S<A) return false; int n=0; Mat T=expand(S,0); while(T<A){ if(T.size()>=A.size()) return false; n++; Mat U=expand(S,n); if(U==T) return false; T=U; } S=T; } return true; }
+
+// all maximal patterns below p on the same points: for a row m and a point j with m-parent p0, drop p0 <=_{m'} z for m' >= m and all z with j <=_{m-1} z.
+// (Complete: let m be the least row in which Q < P differs. If Q keeps every parent relation of row m, it keeps the row. If it drops (p0,j), then by the law of respect it drops (p0,z) for these z.)
+void weak(const P&p,vector<P>&out){ for(int m=0;m<N;m++) for(int j=1;j<p.n;j++){ int p0=j-1; while(p0>=0&&!rl(p,m,p0,j)) p0--; if(p0<0) continue; P q=p; for(int z=j;z<p.n;z++) if(rl(p,m-1,j,z)) for(int l=m;l<N;l++) q.r[l]&=~(1ull<<(z*(z-1)/2+p0)); out.push_back(q); } }
+int main(int ac,char**av){ N=atoi(av[1]);K=atoi(av[2]);L=atoi(av[3]); int show=ac>4?atoi(av[4]):40; typedef unsigned u32;
+  vector<P> V; vector<size_t> at(K+2,0); { P e; memset(&e,0,sizeof e); e.n=1; at[1]=0; V.push_back(e); size_t lo=0; for(int n=1;n<K;n++){ size_t hi=V.size(); at[n+1]=hi; for(size_t c=lo;c<hi;c++){ function<void(P,int)> g=[&](P q,int m){ if(m==N){ V.push_back(q); return; } g(q,m+1); int j=n; for(int i=j-1;i>=0;i--) if(rl(q,m-1,i,j)){ bool ok=true; for(int x=i+1;x<j&&ok;x++) if(rl(q,m-1,x,j)&&!rl(q,m,i,x)) ok=false; if(!ok) continue; P t=q; st(t,m,i,j); for(int x=0;x<i;x++) if(rl(q,m,x,i)) st(t,m,x,j); g(t,m+1); } }; P q=V[c]; q.n=n+1; g(q,0); } lo=hi; } at[K+1]=V.size(); }
+  u32 M=V.size(); H hs; Eq eq; size_t cap=1; while(cap<2*(size_t)M) cap*=2; vector<u32> tab(cap,~0u); auto slot=[&](const P&p){ size_t h=hs(p)&(cap-1); while(tab[h]!=~0u&&!eq(V[tab[h]],p)) h=(h+1)&(cap-1); return h; };
+  for(u32 i=0;i<M;i++){ size_t h=slot(V[i]); if(tab[h]!=~0u){ puts("double"); return 1; } tab[h]=i; } auto id=[&](const P&p)->u32{ u32 i=tab[slot(p)]; if(i==~0u){ printf("no pattern\n"); exit(1);} return i; };
+  vector<char> sd(M); vector<pair<Mat,u32>> so; for(u32 i=0;i<M;i++){ Mat B=mat(V[i]); sd[i]=standard(B); if(sd[i]) so.push_back({B,i}); } sort(so.begin(),so.end()); printf("N %d K %d: patterns %u, standard %zu\n",N,K,M,so.size()); fflush(stdout);
+  vector<u32> En,Es; Es.reserve(M+1); vector<u32> w; vector<u32> prev(M,~0u); for(size_t i=1;i<so.size();i++) prev[so[i].second]=so[i-1].second; { vector<pair<Mat,u32>>().swap(so); }
+  auto toP=[&](const Mat&B){ P q; memset(&q,0,sizeof q); q.n=B.size(); auto Q=parents(B); for(int m=0;m<N;m++) for(int j=0;j<q.n;j++) for(int i=Q[m][j];i>=0;i=Q[m][i]) st(q,m,i,j); return q; };
+  vector<P> ws; for(u32 i=0;i<M;i++){ w.clear(); const P p=V[i]; int n=p.n; auto add=[&](const P&q){ u32 t=id(q); if(t!=i) w.push_back(t); }; if(prev[i]!=~0u) w.push_back(prev[i]);
+    if(n>1) for(int x=0;x<n;x++){ P q; memset(&q,0,sizeof q); q.n=n-1; auto f=[&](int u){return u<x?u:u+1;}; for(int m=0;m<N;m++) for(int u=0;u<n-1;u++) for(int v=u+1;v<n-1;v++) if(rl(p,m,f(u),f(v))) st(q,m,u,v); add(q); }
+    ws.clear(); weak(p,ws); for(auto&q:ws) add(q); if(n>=2){ Mat B=expand(mat(p),K); if((int)B.size()>K) B.resize(K); add(toP(B)); }
+    for(int a=0;a<n;a++) for(int b=a+1;b<n;b++) if(rl(p,0,a,b)){ int k=0; while(k<N&&rl(p,k,a,b)) k++; int wd=b-a; for(unsigned Y=1;Y<(1u<<wd);Y++){ int c=__builtin_popcount(Y); if(n+c>K) continue; int y[12],o=0; for(int t=0;t<wd;t++) if(Y>>t&1) y[o++]=a+t;
+          auto mk=[&](int at0,int h,int mx){ auto f=[&](int x){ return x<at0?x:x+c; }; P q; memset(&q,0,sizeof q); q.n=n+c; for(int m=0;m<N;m++){ for(int u=0;u<n;u++) for(int v=u+1;v<n;v++) if(rl(p,m,u,v)) st(q,m,f(u),f(v)); for(int u=0;u<c;u++){ for(int v=u+1;v<c;v++) if(rl(p,m,y[u],y[v])) st(q,m,at0+u,at0+v); for(int x=0;x<a;x++) if(rl(p,m,x,y[u])) st(q,m,x,at0+u); if(m+1<=mx&&rl(p,m,y[u],b)) st(q,m,at0+u,at0+c); if(h>=2&&m+1<=h-1&&rl(p,m,a,y[u])) for(int x=0;x<at0;x++) if(rl(p,m,x,at0)) st(q,m,x,at0+u); } } close(q); add(q); };
+          mk(a,0,k-1); for(int d=a+1;d<n;d++){ int h=0; while(h<N&&rl(p,h,a,d)) h++; if(h>=2) mk(d,h,min(k-1,h-2)); } } }
+    sort(w.begin(),w.end()); w.erase(unique(w.begin(),w.end()),w.end()); Es.push_back(En.size()); if(En.size()+w.size()>4000000000ull){ puts("too many edges"); return 1; } En.insert(En.end(),w.begin(),w.end()); }
+  Es.push_back(En.size()); vector<u32>().swap(prev); vector<u32>().swap(w); printf("edges %zu\n",En.size()); fflush(stdout);
+  vector<u32> num(M,0),low(M,0),co(M,~0u),stk; u32 cnt=0,nc=0; { vector<pair<u32,u32>> cs; for(u32 s0=0;s0<M;s0++) if(!num[s0]){ cs.push_back({s0,Es[s0]}); num[s0]=low[s0]=++cnt; stk.push_back(s0); while(!cs.empty()){ u32 v=cs.back().first; if(cs.back().second<Es[v+1]){ u32 x=En[cs.back().second++]; if(!num[x]){ num[x]=low[x]=++cnt; stk.push_back(x); cs.push_back({x,Es[x]}); } else if(co[x]==~0u) low[v]=min(low[v],num[x]); } else { cs.pop_back(); if(!cs.empty()) low[cs.back().first]=min(low[cs.back().first],low[v]); if(low[v]==num[v]){ for(;;){ u32 x=stk.back(); stk.pop_back(); co[x]=nc; if(x==v) break; } nc++; } } } } }
+  { vector<u32>().swap(num); vector<u32>().swap(low); vector<char> o(nc,0); long two=0; for(u32 i=0;i<M;i++) if(sd[i]){ if(o[co[i]]) two++; o[co[i]]=1; } printf("classes %u, two standard in one class (must be 0): %ld\n",nc,two); fflush(stdout); }
+  u32 top=at[min(L,K)+1]; vector<int> ix(nc,-1); vector<u32> rep; for(u32 i=0;i<top;i++) if(ix[co[i]]<0){ ix[co[i]]=rep.size(); rep.push_back(i); } int q=rep.size(); vector<int> ixt(nc,-1); // ixt: some class + isolated point
+  vector<vector<int>> tl(nc); for(int j=0;j<q;j++){ P t=V[rep[j]]; t.n++; if(t.n<=K) tl[co[id(t)]].push_back(j); } int W=(2*q+63)/64; printf("patterns with <= %d points: %u, classes %d\n",L,top,q); fflush(stdout);
+  vector<u64> B((size_t)nc*W,0); vector<u32> ord(M); { vector<u32> c0(nc+1,0); for(u32 i=0;i<M;i++) c0[co[i]+1]++; for(u32 c=0;c<nc;c++) c0[c+1]+=c0[c]; for(u32 i=0;i<M;i++) ord[c0[co[i]]++]=i; }
+  { size_t pt=0; for(u32 c=0;c<nc;c++){ u64*b=&B[(size_t)c*W]; if(ix[c]>=0) b[ix[c]/64]|=1ull<<(ix[c]%64); for(int j:tl[c]) b[(q+j)/64]|=1ull<<((q+j)%64); u32 last=~0u; for(;pt<M&&co[ord[pt]]==c;pt++){ u32 v=ord[pt]; for(u32 e=Es[v];e<Es[v+1];e++){ u32 d=co[En[e]]; if(d!=c&&d!=last){ last=d; const u64*g=&B[(size_t)d*W]; for(int t=0;t<W;t++) b[t]|=g[t]; } } } } }
+  auto bit=[&](int i,int j){ return B[(size_t)co[rep[i]]*W+j/64]>>(j%64)&1; }; long str=0,le=0,open=0,con=0; auto nm=[&](int j){ return s(mat(V[rep[j]])); };
+  for(int i=0;i<q;i++){ if(bit(i,q+i)) con++; for(int j=0;j<i;j++){ bool x=bit(i,j),y=bit(j,i),xs=bit(i,q+j),ys=bit(j,q+i); if((x&&y)||(xs&&ys)||(xs&&y)||(ys&&x)) con++; if(xs||ys) str++; else if(x||y){ if(le++<show) printf("   only <= : %s , %s\n",nm(x?j:i).c_str(),nm(x?i:j).c_str()); } else if(open++<show) printf("   not compared: %s , %s\n",nm(i).c_str(),nm(j).c_str()); } }
+  if(getenv("RANK")) for(u32 i=0;i<top;i++){ int c=ix[co[i]],b=0; for(int j=0;j<q;j++) if(j!=c&&(bit(c,q+j)||(bit(c,j)&&!bit(j,c)))) b++; printf("rank %d %s\n",b,s(mat(V[i])).c_str()); }
+  printf("pairs %ld: strict %ld, only <= %ld, not compared %ld; contradictions %ld\n",(long)q*(q-1)/2,str,le,open,con);
+}

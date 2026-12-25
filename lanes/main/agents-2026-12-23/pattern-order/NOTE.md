@@ -78,11 +78,79 @@ Between x ≤₃ y, T finds pairs ≤₃, but only T⁺ says that x ≤₂ holds
 - Termination is C_N itself; no bound for the size of the search is known. In the tests K = L + 2 was enough, with the 5 exceptions above.
 - Normal forms: none are known for N ≥ 2. The standard matrices are not enough (`../walls3-matrices/NOTE.md`). The classes without a standard matrix met so far contain a point a with a ≤ₘ b directly before a source b with more relations.
 
-**Plan for a proof.** (1) N = 1: normal forms are the standard sequences; C₁ should follow from E and S and a normalization by R. (2) N = 2: find normal forms for all classes, extending the standard matrices by the
-patterns of section 3; show that each pattern reduces to one by ⊢ in both directions, and that two normal forms are ordered strictly. The program can test a proposal. (3) Only then N = 3. The step without an idea so far is the normal form.
+**State.** C₁ and C₂ are proved by hand (section 6), without normal forms. Not in Lean, read by nobody else. C₃ is open and not being worked on: it waits for the user's decision, with row 33 (H_N) of `lanes/main/BLOCKED-OPUS56.md`.
 
 ## 5. What this gives for `HardWallConverseN 3`
 
 Nothing directly. The rules carry only positive information (coverings), and C₃ would decide the order of the code values. `HardWallConverseN 3` says that there are no other hard walls, and a hard wall is
 defined by relations that fail. By A-R1602 the missing step is that reflection of coverings gives ≤₁; no rule here says that. A list of all values with explicit sequences below each would only name
 the places where a counterexample could lie: between the supremum of the values below a value β and β itself.
+
+## 6. Proof of C₁ and C₂ [hand]
+
+A *step* is R or T⁺ applied to a pattern P with chosen a, c (d), Y; the old points stay. "Place" = the point directly below which the copies go (a for R, d for T⁺). "Relation" = a relation that is
+written in the pattern, "true" = by the recursion for ≤₁, …, ≤_N (α ≤ₘ β iff the structure on α is a Σₘ-elementary part of the one on β). *Respect*: x < y < z, x ≤ₘ z, y ≤ₘ₋₁ z give x ≤ₘ y.
+
+**6.1 Steps are exact.** After a step: (1) old points keep exactly their relations; (2) the copies have among themselves exactly the relations of the originals; (3) for z below the source point a: z ≤ₘ y′ iff z ≤ₘ y;
+(4) T⁺, a ≤ z < d: z ≤ₘ y″ iff z ≤ₘ d, m ≤ h−1 and a ≤ₘ y; (5) for an old w from the place p on: y′ ≤ₘ w iff p ≤ₘ w (or w = p), y ≤ₘ c, m < k, and for T⁺ also m ≤ h−2.
+These relations satisfy the laws, so nothing is added by closing. A law speaks of three points; with originals and a, c, d these are at most 6 points, and a step restricts to subsets. So a check of all patterns
+with at most 6 points proves it for all patterns of that order (`scratch/exact.py`; run in progress).
+
+**6.2 The limit.** Steps commute, since they never change what is there. Let M(P) be the union of a sequence of stages from P in which every possible step is done again and again. Then:
+(a) P ⊢ Q iff Q has a covering in M(P); P ⊢ Q⊕• iff it has one strictly below the last point t. (D and W can be done last.)
+(b) A covering f of a stage in the ordinals extends to a covering F of all of M(P): that is soundness, one step at a time, with the old values kept. So M(P) is well-ordered. Let θ + 1 be its order type, t ↦ θ.
+(c) If a ≤ₖ c, X ⊂ a and Y ⊂ [a, c) are finite, there is Y′ with X < Y′ < a and X ∪ Y′ ≅ X ∪ Y in all rows, both signs.
+
+**6.3 Main claim.** The relations of M(P) are exactly the true ones on θ + 1. Proved below for N = 1, 2.
+*It gives C_N.* P has a covering with top θ, so e(P) ≤ θ; the least covering extends to M(P) with t ↦ e(P), so θ ≤ e(P). Hence e(P) = θ. If e(Q) < e(P), the least covering of Q lies in θ and its relations are true, so they are
+relations of M(P), and P ⊢ Q⊕•. If e(Q) = e(P), then P ⊢ Q in the same way, and Q ⊢ P.
+
+The claim is proved by induction on the upper point c: below c all relations are exactly the true ones.
+
+**6.4 No relation, then not true, row 1 (all N).** Let a ≤₁ c not be a relation. Take a stage S with a, c; by true respect c may be taken least in S. Let f be the lexicographically least covering of S in the ordinals, F its extension
+to M. Suppose a ≤₁ c is true. Let X = S ∩ a, Y = S ∩ [a, c). There is a copy Y′ with X < Y′ < a and the relations of X ∪ Y. Replace Y by F(Y′) in f and keep the rest. This is a covering: if y ∈ Y had a relation to some w ≥ c, then a ≤₁ y (c is least) and y ≤₁ w
+give a ≤₁ w, so a ≤₁ c by respect, a contradiction; so Y has no relations to the rest. It is lexicographically smaller. Contradiction.
+
+**6.5 No relation, then not true, row 2 (N = 2).** Let a ≤₂ c be true and no relation. By 6.4 a ≤₁ c is a relation. S, f, F, X, Y as before. No y ∈ (a, c) has y ≤₂ c: a ≤₂ y would be true by respect, so a relation, and a ≤₂ c by transitivity.
+- *Case A: some y ∈ Y has y ≤₂ w with w > c, w in S.* Then c ≤₁ w is false (respect would give y ≤₂ c). Let D = c with all d ∈ S, c ≤₁ d; D is an interval of S, D < w, and a ≤₁ y ≤₁ w. By (c) there are copies D′ of D over X above each x < a. "Above each x there is one" is Π₂ in M↾a with parameters X, so it is
+  true in M↾c. Take a copy D* there with Y < D* < c. Relations from X are kept. If y ∈ Y and y ≤₁ d, then y ≤₁ c, so y ≤₁ D*; y ≤₂ d does not occur (respect, y ≤₂ c). D has no relations to points above D. So D* in place of D gives a smaller covering of S.
+- *Case B: no such w.* "There is Y′ ≅ Y over X such that y′ ≤₁ u for all u > y′, for those y with y ≤₁ c" is Σ₂ and true in M↾c, so in M↾a. Then y′ ≤₁ a is true (a is a limit) and a relation. Put Y′ in place of Y. If y ≤₁ w with w ≥ c, then y ≤₁ c by respect and a ≤₁ y ≤₁ w, so y′ ≤₁ a ≤₁ w; y ≤₂ w does not occur. Again a smaller covering.
+
+**6.6 A relation, then true, row 1.** That is (c). With 6.4 this proves the main claim for N = 1, so **C₁**.
+
+**6.7 A relation, then true, row 2 (N = 2).** Let a ≤₂ c. As a ≤₁ c is true, it is enough: for each stage S with a, c there is a copy Y′ of Y = S ∩ [a, c) below a such that for each finite Z ⊂ a there is Z* ⊂ c with (S∩a) ∪ Y′ ∪ Z ≅ (S∩a) ∪ Y ∪ Z*
+(S∩a fixed, Y′ ↦ Y). Take for Y′ the copy by R with k = 2, so y′ ≤₁ a iff y ≤₁ c. Let S′ be a later stage with Z ⊂ S′, W = S′ ∩ a, and Low = the points of W up to max(S∩a). Low is fixed; also points that were put in there later.
+
+*Facts for b ∈ W above Low.* (i) b ≤₂ a never holds, since by (5) copies get only relations of row 1 to old points above. (ii) If b ≤₁ a and w > a, then b ≤₁ w iff a ≤₁ w. From right to left: transitivity. From left to right by induction on the steps: if b is new with place p, then p ≤₁ w, and p = a or (ii) holds for p.
+If w is a copy of w₀ from a source that starts at a₀, with place d: for a₀ > b, b ≤₁ w₀ gives b ≤₁ a₀ ≤₁ d, so a ≤₁ d; the rest is (3), (4) and the claim for w₀.
+
+*Steps that add points of W above Low.* Those with place a ("batches") and those with place p < a. For p < a with source [b, c₁):
+- if b ∈ Low, then b ≤₂ p;
+- if b is above Low and c₁ > a, then b ≤₁ a, so a ≤₁ c₁ by (ii). First add a batch: H = copy by R of the part of the source in [a, c₁). Then use H instead, with a instead of c₁. This gives the same pattern. So we may assume c₁ ≤ a here.
+
+*Batches first.* Let V₁ < … < V_q be the batches in the order of their steps, with the sources Y_i as finite sets in S′. By exactness W ∪ {a} arises from W₀ = Low ∪ Y′ ∪ V₁ ∪ … ∪ V_q ∪ {a} by the steps with place p < a. (For v in a later batch and u put in at p, u ≤₁ v iff u ≤₁ a in both orders.)
+
+*Image of W₀.* Build finite sets from the end, by T⁺ with a ≤₂ c, in stages after S′:
+- E_{q+1} = {a}.
+- If V_i came by R with a ≤₂ c_i: E_i = Y_i ∪ (copy of E_{i+1} directly below c_i, by a ≤₂ c_i). By (4) y ≤₁ the copy iff y ≤₁ c_i, which is v ≤₁ a for the point v of V_i.
+- If V_i came by R with a ≤₁ c_i only, or by T⁺ with b ≤₂ a (then b ∈ Low): E_i = (copy of Y_i directly below c, by a ≤₂ c or b ≤₂ c) ∪ (copy of E_{i+1} directly below c, above it). There are no relations between the two parts, as between V_i and the later batches.
+
+Copy E₁ directly below c. This gives sets V̂₁ < … < V̂_q < ĝ in (a, c), ĝ from the last a. The map φ₀: Low fixed, Y′ ↦ Y, V_i ↦ V̂_i, a ↦ ĝ keeps all relations in both directions:
+z ∈ Low has the same relations to a copy as to the original, by (3) and (4); y ≤₁ V̂_j, ĝ iff y ≤₁ c iff y′ ≤₁ a iff y′ ≤₁ V_j, a; between V̂_i and V̂_j, ĝ by construction; row 2 does not occur except from Low, by (i) and because T⁺ gives only row m ≤ 1.
+
+*The other steps.* Do them in their order below the images. A step with b above Low and c₁ ≤ a has source and c₁ in W ∪ {a}; the image of c₁ is ≤ ĝ, and the step below φ(p) with the image source is possible and has the same result, by exactness.
+A step with b ∈ Low has b ≤₂ p, so b ≤₂ φ(p); use the same source. So φ₀ extends to W, with values below c. This is the Z* wanted. With 6.4, 6.5 and 6.6 the main claim holds for N = 2, so **C₂**. ∎
+
+**What is used.** Soundness of R and T⁺ [Lean], 6.1 [computation, complete for N = 1, 2], the rest [hand]. T⁺ is needed exactly in 6.7. **Consequences:** the comparison of values for N = 2 by search with D, W, R, T⁺ always ends;
+the order type of M(P) below its last point is e(P). C₂ contains H₂ (the values below e(P) that the rules reach are cofinal), as a part of the statement.
+
+**6.8 C₁ also by normal forms, short.** For N = 1 a pattern is a forest in preorder. If T₁ < T₂ are neighbouring trees under the same point and both are standard, then T₂ ⊢ T₁T₂: there is n with T₁ ≤ T₂[n]; copying by R inside T₂ and then below its root puts T₂[n] in front of the whole T₂.
+So T₁T₂ and T₂ prove each other, in every context, and each forest is equivalent to one with non-increasing trees at each point, a standard sequence. Two of those are equal or strictly ordered by S.
+
+**For N = 3** one would need 6.5 (which part to move when a ≤₃ c is true but no relation) and 6.7 (an image for the later copies below a when a ≤₃ c) for one more row.
+
+## 7. Tests of stage 3 [computation]
+
+`scratch/pq.cpp` is `po.cpp` with weakenings generated locally and reachability by bit sets; it reproduces all earlier numbers. Logs `scratch/pq1.log`, `pq2.log`.
+
+Runs in progress.
