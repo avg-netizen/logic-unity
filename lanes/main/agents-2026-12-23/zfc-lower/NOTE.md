@@ -21,6 +21,9 @@
 the hypothesis that standard matrices have only finite paths of expansions), "V ⟹ no standard matrix has an infinite path of expansions", and "f total ⟹ T". The outside cover lemmas are no longer used. Still by
 citation or by hand: BM4 and Z₂ (Goucher), Kreisel's theorem, the remark that ACA₀ is enough, and points 1–4 of section 4. Proposition 1 is no longer needed: T follows from W′ as well.
 
+**Added 25 December, afternoon (`zfc-total-f/NOTE.md`).** Theorem 2 is now in Lean from end to end, with another proof than in section 4: f itself counts the steps, so the tapes W_H and the statement T are not used. The two outside theorems on formal proofs (point 2 of section 4) are built by us; the final theorem is
+checked in the sandbox on the T14, not in our library.
+
 Theorem 1 needs neither tables nor large cardinals. Before this the record was: ACA₀ and ATR₀ do not prove V (A-R992), Π¹₁-CA₀ only as a conjecture there.
 
 Outside sources: hzyhhzy, laver-table-results, commit `e293216d0d51591e1c216c9f0b91136f2c52d212`; Goucher, z2_eq_bm4, commit

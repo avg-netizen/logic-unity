@@ -6,7 +6,7 @@
 
 * **No main target is settled.** Section 1 says for each what changes.
 * `GeminiMeasTwoMoversComplete` (row 21, two moving maps with sums): claim still CLAIMED, no memo. Only copied to `drafts/`, not read, not built.
-* **`GeminiTrackAInvPullback` is not verified here and not filed.** The official build stopped it at 6 GB; Lean alone, once with two threads and once with one, was stopped at the limit of 16 GB (16.3 GB). Its statements agree with the memo, but the only run that finished is Gemini's own. Copy in `drafts/`. To do: a run with more memory (the 19 GB of the T14 are shared with lane C), or a smaller table in the file.
+* *Added later on 25 December: verified on the T14 and filed, N:zfc-d-lower, section 6.* **`GeminiTrackAInvPullback` is not verified here and not filed.** The official build stopped it at 6 GB; Lean alone, once with two threads and once with one, was stopped at the limit of 16 GB (16.3 GB). Its statements agree with the memo, but the only run that finished is Gemini's own. Copy in `drafts/`. To do: a run with more memory (the 19 GB of the T14 are shared with lane C), or a smaller table in the file.
 * Two filed modules have a finished memo, but their claim files still say CLAIMED: `GeminiCrossRootThirdCallFifteen` and `GeminiCrossRootCovECovADisagree`.
 * One step in the refutation of C_N is by hand, not in Lean: that the rules D and W can be done last (N:pattern-order, 6.2(a)).
 * The private lemmas and side theorems that no memo names were not compared.

@@ -105,7 +105,7 @@ Result of a check: *holds as stated*, *holds, but says less* (with the right wor
 
 Copies of all unfinished drafts, those of 23 December too, are in `agents-2026-12-23/integrate-gemini-7/not-filed/`.
 
-**Two files of 25 December that are not in `lean/`** (copies in `agents-2026-12-23/integrate-gemini-9/drafts/`, N:integrate-gemini-9): `GeminiMeasTwoMoversComplete` (row 21, two moving maps with sums; claim still open, no memo, not read, not built); `GeminiTrackAInvPullback` (rows 20, 28: 32 classes of words excluded from `Inv 0`, `Inv 1`, `Inv 2`, among them W 34, 98, 112, 114, 124 from `Inv 0`; memo done, statements compared, but **not verified by us**: our run was stopped at 16 GB).
+**One file of 25 December that is not in `lean/`, and one filed later** (copies in `agents-2026-12-23/integrate-gemini-9/drafts/`, N:integrate-gemini-9): `GeminiMeasTwoMoversComplete` (row 21, two moving maps with sums; claim still open, no memo, not read, not built). The second one, `GeminiTrackAInvPullback` (rows 20, 28: further classes of words excluded from `Inv 0`, `Inv 1`, `Inv 2`, among them W 34, 98, 112, 114, 124 from `Inv 0`), was verified on the T14 and filed (N:zfc-d-lower, section 6); it needs 11 to 14 GB with one thread.
 
 **Two later files whose claims were still open at 22:56 on 24 December** (not in `lean/`; copies in `agents-2026-12-23/integrate-gemini-7/drafts/`; both build with the three standard axioms, statements compared, N:integrate-gemini-7): `GeminiCrossRootStandIns19` (14 of the 19 tapes with seven rows that had no answer have the rank of a tape in `OrdE`; memo without the list of axioms), `GeminiCrossRootEpsPhiOmegaTwo` (the table up to φ(ω+1,φ(ω,0)); its claim aims at φ(ω·2,0), which is not reached; no memo).
 

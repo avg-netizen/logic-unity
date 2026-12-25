@@ -54,6 +54,8 @@ With (d), a band has at most one long port that is longer than the rows at the s
 
 (d) is not just (b) and (c), since a copy of a tight row need not be tight: in 181 of 161,710 random starts with 5 to 9 rows such rows occur. But (d) itself had no exception in these starts, index 1, 2, 3, up to 45 calls each (`tops.py`). From G, F, D, `p_BO` all such rows were tight (`tight.py`, 4.7 million rows, with repetitions).
 
+**Added 25 December, afternoon (`zfc-total-f/NOTE.md`, section 4): (d) is false** [computation, two programs]. A starting tape with 7 rows reaches long rows with the same V₀ and two different last points of U. The conclusion above would also follow if the number of these points at one V₀ is bounded for each starting tape; that is open.
+
 ## 5. Lean
 
 `lean/LogicUnity/CrossRepo/MatrixTapeCore.lean`, built, axioms propext, Classical.choice, Quot.sound:
