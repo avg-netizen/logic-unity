@@ -219,7 +219,7 @@ theorem cover_M {D X T : Diagram} {φ : ℕ → ℕ} (F : Facts D) (h : Reach D 
   change Ready Y at R0
   have gY : ∀ v, Row.pivot (last Y) ≤ v → v ≤ Y.length → Good (last Y) (row Y v).pts :=
     fun v a b x hx l1 l2 => R0.src v a b x hx l1 l2
-  obtain ⟨φ₁, c1, _⟩ := cover_bare pc T1 lY.symm shT shY cp.pos cp.good gY
+  obtain ⟨φ₁, c1, _, _⟩ := cover_bare pc T1 lY.symm shT shY cp.pos cp.good gY
   -- the bare rows of T
   have ab : Row.pivot (last T) < Row.lim (last T) := sC.pivot_lim
   have bn : Row.lim (last T) ≤ T.length := sC.top.2 _ sC.lim.1

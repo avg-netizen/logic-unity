@@ -187,7 +187,8 @@ theorem cover_bare {φ : ℕ → ℕ} {T X : Diagram} (cov : PreCov φ T X) (T0 
     (gT : ∀ v, Row.pivot (last T) ≤ v → v < Row.lim (last T) → Good (last T) (row T v).pts)
     (gX : ∀ v, Row.pivot (last X) ≤ v → v ≤ X.length → Good (last X) (row X v).pts) :
     ∃ φ', Cov φ' (bareCopy T (Row.lim (last T) - Row.pivot (last T))) (bareCopy X (X.length - Row.pivot (last X))) ∧
-      (∀ x ≤ T.length, φ' x = φ x) := by
+      (∀ x ≤ T.length, φ' x = φ x) ∧
+      (∀ y, Row.pivot (last T) ≤ y → φ' (y + (T.length - Row.pivot (last T))) = φ y + (X.length - Row.pivot (last X))) := by
   have X0 : 0 < X.length := by
     rw [← hN]; exact lt_of_le_of_lt (Nat.zero_le _) (cov.mono T0)
   set n := T.length with hn
@@ -247,7 +248,7 @@ theorem cover_bare {φ : ℕ → ℕ} {T X : Diagram} (cov : PreCov φ T X) (T0 
   have lT : (bareCopy T (b - a)).length = n - 1 + (b - a) := bare_length (by omega) p0
   have lX : (bareCopy X (N - φ a)).length = N - 1 + (N - φ a) := by
     rw [bare_length (by rw [ea]; omega) (by rw [ea]; exact pa)]
-  refine ⟨φ', ⟨mono, by rw [o1 0 (by omega), cov.zero], by rw [o1 1 (by omega), cov.one], ?_, ?_⟩, o1⟩
+  refine ⟨φ', ⟨mono, by rw [o1 0 (by omega), cov.zero], by rw [o1 1 (by omega), cov.one], ?_, ?_⟩, o1, o2⟩
   · rw [lT, lX, show n - 1 + (b - a) + 1 = b + (n - a) by omega, o2 b ab.le]
     have := cov.mono.monotone bn; omega
   intro v v0 vl
