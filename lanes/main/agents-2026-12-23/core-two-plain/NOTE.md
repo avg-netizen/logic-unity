@@ -60,7 +60,7 @@ This table follows lane B's reading of the paper (`../chains-two/NOTE.md`, `../c
 
 For Core(R₂⁺) ≤ |Π¹₂-CA₀| one needs "C_k^∞ is a recursive order of which the theory proves that it is well-ordered". The word *recursive* is now a theorem in Lean (`Recursive`). The line by hand in `../core-two-generated/NOTE.md` is no longer needed.
 
-**Still by hand:** that Π¹₂-CA₀ proves it, for each single k (`../count-two/NOTE.md`). That count speaks of lane B's construction with a recursive list of tasks. The computable relation here comes from the program of this file. To apply the count to it, the theory must also see that the two orders are isomorphic, or the count must be read for the program directly. `iso_run` gives the isomorphism in Lean, but its proof in the theory has not been counted. Points 1 and 2 above are finite combinatorics about the stages; the maps in both directions use the reflection of the two structures. **Lane D should look at this point** (or show that lane B's own stages are recursive, for which `RoadCoreGenComp.rep_all` and the lemmas of `RoadCoreTwoPlainRec` are the tools).
+**Still by hand:** that Π¹₂-CA₀ proves it, for each single k. The count in `../count-two/NOTE.md` speaks of lane B's construction with a recursive list of tasks; the computable relation here comes from the program of this file. This gap is closed in `../count-program/NOTE.md`: the program's points map directly into the well-ordered model that the count of lane D provides (`points_wf` [Lean]), and this passage needs only ACA₀ [hand]. The isomorphism `iso_run` need not be proved in the theory.
 
 ## 5. Files
 
