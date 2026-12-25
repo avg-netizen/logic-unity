@@ -1129,7 +1129,7 @@ Each of the ten was compiled once without the import, without an error. Nothing 
 
 ## 5. The other modules, all tracks
 
-Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. This section lists the 1266 other modules `Road*.lean`, one line each: the title in the head of the file and the first theorem or definition named there. It is made by `lanes/main/agents-2026-12-23/last-build/scratch/modules.py`; what rests on these modules is not computed. "+" means: added after 24 December, 11:27. Whose draft or operations a module uses is said for the modules with "+", and for a few others, where the head of the file or a note says it; some modules of the last part, from before 22 December, may be by other agents. For what is by Gemini or Dot among the *imports*, see the heads of the root files `RoadRoot*.lean`; these build whole tracks, `RoadRootRest` the modules outside the five tracks, and are not listed here.
+Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. This section lists the 1278 other modules `Road*.lean`, one line each: the title in the head of the file and the first theorem or definition named there. It is made by `lanes/main/agents-2026-12-23/last-build/scratch/modules.py`; what rests on these modules is not computed. "+" means: added after 24 December, 11:27. Whose draft or operations a module uses is said for the modules with "+", and for a few others, where the head of the file or a note says it; some modules of the last part, from before 22 December, may be by other agents. For what is by Gemini or Dot among the *imports*, see the heads of the root files `RoadRoot*.lean`; these build whole tracks, `RoadRootRest` the modules outside the five tracks, and are not listed here.
 
 ### 5.1 CROSS-ROOT without one measure and Track A (69)
 
@@ -1637,7 +1637,7 @@ Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. T
 - **`MainTrackTwrProgram`** A program for the rule. `run_read`
 - **`MainTrackTwrRule`** The rule on finite diagrams for the towered action. `Tower.map_id`
 
-### 5.7 RCA₀ and stronger theories (WEAK BASE) (657)
+### 5.7 RCA₀ and stronger theories (WEAK BASE) (663)
 
 - **`RoadWeakBaseBasOrd`** Tapes over any base step, part 3: the order of the canonical tapes, in every model of RCA₀. `tp_lin`
 - **`RoadWeakBaseBasRead`** Tapes over any base step, part 2: unique reading over the step S, in every model of RCA₀. `unique_reading`
@@ -1756,7 +1756,12 @@ Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. T
 - **`RoadWeakBaseFinGamDrv`** + Transfinite induction along the system M_ℓ with heights in M_Γ: derivations as codes.
 - **`RoadWeakBaseFinGamDv`** + Transfinite induction along the system M_ℓ with heights in M_Γ: rules for the derivations.
 - **`RoadWeakBaseFinGamEmb`** + Transfinite induction along the system M_ℓ with heights in M_Γ: S is a part.
+- **`RoadWeakBaseFinGamEnd`** + The finite form for M_Γ: from a bound for the heights of the names to `SzSys`. `szSys`
+- **`RoadWeakBaseFinGamFlm`** + The finite form of covering for recognized tapes is the finite form for descents in M_Γ. `flm_iff_smg`
 - **`RoadWeakBaseFinGamFml`** + Transfinite induction along the system M_ℓ with heights in M_Γ: formulas.
+- **`RoadWeakBaseFinGamHt`** + The finite form for M_Γ: heights of the names.
+- **`RoadWeakBaseFinGamHtQ`** + The finite form for M_Γ: the height of a quotient of a name. `hw_qq`
+- **`RoadWeakBaseFinGamHtVal`** + The finite form for M_Γ: the values of the names have at most 2^(4h + 7) symbols. `qs_vl`
 - **`RoadWeakBaseFinGamMain`** + The finite form for descents in M_Γ, and what it gives for the finite form of covering of recognized tapes. `smgSent`
 - **`RoadWeakBaseFinGamNd`** + Transfinite induction along the system M_ℓ with heights in M_Γ: the rule. `ti_all`
 - **`RoadWeakBaseFinGamPath`** + Transfinite induction along the system M_ℓ with heights in M_Γ: the reduction along false formulas.
@@ -1772,6 +1777,7 @@ Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. T
 - **`RoadWeakBaseFinGamWide`** + The finite form for descents in M_Γ with a much larger bound for the sizes, in every model of RCA₀. `wide`
 - **`RoadWeakBaseFinLin`** Finite objects: the canonical form keeps the value, and the order of the codes is linear, in every model of RCA₀ (sections 8 and 9 of the paper proof). `rea_eq`
 - **`RoadWeakBaseFinLinStd`** Finite objects: the theorem in the model ℕ is the statement of the chain.
+- **`RoadWeakBaseFinNmLab`** + The finite form for M_Γ: the heights of the sets of labels in a quotient. `hc_quo`
 - **`RoadWeakBaseFinNota`** Finite objects: the notations below ε₀ in every model of RCA₀ (section 4 of the paper proof). `ad`
 - **`RoadWeakBaseFinOrd`** Finite objects: the comparator is a total preorder, in every model of RCA₀ (L1). `cE_T3`
 - **`RoadWeakBaseFinRec`** Finite objects: recursion on codes in every model of RCA₀. `rec_size`
@@ -2355,7 +2361,7 @@ Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. T
 - **`RoadMixedSetFit`** Mixed sets, part 3: a chart does not show its tape. `outside`
 - **`RoadMixedSetLink`** Mixed sets, part 1: rows that follow from rows. `link`
 
-### 5.9 Other rows of the roadmap (66)
+### 5.9 Other rows of the roadmap (72)
 
 - **`RoadClosureETwoPins`** + One row of E with two fixed low pins. `two_wall`
 - **`RoadClosureEWalls`** + From one wall of E to a larger one. `wall_add`
@@ -2384,6 +2390,12 @@ Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. T
 - **`RoadOneMeasureNormalShortRest`** + One measure: short levels that `short_normal` does not cover. `short_not_long`
 - **`RoadOneMeasureShort`** + One measure: a short first level on κ < κ', compared without moving the second level. `agree_iff_stationary`
 - **`RoadOneMeasureShortClub`** + One measure: a short first level on κ < κ', if a club of critical points is in L[V']. `club_large`
+- **`RoadPatMatAnc`** + Patterns and Bashicu matrices: the ancestors of a column. `Anc.of_prev`
+- **`RoadPatMatCopy`** + Patterns and Bashicu matrices: the ancestors after an expansion. `copy_within`
+- **`RoadPatMatDef`** + Bashicu matrices with N rows: the definitions. `root`
+- **`RoadPatMatRefl`** + Finite reflection with the relations to the target.
+- **`RoadPatMatStd`** + Patterns and Bashicu matrices: the order of the standard matrices. `expand_zero`
+- **`RoadPatMatVal`** + The patterns of resemblance of order N reach the Bashicu matrices with N rows. `cov_expand`
 - **`RoadRankAChain`** One limit row closes any copy chain of sound tail changes.
 - **`RoadRankADiagonal`** RANK (a): the Mixed height `H` is attained, so `R ≠ H`.
 - **`RoadRankAboveStarts`** + One tape above all starters. `floor_rank`
@@ -2490,6 +2502,14 @@ By Gemini, delivered on 16 December, filed on 24 December after small repairs of
 - **`Wilken2026FundSeq`** `fseq` after Wilken (2026), defined, with values; not shown to be a system of fundamental sequences. `fseq_phi_omega_0`
 - **`HardyVisibilitySVO`** Fundamental sequences with the Bachmann property up to the small Veblen ordinal; no Hardy visibility. `bachmannS`
 
+Author unknown, written on 24 December, filed unchanged; statements compared, proofs not read (N:check-e-wall-limit):
+
+- **`JointPinsClosureWallLimit`** CLOSURE on E: the first guarded point from a limit of walls on; S_E = C_E if below S_E it is always a wall (not proved). `stageOne_eq_coreLimit_of_limit_first_guard_wall`
+- **`JointPinsClosureTransfiniteEngine`** CLOSURE on E: transfer lemmas for blocks of walls. `reach_of_blocks_transfinite`
+- **`JointPinsClosureOmegaMulTower`** CLOSURE on E: the next wall after ε₀·ω^(ω·m+k), for all finite m ≥ 1 and k. `wall_WOmMK`
+- **`JointPinsClosureOmegaSqCompression`** CLOSURE on E: the next wall after ε₀·ω^(ω²). `wall_WOmSq`
+
 In `lean/`, but in no root file:
 
 - **`GeminiCrossRootOrdECallOut`** A call leads out of `OrdE`. `call_leads_out` *(row 1, N:integrate-gemini-7)* Lean needs up to 12.3 GB for this file and `tools/build.sh` stops at 6 GB, so it was checked alone (`tools/bigrun.sh`), with the three standard axioms, and has no compiled form in the build folder. Statement checked.
+- Modules of running lanes, committed, not in the last full build: `RoadWeakBaseKtUpLow`, `RoadWeakBaseKtUpName`, `RoadWeakBaseKtUpSen`, `RoadWeakBaseKtUpVal`.

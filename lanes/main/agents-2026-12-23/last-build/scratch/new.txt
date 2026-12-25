@@ -132,6 +132,16 @@ LogicUnity.CrossRepo.GeminiTrackAInvObstructions
 LogicUnity.CrossRepo.GeminiTrackAInvSeparation
 LogicUnity.CrossRepo.GeminiWitnessForwardFiveD
 LogicUnity.CrossRepo.HardyVisibilitySVO
+LogicUnity.CrossRepo.JointPinsClosureOmegaMulTower
+LogicUnity.CrossRepo.JointPinsClosureOmegaSqCompression
+LogicUnity.CrossRepo.JointPinsClosureTransfiniteEngine
+LogicUnity.CrossRepo.JointPinsClosureWallLimit
+LogicUnity.CrossRepo.RoadPatMatAnc
+LogicUnity.CrossRepo.RoadPatMatCopy
+LogicUnity.CrossRepo.RoadPatMatDef
+LogicUnity.CrossRepo.RoadPatMatRefl
+LogicUnity.CrossRepo.RoadPatMatStd
+LogicUnity.CrossRepo.RoadPatMatVal
 LogicUnity.CrossRepo.RoadWeakBaseCovLowExp
 LogicUnity.CrossRepo.RoadWeakBaseCovLowLab
 LogicUnity.CrossRepo.RoadWeakBaseCovLowMap
@@ -189,7 +199,12 @@ LogicUnity.CrossRepo.RoadWeakBaseFinGamDesc
 LogicUnity.CrossRepo.RoadWeakBaseFinGamDrv
 LogicUnity.CrossRepo.RoadWeakBaseFinGamDv
 LogicUnity.CrossRepo.RoadWeakBaseFinGamEmb
+LogicUnity.CrossRepo.RoadWeakBaseFinGamEnd
+LogicUnity.CrossRepo.RoadWeakBaseFinGamFlm
 LogicUnity.CrossRepo.RoadWeakBaseFinGamFml
+LogicUnity.CrossRepo.RoadWeakBaseFinGamHt
+LogicUnity.CrossRepo.RoadWeakBaseFinGamHtQ
+LogicUnity.CrossRepo.RoadWeakBaseFinGamHtVal
 LogicUnity.CrossRepo.RoadWeakBaseFinGamMain
 LogicUnity.CrossRepo.RoadWeakBaseFinGamNd
 LogicUnity.CrossRepo.RoadWeakBaseFinGamPath
@@ -203,6 +218,7 @@ LogicUnity.CrossRepo.RoadWeakBaseFinGamTrm
 LogicUnity.CrossRepo.RoadWeakBaseFinGamUp
 LogicUnity.CrossRepo.RoadWeakBaseFinGamVal
 LogicUnity.CrossRepo.RoadWeakBaseFinGamWide
+LogicUnity.CrossRepo.RoadWeakBaseFinNmLab
 LogicUnity.CrossRepo.RoadWeakBaseFinSepCod
 LogicUnity.CrossRepo.RoadWeakBaseFinSepCode
 LogicUnity.CrossRepo.RoadWeakBaseFinSepDesc

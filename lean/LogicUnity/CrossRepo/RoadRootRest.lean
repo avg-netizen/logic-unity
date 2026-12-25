@@ -7,6 +7,7 @@ import LogicUnity.CrossRepo.RoadFiniteProofUpChain
 import LogicUnity.CrossRepo.RoadFiniteProofUpType
 import LogicUnity.CrossRepo.RoadOneMeasureBelow
 import LogicUnity.CrossRepo.RoadOneMeasureNormalShortRest
+import LogicUnity.CrossRepo.RoadPatMatVal
 import LogicUnity.CrossRepo.RoadRankCIterate
 import LogicUnity.CrossRepo.RoadRankThreeLeftDouble
 import LogicUnity.CrossRepo.RoadRecoverApplyFactors
@@ -52,15 +53,16 @@ import LogicUnity.CrossRepo.DotWitnessRaisedBandSourceClass
 import LogicUnity.CrossRepo.TransfiniteVeblenFundSys
 import LogicUnity.CrossRepo.Wilken2026FundSeq
 import LogicUnity.CrossRepo.HardyVisibilitySVO
+import LogicUnity.CrossRepo.JointPinsClosureOmegaSqCompression
 /-!
 # Root file: the modules `Road*` outside the five tracks
 
-Imports the 24 end modules of this group and proves nothing: whoever builds this file builds all 65 modules of the group, 6328 modules of the project in all.
+Imports the 25 end modules of this group and proves nothing: whoever builds this file builds all 71 modules of the group, 6339 modules of the project in all.
 Written by `lanes/main/agents-2026-12-23/clean-up-3/scratch/rest.py`; run it again when a module is added. An end module is one that no other module of the group imports.
 
 **Left out:** `RoadFiniteProofOrder`, does not compile.
 
-**By other agents.** Some modules of the group from before 22 December may be by other agents; the authors are not recorded. Imported by name, as results of their own: `GeminiClosureEFirstLimit`, `GeminiClosureELimitWalls`, `GeminiClosureEWallTower`, `GeminiClosureILastCutHeads`, `GeminiRecoverTwoPoints`, `GeminiWitnessForwardFirstCase`, `GeminiWitnessForwardSplitBoundComplete`, `GeminiClosureEOmegaPowOmega`, `GeminiClosureEOmegaAddKTower`, `GeminiClosureIBrokenSuitable`, `GeminiRankWideSideFiveRows`, `GeminiRecoverMultiPoints`, `GeminiWitnessForwardFiveD` (by Gemini, statements checked by us; no module of ours uses them); `DotIClosurePositiveRepairFiniteTargetLower`, `DotRankWidthFiveReplayOver`, `DotRankWidthFiveReplayPlainFrame`, `DotRankWidthFiveReplaySeamCopy`, `DotRankWidthFiveReplaySeamRanked`, `DotRankMovingHeaderDouble`, `DotRankMovingHeaderNativePair`, `DotRankMovingHeaderRouteReturn`, `DotRankMovingHeaderAliasClass`, `DotRankMovingHeaderLooseAliasClass`, `DotRankMovingHeaderPairAlias`, `DotRankMovingHeaderD2Reduction`, `DotWitnessRaisedBandFork`, `DotWitnessRaisedBandSourceClass` (by Dot, statements checked by us, N:integrate-dot-1); `TransfiniteVeblenFundSys`, `Wilken2026FundSeq`, `HardyVisibilitySVO` (by Gemini, **provisional**: only the lists of theorems were compared, N:integrate-old; their heads say what is missing). The others below come in through others. To come in means that a module is imported, not that a result rests on it, and building it is no reading of its statements.
+**By other agents.** Some modules of the group from before 22 December may be by other agents; the authors are not recorded. Imported by name, as results of their own: `GeminiClosureEFirstLimit`, `GeminiClosureELimitWalls`, `GeminiClosureEWallTower`, `GeminiClosureILastCutHeads`, `GeminiRecoverTwoPoints`, `GeminiWitnessForwardFirstCase`, `GeminiWitnessForwardSplitBoundComplete`, `GeminiClosureEOmegaPowOmega`, `GeminiClosureEOmegaAddKTower`, `GeminiClosureIBrokenSuitable`, `GeminiRankWideSideFiveRows`, `GeminiRecoverMultiPoints`, `GeminiWitnessForwardFiveD` (by Gemini, statements checked by us; no module of ours uses them); `DotIClosurePositiveRepairFiniteTargetLower`, `DotRankWidthFiveReplayOver`, `DotRankWidthFiveReplayPlainFrame`, `DotRankWidthFiveReplaySeamCopy`, `DotRankWidthFiveReplaySeamRanked`, `DotRankMovingHeaderDouble`, `DotRankMovingHeaderNativePair`, `DotRankMovingHeaderRouteReturn`, `DotRankMovingHeaderAliasClass`, `DotRankMovingHeaderLooseAliasClass`, `DotRankMovingHeaderPairAlias`, `DotRankMovingHeaderD2Reduction`, `DotWitnessRaisedBandFork`, `DotWitnessRaisedBandSourceClass` (by Dot, statements checked by us, N:integrate-dot-1); `TransfiniteVeblenFundSys`, `Wilken2026FundSeq`, `HardyVisibilitySVO` (by Gemini, **provisional**: only the lists of theorems were compared, N:integrate-old; their heads say what is missing); `JointPinsClosureOmegaSqCompression` (author unknown, **provisional**: statements compared, N:check-e-wall-limit). The others below come in through others. To come in means that a module is imported, not that a result rests on it, and building it is no reading of its statements.
 * Gemini, by the name of the module, 31; modules by Gemini with other names are not counted here:
 GeminiClosureEFirstLimit GeminiClosureELimitWalls GeminiClosureEOmegaAddKTower GeminiClosureEOmegaPowOmega GeminiClosureEWallTower
 GeminiClosureIBrokenSuitable GeminiClosureILastCutHeads GeminiClosureIObstructions GeminiClosureIPosCoreLastCut GeminiFiniteProofL1

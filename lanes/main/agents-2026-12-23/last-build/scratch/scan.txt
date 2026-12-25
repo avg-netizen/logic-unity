@@ -223,28 +223,15 @@ TWICE LogicUnity.CrossRepo.WeakBase.cLt.congr_simp LogicUnity.CrossRepo.RoadWeak
 TWICE LogicUnity.CrossRepo.WeakBase.Cod.congr_simp LogicUnity.CrossRepo.RoadWeakBaseSocSrc LogicUnity.CrossRepo.RoadWeakBaseMain
 TWICE LogicUnity.CrossRepo.WeakBase.Gtz.Ix.eq_1 LogicUnity.CrossRepo.RoadWeakBaseGtzSen LogicUnity.CrossRepo.RoadWeakBaseGtzCtl
 TWICE LogicUnity.CrossRepo.WeakBase.Gtz.axl.eq_1 LogicUnity.CrossRepo.RoadWeakBaseGtzRed LogicUnity.CrossRepo.RoadWeakBaseGtzCtl
-TWICE LogicUnity.CrossRepo.WeakBase.sel.eq_3 LogicUnity.CrossRepo.RoadWeakBaseRasTab LogicUnity.CrossRepo.RoadWeakBaseCovUpOrd
-TWICE LogicUnity.CrossRepo.WeakBase.sel.eq_2 LogicUnity.CrossRepo.RoadWeakBaseRasTab LogicUnity.CrossRepo.RoadWeakBaseCovUpOrd
-TWICE LogicUnity.CrossRepo.WeakBase.sel.eq_1 LogicUnity.CrossRepo.RoadWeakBaseRasTab LogicUnity.CrossRepo.RoadWeakBaseCovUpOrd
-TWICE LogicUnity.CrossRepo.WeakBase.Gts.up.eq_1 LogicUnity.CrossRepo.RoadWeakBaseSepHTre LogicUnity.CrossRepo.RoadWeakBaseKtOrdATre
-TWICE LogicUnity.CrossRepo.WeakBase.Ras.vw.congr_simp LogicUnity.CrossRepo.RoadWeakBaseRasTre LogicUnity.CrossRepo.RoadWeakBaseKtOrdATre
-TWICE LogicUnity.CrossRepo.WeakBase.Ras.vk.congr_simp LogicUnity.CrossRepo.RoadWeakBaseRasTre LogicUnity.CrossRepo.RoadWeakBaseKtOrdATre
-TWICE LogicUnity.CrossRepo.WeakBase.Ras.ve.congr_simp LogicUnity.CrossRepo.RoadWeakBaseRasTre LogicUnity.CrossRepo.RoadWeakBaseKtOrdATre
-TWICE LogicUnity.CrossRepo.WeakBase.Gts.Unp.sC.congr_simp LogicUnity.CrossRepo.RoadWeakBaseSepHGMain LogicUnity.CrossRepo.RoadWeakBaseKtOrdAGMain
-TWICE LogicUnity.CrossRepo.WeakBase.Gts.OrdA.Lam.congr_simp LogicUnity.CrossRepo.RoadWeakBaseKtOrdASum LogicUnity.CrossRepo.RoadWeakBaseKtOrdAGThy
-TWICE LogicUnity.CrossRepo.WeakBase.Gup.Box.en.eq_1 LogicUnity.CrossRepo.RoadWeakBaseGamUpNm LogicUnity.CrossRepo.RoadWeakBaseGamUpBoxKeep
-TWICE LogicUnity.CrossRepo.WeakBase.Gup.Box.nc.eq_1 LogicUnity.CrossRepo.RoadWeakBaseGamUpNm LogicUnity.CrossRepo.RoadWeakBaseGamUpBoxKeep
-TWICE LogicUnity.CrossRepo.WeakBase.Gup.Box.bh.eq_1 LogicUnity.CrossRepo.RoadWeakBaseGamUpNm LogicUnity.CrossRepo.RoadWeakBaseGamUpBoxKeep
-TWICE LogicUnity.CrossRepo.WeakBase.Gup.Box.bg.eq_1 LogicUnity.CrossRepo.RoadWeakBaseGamUpNm LogicUnity.CrossRepo.RoadWeakBaseGamUpBoxKeep
-TWICE LogicUnity.CrossRepo.WeakBase.Gup.Box.kb.eq_1 LogicUnity.CrossRepo.RoadWeakBaseGamUpNm LogicUnity.CrossRepo.RoadWeakBaseGamUpBoxKeep
-TWICE LogicUnity.CrossRepo.WeakBase.Gup.Box.qv.eq_1 LogicUnity.CrossRepo.RoadWeakBaseGamUpBoxMg LogicUnity.CrossRepo.RoadWeakBaseGamUpK2
-TWICE LogicUnity.CrossRepo.WeakBase.Gup.Box.bf.eq_1 LogicUnity.CrossRepo.RoadWeakBaseGamUpBoxKeep LogicUnity.CrossRepo.RoadWeakBaseGamUpDn
 TWICE LogicUnity.CrossRepo.WeakBase.Gts.up.eq_1 LogicUnity.CrossRepo.RoadWeakBaseSepHTre LogicUnity.CrossRepo.RoadWeakBaseKtOrdBTre
 TWICE LogicUnity.CrossRepo.WeakBase.Ras.vw.congr_simp LogicUnity.CrossRepo.RoadWeakBaseRasTre LogicUnity.CrossRepo.RoadWeakBaseKtOrdBTre
 TWICE LogicUnity.CrossRepo.WeakBase.Ras.vk.congr_simp LogicUnity.CrossRepo.RoadWeakBaseRasTre LogicUnity.CrossRepo.RoadWeakBaseKtOrdBTre
 TWICE LogicUnity.CrossRepo.WeakBase.Ras.ve.congr_simp LogicUnity.CrossRepo.RoadWeakBaseRasTre LogicUnity.CrossRepo.RoadWeakBaseKtOrdBTre
 TWICE LogicUnity.CrossRepo.WeakBase.Gts.Unp.sC.congr_simp LogicUnity.CrossRepo.RoadWeakBaseSepHGMain LogicUnity.CrossRepo.RoadWeakBaseKtOrdBGMain
 TWICE LogicUnity.CrossRepo.WeakBase.Gts.OrdB.Lam.congr_simp LogicUnity.CrossRepo.RoadWeakBaseKtOrdBSum LogicUnity.CrossRepo.RoadWeakBaseKtOrdBGThy
+TWICE LogicUnity.CrossRepo.WeakBase.sel.eq_3 LogicUnity.CrossRepo.RoadWeakBaseRasTab LogicUnity.CrossRepo.RoadWeakBaseCovUpOrd
+TWICE LogicUnity.CrossRepo.WeakBase.sel.eq_2 LogicUnity.CrossRepo.RoadWeakBaseRasTab LogicUnity.CrossRepo.RoadWeakBaseCovUpOrd
+TWICE LogicUnity.CrossRepo.WeakBase.sel.eq_1 LogicUnity.CrossRepo.RoadWeakBaseRasTab LogicUnity.CrossRepo.RoadWeakBaseCovUpOrd
 TWICE LogicUnity.CrossRepo.WeakBase.Rac.ve.congr_simp LogicUnity.CrossRepo.RoadWeakBaseRacTre LogicUnity.CrossRepo.RoadWeakBaseFinSepTre
 TWICE LogicUnity.CrossRepo.WeakBase.Rac.vw.congr_simp LogicUnity.CrossRepo.RoadWeakBaseRacTre LogicUnity.CrossRepo.RoadWeakBaseFinSepTre
 TWICE LogicUnity.CrossRepo.WeakBase.Rac.vk.congr_simp LogicUnity.CrossRepo.RoadWeakBaseRacTre LogicUnity.CrossRepo.RoadWeakBaseFinSepTre
@@ -252,6 +239,19 @@ TWICE LogicUnity.CrossRepo.WeakBase.Gts.SepF.jj.congr_simp LogicUnity.CrossRepo.
 TWICE LogicUnity.CrossRepo.WeakBase.Rac.ve.congr_simp LogicUnity.CrossRepo.RoadWeakBaseRacTre LogicUnity.CrossRepo.RoadWeakBaseFinTapTre
 TWICE LogicUnity.CrossRepo.WeakBase.Rac.vw.congr_simp LogicUnity.CrossRepo.RoadWeakBaseRacTre LogicUnity.CrossRepo.RoadWeakBaseFinTapTre
 TWICE LogicUnity.CrossRepo.WeakBase.Rac.vk.congr_simp LogicUnity.CrossRepo.RoadWeakBaseRacTre LogicUnity.CrossRepo.RoadWeakBaseFinTapTre
+TWICE LogicUnity.CrossRepo.WeakBase.Gts.up.eq_1 LogicUnity.CrossRepo.RoadWeakBaseSepHTre LogicUnity.CrossRepo.RoadWeakBaseKtOrdATre
+TWICE LogicUnity.CrossRepo.WeakBase.Ras.vw.congr_simp LogicUnity.CrossRepo.RoadWeakBaseRasTre LogicUnity.CrossRepo.RoadWeakBaseKtOrdATre
+TWICE LogicUnity.CrossRepo.WeakBase.Ras.vk.congr_simp LogicUnity.CrossRepo.RoadWeakBaseRasTre LogicUnity.CrossRepo.RoadWeakBaseKtOrdATre
+TWICE LogicUnity.CrossRepo.WeakBase.Ras.ve.congr_simp LogicUnity.CrossRepo.RoadWeakBaseRasTre LogicUnity.CrossRepo.RoadWeakBaseKtOrdATre
+TWICE LogicUnity.CrossRepo.WeakBase.Gts.Unp.sC.congr_simp LogicUnity.CrossRepo.RoadWeakBaseSepHGMain LogicUnity.CrossRepo.RoadWeakBaseKtOrdAGMain
+TWICE LogicUnity.CrossRepo.WeakBase.Gts.OrdA.Lam.congr_simp LogicUnity.CrossRepo.RoadWeakBaseKtOrdASum LogicUnity.CrossRepo.RoadWeakBaseKtOrdAGThy
+TWICE LogicUnity.CrossRepo.WeakBase.Gup.Box.en.eq_1 LogicUnity.CrossRepo.RoadWeakBaseGamUpBoxKeep LogicUnity.CrossRepo.RoadWeakBaseGamUpNm
+TWICE LogicUnity.CrossRepo.WeakBase.Gup.Box.nc.eq_1 LogicUnity.CrossRepo.RoadWeakBaseGamUpBoxKeep LogicUnity.CrossRepo.RoadWeakBaseGamUpNm
+TWICE LogicUnity.CrossRepo.WeakBase.Gup.Box.bh.eq_1 LogicUnity.CrossRepo.RoadWeakBaseGamUpBoxKeep LogicUnity.CrossRepo.RoadWeakBaseGamUpNm
+TWICE LogicUnity.CrossRepo.WeakBase.Gup.Box.bg.eq_1 LogicUnity.CrossRepo.RoadWeakBaseGamUpBoxKeep LogicUnity.CrossRepo.RoadWeakBaseGamUpNm
+TWICE LogicUnity.CrossRepo.WeakBase.Gup.Box.kb.eq_1 LogicUnity.CrossRepo.RoadWeakBaseGamUpBoxKeep LogicUnity.CrossRepo.RoadWeakBaseGamUpNm
+TWICE LogicUnity.CrossRepo.WeakBase.Gup.Box.qv.eq_1 LogicUnity.CrossRepo.RoadWeakBaseGamUpBoxMg LogicUnity.CrossRepo.RoadWeakBaseGamUpK2
+TWICE LogicUnity.CrossRepo.WeakBase.Gup.Box.bf.eq_1 LogicUnity.CrossRepo.RoadWeakBaseGamUpBoxKeep LogicUnity.CrossRepo.RoadWeakBaseGamUpDn
 TWICE LogicUnity.CrossRepo.WeakBase.Ftp.Tib.qs.congr_simp LogicUnity.CrossRepo.RoadWeakBaseFinTapSize LogicUnity.CrossRepo.RoadWeakBaseFinGamDesc
 TWICE LogicUnity.CrossRepo.WeakBase.Rac.ve.congr_simp LogicUnity.CrossRepo.RoadWeakBaseRacTre LogicUnity.CrossRepo.RoadWeakBaseFinGamTre
 TWICE LogicUnity.CrossRepo.WeakBase.Rac.vw.congr_simp LogicUnity.CrossRepo.RoadWeakBaseRacTre LogicUnity.CrossRepo.RoadWeakBaseFinGamTre
@@ -271,6 +271,8 @@ TWICE LogicUnity.CrossRepo.WeakBase.Cup.Box.en.eq_1 LogicUnity.CrossRepo.RoadWea
 TWICE LogicUnity.CrossRepo.WeakBase.Cup.Box.nn.eq_1 LogicUnity.CrossRepo.RoadWeakBaseCovUpEndNm LogicUnity.CrossRepo.RoadWeakBaseCovUpBoxKeep
 TWICE LogicUnity.CrossRepo.WeakBase.NxE.Clo.Lb.congr_simp LogicUnity.CrossRepo.RoadWeakBaseFinTapQn LogicUnity.CrossRepo.RoadWeakBaseCovUpTmRead
 TWICE LogicUnity.CrossRepo.WeakBase.Cup.Box.qv.eq_1 LogicUnity.CrossRepo.RoadWeakBaseCovUpBoxMl LogicUnity.CrossRepo.RoadWeakBaseCovUpEndK2
+TWICE LogicUnity.CrossRepo.WeakBase.Gup.Box.kL.congr_simp LogicUnity.CrossRepo.RoadWeakBaseGamUpNm LogicUnity.CrossRepo.RoadWeakBaseFinGamHtVal
+TWICE LogicUnity.CrossRepo.WeakBase.Ntg.gam.eq_1 LogicUnity.CrossRepo.RoadWeakBaseKtOrdAOrd LogicUnity.CrossRepo.RoadWeakBaseFinGamHtVal
 TWICE LogicUnity.CrossRepo.WeakBase.sel.eq_3 LogicUnity.CrossRepo.RoadWeakBaseRasTab LogicUnity.CrossRepo.RoadWeakBaseExprCodStd
 TWICE LogicUnity.CrossRepo.WeakBase.sel.eq_2 LogicUnity.CrossRepo.RoadWeakBaseRasTab LogicUnity.CrossRepo.RoadWeakBaseExprCodStd
 TWICE LogicUnity.CrossRepo.WeakBase.sel.eq_1 LogicUnity.CrossRepo.RoadWeakBaseRasTab LogicUnity.CrossRepo.RoadWeakBaseExprCodStd
@@ -342,4 +344,4 @@ TWICE LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.At.Nf.eq_1 LogicUnity.Cro
 TWICE LogicUnity.CrossRepo.RoadCrossRoot.Compose.EpsTab.lstN.eq_1 LogicUnity.CrossRepo.GeminiCrossRootEpsTransfinite LogicUnity.CrossRepo.GeminiCrossRootEpsLevel
 TWICE LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.OutsideFour.cap.eq_1 LogicUnity.CrossRepo.RoadCrossRootOrdETest LogicUnity.CrossRepo.RoadCrossRootLimitEntriesCalls
 TWICE LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.OutsideFour.lap.eq_1 LogicUnity.CrossRepo.RoadCrossRootOrdETest LogicUnity.CrossRepo.RoadCrossRootLimitEntriesCalls
-END modules 19170 constants 1002538 clashes 0 equal theorems twice 1557 missing 0
+END modules 19186 constants 1003520 clashes 0 equal theorems twice 1559 missing 0

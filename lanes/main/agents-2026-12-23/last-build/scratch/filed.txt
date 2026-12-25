@@ -134,3 +134,7 @@ GeminiWitnessForwardFiveD
 HardyVisibilitySVO
 TransfiniteVeblenFundSys
 Wilken2026FundSeq
+JointPinsClosureWallLimit
+JointPinsClosureTransfiniteEngine
+JointPinsClosureOmegaMulTower
+JointPinsClosureOmegaSqCompression

@@ -148,6 +148,10 @@ LogicUnity.CrossRepo.GeminiWitnessForwardFirstCase
 LogicUnity.CrossRepo.GeminiWitnessForwardFiveD
 LogicUnity.CrossRepo.GeminiWitnessForwardSplitBoundComplete
 LogicUnity.CrossRepo.HardyVisibilitySVO
+LogicUnity.CrossRepo.JointPinsClosureOmegaMulTower
+LogicUnity.CrossRepo.JointPinsClosureOmegaSqCompression
+LogicUnity.CrossRepo.JointPinsClosureTransfiniteEngine
+LogicUnity.CrossRepo.JointPinsClosureWallLimit
 LogicUnity.CrossRepo.RoadClosureETwoPins
 LogicUnity.CrossRepo.RoadClosureEWalls
 LogicUnity.CrossRepo.RoadClosureICofinal
@@ -1542,6 +1546,12 @@ LogicUnity.CrossRepo.RoadOneMeasureNormalShortCol
 LogicUnity.CrossRepo.RoadOneMeasureNormalShortRest
 LogicUnity.CrossRepo.RoadOneMeasureShort
 LogicUnity.CrossRepo.RoadOneMeasureShortClub
+LogicUnity.CrossRepo.RoadPatMatAnc
+LogicUnity.CrossRepo.RoadPatMatCopy
+LogicUnity.CrossRepo.RoadPatMatDef
+LogicUnity.CrossRepo.RoadPatMatRefl
+LogicUnity.CrossRepo.RoadPatMatStd
+LogicUnity.CrossRepo.RoadPatMatVal
 LogicUnity.CrossRepo.RoadRankAChain
 LogicUnity.CrossRepo.RoadRankADiagonal
 LogicUnity.CrossRepo.RoadRankAboveStarts
@@ -1684,7 +1694,12 @@ LogicUnity.CrossRepo.RoadWeakBaseFinGamDesc
 LogicUnity.CrossRepo.RoadWeakBaseFinGamDrv
 LogicUnity.CrossRepo.RoadWeakBaseFinGamDv
 LogicUnity.CrossRepo.RoadWeakBaseFinGamEmb
+LogicUnity.CrossRepo.RoadWeakBaseFinGamEnd
+LogicUnity.CrossRepo.RoadWeakBaseFinGamFlm
 LogicUnity.CrossRepo.RoadWeakBaseFinGamFml
+LogicUnity.CrossRepo.RoadWeakBaseFinGamHt
+LogicUnity.CrossRepo.RoadWeakBaseFinGamHtQ
+LogicUnity.CrossRepo.RoadWeakBaseFinGamHtVal
 LogicUnity.CrossRepo.RoadWeakBaseFinGamMain
 LogicUnity.CrossRepo.RoadWeakBaseFinGamNd
 LogicUnity.CrossRepo.RoadWeakBaseFinGamPath
@@ -1700,6 +1715,7 @@ LogicUnity.CrossRepo.RoadWeakBaseFinGamVal
 LogicUnity.CrossRepo.RoadWeakBaseFinGamWide
 LogicUnity.CrossRepo.RoadWeakBaseFinLin
 LogicUnity.CrossRepo.RoadWeakBaseFinLinStd
+LogicUnity.CrossRepo.RoadWeakBaseFinNmLab
 LogicUnity.CrossRepo.RoadWeakBaseFinNota
 LogicUnity.CrossRepo.RoadWeakBaseFinOrd
 LogicUnity.CrossRepo.RoadWeakBaseFinRec

@@ -275,6 +275,8 @@ TWICE LogicUnity.CrossRepo.WeakBase.Cup.Box.en.eq_1 LogicUnity.CrossRepo.RoadWea
 TWICE LogicUnity.CrossRepo.WeakBase.Cup.Box.nn.eq_1 LogicUnity.CrossRepo.RoadWeakBaseCovUpEndNm LogicUnity.CrossRepo.RoadWeakBaseCovUpBoxKeep
 TWICE LogicUnity.CrossRepo.WeakBase.NxE.Clo.Lb.congr_simp LogicUnity.CrossRepo.RoadWeakBaseFinTapQn LogicUnity.CrossRepo.RoadWeakBaseCovUpTmRead
 TWICE LogicUnity.CrossRepo.WeakBase.Cup.Box.qv.eq_1 LogicUnity.CrossRepo.RoadWeakBaseCovUpBoxMl LogicUnity.CrossRepo.RoadWeakBaseCovUpEndK2
+TWICE LogicUnity.CrossRepo.WeakBase.Gup.Box.kL.congr_simp LogicUnity.CrossRepo.RoadWeakBaseGamUpNm LogicUnity.CrossRepo.RoadWeakBaseFinGamHtVal
+TWICE LogicUnity.CrossRepo.WeakBase.Ntg.gam.eq_1 LogicUnity.CrossRepo.RoadWeakBaseKtOrdAOrd LogicUnity.CrossRepo.RoadWeakBaseFinGamHtVal
 TWICE LogicUnity.CrossRepo.WeakBase.sel.eq_3 LogicUnity.CrossRepo.RoadWeakBaseRasTab LogicUnity.CrossRepo.RoadWeakBaseExprCodStd
 TWICE LogicUnity.CrossRepo.WeakBase.sel.eq_2 LogicUnity.CrossRepo.RoadWeakBaseRasTab LogicUnity.CrossRepo.RoadWeakBaseExprCodStd
 TWICE LogicUnity.CrossRepo.WeakBase.sel.eq_1 LogicUnity.CrossRepo.RoadWeakBaseRasTab LogicUnity.CrossRepo.RoadWeakBaseExprCodStd
@@ -344,4 +346,4 @@ TWICE LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.bot.eq_2 LogicUnity.CrossRep
 TWICE LogicUnity.CrossRepo.PointerCover.Stack.lifted.eq_1 LogicUnity.CrossRepo.RoadCrossRootFastProg LogicUnity.CrossRepo.GeminiCrossRootRestDecide2
 TWICE LogicUnity.CrossRepo.RoadRank.LinkFrame.RowsFit.eq_1 LogicUnity.CrossRepo.DotRankMovingHeaderRouteMacroRead LogicUnity.CrossRepo.DotRankMovingHeaderNativePairRaw
 TWICE LogicUnity.CrossRepo.RoadRank.LinkFrame.RowsFit.eq_1 LogicUnity.CrossRepo.DotRankMovingHeaderRouteMacroRead LogicUnity.CrossRepo.DotRankMovingHeaderLooseRouteRead
-END modules 19163 constants 1001944 clashes 0 equal theorems twice 1556 missing 0
+END modules 19179 constants 1002926 clashes 0 equal theorems twice 1558 missing 0
