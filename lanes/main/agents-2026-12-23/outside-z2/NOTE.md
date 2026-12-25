@@ -80,3 +80,42 @@ hypothesis of some lemmas, is proved for every n ≥ 1 in `positive_reflection`.
 - Its file `Upper/prepare.py` writes 35 further modules from Goucher's sources (no network, hashes checked); run in the sandbox.
 
 Build, axioms and replay: open.
+
+## 5. hzyhhzy, laver-table-results: only `zermelo/lean` and `iblp/030/lean`
+
+Commit `e293216d0d51591e1c216c9f0b91136f2c52d212` (23 Dec 2026), Lean v4.33.1 (archive SHA-256 `890afd18…f235`, as GitHub gives it), no Mathlib,
+only `Std`. No licence for the whole (four subfolders that we did not use carry one): cite, do not copy. Same sandbox, writable only `/w/C`
+(`logs/sandbox-test-C.log`). Their scripts `check.py` and `verify.py` were read (no network, they compile and replay) but not run; `checks/direct2.py`
+does the same in portions.
+
+### 5a. Zermelo: `Zerm.Z_truePiOne_not_proves`, `Zerm.standard_periods`
+
+- `Z_truePiOne_not_proves : ¬ Proves SF.Axiom true SF.unbounded`, no hypotheses.
+- `SF.Axiom`: extensionality, empty set, pairing, union, power set, infinity, foundation (every non-empty set has an ∈-minimal element) and separation for
+  every formula of the pure language (=, ∈) with parameters. So Zermelo set theory with foundation, without choice and replacement. Nothing is missing.
+- `Proves _ true`: finite classical natural deduction with equality, plus one rule: every bounded arithmetic formula (0, S, +, ∸, ·, ^, div,
+  mod) that is true in ℕ for all values holds for all elements of ω. That is Z + all true Π⁰₁ sentences.
+- `SF.unbounded` is a translation into the language of sets of "for every x there are m and a code t of a table on 2^m elements with the successor rule and
+  left distributivity, whose row 1 has no 0 in the columns 1 to x". Quantifiers range over the least inductive set; the operations are defined by recursion
+  as "belongs to every relation closed under the step".
+- `standard_periods` says that the **arithmetic** sentence, before the translation, is true in ℕ if and only if for every x there is m and a Laver table on 2^m
+  elements (defined by the two laws alone) in which every period of row 1 is above x. It does not speak of the translated sentence. For that
+  there are the definitions, which I read, and `full_witness`: in the countermodel the translated sentence is equivalent to the arithmetic one in the model's own ω.
+- The proof gives a model (`countermodel`, no calculus in the statement) of Z + true Π⁰₁ in which the sentence fails.
+
+**Judgement: holds as said**, on the reading of the definitions. For us: this is much stronger than LU-A-T3 (PA does not prove it), and as described it does
+not use Qi's bound. It says nothing on ZFC, and not whether the periods are unbounded.
+
+### 5b. iBLP: `IBLP.WF030.iblp030` and `successor030`
+
+- `iblp030`: the relation "key of x below key of y" is well-founded on the standard diagrams with key at most that of D = I[0][3][0]. `iblp030_strict`: the
+  same for those strictly below D. `initialWellOrder030` and `successor030` add that both are strict well-orders and that the closed one is the open one
+  with one point more. No hypotheses.
+- A diagram is a list of rows (period, list of points, marks); `Standard X` means that X comes from one of the starting diagrams `entry (i+2)` by a finite sequence of
+  the operation `op`; keys are compared lexicographically as lists of lists of numbers. `op` is a transcription of DEN2 from the web program "Notation Explorer Rewritten";
+  that it agrees with DEN2 rests on the authors' reading and on a test of 1,172 outputs that I did not run.
+- **Not in Lean:** that the order type below D is the ordinal of Z₃. The README says so itself (a paper of 65 pages in Chinese, "awaits independent review").
+
+**Judgement:** well-order of this initial segment: holds as said, for the system as defined there. "Order type = |Z₃|": not established by the Lean code.
+
+Build: iBLP compiled (2 modules, 48 s); Zermelo open. Axioms and replay open.
