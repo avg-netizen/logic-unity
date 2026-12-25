@@ -15,7 +15,7 @@ open Lean Meta Elab Command in
 elab "transport " cs:ident+ : command => do
   let base : Name := `LogicUnity
   let bump (n : Name) : Name :=
-    if n.components.contains `Dv then n.replacePrefix `LogicUnity.CrossRepo.WeakBase.Gts.Dv `LogicUnity.CrossRepo.WeakBase.Gts.Dv₀
+    if `LogicUnity.CrossRepo.WeakBase.Gts.Dv |>.isPrefixOf n then n.replacePrefix `LogicUnity.CrossRepo.WeakBase.Gts.Dv `LogicUnity.CrossRepo.WeakBase.Gts.Dv₀
     else match n with | .str p s => .str p (s ++ "₀") | n => .str n "a₀"
   let used (ci : ConstantInfo) : Array Name := (ci.type.getUsedConstants ++ ((ci.value? (allowOpaque := true)).map (·.getUsedConstants)).getD #[]).filter base.isPrefixOf
   let memo ← IO.mkRef ({} : NameMap Bool)
