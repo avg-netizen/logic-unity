@@ -1,0 +1,7 @@
+leanchecker found a problem in Bad
+replaying Bad
+uncaught exception: while replaying declaration 'badFalse':
+(kernel) declaration type mismatch, 'badFalse' has type
+  True
+but it is expected to have type
+  False
