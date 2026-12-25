@@ -24,8 +24,36 @@ structure StageOK (X : Diagram) (book : List (Finset ℕ)) (r : DRow) : Prop whe
   pos : 0 < r.step
   fits : r.marks = ∅ ∨ Fits r (recordOf X book r)
 
+/-- the scan with any native completion; `native` for diagrams, `nativeT` for tapes -/
+def scanG (nat : Diagram → DRow → Finset ℕ) : ℕ → Diagram → List (Finset ℕ) → List DRow → Diagram
+  | 0, X, _, _ => X
+  | _ + 1, X, _, [] => X
+  | f + 1, X, book, r :: rest =>
+    let s := markC r (recordOf X book r)
+    let N := X.length + 1
+    let T := nat X s
+    scanG nat f (X ++ family N s T) (book ++ (T :: List.replicate T.card ∅)) (rest.map (raise N T.card))
+
+theorem scan_eq : ∀ f X book src, scan f X book src = scanG native f X book src := by
+  intro f
+  induction f with
+  | zero => exact fun _ _ _ => rfl
+  | succ f ih =>
+    intro X book src
+    cases src with
+    | nil => rfl
+    | cons r rest => exact ih _ _ _
+
+/-- the native completion of tapes: only rows with exactly 2 * step points -/
+def nativeT (X : Diagram) (r : DRow) : Finset ℕ := if r.pts.card = 2 * r.step then native X r else ∅
+
+/-- what the scan needs of a native completion: it does not look at later rows -/
+def Steady (nat : Diagram → DRow → Finset ℕ) : Prop :=
+  ∀ ⦃X Z : Diagram⦄, X <+: Z → X ≠ [] → Tops X → ∀ ⦃s : DRow⦄,
+    (X.length + 1 ∈ s.pts ∧ ∀ x ∈ s.pts, x ≤ X.length + 1) → 0 < s.step → nat Z s = nat X s
+
 /-- P at every stage of the scan -/
-def Stages (P : Diagram → List (Finset ℕ) → DRow → Prop) :
+def Stages (nat : Diagram → DRow → Finset ℕ) (P : Diagram → List (Finset ℕ) → DRow → Prop) :
     ℕ → Diagram → List (Finset ℕ) → List DRow → Prop
   | 0, _, _, _ => True
   | _ + 1, _, _, [] => True
@@ -33,8 +61,8 @@ def Stages (P : Diagram → List (Finset ℕ) → DRow → Prop) :
     P X book r ∧
     let s := markC r (recordOf X book r)
     let N := X.length + 1
-    let T := native X s
-    Stages P f (X ++ family N s T) (book ++ (T :: List.replicate T.card ∅)) (rest.map (raise N T.card))
+    let T := nat X s
+    Stages nat P f (X ++ family N s T) (book ++ (T :: List.replicate T.card ∅)) (rest.map (raise N T.card))
 
 theorem markC_none {r : DRow} (h : r.marks = ∅) (recs) : markC r recs = r := by
   cases r; simp only at h; subst h; simp [markC]
@@ -106,7 +134,7 @@ theorem native_congr {X Z : Diagram} (h : X <+: Z) (ne : X ≠ []) (t : Tops X) 
 
 /-- The result Z of completing the rows `src`, which stand behind X.  Place v of the bare diagram becomes ψ v,
 row k gets the points T k natively, and its marks have the records rec k. -/
-structure Done (X : Diagram) (src : List DRow) (Z : Diagram) (ψ : ℕ → ℕ) (T : ℕ → Finset ℕ)
+structure Done (nat : Diagram → DRow → Finset ℕ) (X : Diagram) (src : List DRow) (Z : Diagram) (ψ : ℕ → ℕ) (T : ℕ → Finset ℕ)
     (rec : ℕ → ℕ → Finset ℕ) : Prop where
   pre : X <+: Z
   fix : ∀ v ≤ X.length + 1, ψ v = v
@@ -115,7 +143,7 @@ structure Done (X : Diagram) (src : List DRow) (Z : Diagram) (ψ : ℕ → ℕ) 
   mono : StrictMono ψ
   rows : ∀ k < src.length, ∀ j ≤ (T k).card, row Z (ψ (X.length + 1 + k) + j) =
     member (ψ (X.length + 1 + k)) (markC (mapR ψ (src.getD k ⟨∅, 0, ∅⟩)) (rec k)) (T k) j
-  nat : ∀ k < src.length, T k = native Z (markC (mapR ψ (src.getD k ⟨∅, 0, ∅⟩)) (rec k))
+  nat : ∀ k < src.length, T k = nat Z (markC (mapR ψ (src.getD k ⟨∅, 0, ∅⟩)) (rec k))
   fits : ∀ k < src.length, (mapR ψ (src.getD k ⟨∅, 0, ∅⟩)).marks = ∅ ∨ Fits (mapR ψ (src.getD k ⟨∅, 0, ∅⟩)) (rec k)
   own : ∀ k < src.length, ∀ i < k, Row.source (mapR ψ (src.getD k ⟨∅, 0, ∅⟩)) (ψ (X.length + 1 + i)) < ψ (X.length + 1 + i) →
     Row.pivot (row Z (ψ (X.length + 1 + i))) ≤ Row.source (mapR ψ (src.getD k ⟨∅, 0, ∅⟩)) (ψ (X.length + 1 + i)) →
@@ -138,8 +166,17 @@ theorem Tops.prefix {X Z : Diagram} (t : Tops Z) (h : X <+: Z) : Tops X := by
   have := t v a (by simp; omega)
   rwa [row_append_left a b] at this
 
+theorem steady_native : Steady native := fun _ _ h ne t _ top pos => native_congr h ne t top pos
+
+theorem steady_nativeT : Steady nativeT := fun _ _ h ne t _ top pos => by
+  unfold nativeT; split
+  · exact native_congr h ne t top pos
+  · rfl
+
+variable {nat : Diagram → DRow → Finset ℕ}
+
 /-- records of already finished rows, more general than `Done.own`: what the scan really reads -/
-theorem scan_prefix : ∀ (f : ℕ) X book src, X <+: scan f X book src := by
+theorem scan_prefix : ∀ (f : ℕ) X book src, X <+: scanG nat f X book src := by
   intro f
   induction f with
   | zero => exact fun X _ _ => List.prefix_refl _
@@ -154,12 +191,12 @@ theorem raise_eq (N a : ℕ) : raise N a = mapR (fun v => if N < v then v + a el
 /-- the k-th source row -/
 abbrev src_ (src : List DRow) (k : ℕ) : DRow := src.getD k ⟨∅, 0, ∅⟩
 
-theorem scan_done : ∀ (n : ℕ) (src : List DRow), src.length = n → ∀ (X : Diagram) (book : List (Finset ℕ)),
+theorem scan_done (std : Steady nat) : ∀ (n : ℕ) (src : List DRow), src.length = n → ∀ (X : Diagram) (book : List (Finset ℕ)),
     X ≠ [] → book.length = X.length →
     (∀ k < n, ∀ x ∈ (src_ src k).pts, x ≤ X.length + 1 + k) →
     (∀ k < n, (src_ src k).marks ⊆ (src_ src k).pts) →
-    Tops (scan n X book src) → Stages StageOK n X book src →
-    ∃ ψ T rec, Done X src (scan n X book src) ψ T rec ∧
+    Tops (scanG nat n X book src) → Stages nat StageOK n X book src →
+    ∃ ψ T rec, Done nat X src (scanG nat n X book src) ψ T rec ∧
       ∀ k < n, ∀ b, b ≤ X.length → 0 < b →
         Row.source (mapR ψ (src_ src k)) b < b →
         Row.pivot (row X b) ≤ Row.source (mapR ψ (src_ src k)) b → rec k b = book.getD (b - 1) ∅ := by
@@ -176,12 +213,12 @@ theorem scan_done : ∀ (n : ℕ) (src : List DRow), src.length = n → ∀ (X :
     obtain _ | ⟨r, rest⟩ := src
     · simp at hn
     have rl0 : rest.length = n := by simpa using hn
-    simp only [scan] at tops ⊢
+    simp only [scanG] at tops ⊢
     simp only [Stages] at st
     obtain ⟨ok, st⟩ := st
     set s := markC r (recordOf X book r) with hs
     set N := X.length + 1 with hN
-    set T0 := native X s with hT0
+    set T0 := nat X s with hT0
     set X' := X ++ family N s T0 with hX'
     set book' := book ++ (T0 :: List.replicate T0.card ∅) with hb'
     have lX' : X'.length = X.length + T0.card + 1 := by
@@ -203,7 +240,7 @@ theorem scan_done : ∀ (n : ℕ) (src : List DRow), src.length = n → ∀ (X :
       rw [List.getD_eq_getElem _ _ (by simp; omega), List.getD_eq_getElem _ _ (by omega), List.getElem_map]; rfl
     have ne' : X' ≠ [] := by rw [hX']; simp [ne]
     have pre' : X <+: X' := List.prefix_append _ _
-    have preZ : X' <+: scan n X' book' (rest.map (raise N T0.card)) := scan_prefix _ _ _ _
+    have preZ : X' <+: scanG nat n X' book' (rest.map (raise N T0.card)) := scan_prefix _ _ _ _
     have tX : Tops X := Tops.prefix tops (pre'.trans preZ)
     obtain ⟨ψ', T', rec', d, old⟩ := ih (rest.map (raise N T0.card)) (by simp [rl0]) X' book' ne'
       (by rw [hb', lX']; simp; omega)
@@ -219,7 +256,7 @@ theorem scan_done : ∀ (n : ℕ) (src : List DRow), src.length = n → ∀ (X :
         rw [rg k hk]
         exact image_subset_image (mk (k + 1) (by omega)))
       tops st
-    set Z := scan n X' book' (rest.map (raise N T0.card)) with hZ
+    set Z := scanG nat n X' book' (rest.map (raise N T0.card)) with hZ
     have sl : (rest.map (raise N T0.card)).length = n := by simp [rl0]
     have fix : ∀ v ≤ N, ψ' (g v) = v := fun v h => by
       rw [g_low v h]; exact d.fix v (by omega)
@@ -252,12 +289,12 @@ theorem scan_done : ∀ (n : ℕ) (src : List DRow), src.length = n → ∀ (X :
           rw [up, rk k hk']
           exact d.rows k (by rw [sl]; exact hk') j hj
       · rintro (_ | k) hk
-        · change T0 = native Z (markC (mapR (ψ' ∘ g) r) (recordOf X book r))
+        · change T0 = nat Z (markC (mapR (ψ' ∘ g) r) (recordOf X book r))
           rw [r0]
-          exact (native_congr (pre'.trans preZ) ne tX ok.s_top (by
+          exact (std (pre'.trans preZ) ne tX ok.s_top (by
             simp only [markC]; have := ok.pos; omega)).symm
         · have hk' : k < n := by simp at hk; omega
-          change T' k = native Z (markC (mapR (ψ' ∘ g) (src_ rest k)) (rec' k))
+          change T' k = nat Z (markC (mapR (ψ' ∘ g) (src_ rest k)) (rec' k))
           rw [rk k hk']; exact d.nat k (by rw [sl]; exact hk')
       · rintro (_ | k) hk
         · change (mapR (ψ' ∘ g) r).marks = ∅ ∨ Fits (mapR (ψ' ∘ g) r) (recordOf X book r)
