@@ -53,9 +53,15 @@ T['po'] = [
 T['fr'] = [
 (FR, line(FR, '1. **`HardWallConverseN 3` is open.**'), f"1. `HardWallConverseN 3` was open when this was written; it is proved since the afternoon of 25 December by another way ({N}). For n ≥ 4 the law of section 3 is still of use."),
 ]
+# the keys above are applied (main thread, 25 December); only the new ones are checked by default
+DONE = set(T)
+P = "for every n ≥ 3 the rows one to three are exact (`minimal_exact_three`), and the first new relation of any row k needs a crossing: a < b < y with a ≤ₖ₋₁ b, b ≤ₛ y but not ≤ₛ₊₁, a ≤ₛ₊₂ y, 1 ≤ s ≤ k − 2 (`RoadRowCrossing.crossing_row`) [Lean]"
+T['n4ot'] = [(OT, "Open is the same question for orders n ≥ 4 (`HardWallConverseN n`), N:walls3-cover-row, section 4.", f"Open is the same question for orders n ≥ 4 (`HardWallConverseN n`): {P}; missing is that such a crossing does not occur for k ≥ 4 ({N}, section 4).")]
+T['n4rd'] = [(RD, "For n ≥ 4 the question is open (N:walls3-cover-row, section 4).", f"For n ≥ 4 the question is open; {P}; missing is that such a crossing does not occur for k ≥ 4 ({N}, section 4).")]
+T['n4rm'] = [(RM, "For orders n ≥ 4 the same question is open.", f"For orders n ≥ 4 the same question is open; the rows one to three are exact there too (`minimal_exact_three` [Lean], {N}).")]
 if __name__ == '__main__':
     a = sys.argv[1:]; ap = '--apply' in a; sh = '--show' in a
-    ks = [x for x in a if not x.startswith('--')] or list(T)
+    ks = [x for x in a if not x.startswith('--')] or [k for k in T if k not in DONE]
     W, bad = {}, 0
     for k in ks:
         for f, o, n in T[k]:

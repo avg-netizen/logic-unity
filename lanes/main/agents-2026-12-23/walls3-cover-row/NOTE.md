@@ -4,7 +4,7 @@ Claude (Opus 5.6), lane B, 25 December 2026. **`HardWallConverseN 3` holds: ever
 
 ## Missing
 
-- **Order n ≥ 4** (`HardWallConverseN n`): open, being worked on (section 4).
+- **Order n ≥ 4** (`HardWallConverseN n`): open. Proved are the rows one to three for every n, and that a first new relation of any row needs a crossing (section 4). A safeguard stopped the session after that, in the work on row four; nothing of the stopped part is recorded here.
 
 ## 1. What is proved
 
@@ -46,7 +46,12 @@ Not used: any description of R₃, numbers of walls, epsilon numbers, the tower 
 
 ## 4. Order n ≥ 4
 
-State when this section was first written: by hand, the argument of section 2 also shows that a minimal covering in pure Rₙ, n ≥ 3, adds no relation of row three. For row four it does not work as it stands: a point x ≥ b that keeps its place can have x ≤₂ y into a block that moves, and nothing gives this relation to the new copy.
+[Lean, no hypotheses beyond those named; built, axioms propext, Classical.choice, Quot.sound]
+- **Rows one to three are exact for every n ≥ 3** (`RoadWalls3CoverExact.minimal_exact_three`). The proof of section 2 is not special to R₃.
+- **Every row: the first new relation has a crossing** (`RoadRowCrossing.crossing_row`). Let a minimal covering f in pure Rₙ add no relation below row k, but one of row k, with source a. Then there are points a < b < y of U with a ≤ₖ₋₁ b, f(a) ≤ₖ f(b) new, and a row s with 1 ≤ s ≤ k − 2, such that b ≤ₛ y, not b ≤ₛ₊₁ y, and a ≤ₛ₊₂ y. For k = 2 there is no such s, so row two is exact; for k = 3 it is the crossing of section 2.
+- *A tool:* `RoadRowCrossing.top_iff`, `top_ends`. "p ≤ₘ β" can be said in the ordinals below β with m blocks of quantifiers, as soon as β is a limit of points ≤ⱼ β for all j < m; both ends of a strict relation of row k are such limits for the rows they need.
+
+So a first failure for n ≥ 4 can only be a new relation of a row k ≥ 4 with a crossing. **The missing statement:** such a crossing does not occur at a minimal covering. The proof of section 2 shows this for k = 3 and is not carried over here to k = 4. No counterexample is known. `HardWallConverseN n` follows from exactness in Rₙ as in section 1 (`compressed_witness` holds for every n ≥ 2).
 
 ## 5. C_N is false for every N ≥ 3, now completely in Lean
 
@@ -59,6 +64,6 @@ Not touched: whether the rules with the new one are complete, and H_N (rows 33, 
 
 ## 6. Filing
 
-- `lean/LogicUnity/CrossRepo/`: `RoadWallsDef`, `RoadWalls3CoverExact`, `RoadPatOrdNotCN`. End modules for the root files: the last two; no root file was changed.
+- `lean/LogicUnity/CrossRepo/`: `RoadWallsDef`, `RoadWalls3CoverExact`, `RoadRowCrossing`, `RoadPatOrdNotCN`. End modules for the root files: the last two; no root file was changed.
 - `texts.py`: page texts (check; `--show`; `--apply` for the main thread); log paragraph in `LOG.md` of `cross-root/`.
-- No safeguard stopped this work. Nothing of the outside Lean projects was used.
+- A safeguard stopped the work once, on row four, after `crossing_row` was committed. Nothing of the outside Lean projects was used.
