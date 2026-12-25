@@ -126,21 +126,23 @@ theorem dw_T : qT t X ≠ 0 → cE (v (pd (qT t X))) (v X) = .lt := by
   obtain ⟨s1, s2, s3, sch, e, -, -, -⟩ := prog t X
   rw [e]
   have nil {u : 𝔐.N} (h : Cd u) : cE (v (nD 0)) u = .lt := cl_D h (by rw [V_nil]; exact bd_nil _)
-  unfold pT; split_ifs with X0 t0 k5 σ k6 t0 m l c <;> intro h <;> first | exact absurd rfl h | rw [pd_succ]
+  unfold pT; split_ifs with X0 t0 m k5 σ k6 t0 m l c <;> intro h <;> first | exact absurd rfl h | rw [pd_succ]
   · rw [X0]; exact nil cd_E
   · subst X0
-    have o (a : 𝔐.N) (l : a < t) := (ih a 0 (add_lt_add_left l 0)).1 (mem_E a)
-    exact S_new cd_E (o _ (kr_lt t0)) (E_less _ (bd_V_cons.mpr ⟨cl_B cd_E (o _ (kl_lt t0)) 0, by rw [V_nil]; exact bd_nil _⟩))
+    obtain ⟨-, m⟩ := not_or.mp m
+    obtain ⟨m1, m2⟩ := not_or.mp m
+    have o (a : 𝔐.N) (l : a < t) := (ih a 0 (add_lt_add_left l 0)).1
+    exact S_new cd_E (o _ (kr_lt t0) m1) (E_less _ (bd_V_cons.mpr ⟨cl_B cd_E (o _ (kl_lt t0) m2) 0, by rw [V_nil]; exact bd_nil _⟩))
   · obtain ⟨l, -, m⟩ := (sch.2.2 _ (t1_lt X0)).2 σ
     rw [kv5 k5]; exact D_down ((ih _ _ (add_lt_add_of_le_of_lt l (t1_lt X0))).2.1 m)
   · rw [kv6 k6]; exact nil (cd_S _ _)
-  · obtain ⟨m1, m2⟩ := not_or.mp m
+  · obtain ⟨m1, m2⟩ := not_or.mp (not_or.mp m).2
     have i1 := (ih _ _ (add_lt_add_left (kr_lt t0) X)).1 m1
     have i2 := (ih _ _ (add_lt_add_left (kl_lt t0) X)).1 m2
     have i3 := (ih t (t2 X) (add_lt_add_right (t2_lt X0) t)).2.2.2
     rw [kv6 k6] at i1 i2 ⊢
     refine S_new (cd_S _ _) i1 (S_less l (bd_ap (bd_le i3 (bd_S _ _)) (bd_V_cons.mpr ⟨cl_B (cd_S _ _) i2 _, by rw [V_nil]; exact bd_nil _⟩)))
-  · obtain ⟨m1, m2⟩ := not_or.mp m
+  · obtain ⟨m1, m2⟩ := not_or.mp (not_or.mp m).2
     have i1 := (ih _ _ (add_lt_add_left (kr_lt t0) X)).1 m1
     have i3 := (ih t (t2 X) (add_lt_add_right (t2_lt X0) t)).2.2.1 c
     rw [kv6 k6] at i1 ⊢

@@ -7,7 +7,7 @@ After `cover-order/PROOF.md`, section 3. In every model of RCA₀, one program w
 * `qT t T`: a label tree t and a set T of label trees; the new name T/t is for the trees x of T with t ≰ x.
 * `qW w X`: a word w and a list X of parts; the first part with w is replaced.
 * `qC t M`: the segments M after the cut by t = K(P,b) at r = rd b; the value 0 also if P is not in F(r). `qM t M`: each set F of M with P in F is replaced by F/P.
-**`Mem t T`** and **`quo t T`** are the membership and the quotient for the names with boxes.
+**`Mem t T`** and **`quo t T`** are the membership and the quotient for the names with boxes. The members of E (T = 0) are the label trees (`lab_zero`, `lab_K`).
 -/
 
 namespace LogicUnity.CrossRepo.WeakBase.Cup
@@ -58,9 +58,9 @@ noncomputable def pM (t X : 𝔐.N) : 𝔐.N :=
   if X = 0 then 0 else cons (if Kd 3 (hd X) then nB (sb T (kl t) (t1 (hd X))) (t2 (hd X)) else hd X) (M' t (tl X))
 open Classical in
 noncomputable def pT (t X : 𝔐.N) : 𝔐.N :=
-  if X = 0 then (if t = 0 then nD 0 + 1 else nq (pd (T (kr t) 0)) (nS (rd (kr t)) (cons (nB (pd (T (kl t) 0)) 0) 0)) + 1) else
+  if X = 0 then (if t = 0 then nD 0 + 1 else if ¬ t = Kp (kl t) (kr t) ∨ T (kr t) 0 = 0 ∨ T (kl t) 0 = 0 then 0 else nq (pd (T (kr t) 0)) (nS (rd (kr t)) (cons (nB (pd (T (kl t) 0)) 0) 0)) + 1) else
   if Kd 5 X then (if s3 t (t1 X) 0 = 0 then 0 else nD (pd (W (pd (s3 t (t1 X) 0)) (t1 X))) + 1) else
-  if Kd 6 X then (if t = 0 then nD 0 + 1 else if T (kr t) X = 0 ∨ T (kl t) X = 0 then 0 else
+  if Kd 6 X then (if t = 0 then nD 0 + 1 else if ¬ t = Kp (kl t) (kr t) ∨ T (kr t) X = 0 ∨ T (kl t) X = 0 then 0 else
     if rd (kr t) < t1 X then nq (pd (T (kr t) X)) (nS (rd (kr t)) (ap (M' t (t2 X)) (cons (nB (pd (T (kl t) X)) (t1 X + 1)) 0))) + 1 else
     if C t (t2 X) = 0 then 0 else nq (pd (T (kr t) X)) (nS (t1 X) (pd (C t (t2 X)))) + 1) else 0
 end
@@ -183,9 +183,10 @@ theorem prog_ex : ∃ T W C M' : 𝔐.N → 𝔐.N → 𝔐.N, (Fn (fun v : Fin 
   have FT : Fn fun v : Fin 3 → 𝔐.N => pT (T (v 2)) (W (v 2)) (C (v 2)) (M' (v 2)) (s3 (v 2)) (v 0) (v 1) := by
     unfold pT
     have g1 : Sig0 𝔐 fun v : Fin 3 → 𝔐.N => rd (kr (v 0)) < t1 (v 1) := by tdd [r0]
-    exact .ite (e x1 (z 0)) (.ite (e x0 (z 0)) (z _) (su (fn_nq (pp (aT kr0 (z 0))) (fn_nS r0 (.cons (fn_nB (pp (aT kl0 (z 0))) (z 0)) (z 0))))))
+    have gK : Sig0 𝔐 fun v : Fin 3 → 𝔐.N => ¬ v 0 = Kp (kl (v 0)) (kr (v 0)) := (e x0 (fn_Kp.app2 kl0 kr0)).not
+    exact .ite (e x1 (z 0)) (.ite (e x0 (z 0)) (z _) (.ite (gK.or ((e (aT kr0 (z 0)) (z 0)).or (e (aT kl0 (z 0)) (z 0)))) (z 0) (su (fn_nq (pp (aT kr0 (z 0))) (fn_nS r0 (.cons (fn_nB (pp (aT kl0 (z 0))) (z 0)) (z 0)))))))
       (.ite (K 5 x1) (.ite (e S3 (z 0)) (z 0) (su (fn_nD (pp (aW (pp S3) y1)))))
-      (.ite (K 6 x1) (.ite (e x0 (z 0)) (z _) (.ite ((e (aT kr0 x1) (z 0)).or (e (aT kl0 x1) (z 0))) (z 0)
+      (.ite (K 6 x1) (.ite (e x0 (z 0)) (z _) (.ite (gK.or ((e (aT kr0 x1) (z 0)).or (e (aT kl0 x1) (z 0)))) (z 0)
         (.ite g1 (su (fn_nq (pp (aT kr0 x1)) (fn_nS r0 (fn_ap.app2 (aM x0 y2) (.cons (fn_nB (pp (aT kl0 x1)) (su y1)) (z 0))))))
         (.ite (e (aC x0 y2) (z 0)) (z 0) (su (fn_nq (pp (aT kr0 x1)) (fn_nS y1 (pp (aC x0 y2))))))))) (z 0)))
   obtain ⟨G, hG, eq⟩ := rec_sum (𝔐 := 𝔐) (H := fun t X s => pair (pT (T s) (W s) (C s) (M' s) (s3 s) t X) (pair (pL (T s) (W s) (s1 s) (s2 s) t X) (pair (pC (T s) (C s) t X) (pM (T s) (M' s) t X)))) (.pair FT (.pair FW (.pair FC FM)))
@@ -284,10 +285,17 @@ theorem sig_mem : Sig0 𝔐 fun v : Fin 2 → 𝔐.N => Mem (v 0) (v 1) := by ha
 /-- **The quotient T/t.** -/
 noncomputable def quo (t T : 𝔐.N) : 𝔐.N := pd (qT t T)
 theorem fn_quo : Fn fun v : Fin 2 → 𝔐.N => quo (v 0) (v 1) := by have := fn_qT (𝔐 := 𝔐); unfold quo; tdd [this.app2]
-/-- **Each label is in E.** -/
-theorem mem_E (t : 𝔐.N) : Mem t 0 := by
+/-- **The members of E are the label trees**: 0, and K(P,b) for label trees P and b. -/
+theorem lab_zero : Mem (0 : 𝔐.N) 0 := by
+  obtain ⟨s1, s2, s3, _, h, _⟩ := prog (0 : 𝔐.N) (0 : 𝔐.N)
+  rw [Mem, h, pT, if_pos rfl, if_pos rfl]; exact succ_ne_zero _
+theorem mem_E (t0 : t ≠ 0) : Mem t 0 ↔ t = Kp (kl t) (kr t) ∧ Mem (kr t) 0 ∧ Mem (kl t) 0 := by
   obtain ⟨s1, s2, s3, _, h, _⟩ := prog t (0 : 𝔐.N)
-  rw [Mem, h, pT, if_pos rfl]; split_ifs <;> exact succ_ne_zero _
+  rw [Mem, h, pT, if_pos rfl, if_neg t0]; split_ifs with c
+  · exact iff_of_false (fun h => h rfl) fun h => c.elim (fun k => k h.1) fun k => k.elim h.2.1 h.2.2
+  · obtain ⟨a, b⟩ := not_or.mp c; obtain ⟨b, c⟩ := not_or.mp b
+    exact iff_of_true (succ_ne_zero _) ⟨not_not.mp a, b, c⟩
+theorem lab_K (P b : 𝔐.N) : Mem (Kp P b) 0 ↔ Mem P 0 ∧ Mem b 0 := by rw [mem_E (Kp_ne _ _)]; simp only [kl_K, kr_K, true_and]; exact and_comm
 
 /-! ### The least values -/
 
