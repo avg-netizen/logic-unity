@@ -3,14 +3,15 @@
 import json,re,sys,os,collections,subprocess
 os.chdir('/home/other/storage/projects/palace2/projects/logic-unity')
 D='lean/LogicUnity/CrossRepo/'
+BASE=os.environ.get('BASE','HEAD'); SKIP=re.compile(os.environ.get('SKIP','$^'))   # set by last-build/scratch/prep.sh: the commit that is built, and modules of running lanes that stay out
 mods={}   # committed modules only: files that another lane is still writing stay out
-for p in subprocess.run(['git','ls-tree','-r','--name-only','HEAD','lean/LogicUnity'],capture_output=True,text=True,check=True).stdout.split('\n'):
-    if p.endswith('.lean') and not p.startswith(D+'RoadRoot'):
+for p in subprocess.run(['git','ls-tree','-r','--name-only',BASE,'lean/LogicUnity'],capture_output=True,text=True,check=True).stdout.split('\n'):
+    if p.endswith('.lean') and not p.startswith(D+'RoadRoot') and not SKIP.search(p):
         m=p[5:-5].replace('/','.'); mods[m]=re.findall(r'^(?:public )?import (LogicUnity\.\S+)',open(p,errors='replace').read(),re.M)
 prod=json.load(open('lanes/main/agents-2026-12-23/check-gemini-3/scratch/gemini-list.json'))   # module -> notes; from gemini.py, 24 December
 tr=[('WeakBase','RoadWeakBase','RCA₀ (`lanes/main/weak-base/EXPOSITION.md`)'),('Mixed','RoadMixed','Mixed (`lanes/main/mixed/EXPOSITION.md`)'),('TrackA','RoadCrossRootMainTrack','Track A (`lanes/main/track-a/EXPOSITION.md`)'),('OneMeasure','RoadCrossRootMain(Coit|Meas|Bench|Plain)','stage 3, one measure (`lanes/main/stage-3/EXPOSITION.md`)'),('CrossRoot','RoadCrossRoot','CROSS-ROOT (`lanes/main/cross-root/EXPOSITION.md`), without the modules of Track A and of one measure')]
-# Filed results by Gemini, statements checked by one of ours, that no module of ours imports (added 24 December, integrate-gemini-2, -4 and -5)
-X={'WeakBase':['GeminiWeakBaseAnyStepCover'],'CrossRoot':['GeminiCrossRootOmegaNonIsolated','GeminiCrossRootRestDecided','GeminiCrossRootRowOrderMonotone','GeminiCrossRootThirdCallSevenLean','GeminiCrossRootEpsTransfinite'],'TrackA':['GeminiTrackAExactTransfer','GeminiTrackAInvAndI2'],
+# Filed results by Gemini, statements checked by one of ours, that no module of ours imports (added 24 December, integrate-gemini-2, -4, -5 and -7)
+X={'WeakBase':['GeminiWeakBaseAnyStepCover'],'CrossRoot':['GeminiCrossRootOmegaNonIsolated','GeminiCrossRootRestDecided','GeminiCrossRootRowOrderMonotone','GeminiCrossRootThirdCallSevenLean','GeminiCrossRootEpsTransfinite','GeminiCrossRootEpsPhiOmegaPlusOne','GeminiCrossRootOmegaNonIsolatedGeneral','GeminiCrossRootThirdCallExact','GeminiCrossRootThirdTwoCalls'],'Mixed':['GeminiMixedSeedPlaces','GeminiSeedTransport'],'TrackA':['GeminiTrackAExactTransfer','GeminiTrackAInvAndI2','GeminiTrackAInvObstructions','GeminiTrackAInvSeparation'],
    'OneMeasure':['GeminiMeasLongOrders','GeminiMeasSmallClassAudit','GeminiMeasSmallClassLean','GeminiMeasThreeMovers']}
 T={}
 for m in mods:
@@ -26,7 +27,7 @@ def wrap(ws,w=150):
 full=[]
 for n,_,title in tr:
     ms={m for m in T if T[m]==n}; used={i for m in ms for i in mods[m]}; ends=sorted(ms-used)
-    xs=['LogicUnity.CrossRepo.'+x for x in X.get(n,[]) if not any('LogicUnity.CrossRepo.'+x in mods[m] for m in mods)]
+    xs=['LogicUnity.CrossRepo.'+x for x in X.get(n,[]) if not any('LogicUnity.CrossRepo.'+x in mods['LogicUnity.CrossRepo.'+y] for y in X[n])]
     assert all(x in mods for x in xs),xs
     seen=set(ends+xs); st=list(ends+xs)
     while st:

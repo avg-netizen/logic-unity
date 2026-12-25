@@ -1,14 +1,17 @@
 # rest.py [write] (changed by integrate-gemini-2 and clean-up-4): the sixth root file RoadRootRest.lean: end modules among the committed modules Road*.lean outside the five tracks of check-gemini-3/scratch/roots.py.
 import re,sys,os,subprocess,json,collections
 os.chdir('/home/other/storage/projects/palace2/projects/logic-unity'); D='lean/LogicUnity/CrossRepo/'
+BASE=os.environ.get('BASE','HEAD'); SKIP=re.compile(os.environ.get('SKIP','$^'))   # set by last-build/scratch/prep.sh: the commit that is built, and modules of running lanes that stay out
 OUT={'RoadFiniteProofOrder':'does not compile'}
-X=['GeminiClosureEFirstLimit','GeminiClosureELimitWalls','GeminiClosureEWallTower','GeminiClosureILastCutHeads','GeminiRecoverTwoPoints','GeminiWitnessForwardFirstCase','GeminiWitnessForwardSplitBoundComplete']   # filed results by Gemini, statements checked by one of ours, that no module of ours imports (added 24 December, integrate-gemini-2 to -4)
+X=['GeminiClosureEFirstLimit','GeminiClosureELimitWalls','GeminiClosureEWallTower','GeminiClosureILastCutHeads','GeminiRecoverTwoPoints','GeminiWitnessForwardFirstCase','GeminiWitnessForwardSplitBoundComplete','GeminiClosureEOmegaPowOmega','GeminiClosureEOmegaAddKTower','GeminiClosureIBrokenSuitable','GeminiRankWideSideFiveRows','GeminiRecoverMultiPoints','GeminiWitnessForwardFiveD']   # filed results by Gemini, statements checked by one of ours, that no module of ours imports (added 24 December, integrate-gemini-2 to -4 and -7)
+XD=['DotIClosurePositiveRepairFiniteTargetLower']+['DotRankWidthFiveReplay'+x for x in 'Over PlainFrame SeamCopy SeamRanked'.split()]+['DotRankMovingHeader'+x for x in 'Double NativePair RouteReturn AliasClass LooseAliasClass PairAlias D2Reduction'.split()]+['DotWitnessRaisedBandFork','DotWitnessRaisedBandSourceClass']   # end modules of Dot's 119 of 24 December (integrate-dot-1)
+XO=['TransfiniteVeblenFundSys','Wilken2026FundSeq','HardyVisibilitySVO']   # by Gemini, December 16, provisional (integrate-old)
 mods={}
-for p in subprocess.run(['git','ls-tree','-r','--name-only','HEAD','lean/LogicUnity'],capture_output=True,text=True,check=True).stdout.split('\n'):
-    if p.endswith('.lean'): mods[p[5:-5].replace('/','.')]=re.findall(r'^(?:public )?import (LogicUnity\.\S+)',open(p,errors='replace').read(),re.M)
+for p in subprocess.run(['git','ls-tree','-r','--name-only',BASE,'lean/LogicUnity'],capture_output=True,text=True,check=True).stdout.split('\n'):
+    if p.endswith('.lean') and not SKIP.search(p): mods[p[5:-5].replace('/','.')]=re.findall(r'^(?:public )?import (LogicUnity\.\S+)',open(p,errors='replace').read(),re.M)
 sh=lambda m:m.split('.')[-1]
 ms={m for m in mods if m.startswith('LogicUnity.CrossRepo.Road') and not re.match(r'Road(Root|CrossRoot|WeakBase|Mixed)',sh(m)) and sh(m) not in OUT}
-ends=sorted(ms-{i for m in ms for i in mods[m]}); xs=['LogicUnity.CrossRepo.'+x for x in X]; assert all(x in mods for x in xs); seen=set(ends+xs); st=list(ends+xs)
+ends=sorted(ms-{i for m in ms for i in mods[m]}); xs=['LogicUnity.CrossRepo.'+x for x in X+XD+XO]; assert all(x in mods for x in xs); seen=set(ends+xs); st=list(ends+xs)
 while st:
     for i in mods.get(st.pop(),[]):
         if i not in seen: seen.add(i); st.append(i)
@@ -28,7 +31,7 @@ Written by `lanes/main/agents-2026-12-23/clean-up-3/scratch/rest.py`; run it aga
 
 **Left out:** {'; '.join(f'`{k}`, {v}' for k,v in OUT.items())}.
 
-**By other agents.** Some modules of the group from before 22 December may be by other agents; the authors are not recorded. Imported by name, as results of their own: {', '.join('`'+x+'`' for x in X)} (by Gemini, statements checked by us; no module of ours uses them). The others below come in through others. To come in means that a module is imported, not that a result rests on it, and building it is no reading of its statements.
+**By other agents.** Some modules of the group from before 22 December may be by other agents; the authors are not recorded. Imported by name, as results of their own: {', '.join('`'+x+'`' for x in X)} (by Gemini, statements checked by us; no module of ours uses them); {', '.join('`'+x+'`' for x in XD)} (by Dot, statements checked by us, N:integrate-dot-1); {', '.join('`'+x+'`' for x in XO)} (by Gemini, **provisional**: only the lists of theorems were compared, N:integrate-old; their heads say what is missing). The others below come in through others. To come in means that a module is imported, not that a result rests on it, and building it is no reading of its statements.
 * Gemini, by the name of the module, {len(g)}; modules by Gemini with other names are not counted here:
 {wrap(g)}
 * Dot, {sum(d.values())}, by the first word: {', '.join(f"{k}* {v}" for k,v in d.most_common())}.
