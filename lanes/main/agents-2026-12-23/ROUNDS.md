@@ -33,7 +33,7 @@ The user: "yes, start the lanes again, beginning with the M_Γ link". No end was
 |---|---|
 | A | patterns-matrices, done 23:19 (5490aff; by hand: κ_N ≥ the matrices with N rows); matrix-lower: this in Lean, with B (running) |
 | B | gamma-upper, section 3: the labels are ranked below Γ, done 23:16; matrix-lower, the expansion of matrices (running) |
-| C | gamma-upper, the names and "each term is in W/t", done 23:15 (a032dee, 2a97ad7); next-needs-3: what the inbox results open for the main targets (running) |
+| C | gamma-upper, the names and "each term is in W/t", done 23:15 (a032dee, 2a97ad7); next-needs-3, done 25 December (215b236, `NOTE-2.md`: only RANK and part (a) of "One measure" have a free step of their own); matrix-tapes: Bashicu matrices into valid tapes, two rows first (running) |
 | D | gamma-upper, lead: definitions, the value falls, the end mgSent ⟹ ntSent, done 23:27 (2f01cdb: `Uni.nt_iff_mg`); size bound for its names, with E (running) |
 | E | finite-tapes-strength, done 23:16 (d7982bb: no; the right system is M_Γ); finite-tapes-exact: smgSent ⟹ flmArSent (running) |
 | F | fu-upper: "no descent in F" ⟹ fuSent, complete by hand and program, done 23:02 (no step fails); fu-upper-lean, done 23:15 (952da31: `Uni.fu_iff_ft`; KT(Σ) follows neither from fuSent nor from covSent, over ACA₀ with induction for all formulas); kt-upper: the well-order of K ⟹ KT(Σ) (running) |
