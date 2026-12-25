@@ -8,7 +8,7 @@ import LogicUnity.CrossRepo.RoadWeakBaseKtUpCRed
 * **`tkk_kp`**: `TKk` (ACA₀, induction for all formulas, transfinite induction along K for all formulas) derives `kkSent` and not `kpSent`.
 * **`full`**: ACA₀ with induction for all formulas derives none of the implications from `kkSent` to `kpSent`, `ktSent`. No hypothesis.
 
-So the three members w₀, w₁, w₂ cannot be left out in `kt-upper/PROOF.md`: over this theory the well-order of K alone does not give KT(Σ). "Does not derive" means: there is no derivation in the calculus `Drv` from finitely many of the axioms.
+So over this theory the well-order of K alone does not give KT(Σ): the three members w₀, w₁, w₂ of K⁺ cannot all be left out. Whether one or two of them would be enough is not decided here. "Does not derive" means: there is no derivation in the calculus `Drv` from finitely many of the axioms.
 -/
 
 namespace LogicUnity.CrossRepo.WeakBase.Gts.OrdCG
