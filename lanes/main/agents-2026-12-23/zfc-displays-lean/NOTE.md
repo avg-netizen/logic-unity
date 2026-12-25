@@ -15,7 +15,7 @@ A *display with n+1 points* is an image system on the ordinals with n+1 points o
 
 - **`ranked_of_display : HasDisplay n → WidthRanked n`**, for every n. `rank_below`: rank ≤ call height < first point of the display.
 - `available_iff`: the hypothesis of `ranked_of_available` is `HasDisplay n` for all n. Both properties pass to smaller n (`HasDisplay.mono`, `WidthRanked.mono`).
-- `width_four : WidthRanked 4`, without a hypothesis. So the first width that needs something is 5, and one display with six points is enough for it.
+- `width_four : WidthRanked 4`, without a hypothesis. So 5 is the first width for which no proof without a hypothesis is known; one display with six points is enough for it.
 
 ## 3. Long charts give displays [Lean]
 
