@@ -17,6 +17,10 @@
 | Lemmas A–C, Theorem 1 | [hand], one author. Lemmas B and C use three constructions for step [1] which are outside [Lean] (hzyhhzy, folder `laver_table_lower_bounds/lean`), read as text, **not built by us** |
 | Theorem 2 | [hand] on top of outside [Lean] (hzyhhzy, folder `first-row-unprovability/lean`), read as text, **not built by us** |
 
+**Added 25 December, 05:20 (`zfc-lower-lean/NOTE.md`, `zfc-covers-lean/NOTE.md`).** Now in Lean with own proofs: Proposition 2, Lemmas A–C, Proposition 3 (as a comparison with the seeds, under
+the hypothesis that standard matrices have only finite paths of expansions), "V ⟹ no standard matrix has an infinite path of expansions", and "f total ⟹ T". The outside cover lemmas are no longer used. Still by
+citation or by hand: BM4 and Z₂ (Goucher), Kreisel's theorem, the remark that ACA₀ is enough, and points 1–4 of section 4. Proposition 1 is no longer needed: T follows from W′ as well.
+
 Theorem 1 needs neither tables nor large cardinals. Before this the record was: ACA₀ and ATR₀ do not prove V (A-R992), Π¹₁-CA₀ only as a conjecture there.
 
 Outside sources: hzyhhzy, laver-table-results, commit `e293216d0d51591e1c216c9f0b91136f2c52d212`; Goucher, z2_eq_bm4, commit

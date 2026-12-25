@@ -1,0 +1,20 @@
+info: LogicUnity/CrossRepo/MatrixTapeRank.lean:439:0: 'LogicUnity.CrossRepo.MatrixTape.callsEnd_of_ranked' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3385/3390] Replayed LogicUnity.CrossRepo.QiEvaluatorTotality
+info: LogicUnity/CrossRepo/QiEvaluatorTotality.lean:245:0: 'LogicUnity.CrossRepo.QiEvaluator.Computes.functional' depends on axioms: [propext, Quot.sound]
+info: LogicUnity/CrossRepo/QiEvaluatorTotality.lean:246:0: 'LogicUnity.CrossRepo.QiEvaluator.computes_of_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+--
+info: LogicUnity/CrossRepo/MatrixTapeValue.lean:261:0: 'LogicUnity.CrossRepo.MatrixTape.rank_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/MatrixTapeValue.lean:262:0: 'LogicUnity.CrossRepo.MatrixTape.value_total_of_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [3387/3390] Replayed LogicUnity.CrossRepo.RoadMatrixCovers
+
+--
+info: LogicUnity/CrossRepo/MatrixTapeEnd.lean:124:0: 'LogicUnity.CrossRepo.MatrixTape.expansionsEnd_of_ranked' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/MatrixTapeEnd.lean:125:0: 'LogicUnity.CrossRepo.MatrixTape.standard_end_iff_ranked' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [3389/3390] Replayed LogicUnity.CrossRepo.MatrixTapeTotal
+
+--
+info: LogicUnity/CrossRepo/MatrixTapeTotal.lean:171:0: 'LogicUnity.CrossRepo.MatrixTape.one_ends_of_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3390/3390] Built LogicUnity.CrossRepo.MatrixTapeOrder (2.3s)
+info: LogicUnity/CrossRepo/MatrixTapeOrder.lean:247:0: 'LogicUnity.CrossRepo.MatrixTape.rankWitness_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3390 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 255508 kB
