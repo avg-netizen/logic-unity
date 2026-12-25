@@ -1,4 +1,4 @@
-import LogicUnity.CrossRepo.RoadCoreTwoPlainProg
+import LogicUnity.CrossRepo.RoadCoreTwoPlainRec
 import LogicUnity.CrossRepo.RoadStrengthPlainProof
 import LogicUnity.CrossRepo.RoadCoreGenCore
 
@@ -298,8 +298,19 @@ theorem typeIsSup : TypeIsSup := by
   rw [LogicUnity.CrossRepo.RoadCoreGen.core_type he, funext h]
   exact isLUB_ciSup Ordinal.bddAbove_of_small
 
+theorem recursive : Recursive := by
+  refine ⟨Rk, rkP.computablePred, fun k x y h => ⟨⟨h.1, h.1, le_rfl⟩, h.2.1, h.2.1, le_rfl⟩, fun k s hg => ?_⟩
+  obtain ⟨e, he⟩ := fair_ex
+  obtain ⟨E⟩ := iso_run hg he
+  obtain ⟨E'⟩ := iso_run (prog_gen k tl tl_often) he
+  obtain ⟨c, hc⟩ := rk_iso k
+  let F := E.trans E'.symm
+  refine ⟨F.toEquiv.trans c, fun l l' => Iff.trans ?_ (hc (F l) (F l'))⟩
+  have h : (F l').1 < (F l).1 ↔ l'.1 < l.1 := F.map_rel_iff (a := l') (b := l)
+  rw [← not_lt, ← not_lt, h]
+
 /-- **All statements of `RoadCoreTwoPlain`.** -/
-theorem coreTwo : Results := ⟨programGenerates, wellOrdered, initialSegments, union, typeIsSup⟩
+theorem coreTwo : Results := ⟨programGenerates, wellOrdered, initialSegments, union, typeIsSup, recursive⟩
 
 #print axioms coreTwo
 

@@ -64,8 +64,8 @@ inductive Allowed (S : Stage) (d : ℚ) (G F : Finset ℚ) (T : Finset (List ℚ
 /-- G and F are sets of points of S, and T is a set of sums of members of F and G. -/
 def Fits (S : Stage) (G F : Finset ℚ) (T : Finset (List ℚ)) : Prop := (∀ g ∈ G, g ∈ S.pts) ∧ (∀ x ∈ F, x ∈ S.pts) ∧ ∀ t ∈ T, IsSum {x | x ∈ F ∨ x ∈ G} t
 
-/-- **S' arises from S when the copy c of G is put directly below d.** The new relations are the least ones that contain those of S and of the copy, and are closed under:
-x <₂ y <₂ z gives x <₂ z; x <₁ d <₁ u gives x <₁ u; x < l ≤ u and x <₁ u give x <₁ l. -/
+/-- **S' arises from S when the copy c of G is put directly below d.** The new relations are the least ones that contain those of S, those of the copy, and c(g) <₁ d
+for g in μ, and are closed under: x <₂ y <₂ z gives x <₂ z; x <₁ d <₁ u gives x <₁ u; x < l ≤ u and x <₁ u give x <₁ l. -/
 structure Copy (S S' : Stage) (d : ℚ) (G F : Finset ℚ) (T : Finset (List ℚ)) (μ : Set ℚ) (c : ℚ → ℚ) : Prop where
   fix : ∀ x ∈ F, c x = x
   mono : ∀ g ∈ G, ∀ h ∈ G, g < h → c g < c h
@@ -195,7 +195,12 @@ def Union : Prop := (∀ k s s' f f', Generation k s → Generation (k + 1) s' �
 def TypeIsSup : Prop := ∀ (s : ℕ → ℕ → Stage) (θ : ℕ → Ord) (κ : Ord), (∀ k, Generation k (s k)) → (∀ k, HasType (Lt (s k)) (θ k)) →
   HasType (fun x y : Core 2 true => x < y) κ → IsLUB (Set.range θ) κ
 
+/-- **The orders C_k^∞ are computable, uniformly in k**: there is one decidable relation R(k, x, y) between natural numbers, computable in the sense of mathlib, such that
+for each k it is a copy of C_k^∞ (with ≤) on the set {x | R(k, x, x)}, and holds only between members of this set. -/
+def Recursive : Prop := ∃ R : ℕ → ℕ → ℕ → Prop, ComputablePred (fun p : ℕ × ℕ × ℕ => R p.1 p.2.1 p.2.2) ∧ (∀ k x y, R k x y → R k x x ∧ R k y y) ∧
+  ∀ k s, Generation k s → ∃ e : Sums s ≃ {x // R k x x}, ∀ l l', l.1 ≤ l'.1 ↔ R k (e l) (e l')
+
 /-- **All statements of this file.** -/
-def Results : Prop := ProgramGenerates ∧ WellOrdered ∧ InitialSegments ∧ Union ∧ TypeIsSup
+def Results : Prop := ProgramGenerates ∧ WellOrdered ∧ InitialSegments ∧ Union ∧ TypeIsSup ∧ Recursive
 
 end LogicUnity.CoreTwo

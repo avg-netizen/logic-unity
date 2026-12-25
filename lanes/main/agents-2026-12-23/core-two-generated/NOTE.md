@@ -27,7 +27,8 @@ The same holds for every fair list, not only for the list of the program (`core_
 
 - `stg` is an ordinary Lean definition that compiles; `#eval names 3 20` runs. Each step tests one task by a finite search (`Fs.move`) and inserts finitely many numbers.
 - So the set of names is computably enumerable, and the order is that of ℚ and of lists. With an enumeration without repetition this is a computable order on ℕ [hand, one line].
-- *Not proved:* a statement with mathlib's predicate `Computable`. Lean checks that the definition compiles and that it gives the right set, not that it is recursive in the formal sense.
+- Since then in Lean, with mathlib's predicate, for the orders of `../core-two-plain/NOTE.md` (`CoreTwo.Recursive`), which are isomorphic to these.
+- *Not proved in these modules:* a statement with mathlib's predicate `Computable`. Lean checks that the definition compiles and that it gives the right set, not that it is recursive in the formal sense.
 - The list `tk` runs through all tasks by a coding of finite data, each infinitely often. For k = 3 the first 20 tasks insert nothing; the program is meant for the proof, not for tables.
 
 ## The proof
