@@ -6,7 +6,7 @@ python3 - "log/b-$1.log" <<'P'
 import sys,re
 ls=open(sys.argv[1],errors='replace').read().split('\n'); out=[]; on=False
 for l in ls:
-    if re.match(r'(error|warning|info|trace)\b|[✔✖⚠ℹ]',l): on=l.startswith(('error','info')) or 'declaration uses' in l
+    if re.match(r'(error|warning|info|trace)\b|[✔✖⚠ℹ]',l): on=l.startswith('error') or (l.startswith('info') and 'RoadPatMat' in l) or 'declaration uses' in l
     if on or 'Build completed' in l or l.startswith(('EXIT','guard')): out.append(l[:400])
 print('\n'.join(out)[:6000])
 P
