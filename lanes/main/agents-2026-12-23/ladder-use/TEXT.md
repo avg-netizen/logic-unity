@@ -9,7 +9,7 @@ This text continues "Two cases of Kruskal's theorem, two well-orders, and a fini
 1. **No person outside the project has read the proofs or the definitions.** All proofs named here are by sessions of one language model, Claude (Opus 5.6); some older modules they use come from other models. Nearly nothing in this text has had a second reading, not even by another session.
 2. The names with ϑ are by hand.
 3. The finite forms are done for the four lower rows only.
-4. The search in the literature was short (section 6).
+4. Four of the six maximal order types were known since 1979 (section 6). The search in the literature has gaps: zbMATH and Google Scholar were not searched.
 
 **Grades.** [Lean]: proved in Lean 4 with mathlib; only the axioms propext, Classical.choice and Quot.sound are used. [hand]: proof on paper, by us. [source]: from a paper that was opened. [memory]: quoted without opening a source.
 
@@ -87,7 +87,7 @@ The two directions of section 2 give the two bounds. The map I turns the order o
 
 **A consequence for orders on tables** [Lean]. Let ◁ be any transitive and well-founded relation on the recognized tables such that V ◁ U never holds when U is covered by V. Then its height is at most φ(1,1,Γ₀+1,0). Likewise the values of a function from these tables to the ordinals that respects covering have at most this order type. For the ordinals that the tables stand for this is not sharp: their order type is φ(1,0,1,0) [Lean].
 
-**The case of Σ and a known bound.** Van der Meeren, Rathjen and Weiermann, "Well-partial-orderings and the big Veblen number", prove for a large class of well-partial-orders T(W) of trees the upper bound ϑ(o(W(Ω))), Theorem 6, and conjecture equality up to some exceptions [source]. For (K₁), (K₂) and (K₃) our ordinals are equal to this bound [hand]. For Σ the bound is ϑ(Ω³·4+4), one more than our value. This is no contradiction. In that paper T(W) contains a tree ∘ that is below every tree (Definitions 13 and 14), while the trees over Σ are exactly the members of T(X³·4+4) in which ∘ does not occur, with the same order, and have no least member; so the bound ϑ(Ω³·4+4) of Theorem 6 and the conjectured equality are about T(X³·4+4), and not about the trees over Σ.
+**The case of Σ and a known bound.** Van der Meeren, Rathjen and Weiermann, "Well-partial-orderings and the big Veblen number", prove for a large class of well-partial-orders T(W) of trees the upper bound ϑ(o(W(Ω))), Theorem 6, and conjecture equality up to some exceptions [source]. For (K₁), (K₂) and (K₃) our ordinals are equal to this bound [hand]. For Σ the bound is ϑ(Ω³·4+4), one more than our value. This is no contradiction, and it agrees with Schmidt's formula (section 6), where "−1 +" stands before o(X₀). In that paper T(W) contains a tree ∘ that is below every tree (Definitions 13 and 14), while the trees over Σ are exactly the members of T(X³·4+4) in which ∘ does not occur, with the same order, and have no least member; so the bound ϑ(Ω³·4+4) of Theorem 6 and the conjectured equality are about T(X³·4+4), and not about the trees over Σ.
 
 ## 5. The finite forms
 
@@ -106,12 +106,12 @@ These are sentences of arithmetic without set variables.
 
 **Searched** on 25 December, with a general search engine: maximal order types of trees with gap conditions; of patterns and their coverings; of terms over finite signatures with a restricted argument; equivalences with well-orders over RCA₀; the same for a related system of number matrices. This was a short search, not a survey.
 
-- For finite trees with labels and a fixed structure, D. Schmidt's Habilitationsschrift of 1979 is said to give the maximal order types completely [seen in search results only]. So the types for (K₁), (K₂), (K₃) and perhaps (K₄) may be there; we have not opened it.
+- **The maximal order types of (K₁), (K₂), (K₃) and (K₄) are known.** For ordered trees in which a node with i successors has a label in Xᵢ, D. Schmidt (Habilitationsschrift 1979, printed 2020) has the type ϑ(Ωⁿ·o(Xₙ) + … + Ω·o(X₁) + (−1 + o(X₀))), if the ordinal in the brackets is at least Ω³ [source: J. Van der Meeren, thesis, Ghent 2015, Theorem 1.79; her own text not opened]. Our four ordinals are its values. For (C₂) the same formula gives our ordinal as an upper bound, by (C₂′) and the type Γ₀ of the terms over c, h, k [hand].
 - For coverings we found no maximal order type. The nearest result is T. Carlson, "Analysis of a double Kruskal theorem", arXiv 1603.01900: finite double trees are well-quasi-ordered by coverings, and over ACA₀ this is equivalent to a reflection principle for Π¹₁-CA₀ [source, read through a summary]. His coverings are maps that keep two orders at once. Ours compare one tree for each table, and our statements are derivable in Π¹₁-CA₀, which his is not.
 - P. Uftring, arXiv 2507.21877, has maximal order types for sequences with gap conditions and for binary trees with ascending labels, and equivalences over RCA₀; A. D. Chopra and F. Pakhomov, arXiv 2602.09830, have them for trees with labels at the leaves [source, read through a summary; of the second the abstract only]. In what we read, neither treats terms with a restricted argument.
 - Equivalences over RCA₀ between cases of Kruskal's theorem and well-orders are known; the earlier text names sources.
 
-We have not found the two middle rows, or the chain of separations, in the literature. We claim no priority for any row.
+We have not found the exact types of the two middle rows, the equivalences for single finite signatures, or the chain of separations in the literature. For trees without labels, Rathjen and Weiermann (1993) have the equivalence with the well-order of ϑ(Ω^ω) over RCA₀; G. Buriola and A. Weiermann (arXiv 2511.11297) separate two forms of the theorem with labels by their ordinals. We claim no priority for any row.
 
 ## 7. What is checked, and what is open
 

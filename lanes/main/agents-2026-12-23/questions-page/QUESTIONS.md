@@ -139,7 +139,7 @@ Old numbers stay; the order is that of the first version.
 | Text | Recommendation |
 |---|---|
 | `laver-periods/TEXT.md`, for the authors of the paper on Laver algebras | **send first**, when an independent reader has gone through sections 2 and 3 and the search for earlier results is done; it is short, has a clear addressee, and its weaker form needs published results only |
-| `patterns-text/TEXT.md`, patterns and Bashicu matrices | **send second**, when the search for earlier results is done, a second reader has compared the definitions with the papers, and the new theorem with addition is entered; the conflict with a claim in print should be put as a question to an expert, not as a result |
+| `patterns-text/TEXT.md`, patterns and Bashicu matrices | **send second**, when a second reader has compared the definitions with the papers (the search is done: the main idea was published before by koteitan, and the text now says so; the theorem with addition is entered); the conflict with a claim in print should be put as a question to an expert, not as a result |
 | `kruskal-text/TEXT.md` and `ladder-use/TEXT.md`, cases of Kruskal's theorem | **later and together**, when a second reader has compared the Lean statements with the text; the second continues the first |
 
 - **No:** the texts stay as drafts, and nothing is lost.

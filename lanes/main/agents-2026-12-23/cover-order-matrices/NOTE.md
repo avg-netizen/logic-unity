@@ -10,7 +10,7 @@
 * Carlson's theorem is a hypothesis in `no_descent`, not proved in our Lean. I took its statement and number from `../patterns-lean/NOTE.md` and `../patterns-matrices/NOTE.md`; I did not open the paper again.
 * The weak theory (section 4) is a judgement by hand about the form of the inductions. The Lean proof itself is in Lean's logic with the usual three axioms and is no derivation in a weak theory.
 * No second reader yet for the hand-written parts (sections 4, 5). The modules are not in the root files.
-* Whether the statement is in the literature was not checked.
+* In the literature: not found in this form (`../novelty-search/NOTE.md`). A proof for two rows without ordinals exists by another way (koteitan, yet-another-pss-proof).
 
 ## 1. Statement and control
 

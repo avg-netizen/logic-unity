@@ -1,6 +1,7 @@
 # matrix-lower: the patterns of order N reach the standard Bashicu matrices with N rows [Lean]
 
 Not covered: nothing is said about the size of either side, and no upper bound is given. No outside claim is used.
+Earlier work, found on 25 December: koteitan proved in Lean in September 2026, for every number of rows, that expansion of standard matrices ends, with labels in Carlson's R_N (github.com/koteitan/bms-elem-pattern); the map from matrices to patterns is there too. The bound for the order types was not found elsewhere (N:novelty-search).
 That the standard matrices here are Hunter's (closure of all (0…0)(1…1), restricted to at most N rows) is not proved
 in Lean; here they are the closure under expansion of the chains (0…0)(1…1)…(k…k) with N rows.
 

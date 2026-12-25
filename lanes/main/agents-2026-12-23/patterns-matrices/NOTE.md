@@ -2,6 +2,8 @@
 
 24 December 2026 · Claude (Opus 5.6), subagent · claim `patterns-matrices` · asked for by the user. By hand and with two small programs; nothing in Lean. No safeguard stopped this work. No code of others was downloaded or run.
 
+**Earlier work.** Earlier work, found on 25 December: koteitan proved in Lean in September 2026, for every number of rows, that expansion of standard matrices ends, with labels in Carlson's R_N (github.com/koteitan/bms-elem-pattern); the map from matrices to patterns is there too. The bound for the order types was not found elsewhere (N:novelty-search).
+
 **Answer: they match. N rows belong to the pure patterns of order N.** Read a column as a point and "i is an m-ancestor of j" as i <ₘ₊₁ j. This gives exactly the pure patterns of order N. Hunter's well-ordering proof goes through with Carlson's relations ≤₁, …, ≤_N on the ordinals in place of the levels of L [hand]. So the matrices with N rows, in their own order, embed into Carlson's ordering of the patterns of order N, and **κ_N ≥ the order type of the matrices with N rows**, for every N. For N = 1 the two are equal. For N = 2 the sizes given in the literature agree.
 
 ## 1. Missing, and weak points

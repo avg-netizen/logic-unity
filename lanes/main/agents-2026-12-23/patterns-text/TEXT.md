@@ -6,7 +6,7 @@
 
 1. **No person outside the project has read the proofs or the definitions.** The proofs were written by sessions of one language model, Claude (Opus 5.6), and checked in Lean. The definition of the values and the theorem κ₂ = 1^∞ are in older modules, in part by other models. No second session has read the new statements.
 2. **For N ≥ 3 there is only a very rough upper bound**, by hand, and none by the proof-theoretic ordinal of a theory; and there is no comparison with ordinals of theories inside our Lean. Section 5 gets such a comparison by citation. It rests on two recent Lean projects by other people, whose proofs we have not read.
-3. The search for earlier work was short (section 6).
+3. The main idea and a large part of the theorem were known before (sections 2 and 6). The search for earlier work has gaps.
 
 **Grades.** [Lean]: proved in Lean 4. [hand]: proof on paper, by us. [computation]: checked by a program. [source]: quoted from a text that we have opened. [outside]: theorem of another project in Lean, which we built and whose axioms we checked, without reading the proof. [memory]: quoted without opening a source.
 
@@ -36,7 +36,7 @@
 
 In Lean, e(A) is replaced by the least ordinal above all points of some covering, which is e(A) + 1; this avoids the −1. For part 3 the standard matrices with N rows are defined as those obtained from the chains (0…0)(1…1)…(k…k). Without the zero rows at the bottom they are Hunter's with at most N rows [Lean].
 
-*What was known.* Hunter proved that the standard matrices are well-ordered, with the relations "L_α is a Σₖ-elementary substructure of L_β" in place of Carlson's. The paper adds that the reflection needed "is similar to reflection in Patterns of Resemblance, and those could be used too" [source]. The theorem carries this out, with Hunter's plan of proof.
+*What was known.* Hunter proved that the standard matrices are well-ordered, with the relations "L_α is a Σₖ-elementary substructure of L_β" in place of Carlson's. The paper adds that the reflection needed "is similar to reflection in Patterns of Resemblance, and those could be used too" [source]. koteitan carried this out in Lean in September 2026, for every number of rows, with labels in R_N (github.com/koteitan/bms-elem-pattern): expansion of standard matrices ends. For one and two rows a page of that project also gives part 1, with Wilken's theorem on least coverings, and for three rows a form of it. We found this only after our own proof. What we add is the statement on order types, parts 3 and 4, and part 1 for all N and all matrices.
 
 ## 3. The proof
 
@@ -127,9 +127,9 @@ Step 4 is needed because the definition in step 3 asks the theory to prove only 
 
 ## 6. What we found in print
 
-**The search.** We read Hunter's paper and looked for works that cite it: arXiv has no other entry with the word "Bashicu", and the citation list of Semantic Scholar was empty. We read two MathOverflow questions of 2026 (518288, 518538), searched the descriptions of four projects on the matrices and those papers of Carlson and Wilken that we have, and made nine web searches. Google Scholar, MathSciNet, zbMATH and Japanese sources were not used. Two wiki pages on patterns could not be opened.
+**The search.** We read Hunter's paper and looked for works that cite it: arXiv has no other entry with the word "Bashicu", and the citation list of Semantic Scholar was empty. We read two MathOverflow questions of 2026 (518288, 518538), searched the descriptions of four projects on the matrices and those papers of Carlson and Wilken that we have, and made nine web searches. A second search took in Japanese sources, MathOverflow and the projects on GitHub. Google Scholar, zbMATH and the Googology wiki on Fandom did not open for us; MathSciNet was not used.
 
-**The result.** We found no lower bound for κ_N with N ≥ 3 and no comparison of patterns with these matrices beyond Hunter's remark. This does not show that there is none. For three relations we found only Wilken's "A glimpse of Σ₃-elementarity" (2020). It determines the first pair α <₃ β in R₃ and gives no order type for the patterns.
+**The result.** The comparison of patterns with these matrices is not new: see koteitan's project in section 2, which has the same map from matrices to patterns and a proof of finite reflection for all N. A wiki page reports the expectation that both have the same limit, without a source. We found no statement on the order types κ_N for N ≥ 3 and no lower bound for them, and nothing on patterns that the matrices miss. This does not show that there is none. For three relations we found only Wilken's "A glimpse of Σ₃-elementarity" (2020). It determines the first pair α <₃ β in R₃ and gives no order type for the patterns.
 
 **Expectations in print.**
 
@@ -161,4 +161,4 @@ The names without prefix are in the namespace `LogicUnity.CrossRepo.PatMat`. All
 4. For which N ≥ 4 are there values that no standard matrix has? The inequalities of section 4 hold for all N ≥ 2; that A is standard was checked only for N = 2 and 3.
 5. For n ≥ 2, does the core of R_n⁺ reach matrices with more than n+1 rows? Is its order type κ_{n+1}? We have no upper bound for it.
 
-**Sources opened** (the places used, not always the whole text). T. J. Carlson, *Elementary patterns of resemblance*, APAL 108 (2001); *Patterns of resemblance of order 2*, APAL 158 (2009); *Generalizing Kruskal's theorem to pairs of cohabitating trees*, draft of 2008 and journal version of 2016. T. J. Carlson and G. Wilken, *Tracking chains of Σ₂-elementarity*, APAL 163 (2012), 23–67. G. Wilken, *Pure patterns of order 2*, APAL 169 (2018), arXiv 1608.08421; *A glimpse of Σ₃-elementarity*, in: The Legacy of Kurt Schütte, Springer 2020; *Pure Σ₂-elementarity beyond the core*, APAL 172 (2021), arXiv 1710.01870. R. Hunter, *Well-orderedness of the Bashicu matrix system*, arXiv 2307.04606v3. **Not opened:** Kreisel's own text; the 2018 proof for two rows that Hunter cites.
+**Sources opened** (the places used, not always the whole text). T. J. Carlson, *Elementary patterns of resemblance*, APAL 108 (2001); *Patterns of resemblance of order 2*, APAL 158 (2009); *Generalizing Kruskal's theorem to pairs of cohabitating trees*, draft of 2008 and journal version of 2016. T. J. Carlson and G. Wilken, *Tracking chains of Σ₂-elementarity*, APAL 163 (2012), 23–67. G. Wilken, *Pure patterns of order 2*, APAL 169 (2018), arXiv 1608.08421; *A glimpse of Σ₃-elementarity*, in: The Legacy of Kurt Schütte, Springer 2020; *Pure Σ₂-elementarity beyond the core*, APAL 172 (2021), arXiv 1710.01870. R. Hunter, *Well-orderedness of the Bashicu matrix system*, arXiv 2307.04606v3. **Not opened:** Kreisel's own text; the proofs in the 2018 text for two rows that Hunter cites (P進大好きbot; we saw a shortened copy with the statements).
