@@ -1,0 +1,11 @@
+AppCompDominance propext, Classical.choice, Quot.sound 19
+CommutatorSep propext, Classical.choice, Quot.sound 18
+LeftCompDichotomy propext, Classical.choice, Quot.sound 20
+LeftPowCompBounds propext, Classical.choice, Quot.sound 18
+PrefixListAdjunction propext, Classical.choice, Quot.sound 14
+RightAppSep propext, Classical.choice, Quot.sound 20
+RightCompCoinc propext, Classical.choice, Quot.sound 17
+RightCompCoincPairs propext, Classical.choice, Quot.sound 20
+StabCommutator propext 2
+StabCommutator propext, Classical.choice, Quot.sound 19
+TowerMonoidMulti propext, Classical.choice, Quot.sound 6
