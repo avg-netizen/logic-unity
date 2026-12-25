@@ -39,3 +39,5 @@ import LogicUnity.CrossRepo.RoadWeakBaseFinSepMain
 #check @LogicUnity.CrossRepo.WeakBase.Fsp.Tib.ti_all
 #check @LogicUnity.CrossRepo.WeakBase.Fsp.Tib.dv_sep
 #check @LogicUnity.CrossRepo.WeakBase.Fsp.Tib.sep_con
+#print axioms LogicUnity.CrossRepo.WeakBase.FinSep.finite_sep_pa
+#print axioms LogicUnity.CrossRepo.WeakBase.FinSep.pi1_fou
