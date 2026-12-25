@@ -1,0 +1,138 @@
+=== G6(a) ADVERSARIAL STRESS-TEST OF (6,2) TERMINALS BELOW initChild ===
+Total steps walked: 106817
+Total (6,2) terminals inspected: 1358
+
+--- Summary by (mode, status, head, copy_count, added) ---
+     400  ('raw_walks', 'ok', 'head>=3', 'copies=1', 'added=0')
+     200  ('raw_walks', 'ok', 'head>=3', 'copies=1', 'added=2')
+      46  ('under_walks', 'ok', 'head=0', 'copies=1', 'added=0')
+       2  ('under_walks', 'ok', 'head=0', 'copies=10', 'added=0')
+       1  ('under_walks', 'ok', 'head=0', 'copies=13', 'added=0')
+       1  ('under_walks', 'ok', 'head=0', 'copies=14', 'added=0')
+       7  ('under_walks', 'ok', 'head=0', 'copies=15', 'added=0')
+       1  ('under_walks', 'ok', 'head=0', 'copies=153', 'added=0')
+       1  ('under_walks', 'ok', 'head=0', 'copies=16', 'added=0')
+       4  ('under_walks', 'ok', 'head=0', 'copies=18', 'added=0')
+       1  ('under_walks', 'ok', 'head=0', 'copies=189', 'added=0')
+       1  ('under_walks', 'ok', 'head=0', 'copies=20', 'added=0')
+       2  ('under_walks', 'ok', 'head=0', 'copies=21', 'added=0')
+       1  ('under_walks', 'ok', 'head=0', 'copies=24', 'added=0')
+       1  ('under_walks', 'ok', 'head=0', 'copies=28', 'added=0')
+      23  ('under_walks', 'ok', 'head=0', 'copies=3', 'added=0')
+       1  ('under_walks', 'ok', 'head=0', 'copies=31', 'added=0')
+       3  ('under_walks', 'ok', 'head=0', 'copies=4', 'added=0')
+       2  ('under_walks', 'ok', 'head=0', 'copies=43', 'added=0')
+       9  ('under_walks', 'ok', 'head=0', 'copies=5', 'added=0')
+       4  ('under_walks', 'ok', 'head=0', 'copies=6', 'added=0')
+       1  ('under_walks', 'ok', 'head=0', 'copies=63', 'added=0')
+      15  ('under_walks', 'ok', 'head=0', 'copies=7', 'added=0')
+       1  ('under_walks', 'ok', 'head=0', 'copies=9', 'added=0')
+      26  ('under_walks', 'ok', 'head=2', 'copies=1', 'added=0')
+       1  ('under_walks', 'ok', 'head=2', 'copies=10', 'added=0')
+       1  ('under_walks', 'ok', 'head=2', 'copies=11', 'added=0')
+       2  ('under_walks', 'ok', 'head=2', 'copies=12', 'added=0')
+       7  ('under_walks', 'ok', 'head=2', 'copies=13', 'added=0')
+       1  ('under_walks', 'ok', 'head=2', 'copies=14', 'added=0')
+       1  ('under_walks', 'ok', 'head=2', 'copies=151', 'added=0')
+       4  ('under_walks', 'ok', 'head=2', 'copies=16', 'added=0')
+       1  ('under_walks', 'ok', 'head=2', 'copies=18', 'added=0')
+       1  ('under_walks', 'ok', 'head=2', 'copies=187', 'added=0')
+       2  ('under_walks', 'ok', 'head=2', 'copies=19', 'added=0')
+       1  ('under_walks', 'ok', 'head=2', 'copies=26', 'added=0')
+       2  ('under_walks', 'ok', 'head=2', 'copies=29', 'added=0')
+      11  ('under_walks', 'ok', 'head=2', 'copies=3', 'added=0')
+       2  ('under_walks', 'ok', 'head=2', 'copies=4', 'added=0')
+       2  ('under_walks', 'ok', 'head=2', 'copies=41', 'added=0')
+      15  ('under_walks', 'ok', 'head=2', 'copies=5', 'added=0')
+       1  ('under_walks', 'ok', 'head=2', 'copies=6', 'added=0')
+       1  ('under_walks', 'ok', 'head=2', 'copies=61', 'added=0')
+       2  ('under_walks', 'ok', 'head=2', 'copies=7', 'added=0')
+       2  ('under_walks', 'ok', 'head=2', 'copies=8', 'added=0')
+     196  ('under_walks', 'ok', 'head>=3', 'copies=1', 'added=0')
+     100  ('under_walks', 'ok', 'head>=3', 'copies=1', 'added=2')
+       4  ('under_walks', 'ok', 'head>=3', 'copies=10', 'added=0')
+      10  ('under_walks', 'ok', 'head>=3', 'copies=11', 'added=0')
+       4  ('under_walks', 'ok', 'head>=3', 'copies=12', 'added=0')
+       5  ('under_walks', 'ok', 'head>=3', 'copies=13', 'added=0')
+       3  ('under_walks', 'ok', 'head>=3', 'copies=14', 'added=0')
+       3  ('under_walks', 'ok', 'head>=3', 'copies=15', 'added=0')
+       3  ('under_walks', 'ok', 'head>=3', 'copies=16', 'added=0')
+       2  ('under_walks', 'ok', 'head>=3', 'copies=17', 'added=0')
+       1  ('under_walks', 'ok', 'head>=3', 'copies=18', 'added=0')
+      17  ('under_walks', 'ok', 'head>=3', 'copies=2', 'added=0')
+       2  ('under_walks', 'ok', 'head>=3', 'copies=20', 'added=0')
+       1  ('under_walks', 'ok', 'head>=3', 'copies=21', 'added=0')
+       5  ('under_walks', 'ok', 'head>=3', 'copies=22', 'added=0')
+       1  ('under_walks', 'ok', 'head>=3', 'copies=23', 'added=0')
+       5  ('under_walks', 'ok', 'head>=3', 'copies=24', 'added=0')
+       1  ('under_walks', 'ok', 'head>=3', 'copies=25', 'added=0')
+       5  ('under_walks', 'ok', 'head>=3', 'copies=26', 'added=0')
+       1  ('under_walks', 'ok', 'head>=3', 'copies=27', 'added=0')
+       3  ('under_walks', 'ok', 'head>=3', 'copies=29', 'added=0')
+      55  ('under_walks', 'ok', 'head>=3', 'copies=3', 'added=0')
+       4  ('under_walks', 'ok', 'head>=3', 'copies=31', 'added=0')
+       3  ('under_walks', 'ok', 'head>=3', 'copies=33', 'added=0')
+       1  ('under_walks', 'ok', 'head>=3', 'copies=34', 'added=0')
+       2  ('under_walks', 'ok', 'head>=3', 'copies=35', 'added=0')
+       1  ('under_walks', 'ok', 'head>=3', 'copies=36', 'added=0')
+       4  ('under_walks', 'ok', 'head>=3', 'copies=37', 'added=0')
+       1  ('under_walks', 'ok', 'head>=3', 'copies=38', 'added=0')
+       5  ('under_walks', 'ok', 'head>=3', 'copies=39', 'added=0')
+      14  ('under_walks', 'ok', 'head>=3', 'copies=4', 'added=0')
+       2  ('under_walks', 'ok', 'head>=3', 'copies=41', 'added=0')
+      29  ('under_walks', 'ok', 'head>=3', 'copies=5', 'added=0')
+       1  ('under_walks', 'ok', 'head>=3', 'copies=53', 'added=0')
+       2  ('under_walks', 'ok', 'head>=3', 'copies=55', 'added=0')
+       2  ('under_walks', 'ok', 'head>=3', 'copies=57', 'added=0')
+       1  ('under_walks', 'ok', 'head>=3', 'copies=59', 'added=0')
+       8  ('under_walks', 'ok', 'head>=3', 'copies=6', 'added=0')
+      17  ('under_walks', 'ok', 'head>=3', 'copies=7', 'added=0')
+       8  ('under_walks', 'ok', 'head>=3', 'copies=8', 'added=0')
+      12  ('under_walks', 'ok', 'head>=3', 'copies=9', 'added=0')
+
+--- Source row shapes copied by (6,2) terminals ---
+     300  src=((7, 3),)  completes=True
+     214  src=((24, 12),)  completes=False
+     208  src=((12, 6),)  completes=False
+     184  src=((4, 1),)  completes=False
+      80  src=((4, 1), (5, 2), (6, 2))  completes=False
+      57  src=((8, 4),)  completes=False
+      51  src=((4, 1), (5, 2), (6, 2), (5, 2), (6, 2))  completes=False
+      29  src=((4, 1), (5, 2), (6, 2), (5, 2), (6, 2), (5, 2), (6, 2))  completes=False
+      17  src=((8, 4), (10, 5))  completes=False
+      12  src=((4, 1), (5, 2), (6, 2), (6, 3))  completes=False
+       9  src=((4, 1), (5, 2), (6, 2), (5, 2), (6, 2), (5, 2), (6, 2), (5, 2), (6, 2), (5, 2), (6, 2))  completes=False
+       9  src=((4, 1), (5, 2), (6, 2), (5, 2), (6, 2), (5, 2), (6, 2), (5, 2), (6, 2))  completes=False
+       8  src=((8, 4), (10, 5), (10, 5))  completes=False
+       8  src=((4, 1), (5, 2), (6, 2), (5, 2), (6, 2), (5, 2), (6, 2), (5, 2), (6, 2), (5, 2), (6, 2), (5, 2), (6, 2))  completes=False
+       7  src=((4, 1), (5, 2), (6, 2), (6, 3), (5, 2), (6, 2))  completes=False
+       6  src=((8, 4), (10, 5), (10, 5), (10, 5))  completes=False
+       6  src=((4, 1), (5, 2), (6, 2), (6, 3), (6, 3), (5, 2), (6, 2), (6, 3), (6, 3), (5, 2), (6, 2), (6, 3), (6, 3), (5, 2), (6, 2), (6, 3), (5, 2), (6, 2), (6, 3), (5, 2), (6, 2), (6, 3), (5, 2), (6, 2), (5, 2), (6, 2))  completes=False
+       5  src=((4, 1), (5, 2), (6, 2), (6, 3), (6, 3), (6, 3), (5, 2), (6, 2), (6, 3), (6, 3), (6, 3), (5, 2), (6, 2), (6, 3), (6, 3), (6, 3), (5, 2), (6, 2), (6, 3), (6, 3), (5, 2), (6, 2), (6, 3), (5, 2), (6, 2), (6, 3), (5, 2), (6, 2), (6, 3), (5, 2), (6, 2))  completes=False
+       5  src=((4, 1), (5, 2), (6, 2), (6, 3), (6, 3), (6, 3), (5, 2), (6, 2), (6, 3), (6, 3), (6, 3), (5, 2), (6, 2), (6, 3), (6, 3), (6, 3), (5, 2), (6, 2), (6, 3), (6, 3), (5, 2), (6, 2), (6, 3), (5, 2), (6, 2), (6, 3), (5, 2), (6, 2), (6, 3))  completes=False
+       5  src=((4, 1), (5, 2), (6, 2), (5, 2), (6, 2), (5, 2), (6, 2), (5, 2), (6, 2), (5, 2), (6, 2), (5, 2), (6, 2), (5, 2), (6, 2))  completes=False
+
+--- Exact completion shapes (copied_shape, T_len, overshoot, t_zones, new_shapes) ---
+     300  ((7, 3), 2, False, ('=x1', '=x0'), ((8, 4), (10, 5), (11, 5)))
+
+--- Anomalies (blocked / head<3 / copy_count!=1): 5 ---
+  ANOMALY: ('under_walks', 1, 7, {'blocked': False, 'head_ok': False, 'copy_count': 1, 'added': 0, 'src_shapes': ((4, 1),), 'comp_details': [], 'x0': 0, 'x1': 1, 'lo': 2, 'hi': 3, 'n': 4, 's': (0, 1, 2, 3, 4, 5)})
+    tail: [((0, 1, 2), 1), ((0, 1, 2, 3), 1), ((0, 1, 2, 3, 4), 2), ((0, 1, 2, 3, 4, 5), 2)]
+  ANOMALY: ('under_walks', 2, 3, {'blocked': False, 'head_ok': False, 'copy_count': 1, 'added': 0, 'src_shapes': ((4, 1),), 'comp_details': [], 'x0': 0, 'x1': 1, 'lo': 2, 'hi': 3, 'n': 4, 's': (0, 1, 2, 3, 4, 5)})
+    tail: [((0, 1, 2), 1), ((0, 1, 2, 3), 1), ((0, 1, 2, 3, 4), 2), ((0, 1, 2, 3, 4, 5), 2)]
+  ANOMALY: ('under_walks', 3, 45, {'blocked': False, 'head_ok': True, 'copy_count': 39, 'added': 0, 'src_shapes': ((8, 4), (10, 5), (12, 6), (12, 6), (12, 6), (10, 5), (12, 6), (12, 6), (12, 6), (10, 5), (12, 6), (12, 6), (12, 6), (10, 5), (12, 6), (12, 6), (10, 5), (12, 6), (12, 6), (10, 5), (12, 6), (12, 6), (10, 5), (12, 6), (12, 6), (10, 5), (12, 6), (12, 6), (10, 5), (12, 6), (12, 6), (10, 5), (12, 6), (12, 6), (10, 5), (12, 6), (10, 5), (10, 5), (10, 5)), 'comp_details': [], 'x0': 7, 'x1': 8, 'lo': 9, 'hi': 48, 'n': 49, 's': (7, 8, 9, 48, 49, 50)})
+    tail: [((0, 1, 2, 3, 5, 6, 7, 8, 9, 40, 42, 43), 6), ((0, 1, 2, 3, 5, 7, 8, 9, 43, 44), 5), ((0, 1, 2, 3, 5, 6, 7, 8, 9, 43, 44, 45), 6), ((0, 1, 2, 3, 5, 7, 8, 9, 45, 46), 5), ((0, 1, 2, 3, 5, 7, 8, 9, 46, 47), 5), ((0, 1, 2, 3, 5, 7, 8, 9, 47, 48), 5), ((7, 8, 9, 48, 49), 2), ((7, 8, 9, 48, 49, 50), 2)]
+  ANOMALY: ('under_walks', 3, 51, {'blocked': False, 'head_ok': True, 'copy_count': 38, 'added': 0, 'src_shapes': ((8, 4), (10, 5), (12, 6), (12, 6), (12, 6), (10, 5), (12, 6), (12, 6), (12, 6), (10, 5), (12, 6), (12, 6), (12, 6), (10, 5), (12, 6), (12, 6), (10, 5), (12, 6), (12, 6), (10, 5), (12, 6), (12, 6), (10, 5), (12, 6), (12, 6), (10, 5), (12, 6), (12, 6), (10, 5), (12, 6), (12, 6), (10, 5), (12, 6), (12, 6), (10, 5), (12, 6), (10, 5), (10, 5)), 'comp_details': [], 'x0': 7, 'x1': 8, 'lo': 9, 'hi': 47, 'n': 48, 's': (7, 8, 9, 47, 48, 49)})
+    tail: [((0, 1, 2, 3, 5, 6, 7, 8, 9, 40, 41, 42), 6), ((0, 1, 2, 3, 5, 6, 7, 8, 9, 40, 42, 43), 6), ((0, 1, 2, 3, 5, 7, 8, 9, 43, 44), 5), ((0, 1, 2, 3, 5, 6, 7, 8, 9, 43, 44, 45), 6), ((0, 1, 2, 3, 5, 7, 8, 9, 45, 46), 5), ((0, 1, 2, 3, 5, 7, 8, 9, 46, 47), 5), ((7, 8, 9, 47, 48), 2), ((7, 8, 9, 47, 48, 49), 2)]
+  ANOMALY: ('under_walks', 3, 53, {'blocked': False, 'head_ok': True, 'copy_count': 37, 'added': 0, 'src_shapes': ((8, 4), (10, 5), (12, 6), (12, 6), (12, 6), (10, 5), (12, 6), (12, 6), (12, 6), (10, 5), (12, 6), (12, 6), (12, 6), (10, 5), (12, 6), (12, 6), (10, 5), (12, 6), (12, 6), (10, 5), (12, 6), (12, 6), (10, 5), (12, 6), (12, 6), (10, 5), (12, 6), (12, 6), (10, 5), (12, 6), (12, 6), (10, 5), (12, 6), (12, 6), (10, 5), (12, 6), (10, 5)), 'comp_details': [], 'x0': 9, 'x1': 47, 'lo': 48, 'hi': 85, 'n': 86, 's': (9, 47, 48, 85, 86, 87)})
+    tail: [((0, 1, 2, 3, 5, 9, 47, 48, 79, 80), 5), ((0, 1, 2, 3, 5, 6, 9, 47, 48, 79, 80, 81), 6), ((0, 1, 2, 3, 5, 6, 9, 47, 48, 79, 81, 82), 6), ((0, 1, 2, 3, 5, 9, 47, 48, 82, 83), 5), ((0, 1, 2, 3, 5, 6, 9, 47, 48, 82, 83, 84), 6), ((0, 1, 2, 3, 5, 9, 47, 48, 84, 85), 5), ((9, 47, 48, 85, 86), 2), ((9, 47, 48, 85, 86, 87), 2)]
+
+--- Predecessor Overshoot Witnesses (chain_end < stop): 0 ---
+
+--- Long Completion Witnesses (|T| >= 2): 5 ---
+  LONG COMP [raw_walks t=0 s=0] last=(3, 5, 6, 7, 8, 9)/2, cd={'copied_shape': (7, 3), 'gap': (2, 6), 'T_len': 2, 'overshoot': False, 'chain_end_rel': 'exact', 't_zones': ('=x1', '=x0'), 'new_shapes': ((8, 4), (10, 5), (11, 5))}
+    tail: [((0, 1, 2), 1), ((0, 1, 2, 3), 1), ((0, 1, 2, 3, 4), 2), ((0, 1, 2, 3, 4, 5), 2), ((0, 1, 2, 3, 5, 6), 3), ((0, 1, 2, 3, 5, 6, 7), 3), ((3, 5, 6, 7, 8), 2), ((3, 5, 6, 7, 8, 9), 2)]
+  LONG COMP [raw_walks t=1 s=0] last=(3, 5, 6, 7, 8, 9)/2, cd={'copied_shape': (7, 3), 'gap': (2, 6), 'T_len': 2, 'overshoot': False, 'chain_end_rel': 'exact', 't_zones': ('=x1', '=x0'), 'new_shapes': ((8, 4), (10, 5), (11, 5))}
+    tail: [((0, 1, 2), 1), ((0, 1, 2, 3), 1), ((0, 1, 2, 3, 4), 2), ((0, 1, 2, 3, 4, 5), 2), ((0, 1, 2, 3, 5, 6), 3), ((0, 1, 2, 3, 5, 6, 7), 3), ((3, 5, 6, 7, 8), 2), ((3, 5, 6, 7, 8, 9), 2)]
+  LONG COMP [raw_walks t=2 s=0] last=(3, 5, 6, 7, 8, 9)/2, cd={'copied_shape': (7, 3), 'gap': (2, 6), 'T_len': 2, 'overshoot': False, 'chain_end_rel': 'exact', 't_zones': ('=x1', '=x0'), 'new_shapes': ((8, 4), (10, 5), (11, 5))}
+    tail: [((0, 1, 2), 1), ((0, 1, 2, 3), 1), ((0, 1, 2, 3, 4), 2), ((0, 1, 2, 3, 4, 5), 2), ((0, 1, 2, 3, 5, 6), 3), ((0, 1, 2, 3, 5, 6, 7), 3), ((3, 5, 6, 7, 8), 2), ((3, 5, 6, 7, 8, 9), 2)]

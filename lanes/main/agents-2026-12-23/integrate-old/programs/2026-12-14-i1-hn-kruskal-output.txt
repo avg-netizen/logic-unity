@@ -1,0 +1,30 @@
+HN census k <= 5: 100 exact, 44 inferred
+
+=== R1: Ordered-forest Kruskal (exact HN, k <= 5) ===
+  pairs=1156, non_prefix=603, violations=76
+  VIOLATION: P=(0, 1, 0) (rank w + 1) <= Q=(0, 0, 1) (rank w) via True
+  VIOLATION: P=(0, 1, 0) (rank w + 1) <= Q=(0, 0, 0, 1) (rank w) via True
+  VIOLATION: P=(0, 1, 0) (rank w + 1) <= Q=(0, 0, 0, 2) (rank w) via True
+  VIOLATION: P=(0, 1, 0) (rank w + 1) <= Q=(0, 0, 0, 0, 1) (rank w) via True
+  VIOLATION: P=(0, 1, 0) (rank w + 1) <= Q=(0, 0, 0, 0, 2) (rank w) via True
+
+=== R2: Linear-order-preserving Kruskal (exact LCA) (exact HN, k <= 5) ===
+  pairs=799, non_prefix=346, violations=0
+
+=== R3: Linear-order-preserving poset embedding (exact HN, k <= 5) ===
+  pairs=898, non_prefix=445, violations=0
+
+=== R4: Linear-order-preserving strict-parent embedding (exact HN, k <= 5) ===
+  pairs=772, non_prefix=319, violations=0
+
+=== Explicit HN Antichain {A_n} under R3 (hence R2, R4) ===
+  A_2 (k=10): (0, 1, 0, 2, 0, 3, 0, 5, 7, 9)
+  A_3 (k=12): (0, 1, 0, 2, 0, 3, 0, 5, 0, 7, 9, 11)
+  A_4 (k=14): (0, 1, 0, 2, 0, 3, 0, 5, 0, 7, 0, 9, 11, 13)
+  A_5 (k=16): (0, 1, 0, 2, 0, 3, 0, 5, 0, 7, 0, 9, 0, 11, 13, 15)
+  R3 antichain verified for n=2..5: True
+
+=== R2/R3/R4 on ALL 144 ranked (exact+inferred) HN patterns (k <= 5) ===
+  mode=kruskal: violations=0
+  mode=poset: violations=0
+  mode=parent: violations=0

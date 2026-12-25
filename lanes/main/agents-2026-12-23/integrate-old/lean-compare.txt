@@ -1,0 +1,137 @@
+files 17904
+## processed/2026-12-15-RnKappaIndexOmegaOmega.lean decls 18 same 1 renamed 0 same-name-other-statement 2 new 15  
+   best: [('RnIndexOmegaOmega.lean', 1)]
+   diff: Cov.mono_left epsilon_omega_omega_le_valueIndex_nu
+   new: wall_lt_of_lt_of_rows1 valueIndex_le_root exists_canonical_lh_root rank_valueIndex epsilon_dvd_valueIndex_of_pat epsilon_le_valueIndex_of_pat epsilon_omega_pow_le_valueIndex_of_level sibling_mem_canonicalRange siblingVal epsilon_omega_pow_le_valueIndex_sibling epsilon_omega_le_valueIndex_sibling_one lt_answer_of_le_epsilon_omega_omega exists_hasValueU_of_le_epsilon_omega_omega valueIndex_sibling_eq_of_upper valueIndex_nu_eq_of_upper
+## processed/2026-12-15-R3BeyondCoreBound.lean decls 16 same 2 renamed 4 same-name-other-statement 0 new 10  
+   best: [('R3CoreAgreement.lean', 6)]
+   diff: 
+   new: S2_coreAgreement S2_valueIs no_rowOne_across_coreBound no_rowTwo_across_coreBound exists_rowTwo_clique_below clique_covers unmarked_lt_of_rowTwo_cofinal coreBound_le_rowTwo_pred_of_cofinal coreAgreement_R3 unmarked_valueIs_R3
+## processed/2026-12-15-RnQ2Phi20TotalEncoder.lean decls 57 same 12 renamed 3 same-name-other-statement 11 new 31  
+   best: [('RnIndexOmegaOmega.lean', 12), ('RnPhiTwoZero.lean', 3), ('RnVeblenOmega.lean', 1)]
+   diff: Stage Stage.rank_idx Stage.base PatS.lt InsideS.lt PatS.ex idxS valS CovS.le CovS.ex Stage.next
+   new: Stage.reflect_at Stage.rank_ord PatS InsideS idxS_replicate_append insideS_replicate keyS TmS CovS twS valS_twS repS valS_repS wrapS_reflect repS_cofinal twS_cofinal domS patS_cofinal_of_two_succ covS_cofinal_of_two_succ stage_next_height epsTower epsTower_strictMono epsTower_lt_phi20 phi20_le_iSup_epsTower towerStage towerStage_height phi20_le_two_succ_source phi20_le_idxBelow_of_two_succ q2Canonical phi20_lt_q2Value phi20_le_valueIndex_q2
+## processed/2026-12-15-RnPhiTwoZero.lean decls 50 same 31 renamed 0 same-name-other-statement 13 new 6  
+   best: [('RnPhiTwoZero.lean', 13), ('RnSigmaOmegaOmega.lean', 10), ('RnVeblenOmega.lean', 7)]
+   diff: Tm Cov Pat Inside Pat.lt Pat.ex val Tm.gens pattern_lemma epsilon_dvd_source epsilon_le_source epsilon_dvd_idxBelow
+   new: epsTm val_epsTm tw_gens fork_cofinal fork_pat veblen_two_zero_eq_iSup
+## processed/2026-12-15-RnBeyondCore.lean decls 27 same 27 renamed 0 same-name-other-statement 0 new 0  
+   best: [('RnBeyondCore.lean', 27)]
+   diff: 
+   new: 
+## processed/2026-12-15-RnPhiOmegaZero.lean decls 61 same 20 renamed 4 same-name-other-statement 21 new 16  
+   best: [('RnVeblenOmega.lean', 18), ('RnSigmaOmegaOmega.lean', 5), ('RnDepthTwoPatterns.lean', 2)]
+   diff: omega0_opow_veblen_of_pos iterate_veblen_lt veblen_omega_zero_eq_iSup Fork Fork.lt Fork.rowTwo Fork.ex Tm Cov Pat Pat.lt Pat.ex
+   new: veblen_natCast_succ veblen_succ_zero_eq_nfp veblen_succ_succ_eq_nfp veblen_succ_isSuccLimit add_one_lt_veblen_succ veblen_split val_iter iter_cofinal pat_covers_below_target pat_nil_of_fork veblen_succ_zero_dvd_fork veblen_succ_zero_le_fork veblen_succ_zero_dvd_idxBelow_fork veblen_succ_zero_le_idxBelow_fork p3_cofinal_rowTwo p3_exists_fork
+## processed/2026-12-15-RnBeyondCoreFirstPair.lean decls 53 same 53 renamed 0 same-name-other-statement 0 new 0  
+   best: [('RnBeyondCoreFirstPair.lean', 36), ('RnBeyondCore.lean', 17), ('RnBeyondCoreOmegaPowOmega.lean', 3)]
+   diff: 
+   new: 
+## processed/2026-12-15-RnVeblenOmega.lean decls 94 same 75 renamed 1 same-name-other-statement 4 new 14  
+   best: [('RnVeblenOmega.lean', 71), ('RnChainVeblenCube.lean', 8), ('RnGammaZero.lean', 4)]
+   diff: g0Code g0Code_second g0Value_spec g0Canon
+   new: RealizesG0 toG0Idx fromG0Idx g0Value_attained g0_cofinal g0_patOmega veblen_omega_succ_dvd_g0_source veblen_omega_succ_le_g0_source veblen_omega_succ_dvd_idxBelow_g0_source veblen_omega_succ_le_idxBelow_g0_source veblen_omega_succ_lt_g0Value veblen_omega_succ_le_valueIndex_g0 veblen_omega_succ_lt_canonicalAnswer veblen_omega_succ_lt_unmarkedOrderType
+## processed/2026-12-15-RnChain2Veblen.lean decls 80 same 36 renamed 0 same-name-other-statement 27 new 17  
+   best: [('RnChainVeblenCube.lean', 29), ('RnVeblenOmega.lean', 8), ('RnGammaZero.lean', 7)]
+   diff: Lvl Lvl.toOrd Lvl.toOrd_pos_of_ne_zero list_foldr_veblen_lt_zero list_foldr_veblen_le veblen_omega_split PatBase PatBaseFin.lt PatBaseLim.lt PatBase.lt PatBaseFin.ex PatBaseLim.ex
+   new: list_Iio_omega0_bound veblen_omega_mul_two_eq_iSup PatBaseFin PatBaseLim exists_fork_below_b chain2_param_reflect chain2_exists_patBase_lim veblen_omega_mul_two_dvd_chain2 veblen_omega_mul_two_le_chain2 veblen_omega_mul_two_dvd_idxBelow_chain2 veblen_omega_mul_two_le_idxBelow_chain2 chain2Code_first chain2Code_second veblen_omega_mul_two_lt_chain2Value veblen_omega_mul_two_le_valueIndex_chain2 veblen_omega_mul_two_lt_canonicalAnswer veblen_omega_mul_two_lt_unmarkedOrderType
+## processed/2026-12-15-RnChainVeblenCube.lean decls 111 same 111 renamed 0 same-name-other-statement 0 new 0  
+   best: [('RnChainVeblenCube.lean', 111), ('RnVeblenOmega.lean', 8), ('RnGammaZero.lean', 5)]
+   diff: 
+   new: 
+## processed/2026-12-15-RnBeyondCoreSerial.lean decls 78 same 49 renamed 0 same-name-other-statement 6 new 23  
+   best: [('RnBeyondCoreFirstPair.lean', 32), ('RnBeyondCore.lean', 17), ('RnBeyondCoreOmegaPowOmega.lean', 3)]
+   diff: T₁ unique_rowTwo_target_coreBound_mul_omega coreBound_mul_omega_sq_lt_of_cofinal_rowTwo coreBound_mul_omega_sq_lt_third_source rowTargets3_above_coreBound_mul_omega_sq agreement_through_coreBound_mul_omega_sq
+   new: T₁_eq T₁_pos mul_omega_lt_T₁ not_rowTwo_from_coreBound_mul_nat not_rowOne_from_T1 cross_T1 no_rowTwo_crossing_T1 constAbove_T1 T1_shift T1_mul_shift no_rowTwo_crossing_T1_mul one_add_omega T1_mul_eq T1_mul_add_omega T1_mul_add_T1 coreBound_mul_omega_mul_rowOne_all coreBound_mul_omega_mul_rowTwo_succ unique_rowTwo_target_serial unique_rowTwo_pred_serial T1_mul_lt_mul_omega_sq exists_T1_block_of_lt_omega_sq no_rowTwo_pred_coreBound_mul_omega_sq serial_pairs_in_R3
+## processed/2026-12-15-RnBeyondCoreOmegaSq.lean decls 77 same 77 renamed 0 same-name-other-statement 0 new 0  
+   best: [('RnBeyondCoreFirstPair.lean', 32), ('RnBeyondCoreOmegaSq.lean', 28), ('RnBeyondCore.lean', 17)]
+   diff: 
+   new: 
+## processed/2026-12-15-RnTernaryVeblen.lean decls 139 same 136 renamed 0 same-name-other-statement 3 new 0  
+   best: [('RnTernaryVeblen.lean', 136), ('DotWilkenBridgeDisjointRank.lean', 62), ('DotWilkenBridgeSeededDisjointRank.lean', 58)]
+   diff: chain2Code chain2Value chain2Canon
+   new: 
+## processed/2026-12-15-RnBeyondCoreOmegaPowOmega.lean decls 69 same 69 renamed 0 same-name-other-statement 0 new 0  
+   best: [('RnBeyondCoreOmegaPowOmega.lean', 62), ('RnBeyondCore.lean', 7), ('RnBeyondCoreOmegaFork.lean', 4)]
+   diff: 
+   new: 
+## processed/2026-12-15-RnBeyondCoreInfiniteFork.lean decls 38 same 4 renamed 1 same-name-other-statement 8 new 25  
+   best: [('RnBeyondCoreOmegaFork.lean', 5), ('RnBeyondCoreOmegaPowOmega.lean', 4), ('RnBeyondCoreFirstPair.lean', 3)]
+   diff: Lω_pos block_no_rowOne_above decompose_blocks L_below_const_and_no_rowTwo L_block_shift L_no_rowOne_above_T Lω_rowOne_all InfInner.no_rowOne_above
+   new: Lω_add_mul_omega sigma_one rows1_limit_right L_blocks_all Lω_const_lt Lω_no_rowTwo_crossing Lω_noShort_above InfInner infInner_zero infInner_step infInner_all Lω_rowTwo_branch Lω_rowTwo_targets_below_omega Lω_branch_unique_pred Lω_branch_not_rowOne Lω_block_shift rowTwo_limit_right Lω_rowTwo_limit Lω_limit_unique_pred coreBound_mul_omega_pow_omega_add_omega_lt_of_cofinal_rowTwo coreBound_mul_omega_pow_omega_add_omega_lt_third_source rowTargets3_above_coreBound_mul_omega_pow_omega_add_omega agreement_through_coreBound_mul_omega_pow_omega_add_omega infinite_fork_in_R3 infinite_fork_limit_in_R3
+## processed/2026-12-15-RnTernaryOmegaSq.lean decls 124 same 1 renamed 0 same-name-other-statement 66 new 57  
+   best: [('DotWilkenBridgeSeededDisjointRank.lean', 1), ('DotWilkenBridgeDisjointRank.lean', 1), ('DotWilkenBridgeGenericSeededRank.lean', 1)]
+   diff: list_foldr_sec_le Chain Chain.lt Chain.rowTwo Chain.rowOne Chain.ex PM PM.lt PM.rowTwo PM.rowOne PM.ex ex_alt_reflect
+   new: secM tvebM phiOmegaMul phiOmegaSq00 secM_zero_zero secM_normal secM_pos tvebM_eq_V secM_eq_V secM_mul_zero_eq_phiOmegaMul tvebM_zero_zero_eq_veblen tvebM_pos secM_succ_eq omega0_opow_tvebM omega0_opow_secM omega0_opow_phiOmegaMul omega0_opow_phiOmegaSq00 secM_fp_of_lt secM_lt_secM_succ_zero secM_le_secM_next omega0_mul_succ_isLimit lt_omega0_mul_succ_iff list_Iio_mul_succ_bound rangeHierarchy_limit_deriv_local secM_limit_split phiOmegaMul_succ_eq_iSup omega0_sq_eq phiOmegaSq00_eq_iSup phiOmega00_lt_phiOmegaSq00 PM_chain_upgrade chain_PM PM_below_of_rowOne renM renM_scope renM_eval eval_congrM leRangeM leRangeM_scope leRangeM_eval PM_alt_reflect
+## processed/2026-12-15-RnBeyondCoreOmegaSucc.lean decls 68 same 4 renamed 2 same-name-other-statement 16 new 46  
+   best: [('RnBeyondCoreOmegaFork.lean', 5), ('RnBeyondCoreOmegaPowOmega.lean', 4), ('RnBeyondCoreShiftWall.lean', 3)]
+   diff: Bω Mω Bω_zero Bω_succ Lω_pos Bω_strictMono Bω_lt_Mω Lω_lt_Mω exists_Bω_gt_of_lt_Mω Lω_rowOne_all no_rowOne_from_interior_core Bω_block_shift
+   new: Wω Bω_eq_mul Mω_eq_mul coreBound_lt_Lω Lω_lt_Bω_succ Mω_pos Wω_pos coreBound_le_Wω Mω_isLimit Lω_isLimit add_lt_Lω Wω_mul_omega_eq Wω_lt_Lω1 Wω_mul_nat_lt_Lω1 Lω_noShort_above OmegaForkStage omegaFork_zero decompose_Bω const_on_next_Bω_block L_block_const omegaFork_succ omegaFork_all Bω_rowTwo Bω_unique_pred Bω_not_rowOne Lω_rowTwo_lt_Mω_iff Mω_not_rowOne_above decompose_add_core_blocks exists_mul_block_of_lt_mul_omega no_p3_from_below_T Lω_not_rowTwo_above_Mω not_rows1_of_succ Wω_shiftWall Wω_shift Wω_mul_nat_shiftWall Wω_mul_nat_shift Lω1_rowOne_all no_rowTwo_pred_Lω1 Wω_lt_of_cofinal_rowTwo Lω1_lt_of_cofinal_rowTwo
+## processed/2026-12-15-RnAckermannVeblen.lean decls 130 same 11 renamed 0 same-name-other-statement 67 new 52  
+   best: [('RnSmallVeblenOrdinal.lean', 11), ('RnChainVeblenCube.lean', 3), ('RnTernaryVeblen.lean', 1)]
+   diff: ex_alt_reflect Refl.rowOne Refl.ex Refl_iter_rowTwo Refl_iter_ex Chain1.lt Chain1.rowTwo Chain1.rowOne Chain1.ex val lvlOrd val_node
+   new: sec1 tveb1 ackOrd sec1_zero_eq sec1_normal sec1_pos sec1_eq_rangeHierarchy sec1_succ_eq tveb1_eq_V tveb1_zero_eq_sec1 tveb1_pos omega0_opow_tveb1 sec1_fix_of_lt sec1_le_of_le list_foldr_sec1_le sec1_limit_split sec1_diag_normal ackOrd_eq_deriv ackOrd_eq_iSup omega0_opow_ackOrd phiOmegaSq00_lt_ackOrd Chain1 Chain2 Chain2_refl2 ATm secOrd secOrd_succ secOrd_pos_of_ne_nil secOrd_zero_of_ne_nil secOrd_or_lvlOrd_pos omega0_opow_tveb1_node add_one_lt_tveb1_node Cov_appTm iterAck val_iterAck_ge dom_base_sec_lim iterAck_cofinal ackOrd_dvd_refl2 ackOrd_dvd_idxBelow_refl2 ackOrd_dvd_chain4
+## processed/not-filed-2026-12-18/2026-12-16-RnBeyondCoreEps0.lean decls 115 same 18 renamed 1 same-name-other-statement 17 new 79  
+   best: [('RnBeyondCoreOmegaPowOmegaSq.lean', 12), ('DoubleTreeRequestGrammar.lean', 4), ('RnBeyondCoreOmegaPowOmega.lean', 3)]
+   diff: lh1 dp1 le_lh1 add_lt_eps0 ord_sub_le_sub rows2_trans L Y T L_pos coreBound_le_T two_mul_omega0
+   new: add_coreBound_of_lt eps0_lt_coreBound lh1_eq_endpointNF dp1_eq_principalSum add_dp1_eq_lh1 lh1_lt_eps0 dp1_lt_eps0 dp1_lt_coreBound dp1_add_coreBound lh1_lt_opow lt_opow_of_lt_eps0 pureR2_isLh_lh1 pureR2_rows1_iff_lh1 pureR2_rows1_add_iff dp1_zero dp1_succ lastExponent_lt_bound add_dp1_lt_self_of_lt lastExponent_addAux lastExponent_add_of_ne_zero dp1_add_of_pos lh1_add_of_pos add_principal_mul_nat lh1_le_principalSum dp1_hardWall lh1_nested exists_lt_forall_dp1_lt rows1_add_iff_of_lt_eps0 not_rows2_of_lt_eps0 Cov1Step Cov1 Cov1Chain cov1_oadd_iff cov1Chain_le cov1_le_end cov1_le_of_lt_eps0 cov1_add_witness cov1_exists_finset cov1_shift_fwd cov1_shift_bwd
+## processed/not-filed-2026-12-18/2026-12-16-HardyVisibilitySVO.lean decls 78 same 1 renamed 0 same-name-other-statement 7 new 70  
+   best: [('HardyVisibilityGamma0.lean', 1)]
+   diff: O stepFn stepFn_normal stepS lexLt_append_left towerS le_of_range_subset
+   new: splitLastNZ splitLastNZ_spec stepFn_zero_eq stepFn_succ_eq stepFn_pos mem_range_V_succ_iff stepFn_fix_of_V_succ V_F_opow_eq V_F_isSuccLimit existsUnique_atom_nf prinNF prinNF_spec prinNF_unique prevV stepAuxS fsS pvS prinS fsS_canon prinS_of_nf fsS_V_of_nf veblen_eq_V_singleton gamma0_eq_svoStep_one gamma0_lt_svo fsS_eq_gamma0 V_eq_opow opow_eq_of_mem_range_V isSuccLimit_V_of_nz isSuccLimit_V_of_pos isNormal_stepFn right_le_stepFn stepFn_eq_fixedAt_iff isSuccLimit_stepFn_of_pos V_lt_of_last_lt V_le_of_last_le coord_lt_V_of_pos_after lt_mono_posS fsS_pos fsS_lt fsS_mono
+## processed/not-filed-2026-12-18/2026-12-16-TransfiniteVeblenFundSys.lean decls 91 same 2 renamed 0 same-name-other-statement 14 new 75  
+   best: [('TransfiniteVeblenCodeExample.lean', 2), ('EffectivePolynomialVeblenExample.lean', 1), ('DeepTermCompare6Arith.lean', 1)]
+   diff: not_isSuccLimit_add_one eval_eq_zero_iff isLimit succ succ_spec pred pred_spec pred_succ succ_pred add add_spec le_V
+   new: good_one isSuccLimit_add_right_of_limit eval_pos_of_ne_zero eval_atom_eps one_lt_eval_atom isSuccLimit_eval_atom isSucc isLimit_iff isSucc_iff code_trichotomy succ_ne_zero add_opow_absorbs mkAtom mkAtom_spec mkV mkV_spec le_sec V_F_normal V_F_pos V_F_fix_of_sec isSuccLimit_of_V_F_sec one_lt_of_V_F_sec lt_V_F_succ sec_zero_le_of_range sec_succ_le_of_range iSup_tail_eq isNormal_map_iSup_nat sec_limit_arg fixAll_iSup_of_eventually sec_limit_coef sec_zero_succ_coef sec_succ_pos_succ_coef sec_limit_pos_succ_coef mkTerm mkTerm_spec isAtomBool isAtomBool_eq_true_iff splitLast_eq_some splitLast_spec sizeOf_lt_of_splitLast
+## processed/not-filed-2026-12-18/2026-12-16-RnDoubleKruskalBuchholz.lean decls 226 same 226 renamed 0 same-name-other-statement 0 new 0  
+   best: [('DotBuchholzReferenceSource.lean', 226)]
+   diff: 
+   new: 
+## processed/not-filed-2026-12-18/2026-12-16-RnDilatorBachmannHoward.lean decls 143 same 1 renamed 0 same-name-other-statement 23 new 119  
+   best: [('ZetaCaps.lean', 1), ('ZetaTransfiniteCaps.lean', 1)]
+   diff: toT ofT map_congr Trace Eval lt instLinearOrder Dilator ord le_ord Rep rep
+   new: ofT_toT toT_ofT toT_lt_iff ofT_lt_iff inclToType ofT_inclToType factorEmb inclEmb factorEmb_trans_inclEmb factorEmb_comp PreDilator paramSet mem_paramSet lt_iff_of_superset eq_of_map_eq evalMap evalMap_apply evalMap_refl evalMap_comp instWellFoundedLT instIsWellOrder eta ordMap eta_ordMap suppOrd mem_suppOrd_lt mem_suppOrd_ordMap BachmannHowardCollapse BachmannHowardFixedPoint NormalPreDilator supp_mu_one muEval lt_muEval_iff evalMap_muEval NormalDilator toDilator muOrd lt_muOrd_iff pullEval evalMap_pullEval
+## processed/not-filed-2026-12-18/2026-12-16-RnAdditiveCategoricity.lean decls 161 same 4 renamed 0 same-name-other-statement 18 new 139  
+   best: [('RnAdditiveGeneralHierarchy.lean', 4), ('RnAdditiveComponents.lean', 4), ('RnWilken2006Veblen.lean', 4)]
+   diff: add_eq_right_of_log_lt mem_takeWhile_true lex_irrefl lex_trichotomy zero singleton zero_le add evalWord sub restrictIio W
+   new: add_eq_right_of_lt_principal log_lt_of_add_eq_right add_eq_right_iff_log_lt log_lt_of_lt_principal head_dropWhile_false AddWord lex_trans lt_iff_lex zero_lt_singleton singleton_lt_singleton singleton_le_singleton mem_lt_of_lt_singleton singleton_le_of_head_ge head_ge_of_singleton_le evalList IsLogStrictOn evalList_lt_opow_log evalList_strictMono evalWord_strictMono evalWord_mono evalList_append evalWord_add evalWord_zero evalWord_singleton evalWord_congr singleton_le_of_mem lt_singleton_iff subList subList_sublist add_subList_eq sub_mem_subset mem_add_subset add_sub_eq SoundAddHierarchy r₁_principal ofPresents R1Plus inDom_singleton inDom_add StepRel
+## processed/not-filed-2026-12-18/2026-12-16-RnElementaryNormalForms.lean decls 203 same 3 renamed 1 same-name-other-statement 48 new 151  
+   best: [('RnWilken2007Assignment.lean', 2), ('RnCarlsonWilken2012NormalForms.lean', 2), ('ReflectionTwoScaleMinimum.lean', 1)]
+   diff: Indec indec_one lt_nextIndec nextIndec_mono anf anf_sum partialSums acl zero_mem_acl self_mem_acl IsClosed IsClosed.union
+   new: indec_pos indec_ne_zero indec_omega0_opow indec_omega0 indec_add_lt indec_add_absorb indec_iff_isPrincipal largestComp largestComp_zero largestComp_of_ne_zero indec_largestComp largestComp_le largestComp_eq_self lt_largestComp_mul_omega0 mul_nat_succ_comm sub_largestComp_lt nextIndec_zero nextIndec_of_ne_zero indec_nextIndec nextIndec_le_of_indec_of_lt nextIndec_isLeast nextIndec_eq_largestComp nextIndec_eq_mul_omega0 anf_of_ne_zero anf_indec le_sum_of_mem anf_le_largestComp anf_pairwise anf_of_indec sum_lt_of_indec_lt largestComp_sum_cons anf_eq_of_spec sum_mem_partialSums le_sum_of_mem_partialSums mem_partialSums_of_prefix partialSums_mem_anf_prefix aclSet mem_acl_of_mem_anf le_of_mem_acl acl_of_indec
+## processed/not-filed-2026-12-18/2026-12-16-Wilken2026FundSeq.lean decls 149 same 0 renamed 2 same-name-other-statement 16 new 131  
+   best: [('ImageCoreGoodCutClosure.lean', 2), ('ImageCoreLeastFailParamBounds.lean', 2), ('JointPinsSuccInsertInduction.lean', 2)]
+   diff: T_shift T1Norm.pos T1Norm.unique principal_dvd_of_le lemma_3_4 ordToNat ordToNat_natCast fs_lt fs_mono NormedBachmannSystem.bachmann NormedBachmannSystem.regular hardy
+   new: shiftΩ shiftΩ_apply shiftΩ_zero shiftΩ_shiftΩ shiftLadder hull_shift collapseStep_shift collapseLevel_shift theta_shift C_shift TLim_shift bigTheta_shift thetaSup_shift thetaLimSup_shift thetaLim_shift starLim_shift chiAt locAt locLenAt locPred SupF IsSupPtAt_shift T1Norm T1Norm.tlim T1Norm.of_BT exists_T1Norm add_right_cancel_of_dvd cnorm cnorm_eq cnorm_zero cnorm_add cnorm_theta cnorm_pos T1_ind cnorm_bounded_finite TLim_lt_some_Omega cnorm_isNorm principal_mul_principal le_tEnd_of_dvd cnorm_lvl_mod_le
+## processed/2026-12-16-RnWilken2020Sigma3.lean decls 22 same 22 renamed 0 same-name-other-statement 0 new 0  
+   best: [('RnWilken2020Sigma3.lean', 22), ('ReflectionTwoScaleMinimum.lean', 1), ('LevelBarrier.lean', 1)]
+   diff: 
+   new: 
+## processed/not-filed-2026-12-18/2026-12-16-RnCarlsonPart2OrderReduction.lean decls 103 same 4 renamed 1 same-name-other-statement 18 new 80  
+   best: [('RnCarlsonPart2SecondRecurrence.lean', 4), ('ReflectionTwoScaleMinimum.lean', 1), ('LevelBarrier.lean', 1)]
+   diff: AddIndecomp AddIndecomp.pos AddIndecomp.ne_zero AddIndecomp.add_lt mul_add_div_eq mul_add_mod_eq IsClosed IsClosed.union IsCovering IsCovering.mono IsCovering.comp IsIso
+   new: AddIndecomp.isPrincipal AddIndecomp.add_eq_right AddIndecomp.mul_add_eq_mul_succ AddIndecomp.add_lt_mul_of_lt mul_add_injective mul_add_lt_iff dvd_iff_mod_eq_zero mul_div_le_self add_dvd_of_dvd sub_dvd_of_dvd IsClosed.of_dvd IsEmbed IsCovering.strictMonoOn CarlsonPart2Context κα_pos ρ_pos domIota JPrime iota_mul_add iota_mul iota_zero iota_mul_add_eq_iota_add iota_dvd_of_dvd phi_mul_add α_ge_omega one_lt_α α_isSuccLimit phi_ν iota_phi_of_dvd mem_JPrime_of_dvd iota_strictMono iota_isNormal phi_iota phi_add_small iota_phi_le iota_le_of_phi_eq isClosed_image_iota isClosed_image_phi domIota_down mem_preimage_phi_Icc_iff
+## processed/2026-12-17-CompilerUniformJump.lean decls 78 same 78 renamed 0 same-name-other-statement 0 new 0  
+   best: [('CompilerUniformJump.lean', 78), ('DotCompilerOmegaPowerJump.lean', 3), ('DotCompilerEpsCnfIndex.lean', 3)]
+   diff: 
+   new: 
+## processed/not-filed-2026-12-18/2026-12-17-CompilerTailLayerJump.lean decls 58 same 5 renamed 0 same-name-other-statement 2 new 51  
+   best: [('CompilerUniformJump.lean', 5), ('DotCompilerOmegaPowerJump.lean', 3), ('DotCompilerEpsCnfIndex.lean', 3)]
+   diff: ev1 onote_repr_pos
+   new: r1Rows hR1 SameType1 ev1_congr ev1_conjL ev1_lit cell1 diag1 diag1_scope ev1_diag1_iff r1_reflect_sameType r2_row1_reflect_sameType tail_rowOne_low tail_noRowTwo_low tail_pureR1_and_noRowTwo strip_lh CofinalReachGen FitsGen clipGen clipGen_low clipGen_middle clipGen_tail clipGen_bound strip_succ tailLayer tailLayer_size tailLayer_rel tailLayer_order tailLayer_pattern tailLayer_hasZeroEdge tailLayer_pair tailLayer_span jumpTail uniformJump jumpTail_pureR1 jumpTail_size_pos tailLayer_cover tailLayer_unpack tailCode_cover_in_limit serialCat_cover
+## processed/2026-12-18-ConeUpBuchholzBound.lean decls 126 same 126 renamed 0 same-name-other-statement 0 new 0  
+   best: [('ConeUpBuchholzBound.lean', 126), ('ConeUniformCollapsingUpper.lean', 20), ('ConeUpUnaryPsiN.lean', 18)]
+   diff: 
+   new: 
+## processed/2026-12-18-ImageCoreOmegaPowOmegaAddOmega.lean decls 55 same 55 renamed 0 same-name-other-statement 0 new 0  
+   best: [('ImageCoreOmegaPowOmegaAddOmega.lean', 55), ('ImageCoreGoodCutClosure.lean', 12), ('ImageCoreCoordMinClosure.lean', 11)]
+   diff: 
+   new: 
+## processed/2026-12-18-ImageCoreNoCrossingShift.lean decls 64 same 64 renamed 0 same-name-other-statement 0 new 0  
+   best: [('ImageCoreNoCrossingShift.lean', 64), ('ImageCoreGoodCutClosure.lean', 15), ('ImageCoreOmegaPowOmegaAddOmega.lean', 10)]
+   diff: 
+   new: 
+## processed/2026-12-18-JointPinsEps0MulOmega.lean decls 66 same 66 renamed 0 same-name-other-statement 0 new 0  
+   best: [('JointPinsEps0MulOmega.lean', 66), ('GeminiClosureEFirstLimit.lean', 2), ('GeminiClosureELimitWalls.lean', 2)]
+   diff: 
+   new: 

@@ -1,0 +1,9 @@
+[T_exp] triple=(w^(2)+w, w^(2)+w+1, w^(2)+w+2), F=[w^(2), w^(2)+w, w^(2)+w+1], active_in_F=[(w^(2), w^(2)+w, w^(2)+w+1)]
+   -> reflection in pool: NONE (REFUTED)
+[T_0] triple=(w^(2), w^(2)+1, w^(2)+3), F=[w^(2), w^(2)+1, w^(2)+2], active_in_F=[(w^(2), w^(2)+1, w^(2)+2)]
+   -> reflection in pool: NONE (REFUTED)
+[T_gap] triple=(w, w^(2), w^(2)+1), F=[w, w*2, w*2+1, w^(2)], active_in_F=[(w, w*2, w*2+1)]
+   -> reflection in pool: NONE (REFUTED)
+[T_desc] triple=(w^(3), w^(3)+w^(2), w^(3)+w^(2)+w), F=[w^(3), w^(3)+w^(2), w^(3)+w^(2)+1], active_in_F=[(w^(3), w^(3)+w^(2), w^(3)+w^(2)+1)]
+   -> reflection in pool: NONE (REFUTED)
+[Carlson R_1 check] max |{a' < x : a' <=_1 x}| over 105 ordinals = 1 (at w^(w)+w^(3)*2+3)

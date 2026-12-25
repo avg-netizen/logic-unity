@@ -1,0 +1,10 @@
+JointPinsClosureNativeSweep EXIT 1 in 118 s, errors 21
+TransfiniteVeblenFundSys EXIT 1 in 49 s, errors 2
+RnDilatorBachmannHoward EXIT 1 in 96 s, errors 3
+Wilken2026FundSeq EXIT 1 in 29 s, errors 3
+HardyVisibilitySVO EXIT 1 in 47 s, errors 5
+CompilerTailLayerJump EXIT 1 in 53 s, errors 3
+RnBeyondCoreEps0 EXIT 1 in 85 s, errors 10
+RnElementaryNormalForms EXIT 1 in 430 s, errors 16
+RnCarlsonPart2OrderReduction EXIT 1 in 40 s, errors 16
+RnAdditiveCategoricity EXIT 1 in 15 s, errors 48

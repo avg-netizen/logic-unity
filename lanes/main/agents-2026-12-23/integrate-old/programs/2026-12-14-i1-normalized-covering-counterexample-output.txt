@@ -1,0 +1,27 @@
+Q1 valid: True kind: transient
+Q1 rank: 0 flags: {}
+
+Checking P_2roots (rank 2): valid=True, kind=successor, hered=True
+
+Checking P_chain2 (rank w): valid=True, kind=transient, hered=False
+
+--- Full scan: all 16 norm len<=4 vs all 336 norm len 5 (incl. inferred limits) ---
+norm_le4: 16, ranked (incl inferred): 10
+  norm4: (0,1,2)/1 (0,1,2,3)/1 | kind=zero | hered=True | rank=0 (inf=False)
+  norm4: (0,1,2)/1 (0,1,2,3)/1 (0,1,2,3,4)/2 | kind=successor | hered=True | rank=1 (inf=False)
+  norm4: (0,1,2)/1 (0,1,2,3)/1 (0,3,4)/1 (0,1,2,4,5)/2 | kind=successor | hered=False | rank=1 (inf=False)
+  norm4: (0,1,2)/1 (0,1,2,3)/1 (0,3,4)/1 (0,1,2,3,4,5)/3 | kind=limit | hered=False | rank=? (inf=False)
+  norm4: (0,1,2)/1 (0,1,2,3)/1 (1,3,4)/1 (0,1,2,4,5)/2 | kind=successor | hered=False | rank=1 (inf=False)
+  norm4: (0,1,2)/1 (0,1,2,3)/1 (1,3,4)/1 (0,1,2,3,4,5)/3 | kind=limit | hered=False | rank=? (inf=False)
+  norm4: (0,1,2)/1 (0,1,2,3)/1 (2,3,4)/1 (0,1,2,4,5)/2 | kind=successor | hered=False | rank=1 (inf=False)
+  norm4: (0,1,2)/1 (0,1,2,3)/1 (2,3,4)/1 (0,1,2,3,4,5)/3 | kind=limit | hered=False | rank=? (inf=False)
+  norm4: (0,1,2)/1 (0,1,2,3)/1 (0,1,3,4)/1 (0,1,2,4,5)/2 | kind=successor | hered=False | rank=1 (inf=False)
+  norm4: (0,1,2)/1 (0,1,2,3)/1 (0,1,3,4)/1 (0,1,2,3,4,5)/3 | kind=limit | hered=False | rank=? (inf=False)
+  norm4: (0,1,2)/1 (0,1,2,3)/1 (0,2,3,4)/1 (0,1,2,4,5)/2 | kind=successor | hered=False | rank=1 (inf=False)
+  norm4: (0,1,2)/1 (0,1,2,3)/1 (0,2,3,4)/1 (0,1,2,3,4,5)/3 | kind=limit | hered=False | rank=? (inf=False)
+  norm4: (0,1,2)/1 (0,1,2,3)/1 (1,2,3,4)/1 (0,1,2,4,5)/2 | kind=successor | hered=False | rank=1 (inf=False)
+  norm4: (0,1,2)/1 (0,1,2,3)/1 (1,2,3,4)/1 (0,1,2,3,4,5)/3 | kind=limit | hered=False | rank=? (inf=False)
+  norm4: (0,1,2)/1 (0,1,2,3)/1 (0,1,2,3,4)/2 (0,1,2,4,5)/2 | kind=successor | hered=True | rank=2 (inf=False)
+  norm4: (0,1,2)/1 (0,1,2,3)/1 (0,1,2,3,4)/2 (0,1,2,3,4,5)/3 | kind=limit | hered=True | rank=w (inf=False)
+norm_5: 336, ranked (incl inferred): 108
+Total cover pairs (norm_le4 -> norm_5): 172 (non-prefix: 23), violations: 0

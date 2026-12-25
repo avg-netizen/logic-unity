@@ -1,0 +1,11 @@
+
+Visited 80000 nodes (seen 109316, max_len=24, max_E=3)
+Found literal RawFloorDeadCap.book: False
+Max prefix match with RawFloorDeadCap.book: 5 / 8
+  Best prefix match (len 5, path=['E(1)', 'M_pair', 'M']):
+     1: [0, 1, 2]/1
+     2: [0, 1, 2, 3]/1
+     3: [0, 1, 2, 3, 4]/2
+     4: [0, 1, 2, 3, 4, 5]/3
+     5: [3, 4, 5, 6]/1
+Total dead caps found: 0

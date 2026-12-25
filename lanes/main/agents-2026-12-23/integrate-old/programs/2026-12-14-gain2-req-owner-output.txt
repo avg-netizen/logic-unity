@@ -1,0 +1,12 @@
+T1_req_owner_copy_empty_sib: ok=True, moves=27, limits=26, req-owner-hits=1
+T2_req_owner_copy_nonempty_sib: ok=True, moves=12, limits=56, req-owner-hits=1
+T3_req_owner_copy_sib_has_req0: ok=True, moves=11, limits=58, req-owner-hits=1
+T4_req_owner_req_nested_frame2: ok=True, moves=25, limits=30, req-owner-hits=4
+T5_req_owner_copy_with_limit_under_req1: ok=True, moves=20, limits=40, req-owner-hits=3
+T6_req_owner_two_units_sib: ok=True, moves=24, limits=32, req-owner-hits=1
+
+Rule counts for req-leaf/req:
+  req-leaf(items)/req/c=1,d=2: 7
+  req-leaf(items)/req/c=1,d=3: 3
+  req-leaf(items)/req/c=2,d=3: 1
+ALL_OK: True

@@ -1,0 +1,10 @@
+=== Start: bare(2) (visited=50000, seen=75909) ===
+  Dead cap found: False
+  Sibling entries found: True
+    First sibling entries at len=8, path=['bare(2)', 'M_pair', 'M', 'pre', 'M', 'E(2)'], sibs={(5, 6): [7, 8]}
+  Post-sibling (y < v < z) violation found: False
+=== Start: bare(3) (visited=50000, seen=77109) ===
+  Dead cap found: False
+  Sibling entries found: True
+    First sibling entries at len=14, path=['bare(3)', 'M_pair', 'M', 'pre', 'M', 'E(2)'], sibs={(7, 8): [9, 12]}
+  Post-sibling (y < v < z) violation found: False

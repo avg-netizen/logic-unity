@@ -1,0 +1,11 @@
+patterns(3) = 4032, rows_at(6) = 79, total patterns(4) = 318528
+Completed ALL 318528 patterns in 3.58s (0 failures)
+  E checked              12096
+  M                      180013
+  M with completion      22315
+  case M                 180013
+  case del               122387
+  case limit             12096
+  case successor         4032
+  copy checked           196141
+  patterns               318528

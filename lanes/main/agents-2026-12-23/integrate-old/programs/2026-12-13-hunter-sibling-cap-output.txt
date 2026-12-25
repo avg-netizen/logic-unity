@@ -1,0 +1,3 @@
+=== Floor.F: visited=60000, caps_seen=343, sibling_in_cap=False ===
+=== bare(2): visited=60000, caps_seen=3, sibling_in_cap=False ===
+=== bare(3): visited=60000, caps_seen=791, sibling_in_cap=False ===

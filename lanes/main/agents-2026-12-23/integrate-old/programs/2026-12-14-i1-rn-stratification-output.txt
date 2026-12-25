@@ -1,0 +1,27 @@
+=== Benchmark Stratification Table ===
+Name         | len | max_w | max_s | crits        | case      | Rank
+--------------------------------------------------------------------------------------
+ZERO         |   2 |     4 |     1 | [0]          | zero      | 0
+P_OMEGA      |   4 |     6 |     3 | [0]          | limit     | omega
+P_EP         |   6 |     6 |     3 | [0, 3]       | limit     | eps_0
+SIGMA_3      |   6 |     5 |     2 | [0, 2]       | M         | phi(2,0)
+SIGMA_W      |   6 |     6 |     3 | [0, 2]       | M         | phi(omega,0)
+GAMMA_0      |   7 |     6 |     3 | [0, 2]       | M         | Gamma_0
+E(P_BO,0)    |   6 |     6 |     2 | [0, 2]       | M         | gain 0 (first base)
+E(P_BO,1)    |   8 |     6 |     2 | [0, 2]       | M         | gain 1 = S (SVO)
+PART_1_5     |   8 |     6 |     3 | [0, 3, 5]    | limit     | L(1) = LVO
+E(P_BO,2)    |  12 |     6 |     2 | [0, 2]       | M         | gain 2 > L(1)
+P_BO         |   7 |     6 |     3 | [0, 2]       | limit     | announced psi(Omega_omega)
+P_INIT       |   7 |     8 |     3 | [0]          | M         | above P_BO
+P_START      |   5 |     6 |     2 | [0, 2]       | M         | start pattern
+
+=== Step / Width Inflation Under M ===
+  M^1(P_START): len=7, max_w=9, max_step=4, case=M
+  M^2(P_START): len=7, max_w=8, max_step=4, case=M
+  M^3(P_START): len=7, max_w=8, max_step=4, case=limit
+  M^1(E(P_BO,0)): len=7, max_w=7, max_step=3, case=M
+  M^2(E(P_BO,0)): len=9, max_w=6, max_step=3, case=M
+  M^3(E(P_BO,0)): len=9, max_w=6, max_step=3, case=M
+  M^1(E(P_BO,1)): len=9, max_w=7, max_step=3, case=M
+  M^2(E(P_BO,1)): len=13, max_w=6, max_step=3, case=M
+  M^3(E(P_BO,1)): len=14, max_w=7, max_step=3, case=M

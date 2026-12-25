@@ -1,0 +1,7 @@
+Build completed successfully (4202 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 729108 kB
+axioms of the 36 printed theorems of the three filed modules:
+     36 [propext, Classical.choice, Quot.sound]
+TransfiniteVeblenFundSys EXIT 0 in 88 s, errors 0
+Wilken2026FundSeq EXIT 0 in 53 s, errors 0
+HardyVisibilitySVO EXIT 0 in 78 s, errors 0

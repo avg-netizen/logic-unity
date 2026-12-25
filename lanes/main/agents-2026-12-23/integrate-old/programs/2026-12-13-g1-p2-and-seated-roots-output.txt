@@ -1,0 +1,22 @@
+=== PART (a): Q ===
+  Total calls: 6570 (A-R965 says 6570)
+  Successor calls: 1 (A-R965 says 1 -> rank 1)
+  Max length: 55 (A-R965 says 55)
+  Nonempty completions: 0
+
+=== PART (a) & (b): P2 (first 6000 calls) ===
+  M child (call 1): [((0, 1, 2), 1), ((0, 1, 2, 3), 1), ((0, 1, 2, 3, 4), 2), ((0, 1, 4, 5), 1), ((0, 1, 4, 5, 6), 2)]
+  Call 3 (P2'''): [((0, 1, 2), 1), ((0, 1, 2, 3), 1), ((0, 1, 2, 3, 4), 2), ((0, 1, 4, 5), 1), ((4, 5, 6), 1), ((4, 5, 6, 7), 1), ((6, 7, 8), 1)]
+  Lengths calls 0..13: [4, 5, 7, 7, 7, 8, 8, 8, 10, 11, 11, 11, 17, 22]
+    (A-R965 says:      [4, 5, 7, 7, 7, 8, 8, 8, 10, 11, 11, 11, 17, 22])
+  Length at call 2000: 21394 (A-R965 says 21394)
+  Length at call 6000: 60028 (A-R965 says 60028)
+  Max row width seen:  5
+  Limit hits:          0
+  Nonempty completions:0
+  Row (width, step) shapes in calls 1..200: {(3, 1): 84340, (4, 1): 79971, (5, 2): 6251}
+
+=== PART (c): ADVERSARIAL FUZZ TEST OF CLASS S (10000 random patterns) ===
+  ok_case2: 1868
+  ok_case3_M: 5425
+  ok_case3_del: 2707

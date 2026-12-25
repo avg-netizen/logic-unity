@@ -1,0 +1,18 @@
+Sanity checks passed:
+  endpoint(0) = 0
+  endpoint(1) = 1
+  endpoint(w) = w + 1
+  endpoint(w^2) = w^2 + 2
+  endpoint(w^w) = w^(w) + w + 1
+  endpoint(w^(w+1)) = w^(w + 1) + w + 2
+  endpoint(w^(w^2)) = w^(w^2) + w^2 + 2
+Algebraic identity verified on 272 pairs (a, e > 0).
+n=1: 1 valid Pat1 patterns, 0 non-exact, 0 non-tight endpoints
+n=2: 2 valid Pat1 patterns, 0 non-exact, 0 non-tight endpoints
+n=3: 5 valid Pat1 patterns, 0 non-exact, 0 non-tight endpoints
+n=4: 14 valid Pat1 patterns, 0 non-exact, 0 non-tight endpoints
+n=5: 42 valid Pat1 patterns, 0 non-exact, 0 non-tight endpoints
+n=6: 132 valid Pat1 patterns, 0 non-exact, 0 non-tight endpoints
+n=7: 429 valid Pat1 patterns, 0 non-exact, 0 non-tight endpoints
+n=8: 1430 valid Pat1 patterns, 0 non-exact, 0 non-tight endpoints
+TOTAL checked (n=1..8): 2055 valid Pat1 patterns, 0 non-exact, 0 non-tight endpoints.

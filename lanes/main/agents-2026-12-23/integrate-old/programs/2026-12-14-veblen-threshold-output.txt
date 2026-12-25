@@ -1,0 +1,7 @@
+=== 1. Counterexamples to A-R995 §4 3-tuple (a, tau, c) ===
+(l3 vs l4) at y=0: stack1=['1', '0', '0'] -> phi_2(0); stack2=['0', '1', '0'] -> phi_2(w); equal=False
+(l3' vs l4') at y=0: stack1=['w', '0', '0'] -> phi_2(0); stack2=['0', 'w', '0'] -> phi_2(w^(w + 1)); equal=False
+(l3' vs l4') at y=1: stack1=['w', '0', '0'] -> phi_2(w^(w)); stack2=['0', 'w', '0'] -> phi_2(w^(w + w)); equal=False
+
+=== 2. Exhaustive agreement: 4-tuple (a, tau_prev, c_prev, c) vs full stack ===
+Checked 4096 combinations (levels 0..2, all thresholds & inputs): 0 mismatches.

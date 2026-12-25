@@ -1,0 +1,10 @@
+Total valid BLPs len <= 4: 120; kinds = {'zero': 1, 'transient': 104, 'successor': 8, 'limit': 7}
+Last-row normalized len <= 4: 16 (ranked: 10)
+Hereditarily normalized len <= 4: 4 (ranked: 4)
+[len <= 4, last-row normalized] cover pairs: 11 (non-prefix: 0), violations: 0
+
+Generated 336 last-row-normalized valid BLPs of length 5.
+f length 5.
+Exact-ranked 93 of 336 len-5 normalized BLPs (budget 300).
+[len <= 4 -> len 5, last-row normalized] cover pairs: 144 (non-prefix: 23), violations: 0
+  of which BOTH hereditarily normalized: 0

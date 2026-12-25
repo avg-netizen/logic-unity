@@ -1,0 +1,21 @@
+
+=== P2 [round5_uniform] (up to 100 calls) ===
+  FIRST FAIL at call 1 on last=(2, 4, 5)/1 (a0=2, n=0, added=0):
+    P[1..]: (0,1,2)/1 (0,1,2,3)/1 (0,1,2,3,4)/2 (2,4,5)/1
+    Q[1..]: (0,1,2)/1 (0,1,2,3)/1 (0,1,2,3,4)/2 (0,1,4,5)/1 (0,1,4,5,6)/2
+    missing: ('X->O', (1, 4, 1), (1, 2), (0, 1, 4, 5), 1)
+    missing: ('X->O', (1, 5, 1), (1, 3), (0, 1, 4, 5, 6), 2)
+
+=== P2 [uniform_from_k1] (up to 150 calls) ===
+  ALL 150 calls derived cleanly! (current len=1322)
+
+=== Q [round5_uniform] (up to 100 calls) ===
+  FIRST FAIL at call 1 on last=(0, 1, 4, 5)/1 (a0=1, n=1, added=0):
+    P[1..]: (0,1,2)/1 (0,1,2,3)/1 (0,1,2,3,4)/2 (0,1,4,5)/1
+    Q[1..]: (0,1,2)/1 (0,1,2,3)/1 (0,1,2,3,4)/2 (1,4,5)/1 (1,4,5,6)/1 (1,4,5,6,7)/2
+    missing: ('O->O', (4, 5, 1), (1, 2), (1, 4, 5, 6), 1)
+    missing: ('O->O', (4, 6, 1), (1, 3), (1, 4, 5, 6, 7), 2)
+
+=== Q [uniform_from_k1] (up to 7000 calls) ===
+  call 6571: reached zero after 6570 ok calls.
+  ALL 6570 calls derived cleanly! (current len=2)

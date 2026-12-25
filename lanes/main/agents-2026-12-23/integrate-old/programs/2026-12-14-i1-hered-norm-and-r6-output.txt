@@ -1,0 +1,6 @@
+Hereditarily normalized len <= 4: 4, non-forest: 0
+Hereditarily normalized len == 5: 6, non-forest: 1
+  non-forest h5: (0,1,2)/1 (0,1,2,3)/1 (0,1,2,3,4)/2 (0,1,2,4,5)/2 (0,1,2,3,5,6)/3 kind: limit
+
+Checking R6 ancestry extension on all ordered forests <= 7 nodes...
+R6 strict ancestry-extension pairs (n <= 7): 19354, violations: 0
