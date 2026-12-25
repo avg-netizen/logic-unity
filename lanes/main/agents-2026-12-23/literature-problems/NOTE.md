@@ -44,6 +44,16 @@ the relations ≤₁, …, ≤ₙ of the same kind on ordinals. **So the natural
 patterns of order n with the matrices of n rows.** This question is mine. I did not find it in
 print, and I have not examined it.
 
+**Added 24 December 2026, 23:25: further repositories, pointed out by the user.** READMEs read, nothing built or checked. The laver-table README says that an AI model obtained most of its results; the column-ordinal-notations README credits its notation systems to one.
+
+| Repository | Claim that matters here | Bears on |
+|---|---|---|
+| hzyhhzy/laver-table-results, `zermelo/` | Lean: Zermelo set theory with all true Π⁰₁ sentences does not prove that the first-row periods of the Laver tables are unbounded | no. 1 and no. 4 below; stronger than LU-A-T3 as a statement of unprovability |
+| the same, `iblp/030/` | Lean: a segment of the patterns that grew out of Qi's is well-ordered without large cardinals. On paper only: its order type is the ordinal of third-order arithmetic Z₃ | no. 2 (rank of Qi's patterns), notes A-R800 |
+| Phyrion1343/1Y-Well-Ordering-Lean, omega-Y-Well-Ordering-Lean | Lean: the 1-Y sequences and a weak version of the ω-Y sequences are well-ordered | no. 7 (Hunter's plan) |
+| Phyrion1343/WO-PTO-Lean | Lean: exact ordinals of some theories as ranks of single 1-Y expressions | no. 7 |
+| hzyhhzy/column-ordinal-notations-hzy | many notation systems with well-ordering proofs, some up to the ordinal of Z_ω; also candidates and pseudo-orders | background only |
+
 ## 3. The ten best
 
 Ordered by strength of the connection and by how soon present methods could reach the problem.
