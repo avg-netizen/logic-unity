@@ -326,7 +326,14 @@ Three tools, all in ACA₀:
 
 ### 6.5 From each k to the ordinal
 
-*Proof of Theorem B3.* Fix k, and the recursive fair list e of section 4. By 6.1, L_k is recursively enumerable with a decidable order. Numbered in the order of enumeration, it is a recursive linear order on ℕ or on a finite set, and C_k^∞ is recursive in it. T₂ proves of the index of this order that it gives the points of C(C_k/∅). It proves that this structure is well-ordered, by 6.2 to 6.4, for every list e. By (a), T₂ proves that C_k^∞ is well-ordered, also with one more point on top. So its type is less than |T₂|. ∎
+*Proof of Theorem B3.* Fix k. Let R_k be the relation R(k, ·, ·) of 4.1, for the order C_k^∞ that the program `prog` generates. It is given by an index.
+
+1. *The program in T₂.* The stages D₀, D₁, … of the program are finite objects, and n ↦ D_n is primitive recursive. T₂ proves that R_k is the lexicographic order of the sums over the points of all D_n, that each D_{n+1} is D_n or an allowed insertion in it, and that the laws hold at each stage. These are inductions on n for statements that begin with one universal number quantifier.
+2. *The model.* By 6.2 to 6.4, T₂ proves that there is a model S that contains a chain of k points for ⊏₂ (5.5). S is well-ordered, the laws hold in it and its relations reflect.
+3. *The map.* The chain D₀ maps into S. By the extension lemma (4.2, step 3) this map extends to all D_n. Here ACA₀ is enough: a map from a stage into S is a finite object; "each map of stage m extends to stage n, with the points put below a above any given finite set" is arithmetical in S and is shown by induction on n; and taking the least code of an extension in each step gives the sequence of maps by primitive recursion in a set that is arithmetical in S. Let f be the union.
+4. *The end.* f is increasing, so it takes sums over the points of the D_n to sums over S, in an increasing way. By (a) these are well-ordered. So T₂ proves that R_k has no descending sequence, also with one more point on top, and the type of C_k^∞ is less than |T₂|. ∎
+
+T₂ need not prove that every allowed insertion is carried out, or that relations reflect in L_k. Steps 3 and 4, as mathematics, are in Lean in this form (`CoreTwo.points_wf`). For the structure C(C_k/∅) of section 5, with any list e, the argument is the same by Lemma 1.
 
 With Theorem B1, the type of the core of R₂⁺ is the supremum of these types, so it is **at most |Π¹₂-CA₀|**. T₂ proves nothing here about R₂⁺ or its core. Theorem B1 is used outside T₂, as a true statement of set theory.
 
@@ -417,7 +424,7 @@ We do not know where the difference comes from. We found no argument for the sen
 | Step | Statement, from plain definitions | Theorems |
 |---|---|---|
 | A | `RoadStrengthPlain` (matrices, expansion, order types, chains, 1^∞) with sections 1 and 3 of `RoadOrderThreePlain` (≤ₖ, isominimal sets, the core). They need mathlib only | `Strength.strength`; statement `Bound`. In the library: `PatMat.Add.type_std_le_core`, for n = 2 `type_three_rows` |
-| B1 | `RoadCoreTwoPlain` (stages, the three rules, C_k^∞, the program, computability), with sections 1 and 3 of `RoadOrderThreePlain` and `HasType` of `RoadStrengthPlain` | `CoreTwo.coreTwo`. In the library: `RoadCoreGen.core_generated_prog`, `core_type_prog`, `cp_wo` |
+| B1 | `RoadCoreTwoPlain` (stages, the three rules, C_k^∞, the program, computability), with sections 1 and 3 of `RoadOrderThreePlain` and `HasType` of `RoadStrengthPlain` | `CoreTwo.coreTwo`; for the count in 6.5 `points_wf`. In the library: `RoadCoreGen.core_generated_prog`, `core_type_prog`, `cp_wo` |
 | B2 | – (models and templates are defined in `RoadFreeExt*`) | `RoadFree.ck_wf`, `refl_holds`, `chains` |
 | 8.2 | `RoadCompensOnePlain` | `CompensOne.compensOne` |
 | 8.3 | `RoadRulesGap`, on the definitions of `RoadOrderThreePlain` | `no_generation`, `no_chain` |

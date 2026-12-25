@@ -144,7 +144,7 @@ One citation: *Kondo's theorem*, that every Π¹₁ relation θ(n, X, Y) contain
 **Lemma** (lane A, `../compensation/NOTE.md`, section 3, for the Lean version). *For each k let L_k be the points of C(C_k/∅), for a fixed recursive fair list e_k, and Ω(L_k) the sums over L_k. Then the type of Ω(L_k) is < |T|.*
 
 *Proof.*
-1. By section 1, L_k is recursively enumerable with a decidable order. Numbered in the order of enumeration it becomes a recursive linear order on ℕ, or on a finite set. Ω(L_k) is recursive in it. (Since then in Lean, for the isomorphic orders of `../core-two-plain/NOTE.md`: `CoreTwo.Recursive`. That the theory sees this isomorphism is not counted; see section 4 there.)
+1. By section 1, L_k is recursively enumerable with a decidable order. Numbered in the order of enumeration it becomes a recursive linear order on ℕ, or on a finite set. Ω(L_k) is recursive in it. (Since then in Lean, for the isomorphic orders of `../core-two-plain/NOTE.md`: `CoreTwo.Recursive`. That T proves these computable orders to be well-ordered is counted in `../count-program/NOTE.md`: their points map directly into the model of section 3, in ACA₀. The isomorphism is not needed.)
 2. T proves that this index gives the points of C(C_k/∅), by induction on the stages (ACA₀).
 3. T proves that C(C_k/∅) is well-ordered: sections 3 and 4, for this k. `ck_wf` gives it for every list e, so for e_k.
 4. By 3 (a), T proves that Ω(L_k) is well-ordered, and also Ω(L_k) with one more point on top. So the type is < |T|. ∎

@@ -150,7 +150,7 @@ No proof of others was read. Carlson 2009 and 2011 were read in the authors' fil
 | A. three-row matrices ≤ core (and n+1 rows for every n) | Lean | `type_std_le_core`; plain statement `../strength-plain` |
 | B1. the core is the union of the generated orders C_k^∞, its type the supremum of theirs | Lean | `../core-two-generated` |
 | B2. C_k^∞ is well-ordered, with k uses of one reflection hypothesis | Lean | `../chains-two-lean` |
-| B3. each k goes through in Π¹₂-CA₀ | by hand, with the citation on β₂-models | `../count-two` |
+| B3. each k goes through in Π¹₂-CA₀ | by hand, with the citation on β₂-models | `../count-two`; for the order of the program `../count-program` |
 | C. \|Π¹₂-CA₀\| ≤ three-row matrices | outside theorem, this direction only | `../outside-z2`, `../conflict-links` |
 
 **Changed against the version of the afternoon**
