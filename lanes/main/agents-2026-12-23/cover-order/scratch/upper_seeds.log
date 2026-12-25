@@ -1,0 +1,5 @@
+random terms: seeds finished 80 | steps 249 not down 0 outside M_l 0 allowed 9745 lost 0 | over the time limit [] | error []
+terms of canonical codes: seeds finished 53 | steps 209 not down 0 outside M_l 0 allowed 12737 lost 0 | over the time limit [5003, 5005, 5008, 5011, 5012, 5015, 5016, 5017, 5021, 5024, 5029, 5030, 5035, 5041, 5046, 5048, 5056, 5058, 5060, 5062, 5064, 5068, 5069, 5070, 5073, 5076, 5077] | error []
+terms where tails matter: seeds finished 80 | steps 320 not down 0 outside M_l 0 allowed 17649 lost 0 | over the time limit [] | error []
+control nocut: seeds finished 80 | steps 319 not down 0 outside M_l 0 allowed 17638 lost 40 | over the time limit [] | error []
+control nodepth: seeds finished 80 | steps 320 not down 0 outside M_l 0 allowed 17649 lost 51 | over the time limit [] | error []

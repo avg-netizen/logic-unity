@@ -43,7 +43,7 @@ The questions of the order:
 | `parse.py`: canonical trees are terms over c, n, g, h, f, k_b | 6,000 trees, no exception |
 | `labrank.py`: labels ranked below ℓ | 6,792 steps, all down; 145,698 trees coded, none lost |
 | `labdeep.py`: label sets with up to 4 different values among the depths | 903 cuts and 1,600 quotients, all down; members of the cuts as in Lemma 3 (108,360 checked); 421,223 pairs in the order of codes, all ≤ |
-| `upper.py`: values of names | UPPERROW |
+| `upper.py`: values of names | 778 steps, all down, all values in M_ℓ; 40,131 allowed terms, none lost (`upper_seeds.log`). Controls: 40 and 51 lost. **27 of the 80 seeds with canonical codes were cut off** at 90 s and are not in these numbers; all 160 others finished |
 
 One attempt failed on the way: with the natural product as the value of a product of label sets, values can rise. PROOF 3 uses φ₀ of the sum.
 

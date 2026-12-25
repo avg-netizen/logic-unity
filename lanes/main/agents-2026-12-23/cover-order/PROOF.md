@@ -33,7 +33,7 @@ This is the embedding of the trees of the exponents [KS: tested on 712 exponents
  - c ⊑ t iff t contains c; n ⊑ t iff t contains n, g, h or k;
  - s ⊑ t if s ⊑ a direct part of t; g, f, h place by place;
  - k_b x ⊑ k_{b′} X if b ≤ b′ and: rd b ≤ rd b′ and x ⊑ X, **or X has a part h Y Z with x ⊑ Y, tail_{rd b} ⊑ Z, or a part k_d Y with x ⊑ Y, rd b ≤ rd d.**
-**Lemma 1.** s ⊑ t implies that the tree of s is embedded in the tree of t. For the last clause: b₀(x, tail, a₀) goes into b₀(Y, Z, a₀) or into b₀(Y, tail_{rd d}, a₀). ∎ [`upper.py` (R): 88,238 pairs, 0 false.]
+**Lemma 1.** s ⊑ t implies that the tree of s is embedded in the tree of t. For the last clause: b₀(x, tail, a₀) goes into b₀(Y, Z, a₀) or into b₀(Y, tail_{rd d}, a₀). ∎ [`upper.py` (R): 58,952 pairs, 0 false.]
 
 So for "no descent in M_ℓ ⟹ covcSent" it is enough to find i < j with t_i ⊑ t_j.
 
@@ -93,7 +93,7 @@ So q ≤ ℓ and V(W) ∈ M_ℓ. For all labels but E, q < ℓ. Facts (a)–(d) 
  - g, f, h, and k_b x in the first clause, in kinds 0, 1: as SO Lemma B. The members go down: V(p/x) < V(p), V(W/x) < V(W), v(L/b) < v(L), and d members G([…,v(L)]) are replaced by d smaller ones and r < d old ones; for d = ∞ one member G([…,v(L),seed]) by finitely many smaller ones. A box of i free places gives new members only in A_i (smaller than the old one) and in A_{i−1} (< V(W), fact (b)).
  - Kind 2: f: kind 0. h: kind 1. A box without free place: R gets smaller. g x in g[∗]: g[∗] is lost, q falls from G([v(L),seed]) to G([v(L)]) (from W₀: q = ℓ). k_b x in k[∗;L,∞]: q falls, as v(L/b) < v(L) (from W₀: q = G([v(E/b),seed]) < ℓ); the new member of R is G([V(N), ℓ, seed]), or with v of the lost box; it is < V(W) if V(N) < V(W), by (b).
  - V(N) < V(W), r ≥ 1: N is good of kind 1; W/x and W/tail_r have values < V(W) by induction and by the first part (c, n, h are in W, so tail_r ∈ S(W)); v(L), ℓ < V(W). So all members of N are < V(W), and the stage is lower. ∎
-[`upper.py` (V): see the log; the values are in M_ℓ, all go down, no allowed term is lost. Controls: N replaced by W/x: 23 of 2,600 lost; the box k[p;L,r] left out: 4 lost.]
+[`upper_seeds.py`: 778 steps, all down, all values in M_ℓ; 40,131 allowed terms, none lost; 27 of 80 seeds with canonical codes were cut off at 90 s and are not counted. Controls, about 17,640 terms each: N replaced by W/x: 40 lost; the box k[p;L,r] left out: 51 lost.]
 
 **End.** Let (t_n) be terms of canonical trees without i < j and t_i ⊑ t_j. No t_n is c but perhaps the last one, as c ⊑ all; so none is. W_{n+1} = W_n/t_n is defined, and V(W₁) > V(W₂) > … in M_ℓ. ∎
 
