@@ -1,0 +1,15 @@
+24 modules, 0 differences
+prio-ax.lean:1:0: error: unknown module prefix 'Proofs'
+
+No directory 'Proofs' or file 'Proofs.olean' in the search path entries:
+/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/build/lib/lean
+/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/aesop/.lake/build/lib/lean
+/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/batteries/.lake/build/lib/lean
+/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/importGraph/.lake/build/lib/lean
+/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean
+/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/mathlib/.lake/build/lib/lean
+/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/plausible/.lake/build/lib/lean
+/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/proofwidgets/.lake/build/lib/lean
+/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/Qq/.lake/build/lib/lean
+
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/lib/lean

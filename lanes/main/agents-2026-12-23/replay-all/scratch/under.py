@@ -16,7 +16,8 @@ def imps(m):
         t=re.sub(r'/-.*?-/','',open(R+m.replace('.','/')+'.lean').read(),flags=re.S)
         return re.findall(r'^\s*(?:public\s+)?import\s+(?:all\s+)?([\w.«»]+)',t,re.M)
     return graph[m]
-own=[m for m in rd('../../last-build/scratch/own.txt')]; own=['LogicUnity.CrossRepo.'+m if '.' not in m else m for m in own]
+P=sys.argv[2] if sys.argv[2:] else ''   # under.py [list prefix]: another list of modules in place of own.txt; results in <prefix>under.txt, <prefix>todo.tsv, <prefix>todo.txt
+own=rd(sys.argv[1] if sys.argv[1:] else '../../last-build/scratch/own.txt'); own=['LogicUnity.CrossRepo.'+m if '.' not in m else m for m in own]
 imp={}; st=list(own)
 while st:
     m=st.pop()
@@ -63,4 +64,4 @@ for m in [o for o in own if '.RoadRoot' not in o]+under:
 print('own',len(own),'under',len(under),'neighbouring projects',len(neigh),'of them not as in a snapshot',sum(not any(m in same[t] for t in SN) for m in neigh),'no olean',[m for m in imp if not os.path.exists(now(m))])
 from collections import Counter
 print('to be replayed',len(todo),'own',sum(m in O for m,_ in todo),Counter(r for _,r in todo)); print(Counter(re.match(r'LogicUnity\.\w+\.[A-Z][a-z0-9]*[A-Z]?[a-z]*|.*',m).group().split('.')[-1] for m,_ in todo).most_common(25))
-open('under.txt','w').write(''.join(m+'\n' for m in under)); open('todo.tsv','w').write(''.join(m+'\t'+r+'\n' for m,r in todo)); open('todo.txt','w').write(''.join(m+'\n' for m,_ in todo))
+open(P+'under.txt','w').write(''.join(m+'\n' for m in under)); open(P+'todo.tsv','w').write(''.join(m+'\t'+r+'\n' for m,r in todo)); open(P+'todo.txt','w').write(''.join(m+'\n' for m,_ in todo))

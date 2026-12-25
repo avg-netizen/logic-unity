@@ -94,3 +94,15 @@ Passed on the main machine, **state 5d700f4**: six roots, 17334 jobs, exit 0; 0 
 * **Gemini, 52:** 23 `GeminiRecover*`, the 28 end modules of N:integrate-gemini-9, `GeminiPatOrdLimitThreeAdditive`.
 
 The end modules by Dot and Gemini stand by name in the root files (`roots.py`, `rest.py`). Section 5 of `MODULES.md` has the single lines, and in 5.12 one line per group. Not in it: `GeminiCrossRootOrdECallOut` (memory), `RoadPatMatAddChain` and `RoadPatOrdNotCN` (committed during the build), and everything uncommitted.
+
+## Kernel replay after the seventh build, 25 December, 14:16 to 14:45
+
+**Passed: all 353 modules that were due for the state 5d700f4, exit code 0 for each, no failure, none over the limit of 6 GB.** With this all 2637 modules of `own.txt` without the six root files, and all 5673 modules of this project under them, have a replay with the present compiled file (`under.py`: 0 due).
+
+* **What was due:** the 330 new modules and 23 older ones that come in under them for the first time (most of them `Walls3*`). No module replayed before has a changed compiled file.
+* **WALLS3:** `RoadWalls3CoverExact` (dc60058, after the build) was replayed first, at 14:20, with the 23 modules under it that were due (`list-e.txt`); the other 494 under it were replayed before. `walls3 : HardWallConverseN 3` has no hypotheses and uses propext, Classical.choice, Quot.sound (`prio-ax.log`).
+* **Also replayed, not in the build:** `RoadWallsDef`, `RoadPatOrdNotCN`, `RoadPatMatAddChain`, `RoadIblpHeight`.
+* **Compiled files against sources:** 0 differences for the 353 and for the 24 of WALLS3 (`fresh-d.log`, `prio.log`); not compared for `RoadPatOrdNotCN`, `RoadPatMatAddChain`, `RoadIblpHeight`.
+* **Cost:** two side by side; at most 101 seconds (`DotIClosureCorePredecessorBandRestore`) and 2.3 GB (`GeminiCrossRootCovECovADisagree`).
+* **Still trusted:** as before Mathlib, the toolchain, the neighbouring projects.
+* **Files:** `../replay-all/scratch/`: `todo-d.tsv` (reasons), `list-d.txt`, `list-e.txt`, `list-f.txt`, `results-d.tsv`. `under.py` now looks at the own modules too and counts the replays of 25 December. `NW=2` sets two workers, `WAIT=0` lets a short urgent list run beside the lanes. The replay now stops below 10 GB of available memory (`guard3.sh`; the shared guard still at 8).

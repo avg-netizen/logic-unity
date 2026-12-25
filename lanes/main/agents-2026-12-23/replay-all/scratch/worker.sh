@@ -16,7 +16,7 @@ while read m <&3; do
   cat done.tsv w?/done.tsv | grep -qP "^\Q$m\E\tOK\t.*\t\Q$h\E\t" && continue; cat big.txt w?/big.txt | grep -qx "$m" && continue
   c=75
   for try in 1 2 3 4 5; do
-    while pgrep -f '^(/bin/)?bash [^ ]*tools/guard[.]sh' > /dev/null; do sleep 3; done
+    [ "$WAIT" = 0 ] || while pgrep -f '^(/bin/)?bash [^ ]*tools/guard[.]sh' > /dev/null; do sleep 3; done   # WAIT=0: for a short urgent list, beside the lanes
     s=$(date +%s); : > $W/out.txt; : > $W/peak.txt
     ./guard3.sh $S/one3.sh $W $LIMIT $K -v $m > $W/out.txt 2>&1 8>&- 3<&-; c=$?; t=$(($(date +%s)-s)); [ $c = 75 ] || break; sleep 60
   done
