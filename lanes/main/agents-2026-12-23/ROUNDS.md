@@ -59,6 +59,6 @@ Waiting for the user: route 2 of `zfc-review` (next to row 36), and who takes ro
 | Lane | Task |
 |---|---|
 | D | zfc-lower-lean: shared definitions, then Propositions 1 and 2 on `RawBLP` (running) |
-| F | zfc-covers-lean: Lemmas A to C, matrix side (running) |
+| F | zfc-covers-lean, done 05:13 (47cba61: `expansionsEnd_of_callsEnd`, Lemmas A to C with own proofs); zfc-matrix-bridge: `ParentMatrix.expand` against the number form and the standard matrices already used here (running) |
 | C | zfc-iblp-lean: covering lemmas with the four outside facts as hypotheses (running) |
 | A | zfc-displays-lean, done 05:08 (e40e861, 443add9: one display with n+1 points gives ranks at width n; long charts give displays); zfc-weak-displays, done 05:11 (aca93c2: display ⟹ weak display ⟹ long lists ⟹ certificates ⟹ ranks, at every width; at width 4 only reflection is left); building a system at n = 4 and `CertConverse` wait for the user (next to row 36); resting |
