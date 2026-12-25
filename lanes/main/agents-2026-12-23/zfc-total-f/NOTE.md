@@ -7,6 +7,8 @@
    are, and we have now built them (section 2). The final theorem needs that outside code, so it is not part of our library; it is checked in the sandbox on the T14.
 2. **Statement (d) of `zfc-one-tape` is false** (section 4). A weaker one, which would do the same work, is open. No lower bound for the rank of F was found.
 
+*Added later on 25 December.* Credit that was missing here: Qi, arXiv 2501.06733v5, Theorem 3.23, shows in substance that Peano arithmetic does not prove that f is total (an explicit sequence of tapes; found by `total-f-text`). The step here is from there to Z₂. Point 1 of section 6 is done, with Kreisel's step: `zfc-theorem-one/NOTE.md`, which also has one table for both theorems.
+
 ## 1. The theorems
 
 In the library (`lean/LogicUnity/CrossRepo/`, built, axioms propext, Classical.choice, Quot.sound, no hypotheses):

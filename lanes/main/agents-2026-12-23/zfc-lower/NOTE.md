@@ -24,6 +24,9 @@ citation or by hand: BM4 and Z₂ (Goucher), Kreisel's theorem, the remark that 
 **Added 25 December, afternoon (`zfc-total-f/NOTE.md`).** Theorem 2 is now in Lean from end to end, with another proof than in section 4: f itself counts the steps, so the tapes W_H and the statement T are not used. The two outside theorems on formal proofs (point 2 of section 4) are built by us; the final theorem is
 checked in the sandbox on the T14, not in our library.
 
+**Added 25 December, later in the afternoon (`zfc-theorem-one/NOTE.md`).** Theorem 1 is now in Lean from end to end, with Kreisel's step for all true Σ¹₁ sentences (sandbox on the T14, not our library). The proof is shorter than here: the ranks are compared outside the theory only, so the remark that ACA₀ is enough is not needed.
+Credit that was missing here: Qi, arXiv 2501.06733v5, Theorem 3.23, shows in substance that Peano arithmetic does not prove that f is total. Theorem 2 is the step from there to Z₂.
+
 Theorem 1 needs neither tables nor large cardinals. Before this the record was: ACA₀ and ATR₀ do not prove V (A-R992), Π¹₁-CA₀ only as a conjecture there.
 
 Outside sources: hzyhhzy, laver-table-results, commit `e293216d0d51591e1c216c9f0b91136f2c52d212`; Goucher, z2_eq_bm4, commit
