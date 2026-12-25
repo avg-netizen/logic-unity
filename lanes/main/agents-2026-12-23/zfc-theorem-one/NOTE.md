@@ -18,7 +18,7 @@ Theorem 1: Z₂ + true Σ¹₁ does not derive "every valid tape has a rank"; su
 | Step | Thm | State | Lean name | Whose |
 |---|---|---|---|---|
 | Matrices as tapes: the calls on the tape of a matrix are expansions | 1, 2 | library | `MatrixTape.sim` | encoding: first form and idea hzyhhzy, second form changed here; proof ours |
-| Outside parent form = number form = Hunter's standard matrices | 1, 2 | library | `RoadMatrixBridge.standard_iff`, `PatMat.hun_iff` | definitions: BM4, Hunter |
+| Our parent form = number form = Hunter's standard matrices | 1, 2 | library | `RoadMatrixBridge.standard_iff`, `PatMat.hun_iff` | definitions: BM4, Hunter |
 | R_K has a rank; sup of the ranks = order type of the standard matrices | 1 | library | `RoadMatrixTapeTypes.rankWitness_type` | ours |
 | Goucher's generated matrices, with their order, are these | 1 | sandbox | `generated_iso` | ours |
 | Order type of these matrices = `z2Ordinal` | 1 | outside | `Z2BM4.z2_eq_bm4` | Goucher; well-ordering after Hunter; BM4 and logic library from BMS-Well-Ordering-Lean (EgoFakeFantasy) and YesMetaZFC (lanxinge) |
@@ -63,10 +63,11 @@ Theorem 1: Z₂ + true Σ¹₁ does not derive "every valid tape has a rank"; su
 
 - Goucher's `Z2BM4.Equality` with all it needs: 220 modules, 71 of them new against `zfc-total-f`, compiled under Lean 4.32.0-rc1 without failure and without further changes. The three files with changed proofs are the ones listed in `zfc-total-f/NOTE.md`, section 3. Text search in all 244 files for `sorry`, `axiom`, `native_decide`, `implemented_by`, `extern`, `unsafe`, `opaque`: none.
 - Files, in this order: `OrdinalZ2` (item 1), `Forms` (formulas in all structures at once), `Kreisel`, `Sigma`, `SigmaPath`, `TheoremOne`, `Heights`. `OutsideBridge` is in `zfc-total-f/outside`.
-- Kernel replay from nothing, everything included (`leanchecker --fresh`): `OrdinalZ2` exit 0, 11 min 51 s; `Heights`, which imports all the others, @@REPLAY@@
+- Kernel replay from nothing, everything included (`leanchecker --fresh`): `OrdinalZ2` exit 0, 11 min 51 s; `Heights`, which imports all the others, exit 0, 25 min 46 s (sources compared by checksum).
 
 ## 4. Weak points
 
+- The bound in `bounded_of_true_sigma` is sharp: Goucher's `fixedHeightPresentation h` has a derivation in Z₂ for every h, and these orders reach every ordinal below |Z₂|. So the notion "derivable" used here is not empty.
 - The proofs of the outside theorems were not read; we rely on the kernel and on the reading of the definitions.
 - `main_ranks` gives the sentence by an existence proof, from the computability of the calls. `sigma_not_proves` does not depend on that choice.
 - The theorem does not say that every tape has a rank; that is known here only from an ω-Erdős cardinal.
