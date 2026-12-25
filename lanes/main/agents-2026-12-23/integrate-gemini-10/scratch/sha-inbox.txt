@@ -1,0 +1,5 @@
+4c9dd19ec2bd8c4c7b298c41199108700b43344d0aca91fc184ca3349f123dcf  /home/other/storage/projects/palace2/_Inbox/gemini/logic-unity/GeminiWallsCrossingGeTwo.lean
+8e888d9197aca60f2f5b73394815067f566e9c5a9c620b63f457d0878830c13f  /home/other/storage/projects/palace2/_Inbox/gemini/logic-unity/GeminiRecoverKappaShiftCoinc.lean
+a1db0e9bb157e77504e921b284f9c4f1d06dd7a5655e41fd1d6fa52bb6ee0ac5  /home/other/storage/projects/palace2/_Inbox/gemini/logic-unity/GeminiRecoverUnequalShiftDominance.lean
+c835fbac7b9d175a5ba08f6d00d1a9644f20435820f097964cf673293564d049  /home/other/storage/projects/palace2/_Inbox/gemini/logic-unity/GeminiRecoverAppCompAdjunction.lean
+8b6ea8908705394571c8498b63ddab2c459afed79d9bf75a2915fe3128e455be  /home/other/storage/projects/palace2/_Inbox/gemini/logic-unity/GeminiRecoverSubThresholdDominance.lean

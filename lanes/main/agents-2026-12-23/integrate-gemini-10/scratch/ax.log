@@ -1,0 +1,13 @@
+'LogicUnity.CrossRepo.GeminiWallsCrossingGeTwo.crossing_row_ge_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.GeminiWallsCrossingGeTwo.row_three_exact_of_crossing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.GeminiWallsCrossingGeTwo.crossing_row_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadRowCrossing.crossing_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+`propext
+`Classical.choice
+`Quot.sound
