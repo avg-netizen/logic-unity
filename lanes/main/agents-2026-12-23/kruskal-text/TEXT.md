@@ -6,7 +6,7 @@
 
 1. **The separation in section 2 rests on two quoted theorems.** That the first of them applies here is an argument by hand.
 2. **No person outside the project has read the proofs or the definitions.** The authors and readers of the results in the table of section 4 are sessions of one language model, Claude (Opus 5.6); some older modules that four of the proofs use come from other models (section 4). For section 1 a second session compared the unprovability statements with their definitions; for most of section 2 this has not been done yet (table in section 4).
-3. **The exact strength of the finite statement is not proved.** What we expect is in section 5.
+3. **The exact strength of the finite statement is not proved.** One of two directions is; section 5 says which.
 4. The order type of the first system is proved in Lean for certain finite tables of numbers that stand for the expressions. That the expressions have the same type is proved by hand, from lemmas in Lean (section 2).
 5. The names φ(1,0,1,0) and φ(1,1,1,0) are not in Lean. The first is a rewriting by hand of a theorem in Lean. The second is only read off the form of the notations.
 6. Several original papers were not opened (list at the end of section 4).
@@ -141,7 +141,8 @@ One direction of the theorem for N₁, from (K₁) to the well-order, has a comp
 ## 5. What is not claimed
 
 - **No priority.** Neither the kind of statement, nor the unprovability, nor the maps are claimed as new.
-- **No exact strength.** By Lee's Theorem 2.1 one expects (F) to be equivalent to the 1-consistency of ACA₀ together with, for each u in N₁, "the part of N₁ below u is a well-order". That is not proved here; its conditions were only partly checked. Nothing is said about systems between ACA₀ with full induction and Π¹₁-CA₀, and not that Π¹₁-CA₀ is needed.
+- **No exact strength.** By Lee's Theorem 2.1 one expects (F) to be equivalent to the 1-consistency of ACA₀ together with, for each u in N₁, "the part of N₁ below u is a well-order"; its conditions were only partly checked. We have one direction, with full induction added and for the tables of section 2. Let T be ACA₀ with induction for all formulas and, for each table c, the axiom "no sequence of tables below c descends". RCA₀ derives (F) from the scheme "if T derives ∃x θ(x, y) for the numeral of y, then ∃x θ(x, y) is true", one sentence for each θ with bounded quantifiers [Lean, no second reader: `Exact.rfn_ftm`, module `RoadWeakBaseExactRfn`, not in the table of section 4]. The converse is not proved here.
+- **Not that Π¹₁-CA₀ is needed.** The strongest system below it for which we know that (F) is not derivable is ACA₀ with induction for all formulas and transfinite induction, for all formulas, along each fixed notation below φ(1,0,0,0) [Lean, no second reader: `Ram.Tib.tix_finite`, module `RoadWeakBaseTibMain`, not in the table].
 - **No bound** for n in (F), and nothing on how fast n grows with k.
 - **Not the fewest symbols, not the smallest bound.** For the terms over c and f alone nothing is said about ACA₀ with induction for all formulas.
 - **The unprovability is proved in Lean,** with its usual means, not in RCA₀.
