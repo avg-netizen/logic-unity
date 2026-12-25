@@ -59,3 +59,13 @@ Passed on the main machine, **state dd19da6**: six roots, 16966 jobs, exit 0; 0 
 ## Build of 25 December, 01:14 to 01:18, with the use of the ladder and the covering of matrices
 
 Passed on the main machine, **state db369e2**: six roots, 16974 jobs, exit 0; 0 name clashes over 19228 modules, before the build (19221 modules) also 0; one import of all 2306 modules of `own.txt`; axioms of all their constants (245666 reached, 172896 of them theorems): propext, Classical.choice, Quot.sound. New since dd19da6: 8 modules, `RoadWeakBaseLadUse{Gen,Tape,Cone}`, `RoadPatMatCov`, `RoadPatMatCov{Val,Two,Fin,Wqo}`. Not in it: `GeminiCrossRootOrdECallOut` (memory) and everything uncommitted.
+
+## Kernel replay of all own modules, 25 December, 01:19 to 03:08
+
+**Passed: all 2300 modules of `own.txt` at db369e2 without the six root files, exit code 0 for each, no failure, none over the limit of 6 GB.** `leanchecker` of the toolchain (4.32.0-rc1) sent every constant of each module through the kernel again, on top of its imports as compiled. This covers also the modules of the earlier builds above that say "No kernel replay".
+
+* **Compiled files against sources:** for all 2300 the hashes of the source and of the compiled file are those in the trace of the build (`recheck/scratch/Fresh.lean`, `../replay-all/scratch/fresh.log`); the sources are unchanged since db369e2.
+* **Control:** a proof of `False` entered past the kernel is rejected (`control.txt`).
+* **Cost:** one process at a time for the first 43 modules, then three side by side; 17829 seconds of run time in all; at most 127 seconds (`RoadRecoverOne`) and 3.7 GB of anonymous memory (`RoadCrossRootOpsCountMap`) for a module.
+* **Not covered:** the imports are trusted: Mathlib, the toolchain, projects next door, and 5649 modules of this project under ours that are not in `own.txt` (1097 of them by name of Dot or Gemini). A part of these was replayed on 23 December, state 180db11 (`recheck/NOTE.md`). `leanchecker` accepts axioms (for those see the full build) and skips `unsafe` and `partial` constants; it is the same kernel, not a second one. The root files only import. `GeminiCrossRootOrdECallOut` and what was committed after db369e2 are not in it.
+* **Files:** `../replay-all/scratch/`: `results.tsv` (each module with exit code, time, memory), `worker.sh`, `guard3.sh`, `state.py`. For a later state: put the new modules into `list.txt`, start `worker.sh 1 c`, `2 c`, `3 c` (a new letter each time); what is accepted and has not been compiled again is skipped.

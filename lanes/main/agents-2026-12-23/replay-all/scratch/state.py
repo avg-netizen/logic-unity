@@ -1,11 +1,11 @@
-"""state.py: how far replay.sh is. A module counts only if its last line in done.tsv is OK and the olean is still the one that was replayed. Exit 0 only if all modules of list.txt count or stand in big.txt."""
-import os,sys,re
+"""state.py: how far the replay is (replay.sh, then worker.sh 1 to 3; all parts together). A module counts only if its last line in done.tsv is OK and the olean is still the one that was replayed. Exit 0 only if all modules of list.txt count or stand in big.txt."""
+import os,sys,glob
 B='/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/build/lib/lean/'
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 L=open('list.txt').read().split(); last={}
-for l in open('done.tsv'):
+for l in sorted((l for p in ['done.tsv']+sorted(glob.glob('w?/done.tsv')) for l in open(p)),key=lambda l:l.split('\t')[1]!='FAIL' and l.split('\t')[1]=='OK'):
     f=l.rstrip('\n').split('\t'); last[f[0]]=f
-big=set(open('big.txt').read().split()); ok=[];ch=[];fail=[];empty=[]
+big={m for p in ['big.txt']+glob.glob('w?/big.txt') for m in open(p).read().split()}; ok=[];ch=[];fail=[];empty=[]
 for m in L:
     f=last.get(m)
     if not f: continue
@@ -18,5 +18,5 @@ for m in L:
 d=[last[m] for m in ok]
 print('modules',len(L),'accepted',len(ok),'too big',len(big),'failed',fail,'compiled again since, to be replayed',len(ch),'accepted without a line "replaying"',len(empty))
 if d: print('seconds in all',sum(int(x[3]) for x in d),'longest',max((int(x[3]),x[0]) for x in d),'largest MB',max((int(x[4] or 0),x[0]) for x in d))
-print('replay.sh says:',open('run.out').read().strip() or 'still running (or ended from outside: start it again)')
+for p in sorted(glob.glob('w?/run.out')): print(p,'says:',open(p).read().strip().split('\n')[-1])
 sys.exit(0 if len(ok)+len(big)==len(L) else 1)
