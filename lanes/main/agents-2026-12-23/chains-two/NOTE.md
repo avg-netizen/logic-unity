@@ -146,6 +146,6 @@ So N⁺ ∪ {v} is again in 𝕂_j, and N_i ∪ {x_i} ∈ 𝕂_i, by Lemma 3. In
 
 - Section 2 in Lean: 2.1 to 2.3 are combinatorics of well-founded models and could be done; 2.4 needs β₂-models or a substitute.
 - κ₃ ≤ Core(R₂⁺).
-- n ≥ 3 is not treated.
+- n ≥ 3: for n = 3 the last step fails, Fact 0 bounds only the generated part of the core (`../chains-three/NOTE.md`).
 
 Page texts: `texts.py` (not applied).
