@@ -12,8 +12,8 @@ C_k is the pattern of k indecomposable points in which each earlier point is ≤
 
 ## Weak points first
 
-- The proof in section 2 is by hand and has no second reader. It uses Carlson's proofs that his rules are valid (8.4, 9.3, 9.6, 10.3, 13.8) for other structures than R₂. I read these proofs: they use only the laws of Definition 5.6, the reflection of Definition 5.3, and that sums exist.
-- Carlson's core is the one for his variant of ≤₁, ≤₂. That it is the core of the elementary relations, which our Lean has, is his remark ("The equivalence of the two definitions will be established elsewhere", before 5.3). Lane A's bound rests on it, too. I did not prove it.
+- The proof in section 2 is by hand. Second reading, 25 December: it holds, with a repair to law (C) (`../read-chains-two/NOTE.md`). It uses Carlson's proofs that his rules are valid (8.4, 9.3, 9.6, 10.3, 13.8) for other structures than R₂. I read these proofs: they use only the laws of Definition 5.6, the reflection of Definition 5.3, and that sums exist.
+- Carlson's core is the one for his variant of ≤₁, ≤₂. That it is isomorphic to the core of the elementary relations, which our Lean has, is in print: Carlson, *Categoricity for patterns of order 2*, arXiv 1104.1686, Corollaries 0.8 and 0.9. Lane A's bound rests on it, too.
 - The equality in point 3 needs the outside theorem on the matrices (`pto_eq_rowLimit`) and the comparison of definitions by reading, as before.
 - The other half for n = 2, κ₃ ≤ Core(R₂⁺), is open (N:compensation-pure).
 
@@ -31,11 +31,11 @@ A **model** is a well-ordered set N with sums, closed under + (its length is ind
 
 - (L) the laws of Definition 5.6 hold: partial orders, ⊑₂ ⊆ ⊑₁ ⊆ ≤; if x ⊑₁ z and x ≤ y ≤ z, then x ⊑₁ y; if x ⊑₂ z, y ⊑₁ z and x ≤ y ≤ z, then x ⊑₂ y; sources of proper relations, and targets of proper ⊑₂, are indecomposable;
 - (R) x ⊑ₖ y implies x ∞ₖ y in N (Definition 5.3): copies of finite Y ⊆ [x, y) below x over finite X, for k = 2 with "z ⊑₁ y goes to z̃ ⊑₁ x"; and for k = 2 the clause upwards: a pattern over X that is covered cofinally below x is covered cofinally below y;
-- (C) if x ⊑ₖ y for cofinally many y below a limit a, then x ⊑ₖ a.
+- (C) if a is good (see below) and x ⊑ₖ y for cofinally many y < a, then x ⊑ₖ a. (Corrected 25 December. The first version asked this for all limits a; then C(Q/N) can fail to be a model, `../read-chains-two/NOTE.md`, section 2.)
 
 "Copy" always means covering: relations are kept, new ones are allowed.
 
-**Fact 0.** If N is a model and C_k has a covering in N, then C_k^∞ embeds in N, so it is well-ordered. *Proof.* 14.8 (3) with N in place of R₂. ∎
+**Fact 0.** If N is a model and C_k has a covering in N, then C_k^∞ embeds in N, so it is well-ordered. *Proof.* 14.8 (3) with N in place of R₂; in print as Lemmas 0.4 and 0.6 (3\*) of Carlson, arXiv 1104.1686. ∎
 
 A model carries a set I of **good** points, with
 
@@ -50,7 +50,7 @@ Let N be a model, X ⊂ N finite, Q a pattern on X ∪ Y with new points Y above
 
 - (A) missing sums, with the least relations (8.2); the sums above max Y get only the relations from good points;
 - (D1), (D2) for a new and a ⊏ₖ b: a copy of a finite Y′ ⊂ [a, b) directly below a, with relations to all points below a as Y′ has them, and marks for k = 2 (9.1, 9.4);
-- (U) for a ⊏₂ b, a and b new: if a set W was put below a after stage m, copy it over the points of stage m below a to a place directly below b (10.1);
+- (U) for a ⊏₂ b, a and b new: if a was there at stage m and a set W was put below a after stage m, copy it over the points of stage m below a to a place directly below b (10.1);
 - (U′) for c ∈ N, b new, c ⊏₂ b: if a pattern X′ ∪ W is covered cofinally below c in N, put a copy of W directly below b, with z ⊑₁ w iff z ⊑₁ b, and z ⊑₂ w iff z ⊑₂ x ⊑₂ w for some x ∈ X′. By (C) x ⊑ₖ w implies x ⊑ₖ c ⊑ₖ b, so the laws hold.
 
 C(Q/N) is arithmetical in N. No new point is good. The laws and (C) are kept at each step (9.2, 9.5, 10.2; each step is a continuous extension, so x ⊑ₖ w for new w directly below a gives x ⊑ₖ a). Each new point has the relation ⊑₂ from points z ∈ N only through finitely many x ∈ N. (R) holds for pairs of new points, as in 14.8 (7).
@@ -145,7 +145,6 @@ So N⁺ ∪ {v} is again in 𝕂_j, and N_i ∪ {x_i} ∈ 𝕂_i, by Lemma 3. In
 ## 6. Open
 
 - Section 2 in Lean: 2.1 to 2.3 are combinatorics of well-founded models and could be done; 2.4 needs β₂-models or a substitute.
-- Carlson's variant of the relations against the elementary ones on the core (weak point 2).
 - κ₃ ≤ Core(R₂⁺).
 - n ≥ 3 is not treated.
 
