@@ -1,0 +1,2 @@
+failures: terms of a sum, sum of a dead script, notation of a dead script: [0, 0, 0]
+rows [24, 45, 46, 66, 46, 57] canonical True order 1 2 4 3 5 6 (-1: before, 0: the same): [-1, -1, -1, 0, -1]

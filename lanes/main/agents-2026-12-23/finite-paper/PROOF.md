@@ -1,6 +1,6 @@
 # A case of Kruskal's theorem implies that the canonical codes are well-ordered: a proof over RCA₀
 
-24 December 2026 · Claude (Opus 5.6), subagent · Grade of this text: **[hand]**. It is complete in itself: every definition, every recursion and every induction is written out. No step rests on a computer proof. A formal version exists; its names are kept in another file (section 16).
+24 December 2026, with small repairs of 25 December (section 17, point 12) · Claude (Opus 5.6), subagent · Grade of this text: **[hand]**. It is complete in itself: every definition, every recursion and every induction is written out. No step rests on a computer proof. A formal version exists; its names are kept in another file (section 16).
 
 **Theorem.** RCA₀ proves:
  (a) the canonical codes (section 5) with the relation ≺ are a strict linear order;
@@ -26,11 +26,11 @@ RCA₀ has Δ⁰₁-comprehension and Σ⁰₁-induction. Standard facts, used f
  * each part of an object has a smaller code than the object.
 We do not distinguish an object from its code. **The size of an object is its code.** A family with index i < d is a list of length d. |l| is the length of a list l, l[k] its entry number k (counted from 0), l↾n the list of its first n entries, ++ is concatenation. x ∸ y is x−y if x ≥ y, else 0.
 
-**1.2 Induction.** Σ⁰₁-induction gives induction, and strong induction, for Π⁰₁ formulas. "Induction on x, for all y: φ(x,y)" means strong induction on the code x for the formula "for all y: φ(x,y)", where φ is a test; this formula is Π⁰₁. Number and set parameters are allowed; so in the step for x one may start a second induction with x fixed. Every induction below has this form.
+**1.2 Induction.** Σ⁰₁-induction gives induction, and strong induction, for Π⁰₁ formulas. "Induction on x, for all y: φ(x,y)" means strong induction on the code x for the formula "for all y: φ(x,y)", where φ is a test; this formula is Π⁰₁. Number and set parameters are allowed; so in the step for x one may start a second induction with x fixed. Every induction below has this form. A set parameter G enters only by the question whether a number is in G. An infinite sequence is given by its graph G; a statement on its value at n is written "for all x: if (n,x) ∈ G, then …".
 
 **1.3 Lemma (recursion on a size).** Let h, S and |·| be p.r., S(x) the code of a finite set, and |y| < |x| for all y ∈ S(x). Then there is exactly one function F with F(x) = h(x, F↾S(x)) for all x, and it is p.r. (F↾S(x) is a finite function, given to h by its code.)
 *Proof.* Fix x. Let D₀ = {x} and D_{j+1} = ⋃{S(y) : y ∈ D_j}: a primitive recursion whose values are codes of finite sets. By induction on j all y ∈ D_j have |y| + j ≤ |x|, so D_{|x|+1} = ∅. Put N = |x|+1 and define tables t₀ = ∅, and for j < N let t_{j+1} be the function on D_{N−j−1} with t_{j+1}(y) = h(y, t_j↾S(y)); this makes sense, since S(y) ⊆ D_{N−j}, the domain of t_j. Let F(x) = t_N(x). This is p.r.
-Two tables, for starting points x and x′, agree wherever both are defined: strong induction on the size z, for the formula "for all y with |y| = z that occur in the two constructions, and for all levels, both tables agree at y if they are defined there"; it is a test with parameters x, x′, because only finitely many y and levels occur. So for y ∈ S(x) the table t_{N−1} of x has the value F(y), and F(x) = h(x, F↾S(x)). Two functions with this equation agree at x by strong induction on |x|. ∎
+Two tables, for starting points x and x′, agree wherever both are defined: strong induction on the size z, for the formula "for all y with |y| = z that occur in the two constructions, and for all levels, both tables agree at y if they are defined there"; it is a test with parameters x, x′, because only finitely many y and levels occur. So for y ∈ S(x) the table t_{N−1} of x has the value F(y), and F(x) = h(x, F↾S(x)). If a function with the graph G satisfies the equation too, it is F: strong induction on the size r, for the formula "for all z and b: if |z| = r and (z,b) ∈ G, then b = F(z)"; by the hypothesis both functions agree on S(z). ∎
 The values of F may be as large as they like. The set S(x) must be computed from x alone; it may contain more arguments than h uses.
 
 **1.4 KT(c,g,f).** *Trees* are the closed terms over a constant c, a symbol g with one place and a symbol f with three places. s ⊴ t ("s is embedded in t") is the test
@@ -38,7 +38,7 @@ The values of F may be as large as they like. The set S(x) must be computed from
  * s ⊴ g(t₁) iff s ⊴ t₁, or s = g(s₁) with s₁ ⊴ t₁;
  * s ⊴ f(t₁,t₂,t₃) iff s ⊴ t_k for some k ("s goes into a component"), or s = f(s₁,s₂,s₃) with s_k ⊴ t_k for k = 1, 2, 3 ("componentwise").
 **KT(c,g,f):** for each infinite sequence (t_n) of trees there are i < j with tᵢ ⊴ t_j.
- Two facts. g^a(X) is X with a symbols g in front.
+ Two facts. g^a(X) is X with a symbols g in front; what occurs in X occurs in g^a(X) (induction on a).
  (1) *If s ⊴ t and g occurs in s, then g occurs in t; the same for f.* Induction on t, for all s.
  (2) *Let X and Y begin with f. If g^a(X) ⊴ g^b(Y), then there is a′ ≤ a with a ≤ a′+b and g^{a′}(X) ⊴ Y.* Induction on b, for all a. b = 0: a′ = a. b+1: if g^a(X) ⊴ g^b(Y), the hypothesis. Else a ≥ 1 and g^{a−1}(X) ⊴ g^b(Y); the hypothesis gives a′ ≤ a−1 with a−1 ≤ a′+b.
 
@@ -257,7 +257,7 @@ Inductions on the notation a, for all other notations, unless something else is 
 **7.3** For x = ω^e·n + r in normal form: r < x and e < x. And a+b ≠ 0 iff a ≠ 0 or b ≠ 0.
  r = 0, or the leading exponent of r is below e. *e < ω^e·n + r for all n, r:* induction on e. For e = ω^g·m + s the hypothesis for g gives g < e; and g is the leading exponent of the left side, e that of the right side. The last claim: ins(e,n,x) is never 0.
 
-**7.4** (a⊙e)⊙f = a⊙(e+f); 1⊙f = ω^f; ω^{e+f} = ω^e⊙f; a⊙f ≠ 0 iff a ≠ 0. These are the clauses, with 7.2.
+**7.4** (a⊙e)⊙f = a⊙(e+f); 1⊙f = ω^f; ω^{e+f} = ω^e⊙f; a⊙f ≠ 0 iff a ≠ 0. These are the clauses, with 7.2 and the last claim of 7.3.
 
 **7.5** ω^e·k + ω^e = ω^e·(k+1) (from ins), and ω^e·k + r in normal form is the sum of ω^e·k and r.
 
@@ -310,7 +310,8 @@ x, y, z are sums, t is the first term of y. Inductions are on x, for all other s
 
 **9.1** x = h::x′ sorted ⇒ x′ < x. If x′ = [], clear. Else its first term h′ is ≤ h; if h′ < h, clear; if h′ ≡ h, the hypothesis says that the rest of x′ is < x′.
 **9.2** x, y sorted ⇒ x⊕y and x⊙f are sorted. (If not h < t, the first term of x′⊕y is that of x′ or t, and h is below neither.) Hence sum_E(s) is sorted (induction on the script).
-**9.3** (x⊕y)⊕z = x⊕(y⊕z), for all sums; (x⊙e)⊙f = x⊙(e+f). *First:* for y = [] or z = [] both sides are the same by definition. Let y, z ≠ [] with first terms t, t₁. Induction on x, first term h (x = [] is clear). The first term of y⊕z is t if not t < t₁, and t₁ if t < t₁ (then y⊕z = z); so it is the larger of the two. If h < t: both sides are y⊕z. If not h < t, but h < t₁: then t < t₁, y⊕z = z, and both sides are z. Else both sides begin with h; the hypothesis. *Second:* 7.2.
+ For all x, y, sorted or not: **each term of x⊕y is a term of x or of y.** For x = [] or y = [] this is clear; for x = h::x′ the value is y, or h::(x′⊕y), and the hypothesis holds for x′.
+**9.3** (x⊕y)⊕z = x⊕(y⊕z), for all sums; (x⊙e)⊙f = x⊙(e+f). *First:* for y = [] or z = [] both sides are the same by definition. Let y, z ≠ [] with first terms t, t₁. Induction on x, first term h (x = [] is clear). The first term of y⊕z is t if not t < t₁, and t₁ if t < t₁ (then y⊕z = z); so it is the larger of the two. If h < t: both sides are y⊕z. If not h < t, but h < t₁: then t < t₁, y⊕z = z, and both sides are z. Else both sides begin with h; the hypothesis. *Second:* 7.2, 7.3.
 
 ## 10. The tree of an expression
 
@@ -330,7 +331,7 @@ This section maps each expression to a tree, so that an embedding of the trees d
  (3) *If s = (o,e)::r and σ_i(s) ⊴ ε(x), then o is none and e < x.* If o were an expression, g would occur in ε(x), by 1.4 (1). The rest by induction on x; x = 0 is impossible. Let x = ω^a·n + b. If σ_i(s) ⊴ ν(n−1): ε(e) = c by (1), so e = 0 < x. If σ_i(s) ⊴ ε(a) or ⊴ ε(b): e < a or e < b, and 7.3. Componentwise: e ≤ a by (2), and a < x.
 
 **10.3 Orderly expressions.** The seed is *orderly at i*; ⟨j;a,b;s⟩ is orderly at i if i ≤ j, and a, b and s are orderly at j. A sum is orderly at j if it is sorted and each of its atoms is orderly at j; terms without an atom are allowed. If something is orderly at j and i ≤ j, it is orderly at i.
- **For each source p, legal or not, and each n: p⟨n⟩ is orderly at n.** *Induction on p, for all n.* seed: clear. raise t: t⟨n+1⟩ is orderly at n+1, so at n. move p q K w: the stage is n; p⟨n⟩, q⟨n⟩ and all K_k⟨n⟩ are orderly at n by the hypothesis. The sum is sorted by 9.2, and each atom in it is one of the K_k⟨n⟩ (for sum_E(s), induction on the script s: the terms of x⊕y are terms of x or y; x⊙f is [], x, or one term with the first atom of x, if there is one).
+ **For each source p, legal or not, and each n: p⟨n⟩ is orderly at n.** *Induction on p, for all n.* seed: clear. raise t: t⟨n+1⟩ is orderly at n+1, so at n. move p q K w: the stage is n; p⟨n⟩, q⟨n⟩ and all K_k⟨n⟩ are orderly at n by the hypothesis. The sum is sorted by 9.2, and each atom in it is one of the K_k⟨n⟩ (for sum_E(s), induction on the script s: for x⊕y by 9.2; x⊙f is [], x, or one term with the first atom of x, if there is one).
 
 **10.4 Lemma.** Let i ≤ j, let the expression u and the sum s be orderly at i, and the expression v and the sum t orderly at j. Then
  (A) **τ_i(u) ⊴ τ_j(v) ⇒ u ≤ v;**
@@ -357,8 +358,8 @@ This section maps each expression to a tree, so that an embedding of the trees d
 
 ## 11. Part (b) of the theorem
 
-Assume KT(c,g,f), and let (U_n) be a sequence of canonical codes with U_{n+1} ≺ U_n for all n. Put p_n = canon(src U_n) and t_n = τ₀(p_n⟨0⟩). The sequence (t_n) exists by Δ⁰₁-comprehension, because all these functions are p.r. KT(c,g,f) gives i < j with t_i ⊴ t_j. By 10.5, **p_i⟨0⟩ ≤ p_j⟨0⟩**.
-On the other hand U_{n+1} ≺ U_n says p_{n+1}⟨0⟩ < p_n⟨0⟩. By induction on m, p_{i+m+1}⟨0⟩ < p_i⟨0⟩; the formula is a test in the sequence (U_n), the step is 8.5. For m = j−i−1: p_j⟨0⟩ < p_i⟨0⟩. This contradicts p_i⟨0⟩ ≤ p_j⟨0⟩. ∎
+Assume KT(c,g,f), and let (U_n) be a sequence of canonical codes with U_{n+1} ≺ U_n for all n, given by its graph G. Put p_n = canon(src U_n) and t_n = τ₀(p_n⟨0⟩). The sequence (t_n) exists by Δ⁰₁-comprehension: t = t_n if and only if t = τ₀(canon(src x)⟨0⟩) for some x with (n,x) ∈ G, and if and only if this holds for all such x; the functions are p.r. KT(c,g,f) gives i < j with t_i ⊴ t_j. By 10.5, **p_i⟨0⟩ ≤ p_j⟨0⟩**.
+On the other hand U_{n+1} ≺ U_n says p_{n+1}⟨0⟩ < p_n⟨0⟩. By induction on m, p_{i+m+1}⟨0⟩ < p_i⟨0⟩; with e = p_i⟨0⟩ fixed the formula is "for all x: if (i+m+1,x) ∈ G, then canon(src x)⟨0⟩ < e", and the step is 8.5. For m = j−i−1: p_j⟨0⟩ < p_i⟨0⟩. This contradicts p_i⟨0⟩ ≤ p_j⟨0⟩. ∎
 
 Of canon, print and the parser only this was used: they are p.r. functions.
 
@@ -376,13 +377,14 @@ Of canon, print and the parser only this was used: they are p.r. functions.
  (1) If all base letters of t are i, then sel_i t = t and sel_{≠i} t is dead. If i is no base letter of t, then sel_{≠i} t = t and sel_i t is dead.
  (2) The base letters of process i x t are among those of x and those of t that are ≠ i. (For all x.)
  (3) The base letters of read d w are letters of w; if w is scoped at d, they are < d. (Induction on w, for all d: those of read (d+1) w′ are < d+1, and by (2) d itself is removed.)
+ (4) If t is dead, then sum_E(t) = [], for each E. (nil: clear. say p is live. s;s₁: both are dead, and []⊕[] = []. s^a: s is dead, and []⊙f = [].)
 
-**12.6 Skeletons.** The skeleton sk(s) is s with each exponent a replaced by the notation cnf(a). live, cnf, sum_E and the base letters depend only on sk(s) (induction on s; for sum_E because sum_E(s^a) uses only cnf a). For a p.r. function f on numbers, f·k is the skeleton k with f applied to its base letters; exponents are not touched. cnf also depends only on f·sk(s).
- (1) *Let f(q) = j ⇔ q = i for all base letters q of t. If f·sk(x) = sk(x′) and f·sk(t) = sk(t′), then f·sk(process i x t) = sk(process j x′ t′).* Induction on t, for all x, x′, t′. t′ has the same outermost form as t. nil: clear. say p: t′ = say f(p), and p = i ⇔ f(p) = j. s;s₁: the hypothesis for s, then for s₁. s^a, s′^{a′} with cnf a = cnf a′: a and a′ are both live or both dead, by 7.6. Dead: the hypothesis for s. Live: f·sk(sel_i s) = sk(sel_j s′) and f·sk(sel_{≠i} s) = sk(sel_{≠j} s′) (induction on s); so the same clause applies on both sides, and the exponents b^a, b′^{a′} have the same cnf.
+**12.6 Skeletons.** The skeleton sk(s) is s with each exponent a replaced by the notation cnf(a). live, cnf, sum_E and the base letters depend only on sk(s) (induction on s, for all s′ with the same skeleton; for sum_E because sum_E(s^a) uses only cnf a). For a p.r. function f on numbers, f·k is the skeleton k with f applied to its base letters; exponents are not touched. In the same way cnf s = cnf s′ if f·sk(s) = sk(s′).
+ (1) *Let f(q) = j ⇔ q = i for all base letters q of t. If f·sk(x) = sk(x′) and f·sk(t) = sk(t′), then f·sk(process i x t) = sk(process j x′ t′).* Induction on t, for all x, x′, t′. t′ has the same outermost form as t. nil: clear. say p: t′ = say f(p), and p = i ⇔ f(p) = j. s;s₁: the hypothesis for s, then for s₁. s^a, s′^{a′} with cnf a = cnf a′: a and a′ are both live or both dead, by 7.6. Dead: the hypothesis for s. Live: f·sk(sel_i s) = sk(sel_j s′) and f·sk(sel_{≠i} s) = sk(sel_{≠j} s′) (induction on s, for all s′); so the same clause applies on both sides, and the exponents b^a, b′^{a′} have the same cnf.
  (2) *Renaming.* Let |w′| = |w|, and for all k let p = w[k], w′[k] = f(p), with: p < d and f(p) < j, or p ≥ d and f(p) = j+(p−d). Then **f·sk(read d w) = sk(read j w′)**. Induction on w, for all w′, d, j, with f fixed. For the rest of w and d+1, j+1 the assumption holds again (for p = d: f(p) = j < j+1). A base letter q of read (d+1) (rest) is a letter of w, so f(q) = j ⇔ q = d by the assumption. Now (1).
 
 **12.7** *If all base letters of t are i, then sum_E(process i x t) = sum_E(x) ⊙ cnf(t) and cnf(process i x t) = cnf(x) ⊙ cnf(t),* for all x. Induction on t, for all x.
- nil: ⊙ 0. say i: x^(say 0) gives ⊙ 1. s;s₁: 9.3, 7.4 with cnf s + cnf s₁. s^a, a dead: cnf(s^a) = cnf s ⊙ 0 = cnf s, and the hypothesis for s. s^a, a live, s live: by 12.5 (1) the value is (x;c)^(s^a) with c dead, so sum_E(c) = [], and the sum is sum_E(x) ⊙ cnf(s^a). s dead: the value is x;(c^a) with c dead, and cnf(s^a) = 0. For cnf the same.
+ nil: ⊙ 0. say i: x^(say 0) gives ⊙ 1. s;s₁: 9.3, 7.4 with cnf s + cnf s₁. s^a, a dead: cnf(s^a) = cnf s ⊙ 0 = cnf s, and the hypothesis for s. s^a, a live, s live: by 12.5 (1) the value is (x;c)^(s^a) with c dead, so sum_E(c) = [] by 12.5 (4), and the sum is sum_E(x) ⊙ cnf(s^a). s dead: the value is x;(c^a) with c dead, and cnf(s^a) = 0. For cnf the same, with 7.6.
 
 **12.8 append.** app x t is defined by the clauses of process without the letter i: app x nil = x; app x (say p) = x;say p; app x (s;s₁) = app (app x s) s₁; app x (s^a) = x;(s^a) if a is live, else app x s. It is p.r. as in 6.1.
  (1) If i is no base letter of t: process i x t = app x t. Induction on t, for all x; for s^a with a live use 12.5 (1).
@@ -408,7 +410,7 @@ Of canon, print and the parser only this was used: they are p.r. functions.
 **13.1** If parse(U) is defined, it is legal. So src(U) is legal for every U (the seed is legal).
  *D(m,k,P) = p ⇒ p is legal: induction on m, for all k and P.* The value seed is legal, and raise t with t = D(m′,k+1,P). A value of M(m′,k,P) is pack(p,q,events) with p, q legal by the hypothesis. *Claim:* if St(xs,V) = (e₀,…,e_{r−1}) is defined, then each e_i is a legal kid, or a link l < |xs|+i. Induction on V, for all xs, with m′, k, p, q fixed: e₀ is a value D(m′,k,Y′), or a link l < |xs|; e_{i+1} is the event number i of some St(xs++[c],V′), so it is a legal kid or a link l < |xs|+1+i. With xs = [] and d = r: K_i is a legal kid or the seed; w[i] is i < d, or d+l with l < i. So w[i] < d+i, w is scoped at d, and the move is legal.
 
-**13.2** **p legal ⇒ p⟨n⟩ is printable at n.** *Induction on p, for all n.* seed: clear. raise t: t⟨n+1⟩ is printable at n+1, so at n. move p q K w: the stage is n; p⟨n⟩, q⟨n⟩ and E = K⟨n⟩ by the hypothesis. The sum is sorted by 9.2. Its terms have atoms from E: for all scripts s whose base letters are < |E|, each term of sum_E(s) has an atom from E (induction on s: the terms of x⊕y are terms of x or y; x⊙f is [], x, or one term with the first atom of x). The base letters of read |K| w are < |K| by 12.5 (3), as w is scoped at |K|.
+**13.2** **p legal ⇒ p⟨n⟩ is printable at n.** *Induction on p, for all n.* seed: clear. raise t: t⟨n+1⟩ is printable at n+1, so at n. move p q K w: the stage is n; p⟨n⟩, q⟨n⟩ and E = K⟨n⟩ by the hypothesis. The sum is sorted by 9.2. Its terms have atoms from E: for all scripts s whose base letters are < |E|, each term of sum_E(s) has an atom from E (induction on s: for x⊕y by 9.2; x⊙f is [], x, or one term with the first atom of x). The base letters of read |K| w are < |K| by 12.5 (3), as w is scoped at |K|.
 
 **13.3** **p legal ⇒ canon(p)⟨0⟩ = tidy(p⟨0⟩).** By 13.2 and 12.4 tidy(p⟨0⟩) is printable at 0; now 12.12.
 
@@ -417,12 +419,12 @@ Of canon, print and the parser only this was used: they are p.r. functions.
 ## 14. Two facts that are not part of the theorem
 
 **14.1** For legal p: canon(p)⟨0⟩ ≡ p⟨0⟩, by 13.3 and 12.1. So for canonical codes U ≺ V ⇔ (src U)⟨0⟩ < (src V)⟨0⟩. And if τ₀((src U)⟨0⟩) ⊴ τ₀((src V)⟨0⟩), then not V ≺ U, by 10.5.
-**14.2** *One pair is enough for one break.* Let U_0, …, U_j be canonical codes. If i < j and t_i ⊴ t_j for the trees t_n = τ₀(canon(src U_n)⟨0⟩), then U_{n+1} ≺ U_n fails for some n with i ≤ n < j. This is the argument of section 11, without KT(c,g,f).
+**14.2** *One pair is enough for one break.* Let U_0, …, U_j be canonical codes. If i < j and t_i ⊴ t_j for the trees t_n = τ₀(canon(src U_n)⟨0⟩), then U_{n+1} ≺ U_n fails for some n with i ≤ n < j. This is the argument of section 11, without KT(c,g,f); the finite sequence is a number, so the formula there is a test.
 
 ## 15. Where a reader should be most careful
 
 1. **The theorem does not test its own definitions.** Part (b) uses of canon, print and the parser only that they are p.r. A wrong parser would not make the proof fail; it would only make the theorem speak about other codes. The same holds, up to 13.1 to 13.3, for part (a). So sections 2 to 5 must be compared with the intended objects separately: the choices and their order in 5.4, the renaming numbers δ and (o∸4)+λ, the maps in 5.1, and the three cases of tidy.
- *What they are to be compared with.* (a) "Tape", in the sense of a table of rows with a step, and the rank of a tape are due to Qi, *Notes on Laver tables*, arXiv 2501.06733 (Definition 2.6 of version 5, "basic Laver pattern", and the operations after it). The page `lanes/main/mixed/EXPOSITION.md`, section 1, states these notions in words. They are not used in this text. (b) Sources, print, canon and the parser are definitions of this project, not of Qi. What justifies them are theorems of the project that use ranks: the tapes print(p) of legal sources p are tapes in Qi's sense and have a rank, and ≺ is the order of the ranks (same page, sections 2 and 3). (c) That sections 2 to 5 say the same as the project's formal definitions is proved for the formal version on the standard numbers, not for the wording here. The wording was programmed twice: by its author, and the program agreed with the formal definitions on 250 sources and 273 tapes (`NOTE.md`, section 4); and by a second session from this text alone, which found the values of 5.6 (`../paper-read/NOTE.md`). That is a test on examples, by sessions of one model.
+ *What they are to be compared with.* (a) "Tape", in the sense of a table of rows with a step, and the rank of a tape are due to Qi, *Notes on Laver tables*, arXiv 2501.06733 (Definition 2.6 of version 5, "basic Laver pattern", and the operations after it). The page `lanes/main/mixed/EXPOSITION.md`, section 1, states these notions in words. They are not used in this text. (b) Sources, print, canon and the parser are definitions of this project, not of Qi. What justifies them are theorems of the project that use ranks: the tapes print(p) of legal sources p are tapes in Qi's sense and have a rank, and ≺ is the order of the ranks (same page, sections 2 and 3). (c) That sections 2 to 5 say the same as the project's formal definitions is proved for the formal version on the standard numbers, not for the wording here. The wording was programmed twice: by its author, and the program agreed with the formal definitions on 250 sources and 273 tapes (`NOTE.md`, section 4); and by a second session from this text alone, which found the values of 5.6 (`../paper-read/NOTE.md`). A reader of another model reports that it programmed the text and found the same values (section 17, point 12); its program is not on file. All this is a test on examples.
 2. **hd(c)** is the atom of the *first term*, not the first atom that occurs in c. For sorted sums the two agree.
 3. **6.2 and 6.3:** the arguments of the parser are found during the run. Check that every one of them is ≤ P, and that every choice in the stream uses at least one row.
 4. **8.3:** transitivity is not available there. Check that every comparison used is an instance of the hypothesis, of 8.1, or of the definition of the scans.
@@ -450,6 +452,7 @@ The older text is `lanes/main/agents-2026-12-23/finite-proof-second/PROOF.md` (2
 9. The monotone laws for a+b, a⊙f, x⊕y and x⊙f are gone; no step needs them now.
 10. Left out: the remark on Kruskal's theorem for branching ≤ 3 at the end of section 10 of the older text. It is not needed for the theorem. It rests on a cited source [source read in part, hand].
 11. **The hypothesis is smaller, and section 10 is new.** The older text, and this one until the afternoon of 24 December, assumed KT(Σ), Kruskal's theorem for four constants and four symbols b₀, …, b₃ with three places; it gave each source a tree over Σ and each such tree a value. Now each expression has a tree over c, g, f. KT(Σ) implies KT(c,g,f): read c as one of the constants, g(x) as b₁(x,c,c) and f as b₀; if two trees over c, g, f, read in this way, are embedded over Σ, they are embedded as they stand (induction on the right side; c is embedded in every tree over c, g, f). Whether KT(c,g,f) implies KT(Σ) is not said here. The idea of the map is from the project's lane `next-needs-3`, the present form from `wo-kruskal`. This form of section 10 has been read once, by another session of the same model, which had seen the formal version before; it found no wrong step (`../read-section-10/NOTE.md`).
+12. **Readings and repairs.** On 24 December only sessions of the author's model read this text (`../paper-read/NOTE.md`, and point 11). On 25 December it was read once by another model (OpenAI GPT-6 (Codex), by its own account), which had this text and a letter alone and had not seen the formal version or earlier notes. It gives about 3 minutes for reading, rebuilding and computing. Its verdict: complete after small repairs, no false step (`lanes/astra/R-finite-proof-read/REPLY.md`). The repairs were made after that: the formula for uniqueness in 1.3; the terms of x⊕y in 9.2; dead scripts in 12.5 (4); the sequence as a graph in 1.2 and 11; the quantifiers in 12.6; the list in section 18; what occurs in g^a(X) in 1.4; a few references. **Nobody but the session that entered them has read them.** The definitions, the order, the trees and the hypothesis are unchanged.
 
 ## 18. Instructions for an independent reader
 
@@ -472,26 +475,26 @@ The older text is `lanes/main/agents-2026-12-23/finite-proof-second/PROOF.md` (2
 
 | Induction | On | For all | Also in the step |
 |---|---|---|---|
-| 1.1 (codes do not grow) | the list | – | |
-| 1.3 | j; the size of y; the size of x | –; levels; – | |
-| 1.4 (1); (2) | the tree t; b | s; a | |
+| 1.1 (codes do not grow) | the list | the other list | |
+| 1.3 | j; the size z; the size r | –; y and the levels, all bounded; z, b | |
+| 1.4 (1); g^a(X); (2) | the tree t; a; b | s; –; a | |
 | 6.1 (clause for s;t) | the list items(s) | x | |
 | 7.1 to 7.4 | the notation (7.1: sum of the codes) | the other notations | |
 | 7.6 | the script | – | |
 | 8.1, 8.3, 8.5 | sum of the codes | the objects with this sum | |
 | 9.1 to 9.3 | the sum x | the other sums | |
-| 9.2 (sum_E) | the script | – | |
+| 9.2 (sum_E sorted) | the script | – | |
 | 10.1 (where g occurs) | k; x; u or s | –; –; i | |
 | 10.2 (1); (2); (3) | k; the notation y; the notation x | m, x₁, x₂, x₃; x; – | |
 | 10.3 | the source p | n | on the script |
 | 10.4 | v or t | u, s, i, j | |
-| 11 | m | – | |
+| 11; 14.2 | m | x, with (i+m+1,x) ∈ G; – | |
 | 12.1, 12.2 | the expression or sum | – | |
 | 12.3 | u | v | |
 | 12.4 | e | i | |
-| 12.5 (1), (2); 12.5 (3) | the script; the word | –, x; d | |
-| 12.6, first claim | the script | – | |
-| 12.6 (1); (2) | the script; the word | x, x′, t′; w′, d, j | sel commutes with f: on the script |
+| 12.5 (1), (2), (4); 12.5 (3) | the script; the word | –, x, –; d | |
+| 12.6, first claims | the script s | s′ | |
+| 12.6 (1); (2) | the script; the word | x, x′, t′; w′, d, j | sel commutes with f: on the script s, for all s′ |
 | 12.7, 12.8 (1) to (3) | the script | x (or y) | |
 | 12.8 (4) | the word w | d | |
 | 12.10 (3) | the notation | – | on k |
@@ -499,5 +502,6 @@ The older text is `lanes/main/agents-2026-12-23/finite-proof-second/PROOF.md` (2
 | 12.12 | m; e | i | |
 | 13.1 | m | k, P | on V, for all xs |
 | 13.2 | the source p | n | on the script |
+| 17, point 11 (not part of the theorem) | the tree at the right side | the tree at the left side | c is embedded in every tree: on the tree |
 
 **Final verdict.** One of: *complete* (all steps right); *complete after the listed repairs*; *incomplete* (list the open steps); *wrong* (first false step). Add who you are (person, or model and version), what you had seen before, and how long you worked.
