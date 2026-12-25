@@ -77,14 +77,17 @@ theorem gfPat_gf_prv : Prv RCA (gfPat ⟹ gfSent) := prv_imp dGfP dGgf fun 𝔐 
   obtain ⟨i, j, l, k⟩ := w F f d
   exact ⟨i, j, l, emb_of_cov (gf_fo (d i)) (gf_fo (d j)) k⟩
 /-- **RCA₀ derives: `patSent` implies Kruskal's theorem for the terms over c, g, h, f.** -/
-theorem pat_fo_prv : Prv RCA (patSent ⟹ foSent) := prv_imp dPat dGfo fun 𝔐 _ w => (dFoP.imp dGfo).tru_iff 𝔐 |>.mp (foPat_fo_prv.sound 𝔐 inferInstance) ((dPat.imp dFoP).tru_iff 𝔐 |>.mp (pat_foPat_prv.sound 𝔐 inferInstance) w)
+theorem pat_fo_prv : Prv RCA (patSent ⟹ foSent) := prv_imp dPat dGfo fun 𝔐 _ w F f d => by
+  obtain ⟨G, g, e⟩ := comp_fun f fn_W
+  obtain ⟨i, j, l, k⟩ := w G g fun n => by rw [e]; exact W_law (d n)
+  exact ⟨i, j, l, emb_of_cov (d i) (d j) (by rw [e, e] at k; exact k)⟩
 
 /-! ### What is not derivable -/
 
 /-- **ACA₀ with induction for all formulas derives none of the three sentences.** -/
-theorem pat_not : ¬ Prv SOx patSent ∧ ¬ Prv SOx foPat ∧ ¬ Prv SOx gfPat := by
-  have a : ¬ Prv SOx gfPat := fun p => Gts.Unp.sox_nd.1 (Gts.Unp.sox_mp Uni.gf_nd_prv (Gts.Unp.sox_mp gfPat_gf_prv p))
-  have b : ¬ Prv SOx foPat := fun p => a (Gts.Unp.sox_mp foPat_gfPat_prv p)
+theorem pat_not : ¬ Prv Unprov.SOx patSent ∧ ¬ Prv Unprov.SOx foPat ∧ ¬ Prv Unprov.SOx gfPat := by
+  have a : ¬ Prv Unprov.SOx gfPat := fun p => Gts.Unp.sox_nd.1 (Gts.Unp.sox_mp Uni.gf_nd_prv (Gts.Unp.sox_mp gfPat_gf_prv p))
+  have b : ¬ Prv Unprov.SOx foPat := fun p => a (Gts.Unp.sox_mp foPat_gfPat_prv p)
   exact ⟨fun p => b (Gts.Unp.sox_mp pat_foPat_prv p), b, a⟩
 /-- **ACA₀ derives none of them.** -/
 theorem pat_not_aca : ¬ Prv ACA patSent ∧ ¬ Prv ACA foPat ∧ ¬ Prv ACA gfPat :=
