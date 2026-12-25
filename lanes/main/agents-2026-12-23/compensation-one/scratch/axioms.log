@@ -1,0 +1,12 @@
+info: LogicUnity/CrossRepo/RoadCompensOneSums.lean:197:0: 'LogicUnity.CrossRepo.RoadCompensOne.hat_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCompensOneSums.lean:198:0: 'LogicUnity.CrossRepo.RoadCompensOne.hat_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCompensOneMin.lean:332:0: 'LogicUnity.CrossRepo.RoadCompensOne.exact_one' depends on axioms: [propext, choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCompensOneMin.lean:333:0: 'LogicUnity.CrossRepo.RoadCompensOne.exists_mn' depends on axioms: [propext, choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCompensOneMin.lean:334:0: 'LogicUnity.CrossRepo.RoadCompensOne.Mn.reach' depends on axioms: [propext, choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCompensOneTheta.lean:328:0: 'LogicUnity.CrossRepo.RoadCompensOne.chain_le' depends on axioms: [propext, choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCompensOneTheta.lean:329:0: 'LogicUnity.CrossRepo.RoadCompensOne.nn_lt_of_lt' depends on axioms: [propext, choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCompensOneCover.lean:531:0: 'LogicUnity.CrossRepo.RoadCompensOne.all' depends on axioms: [propext, choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCompensOne.lean:233:0: 'LogicUnity.CrossRepo.RoadCompensOne.mu_eq' depends on axioms: [propext, choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCompensOne.lean:234:0: 'LogicUnity.CrossRepo.RoadCompensOne.compensation_one' depends on axioms: [propext, choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCompensOne.lean:235:0: 'LogicUnity.CrossRepo.RoadCompensOne.core_one' depends on axioms: [propext, choice, Quot.sound]
+Build completed successfully (5401 jobs).
