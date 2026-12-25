@@ -2516,6 +2516,29 @@ Statements checked by one of our sessions (N:integrate-gemini-1, -2, -3, -4, -5,
 - **`GeminiMixedSeedPlaces`** Mixed: places 7 to 10 of a least chart of the seed, bounds and necessary conditions. *(row 11, N:integrate-gemini-7)*
 - **`GeminiRankWideSideFiveRows`** RANK (W): 11 of 23 tapes with five rows and width 6 give no rank above width 5; the other 12 are reduced to 9 limit tapes. *(row 3, N:integrate-gemini-7)*
 - **`GeminiRecoverMultiPoints`** RECOVER: any finite number of points, patterns without a word between points and patterns with one word. `fin_invariant_singleton` *(row 12, N:integrate-gemini-7)*
+- **`GeminiRecoverAppCoinc`** RECOVER: two points: when a·b and a agree at a point, and the words wᵐ and wᵐ·wᵏ. `two_invariant_compPow_app_compPow` *(row 12, N:integrate-gemini-8)*
+- **`GeminiRecoverAppCompTowerCoinc`** RECOVER: two points: where a·b and a∘b agree, and pairs of words of this kind. `two_invariant_pair_app_comp` *(row 12, N:integrate-gemini-8)*
+- **`GeminiRecoverAppPrefixCancel`** RECOVER: any finite number of points: a common word in front does not change the question. `recover_image_app_iff` *(row 12, N:integrate-gemini-8)*
+- **`GeminiRecoverAtlasSix`** RECOVER: equal tables for n = 6. `atlas_six_eq`, `recover_iff_from_seven` *(row 12, N:integrate-gemini-8)*
+- **`GeminiRecoverBandSeparatedPowers`** RECOVER: any finite number of points: powers of words in separate bands. `fin_invariant_band_separated_powers` *(row 12, N:integrate-gemini-8)*
+- **`GeminiRecoverBandThreeSeven`** RECOVER: n = 7, points in [μ₄, γ(4)). `upperBand3Atlas_seven_eq` *(row 12, N:integrate-gemini-8)*
+- **`GeminiRecoverBarrierBand`** RECOVER: n = 8, points from γ(4) on. `bandAtlas_eight_four_eq` *(row 12, N:integrate-gemini-8)*
+- **`GeminiRecoverCompCoinc`** RECOVER: two points and two words: the exact remaining question. `two_invariant_pair_iff_coinc` *(row 12, N:integrate-gemini-8)*
+- **`GeminiRecoverFifthBandNine`** RECOVER: n = 9, points from γ(4) on; the reduction to smaller tables. `fifthBandAtlas_nine_eq`, `scaledBandAtlas_eq_of_atlas_eq` *(row 12, N:integrate-gemini-8)*
+- **`GeminiRecoverLowerBand`** RECOVER: every n, points below μ. `lowerBandAtlas_eq` *(row 12, N:integrate-gemini-8)*
+- **`GeminiRecoverMuBandEight`** RECOVER: n = 8, points in [μ, γ(2)). `r4BandAtlas_eight_eq` *(row 12, N:integrate-gemini-8)*
+- **`GeminiRecoverMuBandSeven`** RECOVER: n = 7, points in [μ, γ(2)). `r4BandAtlas_seven_eq` *(row 12, N:integrate-gemini-8)*
+- **`GeminiRecoverR5BandEight`** RECOVER: n = 8, points in [γ(2), σ). `r5BandAtlas_eight_eq` *(row 12, N:integrate-gemini-8)*
+- **`GeminiRecoverR5BandSeven`** RECOVER: n = 7, points in [γ(2), σ). `r5BandAtlas_seven_eq` *(row 12, N:integrate-gemini-8)*
+- **`GeminiRecoverR6BandSeven`** RECOVER: n = 7, points in [σ, γ(3)). `r6BandAtlas_seven_eq` *(row 12, N:integrate-gemini-8)*
+- **`GeminiRecoverScalingEmbedLift`** RECOVER: Laver tables: from A_m to A_(m+1) for multiplication by 2^r. `scalingEmbed_succ_iff_eighth` *(row 12, N:integrate-gemini-8)*
+- **`GeminiRecoverScalingEmbedTwo`** RECOVER: Laver tables: multiplication by 4 maps A_m into A_(m+2) exactly for m ≤ 4, by odd powers of 2 only for m ≤ 2. `scalingEmbed_two_iff_le_four` *(row 12, N:integrate-gemini-8)*
+- **`GeminiRecoverSelfAppSemigroup`** RECOVER: any finite number of points: words composed from w and w·w. `multi_invariant_selfAppSemigroup` *(row 12, N:integrate-gemini-8)*
+- **`GeminiRecoverThirdBand`** RECOVER: n = 7, points from γ(4) on. `thirdBandAtlas_seven_eq` *(row 12, N:integrate-gemini-8)*
+- **`GeminiRecoverThirdBandEven`** RECOVER: even n: which rows are live at 2^(n−3). `live_at_sub_three_even_subset` *(row 12, N:integrate-gemini-8)*
+- **`GeminiRecoverTowerMonoid`** RECOVER: two points: words composed from w, w·w, w·(w·w), …. `two_invariant_towerMonoid` *(row 12, N:integrate-gemini-8)*
+- **`GeminiRecoverTwoCodeSingleEdge`** RECOVER: two points, two words: patterns in which no pair of points is joined by both words. `two_invariant_two_codes_single_edge` *(row 12, N:integrate-gemini-8)*
+- **`GeminiRecoverUpperBandParity`** RECOVER: every n ≥ 4, points from γ(n−2) on. `upperBandAtlas_eq_unconditional` *(row 12, N:integrate-gemini-8)*
 - **`GeminiRecoverTwoPoints`** RECOVER: two points and unrelated movers, equivalent to equal tables for every n. `two_recover_iff_from_six` *(row 24, N:integrate-gemini-3)*
 - **`GeminiSeedTransport`** Mixed: one word cannot carry a small failure of the seed over to 4 and 256. `transport_destroys_failure` *(row 30, N:integrate-gemini-7)*
 - **`GeminiTrackAExactTransfer`** Track A: transfer between pairs, more settled pairs. `exactAt_root_0_11_iff_0_7` *(row 28, N:integrate-gemini-1)*
