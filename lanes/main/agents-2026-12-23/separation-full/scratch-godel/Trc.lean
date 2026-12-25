@@ -1,5 +1,7 @@
 import LogicUnity.CrossRepo.RoadWeakBaseSepFGEnd
 import LogicUnity.CrossRepo.RoadWeakBaseSepGSep
+import LogicUnity.CrossRepo.RoadWeakBaseFiniteTerms
+import LogicUnity.CrossRepo.RoadWeakBaseUnprovRest
 /-! Modules (outside `RoadWeakBase*`) of the constants that a proof uses. -/
 open Lean
 partial def go (env : Environment) (st : List Name) (seen : NameSet) : NameSet := match st with
@@ -9,7 +11,7 @@ partial def go (env : Environment) (st : List Name) (seen : NameSet) : NameSet :
     | some c => go env (c.getUsedConstantsAsSet.toList ++ r) (seen.insert n)
 run_cmd do
   let env ← getEnv
-  for n in [`LogicUnity.CrossRepo.WeakBase.SepG.sep, `LogicUnity.CrossRepo.WeakBase.Gts.SepFG.full, `LogicUnity.CrossRepo.WeakBase.Gts.SepFG.tco_mo, `LogicUnity.CrossRepo.WeakBase.Gts.SepFG.tco_con, `LogicUnity.CrossRepo.WeakBase.Gts.SepF.con_of_mo] do
+  for n in [`LogicUnity.CrossRepo.WeakBase.Ftm.ftm_nat, `LogicUnity.CrossRepo.WeakBase.Unprov.between, `LogicUnity.CrossRepo.WeakBase.SepG.sep, `LogicUnity.CrossRepo.WeakBase.Gts.SepFG.full, `LogicUnity.CrossRepo.WeakBase.Gts.SepFG.tco_mo, `LogicUnity.CrossRepo.WeakBase.Gts.SepFG.tco_con, `LogicUnity.CrossRepo.WeakBase.Gts.SepF.con_of_mo] do
     let s := go env [n] {}
     let mut ms : NameSet := {}
     for c in s.toList do
