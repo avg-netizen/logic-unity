@@ -1,0 +1,42 @@
+rows 1, columns <= 6, standard 196
+  Max patterns 47, standard among them 47
+  I   r in S, all B: 3190 ok, 0 fail 
+  II  S below r, Max B: 529 ok, 0 fail 
+  III r not in S, S not below r, Max B: 0 ok, 449 fail (0)(1)(1) n=1 S=1 
+  Mx  Max B => Max B[n]: 85 ok, 0 fail 
+  E1  first copy point: 2203 ok, 0 fail 
+rows 2, columns <= 4, standard 102
+  Max patterns 41, standard among them 41
+  I   r in S, all B: 608 ok, 0 fail 
+  II  S below r, Max B: 166 ok, 0 fail 
+  III r not in S, S not below r, Max B: 0 ok, 122 fail (0,0)(1,0)(1,0) n=1 S=1 
+  Mx  Max B => Max B[n]: 82 ok, 0 fail 
+  E1  first copy point: 549 ok, 0 fail 
+rows 2, columns <= 5, standard 698
+  Max patterns 194, standard among them 194
+  I   r in S, all B: 8800 ok, 0 fail 
+  II  S below r, Max B: 1256 ok, 0 fail 
+  III r not in S, S not below r, Max B: 0 ok, 1480 fail (0,0)(1,0)(1,0) n=1 S=1 
+  Mx  Max B => Max B[n]: 388 ok, 0 fail 
+  E1  first copy point: 6222 ok, 0 fail 
+rows 3, columns <= 4, standard 365
+  Max patterns 139, standard among them 139
+  I   r in S, all B: 2510 ok, 0 fail 
+  II  S below r, Max B: 542 ok, 0 fail 
+  III r not in S, S not below r, Max B: 0 ok, 488 fail (0,0,0)(1,0,0)(1,0,0) n=1 S=1 
+  Mx  Max B => Max B[n]: 278 ok, 0 fail 
+  E1  first copy point: 2022 ok, 0 fail 
+rows 3, columns <= 5, standard 5119
+  Max patterns 1206, standard among them 1206
+  I   r in S, all B: 73294 ok, 0 fail 
+  II  S below r, Max B: 7184 ok, 0 fail 
+  III r not in S, S not below r, Max B: 0 ok, 10918 fail (0,0,0)(1,0,0)(1,0,0) n=1 S=1 
+  Mx  Max B => Max B[n]: 2412 ok, 0 fail 
+  E1  first copy point: 40029 ok, 0 fail 
+rows 4, columns <= 4, standard 1062
+  Max patterns 377, standard among them 377
+  I   r in S, all B: 7776 ok, 0 fail 
+  II  S below r, Max B: 1396 ok, 0 fail 
+  III r not in S, S not below r, Max B: 0 ok, 1476 fail (0,0,0,0)(1,0,0,0)(1,0,0,0) n=1 S=1 
+  Mx  Max B => Max B[n]: 754 ok, 0 fail 
+  E1  first copy point: 5748 ok, 0 fail 

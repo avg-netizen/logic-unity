@@ -1,0 +1,30 @@
+rows 1, columns <= 6, standard 196
+  patterns 195
+  Self: B not covered by B[n]: 238 ok, 0 fail 
+  E: X >= B, X in B[n] => X in B: 163 ok, 1 fail (0)(1)(1)(1) in (0)(1)(1)(0)(1)(2)[2] = (0)(1)(1)(0)(1)(1)(1)
+  E2: X >= B, X in B[n] => some X' >= X in B: 164 ok, 0 fail 
+  X < B: some X' >= X, X' > B[n]... in B: 11 ok, 0 fail 
+rows 2, columns <= 4, standard 102
+  patterns 101
+  Self: B not covered by B[n]: 166 ok, 0 fail 
+  E: X >= B, X in B[n] => X in B: 65 ok, 30 fail (0,0)(1,0)(2,0) in (0,0)(1,0)(1,1)[1] = (0,0)(1,0)(1,0)(2,0)
+  E2: X >= B, X in B[n] => some X' >= X in B: 95 ok, 0 fail 
+  X < B: some X' >= X, X' > B[n]... in B: 32 ok, 0 fail 
+rows 2, columns <= 5, standard 698
+  patterns 697
+  Self: B not covered by B[n]: 1190 ok, 0 fail 
+  E: X >= B, X in B[n] => X in B: 996 ok, 334 fail (0,0)(1,0)(2,0) in (0,0)(1,0)(1,1)[1] = (0,0)(1,0)(1,0)(2,0)
+  E2: X >= B, X in B[n] => some X' >= X in B: 1330 ok, 0 fail 
+  X < B: some X' >= X, X' > B[n]... in B: 530 ok, 0 fail 
+rows 3, columns <= 4, standard 365
+  patterns 364
+  Self: B not covered by B[n]: 658 ok, 0 fail 
+  E: X >= B, X in B[n] => X in B: 363 ok, 177 fail (0,0,0)(1,0,0)(2,0,0) in (0,0,0)(1,0,0)(1,1,0)[1] = (0,0,0)(1,0,0)(1,0,0)(2,0,0)
+  E2: X >= B, X in B[n] => some X' >= X in B: 540 ok, 0 fail 
+  X < B: some X' >= X, X' > B[n]... in B: 232 ok, 0 fail 
+rows 4, columns <= 4, standard 1062
+  patterns 1061
+  Self: B not covered by B[n]: 2000 ok, 0 fail 
+  E: X >= B, X in B[n] => X in B: 1345 ok, 612 fail (0,0,0,0)(1,0,0,0)(2,0,0,0) in (0,0,0,0)(1,0,0,0)(1,1,0,0)[1] = (0,0,0,0)(1,0,0,0)(1,0,0,0)(2,0,0,0)
+  E2: X >= B, X in B[n] => some X' >= X in B: 1957 ok, 0 fail 
+  X < B: some X' >= X, X' > B[n]... in B: 951 ok, 0 fail 

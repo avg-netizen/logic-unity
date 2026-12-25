@@ -1,0 +1,28 @@
+rows 1, columns <= 7, standard 625
+  M2 o(B[n]) < o(B): 2412 ok, 0 fail 
+  M1 covered => o not larger: 59093 ok, 0 fail 
+  M3 standard: o strictly increasing: 198 ok, 0 fail 
+rows 2, columns <= 4, standard 102
+  M2 o(B[n]) < o(B): 401 ok, 3 fail (0,0)(1,0)(2,1)(1,1)[1] = (0,0)(1,0)(2,1)(1,0)(2,0)(3,1)
+  M1 covered => o not larger: 2508 ok, 0 fail 
+  M3 standard: o strictly increasing: 55 ok, 0 fail 
+rows 2, columns <= 5, standard 698
+  M2 o(B[n]) < o(B): 2746 ok, 42 fail (0,0)(1,0)(2,1)(1,1)[1] = (0,0)(1,0)(2,1)(1,0)(2,0)(3,1)
+  M1 covered => o not larger: 67117 ok, 0 fail 
+  M3 standard: o strictly increasing: 250 ok, 0 fail 
+rows 2, columns <= 6, standard 5483
+  M2 o(B[n]) < o(B): 20247 ok, 396 fail (0,0)(1,0)(2,1)(1,1)[1] = (0,0)(1,0)(2,1)(1,0)(2,0)(3,1)
+  M1 covered => o not larger: 2220014 ok, 0 fail 
+  M3 standard: o strictly increasing: 1284 ok, 0 fail 
+rows 3, columns <= 4, standard 365
+  M2 o(B[n]) < o(B): 1423 ok, 33 fail (0,0,0)(1,0,0)(2,1,0)(1,1,0)[1] = (0,0,0)(1,0,0)(2,1,0)(1,0,0)(2,0,0)(3,1,0)
+  M1 covered => o not larger: 23727 ok, 0 fail 
+  M3 standard: o strictly increasing: 164 ok, 0 fail 
+rows 3, columns <= 5, standard 5119
+  M2 o(B[n]) < o(B): 19521 ok, 951 fail (0,0,0)(1,0,0)(2,1,0)(1,1,0)[1] = (0,0,0)(1,0,0)(2,1,0)(1,0,0)(2,0,0)(3,1,0)
+  M1 covered => o not larger: 2211027 ok, 0 fail 
+  M3 standard: o strictly increasing: 1371 ok, 0 fail 
+rows 4, columns <= 4, standard 1062
+  M2 o(B[n]) < o(B): 4094 ok, 150 fail (0,0,0,0)(1,0,0,0)(2,1,0,0)(1,1,0,0)[1] = (0,0,0,0)(1,0,0,0)(2,1,0,0)(1,0,0,0)(2,0,0,0)(3,1,0,0)
+  M1 covered => o not larger: 163321 ok, 0 fail 
+  M3 standard: o strictly increasing: 418 ok, 0 fail 
