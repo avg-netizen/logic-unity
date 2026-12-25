@@ -228,7 +228,7 @@ theorem tru_tiSent (𝔐 : Model.{0}) [RCA0 𝔐] : Syn.Tru 𝔐 tiSent ↔ ¬ �
 theorem phi_ti_prv : Prv RCA (phiSent ⟹ tiSent) := prv_imp dPhi dTI fun _ _ w ⟨K, d, h⟩ => s_of_phi w (val_VK K) ⟨d, h⟩
 /-- **RCA₀ derives: if no sequence of canonical codes descends, then S + TI has no derivation of the empty sequent.** -/
 theorem nd_ti_prv : Prv RCA (ndSent ⟹ tiSent) := prv_imp dNd dTI fun _ _ w ⟨K, d, h⟩ => s_of_phi (phi_nd_cod w) (val_VK K) ⟨d, h⟩
-/-- The same from the gap embedding theorem of `RoadWeakBaseGfSen`. -/
+/-- The same from the theorem of Kruskal for the terms over c, g, f, `gfSent` of `RoadWeakBaseGfSen` (no gap condition). -/
 theorem gf_ti_prv : Prv RCA (gfSent ⟹ tiSent) := prv_imp dGgf dTI fun _ _ w ⟨K, d, h⟩ => s_of_phi (phi_nd_cod (nd_of_gf w)) (val_VK K) ⟨d, h⟩
 end
 end LogicUnity.CrossRepo.WeakBase.Ram

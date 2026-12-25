@@ -253,3 +253,4 @@ for m,l in FIX.items():
     for a,b in l:
         assert t.count(a)==1,(m,a,t.count(a)); t=t.replace(a,b)
     open(p,'w').write(t)
+f=F('Emb'); f.w()

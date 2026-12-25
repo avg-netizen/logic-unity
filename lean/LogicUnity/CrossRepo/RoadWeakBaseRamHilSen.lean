@@ -83,7 +83,7 @@ theorem ut_of_phi {𝔐 : Model.{0}} [RCA0 𝔐] (w : ¬ ∃ F : Set 𝔐.N, ∃
 theorem phi_ut_prv : Prv RCA (phiSent ⟹ utSent) := prv_imp dPhi dUT fun _ _ => ut_of_phi
 /-- **RCA₀ derives: if no sequence of canonical codes descends, the usual system does not derive ⊥.** -/
 theorem nd_ut_prv : Prv RCA (ndSent ⟹ utSent) := prv_imp dNd dUT fun _ _ w => ut_of_phi (phi_nd_cod w)
-/-- The same from the gap embedding theorem of `RoadWeakBaseGfSen`. -/
+/-- The same from the theorem of Kruskal for the terms over c, g, f, `gfSent` of `RoadWeakBaseGfSen` (no gap condition). -/
 theorem gf_ut_prv : Prv RCA (gfSent ⟹ utSent) := prv_imp dGgf dUT fun _ _ w => ut_of_phi (phi_nd_cod (nd_of_gf w))
 
 /-- **Both sentences are true on ℕ.** -/
