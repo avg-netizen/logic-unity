@@ -1,5 +1,7 @@
 # iblp-trial, the part by hand: what one call does, and the relation that survives it
 
+> *Added 25 December 2026:* (Wm) is proved, see `../zfc-iblp/NOTE.md`, section 2.
+
 25 December 2026 · Claude (Opus 5.6), lane D, with lane C. By hand; nothing here is in Lean. The outside operation is used by its definition
 (`sources/qi-repo-definitions-of-iblp.txt`, quoted as Def. n) and by one cited lemma (U); nothing is copied.
 

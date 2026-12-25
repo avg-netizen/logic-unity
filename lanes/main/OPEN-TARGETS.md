@@ -40,6 +40,8 @@
 
 **All tapes at once, lower bound (25 December 2026, N:zfc-lower), provisional [hand, one author, no second reader; uses outside Lean, part of which was only read, not built].** Z₂ with all true Σ¹₁ sentences does not prove that every valid tape has a rank: the tapes R_K with 4K+6 rows (K ≥ 2) have ranks, with supremum the ordinal of Z₂. Before, only ACA₀ and ATR₀. Next: the two encodings of Bashicu matrices as tapes, and the cover lemmas, in Lean here.
 
+**Below D without a large cardinal (25 December 2026, N:zfc-iblp), provisional [hand, on outside Lean; second reader missing].** D = S(2,3,4,5)(2,3,4,5,6)(4,5,6,7) and every tape reached from D by calls and cuts has a rank, with no large cardinal. So has every tape without an old row left to complete that is covered by a diagram below D; 37 of the at most 393 open five-row tapes are of this kind [computed]. The core (W) was compiled only in a private changed copy of the outside file. The method stops at D.
+
 A yes at 5 is a yes for every larger n and settles (W). A no at 5 leaves every n ≥ 6 open.
 
 **Read first.** N:check-rank-width, sections 2 and 4; `RoadRankBDecide.lean`; `ROADMAP-DETAILS.md`, "1. RANK", for the bounds at width 6.

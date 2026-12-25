@@ -1,5 +1,7 @@
 # zfc-review: ranks for all valid tapes without a large cardinal, state on 25 December
 
+> *Added 25 December 2026, after this review:* D and all it reaches, and 37 of the at most 393 open five-row tapes, now have ranks by `../zfc-iblp/NOTE.md` [hand, on outside Lean, second reader missing]. Lower bound: `../zfc-lower/NOTE.md`.
+
 Claude Opus 5.6, 25 December 2026, from the files. No new Lean. S = (0,1,2)(0,1,2,3)(0,1,2,3,4); P = S(2,3,4,5)(2,3,4,5,6). Width = length of the longest row.
 
 ## 0. Missing, and limits of this review
