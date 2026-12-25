@@ -96,8 +96,45 @@ The reading has room for error. By the same argument Π¹₂-CA₀ proves that t
 
 * May be said: with the outside theorem, Core(R₂⁺) has order type at least |Π¹₂-CA₀|; we do not see how this fits the sentence of 2021, and ask.
 * Not to be said: that an argument of Wilken's is wrong. No argument is printed in the texts opened. The conjecture on his slides of 2015 ("Core(R₂⁺) reaches beyond |KPI|") agrees with ours.
-* Not known: any upper bound for Core(R₂⁺) by a theory.
+* ~~Not known: any upper bound for Core(R₂⁺) by a theory.~~ Out of date since the evening of 25 December: Core(R₂⁺) ≤ |Π¹₂-CA₀| [hand, read twice], see section 6.
 
 ## Not done
 
 No proof of others was read. Carlson 2009 and 2011 were read in the authors' files, at the places named, not as a whole. Nobody outside has seen this.
+
+## 6. The upper bound for n = 2 in the text (claim `additive-text-2`, 25 December, from 16:05)
+
+**What changed in `TEXT.md`.** It now has two theorems: the bound from below for all n [Lean], and Core(R₂⁺) ≤ |Π¹₂-CA₀| [hand, read twice by the same model], with the proof in words (new section 5). Sources: `../chains-two/NOTE.md`, section 2 (lane B), with the repairs of `../read-chains-two/NOTE.md` (lane D), `../compensation/NOTE.md`, sections 2 and 3 (lane A), and `../carlson-variant/NOTE.md` (lane C). The question (section 7) now goes to Wilken and to Carlson, with both bounds on the table. It says that no argument for the sentence of 2021 was found, and does not speak of an error. Nothing has been sent.
+
+**Three things I noticed while writing.**
+
+1. *Two notions under one word.* In `../chains-two`, "realized" is used with and without a point p between N and the copy. Lemma 1 needs the point; certificates, (T1) and the certificate of xᵢ can only give copies without it (C(Q/N) puts Y directly above N). The proof is right, since the point is there each time Lemma 1 is used. The text separates the two ("contains Q above N", "with a gap"). A Lean version should, too.
+2. *Which bound stands against the sentence of 2021.* Only the one from below, with the outside theorem on the matrices. The sentence is itself an upper bound, smaller than ours, so Theorem 2 is compatible with it. "It stands against Wilken's value" should not be said of the new proof. The text says this openly.
+3. *Equality needs no theorem of Kreisel.* With q the usual |Π¹₂-CA₀|: q ≤ `pto 2` = three rows ≤ Core(R₂⁺) ≤ q. The last step is about the usual ordinal, so the wider definition of `pto` does no harm in either direction.
+
+**Weak points of the proof, as the text names them.** By hand; both readers are the same model; I have gone through it a third time only as the one who writes it down, not as a check. The rule "Up" for a point of N (lane B's (U′)) is not Carlson's, was not in lane D's program, and carries Lemma 1 and the second half of case 2. Simpson's book was not opened. That Carlson's lemmas of 2009 use only laws and reflection is his own remark of 2011, which lane D checked proof by proof.
+
+### Literature
+
+*Question:* does a text say anything on the strength of order 2 **with** addition, on a bound by Π¹₂-CA₀, or on proofs that the generated structures are well-ordered? *Answer:* in the texts opened, no proof and no value other than Wilken's claim. Not found in these places; more is not said.
+
+| Text | Read | What it says |
+|---|---|---|
+| Carlson, *Categoricity for patterns of order 2*, arXiv 1104.1686 (2011) | in full | No strength for order 2 and no bound by a theory. The tool is there: rules valid in every structure B with laws and reflection (Lemma 0.4), coverings extend to the generated structure, which is an ordinal if B is one (Lemma 0.6, 3*, 4*). Two remarks on theories: that every pattern is covered "increases the proof-theoretic strength of the metatheory to just beyond KPℓ₀" (p. 5; no order is named there), and long ≤₂-chains exist "well within ZF" (p. 8) |
+| Carlson, *Patterns of resemblance of order 2* (2009) | sections 5, 7 to 10, 13 to 16 in part; word search | Every pattern is covered, "assuming ZF" (15.11). KPℓ₀ is named for order 1 only; a calculus for β-logic "is being developed". For all orders: "The main gap which remains is part 8 of Lemma 14.8" (section 16) |
+| Carlson, *Elementary patterns of resemblance* (2001) | p. 3–4, 63 | "We expect the core of R_ω to yield a notation system for the ordinal of formal second order number theory" (p. 63). Nothing on single orders |
+| Review of the 2001 paper, zbMATH (A. Setzer) | in full | Names "ultimately reaching the proof-theoretic ordinal of Π¹₂-CA" as the goal of the series; not tied to order 2 |
+| Review of the 2009 paper, zbMATH (A. Setzer) | in full | Compares downward reflection with Rathjen's reflection for Π¹₂-CA; no value |
+| Carlson, *Ranked β-calculi I* (draft, 2006) | introduction; word search | Framework for proofs in β-logic, meant for analyses by patterns; no result on patterns |
+| Carlson, *Structural properties of R₂*, I and II (2016); *Analysis of a double Kruskal theorem* (2017) | word search | Order 2 **without** addition; the strength there is Π¹₁-CA₀ |
+| Carlson and Wilken, *Tracking chains of Σ₂-elementarity* (2012) | last page; word search | On R₂⁺ and higher orders: "A considerable gain in strength beyond the proof-theoretical ordinal of KPI is claimed." No argument. This place was not in our list (`../conflict-links/NOTE.md`, 3a) |
+| Wilken 2018, 2020, 2021 | as in `../conflict-links`, 3a, and `../novelty/WALLS3-LITERATURE-2.md` | the claims already known |
+| Freund, *Patterns of resemblance and Bachmann–Howard fixed points* (2021) | word search, introduction | Order 1 with dilators; Π¹₁-comprehension |
+
+*Searches* (25 December, general terms only): six web searches on order 2, addition, strength, β-models and well-ordering proofs, and on matrices with three rows and Π¹₂-CA; arXiv by the phrase "patterns of resemblance"; the 13 works that cite the 2009 paper according to OpenAlex. No further text on order 2 with addition.
+
+*Not opened:* Montalbán, *Open questions in reverse mathematics* (2011), section 4.5 on patterns; an abstract of a talk by Carlson at Carnegie Mellon (server did not answer); Wilken's dissertation; Simpson's book. Of the 13 citing works, *Normal forms for elementary patterns*, *Arithmetical algorithms for elementary patterns*, *Generalizing Kruskal's theorem to pairs of cohabitating trees* and *The theory of several knowing machines* were judged by title.
+
+### For the log
+
+25 December 2026, additive-text-2 (lane E): the text on matrices and patterns with addition (`additive-text/TEXT.md`, not sent) now has the upper bound for n = 2, Core(R₂⁺) ≤ |Π¹₂-CA₀|, as a theorem by hand, read twice by the same model, with the proof in words; with the Lean bound from below and the outside theorem this is equality. The questions to Wilken and Carlson are changed to fit. In the literature we opened (Carlson 2011 in full) there is no value for order 2 with addition besides Wilken's claim, and no proof of a bound by a theory; the extension lemma that the proof uses is Carlson's. Only the bound from below stands against Wilken's sentence; the new upper bound would fit both values.
