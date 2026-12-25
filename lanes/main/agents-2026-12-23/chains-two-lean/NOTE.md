@@ -16,7 +16,7 @@ C_k is the pattern of k indecomposable points in which each earlier one is ≤�
 **What stays by hand** for Core(R₂⁺) ≤ |Π¹₂-CA₀|:
 
 - *The count of the strength:* that the argument goes through in Π¹₂-CA₀, with a coded β₂-model for each use of `Refl` (section 3). Lean itself proves the result in a much stronger theory and does not see this.
-- *The way from the generated orders to the core* (Carlson 14.8 to 14.10, 15.1; `../additive-text/TEXT.md`, 5.2, points 1 and 2; partly in Lean: `RoadChainsTwo.core_two_lt_iff`), and that the generated order is computable for a computable list of tasks. Since then in Lean: `../core-two-generated/NOTE.md` (`core_generated_prog`, `core_type_prog`; the order is given by a program).
+- *The way from the generated orders to the core* (Carlson 14.8 to 14.10, 15.1; `../additive-text/TEXT.md`, section 4; partly in Lean: `RoadChainsTwo.core_two_lt_iff`), and that the generated order is computable for a computable list of tasks. Since then in Lean: `../core-two-generated/NOTE.md` (`core_generated_prog`, `core_type_prog`; the order is given by a program).
 
 ## 1. The modules
 

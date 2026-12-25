@@ -160,19 +160,39 @@ No proof of others was read. Carlson 2009 and 2011 were read in the authors' fil
 - *One observation on step C:* only |Π¹₂-CA₀| ≤ matrices is needed. The other direction for three rows comes out of A and B, for the usual ordinal. The upper half of compensation for n = 2 needs C, too.
 - Wilken's sentence has its own section, with quotation, our reading, and which steps it concerns (A and C only). No judgement.
 
-**Still open in the text:** the file name of lane C's plain statement, in two places marked *[… file name to be entered …]* (section 4.2 and the table in section 11).
+**The file names of lane C** are entered (`RoadCoreTwoPlain`, `RoadCoreTwoPlainCount`; section 4.2 and the table in section 11).
 
 **Weak points**
 
-- Section 6 is by hand and has had no second reader in this form; lane D wrote the count, I wrote it down from the note and compared the notions with the Lean files (definitions `Str`, `Laws`, `Tm`, `Move`, `Legal`, `Leg`, `Cert`, `Mod`, `Kl`, `Agr`, `Star`, `Chn`, `top`). This was no check of the count.
-- That C_k^∞ is recursive in the formal sense is read off from the program.
+- Section 6 is by hand; read a second time since then (section 8). Lane D wrote the count, I wrote it down from the note and compared the notions with the Lean files (definitions `Str`, `Laws`, `Tm`, `Move`, `Legal`, `Leg`, `Cert`, `Mod`, `Kl`, `Agr`, `Star`, `Chn`, `top`). This was no check of the count.
+- ~~That C_k^∞ is recursive in the formal sense is read off from the program.~~ In Lean since then (`CoreTwo.Recursive`, `../core-two-plain`).
 - 6.6, order 1, is a sketch only and nothing rests on it.
 - For readers: 9,500 words. Sections 1, 6 and 7 are enough for one who trusts Lean.
 
-**Old section numbers of `TEXT.md` in other notes:** old 5 (upper bound) is now 4 to 6; old 5.2 is 4; old 5.7 is 6.4 and 6.6; old 6 (quoted) is 7 and 11; old 7 (questions) is 9 and 10. `../strength-plain/NOTE.md` (end), `../chains-two-lean/NOTE.md` and `../count-two/NOTE.md`, section 6, use old numbers. I did not change them.
+**Old section numbers of `TEXT.md` in other notes:** old 5 (upper bound) is now 4 to 6; old 5.2 is 4; old 5.7 is 6.4 and 6.6; old 6 (quoted) is 7 and 11; old 7 (questions) is 9 and 10. The references in `../strength-plain`, `../chains-two-lean` and `../count-two` are corrected (section 8).
 
 Section 6 of this note describes the version before. Its literature table is still the record of what was opened.
 
 ### For the log
 
 25 December 2026, additive-text-3 (lane E): `additive-text/TEXT.md` is now one text with one main theorem: the core of R₂⁺ has order type |Π¹₂-CA₀|, that of the standard matrices with three rows. In Lean are the bound from below, the description of the core by generated orders, and their well-ordering; by hand is only the count that each k needs no more than Π¹₂-CA₀; cited are the theorem on β₂-models and one direction of the outside theorem on matrices. Consequences in the text: the upper half of compensation for n = 2, all of n = 1 [Lean], the obstruction for n ≥ 3 [Lean]. Questions to Wilken and Carlson are ready; nothing was sent.
+
+## 8. The second reading of the count, brought into the text (claim `additive-text-4`, 25 December)
+
+Source: `../read-count/NOTE.md` (lane B). The count holds. In `TEXT.md`:
+
+| Point | Where | What |
+|---|---|---|
+| repair | 6.3 (a) | the list l is taken where the first p+1 entries are constant, not the first p |
+| embeddings | 6.1, 6.3, 6.4 | unique, but in general not arithmetical; the recursion chooses them in M together with the models, so the chain exists as one set |
+| invariance | 6.1 | all notions are invariant under isomorphisms, in ACA₀ for a given one; Lean hides this |
+| finite templates | 6.3, row of Lemma 5 | a finitary condition in place of "for all structures" |
+| index | 6.5 | the index read off from the program |
+| smaller | 6.1, 6.4, 6.5 | sources old or new; the coding of triples in the proof of (B₂); the limit need not lie in M; one code for each sum |
+| Limits | 11 | a second reader, of the same model, who wrote the modules that are counted |
+
+I checked each of these arguments while writing it down, not the whole count. Lane B read `../count-two` and `../count-program`, not the wording of section 6; the text says so. The old section numbers in `../strength-plain`, `../chains-two-lean` and `../count-two` are corrected, one place in each.
+
+### For the log
+
+25 December 2026, additive-text-4 (lane E): the repair and the additions of the second reading of the count (`read-count`) are in section 6 of `additive-text/TEXT.md`; "Limits" says who read it. References to sections of this text in three notes corrected. Nothing sent.

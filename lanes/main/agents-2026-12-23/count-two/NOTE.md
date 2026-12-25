@@ -167,6 +167,6 @@ With them every point of the core lies below some type of Ω(L_k), so below |T|.
 
 - `../chains-two-lean/NOTE.md`, section 3: "N is a model" is Σ¹₂ → Π¹₁ ∧ Σ¹₁. It lists Lemma 4 among the steps to be formalized; `ck_wf` does not use it.
 - `../read-chains-two/NOTE.md`, section 5 (mine): it counted ω hyperjumps for Lemma 4 inside Mᵢ. In the Lean version this step is gone.
-- `../additive-text/TEXT.md`, 5.7, also counts the recursion in Lemma 4. That is right, but the version in Lean does not depend on it.
+- `../additive-text/TEXT.md` also counted the recursion in Lemma 4, in the version of the afternoon (5.7 there). Since then the text follows the version in Lean, which does not depend on it, and this count (section 6 there).
 
 Proposed wording: `texts.py` (not applied).

@@ -75,4 +75,4 @@ Not settled in Lean, by reading:
 8. **ϑⁿₘ on all ordinals.** Wilken defines ϑⁿₘ(α) for α < Ωₘ₊₂ only. `IsTheta` asks for the equation for all α. The values below Ωₘ₊₂ do not depend on the others: the hull for α uses ϑₘ below α only, and ϑₖ, k > m, below Ωₖ₊₂. The functions exist and are unique for m < n (first part of `IsOneInf`; `IsTheta.eq`).
 9. **1^∞ and Buchholz's ψ₀(Ω_ω)**, by which Hunter names the size of the matrices with two rows: that they are equal is taken from the literature, not proved in this form.
 
-**Not contained:** the size of the matrices with three or more rows in terms of theories (outside theorem, N:additive-text, section 6), any upper bound for the core by a theory (for n = 2 there is one by hand, section 5 there), and the size of the core of R₁⁺ from above.
+**Not contained:** the size of the matrices with three or more rows in terms of theories (outside theorem, `../additive-text/TEXT.md`, section 7), any upper bound for the core by a theory (for n = 2 there is one, sections 4 to 6 there: in Lean but for the count of the strength, which is by hand), and the size of the core of R₁⁺ from above.

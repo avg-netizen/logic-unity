@@ -21,7 +21,7 @@ The proof goes once around a circle of three inequalities (≤ compares order ty
 | **A** | For n ≥ 1 the standard matrices with n+1 rows are at most as long as the core of R_n⁺ | **Lean** | 3 |
 | **B1** | The core of R₂⁺ is the union of explicit orders C_k^∞, k = 1, 2, …, each an initial segment of it; its type is the supremum of their types | **Lean** | 4 |
 | **B2** | Each C_k^∞ is well-ordered, by a construction that uses k times that certain existence statements reflect | **Lean** | 5 |
-| **B3** | For each single k this construction can be carried out in Π¹₂-CA₀. So the type of C_k^∞ is below \|Π¹₂-CA₀\| | **by hand**; it cites that Π¹₂-CA₀ puts every set into a coded β₂-model | 6 |
+| **B3** | For each single k this construction can be carried out in Π¹₂-CA₀. So the type of C_k^∞ is below \|Π¹₂-CA₀\| | **by hand**, with a second reader of the same model; it cites that Π¹₂-CA₀ puts every set into a coded β₂-model | 6 |
 | **C** | \|Π¹₂-CA₀\| is at most the order type of the three-row matrices | **cited**: a theorem of hzyhhzy, checked in Lean by its author, used in this direction only | 7 |
 
 So a reader who trusts Lean has two things to check: section 6, and the citation in section 7. In addition one must agree that the formal definitions are the usual ones; section 11 names the files to read.
@@ -249,7 +249,7 @@ For fixed k the hypothesis is used exactly k times.
 
 ## 6. The count: Π¹₂-CA₀ is enough for each k
 
-**This section is by hand.** It says why the proof of section 5, for a fixed k, goes through in T₂ := Π¹₂-CA₀.
+**This section is by hand.** The count has had a second reader, of the same model (section 11, Limits). It says why the proof of section 5, for a fixed k, goes through in T₂ := Π¹₂-CA₀.
 
 > **Theorem B3** [hand]. For each single k, T₂ proves that the order of L_k is well-ordered, and so is C_k^∞. Hence the order type of C_k^∞ is less than |Π¹₂-CA₀|.
 
@@ -257,13 +257,17 @@ All the strength is in the k uses of the hypothesis on M. The rest is ACA₀, an
 
 ### 6.1 Coding
 
-A model is a set N ⊆ ℕ that codes E ⊆ ℕ, a linear order of E, the relations ⊏₁ ⊆ E × (finite lists over E) and ⊏₂, and the good points. "Well-ordered" is a property of the code, not of an ordinal. Templates, tasks, finite sets and maps are numbers. N ⊂* N′ means that there is an embedding of N onto an initial part of N′ with the properties of 5.1. For well-orders this embedding is unique, so the embeddings commute. The union of a sequence, given as one set, is the direct limit.
+A model is a set N ⊆ ℕ that codes E ⊆ ℕ, a linear order of E, the relations ⊏₁ ⊆ E × (finite lists over E) and ⊏₂, and the good points. "Well-ordered" is a property of the code, not of an ordinal. Templates, tasks, finite sets and maps are numbers. N ⊂* N′ means that there is an embedding of N onto an initial part of N′ with the properties of 5.1. For well-orders this embedding is unique, so the embeddings commute: at the least point where two of them differ, one of the two images would not be initial. The union of a sequence of models, given *together with the embeddings* as one set, is the direct limit.
+
+*The embeddings are not arithmetical.* In general the embedding of N into N′ is not arithmetical in N and N′. So a sequence of models alone does not give the sequence of the embeddings in ACA₀. Where we build such a sequence, in 6.4, both are chosen together.
+
+*Invariance.* In Lean the models live on ordinals, and the initial part of a union that belongs to N is N itself. Here it is only isomorphic to N. So one needs that all notions of 6.2 are invariant: if h is an isomorphism from N to N₁, then "legal", "illegal", "has a certificate", "is a model", "lies in 𝕂(T, X)", and *(down)* and *(up)* of Lemma 4 hold for N if and only if they hold for N₁, with the parameters moved by h. For a given h this is provable in ACA₀. A list e₁ of tasks for N₁ is pulled back to N; a task with parameters outside the model is never allowed, so it does nothing, and by induction on m the stages and fairness correspond. Copies, certificates and descending sequences are moved by h. This is used for unions, and in Lemma 5 for the earlier points h, whose models are isomorphic to parts of the later ones.
 
 **C(Q/N) is arithmetical in N, Q and e.** The recursion of 5.2 looks like one over infinite structures. It is one over numbers: stage m is determined by N and a finite object σ_m. For by 5.2 the old points have only the relations ⊏₁ to new sums that good points have, and σ_m contains the rest:
 
 - the finitely many new points, and the sets of new points of the earlier stages;
 - for each new q a finite list of targets such that q ⊏₁ s if and only if s > q is at most one of them;
-- for each new q a finite set F_q of points such that x ⊏₂ q if and only if x is in F_q or x ⊏₂ y for a y in F_q.
+- for each new q a finite set F_q of points, old or new, such that x ⊏₂ q if and only if x is in F_q or x ⊏₂ y for a y in F_q.
 
 "The insertion e(m) is allowed at stage σ_m" is arithmetical in N; only (V) speaks of infinitely many points of N. For (D1), (D2), (U) the search is finite: in (D1) one may take for s the greatest target of a. So σ_{m+1} = φ(σ_m, e(m)) with φ arithmetical in N. ACA₀ forms the graph of φ as a set, and then the sequence (σ_m) by primitive recursion. For N empty and e recursive, the σ_m are computable. So L_k is recursively enumerable, with a decidable order.
 
@@ -289,7 +293,7 @@ It matters that a certificate says "illegal" and not "not contained, although le
 
 Three tools, all in ACA₀:
 
-- **(a)** *If E is well-ordered, so is the set of sums over E.* Let l₀ > l₁ > … be sums. Their first entries do not increase, so they are finally constant, = a₀; from there on the second entries are finally constant, = a₁; and so on. If this ends because the lists end, the sequence is finally constant, a contradiction. Otherwise a₀ ≥ a₁ ≥ …, which is constant, = a, from some place p on. Take a list l in the sequence after which the first p entries no longer change. In it only finitely many entries a follow, say m; then l ends or goes on with a smaller entry. A later list begins with a₀, …, a_{p−1} and m+1 entries a, so it is larger than l, a contradiction. The aᵢ are arithmetical in the sequence.
+- **(a)** *If E is well-ordered, so is the set of sums over E.* Let l₀ > l₁ > … be sums. Their first entries do not increase, so they are finally constant, = a₀; from there on the second entries are finally constant, = a₁; and so on. If this ends because the lists end, the sequence is finally constant, a contradiction. Otherwise a₀ ≥ a₁ ≥ …, which is constant, = a, from some place p on. Take a list l in the sequence such that *from l on the first p+1 entries* no longer change. In l the entry at place p is a, and from there on only finitely many entries a follow, say m; then l ends or goes on with a smaller entry. A later list begins with a₀, …, a_{p−1} and m+1 entries a, so it is larger than l, a contradiction. The aᵢ are arithmetical in the sequence.
 - **(b)** Induction along a well-order for arithmetical statements, since the set of counterexamples exists.
 - **(c)** Induction on ℕ for arithmetical statements. T₂ has induction for sets only; no more is used.
 
@@ -301,9 +305,9 @@ Three tools, all in ACA₀:
 | A fair list exists | by an enumeration of the tasks over N |
 | Lemma 2 | (a), and (b) along the sums of S for the statement "each c ⊏₁ s with c good reflects", which is arithmetical. In the induction step one uses *one* certificate of *one* c, and no set is formed from the certificates |
 | Lemma 3 | one fair e; Lemmas 1 and 2 |
-| Unions of chains of models | the chain is given as one set. A descending sequence stays in the part in which it begins. A certificate of a good point of a part is one in the union |
+| Unions of chains of models | the chain, with its embeddings, is given as one set. A descending sequence stays in the part in which it begins. A certificate of a good point of a part is one in the union |
 | **Lemma 4** | uses M; see 6.4 |
-| Lemma 5 | the new relations are arithmetical in N. *(down)* and *(up)* are Π¹₂ statements, but they are applied to two given models N′ only: to N, and to a member of the certificate of γ. No comprehension or induction for them is needed |
+| Lemma 5 | the new relations are arithmetical in N. *(down)* and *(up)* are Π¹₂ statements, but they are applied to two given models N′ only: to N, and to a member of the certificate of γ. No comprehension or induction for them is needed. *Finitely many full templates* (the case x = h, up): for a copy y of P let Q be the template of all relations between the points of y and finitely many parameters, among them those of P. There is an explicit finite bound for the number of these Q. That each copy of Q is a copy of P need not be stated for all structures, with a quantifier over sets: it is enough that y is a copy of P and that the parameters of P are among those of Q. This is arithmetical in N, and the rest follows in each given structure. If each Q failed to occur above some finite set, finitely many such sets would give a contradiction; so only finitely many are chosen |
 | **k steps** | in Lean this is an induction on k, for a Σ¹₃ formula. For a fixed k one writes the step down k times |
 
 ### 6.4 The set M
@@ -312,13 +316,13 @@ Three tools, all in ACA₀:
 
 *(B₂) gives the hypothesis of B2.* Let T, X be a state. Take M for a set that codes T, and consider the (M)ᵢ that are models. If a question in (t1) or (t2) for N in M has the answer "yes", this is a true Σ¹₂ statement with parameters N, T in M. So it is true in M, and there is N′ in M for which its matrix holds in M. The matrix is a conjunction of Π¹₁ and Σ¹₁ formulas, so it is true.
 
-*Lemma 4 in T₂.* For N in M, "N ∈ 𝕂(T, X)" and the questions (t1), (t2) are equivalent to their versions in M. So the relation "from the model with index i, task t leads to the model with index j" is arithmetical in M, and exists as a set. Taking least indices one gets the sequence (N_m) by primitive recursion, in ACA₀. Its union is a model by 6.3. In the proof of *(down)* and *(up)* the model N′ is arbitrary and need not lie in M: it witnesses a Σ¹₂ statement with parameters N_m, T in M, and the task was decided by the truth of this statement.
+*Lemma 4 in T₂.* For N in M, "N ∈ 𝕂(T, X)" and the questions (t1), (t2) are equivalent to their versions in M. If N ⊂* N′ are in M, then "there is an initial embedding of N into N′" is a true Σ¹₁ statement, so the embedding, which is unique, is also one of the (M)ᵢ. So the relation "from the model with index i, task t leads to the model with index j, by the embedding with index j′" is arithmetical in M, and exists as a set. Taking least pairs (j, j′) one gets the sequence of the models N_m and of their embeddings, *as one set*, by primitive recursion, in ACA₀. Its union is a model by 6.3. It need not lie in M; the next step takes a new set M for the new state. In the proof of *(down)* and *(up)* the model N′ is arbitrary and need not lie in M: it witnesses a Σ¹₂ statement with parameters N_m, T in M, and the task was decided by the truth of this statement.
 
 *Citation for (B₂).* Over ACA₀, "every set lies in a coded β₂-model" is equivalent to strong Σ¹₂-DC₀ [source: Aguilera, Suzuki, Yokoyama, arXiv 2411.17415, Theorem 2.7, quoted there from Simpson's book, VII.7.4 and VII.7.6]. Strong Σ¹₂-DC₀ is equivalent to Π¹₂-CA₀ [source: Pacheco, Yokoyama, arXiv 2209.04082, section 1.1, quoted there from Simpson, VII.6.9]. We have not opened Simpson's book. Strong Σ¹₂-DC₀ also gives the Σ¹₁ choice used in 6.2.
 
 *A direct proof of (B₂)* [hand], from Kondo's theorem that every Π¹₁ relation θ(n, U, Y) contains a Π¹₁ relation θ* which has exactly one Y for each n, U for which θ has some; this is provable in Π¹₁-CA₀ [memory: Simpson, VI.2].
 
-1. For n = (c, i, j) with i, j < n let θ(n, U, Y) say that Y satisfies the Π¹₁ formula with number c and the parameters (U)ᵢ, (U)ⱼ. Take θ*. We look for Z with (Z)₀ = X such that for each n > 0, (Z)ₙ is the Y with θ*(n, Z↾n, Y) if there is one, and is empty otherwise. Here Z↾n has the sections (Z)₀, …, (Z)ₙ₋₁.
+1. Code the triples by numbers n = (c, i, j) > 0 such that i, j < n. For such n let θ(n, U, Y) say that Y satisfies the Π¹₁ formula with number c and the parameters (U)ᵢ, (U)ⱼ. Take θ*. We look for Z with (Z)₀ = X such that for each n > 0, (Z)ₙ is the Y with θ*(n, Z↾n, Y) if there is one, and is empty otherwise. Here Z↾n has the sections (Z)₀, …, (Z)ₙ₋₁.
 2. Let S be the set of the finite 0-1-sequences s such that there are Y₁, …, Y_{|s|} with: for each n ≤ |s|, θ*(n, Y↾n, Yₙ) if s(n) = 1, and Yₙ is empty if s(n) = 0. This is Σ¹₂, so S exists. The Yₙ are determined by s.
 3. Let f(n) = 1 if f(1), …, f(n−1) followed by 1 lies in S, else 0. Each initial part of f lies in S.
 4. Let k ∈ (Z)ₙ if there are sets as in 2 for f(1), …, f(n), and k lies in the last one. This is Σ¹₂, so Z exists, and it is as wanted.
@@ -326,12 +330,12 @@ Three tools, all in ACA₀:
 
 ### 6.5 From each k to the ordinal
 
-*Proof of Theorem B3.* Fix k. Let R_k be the relation R(k, ·, ·) of 4.1, for the order C_k^∞ that the program `prog` generates. It is given by an index.
+*Proof of Theorem B3.* Fix k. Let R_k be the relation R(k, ·, ·) of 4.1, for the order C_k^∞ that the program `prog` generates. It is given by an index, the one that is read off from the definition of the program. (T₂ has to prove something about this index. For another index of the same order it might fail to do so.)
 
 1. *The program in T₂.* The stages D₀, D₁, … of the program are finite objects, and n ↦ D_n is primitive recursive. T₂ proves that R_k is the lexicographic order of the sums over the points of all D_n, that each D_{n+1} is D_n or an allowed insertion in it, and that the laws hold at each stage. These are inductions on n for statements that begin with one universal number quantifier.
 2. *The model.* By 6.2 to 6.4, T₂ proves that there is a model S that contains a chain of k points for ⊏₂ (5.5). S is well-ordered, the laws hold in it and its relations reflect.
 3. *The map.* The chain D₀ maps into S. By the extension lemma (4.2, step 3) this map extends to all D_n. Here ACA₀ is enough: a map from a stage into S is a finite object; "each map of stage m extends to stage n, with the points put below a above any given finite set" is arithmetical in S and is shown by induction on n; and taking the least code of an extension in each step gives the sequence of maps by primitive recursion in a set that is arithmetical in S. Let f be the union.
-4. *The end.* f is increasing, so it takes sums over the points of the D_n to sums over S, in an increasing way. By (a) these are well-ordered. So T₂ proves that R_k has no descending sequence, also with one more point on top, and the type of C_k^∞ is less than |T₂|. ∎
+4. *The end.* f is increasing, so it takes sums over the points of the D_n to sums over S, in an increasing way. By (a) these are well-ordered. A number in the field of R_k is the code of exactly one sum. So T₂ proves that R_k has no descending sequence, also with one more point on top, and the type of C_k^∞ is less than |T₂|. ∎
 
 T₂ need not prove that every allowed insertion is carried out, or that relations reflect in L_k. Steps 3 and 4, as mathematics, are in Lean in this form (`CoreTwo.points_wf`). For the structure C(C_k/∅) of section 5, with any list e, the argument is the same by Lemma 1.
 
@@ -424,7 +428,7 @@ We do not know where the difference comes from. We found no argument for the sen
 | Step | Statement, from plain definitions | Theorems |
 |---|---|---|
 | A | `RoadStrengthPlain` (matrices, expansion, order types, chains, 1^∞) with sections 1 and 3 of `RoadOrderThreePlain` (≤ₖ, isominimal sets, the core). They need mathlib only | `Strength.strength`; statement `Bound`. In the library: `PatMat.Add.type_std_le_core`, for n = 2 `type_three_rows` |
-| B1 | `RoadCoreTwoPlain` (stages, the three rules, C_k^∞, the program, computability), with sections 1 and 3 of `RoadOrderThreePlain` and `HasType` of `RoadStrengthPlain` | `CoreTwo.coreTwo`; for the count in 6.5 `points_wf`. In the library: `RoadCoreGen.core_generated_prog`, `core_type_prog`, `cp_wo` |
+| B1 | `RoadCoreTwoPlain` (stages, the three rules, C_k^∞, the program, computability), with sections 1 and 3 of `RoadOrderThreePlain` and `HasType` of `RoadStrengthPlain` | `CoreTwo.coreTwo`; for the count in 6.5 `points_wf` (in `RoadCoreTwoPlainCount`). In the library: `RoadCoreGen.core_generated_prog`, `core_type_prog`, `cp_wo` |
 | B2 | – (models and templates are defined in `RoadFreeExt*`) | `RoadFree.ck_wf`, `refl_holds`, `chains` |
 | 8.2 | `RoadCompensOnePlain` | `CompensOne.compensOne` |
 | 8.3 | `RoadRulesGap`, on the definitions of `RoadOrderThreePlain` | `no_generation`, `no_chain` |
@@ -443,6 +447,6 @@ We do not know where the difference comes from. We found no argument for the sen
 
 *What we add, as far as we know:* the map of section 3 for all n with its proof; the free extensions with good points and certificates, and the chain of section 5; the count; and so the value for n = 2. For order 2 with addition we found no printed value besides the statements quoted in section 9, and no printed proof of a bound by a theory. Our search has gaps: Wilken's dissertation (2004) and section 4.5 of Montalbán's *Open questions in reverse mathematics* (2011), among others, were not opened.
 
-**Limits.** All proofs were found, written and checked by sessions of one language model, with Lean as the only independent check. For section 6 there is none. An earlier version of the argument by hand was gone through by a second session with the aim to refute it, which led to the condition "c good" in (C) and the condition on the stage in (U). The count in its present form follows the proof in Lean and has had no second reader.
+**Limits.** All proofs were found, written and checked by sessions of one language model, with Lean as the only independent check. For section 6 there is no independent check. An earlier version of the argument by hand was gone through by a second session with the aim to refute it, which led to the condition "c good" in (C) and the condition on the stage in (U). The count in its present form follows the proof in Lean. It has had a second reader, with the aim to refute it. This was a session of the same model, the one that had written the modules that are counted; so a common blind spot is possible. What was read are our two working notes on the count, against the Lean files, and not the wording of section 6. The reader found that the count holds, with one repair (tool (a) in 6.3) and additions (the embeddings and the invariance in 6.1, the finite templates in 6.3, the index in 6.5), which are included here. Kondo's theorem in 6.4 is quoted from memory.
 
 **Texts opened** (at the places used, unless marked). T. J. Carlson, *Elementary patterns of resemblance*, APAL 108 (2001); *Patterns of resemblance of order 2*, APAL 158 (2009), author's version of 2008; *Categoricity for patterns of order 2*, arXiv 1104.1686 (2011; in full). T. J. Carlson and G. Wilken, *Tracking chains of Σ₂-elementarity*, APAL 163 (2012). G. Wilken, *Pure patterns of order 2*, APAL 169 (2018), arXiv 1608.08421; *Pure Σ₂-elementarity beyond the core*, APAL 172 (2021), arXiv 1710.01870; *A glimpse of Σ₃-elementarity*, in: The Legacy of Kurt Schütte, Springer 2020, 415–441 (in full); slides *Pattern notations*, Singapore 2015. R. Hunter, *Well-orderedness of the Bashicu matrix system*, arXiv 2307.04606. L. Pacheco and K. Yokoyama, *Determinacy and reflection principles in second-order arithmetic*, arXiv 2209.04082. J. P. Aguilera, Y. Suzuki and K. Yokoyama, *On some subtheories of strong dependent choice*, arXiv 2411.17415. The projects of koteitan, hzyhhzy and Goucher named above. *Not opened:* S. G. Simpson, *Subsystems of second order arithmetic*.
