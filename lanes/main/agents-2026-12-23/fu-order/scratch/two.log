@@ -1,0 +1,13 @@
+F lower - {'pairs': 587948, 'embedded': 77636, 'false': 0, 'outside': 0}
+F lower nomark {'pairs': 587948, 'embedded': 78378, 'false': 52, 'outside': 0}
+F lower onesymbol {'pairs': 587948, 'embedded': 101862, 'false': 3236, 'outside': 0}
+K lower - {'pairs': 600000, 'embedded': 48025, 'false': 0, 'outside': 0}
+K lower onesymbol {'pairs': 600000, 'embedded': 81975, 'false': 2979, 'outside': 0}
+K lower sameconst {'pairs': 600000, 'embedded': 70289, 'false': 5538, 'outside': 0}
+F upper - {'steps': 800, 'not_down': 0, 'outside': 0, 'allowed': 63149, 'lost': 0, 'cut': 0}
+F upper nostage3 {'steps': 800, 'not_down': 74, 'outside': 0, 'allowed': 63149, 'lost': 0, 'cut': 0}
+F upper lose {'steps': 800, 'not_down': 0, 'outside': 0, 'allowed': 63149, 'lost': 36793, 'cut': 0}
+K upper - {'steps': 800, 'not_down': 0, 'outside': 0, 'allowed': 39751, 'lost': 0, 'cut': 0}
+K upper noconst {'steps': 800, 'not_down': 229, 'outside': 0, 'allowed': 39751, 'lost': 0, 'cut': 0}
+K upper lose {'steps': 800, 'not_down': 0, 'outside': 0, 'allowed': 39751, 'lost': 16556, 'cut': 0}
+below {'M_Gamma': 11674, 'not_below': 0, 'F': 19168, 'not_below_': 0}
