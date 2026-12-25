@@ -1,0 +1,9 @@
+22:44 a: 38254:Build completed successfully (6861 jobs). 38255:EXIT 0 ; PEAK anonymous memory of a descendant: 424104 kB 
+22:47 h: 32589:Build completed successfully (6652 jobs). 32590:EXIT 0 ; PEAK anonymous memory of a descendant: 568296 kB 
+22:47 b: 31345:Build completed successfully (6176 jobs). 31346:EXIT 0 ; PEAK anonymous memory of a descendant: 767352 kB 
+22:50 c: 49321:Build completed successfully (13466 jobs). 49322:EXIT 0 ; PEAK anonymous memory of a descendant: 755048 kB 
+22:50 d: 50282:error: build failed 50283:EXIT 1 ; PEAK anonymous memory of a descendant: 2852948 kB 
+22:52 e: 50117:error: build failed 50118:EXIT 1 ; PEAK anonymous memory of a descendant: 2877784 kB 
+22:53 f: 32687:Build completed successfully (6662 jobs). 32688:EXIT 0 ; PEAK anonymous memory of a descendant: 1882092 kB 
+22:54 d2: 32619:error: build failed 32620:EXIT 1 ; PEAK anonymous memory of a descendant: 370464 kB 
+22:55 g: 32258:error: build failed 32259:EXIT 1 ; PEAK anonymous memory of a descendant: 6018512 kB 

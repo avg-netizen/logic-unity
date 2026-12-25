@@ -1,0 +1,181 @@
+== build-d
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:64:9: Function expected at
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:135:47: Function expected at
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:136:20: Unknown identifier `BOPath.Above.BOPath.Above.leaf`
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:141:71: Unknown identifier `BOPath.Above.BOPath.Above.leaf`
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:141:113: Function expected at
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:142:32: Unknown identifier `BOPath.Above.BOPath.Above.leaf`
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:145:23: Function expected at
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:146:2: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:148:45: Function expected at
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:149:4: Function expected at
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:150:18: Unknown identifier `BOPath.Above.BOPath.Above.leaf`
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:151:9: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:152:2: No goals to be solved
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:155:59: Function expected at
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:156:14: Function expected at
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:157:4: Function expected at
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:162:69: Application type mismatch: The argument
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:164:8: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:166:60: Function expected at
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:167:9: Function expected at
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:169:64: unsolved goals
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:167:67: unsolved goals
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:200:2: unsolved goals
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:201:58: Application type mismatch: The argument
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:203:75: Unknown identifier `h4`
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:213:6: omega could not prove the goal:
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:222:2: No goals to be solved
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:277:4: 'change' tactic failed, pattern
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:319:50: omega could not prove the goal:
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:319:58: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:376:49: Expected type must not contain free variables
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:376:60: Expected type must not contain free variables
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:377:54: Unknown constant `List.pairwise_nil`
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:377:117: omega could not prove the goal:
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:389:55: Function expected at
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:389:73: Function expected at
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:390:12: Function expected at
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:391:4: Function expected at
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:398:23: Unknown identifier `SqBlock`
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:399:4: Unknown identifier `SqBlock`
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:401:52: Function expected at
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:401:70: Function expected at
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:403:4: Function expected at
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:404:28: Tactic `cases` failed with a nested error:
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:518:55: Function expected at
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:519:25: Function expected at
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:519:63: Function expected at
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:530:47: Function expected at
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:530:65: Function expected at
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:531:4: Function expected at
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:537:43: Expected type must not contain free variables
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:537:54: Expected type must not contain free variables
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:582:51: Function expected at
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:583:4: Function expected at
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:585:11: Function expected at
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:583:46: unsolved goals
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:614:17: Function expected at
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:614:35: Invalid field notation: Type of
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:614:46: Function expected at
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:623:56: Function expected at
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:630:55: Function expected at
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:636:54: Function expected at
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:637:9: Function expected at
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:638:9: Function expected at
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:639:2: Application type mismatch: The argument
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:648:49: Function expected at
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:649:4: Function expected at
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:674:50: Function expected at
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:675:9: Function expected at
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:676:2: Application type mismatch: The argument
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:679:49: Function expected at
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:680:4: Function expected at
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:708:17: Function expected at
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:721:22: Function expected at
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:723:8: No goals to be solved
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:808:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:814:7: failed to infer `have` declaration type
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:813:65: unsolved goals
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:852:7: failed to infer `have` declaration type
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:851:72: unsolved goals
+error: Lean exited with code 1
+error: build failed
+EXIT 1 ; PEAK anonymous memory of a descendant: 2852948 kB
+== build-d2
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:154:7: Ambiguous term
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:150:67: unsolved goals
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:201:2: unsolved goals
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:202:58: Application type mismatch: The argument
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:204:75: Unknown identifier `h4`
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:214:6: omega could not prove the goal:
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:223:2: No goals to be solved
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:278:4: 'change' tactic failed, pattern
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:320:50: omega could not prove the goal:
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:320:58: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:377:49: Expected type must not contain free variables
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:377:60: Expected type must not contain free variables
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:378:117: omega could not prove the goal:
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:395:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:433:47: `simp` made no progress
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:433:47: `simp` made no progress
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:431:98: unsolved goals
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:439:47: Ambiguous term
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:439:53: omega could not prove the goal:
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:440:53: Ambiguous term
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:440:47: `simp` made no progress
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:440:53: Ambiguous term
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:440:47: `simp` made no progress
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:438:100: unsolved goals
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:454:53: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:457:42: Type mismatch
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:460:40: Type mismatch
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:466:51: Invalid field `step`: The environment does not contain `LogicUnity.CrossRepo.BOPath.Root.step`, so it is not possible to project the field `step` from an expression
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:468:49: Unknown constant `LogicUnity.CrossRepo.BOPath.Above.Product.as_layer.symm`
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:473:19: Unknown constant `LogicUnity.CrossRepo.BOPath.Above.Product.as_layer.symm`
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:482:101: omega could not prove the goal:
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:490:8: Dependent elimination failed: Failed to solve equation
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:496:87: `simp` made no progress
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:509:10: Type mismatch: After simplification, term
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:511:26: Invalid field `step`: The environment does not contain `LogicUnity.CrossRepo.BOPath.Root.step`, so it is not possible to project the field `step` from an expression
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:538:43: Expected type must not contain free variables
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:538:54: Expected type must not contain free variables
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:642:53: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:654:11: Tactic `unfold` failed: Local variable `cap` has no definition
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:657:23: Tactic `unfold` failed: Local variable `cap` has no definition
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:676:16: Application type mismatch: The argument
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:685:11: Tactic `unfold` failed: Local variable `lap` has no definition
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:690:23: Tactic `unfold` failed: Local variable `lap` has no definition
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:697:46: Invalid field `caps`: The environment does not contain `LogicUnity.CrossRepo.GeminiCrossRootOneCopy.SqLaw.caps`, so it is not possible to project the field `caps` from an expression
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:703:17: Application type mismatch: The argument
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:704:21: Tactic `unfold` failed: Local variable `lap` has no definition
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:706:4: Tactic `assumption` failed
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:715:13: omega could not prove the goal:
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:809:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:819:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:853:21: Invalid field `caps`: The environment does not contain `LogicUnity.CrossRepo.GeminiCrossRootOneCopy.SqLaw.caps`, so it is not possible to project the field `caps` from an expression
+error: LogicUnity/CrossRepo/GeminiCrossRootOneCopy.lean:852:72: unsolved goals
+error: Lean exited with code 1
+error: build failed
+EXIT 1 ; PEAK anonymous memory of a descendant: 370464 kB
+== build-e
+error: LogicUnity/CrossRepo/GeminiCrossRootCovECovAAgree.lean:504:14: No goals to be solved
+error: LogicUnity/CrossRepo/GeminiCrossRootCovECovAAgree.lean:558:30: Invalid `⟨...⟩` notation: The expected type of this term could not be determined
+error: LogicUnity/CrossRepo/GeminiCrossRootCovECovAAgree.lean:565:15: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+error: LogicUnity/CrossRepo/GeminiCrossRootCovECovAAgree.lean:570:6: Tactic `simp` failed with a nested error:
+error: LogicUnity/CrossRepo/GeminiCrossRootCovECovAAgree.lean:585:62: maximum recursion depth has been reached
+error: LogicUnity/CrossRepo/GeminiCrossRootCovECovAAgree.lean:625:62: don't know how to synthesize implicit argument `a`
+error: LogicUnity/CrossRepo/GeminiCrossRootCovECovAAgree.lean:625:57: don't know how to synthesize placeholder
+error: LogicUnity/CrossRepo/GeminiCrossRootCovECovAAgree.lean:625:34: don't know how to synthesize placeholder
+error: LogicUnity/CrossRepo/GeminiCrossRootCovECovAAgree.lean:643:77: No goals to be solved
+error: LogicUnity/CrossRepo/GeminiCrossRootCovECovAAgree.lean:643:48: unsolved goals
+error: LogicUnity/CrossRepo/GeminiCrossRootCovECovAAgree.lean:644:85: No goals to be solved
+error: LogicUnity/CrossRepo/GeminiCrossRootCovECovAAgree.lean:644:48: unsolved goals
+error: LogicUnity/CrossRepo/GeminiCrossRootCovECovAAgree.lean:645:93: No goals to be solved
+error: LogicUnity/CrossRepo/GeminiCrossRootCovECovAAgree.lean:645:48: unsolved goals
+error: LogicUnity/CrossRepo/GeminiCrossRootCovECovAAgree.lean:646:101: No goals to be solved
+error: LogicUnity/CrossRepo/GeminiCrossRootCovECovAAgree.lean:646:48: unsolved goals
+error: LogicUnity/CrossRepo/GeminiCrossRootCovECovAAgree.lean:647:109: No goals to be solved
+error: LogicUnity/CrossRepo/GeminiCrossRootCovECovAAgree.lean:647:48: unsolved goals
+error: LogicUnity/CrossRepo/GeminiCrossRootCovECovAAgree.lean:648:68: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+error: LogicUnity/CrossRepo/GeminiCrossRootCovECovAAgree.lean:640:74: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+error: LogicUnity/CrossRepo/GeminiCrossRootCovECovAAgree.lean:687:70: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+error: LogicUnity/CrossRepo/GeminiCrossRootCovECovAAgree.lean:687:89: (deterministic) timeout at `«synthesize pending MVars»`, maximum number of heartbeats (200000) has been reached
+error: LogicUnity/CrossRepo/GeminiCrossRootCovECovAAgree.lean:714:24: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+error: LogicUnity/CrossRepo/GeminiCrossRootCovECovAAgree.lean:713:107: (deterministic) timeout at `«synthesize pending MVars»`, maximum number of heartbeats (200000) has been reached
+error: LogicUnity/CrossRepo/GeminiCrossRootCovECovAAgree.lean:751:20: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+error: LogicUnity/CrossRepo/GeminiCrossRootCovECovAAgree.lean:741:0: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+error: LogicUnity/CrossRepo/GeminiCrossRootCovECovAAgree.lean:767:63: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+error: LogicUnity/CrossRepo/GeminiCrossRootCovECovAAgree.lean:782:42: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+error: LogicUnity/CrossRepo/GeminiCrossRootCovECovAAgree.lean:942:10: Unknown identifier `covA_refl`
+error: LogicUnity/CrossRepo/GeminiCrossRootCovECovAAgree.lean:925:8: (kernel) unknown constant '_private.LogicUnity.CrossRepo.GeminiCrossRootCovECovAAgree.0.LogicUnity.CrossRepo.GeminiCrossRootCovECovAAgree.parseA8_P_eq'
+error: LogicUnity/CrossRepo/GeminiCrossRootCovECovAAgree.lean:1071:14: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+error: LogicUnity/CrossRepo/GeminiCrossRootCovECovAAgree.lean:1085:10: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+error: Lean exited with code 1
+error: build failed
+EXIT 1 ; PEAK anonymous memory of a descendant: 2877784 kB
+== build-g
+WATCHDOG: process 1259983 anonymous memory 6018512 kB, above 6000000 kB; stopped
+error: Lean exited with code 143
+error: build failed
+EXIT 1 ; PEAK anonymous memory of a descendant: 6018512 kB
