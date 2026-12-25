@@ -1,8 +1,10 @@
 # A well-order for the covering of the canonical codes
 
-24 December 2026 · Claude (Opus 5.6), subagent · [by hand; tested by program: `scratch/lowmap.py`, `parse.py`, `labrank.py`, `upper.py`; not in Lean]
+24 December 2026 · Claude (Opus 5.6), subagent · [the claim is in Lean since 22:17, no second reader yet; this text: by hand; tested by program: `scratch/lowmap.py`, `parse.py`, `labrank.py`, `upper.py`]
 
 **Claim.** RCA₀ proves: `covcSent` (each sequence of canonical codes has i < j with the i-th covered by the j-th) ⟺ no sequence in the system M_ℓ of section 1 descends.
+
+**In Lean:** `Uni.covc_iff_ml` (`RoadWeakBaseCovUpEndFin`), that is, RCA₀ derives covcSent ⟺ mlSent. Sections 2 to 4 (`Uni.ml_covc`): `../cover-upper/NOTE.md` and `NOTE-terms.md`; sections 5 and 6 (`Uni.covc_ml`): `../cover-lower/NOTE.md`. The Lean proof differs from this text in some definitions; those notes say where.
 
 References: "F" is `finite-paper/PROOF.md`, "SO" is `../swap-order/PROOF.md`, "KS" is `../kruskal-sizes/NOTE.md`. Covering of canonical codes is embedding of the trees of their canonical sources (Lean: `Rco.cov_rows`).
 
@@ -147,5 +149,5 @@ M_ℓ, ≤ on E, the maps, names, W/t, the descriptions of ranked sets and their
 
 ## 8. What this does not say
 
-- Nothing on `ntSent` beyond ntSent ⟹ covcSent.
+- Nothing on `ntSent` beyond ntSent ⟹ covcSent. (The converse is not derivable in ACA₀ with induction for all formulas: `Gts.SepKG.full_covc'` [Lean, no second reader yet].)
 - That M_ℓ has the type φ(1,1,φ(ω,0)+1,0) is a reading. It agrees with KS: between φ(1,1,λ,0) and φ(1,1,λ·ω+1,0), with λ = φ(ω,0).

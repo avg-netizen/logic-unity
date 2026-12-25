@@ -72,6 +72,6 @@ As CO 7: names, ranked sets and values have finite descriptions; X/t and W/t are
 
 ## 6. The separation from the covering of the canonical codes
 
-By CO, `covcSent` ⟺ no descent in M_ℓ (`mlSent`) [⟹ Lean `covc_ml`; ⟸ by hand]. In M_Γ all of M_ℓ lies below κ = ⟨2; seed, G([ℓ,seed]); []⟩ [Lean `ml_top`, `ml_kap`], and M_ℓ is an initial part [Lean `ml_initial`]. This is the situation of `separation-full-2`, with M_ℓ for M and M_Γ for M_ℓ: second-order arithmetic on codes with transfinite induction along M_ℓ, for all formulas, and heights in M_Γ. So:
+By CO, `covcSent` ⟺ no descent in M_ℓ (`mlSent`) [Lean `covc_iff_ml`]. In M_Γ all of M_ℓ lies below κ = ⟨2; seed, G([ℓ,seed]); []⟩ [Lean `ml_top`, `ml_kap`], and M_ℓ is an initial part [Lean `ml_initial`]. This is the situation of `separation-full-2`, with M_ℓ for M and M_Γ for M_ℓ: second-order arithmetic on codes with transfinite induction along M_ℓ, for all formulas, and heights in M_Γ. So:
  (a) ACA₀ with induction for all formulas does not derive mlSent ⟹ ntSent [Lean `Gts.SepKG.full`];
- (b) if RCA₀ derives mlSent ⟹ covcSent, that system does not derive covcSent ⟹ ntSent [Lean `Gts.SepKG.full_covc`]; the hypothesis is by hand (CO).
+ (b) that system does not derive covcSent ⟹ ntSent either [Lean `Gts.SepKG.full_covc'`].

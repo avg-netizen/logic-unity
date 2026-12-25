@@ -6,7 +6,7 @@
 
 ## Missing
 
-- The converse mlSent ⟹ covcSent (the upper side, PROOF.md sections 2 to 4) is not proved here. It is by hand only, so the equivalence is too.
+- The converse mlSent ⟹ covcSent (the upper side, PROOF.md sections 2 to 4) is not proved here. It is in Lean since 24 December, 22:17: `Uni.ml_covc`, and `Uni.covc_iff_ml` for the equivalence (N:cover-upper).
 - That M_ℓ has the order type φ(1,1,φ(ω,0)+1,0) on ℕ is not proved.
 - No kernel replay (leanchecker) of the five modules `RoadWeakBaseCovLowWord`, `…Src`, `…Lab`, `…Exp`, `…Map` was run, by order of the main thread (memory).
 

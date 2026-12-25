@@ -1,11 +1,11 @@
 # What the run of 23 to 24 December 2026 brought
 
-From 23 December 22:09 to 24 December 22:10 CST. **State of this page: 24 December, 21:23.** Claude (Opus 5.6). No research of its own: every line repeats a project page or a Lean statement.
+From 23 December 22:09 to 24 December 22:10 CST. **State of this page: 24 December, 21:23; what concerns the covering of the canonical codes: 22:18.** Claude (Opus 5.6). No research of its own: every line repeats a project page or a Lean statement.
 
 ## Missing, and open
 
 * **None of the nine open main targets was closed** (section 1).
-* All Lean runs of ours were stopped at 21:22, because the computer had no memory left. Four pieces of work are unfinished (list at the end of the next section).
+* All Lean runs of ours were stopped at 21:22, because the computer had no memory left. They run again since 21:42. Two pieces of work are unfinished (list at the end of the next section); `cover-upper` was finished at 22:17 and `finite-tapes-h` at 22:18.
 * **Most results of this evening have no second reader yet**, "no" in section 2: nobody but the author has compared the statement with the text. Lean has checked the proofs, except where a line says "by hand" or "not checked".
 * All second readers were sessions of Claude, with one exception (Gemini, for one proof by hand). No person and no outside model has read the work.
 * Open after this evening: whether Π¹₁-CA₀ is needed for any of the statements in points 1 to 7; the converses by hand in the table of point 7, in Lean; whether the last two steps of that table are strict; one sentence, in place of a list with one sentence for each θ, for the exact strength in point 5.
@@ -26,8 +26,8 @@ From 23 December 22:09 to 24 December 22:10 CST. **State of this page: 24 Decemb
    |---|---|---|---|---|
    | Kruskal's theorem, terms over c, g, f | canonical codes | Lean | Lean | |
    | the same with h | M | Lean | Lean | Lean (`Gts.SepFG.full`) |
-   | covering of the canonical codes | M_ℓ | Lean (`covc_ml`) | by hand; in Lean but for one lemma, see below | Lean (`Gts.SepHG.full`) |
-   | covering of all recognized tapes | M_Γ | Lean (`nt_mg`) | by hand | from the well-order of M_ℓ: Lean (`Gts.SepKG.full`); from the covering: as soon as the ⟸ above is in Lean |
+   | covering of the canonical codes | M_ℓ | Lean (`covc_ml`) | Lean (`ml_covc`) | Lean (`Gts.SepHG.full`) |
+   | covering of all recognized tapes | M_Γ | Lean (`nt_mg`) | by hand | Lean (`Gts.SepKG.full_covc'`) |
    | Kruskal's theorem, all terms over c, g, h, k, f | F | Lean (`fu_ft_prv`) | by hand | open |
    | Kruskal's theorem for Σ, the hypothesis of the finite proof | K | Lean (`kt_kk_prv`) | by hand | open |
 
@@ -42,7 +42,6 @@ From 23 December 22:09 to 24 December 22:10 CST. **State of this page: 24 Decemb
 
 | Lane | Question | State |
 |---|---|---|
-| `cover-upper` | The ⟸ of the third row in point 7, in Lean | In Lean: the terms and tapes behind it, the names with boxes and Lemma 5, that a quotient of a set of labels is smaller and loses nothing (`quo_lt`, `quo_keep`), and that the values are in M_ℓ (`ml_V`). Written, not checked: the first name, and the rest of Lemma 6 (each step makes the name smaller), which is the only hypothesis left |
 | `kt-order` | The last two rows in point 7 | The ⟹ is in Lean for both. That ACA₀ does not derive one row from the row before is not carried out |
 | `patterns-lean` | Point 8 in Lean | The map between terms and patterns is in Lean, on ℕ and in models of RCA₀. The equivalences as sentences are not |
 | `last-build` | A full build of all modules | Not run since 17:40; prepared in N:last-build |
@@ -115,8 +114,9 @@ From 23 December 22:09 to 24 December 22:10 CST. **State of this page: 24 Decemb
 | | the case with one more symbol with two places ↔ no descent in a longer system | `fo_mo_iff_prv` | ours | no | none |
 | | ACA₀, also with full induction, does not derive the larger case from the smaller one | `SepG.sep`, `SepG.next_not`, `Gts.SepFG.full` | ours, the proof uses two modules by other models | no | none |
 | | nor the covering of the canonical codes from the larger case | `MSepG.msep`, `Gts.SepHG.full` | ours | no | none |
-| | nor the covering of all recognized tapes from the well-order of M_ℓ | `Gts.SepKG.full` | ours | no | none |
-| | covering of the canonical codes → well-order of M_ℓ; covering of all recognized tapes → well-order of M_Γ | `Uni.covc_ml`, `Uni.nt_mg` | ours | no | none |
+| | nor the covering of all recognized tapes from the well-order of M_ℓ, or from the covering of the canonical codes | `Gts.SepKG.full`, `Gts.SepKG.full_covc'` | ours | no | none |
+| | covering of the canonical codes ↔ well-order of M_ℓ | `Uni.covc_iff_ml` | ours | no | none |
+| | covering of all recognized tapes → well-order of M_Γ | `Uni.nt_mg` | ours | no | none |
 | | the finite statement with h does not follow from the one without | `FinSep.finite_sep`, `finite_sep_pa`, `infinite_sep` | ours | no | none |
 | | the finite form for tapes implies the finite statement with h; ACA₀ with induction for all formulas does not derive the converse | `flm_fou_prv`, `flm_sep` | ours | no | none |
 | | order types φ(1,0,1,0) and φ(1,1,1,0) of the two systems of point 1 | `Std.expr_type`, `Std.Mt.mo_type`, `Std.Mt.xi_eq` | ours; the first uses modules by other models | no | none |
