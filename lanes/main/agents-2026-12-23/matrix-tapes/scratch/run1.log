@@ -1,0 +1,9 @@
+not found (0,0)(1,1)(2,0)(1,1) 2
+not found (0,0)(1,1)(2,1) 2
+not found (0,0)(1,1)(2,1)(2,1) 2
+not found (0,0)(1,1)(2,1)(3,1) 2
+L 4 n (2,) matrices with second row <= 1: 45 found 41 not 4
+not found (0,0)(1,1)(1,1)(1,1)(1,1) 1
+not found (0,0)(1,1)(2,0)(1,1)(1,1) 1
+not found (0,0)(1,1)(2,1)(1,1)(1,1) 1
+L 5 n (1,) matrices with second row <= 1: 109 found 106 not 3
