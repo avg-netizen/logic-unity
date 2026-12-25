@@ -254,7 +254,7 @@ For a statement φ, "no" means: it is proved in Lean that no derivation of φ fr
 | The canonical tapes are linearly ordered | | yes | yes | yes | `Uni.lin_prv` |
 | For every well-order X, N(X) is a well-order (section 3) | equivalent to ACA₀ | no *(standard)* | yes | yes | `Syn.wo_prv`, `Syn.wo_prv_aca` |
 | Kruskal's theorem for the terms over c, g, f; the well-order of the tapes over every base | the canonical tapes | no | no | yes | `gf_nd_iff_prv`, `nd_stp0WO_prv` |
-| Kruskal's theorem for the terms over c, g, h, f, also with exchange in h | the system M | no | no | yes | `fo_mo_iff_prv`, `sw_mo_iff_prv` |
+| Kruskal's theorem for the terms over c, g, h, f, also with exchange in h | the system M; its order type on ℕ is φ(1,1,1,0) [`Std.Mt.mo_type`; no second reader yet; N:m-type] | no | no | yes | `fo_mo_iff_prv`, `sw_mo_iff_prv` |
 | Covering for canonical tapes | a system M_ℓ, longer than M [by hand and tested by program, not in Lean; N:cover-order] | no | no | yes | `covc_mnext_prv`: a lower bound |
 | Covering for recognized tapes; Kruskal's theorem for a class of terms over c, g, h, k, f | open | no | no | yes | `cov_nt_prv` |
 | KT(Σ) | open | no | no | yes | `pi1_kt` |
