@@ -138,7 +138,7 @@ A level counts as finished only with both, or with a representation theorem for 
 
 *Has:* Partial order-three comparison when either value is below (b+1)·ω^ω (A-R2245–2251); signed positions (A-R2233–2238); WQO criteria on height ideals (A-R2229–2231).
 
-*Lacks:* Global recognition and comparison. WALLS3 is reopened (user, 2026-12-25; claim `walls3-matrices`): the patterns of order N are at least as long as the standard Bashicu matrices with N rows (`PatMat.type_std_le` [Lean], N:matrix-lower), so for N = 3 there are named points in the open interval.
+*Lacks:* Global recognition and comparison. WALLS3 is reopened (user, 2026-12-25). The patterns of order N are at least as long as the standard Bashicu matrices with N rows (`PatMat.type_std_le` [Lean], N:matrix-lower), but the matrices do not describe them: for N = 2 and N = 3 some pattern has a value that no standard matrix has (`gap_two`, `gap_three` [Lean], N:walls3-matrices). `HardWallConverseN 3` stays open.
 
 ### 2a. Native E and I
 
