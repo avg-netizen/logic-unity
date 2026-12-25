@@ -1,0 +1,8 @@
+info: LogicUnity/CrossRepo/RoadWeakBaseKtOrdK.lean:314:0: 'LogicUnity.CrossRepo.WeakBase.Uni.kt_kk_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [5965/5967] Built LogicUnity.CrossRepo.RoadWeakBaseKtUpName (6.1s)
+✔ [5966/5967] Built LogicUnity.CrossRepo.RoadWeakBaseKtUpVal (17s)
+ℹ [5967/5967] Built LogicUnity.CrossRepo.RoadWeakBaseKtUpSen (2.3s)
+info: LogicUnity/CrossRepo/RoadWeakBaseKtUpSen.lean:60:0: 'LogicUnity.CrossRepo.WeakBase.Uni.kp_kt_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadWeakBaseKtUpSen.lean:61:0: 'LogicUnity.CrossRepo.WeakBase.Uni.kt_iff_kp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (5967 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 549004 kB
