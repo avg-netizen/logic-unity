@@ -1,0 +1,3 @@
+✔ [7129/7129] Built LogicUnity.CrossRepo.RoadWeakBaseTibSen (2.9s)
+Build completed successfully (7129 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 488516 kB
