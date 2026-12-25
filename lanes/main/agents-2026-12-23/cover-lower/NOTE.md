@@ -9,7 +9,6 @@
 - The converse mlSent ⟹ covcSent (the upper side, PROOF.md sections 2 to 4) is not proved here. It is by hand only, so the equivalence is too.
 - That M_ℓ has the order type φ(1,1,φ(ω,0)+1,0) on ℕ is not proved.
 - No kernel replay (leanchecker) of the five modules `RoadWeakBaseCovLowWord`, `…Src`, `…Lab`, `…Exp`, `…Map` was run, by order of the main thread (memory).
-- BUILDLINE
 
 ## Done
 
@@ -22,6 +21,8 @@
 | Lemma 7, and the labels ω^(a(q)+1) | `RoadWeakBaseCovLowExp`: `rl_all`, `Re_refl`, `lab_refl` |
 | The map I and Lemma 10 | `RoadWeakBaseCovLowMap`: `Qk`, `rq_step`, `Qk_refl` |
 | The end, over RCA₀ | `ml_of_covc`, `Uni.covc_ml` (the end for any reflecting map: `Cml.ml_of_good`, see below) |
+
+All five modules are built officially (exit 0, the last one with 5961 jobs, 20:29 CST).
 
 No step of the paper proof failed or had to be changed.
 
