@@ -40,6 +40,7 @@ source. The text that could go to the authors is `TEXT.md`; nothing has been sen
   Definition 2.28 needs; the intermediate embedding of his Lemma 2.19 also has its critical point below the last cardinal, as FLS requires.
 - Other uses of embeddings (2.1, 2.3, 2.4, 2.8, 2.11, copying, completion, E) are consequences of the algebra laws. Composition occurs only in Lemma 3.6 (jⁿ) and can be
   replaced by repeated application.
+- **Corrected 25 December after an independent reading (`../laver-read/NOTE.md`):** the transfer sentence is confirmed as a remark and no longer needed: Lemma C of the text proves Lemma 3.1 from tables up to A₁₃, with κ₃¹⁰ < κ₅ and so F(n+4) in the bound. The remark on Theorem 3.23 in the next item is wrong in part: reading "≥" does not repair it, Lemma 3.20 and Proposition 3.21 do.
 - Lemma 3.1 (j₍₁₁₎) and κ₃¹⁰ < κ₄ come from Dougherty. That they transfer is a sentence in Dougherty–Jech, section 9, not a proof that we checked.
 - Slips in Qi that do no harm: Lemma 3.6 prints step 2 for an embedding of step 1; in Proposition 3.21 (successor and limit step) and at the end of Theorem 3.23 the equality with a Hardy
   value should be "≥". The inequality holds because λ[n+1] descends to λ[n]+1 at arguments ≥ 1.

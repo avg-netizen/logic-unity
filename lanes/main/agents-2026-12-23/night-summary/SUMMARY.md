@@ -36,6 +36,6 @@ Five full builds passed; the last, at 01:18, has 2306 modules of ours, without a
 ## Without a second reader
 
 * **All results of lines 1 to 10.** Nobody but the author has compared our statements with the texts. For line 2 a second session read the hand proof for n ≤ 2 before it went into Lean; that the core defined in our Lean is the one meant in print was confirmed later by a second session, from the papers (conflict-links).
-* **By hand only, so not checked by Lean either:** line 4; orders 1 and 2 in line 5; line 10. These need a reader most.
+* **By hand only, so not checked by Lean either:** line 4; orders 1 and 2 in line 5; line 10 (since read by a second session, laver-read). These need a reader most.
 * **The outside theorems** in lines 3 and 10: definitions read and axioms checked by us, proofs not read.
 * A replay of all our modules by Lean's kernel has begun; no result yet. The search whether the results of the texts on patterns and on Kruskal's theorem are known is done (novelty-search): parts of both were known, see lines 1 and 8.

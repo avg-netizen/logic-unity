@@ -24,7 +24,7 @@ Brought up to date on 25 December 2026, 01:30 CST, by Claude (Opus 5.6), a subag
 - 1: `finite-paper/PROOF.md` and the request are sent to Astra 6.3 high; reply in `lanes/astra/R-finite-proof-read/`.
 - 2: row 12 goes to another model, which the user picks; the brief is being written (`handover-11-12`). The user also asks for row 11: whether the open value v is known in the literature (`open-value`), and a brief.
 - 9: one trial (`iblp-trial`). 10: C₃ only, to the first stop (`pattern-order`).
-- 11: the Laver text is made ready first (`laver-read`). Whether and when a text goes to experts is open; nothing is sent without a new yes.
+- 11: the Laver text is made ready first (`laver-read`, done: the argument holds, two gaps closed, one wrong remark corrected; no earlier publication found, citing papers not covered). Whether and when a text goes to experts is open; nothing is sent without a new yes.
 - Still open: 3 to 8 (nothing waits for them).
 
 **Decided since the first version, no longer asked:** WALLS3 is reopened (you, 25 December). The result of another model on row 30 may be used (you, 24 December, as recorded in `integrate-gemini-7/NOTE.md`); it is checked and filed, and the row stays open.
