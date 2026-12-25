@@ -1,0 +1,20 @@
+# lists.py: own.txt = the own modules committed at HEAD: the 1824 of the last full build (unprovable-rest/scratch/own.txt) and every module Road* committed since; new.txt = the added ones.
+# Checks: each own module exists at HEAD, each project import of a committed module is committed, no committed module is changed in the working tree.
+import subprocess,re,os
+os.chdir('/home/other/storage/projects/palace2/projects/logic-unity')
+W='lanes/main/agents-2026-12-23/last-build/scratch/'; C='LogicUnity.CrossRepo.'
+git=lambda *a: subprocess.run(['git',*a],capture_output=True,text=True,check=True).stdout
+fs=[p for p in git('ls-tree','-r','--name-only','HEAD','lean/LogicUnity').split('\n') if p.endswith('.lean')]
+name=lambda p: p[5:-5].replace('/','.')
+H={name(p):p for p in fs}
+old=[l for l in open('lanes/main/agents-2026-12-23/unprovable-rest/scratch/own.txt').read().split('\n') if l]
+LEFT={C+'RoadFiniteProofOrder'}   # does not compile, nothing may import it
+own=sorted(set(old)|{m for m in H if m.startswith(C+'Road') and m not in LEFT}); new=[m for m in own if m not in set(old)]
+bad=[m for m in own if m not in H]
+imp=[(m,i) for m in own if m in H for i in re.findall(r'^(?:public )?import (LogicUnity\.\S+)',open(H[m],errors='replace').read(),re.M) if i not in H]
+dirty=[l for l in git('status','--porcelain','--untracked-files=no','--','lean').split('\n') if l]
+other=[m for m in H if m not in set(own) and m.startswith(C+'Gemini')]
+since=set(git('diff','--name-only','--diff-filter=A','4ad90e5','HEAD','--','lean/LogicUnity').split('\n'))
+print('HEAD',git('rev-parse','--short','HEAD').strip(),'own',len(own),'new',len(new),'not at HEAD',bad,'imports not committed',imp,'changed files',dirty)
+print('added since 4ad90e5 and not own:',[p for p in since if p.endswith('.lean') and name(p) not in own])
+open(W+'own.txt','w').write('\n'.join(own)+'\n'); open(W+'new.txt','w').write('\n'.join(new)+'\n')
