@@ -1,17 +1,16 @@
 import LogicUnity.CrossRepo.RoadWeakBaseBatStd
 import LogicUnity.CrossRepo.RoadWeakBaseClnNat
-import LogicUnity.CrossRepo.RoadWeakBaseCovUpEndSep
 import LogicUnity.CrossRepo.RoadWeakBaseCvbSen
 import LogicUnity.CrossRepo.RoadWeakBaseExactInd
 import LogicUnity.CrossRepo.RoadWeakBaseExprCodType
+import LogicUnity.CrossRepo.RoadWeakBaseFinGamCon
 import LogicUnity.CrossRepo.RoadWeakBaseFinLinStd
-import LogicUnity.CrossRepo.RoadWeakBaseFinTapMain
 import LogicUnity.CrossRepo.RoadWeakBaseFnlStd
+import LogicUnity.CrossRepo.RoadWeakBaseFuUpSep
+import LogicUnity.CrossRepo.RoadWeakBaseGamUpFin
 import LogicUnity.CrossRepo.RoadWeakBaseGtzCtl
 import LogicUnity.CrossRepo.RoadWeakBaseGtzHilStd
 import LogicUnity.CrossRepo.RoadWeakBaseKrsMain
-import LogicUnity.CrossRepo.RoadWeakBaseKtOrdAEnd
-import LogicUnity.CrossRepo.RoadWeakBaseKtOrdBEnd
 import LogicUnity.CrossRepo.RoadWeakBaseMTypePhi
 import LogicUnity.CrossRepo.RoadWeakBaseMifStd
 import LogicUnity.CrossRepo.RoadWeakBaseNtySen
@@ -40,7 +39,7 @@ import LogicUnity.CrossRepo.GeminiWeakBaseAnyStepCover
 /-!
 # Root file: RCA₀ (`lanes/main/weak-base/EXPOSITION.md`)
 
-Imports the 38 end modules of the track and proves nothing: whoever builds this file builds all 614 modules of the track, 4301 modules of the project in all (6 of Mixed, 101 of OneMeasure, 608 of CrossRoot among them).
+Imports the 37 end modules of the track and proves nothing: whoever builds this file builds all 657 modules of the track, 4344 modules of the project in all (6 of Mixed, 101 of OneMeasure, 608 of CrossRoot among them).
 Written by `lanes/main/agents-2026-12-23/check-gemini-3/scratch/roots.py`; run it again when a module is added. An end module is one that no other module of the track imports.
 
 **By other agents.** Imported by name, as results of their own: `GeminiWeakBaseAnyStepCover` (by Gemini, statements checked by us; no module of ours uses them). All others by Gemini or Dot come in through modules of ours. To come in means that a module is imported, not that a result of the track rests on it, and building it is no reading of its statements.

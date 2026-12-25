@@ -1129,7 +1129,7 @@ Each of the ten was compiled once without the import, without an error. Nothing 
 
 ## 5. The other modules, all tracks
 
-Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. This section lists the 1223 other modules `Road*.lean`, one line each: the title in the head of the file and the first theorem or definition named there. It is made by `lanes/main/agents-2026-12-23/last-build/scratch/modules.py`; what rests on these modules is not computed. "+" means: added after 24 December, 11:27. Whose draft or operations a module uses is said for the modules with "+", and for a few others, where the head of the file or a note says it; some modules of the last part, from before 22 December, may be by other agents. For what is by Gemini or Dot among the *imports*, see the heads of the root files `RoadRoot*.lean`; these build whole tracks, `RoadRootRest` the modules outside the five tracks, and are not listed here.
+Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. This section lists the 1266 other modules `Road*.lean`, one line each: the title in the head of the file and the first theorem or definition named there. It is made by `lanes/main/agents-2026-12-23/last-build/scratch/modules.py`; what rests on these modules is not computed. "+" means: added after 24 December, 11:27. Whose draft or operations a module uses is said for the modules with "+", and for a few others, where the head of the file or a note says it; some modules of the last part, from before 22 December, may be by other agents. For what is by Gemini or Dot among the *imports*, see the heads of the root files `RoadRoot*.lean`; these build whole tracks, `RoadRootRest` the modules outside the five tracks, and are not listed here.
 
 ### 5.1 CROSS-ROOT without one measure and Track A (69)
 
@@ -1637,7 +1637,7 @@ Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. T
 - **`MainTrackTwrProgram`** A program for the rule. `run_read`
 - **`MainTrackTwrRule`** The rule on finite diagrams for the towered action. `Tower.map_id`
 
-### 5.7 RCA₀ and stronger theories (WEAK BASE) (614)
+### 5.7 RCA₀ and stronger theories (WEAK BASE) (657)
 
 - **`RoadWeakBaseBasOrd`** Tapes over any base step, part 3: the order of the canonical tapes, in every model of RCA₀. `tp_lin`
 - **`RoadWeakBaseBasRead`** Tapes over any base step, part 2: unique reading over the step S, in every model of RCA₀. `unique_reading`
@@ -1749,6 +1749,27 @@ Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. T
 - **`RoadWeakBaseFinChain`** The principle KT(Σ) excludes descending sequences of sources, in every model of RCA₀ (section 10 of the paper proof). `no_descent_src`
 - **`RoadWeakBaseFinCmp`** Finite objects: the comparator in every model of RCA₀.
 - **`RoadWeakBaseFinCover`** Finite objects: an embedding of the trees does not lower the value, in every model of RCA₀ (section 7 of the paper proof). `sr_sh`
+- **`RoadWeakBaseFinGamCod`** + Transfinite induction along the system M_ℓ with heights in M_Γ: codes of formulas.
+- **`RoadWeakBaseFinGamCode`** + Transfinite induction along the system M_ℓ with heights in M_Γ: sizes of codes.
+- **`RoadWeakBaseFinGamCon`** + From the finite form for descents in M_Γ to the finite form of covering for recognized tapes, with a hypothesis on names. `flm_of_sys`
+- **`RoadWeakBaseFinGamDesc`** + Transfinite induction along the system M_ℓ with heights in M_Γ: the sizes of the heights, in every model of RCA₀. `Smg`
+- **`RoadWeakBaseFinGamDrv`** + Transfinite induction along the system M_ℓ with heights in M_Γ: derivations as codes.
+- **`RoadWeakBaseFinGamDv`** + Transfinite induction along the system M_ℓ with heights in M_Γ: rules for the derivations.
+- **`RoadWeakBaseFinGamEmb`** + Transfinite induction along the system M_ℓ with heights in M_Γ: S is a part.
+- **`RoadWeakBaseFinGamFml`** + Transfinite induction along the system M_ℓ with heights in M_Γ: formulas.
+- **`RoadWeakBaseFinGamMain`** + The finite form for descents in M_Γ, and what it gives for the finite form of covering of recognized tapes. `smgSent`
+- **`RoadWeakBaseFinGamNd`** + Transfinite induction along the system M_ℓ with heights in M_Γ: the rule. `ti_all`
+- **`RoadWeakBaseFinGamPath`** + Transfinite induction along the system M_ℓ with heights in M_Γ: the reduction along false formulas.
+- **`RoadWeakBaseFinGamRed`** + Transfinite induction along the system M_ℓ with heights in M_Γ: the reduction.
+- **`RoadWeakBaseFinGamRows`** + The term of a recognized tape is not much larger than the tape, in every model of RCA₀. `vz_rd`
+- **`RoadWeakBaseFinGamSize`** + The terms of M_Γ in `Nt`: how many rows their tapes have. `wt_Qg`
+- **`RoadWeakBaseFinGamSum`** + Heights in the system M_Γ, with a point above the system M_ℓ, in every model of RCA₀. `kLt_cod`
+- **`RoadWeakBaseFinGamTre`** + Transfinite induction along the system M_ℓ with heights in M_Γ: the trees.
+- **`RoadWeakBaseFinGamTree`** + Transfinite induction along the system M_ℓ with heights in M_Γ: the weights of the trees.
+- **`RoadWeakBaseFinGamTrm`** + Transfinite induction along the system M_ℓ with heights in M_Γ: terms.
+- **`RoadWeakBaseFinGamUp`** + By the finite form for descents in M_Γ, S with transfinite induction along the system M_ℓ derives no contradiction. `dv_sep`
+- **`RoadWeakBaseFinGamVal`** + Transfinite induction along the system M_ℓ with heights in M_Γ: sets of false formulas.
+- **`RoadWeakBaseFinGamWide`** + The finite form for descents in M_Γ with a much larger bound for the sizes, in every model of RCA₀. `wide`
 - **`RoadWeakBaseFinLin`** Finite objects: the canonical form keeps the value, and the order of the codes is linear, in every model of RCA₀ (sections 8 and 9 of the paper proof). `rea_eq`
 - **`RoadWeakBaseFinLinStd`** Finite objects: the theorem in the model ℕ is the statement of the chain.
 - **`RoadWeakBaseFinNota`** Finite objects: the notations below ε₀ in every model of RCA₀ (section 4 of the paper proof). `ad`
@@ -1836,6 +1857,28 @@ Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. T
 - **`RoadWeakBaseFosList`** One formula for all models: lists.
 - **`RoadWeakBaseFosNot`** One formula for all models: notations, the comparator, the operations on sums.
 - **`RoadWeakBaseFosScr`** One formula for all models: scripts, read, sources, the order of sources. `dsLt`
+- **`RoadWeakBaseFuUpName`** + The upper side for all terms over c, g, h, k, f, part 1: names for sets of terms. `quo_mem5`
+- **`RoadWeakBaseFuUpSen`** + The upper side for all terms over c, g, h, k, f, part 3: the sentences, and the derivation in RCA₀. `Uni.ft_fu`
+- **`RoadWeakBaseFuUpSep`** + Kruskal's theorem for the trees over Σ, KT(Σ), is not derivable from Kruskal's theorem for the terms over c, g, h, k, f, in ACA₀ with induction for all formulas. `full_fu`
+- **`RoadWeakBaseFuUpVal`** + The upper side for all terms over c, g, h, k, f, part 2: the values of the names, in the system F. `V_quo5`
+- **`RoadWeakBaseGamUpBoxDef`** + The well-order for the terms of `ntSent`, upper side: names with boxes, their values, and the quotients. `nc`
+- **`RoadWeakBaseGamUpBoxKeep`** + The well-order for the covering of all recognized tapes, upper side: the quotient W/t loses no term in which t is not embedded. `keep`
+- **`RoadWeakBaseGamUpBoxMg`** + The well-order for the covering of all recognized tapes, upper side: the values of the good names are in M_Γ. `mg_V`
+- **`RoadWeakBaseGamUpBoxTop`** + The well-order for the covering of all recognized tapes, upper side: the first step. `nm_first`
+- **`RoadWeakBaseGamUpDn`** + The well-order for the terms of `ntSent`, upper side: Lemma 5 in the kinds 0 and 1. `nx_new`
+- **`RoadWeakBaseGamUpEnd`** + The well-order for the terms of `ntSent`, upper side: the end, from an abstract system of names. `good_of_sys`
+- **`RoadWeakBaseGamUpFin`** + The well-order for the terms of `ntSent`: both directions over RCA₀, and the separations above it. `Uni.mg_nt`
+- **`RoadWeakBaseGamUpHit`** + The well-order for the terms of `ntSent`, upper side: the quotient by c, and the replaced box. `down_c`
+- **`RoadWeakBaseGamUpK2`** + The well-order for the terms of `ntSent`, upper side: Lemma 5 in kind 2, and for all terms. `down2`
+- **`RoadWeakBaseGamUpLabDef`** + The well-order for the terms behind all recognized tapes, upper side: the sets of labels, part 1: names, elements, quotients. `pU`
+- **`RoadWeakBaseGamUpLabMap`** + The well-order for the terms behind all recognized tapes, upper side: the sets of labels, part 3: the map into a quotient. `map_in`
+- **`RoadWeakBaseGamUpLabRef`** + The well-order for the terms behind all recognized tapes, upper side: the sets of labels, part 4: the order in a quotient. `map_le`
+- **`RoadWeakBaseGamUpLabSys`** + The well-order for the terms of `ntSent`, upper side: the sets of labels, last part: the class `LS`. `lsOf`
+- **`RoadWeakBaseGamUpLabVal`** + The well-order for the terms behind all recognized tapes, upper side: the sets of labels, part 2: values, and why they go down. `val_dn`
+- **`RoadWeakBaseGamUpNm`** + The well-order for the terms of `ntSent`, upper side: the good names, and the bounds for their members. `Iv`
+- **`RoadWeakBaseGamUpSep`** + Separations above Kruskal's theorem for the terms of `ntSent`, from one hypothesis. `full_nt`
+- **`RoadWeakBaseGamUpSys`** + The well-order for the covering of all recognized tapes, upper side: the system of names, from Lemma 5. `upSys`
+- **`RoadWeakBaseGamUpVal`** + The well-order for the terms of `ntSent`, upper side: the values and Γ. `gam_low`
 - **`RoadWeakBaseGfSen`** + Kruskal's theorem for one constant and symbols with 1 and 3 places in place of KT(Σ). `nd_stp0WO_prv`
 - **`RoadWeakBaseGtsDrv`** + The system S with set variables and its derivations as codes, in every model of RCA₀. `Der`
 - **`RoadWeakBaseGtsDv`** + The system S: derived rules, and A, ¬A for every formula, inside every model of RCA₀. `Dv`
@@ -2450,4 +2493,3 @@ By Gemini, delivered on 16 December, filed on 24 December after small repairs of
 In `lean/`, but in no root file:
 
 - **`GeminiCrossRootOrdECallOut`** A call leads out of `OrdE`. `call_leads_out` *(row 1, N:integrate-gemini-7)* Lean needs up to 12.3 GB for this file and `tools/build.sh` stops at 6 GB, so it was checked alone (`tools/bigrun.sh`), with the three standard axioms, and has no compiled form in the build folder. Statement checked.
-- Modules of running lanes, committed but not finished: `RoadWeakBaseGamUpBoxDef`, `RoadWeakBaseGamUpBoxKeep`, `RoadWeakBaseGamUpBoxMg`, `RoadWeakBaseGamUpBoxTop`, `RoadWeakBaseGamUpEnd`, `RoadWeakBaseGamUpNm`, `RoadWeakBaseGamUpVal`.

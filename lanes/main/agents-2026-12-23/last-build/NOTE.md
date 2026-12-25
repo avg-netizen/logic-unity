@@ -43,3 +43,7 @@ For comparison, the build before this one: 16466 jobs, 18720 modules in one impo
 ## Build of 24 December, 23:14 to 23:28, with the inbox
 
 Passed on the main machine, **state 122d478**: six roots, 16873 jobs, exit 0; 0 name clashes over 19127 modules; one import of all 2205 modules of the list `own.txt`, which since this build also holds the 136 modules by Dot and Gemini in `scratch/filed.txt`; axioms of all their constants: propext, Classical.choice, Quot.sound. New since e6750b9: Dot's 119 modules of 24 December, 14 of Gemini's 15 (not `GeminiCrossRootOrdECallOut`, which needs 12.3 GB), three old ones, `patterns-lean`. Not in it: `gamma-upper`, `fu-upper`, `finite-tapes-strength`. The numbers are in `scratch/{build-tail.txt,scan.log,All.log}`. No kernel replay.
+
+## Build of 25 December, 00:16 to 00:17, with the modules of the lanes
+
+Passed on the main machine, **state 886f5d2**: six roots, 16916 jobs, exit 0 (20 seconds: the lanes had compiled their modules before); 0 name clashes over 19170 modules, before the build (19163 modules) also 0; one import of all 2248 modules of `own.txt`; axioms of all their constants (242343 reached, 170133 of them theorems): propext, Classical.choice, Quot.sound. New since 122d478: 43 modules, `RoadWeakBaseGamUp*` (18, end module `GamUpFin`), `RoadWeakBaseFuUp*` (4, `FuUpSep`), `RoadWeakBaseFinGam*` (21, `FinGamCon`). Not in it: `GeminiCrossRootOrdECallOut` (memory), `RoadPatMat*`, `RoadWeakBaseKtUp*`, and everything uncommitted. No kernel replay.
