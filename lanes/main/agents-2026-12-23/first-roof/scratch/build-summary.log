@@ -1,0 +1,25 @@
+5742:Build completed successfully (3947 jobs).
+5743:EXIT 0 ; PEAK anonymous memory of a descendant: 350324 kB
+24653:Build completed successfully (5492 jobs).
+24654:EXIT 0 ; PEAK anonymous memory of a descendant: 336388 kB
+'LogicUnity.CrossRepo.RoadWalls3EpsLaw.Base.rowOne_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadWalls3EpsLaw.Base.rowTwo_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadWalls3EpsLaw.nested_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadWalls3EpsLaw.least_missing_index_limit_of_epsilons' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadWalls3EpsLaw.converse_iff_limit_of_epsilons' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadWalls3FirstRoofValue.first_roof_value' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadWalls3FirstRoofValue.no_wall_between' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadWalls3FirstRoofValue.next_missing_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadWalls3FirstRoofValue.converse_three_iff_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
