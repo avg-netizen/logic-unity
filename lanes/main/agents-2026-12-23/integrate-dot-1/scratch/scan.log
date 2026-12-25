@@ -17,8 +17,4 @@
 17000 modules, 0 clashes
 18000 modules, 0 clashes
 19000 modules, 0 clashes
-modules 19078 constants 992311 clashes 0 equal theorems twice 1521 missing 0
-
-real	1m5.187s
-user	0m3.421s
-sys	0m2.394s
+modules 19090 constants 992855 clashes 0 equal theorems twice 1522 missing 0

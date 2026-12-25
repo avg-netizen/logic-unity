@@ -1,7 +1,6 @@
 import LogicUnity.CrossRepo.DotIClosurePositiveRepairFiniteTargetLower
 import LogicUnity.CrossRepo.DotRankMovingHeaderDouble
 import LogicUnity.CrossRepo.DotRankMovingHeaderNativePair
-import LogicUnity.CrossRepo.DotRankMovingHeaderRouteFrames
 import LogicUnity.CrossRepo.DotRankMovingHeaderRouteReturn
 import LogicUnity.CrossRepo.DotRankWidthFiveReplayOver
 import LogicUnity.CrossRepo.DotRankWidthFiveReplayPlainFrame
@@ -9,6 +8,10 @@ import LogicUnity.CrossRepo.DotRankWidthFiveReplaySeamCopy
 import LogicUnity.CrossRepo.DotRankWidthFiveReplaySeamRanked
 import LogicUnity.CrossRepo.DotWitnessRaisedBandFork
 import LogicUnity.CrossRepo.DotWitnessRaisedBandSourceClass
+import LogicUnity.CrossRepo.DotRankMovingHeaderD2Reduction
+import LogicUnity.CrossRepo.DotRankMovingHeaderAliasClass
+import LogicUnity.CrossRepo.DotRankMovingHeaderPairAlias
+import LogicUnity.CrossRepo.DotRankMovingHeaderLooseAliasClass
 /-! All modules of own.txt in one import, and their axioms (from last-build/scratch/All.lean). -/
 open Lean Elab Command in
 run_cmd do
@@ -66,3 +69,9 @@ run_cmd do
 #print axioms LogicUnity.CrossRepo.DotWitnessRaisedBand.consecutive_every
 #check @LogicUnity.CrossRepo.DotWitnessRaisedBand.second_source_iff
 #print axioms LogicUnity.CrossRepo.DotWitnessRaisedBand.second_source_iff
+#check @LogicUnity.CrossRepo.DotRankMovingHeaderD2.D2_rank_iff_stripes
+#print axioms LogicUnity.CrossRepo.DotRankMovingHeaderD2.D2_rank_iff_stripes
+#print axioms LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.dotAnyMacroClass
+#print axioms LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.dotAnyPairClass
+#print axioms LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.dot_loose_route_frames
+#print axioms LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.dotLooseAnyMacroClass

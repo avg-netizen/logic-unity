@@ -107,3 +107,21 @@ Built LogicUnity.CrossRepo.DotIClosurePositiveRepairWideLossOrGain (2.7s)
 Built LogicUnity.CrossRepo.DotIClosurePositiveRepairFiniteLeftConverse (2.4s)
 Built LogicUnity.CrossRepo.DotIClosurePositiveRepairUncappedOffsetGuard (2.5s)
 Built LogicUnity.CrossRepo.DotIClosurePositiveRepairFiniteTargetLower (2.8s)
+Built LogicUnity.CrossRepo.DotRankMovingHeaderD2Reduction (3.2s)
+Built LogicUnity.CrossRepo.DotRankMovingHeaderMacroClass (3.4s)
+Built LogicUnity.CrossRepo.DotRankMovingHeaderAliasWorld (2.6s)
+Built LogicUnity.CrossRepo.DotRankMovingHeaderPairClass (2.6s)
+Built LogicUnity.CrossRepo.DotRankMovingHeaderPairAlias (3.7s)
+Built LogicUnity.CrossRepo.DotRankMovingHeaderAliasClass (3.8s)
+Build completed successfully (3804 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 387920 kB
+Build completed successfully (6065 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 344804 kB
+Built LogicUnity.CrossRepo.DotRankMovingHeaderLooseAliasWorld (2.4s)
+Built LogicUnity.CrossRepo.DotRankMovingHeaderLooseNativeWorld (2.4s)
+Built LogicUnity.CrossRepo.DotRankMovingHeaderLooseRouteRead (4.9s)
+Built LogicUnity.CrossRepo.DotRankMovingHeaderLooseRouteFrames (2.9s)
+Built LogicUnity.CrossRepo.DotRankMovingHeaderLooseDirectClass (3.4s)
+Built LogicUnity.CrossRepo.DotRankMovingHeaderLooseAliasClass (3.8s)
+Build completed successfully (6068 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 341916 kB

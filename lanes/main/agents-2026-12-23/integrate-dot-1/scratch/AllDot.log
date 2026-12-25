@@ -1,4 +1,4 @@
-modules 107 constants in them 1853 reached 19472 theorems among these 13681 modules imported 9449 axioms [propext, Quot.sound, Classical.choice]
+modules 119 constants in them 2398 reached 20019 theorems among these 14087 modules imported 9461 axioms [propext, Quot.sound, Classical.choice]
 @LogicUnity.CrossRepo.DotIClosurePositiveRepair.classIII_core_failure_or_unbounded_between : ∀ {Ω : Type u_1}
   [inst : LinearOrder Ω] [inst_1 : WellFoundedLT Ω] (reg : LogicUnity.CrossRepo.ImageCore.Reg Ω),
   ¬LogicUnity.CrossRepo.ImageCoreNoCrossingCollapse.PosCoreI (LogicUnity.CrossRepo.ImageCoreStageOne.stageOneI reg) →
@@ -216,3 +216,25 @@ LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.T
       LogicUnity.CrossRepo.RealizeTapePointwise.Triple (2 ^ (q + 2 ^ k)) (2 ^ (q + 2 ^ (k + 1)))
         (2 ^ (q + 2 ^ (k + 1) + 2 ^ (k + 1))))
 'LogicUnity.CrossRepo.DotWitnessRaisedBand.second_source_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity.CrossRepo.DotRankMovingHeaderD2.D2_rank_iff_stripes : LogicUnity.CrossRepo.RawMacroLeaves.Ranked
+    LogicUnity.CrossRepo.DotRankMovingHeaderD2.D2 ↔
+  ∀ (m : ℕ),
+    LogicUnity.CrossRepo.RawMacroLeaves.Ranked
+      (LogicUnity.CrossRepo.DotRankMovingHeaderD2.prefix19 ++
+        LogicUnity.CrossRepo.RawTransientClosure.copies 20 LogicUnity.CrossRepo.DotRankMovingHeaderD2.stripe
+          (2 ^ (m + 1)))
+'LogicUnity.CrossRepo.DotRankMovingHeaderD2.D2_rank_iff_stripes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.dotAnyMacroClass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.dotAnyPairClass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.dot_loose_route_frames' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.dotLooseAnyMacroClass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

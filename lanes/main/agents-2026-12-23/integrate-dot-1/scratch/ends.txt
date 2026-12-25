@@ -11,3 +11,4 @@ DotWitnessRaisedBandSourceClass
 DotRankMovingHeaderD2Reduction
 DotRankMovingHeaderAliasClass
 DotRankMovingHeaderPairAlias
+DotRankMovingHeaderLooseAliasClass
