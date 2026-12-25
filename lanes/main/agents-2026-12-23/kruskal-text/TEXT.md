@@ -5,7 +5,7 @@
 ## What is missing
 
 1. **No person outside the project has read the proofs or the definitions.** The authors and readers of the results in the table of section 4 are sessions of one language model, Claude (Opus 5.6); some older modules that four of the proofs use come from other models (section 4). For section 1 a second session compared the unprovability statements with their definitions; for most of section 2 this has not been done yet (table in section 4).
-2. **The exact strength of the finite statement is not proved.** One of two directions is; section 5 says which.
+2. The exact strength of the finite statement (F) over RCA₀ is proved only as a scheme, one sentence for each formula θ (section 5), and no second session has read it.
 3. The names φ(1,0,1,0) and φ(1,1,1,0) are not in Lean. The first is a rewriting by hand of a theorem in Lean. The second is only read off the form of the notations.
 4. Several original papers were not opened (list at the end of section 4).
 
@@ -113,6 +113,7 @@ All names are in the Lean namespace `LogicUnity.CrossRepo.WeakBase`, except the 
 | RCA₀: (F) ⟹ (∃x θ derivable ⟹ ∃x θ) | `Sound.ftm_sound` | no |
 | PAT and the usual Peano arithmetic | `Unprov.pa_pat_iff_prv` | no |
 | RCA₀: (F) ⟺ the finite form for the tables | `Feq.ftm_fnd_iff_prv` | no |
+| RCA₀ + (F) has the same theorems as RCA₀ + "what T₀ derives of the form ∃x θ is true", for each θ (section 5) | `Rac.Tib.strength` | no |
 | (K₁) is `gfSent`; its meaning on ℕ | `Uni.gf_std` | yes |
 | RCA₀: (K₁) ⟺ no descent in N₁ | `Uni.gf_ne_iff_prv` | no |
 | The meaning of "no descent in N₁" on ℕ; the clauses of the order | `Std.ne_std`, `Std.cmp_ord`, `Std.ord_unique` | no |
@@ -135,7 +136,7 @@ All names are in the Lean namespace `LogicUnity.CrossRepo.WeakBase`, except the 
 
 **How to check.** The repository is private; one needs a copy of it. Lean 4.32.0-rc1 with mathlib; in the folder `lean`:
 
-1. `lake build LogicUnity.CrossRepo.RoadRootWeakBase LogicUnity.CrossRepo.RoadWeakBaseSepGSep LogicUnity.CrossRepo.RoadWeakBaseExprCodType`
+1. `lake build LogicUnity.CrossRepo.RoadRootWeakBase LogicUnity.CrossRepo.RoadWeakBaseSepGSep LogicUnity.CrossRepo.RoadWeakBaseExprCodType LogicUnity.CrossRepo.RoadWeakBaseTibCAca`
 2. A file that imports these three modules, with `#print axioms` for each name of the table. On 24 December this was run against the existing build for all names of the table: each uses only propext, Classical.choice and Quot.sound, the three usual axioms.
 3. Lean does not check that the sentences say what this text says. For that, read the definitions: formulas and axiom systems in `RoadWeakBaseSynDef.lean`, the calculus in `RoadWeakBaseDrvDef.lean`, Peano arithmetic (`PAx`) in `RoadWeakBaseUnprovCons.lean`, (F) in `RoadWeakBaseFiniteTerms.lean`, N₁ and its order in `RoadWeakBaseExprCodStd.lean` (`Ok`, `IsOrd`), N₂ (`Mo`) in `RoadWeakBaseSwapOrdNot.lean`, and the theorems `…_std`, `tru_…`, which restate a sentence in ordinary terms.
 
@@ -146,8 +147,8 @@ One direction of the theorem for N₁, from (K₁) to the well-order, has a comp
 ## 5. What is not claimed
 
 - **No priority.** Neither the kind of statement, nor the unprovability, nor the maps are claimed as new.
-- **No exact strength.** By Lee's Theorem 2.1 one expects (F) to be equivalent to the 1-consistency of ACA₀ together with, for each u in N₁, "the part of N₁ below u is a well-order"; its conditions were only partly checked. We have one direction, with full induction added and for the tables of section 2. Let T be ACA₀ with induction for all formulas and, for each table c, the axiom "no sequence of tables below c descends". RCA₀ derives (F) from the scheme "if T derives ∃x θ(x, y) for the numeral of y, then ∃x θ(x, y) is true", one sentence for each θ with bounded quantifiers [Lean, no second reader: `Exact.rfn_ftm`, module `RoadWeakBaseExactRfn`, not in the table of section 4]. The converse is not proved here.
-- **Not that Π¹₁-CA₀ is needed.** The strongest system below it for which we know that (F) is not derivable is ACA₀ with induction for all formulas and transfinite induction, for all formulas, along each fixed notation below φ(1,0,0,0) [Lean, no second reader: `Ram.Tib.tix_finite`, module `RoadWeakBaseTibMain`, not in the table].
+- **What the exact strength does not say.** Let T₀ be ACA₀ together with, for each table c of section 2, the axiom "no sequence of tables below c descends". For each θ(x, y) with bounded quantifiers take the sentence: for every y, if T₀ derives ∃x θ(x, y) for the numeral of y, then ∃x θ(x, y) is true. RCA₀ with (F) and RCA₀ with all these sentences derive the same theorems [Lean, no second reader: `Rac.Tib.strength`, module `RoadWeakBaseTibCAca`]; the same with induction for all formulas in T₀. This is what one expects from Lee's Theorem 2.1, whose conditions we checked only partly and do not use. It is a scheme, not one sentence. T₀ is a calculus on codes: Lean proves in RCA₀ that it derives what ACA₀ derives [`Gts.Unp.dv_of_prv₀`]; that it derives nothing beyond ACA₀ and the new axioms is read off its rules. The axioms are stated for tables; for N₁ itself this was not written out. T₀ does not derive (F), also with induction for all formulas; here its axioms are taken for the tables c of ℕ [Lean, no second reader: `Exact.ndx_finite`, `Exact.aca_nd_finite`, module `RoadWeakBaseTibCGod`].
+- **Not that Π¹₁-CA₀ is needed.** The strongest system below it for which we know that (F) is not derivable is ACA₀ with induction for all formulas and transfinite induction, for all formulas, along each fixed table of section 2 [Lean, no second reader: `Ras.Tib.tdx_finite`, module `RoadWeakBaseTibSAll`, not in the table].
 - **No bound** for n in (F), and nothing on how fast n grows with k.
 - **Not the fewest symbols, not the smallest bound.** For the terms over c and f alone nothing is said about ACA₀ with induction for all formulas.
 - **The unprovability is proved in Lean,** with its usual means, not in RCA₀.
