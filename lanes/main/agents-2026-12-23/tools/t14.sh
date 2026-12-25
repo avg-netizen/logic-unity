@@ -2,7 +2,7 @@
 # Lean on the T14 (a second computer, 192.168.0.157) in place of the main machine. The project lies there at the same path.
 #   t14.sh push FILE.lean...        copies module files into lean/LogicUnity/CrossRepo on the T14 (drafts too; nothing here changes)
 #   t14.sh check NAME [seconds]     checks one pushed module there, without writing compiled output; its imports must be built
-#   t14.sh build NAME...            lake build there, one at a time for all agents; NAME is short, for example RoadWeakBaseCovUpKeep
+#   t14.sh build NAME...            lake build --old there (rebuilds only changed files), one at a time for all agents; short names, for example RoadWeakBaseCovUpKeep
 #   t14.sh axioms NAME THEOREM...   prints the axioms of theorems of a built module
 #   t14.sh sync                     sends all committed files of lean/ (HEAD) that differ there
 # All runs there share 19 GB, run at low priority and only on mains power. Sources are committed here, never there.
@@ -13,12 +13,12 @@ case $c in
  push) for f in "$@"; do [ -r "$f" ] || { echo "no file $f"; exit 1; }; done; scp -q -p -F /dev/null -o BatchMode=yes "$@" $H:$X/ && echo "pushed $#";;
  check) $S "$unit run timeout ${2:-300} lake env lean -j2 LogicUnity/CrossRepo/$1.lean 2>&1 | grep -v '^\$\|linter' | head -c 7000; echo \"$1 EXIT \${PIPESTATUS[0]}\"";;
  build) m=; for n in "$@"; do m="$m LogicUnity.CrossRepo.${n#LogicUnity.CrossRepo.}"; done
-   $S "$unit mkdir -p ~/lean-logs; exec 9>~/lean-logs/lake.lock; flock 9; l=~/lean-logs/build-\$(date +%H%M%S).log; run lake build --no-ansi $m > \$l 2>&1; e=\$?; grep -nE 'error|declaration uses|Build completed' \$l | cut -c1-600 | tail -25; echo \"EXIT \$e, log on the T14: \$l\"";;
+   $S "$unit mkdir -p ~/lean-logs; exec 9>~/lean-logs/lake.lock; flock 9; l=~/lean-logs/build-\$(date +%H%M%S).log; run /home/other/.elan/bin/lake build --old --no-ansi $m > \$l 2>&1; e=\$?; grep -nE 'error|declaration uses|Build completed' \$l | cut -c1-600 | tail -25; echo \"EXIT \$e, log on the T14: \$l\"";;
  axioms) n=$1; shift; t=$(printf '#print axioms %s\n' "$@"); $S "$unit f=\$(mktemp /tmp/axXXXX.lean); cat > \$f <<'E'
 import LogicUnity.CrossRepo.$n
 $t
 E
-run lake env lean \$f; rm \$f";;
+run /home/other/.elan/bin/lake env lean \$f; rm \$f";;
  sync) cd $R && git archive --format=tar HEAD lean | zstd -3 | $S "mkdir -p ~/t14-stage && zstd -d | tar x -C ~/t14-stage && rsync -rc --info=stats1 ~/t14-stage/lean/ $R/lean/ | grep -E 'files transferred'";;
  *) sed -n 2,8p "$0";;
 esac
