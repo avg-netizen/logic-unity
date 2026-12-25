@@ -240,9 +240,11 @@ For actions in general, not only movers, the patterns can differ already at one 
 | H₀, the first wall from L on | settled: H₀ = L·ω + L, the value of the pattern x < a < t < y with x ≤₂ y and a ≤₃ t (`first_roof_value`, our own, N:first-roof) |
 | walls whose number is an epsilon number, but no limit of epsilon numbers | cannot be the least counterexample, for any order from 2 on (`least_missing_index_limit_of_epsilons`, our own, N:first-roof) |
 | walls whose number is not in the range of φ_(ω·2), the Veblen function of index ω·2 | cannot be the least counterexample, for any order from 2 on; the walls are given by explicit laws (`least_missing_index_phiOmegaDouble_range`, Dot, checked N:integrate-dot-walls3) |
-| walls whose number is above E and in the range of φ_(ω·2) | settled with all others by `walls3`; no explicit law for them (`converse_three_iff_phi` had reduced the question to them, N:integrate-dot-walls3) |
+| walls whose number is above E and in the range of φ_(ω·2) | settled with all others by `walls3` (`converse_three_iff_phi` had reduced the question to them, N:integrate-dot-walls3); an explicit law holds for them too, except at the strongly critical numbers φ_i(0) = i (`RoadWalls3Law.law_phi` [Lean, N:walls3-law]) |
 
-Not settled by this: an explicit law for the walls of all levels (conjecture: N:integrate-dot-walls3, section 3), a description of R₃ up to its core, and any program that compares patterns of order 3.
+**The law for the walls of order 3** [Lean, no hypotheses, N:walls3-law]. Let i = φ_ζ(x) be the number of a wall w(i), with 0 < ζ < i and x < i, and L the least point that is ≤₁ w(i). Then w(i) = L·ω^ζ + L·ζ + w(e) + w(d), where e and d are the last exponents in the Cantor normal forms of ζ and x, 0 for ζ = 0 or x = 0 (`law_phi`). Between two strongly critical numbers g < g′ the point L is w(g)·i for every epsilon number i (`kappa_between`), so the walls there are explicit, given w(g) (`law_between`). Below Γ₀ nothing is open (`law_explicit`).
+
+Not settled by this: the walls whose numbers are strongly critical, above C (only w(i) ≥ L·ω^i, `critical_lower`); a description of R₃ up to its core; and any program that compares patterns of order 3.
 
 **Read first.** N:walls3-cover-row, section 2, the proof; N:integrate-dot-walls3, sections 2 to 4; N:first-roof, section 3; N:integrate-dot-2-walls, section 2; A-R1602 and A-R1611 for equivalent and sufficient forms; N:walls3-matrices, why the matrices of Bashicu do not describe the values.
 
