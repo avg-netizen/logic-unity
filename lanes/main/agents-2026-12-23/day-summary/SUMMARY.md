@@ -1,22 +1,46 @@
 # What the run of 23 to 24 December 2026 brought
 
-From 23 December 22:09 to 24 December 22:10 CST. **State of this page: 24 December, 16:35; the run goes on.** Claude (Opus 5.6). No research of its own: every line repeats a project page or a Lean statement.
+From 23 December 22:09 to 24 December 22:10 CST. **State of this page: 24 December, 19:30; the run goes on.** Claude (Opus 5.6). No research of its own: every line repeats a project page or a Lean statement.
 
-## Missing in this page
+## Missing, and open
 
-* Results that reached the pages after 16:35 are not in it.
-* For the results marked "no" in section 2, no second reader has compared the statement with the text.
+* **None of the nine open main targets was closed** (section 1).
+* Three lanes are still running (list at the end of the next section). What they hand back is not in this page.
+* **Most results of this evening have no second reader yet**, "no" in section 2: nobody but the author has compared the statement with the text. Lean has checked the proofs.
 * All second readers were sessions of Claude, with one exception (Gemini, for one proof by hand). No person and no outside model has read the work.
+* Open after this evening: how strong the finite statement is, exactly; whether Π¹₁-CA₀ is needed for any of these statements; a proof without quoted theorems that the two cases of Kruskal's theorem in point 1 differ.
+
+## This evening, since 16:35
+
+**Words.** *RCA₀*, *ACA₀* and *Π¹₁-CA₀* are three axiom systems for numbers and sets of numbers, each stronger than the one before. "Derives" means that a derivation exists; Lean proves this, no derivation is written down. A *tape* is a finite table of numbers with an ordinal, its *rank*. *Canonical codes* are the standard forms of the tapes of the class Mixed.
+
+1. **One case of Kruskal's tree theorem says exactly that the canonical codes are well-ordered** [Lean]. It is the case of terms over a constant c, a symbol g with one place and a symbol f with three. RCA₀ derives both directions (`gf_nd_iff_prv`). The same holds for expressions in place of the codes, defined without tapes (`gf_ne_iff_prv`). With one more symbol h with two places the theorem is equivalent to the well-order of a longer system of notations (`fo_mo_iff_prv`). ACA₀ does not derive the larger case from the smaller one; this last point rests on two quoted theorems and one step by hand.
+2. **A true finite statement on terms, with strong consequences** [Lean]. *For every k there is n such that among any n terms over c, g, f, the term number i with at most k + i symbols, an earlier one is embedded in a later one.* RCA₀ derives from it that the usual system with set variables, with induction for all formulas, has no contradiction (`ftm_u2_prv`), and that what Peano arithmetic derives of the form "there is x with θ(x)", θ simple, is true (`ftm_sound`). It is a special case of a statement by Friedman; the kind of result is known.
+3. **What the systems do not derive** [Lean]. Neither Peano arithmetic nor ACA₀ derives this finite statement, and ACA₀ with induction for all formulas does not either (`finite_unprov`, `sox_finite`). A list of 21 statements, among them the well-order and all cases of Kruskal's theorem used here, is not derivable in ACA₀ but in Π¹₁-CA₀ (`between`). For this Gödel's second theorem was proved in Lean for the systems needed; no hypothesis is left. That such statements are not derivable was known in kind.
+4. **A stronger system is free of contradiction, too, if the codes are well-ordered** [Lean]. The system is ACA₀ with induction for all formulas and transfinite induction, for all formulas, along each notation below φ(1,0,0,0). RCA₀ derives this from the well-order of the codes (`nd_ut_prv`), and from the finite statement on terms (`ftm_ut_prv`; the lane `ti-bounds` is still running).
+5. **CROSS-ROOT: a larger class of tapes, `OrdG`** [Lean]. It adds rows that keep the rank or only raise a factor ω. One program finds for each tape of `OrdG` a tape of the class `OrdE` with the same rank (`finds_ordG`); so names for the two classes are one question, still open. Of the 336 tapes with 7 rows 19 stay outside.
+6. **The covering of the canonical codes** has an exact well-order of its own, a little longer than the one for the terms with h [by hand and tested by program, N:cover-order; not in Lean].
+7. **The work of Gemini has ended** (N:integrate-gemini-6). Nothing came after 16:48. Of its 121 claims since 22 December 84 are done, 32 withdrawn, 5 cut off; the five drafts prove nothing that we could use. Not read by us: the result on row 30 and twenty older claims; no page may use them before a check. The user decides about row 30.
+8. **A text for a logician outside the project** on points 1 to 3: [`kruskal-text/TEXT.md`](../kruskal-text/TEXT.md). The user decides whether it goes out; nothing was sent.
+
+**Still to come, until 21:30**
+
+| Lane | Question | Result |
+|---|---|---|
+| `ti-bounds` | Does the finite statement on terms give point 4, and more? | *(to be filled in)* |
+| `ti-codes` | Point 4 for transfinite induction along each canonical code | *(to be filled in)* |
+| `separation-lean` | The last sentence of point 1 without a quoted theorem | *(to be filled in)* |
+| others that come in | | *(to be filled in)* |
 
 ## 1. The main targets
 
 **Words.** A *tape* is a finite table of numbers; its *rank* is an ordinal computed by five rules. *Mixed* is a class of tapes that a program recognizes. *RCA₀* is a weak base theory for arithmetic with sets of numbers. *[Lean]* means checked by the proof assistant. Exact forms: [`OPEN-TARGETS.md`](../../OPEN-TARGETS.md) for the nine open targets, [`weak-base/EXPOSITION.md`](../../weak-base/EXPOSITION.md) for RCA₀.
 
-**None of the nine open main targets was closed.** The largest result belongs to a tenth.
+**None of the nine was closed.** The largest results belong to a tenth, the finite proof for Mixed.
 
 **Finite proof for Mixed (RCA₀).**
-*New:* RCA₀ proves that a fixed case of Kruskal's tree theorem makes the standard forms of Mixed tapes a well-order. RCA₀ also proves: if no sequence of these forms descends, Peano arithmetic derives no contradiction. A true finite statement about tapes has the same consequence [Lean].
-*Open:* an independent reader for the paper proof; whether the case of Kruskal's theorem is needed for the well-order. No derivation in RCA₀ is written down: Lean proves that one exists.
+*New:* RCA₀ derives that the standard forms of Mixed tapes are linearly ordered, and that they are a well-order exactly if one case of Kruskal's theorem holds. ACA₀ does not derive the well-order. More in "This evening", points 1 to 4 [Lean].
+*Open:* an independent reader for the paper proof, which covers one direction; the exact strength of the finite statement.
 
 **1. RANK: do tapes with short rows reach all large ranks?**
 *New:* a better lower bound for rows of length 5, and ranks for 11 tapes that no theorem covered before.
@@ -35,7 +59,7 @@ From 23 December 22:09 to 24 December 22:10 CST. **State of this page: 24 Decemb
 *Open:* where the next wall after ε₀·ω^ω is, whether walls come close to S_E, and the question itself.
 
 **5. CROSS-ROOT: does a program find the name of the rank from the tape?**
-*New:* the question for a wide class of tapes (`OrdA`) is the same as for a smaller one (`OrdC`). For `OrdC` one table of blocks would be enough, and Gemini has built its part below φ(ω,φ(ω,0)). The least number of rows of a tape with rank ε₀ is 5.
+*New:* the question for a wide class of tapes (`OrdA`) is the same as for a smaller one (`OrdC`). For `OrdC` one table of blocks would be enough, and Gemini has built its part below φ(ω,φ(ω,0)). For a class `OrdG`, wider than `OrdA`, a program finds simpler tapes with the same rank. The least number of rows of a tape with rank ε₀ is 5.
 *Open:* the rest of that table, and the question for all tapes of rank below H.
 
 **6. MIXED-MINIMA: does every Mixed tape have a least chart?**
@@ -69,6 +93,18 @@ From 23 December 22:09 to 24 December 22:10 CST. **State of this page: 24 Decemb
 | | a finite form of covering is true, and implies the same for Peano arithmetic | `flm_true`, `flmAr_paAr_prv` | ours | kruskal-above-read, reader-1 | none |
 | | Π¹₁-CA₀ derives KT(Σ) and the well-order | `pi1_kt`, `pi1_cod` | ours | kruskal-above-read | none |
 | | covering of all recognized tapes ↔ one case of Kruskal's theorem | `cov_nt_prv` | ours | reader-1 | none |
+| | one case of Kruskal's theorem (terms over c, g, f) ↔ no descent of the codes | `gf_nd_iff_prv` | ours | no | none |
+| | the same for expressions, defined without tapes | `gf_ne_iff_prv`, `nd_ne_iff_prv` | ours | no | none |
+| | the case with one more symbol with two places ↔ no descent in a longer system | `fo_mo_iff_prv` | ours | no | none |
+| | ACA₀ does not derive the larger case from the smaller one | `sep_of` | ours | no | ACA₀ + "N₀ is a well-order" does not derive "N is a well-order" (from two quoted theorems) |
+| | the finite statement on terms is true; it implies no contradiction in the system with set variables | `ftm_nat`, `ftm_u2_prv` | ours | the statement: read-unprovable; the implication: no | none |
+| | it is equivalent to a finite statement on descents of codes | `ftm_fnd_iff_prv` | ours | no | none |
+| | it implies the truth of ∃x θ, if Peano arithmetic derives it | `ftm_sound` | ours | no | θ with bounded quantifiers, no set variables |
+| | neither Peano arithmetic nor ACA₀ derives the finite statement; ACA₀ derives no well-order of the codes | `finite_unprov`, `eps_unprov` | ours | read-unprovable | none |
+| | the same for ACA₀ with induction for all formulas | `sox_finite`, `sox_nd` | ours | read-unprovable | none |
+| | 21 statements: not in ACA₀, but in Π¹₁-CA₀ | `between` | ours, the proof uses one checked module by Gemini | no | none |
+| | ACA₀ with full induction does not derive that the usual system with set variables has no contradiction | `sox_u2` | ours | no | none |
+| | well-order of the codes → no contradiction with transfinite induction below φ(1,0,0,0) | `nd_ut_prv` | ours | no | none |
 | Mixed | the canonical tape is a shortest Mixed tape of its rank over the same base | `canonical_shortest` | ours | audit-combined-8 | base steps with `Jumps` |
 | | canonical tape and comparison in polynomially many counted steps | `canonQi_cost`, `cmpQi_cost` | ours | audit-combined-14 | base ε; that the counter covers the work is by reading |
 | 1 | supremum at width 5 ≥ s·ω + ω, s the supremum for one sequence of tapes | `five_double` | ours | no | none |
@@ -86,6 +122,9 @@ From 23 December 22:09 to 24 December 22:10 CST. **State of this page: 24 Decemb
 | | the main question ↔ one step at the limit tapes | `mainQuestion_iff_limitStep` | ours | no | none |
 | | a test for the larger class `OrdE` that ends on every ranked tape | `ordE_test` | ours | no | none |
 | | on `OrdE` an order read from the tapes, a well-quasi-order monotone for the rank | `covE_wqo`, `covE_rank` | ours | no | none |
+| | the class `OrdG`: a program finds a tape of `OrdE` with the same rank; names for `OrdG` ↔ names for `OrdE` | `finds_ordG`, `ordG_iff` | ours | no | none |
+| | the orders on `OrdA` and `OrdE` are computable on these classes | `covA_partrec`, `covE_partrec` | ours | no | none |
+| | one table of blocks gives names for all classes up to `OrdE` | `ordE_of_startTab` | ours | no | that table: open |
 | 6 | the shortest Mixed tape has a least chart ↔ five statements | `seed_criterion` | ours | no | a greedy chart given; exists under total F |
 | 7 | one point: all movers agree | `one_invariant` | ours | read-4 | two movers given |
 | | two points: agreement ↔ equal tables for all n ≥ 6 | `two_recover_iff_from_six` | Gemini | integrate-gemini-3 | two movers given |
@@ -94,7 +133,7 @@ From 23 December 22:09 to 24 December 22:10 CST. **State of this page: 24 Decemb
 | | calculi with moving maps, with representation theorem | `mrp_rep`, `closed_rep` | ours | audit-movers, audit-rep | second one: maps β + ξ or ω·ξ |
 | | points alone show nothing of the measure | `points_only` | ours | stage-3-final | relations defined from order and index maps |
 | | sums with three moving maps: undecidable along ω | `compile3_iff_nat`, then by hand | Gemini | integrate-gemini-2 | quotes the theorem of Matiyasevich, Robinson, Davis, Putnam |
-| | sums with one moving map: decidable along ω | by hand | ours | Gemini, compared in integrate-gemini-2 | quotes Presburger's theorem |
+| | sums with one moving map: decidable along ω | by hand; a bound used in it `oneMover_shrink_bounded_seeds` | ours; the bound in Lean by Gemini | Gemini, compared in integrate-gemini-2; the bound: integrate-gemini-5 | quotes Presburger's theorem |
 | 9 | (0,9), (0,10), (0,12), (2,12), (2,16), (2,n*) settled | `exactAt_root_0_9` and others, `GeminiTrackAExactTransfer` | Gemini | integrate-gemini-1 | total F |
 
 ## 3. What did not work or was ended
@@ -110,11 +149,11 @@ From 23 December 22:09 to 24 December 22:10 CST. **State of this page: 24 Decemb
 | 27 | WITNESSES: the smallest case n = 4d | partly done by Gemini; the first case with content is open |
 | 28 | Track A: transfer to further pairs | done by Gemini for this way |
 | 29 | second reading of the proof on one moving map | done by Gemini |
-| 30 | MIXED-MINIMA: carrying a small failure over to the shortest tape | open |
+| 30 | MIXED-MINIMA: carrying a small failure over to the shortest tape | Gemini reports it done; not read by us |
 | 31 | RANK: the second tape of a family of width 5 | open |
 | 32 | CROSS-ROOT: a program for the step at limit tapes | open |
 
-After rows 31 and 32 the other trials on the same targets were ended by us; two on row 1 run again since 16:22, with the user's permission.
+After rows 31 and 32 the other trials on the same targets were ended by us; two on row 1 were taken up again at 16:22 with the user's permission and finished without a stop. No stop since then.
 
 **Expectations that turned out wrong**
 * Names cannot be found from the calls alone, for systems ranked by the same rules: a program must use the shape of the tape (`no_program` [Lean], no second reader). This says nothing against tapes.
@@ -124,18 +163,19 @@ After rows 31 and 32 the other trials on the same targets were ended by us; two 
 
 **Computed, not proved**
 * Width 5: of 2450 valid tapes with 5 rows, 145 have no rank by any theorem found.
-* 42 of 336 tapes with 7 rows lie outside `OrdE`, by the proved test; 23 of them have the rank of a tape inside [Lean, no second reader], 19 have no answer.
+* 42 of 336 tapes with 7 rows lie outside `OrdE`, by the proved test; 23 of them are in the larger class `OrdG` [Lean, no second reader], 19 have no answer.
 * The rank of the beginning of a tape does not fix the rank after one more copy (5724 tapes, row 32).
 
 ## 4. Numbers
 
-At 16:30, for all agents on this branch. `bash lanes/main/agents-2026-12-23/day-summary/counts.sh` prints them again; it counts up to 22:10 or to the time given.
+At 19:25, for all agents on this branch. `bash lanes/main/agents-2026-12-23/day-summary/counts.sh` prints them again; it counts up to 22:10 or to the time given.
 
 | Number | Value | Command |
 |---|---|---|
-| commits | 897 | `git rev-list --count 1d835ea..bc2f777 -- .` |
-| new Lean files | 773: 601 `Road*`, 46 `Gemini*`, 124 `Dot*`, 2 others | `git diff --diff-filter=A --no-renames --name-only 1d835ea bc2f777 -- lean` |
-| last full build | 16370 jobs, exit 0, at commit 0c51e90 | `tail -2 lanes/main/agents-2026-12-23/clean-up-4/scratch/build-summary.txt` |
-| modules that import together | 1732 | `wc -l lanes/main/agents-2026-12-23/clean-up-4/scratch/own.txt` |
+| commits | 1042 | `git rev-list --count 1d835ea..55fb055 -- .` |
+| new Lean files | 876: 703 `Road*`, 47 `Gemini*`, 124 `Dot*`, 2 others | `git diff --diff-filter=A --no-renames --name-only 1d835ea 55fb055 -- lean` |
+| stops by a safeguard | 10 (rows 23 to 32) | `counts.sh` |
+| last full build | 16466 jobs, exit 0, at commit 4ad90e5 (17:40) | `cat lanes/main/agents-2026-12-23/unprovable-rest/scratch/build-tail.txt` |
+| own modules that import together | 1824, with the three usual axioms only | `wc -l lanes/main/agents-2026-12-23/unprovable-rest/scratch/own.txt` |
 
-New files are files filed in this time. Many `Dot*` and `Gemini*` files were written earlier and are not all checked; `PROVISIONAL-GEMINI.md` says which. Modules after 0c51e90 were built one by one, not yet in a full build.
+New files are files filed in this time. Many `Dot*` and `Gemini*` files were written earlier and are not all checked; `PROVISIONAL-GEMINI.md` says which. Modules after 4ad90e5 were built one by one, not yet in a full build.
