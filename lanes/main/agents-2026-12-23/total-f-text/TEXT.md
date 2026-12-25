@@ -4,21 +4,32 @@ Written by a language model (Claude, Opus 5.6) for the user of a private project
 
 For proof theorists, and for readers who know Laver tables or the notation systems of the googology community (Bashicu matrices). No knowledge of either is assumed: tapes and matrices are defined in full, and small values can be computed by hand.
 
-**Grades.** [Lean]: checked by Lean 4 in our library, axioms `propext`, `Classical.choice`, `Quot.sound`. [Lean, sandbox]: the same, but the proof also uses Lean code of other authors, which we compiled and did not read. [hand]: argument on paper, one author, no second reader. [computation]: by program. [literature]: quoted. [memory]: a reference that we have not looked up.
+**Grades.** [Lean]: checked by Lean 4 in our library, axioms `propext`, `Classical.choice`, `Quot.sound`. [Lean, sandbox]: the same, but the proof also uses Lean code of other authors, which we compiled; we read its definitions, not its proofs. [computation]: by program. [literature]: quoted. [memory]: a reference that we have not looked up.
 
 ## 1. The results
 
-R. Qi's *basic Laver patterns* (here: **tapes**) are finite lists of finite rows of numbers. They record how finitely many elementary embeddings move finitely many critical points. Qi defines a computable partial function f(p, m) on tapes p and numbers m > 0, and a rank r(p), an ordinal, for some tapes. With f he proves lower bounds for the growth of Laver tables. He also shows that f, on an explicit sequence of tapes q_n, outgrows every computable function whose totality is provable in Peano arithmetic: 2^{f(q_n, n)} eventually dominates all of them ([Q], Theorem 3.23). So Peano arithmetic does not prove that f is total. The results here are of the same kind, for a much stronger theory. Z₂ is full second-order arithmetic.
+R. Qi's *basic Laver patterns* (here: **tapes**) are finite lists of finite rows of numbers. They record how finitely many elementary embeddings move finitely many critical points. Qi defines a computable partial function f(p, m) on tapes p and numbers m > 0, and a rank r(p), an ordinal, for some tapes. With f he proves lower bounds for the growth of Laver tables. He also shows that f, on an explicit sequence of tapes q_n, outgrows every computable function whose totality is provable in Peano arithmetic: 2^{f(q_n, n)} eventually dominates all of them ([Q], Theorem 3.23). So Peano arithmetic does not prove that f is total. The results here are of the same kind, for a much stronger theory: Z₂, full second-order arithmetic.
 
-> **(a)** Z₂, even together with all true Π⁰₁ sentences, does not prove that f is total. [Lean, sandbox]
+*How the two statements are written as sentences.* Number the tapes in any way: every tape has at least one number.
+
+- **"f is total"**: a sentence ∀e ∀m ∃w Q(e, m, w), where Q is a bounded formula that *gives a value of f*: if e is a number of the tape T, m > 0 and Q(e, m, w) holds, then f(T, m) is defined and at most w.
+- **"Every tape has a rank"**: a sentence Min(φ), "every non-empty set of numbers has an element x such that φ(y, x) for no y in the set". Here φ is an arithmetical formula whose relation *contains the calls*: if e is a number of the tape T, and T′ is called from T in the recursion for the rank (section 3), then φ(e′, e) holds for some number e′ of T′.
+
+> **(a)** No sentence ∀e ∀m ∃w Q(e, m, w) of this kind is derivable from Z₂ together with all true Π⁰₁ sentences: whatever the numbering, and for every bounded Q that gives a value of f. [Lean, sandbox: `total_not_provable`]
 >
-> **(b)** There is an explicit sequence of tapes R₁, R₂, … (R_K has 4K+6 rows), each of which has a rank. The supremum of these ranks is the order type of the standard Bashicu matrices. [Lean] By a theorem of A. P. Goucher this is the proof-theoretic ordinal of Z₂.
+> **(b)** There is an explicit sequence of tapes R₁, R₂, … (R_K has 4K+6 rows), each of which has a rank. The supremum of these ranks is |Z₂|, the proof-theoretic ordinal of Z₂. [Lean, sandbox: `rankWitness_z2`]
 >
-> **Consequence of (b).** Z₂, even together with all true Σ¹₁ sentences, and so with all true sentences of arithmetic, does not prove "every tape has a rank". [hand, from (b), Goucher's theorem and a theorem attributed to Kreisel]
+> **(c)** No sentence Min(φ) of this kind is derivable from Z₂ together with all true Σ¹₁ sentences, and so all true sentences of arithmetic: whatever the numbering, and for every arithmetical φ whose relation contains the calls. [Lean, sandbox: `sigma_not_proves`]
 
-The two are different in kind. "f is total" is a Π⁰₂ sentence; if it is true, it is itself a true sentence of arithmetic, so for f nothing like the last line is possible.
+**Which sentences are meant.** The conditions on Q and φ are about the natural numbers only. So (a) and (c) do not depend on how f or the calls are written down. The natural choices are these.
+- Q₀(e, m, w): numbers up to w give a value and a witness for a finished computation of f(T, m) with this value, where e is the number of T in a fixed computable numbering. If e is not a number of a tape, or m = 0, the computation ends at once.
+- φ₀(y, x): x is the number of a tape T, and y is the number of a tape called from T. This relation is recursively enumerable; φ₀ is any arithmetical formula that defines it in ℕ.
 
-**Is f total?** The proof in the literature uses a large cardinal: Qi shows it under **I3**, the existence of a nontrivial elementary embedding V_λ → V_λ ([Q], Theorem 2.25 and Remark 2.26). In our library much less is enough: a cardinal κ with κ → (ω)^{<ω}, an ω-Erdős cardinal, gives a rank for every tape and with it that f is total [Lean]. We know of no proof without a large cardinal. Neither (a) nor (b) assumes that f is total, or any large cardinal. If f were not total, (a) would hold for the trivial reason that Z₂ with true axioms proves nothing false.
+With these choices the first sentence is true exactly if f is total, and the second exactly if every tape has a rank [Lean: `exists_form`; Lean, sandbox: `calls_form`, `calls_true`]. As a corollary there is a sentence that is true if and only if f is total (every tape has a rank) and that is not derivable (`main`, `main_ranks`). That form alone says little: some sentence with the right truth value and without a derivation exists for trivial reasons (any false sentence in the one case, any true underivable one in the other). The content is in (a) and (c).
+
+(a) and (c) are different in kind. "f is total" is a Π⁰₂ sentence; if it is true, it is itself a true sentence of arithmetic, so for f nothing like (c) is possible. And if f is total, then by (c) even Z₂ with the axiom "f is total" does not derive that every tape has a rank.
+
+**Is f total?** The proof in the literature uses a large cardinal: Qi shows it under **I3**, the existence of a nontrivial elementary embedding V_λ → V_λ ([Q], Theorem 2.25 and Remark 2.26). In our library much less is enough: a cardinal κ with κ → (ω)^{<ω}, an ω-Erdős cardinal, gives a rank for every tape and with it that f is total [Lean]. We know of no proof without a large cardinal. None of (a), (b), (c) assumes that f is total, or any large cardinal. If the sentence in (a) or (c) were false, it would be underivable for the trivial reason that Z₂ with true axioms proves nothing false. With an ω-Erdős cardinal the sentences for Q₀ and φ₀ are true, and the statements say something about the strength of Z₂.
 
 **Much of this rests on work of others**, above all of hzyhhzy and Goucher; section 9 says what is whose. In particular, (a) follows with moderate work from two texts of hzyhhzy.
 
@@ -168,15 +179,15 @@ No good matrix has an infinite path of such calls (this uses the well-ordering o
 
 *Idea.* Z₂ then also proves the minimum principle of the search: every non-empty set of numbers has a member from which no edge leads to a member. A proof of this is read as a program that asks for a member and, given one, for the next. Goucher's compiler runs this program on a machine whose state contains a Bashicu matrix, and every instruction expands the matrix. The path supplies the answers. As long as there are answers, the program must go on; so a path of L points gives L steps downwards from s. hzyhhzy's addition is the bookkeeping: the expansion indices stay so small that the steps are blocks in the sense above.
 
-**The argument.** Suppose Z₂ proves that f is total, in the form ∀e ∀m ∃w Q(e, m, w), where Q is bounded and Q(e, m, w) implies, for e the code of a tape T and m > 0, that f(T, m) is defined and at most w. Let C(a, b) say: for all e, m ≤ a there is w ≤ b with Q(e, m, w). Then Z₂ proves ∀a∃b C(a, b). Let s and N be as in the theorem, for u(z) = z² + z.
+**The argument.** Suppose Z₂ proves ∀e ∀m ∃w Q(e, m, w), where Q is bounded and gives a value of f, as in section 1. Let C(a, b) say: for all e, m ≤ a there is w ≤ b with Q(e, m, w). Then Z₂ proves ∀a∃b C(a, b). Let s and N be as in the theorem, for u(z) = z² + z.
 
-Let T be the tape W′(enc(s)) and e its code. Take n ≥ N, n ≥ e, n > 0, and let **v = f(T, n)**; this value exists by section 5. If C(n, c) holds, then c bounds f(T, n), since e, n ≤ n. So no c < v satisfies C(n, c), and the search from n has the points j = 0, …, v. These are v + 1 points, the i-th being (n+i)² + n ≤ u(n+i). The theorem gives v + 1 blocks from (s, n). By Lemma 4 there are at most f(enc(s), n) = f(T, n) = v. Contradiction. ∎
+Let T be the tape W′(enc(s)) and e a number of it. Take n ≥ N, n ≥ e, n > 0, and let **v = f(T, n)**; this value exists by section 5. If C(n, c) holds, then c bounds f(T, n), since e, n ≤ n. So no c < v satisfies C(n, c), and the search from n has the points j = 0, …, v. These are v + 1 points, the i-th being (n+i)² + n ≤ u(n+i). The theorem gives v + 1 blocks from (s, n). By Lemma 4 there are at most f(enc(s), n) = f(T, n) = v. Contradiction. ∎
 
 Put briefly: a proof in Z₂ that f is total would be controlled by one matrix s, and f, on the tape of enc(s), already outruns that matrix.
 
 **True Π⁰₁ sentences.** A proof uses finitely many of them; together they are one sentence ∀z χ(z), χ bounded and true. If Z₂ + ∀z χ(z) proves ∀a∃b C(a, b), then Z₂ alone proves ∀a∃b (C(a, b) or some z ≤ b fails χ). For the natural numbers the added part is never true, so the new formula has the same true instances as C, and the argument above applies to it unchanged. ∎
 
-**The exact statement in Lean.** `total_not_provable`: for every bounded Q with the property above, ∀e∀m∃w Q(e, m, w) has no derivation from Z₂ and all true sentences ∀z χ(z), χ bounded. `main`: there is such a Q for which the sentence is true exactly if f is total on all tapes. (Lean searches over pairs (e, m) directly, instead of the formula C used here.)
+In Lean this is `total_not_provable`, for every numbering of the tapes and every Q that gives a value of f. (Lean searches over pairs (e, m) directly, instead of the formula C used here.)
 
 ## 8. The size of the ranks
 
@@ -190,9 +201,23 @@ R₁ = (0,1,2)/1 (0,1,2,3)/1 | (0,3,4)/1 (0,1,2,4,5)/2 | (0,5,6)/1 (0,1,2,3,6,7)
 
 *Lower bound.* Put g(s) = r(σ(s·0)). As in Lemma 3 one shows g(s[n]) < g(s) for every n: σ(s·0) calls stacks of any height, from which s can be expanded with any index. So g goes strictly down along the whole order of the matrices, and g(s) is at least the place of s. Take the seed s with N+1 rows. Its expansions include all (0^N)(1^N)…(k^N), so all standard matrices with N rows lie below it, and its place is at least |N|. Finally σ(s·0), which is ∅, [0], [1, …, 1], [2], is covered by S_{N+2} (the identity map). With Lemma 2 (ii), |N| ≤ g(s) ≤ r(S_{N+2}). ∎
 
-**What follows for "every tape has a rank".** Call this statement V, read as "no tape has an infinite path of calls"; it is Π¹₁. The proofs of Lemma 2 and of g(s[n]) < g(s) go step by step: they turn an infinite path of expansions of matrices into an infinite path of calls from one tape. So ACA₀ with V proves that the order of the standard matrices has no infinite path of expansions, and with it that it is well-founded [hand]. Let θ be a true Σ¹₁ sentence. If Z₂ + θ proved V, it would prove the well-foundedness of a decidable order of type |Z₂|, so |Z₂ + θ| would be greater than |Z₂| (with an order, Z₂ + θ also proves the order with one more point to be well-founded). But true Σ¹₁ sentences do not change the ordinal: |T + θ| = |T| for every Π¹₁-sound, recursively axiomatized T ⊇ ACA₀, "a theorem that is commonly attributed to Kreisel" ([W], Theorem 1.2; for sets of such sentences Proposition 2.1; proofs are cited there from Pohlers and Rathjen). ∎
+By Goucher's theorem |BM4| = |Z₂|; that his matrices, with their order, are ours is checked in Lean (`generated_iso`). This gives (b).
 
-The tapes W′(σ(s·0)), s a seed, are enough for this.
+### The unprovability of "every tape has a rank"
+
+*Step 1: derivations in Z₂.* Let φ be arithmetical, and let Z₂ derive Min(φ). Then there are a standard matrix s and a map F from the numbers to the standard matrices below s, such that φ(y, x) implies that F(y) is below F(x) (**Goucher**, outside Lean, compiled by us). So the relation of φ is well-founded, and all its ranks are at most the place of s in the order, which is less than |Z₂|.
+
+*Step 2: true Σ¹₁ axioms (Kreisel's theorem, for Z₂).* **If Z₂ with all true Σ¹₁ sentences derives Min(φ), the ranks of φ are still bounded by an ordinal below |Z₂|.** [Lean, sandbox: `bounded_of_true_sigma`]
+
+A derivation uses finitely many axioms; take one, θ = ∃X₁ … ∃X_k A. List the sets Xᵢ and the witnesses for the number quantifiers of A in one function, and let χ be the relation "p and q are finite pieces of such a function, neither contradicts A, and p has one more value than q and extends it". It is arithmetical.
+- θ is true, so in ℕ there is an infinite path: a non-empty set B without minimal element for χ.
+- Z₂ proves: if χ has a non-empty set without minimal element, then θ. For one can follow this set value by value, each time with the least value that still occurs; this gives a function defined everywhere, and so sets that satisfy A.
+
+Let φ × χ be the relation on pairs that holds if both parts hold. Then Z₂ alone proves Min(φ × χ). Indeed, let P be a non-empty set of pairs. If Min(χ) holds, take a pair in P whose second part is minimal. If not, θ holds, hence Min(φ), and one takes a pair whose first part is minimal. By Step 1 the ranks of φ × χ are bounded below |Z₂|. Now rank_φ(x) ≤ rank_(φ×χ)(x, b) for every b in B, by induction: if φ(y, x), choose c in B with χ(c, b); then (y, c) is below (x, b). So the same bound holds for φ. Further axioms are treated one after the other. ∎
+
+*Step 3: the tapes.* Suppose that the relation of φ contains the calls and that Min(φ) is derivable from Z₂ with true Σ¹₁ sentences. By Step 2 there is a bound o < |Z₂| for the ranks of φ. If a tape has a rank, this is at most the rank of each of its numbers in φ, since every call goes down in φ. By (b) some R_K has a rank greater than o. Contradiction. This is (c). ∎
+
+The proof makes no use of f, and it compares tapes and matrices only outside the theory. The general form of Kreisel's theorem, |T + θ| = |T| for every Π¹₁-sound, recursively axiomatized T ⊇ ACA₀, is "a theorem that is commonly attributed to Kreisel" ([W], Theorem 1.2; for sets of such sentences Proposition 2.1; proofs are cited there from Pohlers and Rathjen). We proved the case of Z₂ ourselves and did not compare our proof with those.
 
 ## 9. Credits
 
@@ -207,34 +232,52 @@ The tapes W′(σ(s·0)), s a seed, are enough for this.
 | Covers, σ, the lemmas on copying for index 1, blocks; the comparison of expansions with parent form | **hzyhhzy** [H]. Our proofs are our own |
 | The compiler from proofs in Z₂ to matrices; the calculus and its completeness; **\|BM4\| = \|Z₂\|** | **A. P. Goucher** [G]; his README names Hunter's proof and, for definitions and logic libraries, the project BMS-Well-Ordering-Lean |
 | **The certificate** (section 7) and the form of the diagonal argument, there for Laver tables: Z₂ does not prove that the periods of the first rows are unbounded | **hzyhhzy** [H, `first-row-unprovability`], who states that GPT Astra obtained most of the results there |
-| True Σ¹₁ sentences do not change the ordinal | attributed to **G. Kreisel**; [W] |
+| True Σ¹₁ sentences do not change the ordinal (section 8, Step 2) | attributed to **G. Kreisel**; [W]. The proof for Z₂ given here is our own |
+| From a derivation of Min(φ) to a decreasing map into the matrices (section 8, Step 1) | **A. P. Goucher** [G] |
 | The classical source of section 7: from a proof of a sentence ∀a∃b C(a, b) one reads off a bound by a recursion along the ordinal of the theory; so a function that outruns all of these is not provably total | **G. Kreisel** 1951, 1952 [K] for arithmetic; general form in H. Friedman and M. Sheard 1995 [FS]. That true Π⁰₁ axioms do not matter for this is also ascribed to Kreisel [memory] |
 
 **What follows from hzyhhzy's texts with moderate work.** Statement (a): take the first encoding [H1] and the certificate [H, `first-row-unprovability/proof.md`, section 3]. Our first proof was this combination. We did not find (a) stated anywhere. From (a) it also follows that Z₂ alone does not prove "every tape has a rank", since ranks for all tapes make f total; so this weak form follows from the same texts.
 
-**What we have not found elsewhere:** the size of the ranks (b); the step from Π⁰₁ to Σ¹₁ sentences for ranks, easy once (b) is there; the encoding W′ inside Qi's own rules; the proof that f itself counts the blocks (Lemmas 3 and 4), which replaces a count by three-column matrices in [H]; the check in Lean. "Not found" means a search on 25 December 2026 in the places we could reach.
+**What we have not found elsewhere:** the size of the ranks (b); the form (c) with true Σ¹₁ sentences, which follows from (b), Goucher's theorem and Kreisel's; the encoding W′ inside Qi's own rules; the proof that f itself counts the blocks (Lemmas 3 and 4), which replaces a count by three-column matrices in [H]; the check in Lean. "Not found" means a search on 25 December 2026 in the places we could reach.
 
 **The strength was expected.** hzyhhzy's README conjectures "that completion can make BLP grow far faster than BMS". In a text on the background, Qi reports the conjecture that the limit of the Bashicu matrices is of the size of the ordinal of Z₂, and that this "suggests the possibility of independence phenomena far beyond PA. This remains speculative: the relevant identification and independence statements have not been proved" [Q2, on his system IBLP]. The identification is now Goucher's theorem. Qi also states ranks of single tapes, ε₀ and ψ(Ω_ω), as calculated, with proofs announced.
 
 ## 10. What is checked where
 
-*(Place for the table that is being made together with the Lean version of (b). Until then, the state on 25 December 2026, 15:00.)*
+"Library": Lean in our repository, no hypotheses. "Sandbox": our Lean, which needs modules of others. "Outside": Lean of others, compiled by us, proofs not read. All with the axioms `propext`, `Classical.choice`, `Quot.sound`.
 
-| Step | State |
-|---|---|
-| Lemmas 1 to 4; f and ranks on the matrix tapes; the bounds of section 8 up to \|BM4\| | Lean, our library, no hypotheses |
-| Diagonal argument; "f is total" as a sentence; the step for true Π⁰₁ sentences; agreement of the outside matrices with ours | our Lean, partly on top of outside definitions |
-| Certificate; compiler; calculus, soundness and completeness; \|BM4\| = \|Z₂\| | Lean of hzyhhzy and Goucher; compiled by us, proofs not read. Three of Goucher's files needed small changes in proofs for our version of Lean; statements unchanged |
-| (a) as one theorem | Lean, sandbox; everything, mathlib included, replayed by the kernel from nothing |
-| (b) with \|Z₂\| in the place of \|BM4\|, as one theorem | a Lean file exists (`zfc-theorem-one/outside/OrdinalZ2.lean`); its state is to be entered here |
-| The consequence for "every tape has a rank" | by hand: that ACA₀ is enough, and Kreisel's theorem from the literature |
-| That the formal definitions mean what is said here | to be read by a person: `Z2`, `HilbertDerivation`, `total`, `TrueZ2`, `Computes`, `Valid`, `HasRankRaw` |
+| Step | For | State | Lean name | Whose |
+|---|---|---|---|---|
+| The calls on the tape of a matrix are expansions (Lemma 1) | all | library | `sim` | encoding: first form and idea hzyhhzy, second form changed here; proof ours |
+| Parent form = matrices of numbers = Hunter's standard matrices | all | library | `standard_iff`, `hun_iff` | definitions: BM4, Hunter |
+| R_K has a rank; the supremum is \|BM4\| (section 8) | (b), (c) | library | `rankWitness_type` | ours |
+| Goucher's matrices, with their order, are these | (b), (c) | sandbox | `generated_iso` | ours |
+| \|BM4\| = \|Z₂\| | (b), (c) | outside | `z2_eq_bm4` | Goucher; well-ordering after Hunter; definitions and logic library from BMS-Well-Ordering-Lean (EgoFakeFantasy) and YesMetaZFC (lanxinge) |
+| **(b)** | (b) | sandbox | `rankWitness_z2` | together |
+| A derivation of Min(φ) gives a decreasing map into the matrices below one matrix | (c) | outside | `rankClosed` | Goucher |
+| So the ranks of φ are bounded below \|Z₂\| | (c) | sandbox | `bounded_of_derivation` | ours, a corollary |
+| Kreisel's theorem for Z₂: true Σ¹₁ axioms do not change this | (c) | sandbox | `bounded_of_entails`, `hasPath_sigma`, `bounded_of_true_sigma` | theorem: attributed to Kreisel; this proof ours |
+| "Every tape has a rank" as a sentence | (c) | sandbox | `calls_form`, `calls_true` | ours |
+| **(c)** | (c) | sandbox | `sigma_not_proves`; corollary `main_ranks` | together |
+| f on tapes = f on matrices; Lemmas 2, 3, 4 | (a) | library | `value_matrix`, `Value.le_cover`, `enc_lt`, `walk_le` | ours; that a matrix controls a proof in Z₂ is hzyhhzy's idea |
+| Diagonal argument | (a) | library | `no_certificate_pair` | ours; the form of the argument hzyhhzy's |
+| "f is total" as a sentence | (a) | library | `exists_form` | ours |
+| Certificate | (a) | outside | `minimumProof`, `certificate_of_proof` | hzyhhzy, on Goucher's compiler |
+| True Π⁰₁ axioms; **(a)** | (a) | sandbox | `total_not_provable`; corollary `main` | together |
+| Calculus, soundness, completeness | (a), (c) | outside | `HilbertDerivation`, `NativeCompleteness.derive` | Goucher; logic library from YesMetaZFC |
+
+The files for (a), (b) and (c), with everything they import, mathlib included, were replayed by the kernel from nothing. Three of Goucher's files needed small changes in proofs for our version of Lean; statements and definitions are unchanged.
+
+**What a person has to read or to accept.**
+- That the formal definitions mean what is said here: `Z2`, `HilbertDerivation`, the minimum principle `sentence`, `Sigma11`, `total`, `TrueZ2`, `Valid`, `HasRankRaw`, `Computes`.
+- Σ¹₁ sentences are taken in the form ∃X₁ … ∃X_k A, with no quantifiers over sets and no equations between sets in A; Π⁰₁ sentences in the form ∀z χ(z), χ bounded. That every such sentence can be brought to this form in Z₂ is standard.
+- Goucher's |Z₂| is a supremum over arithmetical decidable linear orders. By `bounded_of_true_sigma` no arithmetical relation at all gives more. That the narrower classes of orders in use give as much is [literature].
 
 ## 11. What is not shown
 
 - Not that f is total, nor that every tape has a rank.
 - Nothing beyond Z₂: for third-order arithmetic, Zermelo set theory and ZFC the questions for f and for ranks are open as far as we know. hzyhhzy has such results for the periods of Laver tables; that f is total is not known to imply that these are unbounded.
-- Nothing on a single tape. (b) speaks of a sequence of tapes. Is there one tape whose rank is at least |Z₂|? For such a tape p, "p has a rank" would not be provable in Z₂.
+- Nothing on a single tape. (b) speaks of a sequence of tapes. Is there one tape whose rank is at least |Z₂|? For such a tape p, "the calls from p are well-founded" would not be derivable from Z₂ with all true Σ¹₁ sentences [Lean, sandbox: `one_tape`]. We know of no such tape.
 - The method uses only tapes of the form W′(P). On them completion never adds a row, so nothing here measures what completion can do.
 
 ## References

@@ -4,8 +4,9 @@
 
 **Result.** Theorem 1 is proved in Lean from end to end, in the sandbox on the T14, where our library and Goucher's theorem load together. No hypotheses; axioms propext, Classical.choice, Quot.sound.
 1. **`rankWitness_z2`**: the tapes R_K have ranks, and the supremum of these ranks is `Z2BM4.z2Ordinal`, the ordinal of Z₂ as Goucher defines it.
-2. **`main_ranks`**: there is a sentence of second-order arithmetic that is true if and only if every valid tape has a rank, and that is not derivable from Z₂ with **all true Σ¹₁ sentences** as further axioms. True arithmetical sentences are among them.
-   **`sigma_not_proves`**: the same for every coding of the tapes by numbers and every arithmetical formula whose relation contains the calls. So it does not depend on the choice of the sentence.
+2. **`sigma_not_proves`**: take any coding of the tapes by numbers and any arithmetical formula φ whose relation contains the calls. Then Z₂ with **all true Σ¹₁ sentences** as further axioms does not derive "every non-empty set of numbers has a minimal element for φ". True arithmetical sentences are among these axioms.
+   The sentence meant by "every valid tape has a rank" is the one for the relation `Called`: y is the number of a tape called by the valid tape with the number x. It is true if and only if every valid tape has a rank, for every formula φ that defines `Called` in ℕ (`calls_true`); there is one (`calls_form`).
+   *Corollary* `main_ranks`: there is a sentence that is true if and only if every valid tape has a rank, and that is not derivable. Alone this says little, since some sentence with that truth value and without a derivation exists for trivial reasons.
 3. **`bounded_of_true_sigma`** (Kreisel's theorem for Z₂): if Z₂ with all true Σ¹₁ sentences derives the minimum principle for an arithmetical relation, the relation is well-founded and its ranks are bounded by an ordinal below that of Z₂.
 
 Nothing was added to our library: all new files need the outside modules (`outside/`).
@@ -55,7 +56,7 @@ Theorem 1: Z₂ + true Σ¹₁ does not derive "every valid tape has a rank"; su
 - **Normal form.** χ extends finite pieces of a function that lists the sets X_i and the witnesses for the number quantifiers of A. A piece is admitted if it does not contradict A. In ℕ, true sets and witnesses give an infinite path. In a model of Z₂ one takes, value by value, the least value that still occurs in the set without minimal element; the function obtained is total, all its pieces are admitted, and this gives sets with A.
 
 **Consequences.**
-- If f is total, "f is total" is a true arithmetical sentence. Then Z₂ + "f is total" still does not derive that every tape has a rank (instance of `main_ranks`, by `sigma_of_arithmetic`).
+- If f is total, "f is total" is a true arithmetical sentence. Then Z₂ + "f is total" still does not derive that every tape has a rank (instance of `sigma_not_proves`, by `sigma_of_arithmetic`).
 - For Theorem 2 nothing beyond true Π⁰₁ is possible: "f is total" is Π⁰₂, and if true it is itself a true Σ¹₁ sentence.
 - One tape (`one_tape`): if some tape T has a rank ≥ |Z₂|, then "the calls from T are well-founded" is not derivable from Z₂ with all true Σ¹₁ sentences. No such T is known here (`zfc-one-tape`). The same holds with the height of the tree of calls in place of the rank (`Heights.one_tape_height`); lane C used this by hand (N:zfc-d-lower).
 
@@ -76,4 +77,4 @@ Theorem 1: Z₂ + true Σ¹₁ does not derive "every valid tape has a rank"; su
 
 1. The same for theories above Z₂: not reached, no matrices or compiler for them.
 2. A single tape: `one_tape` reduces the question to a rank ≥ |Z₂|. Open.
-3. The text for outside readers (`total-f-text/TEXT.md`): its section 10 can take the table above; its "Consequence of (b)" changes from [hand] to [Lean, sandbox].
+3. The text for outside readers (`total-f-text/TEXT.md`): done 25 December, 15:41; the table is in its section 10.

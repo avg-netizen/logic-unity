@@ -3,7 +3,7 @@
 25 December 2026 · Claude (Opus 5.6), lane D.
 
 **Result.**
-1. **Theorem 2 of `zfc-lower` is now proved in Lean from end to end.** Z₂ with all true Π⁰₁ sentences (in the form `∀ z p(z)`, `p` bounded) does not prove that Qi's f is total. No lemma on f, on tapes or on matrices is taken from outside any more. Two theorems on formal proofs
+1. **Theorem 2 of `zfc-lower` is now proved in Lean from end to end.** Z₂ with all true Π⁰₁ sentences (in the form `∀ z p(z)`, `p` bounded) does not prove that Qi's f is total, that is, no sentence ∀e ∀m ∃w Q(e,m,w) with a bounded Q that gives a value of f (`total_not_provable`; exact form in section 1). No lemma on f, on tapes or on matrices is taken from outside any more. Two theorems on formal proofs
    are, and we have now built them (section 2). The final theorem needs that outside code, so it is not part of our library; it is checked in the sandbox on the T14.
 2. **Statement (d) of `zfc-one-tape` is false** (section 4). A weaker one, which would do the same work, is open. No lower bound for the rank of F was found.
 
@@ -25,7 +25,8 @@ Here enc(s) = σ(s ∅) ∅, and "good" is the condition of `ParentMatrix`; all 
 
 In `outside/` (checked in the sandbox, the same three axioms, no hypotheses):
 - `QiTotal.lean`, **`total_not_provable`**: let Q be any bounded formula for which Q(e,m,w) implies, for the numbers, that f(T,m) has a value ≤ w whenever e is the code of the tape T and m > 0. Then the sentence ∀e ∀m ∃w Q(e,m,w) is not provable from Z₂ and all true sentences ∀z p(z), p bounded.
-- **`main`**: there is such a Q whose sentence is true in ℕ if and only if f is total on the valid tapes.
+  This is the main statement: it holds for every coding of the tapes and every such Q.
+- **`main`**, a corollary: there is such a Q whose sentence is true in ℕ if and only if f is total on the valid tapes. The sentence meant is the one of `QiForm.exists_form`: some number ≤ w is a value, and some number ≤ w a witness for a finished computation of f(T,m) with this value. The bare statement "there is an underivable sentence that is true if and only if f is total" says little, since some such sentence exists for trivial reasons.
 - `OutsideBridge.lean`: the expansion of matrices as defined there is ours (`Same.expand`). `QiEnd.lean`: the certificate, and the step to true Π⁰₁ sentences.
 
 The theorem does not say that f is total. That is known here only under stronger hypotheses. If f were not total, the sentence would be false and unprovable for that reason.
