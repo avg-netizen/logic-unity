@@ -69,9 +69,9 @@ def kb (p L d : 𝔐.N) : 𝔐.N := node 1 p L d
 /-- **The name W₀ of all terms.** -/
 def top : 𝔐.N := cons nc (cons nn (cons bg (cons bh (cons bf (cons (kb 0 0 0) 0)))))
 theorem fn_kb : Fn fun v : Fin 3 → 𝔐.N => kb (v 0) (v 1) (v 2) := by unfold kb; tdd
-/-- W has the boxes f[∗,∗,∗] and h[∗,∗]. -/
-def K2 (W : 𝔐.N) : Prop := Mb bf W ∧ Mb bh W
-theorem sig_k2 : Sig0 𝔐 fun v : Fin 1 → 𝔐.N => K2 (v 0) := by unfold K2; exact (sig_mb.ap2 (.const _) (.var 0)).and (sig_mb.ap2 (.const _) (.var 0))
+/-- W has the boxes f[∗,∗,∗], h[∗,∗] and n. -/
+def K2 (W : 𝔐.N) : Prop := Mb bf W ∧ Mb bh W ∧ Mb nn W
+theorem sig_k2 : Sig0 𝔐 fun v : Fin 1 → 𝔐.N => K2 (v 0) := by unfold K2; exact (sig_mb.ap2 (.const _) (.var 0)).and ((sig_mb.ap2 (.const _) (.var 0)).and (sig_mb.ap2 (.const _) (.var 0)))
 
 /-! ### The values -/
 
