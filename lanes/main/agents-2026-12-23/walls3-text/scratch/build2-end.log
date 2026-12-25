@@ -1,0 +1,26 @@
+info: LogicUnity/CrossRepo/RnDepthTwoPatterns.lean:396:0: 'LogicUnity.CrossRepo.RnDepthTwo.Ex.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RnDepthTwoPatterns.lean:397:0: 'LogicUnity.CrossRepo.RnDepthTwo.Ex.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RnDepthTwoPatterns.lean:398:0: 'LogicUnity.CrossRepo.RnDepthTwo.Cov.ex' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RnDepthTwoPatterns.lean:399:0: 'LogicUnity.CrossRepo.RnDepthTwo.pattern_nest_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RnDepthTwoPatterns.lean:400:0: 'LogicUnity.CrossRepo.RnDepthTwo.Pr.of_nestOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: R1Calculator/Patterns.lean:483:0: 'R1Calculator.PatternData.check_eq_true_iff_valid' depends on axioms: [propext, Quot.sound]
+info: R1Calculator/Patterns.lean:484:0: 'R1Calculator.validatePattern_isSome_iff_valid' depends on axioms: [propext, Quot.sound]
+info: R1Calculator/Patterns.lean:485:0: 'R1Calculator.PatternData.Valid.weak_transitive' does not depend on any axioms
+info: R1Calculator/Patterns.lean:486:0: 'R1Calculator.PatternData.Valid.weak_antisymm' depends on axioms: [propext]
+info: R1Calculator/Patterns.lean:487:0: 'R1Calculator.PatternData.checkCovering_eq_true' depends on axioms: [propext, Quot.sound]
+info: R1Calculator/Patterns.lean:488:0: 'R1Calculator.PatternData.checkInduced_eq_true' depends on axioms: [propext, Quot.sound]
+info: R1Calculator/Patterns.lean:489:0: 'R1Calculator.Covering.comp' depends on axioms: [propext]
+info: R1Calculator/Patterns.lean:490:0: 'R1Calculator.Covering.comp_assoc' depends on axioms: [propext, Quot.sound]
+info: R1Calculator/Patterns.lean:491:0: 'R1Calculator.InducedEmbedding.comp' depends on axioms: [propext]
+info: R1Calculator/Patterns.lean:492:0: 'R1Calculator.InducedEmbedding.map_weak_iff' depends on axioms: [propext]
+info: R1Calculator/Patterns.lean:493:0: 'R1Calculator.preservesMarker_comp' does not depend on any axioms
+info: R1Calculator/Patterns.lean:494:0: 'R1Calculator.coversCheck_eq_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: R1Calculator/Patterns.lean:495:0: 'R1Calculator.embedsCheck_eq_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: R1Calculator/Patterns.lean:496:0: 'R1Calculator.markedCoversCheck_eq_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: R1Calculator/Patterns.lean:497:0: 'R1Calculator.no_induced_discrete_two_chain_two' depends on axioms: [propext, Quot.sound]
+info: LogicUnity/CrossRepo/RoadWalls3Patterns.lean:995:0: 'LogicUnity.CrossRepo.RoadWalls3Patterns.min_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadWalls3Patterns.lean:996:0: 'LogicUnity.CrossRepo.RoadWalls3Patterns.exists_exact_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadWalls3Patterns.lean:997:0: 'LogicUnity.CrossRepo.RoadWalls3Patterns.pattern_occurs' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadWalls3Patterns.lean:998:0: 'LogicUnity.CrossRepo.RoadWalls3Patterns.hardWall_iff_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (5636 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 385612 kB
