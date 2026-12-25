@@ -2,16 +2,20 @@ import LogicUnity.CrossRepo.RoadWeakBaseCovUpTmEnd
 import LogicUnity.CrossRepo.RoadWeakBaseCovUpLab
 import LogicUnity.CrossRepo.RoadWeakBaseCovUpBoxOk
 import LogicUnity.CrossRepo.RoadWeakBaseCovUpEnd
-import LogicUnity.CrossRepo.RoadWeakBaseCovUpEndNm
+import LogicUnity.CrossRepo.RoadWeakBaseCovUpBoxMl
+import LogicUnity.CrossRepo.RoadWeakBaseCovUpBoxTop
+import LogicUnity.CrossRepo.RoadWeakBaseCovUpKeep
 
 /-!
 # WEAK BASE, the well-order for the covering, upper side: the system of names, but for Lemma 6
 
 In every model of RCA₀.
 * `ok_he`: the sets of labels in a good name are in `S.ok`.
-* **`upSys`**: a system of names as `UpSys` asks, from four facts: `QK` (the quotient of a set of labels loses no label that is not above), and, for the good names `Nm`, that the values are in M_ℓ (`hml`), the first step (`first`) and Lemma 6 (`down`).
+* `qK`: the law `QK` of the quotient of a set of labels, from `quo_keep`. `LL`: the sets of labels of the ranking, as `LS` asks.
+* **`upSys`**: a system of names as `UpSys` asks, from one fact, `Dw`: Lemma 6 for the good names.
+* `Uni.ml_covc_of_down`: so RCA₀ derives mlSent ⟹ covcSent, if `Dw` holds in every model of RCA₀.
 
-**The four facts are hypotheses here.**
+**`Dw` is a hypothesis here.**
 -/
 
 namespace LogicUnity.CrossRepo.WeakBase.Cup.Box
@@ -35,9 +39,14 @@ theorem ok_he (S : LS 𝔐) (h : He S W) : Ok S W := by
   by_cases j : lb (hd W) = 1
   · exact .inl ⟨j, p4 j⟩
   · exact .inr ⟨j, P (Wob.t2_le _) (p2 j), P (Wob.t3_le _) (p3 j)⟩
-/-- **The system of names**, from the four facts that are left. -/
-noncomputable def upSys (K : QK 𝔐) (hml : ∀ W, Nm (theLS K) W → Cml.Ml (V W)) (first : ∀ t, Cp t → t ≠ cc → Nm (theLS K) (qq (theLS K) t top))
-    (down : ∀ t W, Cp t → t ≠ cc → Nm (theLS K) W → Q (theLS K) t W ≠ 0 → Nm (theLS K) (qq (theLS K) t W) ∧ cE (V (qq (theLS K) t W)) (V W) = .lt) : Cue.UpSys 𝔐 where
+/-- The quotient T/t of a set of labels loses no x with not t ≤ x. -/
+theorem qK : QK 𝔐 := fun _ _ _ g _ _ mt mx n => quo_keep g mt mx n
+/-- The sets of labels of the ranking. -/
+noncomputable def LL (𝔐 : Model.{0}) [RCA0 𝔐] : LS 𝔐 := theLS qK
+/-- **Lemma 6 for the good names.** -/
+def Dw (𝔐 : Model.{0}) [RCA0 𝔐] : Prop := ∀ t W : 𝔐.N, Cp t → t ≠ cc → Nm (LL 𝔐) W → Q (LL 𝔐) t W ≠ 0 → Nm (LL 𝔐) (qq (LL 𝔐) t W) ∧ cE (V (qq (LL 𝔐) t W)) (V W) = .lt
+/-- **The system of names**, from Lemma 6. -/
+noncomputable def upSys (down : Dw 𝔐) : Cue.UpSys 𝔐 where
   T := Cp
   le := Emb
   tm := tmU
@@ -46,19 +55,27 @@ noncomputable def upSys (K : QK 𝔐) (hml : ∀ W, Nm (theLS K) W → Cml.Ml (V
   tm_cov _ _ h k e := cov_tmU h k e
   c := cc
   c_le _ h := cc_emb h
-  Nm := Nm (theLS K)
+  Nm := Nm (LL 𝔐)
   sig_nm := sig_nm _
-  In t W := Q (theLS K) t W ≠ 0
-  sig_in := by have := fn_Q (theLS K); simp only [ne_eq]; rdd [this.app2]
-  quo := qq (theLS K)
+  In t W := Q (LL 𝔐) t W ≠ 0
+  sig_in := by have := fn_Q (LL 𝔐); simp only [ne_eq]; rdd [this.app2]
+  quo := qq (LL 𝔐)
   fn_quo := fn_qq _
   val := V
   fn_val := fn_V
-  val_ml := hml
+  val_ml _ h := ml_V _ h
   W0 := top
   in_W0 _ h := mem_top _ (.inr h)
   mem_quo _ _ W o hs ht m n e := keep5 _ (cq_cs (.inr ht)) (.inr hs) (o.elim (fun h => h ▸ ok_top _) fun h => ok_he _ h.1) n m e
-  first := first
+  first _ h _ := nm_first _ (cq_cs (.inr h))
   down := down
 
 end LogicUnity.CrossRepo.WeakBase.Cup.Box
+
+namespace LogicUnity.CrossRepo.WeakBase.Uni
+open LogicUnity.CrossRepo.WeakBase LogicUnity.CrossRepo.WeakBase.Syn
+set_option autoImplicit false
+/-- **If Lemma 6 holds in every model of RCA₀, then RCA₀ derives mlSent ⟹ covcSent.** -/
+theorem ml_covc_of_down (h : ∀ (𝔐 : Model.{0}) [RCA0 𝔐], Cup.Box.Dw 𝔐) : Prv RCA (mlSent ⟹ covcSent) := ml_covc_of_sys fun 𝔐 _ => ⟨Cup.Box.upSys (h 𝔐)⟩
+end LogicUnity.CrossRepo.WeakBase.Uni
+#print axioms LogicUnity.CrossRepo.WeakBase.Uni.ml_covc_of_down
