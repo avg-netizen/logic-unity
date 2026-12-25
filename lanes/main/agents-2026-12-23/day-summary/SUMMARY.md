@@ -5,7 +5,7 @@ From 23 December 22:09 to 24 December 22:10 CST. **State of this page: 24 Decemb
 ## Missing, and open
 
 * **None of the nine open main targets was closed** (section 1).
-* All Lean runs of ours were stopped at 21:22, because the computer had no memory left. They run again since 21:42. What is unfinished stands at the end of the next section; `cover-upper` was finished at 22:17, `finite-tapes-h` at 22:18 and `kt-order` at 22:25.
+* All Lean runs of ours were stopped at 21:22, because the computer had no memory left. They run again since 21:42. All pieces are finished since: `cover-upper` at 22:17, `finite-tapes-h` at 22:18, `kt-order` at 22:25, the full build at 22:26, `patterns-lean` after it.
 * **Most results of this evening have no second reader yet**, "no" in section 2: nobody but the author has compared the statement with the text. Lean has checked the proofs, except where a line says "by hand" or "not checked".
 * All second readers were sessions of Claude, with one exception (Gemini, for one proof by hand). No person and no outside model has read the work.
 * Open after this evening: whether Π¹₁-CA₀ is needed for any of the statements in points 1 to 7; the converses by hand in the table of point 7, in Lean; whether the last two steps of that table are strict; one sentence, in place of a list with one sentence for each θ, for the exact strength in point 5.
@@ -32,17 +32,11 @@ From 23 December 22:09 to 24 December 22:10 CST. **State of this page: 24 Decemb
    | Kruskal's theorem for Σ, the hypothesis of the finite proof | K | Lean (`kt_kk_prv`) | by hand | open; from the well-order of F: Lean (`Gts.OrdBG.full`) |
 
    "By hand" also means tested by program. All of M_Γ lies below one member of F, and all of F below one member of K (`mg_kapF`, `ft_kapK`) [Lean]. In the last row the Lean results are about K without three of its members. In the last two rows the separation starts from the well-order of the system before, not from the statement before; the two would be the same if the "by hand" above it were in Lean. No row has a second reader. Notes: N:cover-order, N:cover-upper, N:nt-order, N:fu-order, N:kt-order.
-8. **Patterns of resemblance** [by hand and by program, N:patterns-ii4; the map between terms and patterns is in Lean, the equivalences are not, N:patterns-lean]. There are two classes of patterns of order 2 whose covering is as strong as the two cases of Kruskal's theorem in point 1. They were made for this purpose; for the natural class only bounds are known.
+8. **Patterns of resemblance** [Lean, no second reader yet; N:patterns-lean, N:patterns-ii4]. There are two classes of patterns of order 2 whose covering is as strong as the two cases of Kruskal's theorem in point 1. They were made for this purpose; for the natural class one direction is proved: its covering implies the case of the terms with h (`gfPat_iff_prv`, `foPat_iff_prv`, `pat_fo_prv`). ACA₀ with induction for all formulas derives none of the three (`pat_not`).
 9. **CROSS-ROOT: a larger class of tapes, `OrdG`** [Lean]. It adds rows that keep the rank or only raise a factor ω. One program finds for each tape of `OrdG` a tape of the class `OrdE` with the same rank (`finds_ordG`); so names for the two classes are one question, still open. Of the 336 tapes with 7 rows 19 stay outside.
 10. **The Gemini run of these days ended at 16:48** (N:integrate-gemini-6). A new one began this evening; nothing of it is in this page. Of its 121 claims since 22 December 84 are done, 32 withdrawn, 5 cut off; the five drafts prove nothing that we could use. Not read by us: the result on row 30 and twenty older claims; no page may use them before a check. The user decides about row 30.
 11. **A text for a logician outside the project** on points 1 to 3: [`kruskal-text/TEXT.md`](../kruskal-text/TEXT.md). The user decides whether it goes out; nothing was sent.
 12. **A search for published open problems near the programme**, asked for by the user: N:literature-problems. 47 problems, ten of them described in detail. None is solved by our results as its authors probably mean it; one conjecture seems to fail as printed, by a published bound and a proof of ours by hand. The note also names two projects by others, of December 2026, with Lean proofs on Bashicu matrices and full second-order arithmetic; we have read their descriptions and not checked the proofs.
-
-**Unfinished at the stop**
-
-| Lane | Question | State |
-|---|---|---|
-| `patterns-lean` | Point 8 in Lean | The map between terms and patterns is in Lean, on ℕ and in models of RCA₀. The equivalences as sentences are not |
 
 **Interruptions.** The memory and the swap of the computer were used up at 20:16, at 21:02 and from 21:12 to 21:22. The first time a helper script of one of our lanes had a part in it. At 21:22 all our Lean runs were stopped.
 
@@ -203,6 +197,6 @@ At 21:23, for all agents on this branch. `bash lanes/main/agents-2026-12-23/day-
 | new Lean files | 1067: 894 `Road*`, 47 `Gemini*`, 124 `Dot*`, 2 others | `git diff --diff-filter=A --no-renames --name-only 1d835ea e858abb -- lean` |
 | stops by a safeguard | 10 (rows 23 to 32) | `counts.sh` |
 | last full build | 16705 jobs, exit 0, at commit e6750b9 (22:26); 2063 own modules in one import, no name clash, no axiom besides propext, Classical.choice, Quot.sound; unchanged modules came from earlier builds; no kernel replay | `cat lanes/main/agents-2026-12-23/last-build/scratch/{build-tail.txt,All.log,scan.log}` |
-| own modules that import together | 1824, with the three usual axioms only | `wc -l lanes/main/agents-2026-12-23/unprovable-rest/scratch/own.txt` |
+| own modules that import together | 2063, with the three usual axioms only | `wc -l lanes/main/agents-2026-12-23/last-build/scratch/own.txt` |
 
 New files are files filed in this time. Many `Dot*` and `Gemini*` files were written earlier and are not all checked; `PROVISIONAL-GEMINI.md` says which. Modules after e6750b9 (`patterns-lean`) are not in the full build.
