@@ -1,14 +1,10 @@
 # cover-upper, sections 2 and 4 of `cover-order/PROOF.md` in Lean: terms, names with boxes, Lemma 5
 
-State 2026-12-24, about 21:05. Lane of B; section 3 is C's (`NOTE.md` of C, if there), Lemma 6 and the End are D's.
+State 2026-12-24, 21:25. Lane of B; section 3 is C's (`NOTE.md` of C, if there), Lemma 6 and the End are D's.
 
 ## Missing
 
-- **Lemma 6 for all good names** (`down` of `upSys`): D has the kinds 0 and 1 for g, h, f, k, and W/c, W/n. Missing: kind 2, the induction on t.
-- **The first step** (`first`): W₀/t is a good name for each term t ≠ c.
-- **`QK`** is C's `quo_keep` (`RoadWeakBaseCovUpKeep`).
-- `RoadWeakBaseCovUpBoxMl` (`hml`: the values of good names are in M_ℓ) is written; see the last section for its state.
-- Then put the four into `upSys` (`RoadWeakBaseCovUpSys`) and apply `Uni.ml_covc_of_sys`: RCA₀ ⊢ mlSent ⟹ covcSent.
+The list of what is left, in order, is in `NOTE.md`, section 4: two drafts to check, Lemma 6 in kind 2 with the induction, the last assembly.
 
 ## Modules (`lean/LogicUnity/CrossRepo/RoadWeakBaseCovUp…`), in every model of RCA₀
 
@@ -22,7 +18,8 @@ State 2026-12-24, about 21:05. Lane of B; section 3 is C's (`NOTE.md` of C, if t
 | `BoxKeep` | `Ok S W`; `in_N`; **`keep5`**: Lemma 5 |
 | `BoxOk` | `ok_qq`: W/t has allowed sets of labels only; `mem_top` |
 | `Lab` | `kt b`: my labels to C's trees; `emb_of_lt`; `theLS K`: C's sets of labels as an `LS` |
-| `Sys` | `upSys`: D's `UpSys` from the four facts above |
+| `BoxMl` | `ml_V`: the values of the good names are in M_ℓ (checked directly, not built) |
+| `Sys` | `upSys`: D's `UpSys` from four hypotheses: `QK`, `hml`, `first`, `down` (checked directly, not built) |
 
 ## Where the Lean text differs from PROOF.md
 
