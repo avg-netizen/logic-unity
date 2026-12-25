@@ -3,14 +3,14 @@
 25 December 2026 · Claude (Opus 5.6), lane D, with lane C. By hand; nothing here is in Lean. The outside operation is used by its definition
 (`sources/qi-repo-definitions-of-iblp.txt`, quoted as Def. n) and by one cited lemma (U); nothing is copied.
 
-**State.** The relation below passes from a tape to every call of it, **if one statement (Top) holds**. (Top) is open by hand; no failure in the
-programs (section 8). Everything else is proved here from (U).
+**State (second round, `iblp-top`).** The relation of section 5 passes from a tape to every call of it, by hand, from the cited lemma (U) and **one statement on marks, (Rec)**, which is tested and not proved.
+The former open step (Top) is **false** below D, and so are (Ex) and (Sep), by which I had hoped to prove it (section 6). It is not needed: lane C's ladder (Lemma 7) replaces it.
 
 ## 0. Open or cited
 
 - **(U), cited** (lane C: `Sound.ready` in the outside file, for diagrams reached from D). For a diagram whose last row n has pivot p ≥ 1: if p ≤ y ≤ n, x is a point of row y
   and min A_n ≤ x < p, then x is a point of A_n. So the copy exists.
-- **(Top), open.** Section 6.
+- **(Rec), open.** Section 4.
 - **End of the argument, cited**: D is accessible for the outside operation (`acc030`), the outside well-order used as a hypothesis.
 
 ## 1. Notation
@@ -58,40 +58,57 @@ points. Marks: section 4. *(Full) is kept.* After completion of row r each non-l
 
 ## 4. Marks
 
-Trace of a mark b in row r (Def. 7): b = t_0, t_1 = p(t_0), …, t_j = θ, where θ is the source of b. Marks that are no targets have no trace and do nothing.
-Let v = t_{j−1}, and rec(x) the record of row x (the points s of its native completion in this call, or empty).
+Trace of a mark b in row r (Def. 7): b = t_0, t_1 = p(t_0), …, t_j = θ, where θ is the source of b. v = t_{j−1} is its *end*. rec(x) is the record of row x: the points of its native completion in this call,
+s_1 < … < s_q, or empty. Only copied rows, all ≥ n, have records.
 
-**Lemma 2.** For every mark b with a source θ in a row r:
-(M1) r is short or medium, b > p(r), b < r. (M2) The trace exists. (M3) lim(v) ≤ x, where x is the point after θ in A_r. (M4) Row b is short.
+**What a mark completion does.** If rec(v) is not empty, the points s_1, …, s_q and b+1, …, b+q are added, b+1, …, b+q as marks, and the step grows by q. Def. 13 has a further **condition (3)**: t_{i+1}+1 is a point
+of row t_i for i = 0, …, j−2; if it fails, the mark is skipped. In the outside Lean file this condition is missing (lane C). Both readings agree if (3) always holds, and this is part of:
+
+> **(Rec)** If the end v of a mark b has a record of size q ≥ 1, then rec(t_i) = {t_{i+1}+1, …, t_{i+1}+q} for i = 0, …, j−2.
+
+For traces of length 2 (j = 1) there is nothing to show; the marks of the ladder in section 5 are of this kind.
+
+**Lemma 2.** For every mark b in a row r:
+(M0) b is a target, so it has a source. (M1) r is short or medium, p(r) < b < r. (M2) The trace exists. (M3) The point after θ in A_r is lim(v). (M4) Row b is short.
 
 Proof, step by step.
-- *New marks* r+h in row r+i (h < i): source s_h (p(r) for h = 0), trace of length 2, x = s_{h+1} = lim(r+h). Row r+h is short by (2d).
-- *Old marks of r in its family, and marks in later rows*: pairs and pivots stay, the rows of the trace stay or move with the shift, lim can only fall (2b).
+- *New marks* r+h in row r+i (h < i): source s_h (p(r) for h = 0), trace of length 2, the point after it is s_{h+1} = lim(r+h). Row r+h is short by (2d).
+- *Old marks of r in its family, and marks in later rows*: pairs and pivots stay, the rows of the trace stay or move with the shift. θ is below p(r), so nothing comes between θ and the next point.
+  lim(v) changes only if v gets a record; then b is completed too, Lemma 3.
 - *Copy, v ≥ p*: everything is translated by f, which is increasing.
-- *Copy, v < p.* Let y be the first point < p of the trace. If y < min A_n, then y and the rest do not move, lim(v) ≤ v < min A_n, and f(x) ≥ x. Otherwise Def. 10(b) says:
-  y = a_k ∈ A_n, a_{k+l} is a mark B of row n, and f(x) ≤ min A_n. The last means x < min A_n, so θ and x do not move. The trace of B in row n ends in its source y
-  by (M2). So the new trace is f(t_0), …, B, …, y, …, v, θ: it exists, with the same v and the same x. (M4) for b < p: f(b) = b or f(b) = B.
-- (M1): copying keeps places; completion shifts marks and pivot alike; long rows never receive marks.
+- *Copy, v < p.* Let y be the first point < p of the trace. If y < min A_n, then y and the rest do not move; lim(v) ≤ v < min A_n does not move either. Otherwise Def. 10(b) says:
+  y = a_k ∈ A_n, a_{k+l} is a mark B of row n, and f(x) ≤ min A_n for the point x after θ. (As b is a target, that clause always applies.) So x < min A_n, and θ and x = lim(v) do not move. The trace of B in row n
+  ends in its source y by (M2). So the new trace is f(t_0), …, B, …, y, …, v, θ: it exists, with the same v and x. (M4) for b < p: f(b) = b or f(b) = B.
+- (M0), (M1): copying keeps places; completion keeps pairs, and shifts marks and pivot alike; long rows never receive marks.
 - *Mark completion*: Lemma 3. ∎
 
-**Lemma 3 (what a mark completion does).** Let b be a mark of r with rec(v) = {s_1 < … < s_q} not empty, and let condition (3) of Def. 13 hold. Then rec(t_i) = {t_{i+1}+1, …, t_{i+1}+q}
-for all i < j−1; no s_i and none of b+1, …, b+q is in A_r before; every s_i lies between θ and x; the point after b is > b+q. After the insertion:
-all old pairs are pairs; (s_i, b+i) are pairs; first point, pivot and lim(r) are unchanged; (W), (M1)–(M4) hold. If condition (3) fails, nothing happens and nothing is lost.
+**Lemma 3 (from (Rec)).** Let b be a mark of r whose end v has the record s_1 < … < s_q. No s_i and none of b+1, …, b+q is in A_r before; every s_i lies between θ and the next point x; the point after b is > b+q.
+After the insertion: all old pairs are pairs; (s_i, b+i) are pairs; first point, pivot and lim(r) are unchanged; (W) and (M0)–(M4) hold.
 
 Proof.
-1. *The s_i.* s_q < old lim(v) ≤ x by (M3). By (M1) θ and x are ≤ p(r) < b.
-2. *The record of w = t_i, if v' = t_{i+1} has a record {…} of size q.* So p(w) = v'. Condition (3) says v'+1 ∈ A_w. After the completion of v' no later row had points in (v', v'+q];
-   v'+1 did not come into A_w by a mark of w (these are > p(w) = v', and what is inserted at θ' is < x' ≤ p(w)). So w was completed and v'+1 ∈ rec(w).
-   Let w = f(w_0) before completion. As v' ≥ n has a record, p(w_0) ≥ p, and by (Full) for w_0 and translation the last point but one of row z = f(lim(w_0)) was v'. Since the way of z now goes
-   through v'+1, the mark v' in row z was completed; by induction (z < w) with a record of the same size as rec(v'). So the way of z is z, v'+q, …, v'+1, v', and rec(w) is as claimed.
-3. *The points b+i.* rec(b) has size q (b = v or by 2.), so all points > b of later rows were shifted by q. Two marks of one row do not disturb each other: their θ and x are ≤ p(r).
+1. *The s_i.* They lie between p(v) = θ and the old lim(v) = x (M3), and θ, x are neighbours in A_r. By (M1) θ and x are ≤ p(r) < b.
+2. *The points b+i.* rec(b) has size q: b = v, or (Rec) for i = 0. The rows are done in order, b < r, so all points > b of row r have been shifted by q. Row b is a copied row, not a new member of a family: a point of a row
+   that waits is the image of a point of a copied row, and p of the first member of a family is such a point again.
+3. *Two marks* of one row do not disturb each other: sources and the points after them are ≤ p(r) < all marks, and different marks have different sources.
 4. *Pairs.* Let (a_h, a_{h+l}) be a pair, θ = a_{k−l}, b = a_k. As r is not long, k ≤ 2l. If h ≤ k−l, then a_{h+l} ≤ b and a_{h+l} ≥ x: the q points s_i come between, no b+i does.
    If h > k−l, then a_h ≥ x and a_h ≤ p(r) < b < a_{h+l}: all b+i come between, no s_i does. The step grows by q in both cases.
-5. *Traces.* p(t_i + h) = t_{i+1}+h for h ≤ q by 2. and (2b), and p(v+h) = s_h. So the trace of b+h exists; its lim is s_{h+1}, for h = q the old lim(v) ≤ x. For b itself the point after θ is now s_1 = lim(v).
-   The rows b+h are short: b is short, so its family is.
-6. *(W)*: s_q is followed by the old lim(v); lim(v) and x are both on the way of b, so lim(v) is on the way of x. And b+q, …, b is a way. ∎
+5. *Traces.* p(t_i + h) = t_{i+1}+h for h ≤ q by (Rec) and (2b), and p(v+h) = s_h. So the trace of b+h exists and ends in v+h; lim(v+h) is s_{h+1}, for h = q the old lim(v) = x: (M3). For b itself the point after θ is now
+   s_1 = lim(v). The rows b+h are short: b is short, so its family is.
+6. *(W)*: s_q is followed by the old lim(v) = x on the way. And b+q, …, b is a way. ∎
 
 Also: ways only gain points in a completion. q(r) changes only if q(r) = b is a mark; then it becomes b+q, whose way passes b.
+
+**What I know about (Rec).** It follows from
+
+- (M5) for neighbours w = t_i, v' = t_{i+1} of a trace (i ≤ j−2), z = lim(w): q(z) = v', v' is a mark of z, and its source in z is one of t_{i+2}, …, t_j.
+
+*Proof of (Rec) from (M5) before the completions, for marks with end v ≥ n.* By induction on r, and for r on i from above. The mark v' of z has a trace with end t_e, i < e ≤ j−1, and rec(t_e) has size q: for e = j−1 it is rec(v),
+otherwise by the step for e. z < w < r, so row z is done, and its mark v' was completed: the way of z now begins z, v'+q, …, v'+1, v'. As rec(v') has size q too, these are members of its family. So the points strictly between p(w) = v' and lim(w) = z
+on the way are v'+1, …, v'+q. Row w is short: v = t_{j−1}, …, t_1 are marks of rows by (M5), t_0 = b by assumption, so (M4) applies. So rec(w) is as claimed; and v'+1 is then a point of row w, which is condition (3). ∎
+
+*What keeps (M5).* Births (nothing to show); completions (new lim(w) = v'+1, whose row has the mark v' with source p(v'); for t_i+h the same, for h = q the old z with its new mark v'+q); copies with v ≥ p (translation).
+**Not proved: copies with v < p.** There it would follow from two laws on a control row n: p(n) is on the way of every row y with p(n) ≤ y ≤ n; and, if a mark of a row r, p(n) ≤ r ≤ n, has its end v < p(n), then
+lim(v) < min A_n (so the second clause of Def. 10(b) never fails). Both are tested, not proved.
 
 ## 5. The covering, and what is proved about it
 
@@ -116,65 +133,72 @@ rows < r, and these keep their last point but one by (2c); the rest is the shift
 (Full) for tapes, that is q(lim(r)) ≤ p(r) for medium rows with l ≥ 2, is kept by all calls: by M as in section 3; by E(p, m) because its renaming is the identity below a and a translation from a on, so ways are
 renamed as a whole. So old rows of T are never completed.
 
-**Lemma 7 (both complete).** Let r be a medium row of T with l ≥ 2 that is completed, with s_1 < … < s_t, t ≥ 1. Let row R = φ(r) of X be taken after its mark completion, λ = lim(R). **Assume (Top): φ(s_t) < λ.**
-Then every φ(s_j) is in the record of R, say as number i_j, and the covering holds after both completions with φ'(r) = R, φ'(r+j) = R + i_j.
-Proof. (min A_r, lim(r)) is a pair, as r is medium. So φ(lim(r)) ∈ A_R at place 1+l', and the pivot φ(p(r)) comes earlier; so R is not long, its step is ≥ l ≥ 2, and λ ≤ φ(lim(r)).
-By (W) λ is on the way of φ(lim(r)). By (Q) so are all φ(s_j). They are < λ and > φ(p(r)), so they are in the record. Now compare the tables of section 2:
-the pairs of r+j are the old ones and (s_h, r+h), h ≤ j; those of R + i_j are the old ones and (number i_h, R + i_h). (Q): the way of R + i_j goes down by one to R. ∎
+**The ladder (lane C's idea, checked here).** If X completes a row r of T that T leaves alone, X has a block of rows for r, those from φ(r) to φ(r+1)−1. For a medium row r all of them are needed.
+
+**Definition.** A *ladder* of a medium tape row r with step ≥ 2: rows φ(r) = R_0 < R_1 < … < R_u < φ(r+1) of X, with e_i = p(R_i), such that
+- (L1) e_0 = φ(p(r)); lim(R_i) = e_{i+1} for i < u; lim(R_u) = φ(lim(r));
+- (L2) R_i begins with φ(min A_r); for every pair (x, y) of r with y < r, (φ(x), φ(y)) is a pair of R_i; and (e_g, R_g) is a pair of R_i for all g ≤ i;
+- (L3) R_g is a mark of R_i for g < i;
+- (L4) R_u is medium, the other R_i are short.
+
+**Lemma 7.** If every medium row of T with step ≥ 2 has a ladder, the same holds after every call, and the covering holds after completions on both sides.
+Proof. D: u = 0. *Bare copy*: the whole block of a copied row r_0 is copied, and everything is renamed. The mark R_g of R_i has its pivot e_g as source, so its trace is (R_g, e_g) with end R_g ≥ φ(r_0) ≥ the pivot of the control row, and it is
+kept by Def. 10(a).
+
+*Completion.* Let W be the way of φ(lim(r)). As the step is ≥ 2, lim(r) < r; so all rows on W come before R_0 and are finished. e_i and lim(R_i) are neighbours in A_{R_i}, so by (W) all e_i are on W.
+X does R_0, R_1, … in this order, first the marks, then the native completion:
+- Marks of R_i: R_g has the record rec(R_g) and trace length 2, so by Lemma 3 (without (Rec)) R_i gets the pairs (s, R_g+h), s the h-th point of rec(R_g), and the marks R_g+h. Other marks lose no pair. Pivot, lim, first point and type stay.
+- Native: rec(R_i) consists of all points of W strictly between e_i and lim(R_i).
+
+So the members of all these families, in order, L_0 < L_1 < …, have as pivots **all points of W from φ(p(r)) up to below φ(lim(r))**, each once. They form a ladder again: (L1), (L2) by (2a), (2b); (L3) by the marks; (L4) by (2d).
+
+If T completes nothing at r, this is the ladder of r. If T adds s_1 < … < s_t: by (Q) each φ(s_j) is on W, strictly between φ(p(r)) and φ(lim(r)), so it is the pivot of exactly one L_{c(j)}, and 0 < c(1) < … < c(t).
+Put φ'(r) = L_0, φ'(r+j) = L_{c(j)}. (F1) is (L2). (F2): the pairs of r+j are those of r and (s_h, r+h), h ≤ j; the latter go to (φ(s_h), L_{c(h)}), a pair of L_{c(j)} by (L2). (Q): the last point but one of r+j is r+j−1;
+L_{c(j−1)} is a point of L_{c(j)}, so by (W) on its way. The new medium row r+t has the ladder L_{c(t)}, …, up to the last one. ∎
 
 **Lemma 8 (rule 4).** The last row of T is (0,1,2,a,n) with step 3 (hidden n+1); pairs (0,a), (1,n), pivot 1. By (F1), (F2) row N of X has the sources 0, 1 only and the pairs (0,φ(a)), (1,N). So E(X,1) has the row (φ(a),N)/1 as row N. Cut there. T' consists
 of the rows < n and 2^m − 1 translated copies of the rows a, …, n−1 (entries < a fixed); E(·, 2^m − 1) gives the same with φ(a), N, and completes nothing, by (Full) and because ways are renamed as a whole. φ' is φ on each copy.
-For m = 0 cut the last row off. ∎
+Ladders are translated with their marks. For m = 0 cut the last row off. ∎
 
 Rules that drop the last row: cut X before row N.
 
-**Theorem (by hand, from (U) and (Top)).** If T is covered by X, then every call of T is covered by a diagram reached from X by at least one step of the outside operation. So from (Top) at all calls below D, every tape below D has a rank, bounded by the
-rank of D for the outside operation.
+**Theorem (by hand, from (U) and (Rec)).** If T is covered by X, with ladders, then every call of T is covered in the same way by a diagram reached from X by at least one step of the outside operation. So, with `acc030`, every tape below D has a rank,
+bounded by the rank of D for the outside operation.
 
-## 6. The open step (Top)
+## 6. Three false statements
 
-r is a medium row (l ≥ 2) of the bare copy of T with q(lim(r)) = s_t > p(r). **Claim:** X has no point of row φ(r) in (φ(p(r)), φ(s_t)].
+In the first round the only open step was (Top): in the bare copy, for a medium row r that T completes with highest new point s, row φ(r) of X has no point in (φ(p(r)), φ(s)]. It was to follow from (Ex): X-rows of medium and long tape rows get no extra points;
+and that from a law (Sep) on tapes. No random run had contradicted them. **All three are false below D** (`scratch/top/replay.py` replays each path from D with blp.py and iblp.py):
 
-*What would give it.* (Ex): for a medium or long row r of T, row φ(r) of X has the points φ(A_r) and the same step. Then lim(φ(r)) = φ(lim(r)), and (Top) is trivial. (Ex) passes to the bare copy
-(Lemma 4: f'φ = φ'f). It can break only in a completion, in two ways: a mark of row φ(r) has a record; or X has more points than T on the way from lim(r) down to p(r).
-In both cases there is a point b of r whose partner is a marked, so short, row that X completes and T, by Qi's rules, does not.
+- **(Sep) and (Ex)**, after 16 calls, at G = S (2,3,4,5)(2,3,4,5,6)(2,3,6,7)(0,1,2,6,7,8)(0,1,2,3,6,7,8,9)(6,7,8,9,10)(2,3,10,11).
+  (Sep): the control row has pivot 3 and first point 2; row 9 = (6,7,8,9,10)/2 is medium and contains the short row 7 = (0,1,2,6,7,8)/3 with pivot 1 and lim 2.
+  (Ex): the call of G gives the medium row 17 = (14,15,16,17,18)/2, complete in T. X completes the short row 15 and then this one: rows 3[14,15,16,17,18], 3[14,15,16,17,18*,19], with the extra point 16.
+- **(Top)**, after 23 calls, at a tape with 27 rows, end … (14,15,17,22,23,24,25,26)(23,24,25,26,27)(25,26,27,28). T completes the copy (23,24,26,27,28) of row 26 with s = 25; φ(24) = 24, φ(25) = 26, and the first X-row 3[23,24,25,27,29] has the point 25 between.
+  The ladder has the pivots 24, 25, 26, and the partner is its third row.
 
-*What seems to be the reason*, on tapes alone, y a short row, I(y) = (p(y), lim(y)]:
+How they were found: the tapes with at most K rows reached from D by calls and cutting are finitely many, and one gets all of them by following only the first K rows, since a longer tape keeps them until it is cut to K rows. (Sep) fails first at K = 10 (2 of 6274 tapes). Random
+calls alone do not find it, since they seldom cut back to such a tape. For (Top): walks that keep a store of pairs with an extra point in a medium row and start from them again.
 
-- (Sep) n the control row, p(n) ≤ y1 < lim(n), y1 medium or long with step ≥ 2, y ≥ p(n) a point of row y1: min A_n is not in I(y).
+What stands of the first round on tapes: laws (S2)–(S6) are not used any more; (S5) in its general form was false already.
 
-Then the renaming either leaves p(y) and lim(y) fixed, or both are sources of n. So the smallest source does not come between them, and in the tapes only that made a short row open
-(710,000 cases of an open short row, all with lim(y) = min A_n; none with p(y) and lim(y) both ≥ min A_n, but this kind of row is rare in the runs). **I have not proved (Sep) ⟹ (Ex)**: the same would be needed for the rows of X.
+## 7. Tests
 
-## 7. How far the proof of (Sep) went
-
-Under a copy with control row N, (Sep) for a new row whose pivot was ≥ p(N) is translated. For a pivot < p(N) it asks for laws on old rows. The ones that came up, none of them with an exception in the programs:
-
-- (S2) y a point of a medium or long row y1 (step ≥ 2), y1 < n: no target of n is in I(y).
-- (S3) y a point of n (any kind): no target of n is in I(y). (Lane C's (N) says for targets y a little more: p(y) is no target either.)
-- (S5) n1, y1 with p(n) ≤ n1 < lim(n), n1 ≤ y1 < n, y a point of y1 as in (S2), c < min A_n a target or the first point of n1: c is not in I(y).
-- (S6) the same with y1 = n of any kind, y a target of n.
-
-With them the copy step of (S2), (S3) and most of (Sep) closes. **(S5) does not close**: for a new control row it asks for the same statement with (p(n), min A_n) replaced by (g(π), g(c)), where g moves the sources of n and
-π, c are pivot and first point of a copied row. For g(c) < g(π) this held in all cases; for g(c) = g(π), without the condition that such a copied row (π, n2)/1 exists, it is **false**
-(smallest: S (0,1,2,3,4,5)/2 (0,1,2,4,5,6) (0,1,2,3,4,5,6,7), for (S6): n = 6, n1 = 4, y = 5, c = 2, g(π) = 4; there are also cases with y1 < n). So the condition must be carried along, and each round asks for one more. I stopped there.
-
-## 8. Tests (`scratch/hand/`; the covering itself: lane C, `scratch/inv.py`)
+`scratch/top/`: `lad.cpp` (guided walks), `ladex.cpp` (all pairs with at most K rows), both an own C++ version of the operations; `m5.py`, `m7.py` with iblp.py. `scratch/hand/`: first round.
 
 | statement | cases | failures |
 |---|---|---|
-| (W), (Full) for diagrams reached from D | 198,000 rows | 0 |
-| (M1)–(M4), Lemma 3: records of equal size, no point there before, new traces; marks with a record | 648,000 marks, traces of length 2 to 5; (M4) on 283,000 of them | 0 |
-| condition (3) of Def. 13 fails for a mark with a record | the same | never |
-| (Ex), medium and long rows | 566,000 rows in 483,000 calls: type, step, number of points, lim; all points on 258,000 of them (lane C: 727,523 rows) | 0 |
-| (Sep) | tables of all pairs in 3.6 million calls (lane C: 859,513 calls) | 0 |
-| (S2), (S3), (S5), (S6) | random tapes with at most 100 rows, a share of 1 to 3 % of 2 to 4 million calls | 0 |
+| (F1), (F2), (Q), partners by the ladder, (L1)–(L4) | all 1,146,149 pairs with at most 14 rows; 12.5 million calls of guided walks (tapes up to 90 rows), 338,000 ladders with 2 to 5 steps | 0 |
+| (W), (Full) for diagrams | 198,000 rows | 0 |
+| (M0)–(M4), (M5) for diagrams | 384,000 calls, 1.2 million marks, traces of length 2 to 9 | 0 |
+| (Rec), condition (3), no point there before | 648,000 used marks, traces of length 2 to 5 | 0 |
+| the two laws for (M5) at spliced copies | 1.1 million calls, 540,000 marks with end below the pivot | 0 |
+| (Top), first form | the same walks | 66,626 |
 
-Random runs from D (tapes also from p_start), so no proof. (Top) is contained in lane C's check of every call: its program stops when a point φ(s_j) is not in the record.
+After section 6 one should not trust such counts too far: three statements with 0 failures in up to a million random calls were false.
 
-## 9. Weak points
+## 8. Weak points
 
-1. (Top) is open. Without it Lemma 7 fails, and with it the theorem.
-2. One author, no second reader; Lemma 3, step 2 (the records along a trace) is the most delicate place.
-3. (U) and `acc030` are quoted as lane C read them; I did not open the outside file. That `op` is the operation of the definitions rests on lane C's comparison.
+1. (Rec) is open for traces of length ≥ 3. In the walks with tapes only traces of length 2 were used by a completion; longer ones occur in diagrams reached from D on other paths.
+2. One author for sections 2–5, one check by lane C; Lemma 7 is lane C's, checked by me.
+3. (U), `acc030` and the missing condition (3) are quoted as lane C read them; I did not open the outside file. That `op` is the operation of the definitions rests on lane C's comparison.
 4. The result would be on the upper side: ranks for the tapes below D from the outside well-order. It says nothing on lower bounds, and nothing on the ordinal of D.
