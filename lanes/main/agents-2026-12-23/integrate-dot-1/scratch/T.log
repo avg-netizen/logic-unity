@@ -1,0 +1,4 @@
+def LogicUnity.CrossRepo.RealizeCompletion.Raised.Pass : AppDyadicCritical.Leveled → ℕ → ℕ → ℕ → List ℕ → Prop :=
+fun H q d n L =>
+  forward H (whole q d n L) (DyadicRows.index q d) (input q d n) ∈
+    RoadmapFront.front H (target (whole q d n L) (DyadicRows.index q d))

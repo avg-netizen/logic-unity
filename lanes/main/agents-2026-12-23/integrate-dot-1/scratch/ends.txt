@@ -1,7 +1,6 @@
 DotIClosurePositiveRepairFiniteTargetLower
 DotRankMovingHeaderDouble
 DotRankMovingHeaderNativePair
-DotRankMovingHeaderRouteFrames
 DotRankMovingHeaderRouteReturn
 DotRankWidthFiveReplayOver
 DotRankWidthFiveReplayPlainFrame
@@ -9,3 +8,6 @@ DotRankWidthFiveReplaySeamCopy
 DotRankWidthFiveReplaySeamRanked
 DotWitnessRaisedBandFork
 DotWitnessRaisedBandSourceClass
+DotRankMovingHeaderD2Reduction
+DotRankMovingHeaderAliasClass
+DotRankMovingHeaderPairAlias
