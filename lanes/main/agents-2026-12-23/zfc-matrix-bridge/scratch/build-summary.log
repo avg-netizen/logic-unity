@@ -1,0 +1,13 @@
+ℹ [3934/3943] Replayed LogicUnity.CrossRepo.RoadMatrixBridge
+info: LogicUnity/CrossRepo/RoadMatrixBridge.lean:513:0: 'LogicUnity.CrossRepo.RoadMatrixBridge.form_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadMatrixBridge.lean:514:0: 'LogicUnity.CrossRepo.RoadMatrixBridge.stdLt_wf_of_ranked' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadMatrixBridge.lean:515:0: 'LogicUnity.CrossRepo.RoadMatrixBridge.standard_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadMatrixBridge.lean:516:0: 'LogicUnity.CrossRepo.RoadMatrixBridge.lt_iff_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3943/3943] Built LogicUnity.CrossRepo.RoadMatrixTapeTypes (2.3s)
+info: LogicUnity/CrossRepo/RoadMatrixTapeTypes.lean:123:0: 'LogicUnity.CrossRepo.RoadMatrixTapeTypes.standard_acc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadMatrixTapeTypes.lean:124:0: 'LogicUnity.CrossRepo.RoadMatrixTapeTypes.rank_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadMatrixTapeTypes.lean:125:0: 'LogicUnity.CrossRepo.RoadMatrixTapeTypes.rankWitness_ranked' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadMatrixTapeTypes.lean:126:0: 'LogicUnity.CrossRepo.RoadMatrixTapeTypes.rankWitness_type' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadMatrixTapeTypes.lean:126:0: 'LogicUnity.CrossRepo.RoadMatrixTapeTypes.rankWitness_type' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3943 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 244448 kB
