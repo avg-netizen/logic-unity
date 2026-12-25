@@ -5,7 +5,7 @@
 //  U: a <=_n b, n >= 2, Y a nonempty subset of [a,b): copy Y'' directly below b; from points below a and inside as Y; y'' <=_m b iff y <=_m b, m <= n-2.
 #include <bits/stdc++.h>
 using namespace std; typedef unsigned long long u64;
-int N,K,L,RU=1; struct P{int n; u64 r[3];}; // r[m] bit i*8+j : i<j and i <=_{m+1} j
+int N,K,L,RU=1; struct P{int n; u64 r[4];}; // r[m] bit i*8+j : i<j and i <=_{m+1} j
 inline bool rl(const P&p,int m,int i,int j){ return i==j || (i<j && (m<0 || (p.r[m]>>(i*8+j)&1))); }
 inline void st(P&p,int m,int i,int j){ if(i<j) p.r[m]|=1ull<<(i*8+j); }
 struct H{ size_t operator()(const P&p)const{ u64 h=p.n; for(int m=0;m<N;m++) h=(h^p.r[m])*0x9E3779B97F4A7C15ull,h^=h>>29; return h; } }; struct Eq{ bool operator()(const P&a,const P&b)const{ if(a.n!=b.n) return false; for(int m=0;m<N;m++) if(a.r[m]!=b.r[m]) return false; return true; } };

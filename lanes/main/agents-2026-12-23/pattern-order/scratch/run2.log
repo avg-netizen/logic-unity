@@ -1,0 +1,75 @@
+== po 2 6 4 2
+N 2 K 6: patterns 5483, standard 1285
+edges 50959
+classes 1562, two standard in one class: 0
+1 points: 1 patterns, equivalent to a standard matrix 1, not settled 0
+2 points: 3 patterns, equivalent to a standard matrix 3, not settled 0
+3 points: 14 patterns, equivalent to a standard matrix 14, not settled 0
+4 points: 84 patterns, equivalent to a standard matrix 82, not settled 2
+   (0,0)(1,0)(2,1)(1,0) : between (0,0)(1,1)(0,0)(1,1)(0,0) and (0,0)(1,1)(1,0)
+   (0,0)(1,0)(2,1)(1,1) : between (0,0)(1,1)(0,0)(1,1)(0,0) and (0,0)(1,1)(1,0)
+pairs of classes ordered: strictly 1653, only <= 0
+order by the rules on patterns with <= 4 points: 58 classes, pairs not compared 0 of 1653
+exit 0
+== po 2 7 5 2
+N 2 K 7: patterns 47832, standard 7256
+edges 540203
+classes 9536, two standard in one class: 0
+1 points: 1 patterns, equivalent to a standard matrix 1, not settled 0
+2 points: 3 patterns, equivalent to a standard matrix 3, not settled 0
+3 points: 14 patterns, equivalent to a standard matrix 14, not settled 0
+4 points: 84 patterns, equivalent to a standard matrix 82, not settled 2
+   (0,0)(1,0)(2,1)(1,0) : between (0,0)(1,1)(0,0)(1,1)(0,0)(1,0) and (0,0)(1,1)(1,0)
+   (0,0)(1,0)(2,1)(1,1) : between (0,0)(1,1)(0,0)(1,1)(0,0)(1,1) and (0,0)(1,1)(1,0)
+5 points: 596 patterns, equivalent to a standard matrix 567, not settled 29
+   (0,0)(0,0)(1,0)(2,1)(1,0) : between (0,0)(1,1)(0,0)(1,1)(0,0)(1,0) and (0,0)(1,1)(1,0)
+   (0,0)(0,0)(1,0)(2,1)(1,1) : between (0,0)(1,1)(0,0)(1,1)(0,0)(1,1) and (0,0)(1,1)(1,0)
+   (0,0)(1,0)(2,0)(3,1)(2,0) : between (0,0)(1,1)(0,0)(1,1)(0,0)(1,1) and (0,0)(1,1)(1,0)
+   (0,0)(1,0)(2,0)(3,1)(2,1) : between (0,0)(1,1)(0,0)(1,1)(0,0)(1,1) and (0,0)(1,1)(1,0)
+   (0,0)(1,0)(2,0)(3,1)(1,0) : between (0,0)(1,1)(0,0)(1,1)(0,0)(1,0) and (0,0)(1,1)(1,0)
+   (0,0)(1,0)(2,0)(3,1)(1,1) : between (0,0)(1,1)(0,0)(1,1)(0,0)(1,1) and (0,0)(1,1)(1,0)
+   (0,0)(1,0)(2,0)(2,1)(1,0) : between (0,0)(1,1)(0,0)(1,1)(0,0)(1,0) and (0,0)(1,1)(1,0)
+   (0,0)(1,0)(2,0)(2,1)(1,1) : between (0,0)(1,1)(0,0)(1,1)(0,0)(1,1) and (0,0)(1,1)(1,0)
+   (0,0)(1,0)(2,1)(3,0)(1,0) : between (0,0)(1,1)(2,0)(0,0)(1,1) and (0,0)(1,1)(2,0)(1,0)
+   (0,0)(1,0)(2,1)(3,0)(1,1) : between (0,0)(1,1)(2,0)(0,0)(1,1)(0,0) and (0,0)(1,1)(2,0)(1,0)
+   (0,0)(1,0)(2,1)(3,2)(1,0) : between (0,0)(1,1)(2,2)(0,0)(1,1) and (0,0)(1,1)(2,2)(1,0)
+   (0,0)(1,0)(2,1)(3,2)(1,1) : between (0,0)(1,1)(2,2)(0,0)(1,1)(0,0) and (0,0)(1,1)(2,2)(1,0)
+   only <=, not < : (0,0)(1,1)(1,0)(0,0)(1,1) , (0,0)(1,0)(2,1)(2,0)(1,0)
+   only <=, not < : (0,0)(1,1)(1,1)(0,0)(1,1) , (0,0)(1,0)(2,1)(2,1)(1,0)
+   only <=, not < : (0,0)(1,1)(2,0)(0,0)(1,1) , (0,0)(1,0)(2,1)(3,0)(1,0)
+   only <=, not < : (0,0)(1,1)(2,1)(0,0)(1,1) , (0,0)(1,0)(2,1)(3,1)(1,0)
+   only <=, not < : (0,0)(1,1)(2,2)(0,0)(1,1) , (0,0)(1,0)(2,1)(3,2)(1,0)
+pairs of classes ordered: strictly 36851, only <= 5
+order by the rules on patterns with <= 5 points: 272 classes, pairs not compared 0 of 36856
+exit 0
+== po 3 6 4 2
+N 3 K 6: patterns 89433, standard 14124
+edges 980212
+classes 23097, two standard in one class: 0
+1 points: 1 patterns, equivalent to a standard matrix 1, not settled 0
+2 points: 4 patterns, equivalent to a standard matrix 4, not settled 0
+3 points: 30 patterns, equivalent to a standard matrix 30, not settled 0
+4 points: 330 patterns, equivalent to a standard matrix 313, not settled 17
+   (0,0,0)(1,0,0)(2,1,0)(1,0,0) : between (0,0,0)(1,1,0)(0,0,0)(1,1,0)(0,0,0) and (0,0,0)(1,1,0)(1,0,0)
+   (0,0,0)(1,0,0)(2,1,0)(1,1,0) : between (0,0,0)(1,1,0)(0,0,0)(1,1,0)(0,0,0) and (0,0,0)(1,1,0)(1,0,0)
+   (0,0,0)(1,0,0)(2,1,1)(1,0,0) : between (0,0,0)(1,1,1)(0,0,0)(1,1,1)(0,0,0) and (0,0,0)(1,1,1)(1,0,0)
+   (0,0,0)(1,0,0)(2,1,1)(1,1,0) : between (0,0,0)(1,1,1)(0,0,0)(1,1,1)(0,0,0) and (0,0,0)(1,1,1)(1,0,0)
+   (0,0,0)(1,0,0)(2,1,1)(1,1,1) : between (0,0,0)(1,1,1)(0,0,0)(1,1,1)(0,0,0) and (0,0,0)(1,1,1)(1,0,0)
+   (0,0,0)(1,1,0)(2,2,1)(3,1,0) : between (0,0,0)(1,1,1)(2,0,0)(3,1,1)(4,0,0) and (0,0,0)(1,1,1)(2,1,0)
+   (0,0,0)(1,1,0)(2,2,1)(3,1,1) : between (0,0,0)(1,1,1)(2,0,0)(3,1,1)(4,0,0) and (0,0,0)(1,1,1)(2,1,0)
+   (0,0,0)(1,1,0)(2,2,1)(2,1,0) : between (0,0,0)(1,1,1)(1,0,0)(2,1,1)(2,0,0) and (0,0,0)(1,1,1)(1,1,0)
+   (0,0,0)(1,1,0)(2,2,1)(2,1,1) : between (0,0,0)(1,1,1)(1,0,0)(2,1,1)(2,0,0) and (0,0,0)(1,1,1)(1,1,0)
+   (0,0,0)(1,1,0)(2,2,1)(1,0,0) : between (0,0,0)(1,1,1)(0,0,0)(1,1,1)(0,0,0) and (0,0,0)(1,1,1)(1,0,0)
+   (0,0,0)(1,1,0)(2,2,1)(1,1,0) : between (0,0,0)(1,1,1)(0,0,0)(1,1,1)(0,0,0) and (0,0,0)(1,1,1)(1,0,0)
+   (0,0,0)(1,1,0)(2,2,1)(1,1,1) : between (0,0,0)(1,1,1)(0,0,0)(1,1,1)(0,0,0) and (0,0,0)(1,1,1)(1,1,0)
+   only <=, not < : (0,0,0)(1,1,0)(2,2,1)(1,1,1) , (0,0,0)(1,1,0)(2,2,1)(2,1,1)
+pairs of classes ordered: strictly 16463, only <= 1
+   not compared: (0,0,0)(1,1,1)(1,0,0) , (0,0,0)(1,1,0)(2,2,1)(1,1,1)
+   not compared: (0,0,0)(1,1,1)(1,0,0)(0,0,0) , (0,0,0)(1,1,0)(2,2,1)(1,1,1)
+   not compared: (0,0,0)(1,1,1)(1,0,0)(1,0,0) , (0,0,0)(1,1,0)(2,2,1)(1,1,1)
+   not compared: (0,0,0)(1,1,1)(1,0,0)(2,0,0) , (0,0,0)(1,1,0)(2,2,1)(1,1,1)
+   not compared: (0,0,0)(1,1,1)(1,0,0)(2,1,0) , (0,0,0)(1,1,0)(2,2,1)(1,1,1)
+   not compared: (0,0,0)(1,1,1)(1,0,0)(2,1,1) , (0,0,0)(1,1,0)(2,2,1)(1,1,1)
+   not compared: (0,0,0)(1,1,0)(2,2,1)(2,1,0) , (0,0,0)(1,1,0)(2,2,1)(1,1,1)
+order by the rules on patterns with <= 4 points: 182 classes, pairs not compared 7 of 16471
+exit 0
