@@ -40,7 +40,7 @@ So of the hypotheses for all valid tapes in A-R1417, section 4, and since, the d
 
 ## 5. Where to go on
 
-- Restate section 2 for weak displays: the proof of `step` in `RoadRankBNarrow` uses `init_fact` only in the two cases named in point 2. Not started.
+- Restate section 2 for weak displays: the proof of `step` in `RoadRankBNarrow` uses `init_fact` only in the two cases named in point 2. Done the same day: N:zfc-weak-displays.
 - Then the converse for weak displays at n = 4. This asks for a system with few points. Before anyone of us takes it, the coordinator should decide whether it belongs to row 36; it was not started.
 
 ## 6. Checks

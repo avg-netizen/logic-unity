@@ -1,0 +1,9 @@
+ℹ [5745/5745] Built LogicUnity.CrossRepo.RoadDisplayWeak (2.8s)
+info: LogicUnity/CrossRepo/RoadDisplayWeak.lean:319:0: 'LogicUnity.CrossRepo.DisplayWidth.weak_of_fact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadDisplayWeak.lean:320:0: 'LogicUnity.CrossRepo.DisplayWidth.ranked_of_weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadDisplayWeak.lean:321:0: 'LogicUnity.CrossRepo.DisplayWidth.HasDisplay.weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadDisplayWeak.lean:322:0: 'LogicUnity.CrossRepo.DisplayWidth.converse_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadDisplayWeak.lean:323:0: 'LogicUnity.CrossRepo.DisplayWidth.weak_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadDisplayWeak.lean:324:0: 'LogicUnity.CrossRepo.DisplayWidth.long_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (5745 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 373496 kB
