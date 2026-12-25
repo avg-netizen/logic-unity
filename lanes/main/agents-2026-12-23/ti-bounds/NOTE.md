@@ -4,19 +4,20 @@
 
 S + TI: the coded sequent system for ACA₀ with induction for all formulas and transfinite induction for all formulas along each notation below φ(1,0,0,0) (`RoadWeakBaseRam*`). `TIx`: the corresponding theory (`RoadWeakBaseUnpTiThy`).
 
-**Answer.**
+**Answer.** Points 1 to 4 are for notations below φ(1,0,0,0); point 5 is for all canonical codes.
 1. *The bound holds* [Lean]. The weight of the i-th tree is at most 2^(k^(i+1)), k from the given derivation (`seq_wg`).
 2. *So the finite forms reach S + TI* [Lean]. RCA₀ derives `ftmSent ⟹ tiSent` and `ftmSent ⟹ utSent`, the same from `fndSent` and from `flmArSent`.
 3. *With Gödel's second theorem for `TIx`* (N:godel-ti, `tix_not`): `TIx` derives none of `ftmSent`, `fndSent`, `flmArSent` (`tix_finite`) [Lean].
 4. *More than freedom from contradiction* [Lean]. RCA₀ derives: by `fndSent`, each sentence ∃x θ, θ bounded, that has a derivation in S + TI is true; also for ∀y ∃x θ and with a parameter.
+5. *For all canonical codes* [Lean]. `TDx`, ACA₀ with induction for all formulas and transfinite induction for all formulas along each fixed canonical code (N:ti-codes), derives none of the three finite forms (`tdx_finite`). For the exact strength of the finite statement see N:exact-converse.
 
 ## Missing
 
-1. **The exact strength is not reached.** Expected is 1-consistency of T = ACA₀ + {"the codes below c are a well-order" : c a canonical code} (N:finite-strength, section 2). Points 3 and 4 are for notations below φ(1,0,0,0) only, not for all canonical codes. The converse direction (finite statement from a truth statement) is only a proof by hand, N:finite-strength.
+1. For the system of point 5 only freedom from contradiction is derived from the finite forms (`fnd_tc_prv`), not the truth of its derivable sentences ∃x θ. For the system with `Nd c` in place of the induction this truth is derived: N:exact-converse.
 2. One theorem for each θ, not one sentence for all θ.
-3. That `TIx` does not derive `utSent` is not proved: only `tiSent ⟹ utSent` is known.
+3. That `TIx` does not derive `utSent`, and `TDx` not `ucSent`, is not proved: only `tiSent ⟹ utSent` and `tcSent ⟹ ucSent` are known.
 4. Point 4 is for the sequent system S + TI on codes, not for the usual axioms and rules on codes.
-5. No claim that some function is not provably total in `TIx`.
+5. No claim that some function is not provably total in `TIx` or `TDx`.
 6. The value of k is not optimised; nothing is said about a smaller bound.
 
 ## 1. How the number m of the premise is bounded
@@ -49,12 +50,23 @@ Namespace `Ram.Tib`, modules `RoadWeakBaseTib{Code,Tree,Desc,Sen,Path,Val,Main}.
 
 Point 4 needed one change against PAT (N:finite-strength, section 4): the trees for C, ¬C do not record the numbers in C, so the number of the chosen false part is not bounded by the code of the formula. Now a set of false formulas must have a false part with a number m ≤ (S+p)^C, where S bounds the numbers put in so far and p, C are constants (`Cls`). For bounded θ this holds, since terms are polynomials (`tm_pw`, `fam`).
 
-**Checked.** Official build passed (7237 jobs, exit 0). Axioms of the main theorems: propext, Classical.choice, Quot.sound (`scratch/ax.txt`, `scratch/ax2.txt`). No second reader yet.
+**Checked.** Official build passed (7237 jobs, exit 0). Axioms of the main theorems: propext, Classical.choice, Quot.sound (`scratch/ax.txt`, `scratch/ax2.txt`). For point 5: 7235 and 7238 jobs, exit 0, the same axioms (`scratch/ax5.txt`, `ax6.txt`). No second reader yet.
 
-**Rests on.** A's S + TI (`RoadWeakBaseRam*`), D's codes and Gödel theorem for `TIx` (`RoadWeakBaseUnpTi*`), N:finite-sets, N:finite-equivalence, N:finite-strength.
+**Rests on.** A's S + TI (`RoadWeakBaseRam*`, `RoadWeakBaseRas*`), D's codes and Gödel theorem for `TIx` (`RoadWeakBaseUnpTi*`), the one for `TDx` (`RoadWeakBaseUnpTc*`, N:ti-codes), N:finite-sets, N:finite-equivalence, N:finite-strength.
 
-## 3. The next step
+## 3. All canonical codes
 
-Replace S + TI by the system with transfinite induction along each canonical code (target `ti-codes`, `RoadWeakBaseRac*`, in progress). If its reduction has the same steps, the files here carry over with the names changed; new would be the weights of its notations. That would give `fndSent` ⟹ truth of the derivable sentences ∃x θ for the coded version of T [hand, expectation].
+The systems with transfinite induction along each canonical code are lane `ti-codes`. The files carry over by script. New is how the bounds are found.
+
+- **Sizes.** The rule names a sum N by its code. The number of symbols of the term of N is at most 6N + 1 (`sy_lin`, `lz_le`), so again at most linear in a number that the reduction asks for.
+- **Clauses for the order** (`RoadWeakBaseRas*`). The function symbol χ has at b = 0 the entries of the table of the comparator. They are at most P^31 for arguments up to P ≥ 3 (`tab_le`: the degree of each of the finitely many expressions is computed). A numeral squares its value twice, so the node χ(s, t) needs the exponent 32²; the code of the node is at least 2 above those of s and t, which gives this room (`mk_P`, `ev_leS`).
+
+| Name | Statement |
+|---|---|
+| `Ras.Tib.no_safe`, `s_of_ftm` | with `Fin3 Tgf` there is no derivation in S + TI along canonical codes whose end sequent has false formulas only; none of the empty sequent |
+| `Ras.Tib.ftm_tc_prv`, `fnd_tc_prv`, `flm_tc_prv` | RCA₀ derives `tcSent` from each of the three finite forms; `ftm_uc_prv`, `fnd_uc_prv`: also `ucSent` |
+| `Ras.Tib.tcx_finite`, `tdx_finite` | `TCx` and `TDx` derive none of the three |
+
+Modules `RoadWeakBaseTibS{Code,Tree,Desc,Path,Sen,All}.lean`, script `scratch/mks.py`. The version for the calculus without clauses, `RoadWeakBaseTibC*`, is used in N:exact-converse.
 
 Texts for the pages: `texts.py` (checks; `--apply` for the main thread).
