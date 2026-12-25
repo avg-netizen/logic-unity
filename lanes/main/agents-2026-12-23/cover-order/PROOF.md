@@ -58,7 +58,7 @@ Sums of values are sorted sums of atoms (⊕); φ₀(s) = "ω^s".
 *Proof.* Let x ∈ S_F, t ≰ x. For each node K(Q,b) of x: t₂ ≰ b, so b ∈ S_F/t₂; or t₂ ≤ b, and then not (t₁,r) → (Q, rd b), so Q ∈ C. Go down from the root: in the first case into Q, with the letter b; in the second into b, with the letter Q. Up from the 0 at the end this is a word of letters; cut it before each letter b.
  Blocks are ordered by: b ≤ b′ and rd b ≤ rd b′ (no b ≤ all), and the words of the Q's as words. *This reflects ≤:* let the word of x go into that of x′. By induction each letter's rest is ≤ the rest of its image. For a letter b: K(Q,b) ≤ K(Q′,b′) since b ≤ b′, rd b ≤ rd b′, Q ≤ Q′. For a letter Q in the i-th place of a block: rd of its rest is i−1, or i + rd b if the block has a label b; the image stands at a place i′ ≥ i of a block with b′ ≥ b, so rd does not go down, and K(Q,x₁) ≤ K(Q′,x₁′).
  The value: v(S_F/t₂) < v(S_F) by induction on t, v(C) < v(S_F) by Lemma 3, and v(S_F) = φ_{m+2}(…) is closed under ⊕, φ₀, φ₁. For E the same with ℓ. ∎
-[`labrank.py`: 6,792 steps in sequences of up to 6 trees, all down; 145,698 trees coded, none lost; the order of codes implies ≤.]
+[`labrank.py`: 6,792 steps in sequences of up to 6 trees, all down; 145,698 trees coded, none lost; the order of codes implies ≤. `labdeep.py`: the same inside sets S_F with several depths, 903 cuts, 1,600 quotients, no exception.]
 
 This is KS's sketch λ ≤ φ(ω,0), with the parts that were open there.
 
