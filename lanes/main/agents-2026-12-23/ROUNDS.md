@@ -53,3 +53,12 @@ All lanes had handed back before that time, so nothing runs and nothing new is s
 4. Seventh full build and replay with the modules committed since 83ceb55.
 
 Waiting for the user: route 2 of `zfc-review` (next to row 36), and who takes rows 11, 12, 36 and the rest of 35.
+
+## Resumed 25 December, about 04:56, until 06:00 (user: go on formalizing the unblocked parts)
+
+| Lane | Task |
+|---|---|
+| D | zfc-lower-lean: shared definitions, then Propositions 1 and 2 on `RawBLP` (running) |
+| F | zfc-covers-lean: Lemmas A to C, matrix side (running) |
+| C | zfc-iblp-lean: covering lemmas with the four outside facts as hypotheses (running) |
+| A | zfc-displays-lean: the two modules of route 1 (running) |
