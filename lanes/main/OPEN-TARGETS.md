@@ -24,6 +24,7 @@
 | 7. RECOVER | which maps show the same finite patterns? | 12, 24 |
 | 8. One measure | short levels; a finite calculus that says more | 21, 22, 29 |
 | 9. Track A | is every critical name a critical point? | 20, 28 |
+| 10. WALLS3 | is every hard wall of order 3 the value of a pattern? | – |
 
 ## 1. RANK (W)
 
@@ -212,3 +213,22 @@ For actions in general, not only movers, the patterns can differ already at one 
 **Read first.** [`track-a/EXPOSITION.md`](track-a/EXPOSITION.md), section 4; N:check-limit-exact, section 3 (its summary of what is left has no second reader).
 
 **Too strong.** In the memos on `GeminiTrackALimitExact` and `…2`: "unique smallest open pair", "finite-table barrier", and that a search in tables is "mathematically doomed". A yes would not give one *construction* that produces all four families.
+
+## 10. WALLS3
+
+**Question.** Pure R₃ is the class of ordinals with three relations ≤₁, ≤₂, ≤₃ (Carlson's relations of elementarity, without addition). A finite pattern with these relations has a *value*, the least possible largest point of a copy. The *core* is the supremum of the values. A *hard wall* is a point H such that no point at or below H is ≤₁ a point above H. Every value is a hard wall. Is every hard wall below the core a value? Lean: `HardWallConverseN 3`. For orders 1 and 2 the answer is yes (`hardWallConverseN_one`, `hardWallConverseN_two`). Reopened by the user on 25 December.
+
+**Notation.** T is the target of the first proper ≤₃-pair, C the order type of the values of order 2, E the least epsilon number above C, L = T·E. The hard walls below the core are numbered in increasing order; H₀ is the wall with number E.
+
+| Part | State |
+|---|---|
+| below L·ω | settled: all hard walls are values, and any two points are compared by a finite reduction to order 2 and the first ≤₃-pair (`local_hardWallConverse_root_omega`, `R3_compare_through_epsilon_root_omega`, Dot, checked N:integrate-dot-2-walls) |
+| walls whose number is no epsilon number | cannot be the least counterexample, for any order from 2 on (`least_missing_wall_index_epsilon`, Dot, checked N:integrate-dot-2-walls) |
+| H₀, the first wall from L on | **first open case.** L·ω < H₀ ≤ v, where v is the value of the pattern x < a < t < y with x ≤₂ y and a ≤₃ t (`first_roof_gt`, `first_roof_le_nested`, our own). It is enough to show that no hard wall lies strictly between L·ω and v (`first_roof_eq_nested`, our own). Conjecture: H₀ = v = L·ω + L |
+| walls with a larger epsilon number | open. Together with H₀ this is the whole question (`converse_three_iff`, our own) |
+
+A yes for H₀ alone moves the first open case only to the next epsilon number.
+
+**Read first.** N:integrate-dot-2-walls, sections 2 and 3; A-R1602 and A-R1611 for equivalent and sufficient forms; N:walls3-matrices, why the matrices of Bashicu do not describe the values.
+
+**Unchecked or too strong.** "Finite arithmetic trace" in Dot's memos means a finite derivation on ordinals; it is no algorithm on notations. A program that compares patterns exists only for values below T·ω^ω (A-R2245 to 2251).
