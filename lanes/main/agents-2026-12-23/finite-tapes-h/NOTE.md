@@ -1,39 +1,35 @@
-# The finite form of covering for tapes against the finite form of Kruskal's theorem for terms with h
+# The finite form of covering for tapes is stronger than the finite form of Kruskal's theorem for terms with h
 
-Lane `finite-tapes-h`, 24 December 2026. Grades: [Lean], [hand], [draft] (written, never passed by Lean). No second reader.
+Lane `finite-tapes-h`, 24 December 2026. Grade [Lean] for all numbered results. No second reader.
 
-**State.** One direction is proved. The other one, "`fouSent ⟹ flmArSent` is not derivable", is **not proved yet**: its last two modules are drafts, stopped at 21:22 because the machine ran out of memory.
+**Result.** RCA₀ derives `flmArSent ⟹ fouSent`. ACA₀ with induction for all formulas does not derive `fouSent ⟹ flmArSent` (`FinTap.flm_sep`).
 
 ## What the two sentences say
 
 - `flmArSent` (`Fnl.Flm`): for every k there is n such that among any n **recognized** tapes, the i-th with at most k + i rows, an earlier one is covered by a later one. It belongs to `covSent` (all recognized tapes), so to `ntSent` (terms over c, g, h, k, f with labels), and not to `covcSent` or `ndSent` (canonical tapes).
 - `fouSent`: the same for the terms over c, g, h, f and embedding, with k + i symbols. It belongs to `foSent`.
+- `smlSent` (new): for every k there is n such that no n members of the system M_ℓ descend, the i-th with at most k + i symbols. No set variable (`ar_sml`).
 
 ## Proved [Lean]
 
-1. RCA₀ derives `flmArSent ⟹ fouSent` (`FinTap.flm_fou_prv`), and so `flmArSent ⟹ fouSent ⟹ ftmSent` (`tape_chain`).
-2. ACA₀ with induction for all formulas derives `flmArSent` from none of `ftmSent`, `fndSent`, `gfSent`, `ndSent` (`tape_sep`, `tape_sep_inf`); the first two also for `ffmArSent` (`tape_sep_ffm`) and over Peano arithmetic (`tape_sep_pa`).
-3. In every model of RCA₀: `Sml`, the finite form for descents in M_ℓ (member i with at most k + i symbols), implies that S with transfinite induction along M derives no contradiction (`Ftp.Tib.sep_con`, module `FinTapUp`). Built; its `#print axioms` was not run by itself.
-4. In every model of RCA₀: with `Flm`, each function with n values in `Nt`, the tape of the i-th with at most 2^(k^(i+1)) rows, has a good pair (`pad_slow`).
-5. In every model of RCA₀: there is a map `Qn` from M_ℓ to the terms in `Nt`, and if Qn u is embedded in Qn v, then u ≤ v (`Qn_refl`).
+1. RCA₀ derives `flmArSent ⟹ fouSent ⟹ ftmSent` (`flm_fou_prv`, `tape_chain`) and `flmArSent ⟹ smlSent` (`flm_sml_prv`).
+2. RCA₀ derives: `smlSent` implies that S with transfinite induction along M, for all formulas, derives no contradiction (`sml_tc_prv`).
+3. `TMo` (ACA₀, induction and transfinite induction along M for all formulas) derives `fouSent` (`tmo_fou`), but neither `smlSent` (`tmo_sml`) nor `flmArSent` (`tmo_flm`).
+4. **ACA₀ with induction for all formulas does not derive `fouSent ⟹ flmArSent`** (`flm_sep`), nor `fouSent ⟹ ffmArSent` (`ffm_sep`), nor `fouSent ⟹ smlSent` (`fou_sml`), nor `flmArSent` from `foSent`, `moSent` or `swSent` (`flm_sep_inf`).
+5. Peano arithmetic derives `flmArSent ⟹ fouSent` and not the converse (`flm_sep_pa`).
+6. Earlier: the same for `ftmSent`, `fndSent`, `gfSent`, `ndSent` in place of `fouSent` (`tape_sep`, `tape_sep_inf`, `tape_sep_ffm`, `tape_sep_pa`); it follows by the shorter system of canonical codes.
 
-Items 1, 2, 4, 5: axioms propext, Classical.choice, Quot.sound. All by official single builds; no kernel replay, no full build.
+"Does not derive" means: there is no derivation in the calculus `Drv` from finitely many axioms.
 
-## Draft, not checked by Lean
+## How `flmArSent ⟹ smlSent` goes
 
-- `draft/RoadWeakBaseFinTapSize.lean`, `rows_Qn`: for each k there is k' such that the tape of Qn u has at most 2^(k'^(i+1)) rows if u has at most k + i symbols. The bounds were worked out by hand: Qn u has at most 1024·2^(400·|u|) nodes, and the source of a term with w nodes has at most 2^(4(w+1)²) rows. **This is the missing link.** The one build that reached this file was stopped before it gave a result, so errors are to be expected.
-- `draft/RoadWeakBaseFinTapMain.lean`: the sentence `smlSent`; RCA₀ derives `smlSent ⟹ tcPi1` and, with `rows_Qn`, `flmArSent ⟹ smlSent`; then ACA₀ with induction for all formulas would derive neither `fouSent ⟹ smlSent` nor `fouSent ⟹ flmArSent`. The first of these two does not need `rows_Qn`. Never compiled.
-
-## Next steps
-
-1. When Lean may run again: move both drafts to `lean/LogicUnity/CrossRepo/`, build `RoadWeakBaseFinTapSize`, repair.
-2. Build `RoadWeakBaseFinTapMain`, read its axiom lines (they also cover item 3).
-3. Only then put the second direction on the pages.
+`Qn` maps M_ℓ to the terms in `Nt`; if Qn u is embedded in Qn v, then u ≤ v (`Qn_refl`). The tape of Qn u has at most 2^(k'^(i+1)) rows if u has at most k + i symbols (`rows_Qn`). Tapes with so many rows are slowed down to k + i rows by padding (`pad_slow`).
 
 ## Not covered
 
-No exact strength of `flmArSent`; no comparison with a finite form for canonical tapes under covering.
+No exact strength of `flmArSent`; whether `smlSent` implies `flmArSent`; no finite form for canonical tapes under covering.
 
-## Files
+## Checks and files
 
-`scratch/mk.py`, `desc.py`, `slow.py` make the modules `Sum … Up`, `Desc`, `Pad` from those of `finite-separation` and `FinTapMap`. Build logs `build1.log` to `build7.log` are not committed; 3, 5, 6 end with errors that were repaired later, 7 was stopped.
+Official single builds, exit 0: `RoadWeakBaseFinTapMain` with all its imports (7329 jobs, 22:18). Axioms of the end theorems, `rows_Qn`, `Qn_refl`, `pad_slow` and `Ftp.Tib.sep_con`: propext, Classical.choice, Quot.sound. No kernel replay, no full build.
+Modules `RoadWeakBaseFinTap{Map,Sep,Pad,Qn,Size,Main}`; the calculus `{Sum … Up}` and `Desc` are made by `scratch/mk.py` and `desc.py`, `Pad` by `slow.py`. `draft/` holds the first versions of `Size` and `Main`, which had errors; the modules in `lean/` replace them. Page texts: `texts.py`. Build logs are not committed.
