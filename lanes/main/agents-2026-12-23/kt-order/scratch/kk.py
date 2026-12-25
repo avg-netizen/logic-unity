@@ -220,4 +220,4 @@ end LogicUnity.CrossRepo.WeakBase.Uni
 #print axioms LogicUnity.CrossRepo.WeakBase.Uni.kk_mg_prv
 #print axioms LogicUnity.CrossRepo.WeakBase.Uni.kt_kk_prv
 '''
-open(A+'RoadWeakBaseKtOrdK.lean','w').write(H+fx(sysd+seed+go+cons)+sub.replace('sig_mg.ap1, sig_mgs.ap1]','sig_kk.ap1, sig_kks.ap1]')+MAP+fx(ofnt+mark))
+open(A+'RoadWeakBaseKtOrdK.lean','w').write(H+fx(sysd+seed+go+cons)+sub.replace('sig_mg.ap1, sig_mgs.ap1]','sig_kk.ap1, sig_kks.ap1]')+MAP+fx(ofnt+mark.replace('dHx','dHxK')))

@@ -288,13 +288,13 @@ set_option linter.unusedVariables false
 noncomputable section
 
 open Classical in
-def dHx : Df (n := 2) (k := 0) fun 𝔐 _ v _ => Hx (v 0 : 𝔐.N) (v 1) :=
+def dHxK : Df (n := 2) (k := 0) fun 𝔐 _ v _ => Hx (v 0 : 𝔐.N) (v 1) :=
   .rec2 (fun 𝔐 _ R k x => HStep R k x) (by unfold HStep sig4; dfr [DfF.mv, DfF.tm, DfF.op, DfF.ato, DfO.app2 dST, DfO.app2 dcE]) (fun _ _ _ x => x) (fun _ _ => .var 1) (fun _ _ => sig_hx) (fun _ _ _ _ => hx_iff) fun 𝔐 _ R R' k x h => by
     by_cases e : x = 0
     · simp [HStep, e]
     · rw [HStep, HStep, h _ _ (t1_lt e), h _ _ (t2_lt e), h _ _ (t3_lt e), h _ _ (ato_lt e), h _ _ (tl_lt e)]
 def dKk : Df (n := 1) (k := 0) fun 𝔐 _ v _ => Kk (v 0 : 𝔐.N) :=
-  (Df.ap2 (P := fun 𝔐 _ k x => Hx k x) dHx .zero (.var 0)).cast fun 𝔐 _ v _ => by simp [Hx, one_ne.symm]
+  (Df.ap2 (P := fun 𝔐 _ k x => Hx k x) dHxK .zero (.var 0)).cast fun 𝔐 _ v _ => by simp [Hx, one_ne.symm]
 def dKkLt : Df (n := 2) (k := 0) fun 𝔐 _ v _ => cE (v 0 : 𝔐.N) (v 1) = .lt := by dfr [DfO.app2 dcE]
 /-- No sequence in K descends. -/
 def dKkN : Df (n := 0) (k := 0) fun 𝔐 _ _ _ => ¬ ∃ F : Set 𝔐.N, ∃ f : IsFun F, (∀ n, Kk (f.val n)) ∧ ∀ n, cE (f.val (n + 1)) (f.val n) = .lt :=
