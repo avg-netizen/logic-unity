@@ -10,12 +10,11 @@ import LogicUnity.CrossRepo.RoadWeakBaseGtzCtl
 import LogicUnity.CrossRepo.RoadWeakBaseGtzHilStd
 import LogicUnity.CrossRepo.RoadWeakBaseKrsMain
 import LogicUnity.CrossRepo.RoadWeakBaseKtUpCEnd
-import LogicUnity.CrossRepo.RoadWeakBaseMaxTyTape
+import LogicUnity.CrossRepo.RoadWeakBaseLadUseCone
 import LogicUnity.CrossRepo.RoadWeakBaseMifStd
 import LogicUnity.CrossRepo.RoadWeakBaseNtySen
 import LogicUnity.CrossRepo.RoadWeakBaseOnlSen
 import LogicUnity.CrossRepo.RoadWeakBaseOnlStd
-import LogicUnity.CrossRepo.RoadWeakBaseOrdACov
 import LogicUnity.CrossRepo.RoadWeakBasePatEq
 import LogicUnity.CrossRepo.RoadWeakBasePatNat
 import LogicUnity.CrossRepo.RoadWeakBaseRetDep
@@ -38,7 +37,7 @@ import LogicUnity.CrossRepo.GeminiWeakBaseAnyStepCover
 /-!
 # Root file: RCA₀ (`lanes/main/weak-base/EXPOSITION.md`)
 
-Imports the 36 end modules of the track and proves nothing: whoever builds this file builds all 692 modules of the track, 4379 modules of the project in all (6 of Mixed, 101 of OneMeasure, 608 of CrossRoot among them).
+Imports the 35 end modules of the track and proves nothing: whoever builds this file builds all 695 modules of the track, 4382 modules of the project in all (6 of Mixed, 101 of OneMeasure, 608 of CrossRoot among them).
 Written by `lanes/main/agents-2026-12-23/check-gemini-3/scratch/roots.py`; run it again when a module is added. An end module is one that no other module of the track imports.
 
 **By other agents.** Imported by name, as results of their own: `GeminiWeakBaseAnyStepCover` (by Gemini, statements checked by us; no module of ours uses them). All others by Gemini or Dot come in through modules of ours. To come in means that a module is imported, not that a result of the track rests on it, and building it is no reading of its statements.

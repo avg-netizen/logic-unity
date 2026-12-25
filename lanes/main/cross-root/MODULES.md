@@ -1129,7 +1129,7 @@ Each of the ten was compiled once without the import, without an error. Nothing 
 
 ## 5. The other modules, all tracks
 
-Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. This section lists the 1312 other modules `Road*.lean`, one line each: the title in the head of the file and the first theorem or definition named there. It is made by `lanes/main/agents-2026-12-23/last-build/scratch/modules.py`; what rests on these modules is not computed. "+" means: added after 24 December, 11:27. Whose draft or operations a module uses is said for the modules with "+", and for a few others, where the head of the file or a note says it; some modules of the last part, from before 22 December, may be by other agents. For what is by Gemini or Dot among the *imports*, see the heads of the root files `RoadRoot*.lean`; these build whole tracks, `RoadRootRest` the modules outside the five tracks, and are not listed here.
+Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. This section lists the 1320 other modules `Road*.lean`, one line each: the title in the head of the file and the first theorem or definition named there. It is made by `lanes/main/agents-2026-12-23/last-build/scratch/modules.py`; what rests on these modules is not computed. "+" means: added after 24 December, 11:27. Whose draft or operations a module uses is said for the modules with "+", and for a few others, where the head of the file or a note says it; some modules of the last part, from before 22 December, may be by other agents. For what is by Gemini or Dot among the *imports*, see the heads of the root files `RoadRoot*.lean`; these build whole tracks, `RoadRootRest` the modules outside the five tracks, and are not listed here.
 
 ### 5.1 CROSS-ROOT without one measure and Track A (69)
 
@@ -1637,7 +1637,7 @@ Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. T
 - **`MainTrackTwrProgram`** A program for the rule. `run_read`
 - **`MainTrackTwrRule`** The rule on finite diagrams for the towered action. `Tower.map_id`
 
-### 5.7 RCA₀ and stronger theories (WEAK BASE) (692)
+### 5.7 RCA₀ and stronger theories (WEAK BASE) (695)
 
 - **`RoadWeakBaseBasOrd`** Tapes over any base step, part 3: the order of the canonical tapes, in every model of RCA₀. `tp_lin`
 - **`RoadWeakBaseBasRead`** Tapes over any base step, part 2: unique reading over the step S, in every model of RCA₀. `unique_reading`
@@ -1992,6 +1992,9 @@ Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. T
 - **`RoadWeakBaseLadOrdGen`** + The order types of the ladder, part 2: one theorem for all systems. `cE_r`
 - **`RoadWeakBaseLadOrdOrd`** + The order types of the ladder, part 1: the ordinals. `R_gt_a`
 - **`RoadWeakBaseLadOrdType`** + The order types of the ladder, part 3: M_ℓ, M_Γ, F, K and K⁺. `ml_type`
+- **`RoadWeakBaseLadUseCone`** + Use of the maximal order types, part 3: where the bounds end. `class_large`
+- **`RoadWeakBaseLadUseGen`** + Use of the maximal order types, part 1: heights and sets of values. `Names.rank_lt`
+- **`RoadWeakBaseLadUseTape`** + Use of the maximal order types, part 2: recognized tapes. `rec_height`
 - **`RoadWeakBaseLgsStd`** On ℕ the legal sources of the models are the legal sources of the library. `lg_bij`
 - **`RoadWeakBaseLinCod`** RCA₀ derives: KT(Σ) implies that the canonical codes are a well-order. `codSent`
 - **`RoadWeakBaseLinDfn`** One formula for a relation or a function given in all models of RCA₀. `Df.rec1`
@@ -2390,7 +2393,7 @@ Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. T
 - **`RoadMixedSetFit`** Mixed sets, part 3: a chart does not show its tape. `outside`
 - **`RoadMixedSetLink`** Mixed sets, part 1: rows that follow from rows. `link`
 
-### 5.9 Other rows of the roadmap (77)
+### 5.9 Other rows of the roadmap (82)
 
 - **`RoadClosureETwoPins`** + One row of E with two fixed low pins. `two_wall`
 - **`RoadClosureEWalls`** + From one wall of E to a larger one. `wall_add`
@@ -2421,6 +2424,11 @@ Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. T
 - **`RoadOneMeasureShortClub`** + One measure: a short first level on κ < κ', if a club of critical points is in L[V']. `club_large`
 - **`RoadPatMatAnc`** + Patterns and Bashicu matrices: the ancestors of a column. `Anc.of_prev`
 - **`RoadPatMatCopy`** + Patterns and Bashicu matrices: the ancestors after an expansion. `copy_within`
+- **`RoadPatMatCov`** + Patterns and Bashicu matrices: covering of matrices. `covOrd_iff`
+- **`RoadPatMatCovFin`** + A covered standard matrix is not larger, for two rows, by finite combinatorics. `cnt_std`
+- **`RoadPatMatCovTwo`** + Patterns with two relations: words of types, and the gap lemma. `chain_lemma`
+- **`RoadPatMatCovVal`** + Patterns and Bashicu matrices: a covered standard matrix is not larger, by the values. `covOrd`
+- **`RoadPatMatCovWqo`** + The well-order of the standard matrices with two rows, from Carlson's theorem on patterns of order 2. `no_descent`
 - **`RoadPatMatDef`** + Bashicu matrices with N rows: the definitions. `root`
 - **`RoadPatMatGap`** + From N = 2 on, the standard matrices do not have all values of patterns. `gap_low`
 - **`RoadPatMatHun`** + Hunter's standard Bashicu matrices, with any number of rows, and those with at most N rows. `Hun`
@@ -2546,4 +2554,3 @@ Author unknown, written on 24 December, filed unchanged; statements compared, pr
 In `lean/`, but in no root file:
 
 - **`GeminiCrossRootOrdECallOut`** A call leads out of `OrdE`. `call_leads_out` *(row 1, N:integrate-gemini-7)* Lean needs up to 12.3 GB for this file and `tools/build.sh` stops at 6 GB, so it was checked alone (`tools/bigrun.sh`), with the three standard axioms, and has no compiled form in the build folder. Statement checked.
-- Modules of running lanes, committed, not in the last full build: `RoadPatMatCov`, `RoadPatMatCovVal`.

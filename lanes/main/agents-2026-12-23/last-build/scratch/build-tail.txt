@@ -1,6 +1,6 @@
-72784:info: LogicUnity/CrossRepo/ImageCoreCrossingSplitError.lean:109:0: 'LogicUnity.CrossRepo.ImageCoreCofinalLift.DeniedStep.error' depends on axioms: [propext, Classical.choice, Quot.sound]
-74619:info: LogicUnity/CrossRepo/DotIClosurePositiveRepairBase.lean:164:0: 'LogicUnity.CrossRepo.DotIClosurePositiveRepair.PositiveDenied.error' depends on axioms: [propext,
-74622:info: LogicUnity/CrossRepo/DotIClosurePositiveRepairBase.lean:165:0: 'LogicUnity.CrossRepo.DotIClosurePositiveRepair.uniform_positive_error' depends on axioms: [propext,
-74824:info: LogicUnity/CrossRepo/DotIClosurePositiveRepairCap.lean:206:0: 'LogicUnity.CrossRepo.DotIClosurePositiveRepair.uniform_positive_error_support' depends on axioms: [propext,
-75842:Build completed successfully (16966 jobs).
-75843:EXIT 0 ; PEAK anonymous memory of a descendant: 501864 kB
+72096:info: LogicUnity/CrossRepo/ImageCoreCrossingSplitError.lean:109:0: 'LogicUnity.CrossRepo.ImageCoreCofinalLift.DeniedStep.error' depends on axioms: [propext, Classical.choice, Quot.sound]
+73949:info: LogicUnity/CrossRepo/DotIClosurePositiveRepairBase.lean:164:0: 'LogicUnity.CrossRepo.DotIClosurePositiveRepair.PositiveDenied.error' depends on axioms: [propext,
+73952:info: LogicUnity/CrossRepo/DotIClosurePositiveRepairBase.lean:165:0: 'LogicUnity.CrossRepo.DotIClosurePositiveRepair.uniform_positive_error' depends on axioms: [propext,
+74321:info: LogicUnity/CrossRepo/DotIClosurePositiveRepairCap.lean:206:0: 'LogicUnity.CrossRepo.DotIClosurePositiveRepair.uniform_positive_error_support' depends on axioms: [propext,
+75877:Build completed successfully (16974 jobs).
+75878:EXIT 0 ; PEAK anonymous memory of a descendant: 524852 kB

@@ -1548,6 +1548,11 @@ LogicUnity.CrossRepo.RoadOneMeasureShort
 LogicUnity.CrossRepo.RoadOneMeasureShortClub
 LogicUnity.CrossRepo.RoadPatMatAnc
 LogicUnity.CrossRepo.RoadPatMatCopy
+LogicUnity.CrossRepo.RoadPatMatCov
+LogicUnity.CrossRepo.RoadPatMatCovFin
+LogicUnity.CrossRepo.RoadPatMatCovTwo
+LogicUnity.CrossRepo.RoadPatMatCovVal
+LogicUnity.CrossRepo.RoadPatMatCovWqo
 LogicUnity.CrossRepo.RoadPatMatDef
 LogicUnity.CrossRepo.RoadPatMatGap
 LogicUnity.CrossRepo.RoadPatMatHun
@@ -1941,6 +1946,9 @@ LogicUnity.CrossRepo.RoadWeakBaseKtcWord
 LogicUnity.CrossRepo.RoadWeakBaseLadOrdGen
 LogicUnity.CrossRepo.RoadWeakBaseLadOrdOrd
 LogicUnity.CrossRepo.RoadWeakBaseLadOrdType
+LogicUnity.CrossRepo.RoadWeakBaseLadUseCone
+LogicUnity.CrossRepo.RoadWeakBaseLadUseGen
+LogicUnity.CrossRepo.RoadWeakBaseLadUseTape
 LogicUnity.CrossRepo.RoadWeakBaseLgsStd
 LogicUnity.CrossRepo.RoadWeakBaseLinCod
 LogicUnity.CrossRepo.RoadWeakBaseLinDfn

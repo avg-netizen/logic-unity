@@ -138,6 +138,11 @@ LogicUnity.CrossRepo.JointPinsClosureTransfiniteEngine
 LogicUnity.CrossRepo.JointPinsClosureWallLimit
 LogicUnity.CrossRepo.RoadPatMatAnc
 LogicUnity.CrossRepo.RoadPatMatCopy
+LogicUnity.CrossRepo.RoadPatMatCov
+LogicUnity.CrossRepo.RoadPatMatCovFin
+LogicUnity.CrossRepo.RoadPatMatCovTwo
+LogicUnity.CrossRepo.RoadPatMatCovVal
+LogicUnity.CrossRepo.RoadPatMatCovWqo
 LogicUnity.CrossRepo.RoadPatMatDef
 LogicUnity.CrossRepo.RoadPatMatGap
 LogicUnity.CrossRepo.RoadPatMatHun
@@ -334,6 +339,9 @@ LogicUnity.CrossRepo.RoadWeakBaseKtUpVal
 LogicUnity.CrossRepo.RoadWeakBaseLadOrdGen
 LogicUnity.CrossRepo.RoadWeakBaseLadOrdOrd
 LogicUnity.CrossRepo.RoadWeakBaseLadOrdType
+LogicUnity.CrossRepo.RoadWeakBaseLadUseCone
+LogicUnity.CrossRepo.RoadWeakBaseLadUseGen
+LogicUnity.CrossRepo.RoadWeakBaseLadUseTape
 LogicUnity.CrossRepo.RoadWeakBaseMTypeOrd
 LogicUnity.CrossRepo.RoadWeakBaseMTypePhi
 LogicUnity.CrossRepo.RoadWeakBaseMTypeRank

@@ -55,3 +55,7 @@ Passed on the main machine, **state 5584b85**: six roots, 16932 jobs, exit 0; 0 
 ## Build of 25 December, 00:57 to 00:59, with the lanes up to dd19da6
 
 Passed on the main machine, **state dd19da6**: six roots, 16966 jobs, exit 0; 0 name clashes over 19220 modules, before the build (19213 modules) also 0; one import of all 2298 modules of `own.txt`; axioms of all their constants (245262 reached, 172591 of them theorems): propext, Classical.choice, Quot.sound. New since 5584b85: 34 modules, `RoadWeakBaseKtUp*` (15, ends `KtUpSen`, `KtUpCEnd`), `RoadWeakBaseFinCod*` (8, end `FinCodPi2`), `RoadWeakBaseLadOrd*` (3, `LadOrdType`), `RoadWeakBaseMaxTy*` (3, `MaxTyTape`), `RoadPatMat{Gap,HunRow,Hun,HunWo}`, `RoadPatOrdTrans`. Not in it: `RoadPatMatCov`, `RoadPatMatCovVal` (committed, but the claim `cover-order-matrices` is still open), `GeminiCrossRootOrdECallOut` (memory), and everything uncommitted. No kernel replay.
+
+## Build of 25 December, 01:14 to 01:18, with the use of the ladder and the covering of matrices
+
+Passed on the main machine, **state db369e2**: six roots, 16974 jobs, exit 0; 0 name clashes over 19228 modules, before the build (19221 modules) also 0; one import of all 2306 modules of `own.txt`; axioms of all their constants (245666 reached, 172896 of them theorems): propext, Classical.choice, Quot.sound. New since dd19da6: 8 modules, `RoadWeakBaseLadUse{Gen,Tape,Cone}`, `RoadPatMatCov`, `RoadPatMatCov{Val,Two,Fin,Wqo}`. Not in it: `GeminiCrossRootOrdECallOut` (memory) and everything uncommitted.
