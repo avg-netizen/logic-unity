@@ -1,0 +1,15 @@
+info: LogicUnity/CrossRepo/DotWalls3EpsilonRoofPostExact.lean:101:0: 'LogicUnity.CrossRepo.DotWalls3EpsilonRoof.post_stage_depth_exact' depends on axioms: [propext,
+info: LogicUnity/CrossRepo/DotWalls3EpsilonRoofPostMissing.lean:72:0: 'LogicUnity.CrossRepo.DotWalls3EpsilonRoof.least_missing_index_all_post' depends on axioms: [propext,
+info: LogicUnity/CrossRepo/DotWalls3EpsilonRoofPostMissing.lean:73:0: 'LogicUnity.CrossRepo.DotWalls3EpsilonRoof.secondCommonMarker_self' depends on axioms: [propext,
+info: LogicUnity/CrossRepo/DotWalls3EpsilonRoofPostMissing.lean:74:0: 'LogicUnity.CrossRepo.DotWalls3EpsilonRoof.least_missing_index_phiOmegaDouble_range' depends on axioms: [propext,
+info: LogicUnity/CrossRepo/DotWalls3TransfiniteComplete.lean:118:0: 'LogicUnity.CrossRepo.DotWalls3Transfinite.indexed_tower_complete' depends on axioms: [propext, choice, Quot.sound]
+info: LogicUnity/CrossRepo/DotWalls3TransfiniteGeneralExactIndex.lean:86:0: 'LogicUnity.CrossRepo.DotWalls3Transfinite.indexed_tower_actual_index' depends on axioms: [propext, choice, Quot.sound]
+info: LogicUnity/CrossRepo/DotWalls3TransfiniteBootstrap.lean:139:0: 'LogicUnity.CrossRepo.DotWalls3Transfinite.bootstrap_initial' depends on axioms: [propext, choice, Quot.sound]
+--
+info: LogicUnity/CrossRepo/RoadWalls3SecondLimit.lean:50:0: 'LogicUnity.CrossRepo.RoadWalls3SecondLimit.converse_iff_phi' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadWalls3SecondLimit.lean:51:0: 'LogicUnity.CrossRepo.RoadWalls3SecondLimit.converse_three_iff_phi' depends on axioms: [propext,
+Build completed successfully (4083 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 317652 kB
+Build completed successfully (5625 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 214752 kB
+280 theorems printed by the 132 modules: all with propext, Classical.choice, Quot.sound only

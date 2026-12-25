@@ -1,0 +1,131 @@
+import LogicUnity.CrossRepo.DotWalls3EpsilonRoofContinuedNShift
+namespace LogicUnity.CrossRepo.DotWalls3EpsilonRoof
+open Ordinal OriginalProblems.Patterns Proofs.N27 Proofs.N61
+open RnSignedWallLemma RnGeneralCoreHierarchy RnGeneralKappaRecursion
+open RnGeneralCarlsonRecurrence
+open DotWallsPositiveCode RoadWalls3EpsLaw Walls3GlobalBoundBarrier Walls3LaneMin1Source
+open RnCarlsonRecurrence (exists_add_opow_last)
+open LogicUnity.CrossRepo.RnSerialCalibration (HardWall)
+open LogicUnity.CrossRepo.RnKappaIndex (Wall Min1 IsLh)
+open scoped Ordinal
+variable {n:ℕ}
+local notation "R" => canon (· ≤ n) false
+local notation "C" => coreBoundN n
+local notation "I" => thetaB R C
+local notation "w" => lhB R C
+local notation "k" => kappaB R C
+
+theorem no_continuedN (hn:2≤n) {d:ℕ} (dp:0 < d)
+    (lowerExact:∀ m < d,∀ j < I, (∀ t < j,w t∈canonicalRange n)→Depth m j→¬Depth (m+1) j→w j=k j*ω+k j+(m:O)) {b i:O} (bi:b < i) (iB:i < I)
+    (earlier:∀ j < i,w j∈canonicalRange n)
+    (gap:∀ j,b < j→j < i→¬Depth d j)
+    {q:ℕ} {D:PosDemand n q}
+    (hD:IsPosMinOf R n q D (w b)) :
+    ∀ z x y, (∃ j < i,z≤w j) → ¬ ContinuedN R n q D d x y z := by
+  have one:1≤n:=by omega
+  have hR:presents (· ≤ n) false R:=presents_canon _ _
+  have hC:=coreBoundN_add_indecomp one
+  have L1:=rowsN_laws1 hR one
+  intro z
+  induction z using WellFoundedLT.induction with
+  | ind z ih =>
+    intro x y ex T
+    obtain ⟨j,⟨ji,zj⟩,jmin⟩:∃ j,(j < i∧z≤w j)∧∀ a < j,¬(a < i∧z≤w a):=by
+      let J:Set O:={j|j < i∧z≤w j}
+      have ne:J.Nonempty:=by obtain ⟨j,a,b⟩:=ex;exact ⟨j,a,b⟩
+      exact ⟨sInf J,csInf_mem ne,fun a ha m=>(notMem_of_lt_csInf' ha) m⟩
+    have before:∀ a < j,w a < z:=fun a aj=>lt_of_not_ge (fun h=>jmin a aj ⟨aj.trans ji,h⟩)
+    have jB:=ji.trans iB
+    have R1:=T.2.2
+    have Cn:=T.toContinued dp
+    have xy:=Cn.bounds.1
+    have yz:=Cn.bounds.2
+    obtain ⟨two,u,sat,x0,uy⟩:=T.1
+    have bj:b < j:=by
+      by_contra! le
+      refine ((hD.2 u sat).trans_lt (uy.trans yz)).not_ge (zj.trans ?_)
+      rcases le.lt_or_eq with l|rfl
+      · exact (lhB_strictMono l (bi.trans iB)).le
+      · exact le_rfl
+    obtain ⟨γ,α,ej,pj⟩:=exists_add_opow_last j (zero_le.trans_lt bj)
+    have γj:γ≤j:=by rw [ej];exact le_self_add
+    have pB:=pj.trans_lt jB
+    rcases lt_or_ge γ (ω^α) with l|l
+    · have jp:j=ω^α:=by rw [ej];exact Ordinal.add_of_omega0_opow_le (by simpa using l) le_rfl
+      by_cases eps:ω^j=j
+      · -- At isolated epsilon roofs every continued nested pair shifts back.
+        have lim:=eps_limit eps
+        have zK:k j≤z:=by
+          rw [←iSup_lhB_eq_kappaB_limit hR one lim jB]
+          exact ciSup_le' fun a=>(before a.1 a.2).le
+        have Kx:k j≤x:=by
+          by_contra! low
+          exact (kappaB_spec hR one jB).1 x low (L1.between R1 low.le zK)
+        have prev:∀ t < j,w t∈canonicalRange n:=fun t tj=>earlier t (tj.trans ji)
+        obtain ⟨m,md,Hm,Nm⟩:=depth_below eps (gap j bj ji)
+        have formula: w j=k j*ω+k j+(m:O):=lowerExact m md j jB prev Hm Nm
+        obtain ⟨x',y',z',zl,T'⟩:=continuedN_inside_base (epsilon_base hn jB eps prev) md T Kx (zj.trans_eq formula)
+        have zsmall:z'<z:=zl.trans_le zK
+        rw [←iSup_lhB_eq_kappaB_limit hR one lim jB] at zl
+        obtain ⟨a,ha⟩:=Ordinal.lt_iSup_iff.mp zl
+        exact ih z' zsmall x' y' ⟨a.1,a.2.trans ji,ha.le⟩ T'
+      have αj:α < j:=by
+        refine lt_of_le_of_ne (by rw [jp];exact Ordinal.right_le_opow _ Ordinal.one_lt_omega0) fun e=>?_
+        exact eps (by rw [←e] at jp ⊢;exact jp.symm)
+      have recu:=secondRecurrenceN_of_mem_canonicalRange_below hn α (by rwa [←jp]) (fun t ht=>earlier t (ht.trans_lt (αj.trans ji)))
+      rw [←jp] at recu
+      have zK:k j≤z:=by
+        rcases eq_zero_or_pos α with rfl|α0
+        · have j1:j=1:=by simpa using jp
+          have k0:w 0=0:=lhB_zero hR one hC.1
+          have k1:k j≤1:=by
+            have spec:=kappaB_spec hR one jB
+            by_contra! c
+            have w1:HardWall R 1:=by
+              have h:=add_one_mem_posMinSet hR one (zero_mem_posMinSet hR one)
+              rw [zero_add] at h
+              exact signedMinSet_subset_hardWall hR one (posMinSet_subset_signedMinSet R n h)
+            have l1:1 < w j:=c.trans_le (L1.le spec.2.1)
+            obtain ⟨a,aB,ea⟩:=exists_index_of_mem_wallsBelow (rows:=R) (B:=C) ⟨l1.trans (lhB_lt_B jB),w1⟩
+            have aj:a < j:=by
+              by_contra! no
+              rcases no.lt_or_eq with h|rfl
+              · exact (lhB_strictMono h aB).not_gt (ea ▸ l1)
+              · exact l1.ne ea.symm
+            have az:a=0:=Order.lt_one_iff.1 (j1 ▸ aj)
+            rw [az,k0] at ea;exact zero_ne_one ea
+          exact k1.trans (Order.one_le_iff_pos.2 (zero_le.trans_lt (xy.trans yz)))
+        · have lim:Order.IsSuccLimit j:=by rw [jp];exact Ordinal.isSuccLimit_opow_left Ordinal.isSuccLimit_omega0 α0.ne'
+          rw [←iSup_lhB_eq_kappaB_limit hR one lim jB]
+          exact ciSup_le' fun a=>(before a.1 a.2).le
+      have spec:Min1 (R 1) (k j):=(kappaB_spec hR one jB).1
+      have xK:k j < x:=by
+        rcases lt_trichotomy x (k j) with low|eq|high
+        · exact False.elim (spec x low (L1.between R1 low.le zK))
+        · exact False.elim (not_min1_of_rowTwo hR hn xy two (eq ▸ spec))
+        · exact high
+      have small:z-k j≤w α:=by
+        rw [←Ordinal.add_sub_cancel_of_le zK,recu] at zj
+        exact (add_le_add_iff_left _).1 zj
+      have zlt:z-k j < z:=small.trans_lt ((lhB_lt_kappaB_of_lt hR one αj jB).trans_le zK)
+      exact ih _ zlt _ _ ⟨α,αj.trans ji,small⟩ (ContinuedN.shift_min hR hn dp T spec xK)
+    · have p0:0 < ω^α:=Ordinal.opow_pos α Ordinal.omega0_pos
+      have γl:γ < j:=by
+        conv_rhs => rw [ej]
+        exact lt_add_of_pos_right _ p0
+      have γB:=γl.trans jB
+      have wall:=lhB_wall γB
+      have γz:=before γ γl
+      have γx:w γ < x:=by by_contra! no;exact wall x no z γz R1
+      have e:=lhB_add hR hn hC γB pB
+      have small:z-w γ≤w (ω^α):=by
+        rw [ej,e,←Ordinal.add_sub_cancel_of_le γz.le] at zj
+        exact (add_le_add_iff_left _).1 zj
+      have le:w (ω^α)≤w γ:=by
+        rcases l.lt_or_eq with h|h
+        · exact (lhB_strictMono h γB).le
+        · rw [h]
+      exact ih _ ((small.trans le).trans_lt γz) _ _ ⟨ω^α,pj.trans_lt ji,small⟩ (ContinuedN.shift_wall hR hn dp T wall γx.le)
+
+#print axioms no_continuedN
+end LogicUnity.CrossRepo.DotWalls3EpsilonRoof
