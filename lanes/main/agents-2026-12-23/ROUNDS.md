@@ -95,4 +95,4 @@ Common rules for this stretch: work on `main`; read `lanes/main/BLOCKED-OPUS56.m
 | E | WALLS3 and exact minimal coverings in the literature; then the second public repository, `alexander-open-problems-results` (read only) | `novelty` | done 14:39: WALLS3 known for orders 1 and 2 (with uniqueness), not found for 3; 11 replacement passages (not applied, the user decides) |
 | E | text for outside readers on WALLS3, with the whole proof in words | `walls3-text` | running |
 | C | compensation, the half "pure order n+1 is no longer than order n with addition" | `compensation-pure` | running |
-| build | seventh full build and replay, after A, B and F have filed | `last-build` | build passed 14:16 (5d700f4, 330 new modules); `RoadWalls3CoverExact` with all under it replayed; the rest of the replay runs |
+| build | seventh full build and replay, after A, B and F have filed | `last-build` | build passed 14:16 (5d700f4, 330 new modules); `RoadWalls3CoverExact` with all under it replayed; replay of all 353 modules due passed 14:45; eighth build (14 modules and what comes) in the evening |
