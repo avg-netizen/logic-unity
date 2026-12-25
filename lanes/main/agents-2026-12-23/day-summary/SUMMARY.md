@@ -1,38 +1,52 @@
 # What the run of 23 to 24 December 2026 brought
 
-From 23 December 22:09 to 24 December 22:10 CST. **State of this page: 24 December, 19:41; the run goes on.** Claude (Opus 5.6). No research of its own: every line repeats a project page or a Lean statement.
+From 23 December 22:09 to 24 December 22:10 CST. **State of this page: 24 December, 21:12.** Claude (Opus 5.6). No research of its own: every line repeats a project page or a Lean statement.
 
 ## Missing, and open
 
 * **None of the nine open main targets was closed** (section 1).
-* Four lanes are still running (list at the end of the next section). What they hand back is not in this page.
+* A few lanes still run until 22:10 (list at the end of the next section). What they hand back later is not in this page.
 * **Most results of this evening have no second reader yet**, "no" in section 2: nobody but the author has compared the statement with the text. Lean has checked the proofs.
 * All second readers were sessions of Claude, with one exception (Gemini, for one proof by hand). No person and no outside model has read the work.
-* Open after this evening: how strong the finite statement is, exactly (one of two directions is proved, point 5); whether Π¹₁-CA₀ is needed for any of these statements; a proof without quoted theorems that the two cases of Kruskal's theorem in point 1 differ.
+* Open after this evening: whether Π¹₁-CA₀ is needed for any of the statements in points 1 to 7; the converses by hand in the table of point 7, in Lean; whether the last two steps of that table are strict; one sentence, in place of a list with one sentence for each θ, for the exact strength in point 5.
 
 ## This evening, since 16:35
 
 **Words.** *RCA₀*, *ACA₀* and *Π¹₁-CA₀* are three axiom systems for numbers and sets of numbers, each stronger than the one before. "Derives" means that a derivation exists; Lean proves this, no derivation is written down. A *tape* is a finite table of numbers with an ordinal, its *rank*. *Canonical codes* are the standard forms of the tapes of the class Mixed.
 
-1. **One case of Kruskal's tree theorem says exactly that the canonical codes are well-ordered** [Lean]. It is the case of terms over a constant c, a symbol g with one place and a symbol f with three. RCA₀ derives both directions (`gf_nd_iff_prv`). The same holds for expressions in place of the codes, defined without tapes (`gf_ne_iff_prv`). With one more symbol h with two places the theorem is equivalent to the well-order of a longer system of notations (`fo_mo_iff_prv`). ACA₀ does not derive the larger case from the smaller one; this last point rests on two quoted theorems and one step by hand.
+1. **One case of Kruskal's tree theorem says exactly that the canonical codes are well-ordered** [Lean]. It is the case of terms over a constant c, a symbol g with one place and a symbol f with three. RCA₀ derives both directions (`gf_nd_iff_prv`). The same holds for expressions in place of the codes, defined without tapes (`gf_ne_iff_prv`). With one more symbol h with two places the theorem is equivalent to the well-order of a longer system of notations (`fo_mo_iff_prv`). ACA₀, also with induction for all formulas, does not derive the larger case from the smaller one (`SepG.sep`, `Gts.SepFG.full`). At 19:41 this still rested on two quoted theorems and one step by hand; now it is Lean throughout. The order types are φ(1,0,1,0) for the codes and φ(1,1,1,0) for the longer system (`expr_type`, `mo_type`, `xi_eq`).
 2. **A true finite statement on terms, with strong consequences** [Lean]. *For every k there is n such that among any n terms over c, g, f, the term number i with at most k + i symbols, an earlier one is embedded in a later one.* RCA₀ derives from it that the usual system with set variables, with induction for all formulas, has no contradiction (`ftm_u2_prv`), and that what Peano arithmetic derives of the form "there is x with θ(x)", θ simple, is true (`ftm_sound`). It is a special case of a statement by Friedman; the kind of result is known.
 3. **What the systems do not derive** [Lean]. Neither Peano arithmetic nor ACA₀ derives this finite statement, and ACA₀ with induction for all formulas does not either (`finite_unprov`, `sox_finite`). A list of 21 statements, among them the well-order and all cases of Kruskal's theorem used here, is not derivable in ACA₀ but in Π¹₁-CA₀ (`between`). For this Gödel's second theorem was proved in Lean for the systems needed; no hypothesis is left. That such statements are not derivable was known in kind.
-4. **A stronger system** [Lean]. The system is ACA₀ with induction for all formulas and transfinite induction, for all formulas, along each notation below φ(1,0,0,0). RCA₀ derives that it has no contradiction, from the well-order of the codes (`nd_ut_prv`) and from the finite statement on terms (`ftm_ut_prv`). This system derives neither the well-order of the codes (`tix_nd`) nor the finite statement (`tix_finite`).
-5. **Towards the exact strength of the finite statement** [Lean]. Let T be ACA₀ with induction for all formulas and, for each code c, "no sequence of codes below c descends". RCA₀ derives the finite statement from: what T derives of the form "there is x with θ(x)", θ simple, is true (`rfn_ftm`). The converse is in work.
-6. **CROSS-ROOT: a larger class of tapes, `OrdG`** [Lean]. It adds rows that keep the rank or only raise a factor ω. One program finds for each tape of `OrdG` a tape of the class `OrdE` with the same rank (`finds_ordG`); so names for the two classes are one question, still open. Of the 336 tapes with 7 rows 19 stay outside.
-7. **The covering of the canonical codes** has an exact well-order of its own, a little longer than the one for the terms with h [by hand and tested by program, N:cover-order; not in Lean].
-8. **The work of Gemini has ended** (N:integrate-gemini-6). Nothing came after 16:48. Of its 121 claims since 22 December 84 are done, 32 withdrawn, 5 cut off; the five drafts prove nothing that we could use. Not read by us: the result on row 30 and twenty older claims; no page may use them before a check. The user decides about row 30.
-9. **A text for a logician outside the project** on points 1 to 3: [`kruskal-text/TEXT.md`](../kruskal-text/TEXT.md). The user decides whether it goes out; nothing was sent.
+4. **A stronger system** [Lean]. The system is ACA₀ with induction for all formulas and transfinite induction, for all formulas, along each notation below φ(1,0,0,0). RCA₀ derives that it has no contradiction, from the well-order of the codes (`nd_ut_prv`) and from the finite statement on terms (`ftm_ut_prv`). This system derives neither the well-order of the codes (`tix_nd`) nor the finite statement (`tix_finite`). The same holds with transfinite induction along each single canonical code, without the bound φ(1,0,0,0) (`nd_tc_prv`, `tdx_all`, `tdx_finite`).
+5. **The exact strength of the finite statement** [Lean]. Let T₀ be ACA₀ and, for each code c, "no sequence of codes below c descends". Take for each simple θ the sentence "what T₀ derives of the form *there is x with θ(x)* is true". RCA₀ with all these sentences and RCA₀ with the finite statement derive the same theorems (`Rac.Tib.strength`). Induction for all formulas in T₀ makes no difference (`rfn_eqv`). This is a list of sentences, one for each θ, not one sentence.
+6. **The finite statement with h is stronger** [Lean]. The same statement for terms over c, g, h, f implies the one without h. The converse is not derivable in Peano arithmetic, nor in ACA₀ with induction for all formulas (`finite_sep`, `finite_sep_pa`), not even from Kruskal's theorem for the terms without h (`infinite_sep`).
+7. **A ladder of well-orders.** Each row is a statement on embedding or covering, with the system of notations whose well-order belongs to it. Each system is longer than the one before. "⟹": RCA₀ derives the well-order from the statement; "⟸": the converse.
 
-**Still to come, until 21:30**
+   | Statement | System | ⟹ | ⟸ | Not derivable from the row before, in ACA₀ with induction for all formulas |
+   |---|---|---|---|---|
+   | Kruskal's theorem, terms over c, g, f | canonical codes | Lean | Lean | |
+   | the same with h | M | Lean | Lean | Lean (`Gts.SepFG.full`) |
+   | covering of the canonical codes | M_ℓ | Lean (`covc_ml`) | by hand; in work in Lean, see below | Lean (`Gts.SepHG.full`) |
+   | covering of all recognized tapes | M_Γ | Lean (`nt_mg`) | by hand | from the well-order of M_ℓ: Lean (`Gts.SepKG.full`); from the covering: as soon as the ⟸ above is in Lean |
+   | Kruskal's theorem, all terms over c, g, h, k, f | F | Lean (`fu_ft_prv`) | by hand | open |
+   | Kruskal's theorem for Σ, the hypothesis of the finite proof | K | Lean (`kt_kk_prv`) | by hand | open |
 
-| Lane | Question | Result |
+   "By hand" also means tested by program. That F is longer than M_Γ, and K longer than F, is by hand as well. No row has a second reader. Notes: N:cover-order, N:cover-upper, N:nt-order, N:fu-order.
+8. **Patterns of resemblance** [by hand and by program, N:patterns-ii4; that covered words are embedded terms is in Lean for models of RCA₀, the rest in work, N:patterns-lean]. There are two classes of patterns of order 2 whose covering is as strong as the two cases of Kruskal's theorem in point 1. They were made for this purpose; for the natural class only bounds are known.
+9. **CROSS-ROOT: a larger class of tapes, `OrdG`** [Lean]. It adds rows that keep the rank or only raise a factor ω. One program finds for each tape of `OrdG` a tape of the class `OrdE` with the same rank (`finds_ordG`); so names for the two classes are one question, still open. Of the 336 tapes with 7 rows 19 stay outside.
+10. **The Gemini run of these days ended at 16:48** (N:integrate-gemini-6). A new one began this evening; nothing of it is in this page. Of its 121 claims since 22 December 84 are done, 32 withdrawn, 5 cut off; the five drafts prove nothing that we could use. Not read by us: the result on row 30 and twenty older claims; no page may use them before a check. The user decides about row 30.
+11. **A text for a logician outside the project** on points 1 to 3: [`kruskal-text/TEXT.md`](../kruskal-text/TEXT.md). The user decides whether it goes out; nothing was sent.
+12. **A search for published open problems near the programme**, asked for by the user: N:literature-problems. 47 problems, ten of them described in detail. None is solved by our results as its authors probably mean it; one conjecture seems to fail as printed, by a published bound and a proof of ours by hand. The note also names two projects by others, of December 2026, with Lean proofs on Bashicu matrices and full second-order arithmetic; we have read their descriptions and not checked the proofs.
+
+**In work until 22:10**
+
+| Lane | Question | State |
 |---|---|---|
-| `ti-codes` | Point 4 for transfinite induction along each canonical code | *(to be filled in)* |
-| the converse in point 5 (`ti-bounds`, further) | Does the finite statement give the truth of what T derives of this form? | *(to be filled in)* |
-| `separation-lean`, `separation-godel` | The last sentence of point 1 without a quoted theorem | *(to be filled in)* |
-| `cover-order` | Last test for point 7 | *(to be filled in)* |
-| others that come in | | *(to be filled in)* |
+| `cover-upper` | The ⟸ of the third row in point 7, in Lean | Done: the ranked sets of labels, with values that go down; the terms and tapes behind it; the names with boxes. `quo_keep` (the quotient of a set of labels loses nothing), and Lemma 5. Missing at 21:12: Lemma 6 (names go down) in kind 2; that the values of good names are in M_ℓ; the first name; the theorem itself |
+| `patterns-lean` | Point 8 in Lean | one direction is done |
+| `finite-tapes-h` | The finite form of covering for tapes, compared with the longer systems | a first step in Lean: the finite form for descents in M_ℓ implies that a system with transfinite induction along M has no contradiction |
+
+**Interruptions.** At 20:16 and at 21:03 the memory and the swap of the computer were used up. The first time a helper script of one of our lanes had a part in it. The second time all our own Lean runs were stopped and repeated later; no result was lost. Our tools now start a run only when 10 GB are free.
 
 ## 1. The main targets
 
@@ -41,8 +55,8 @@ From 23 December 22:09 to 24 December 22:10 CST. **State of this page: 24 Decemb
 **None of the nine was closed.** The largest results belong to a tenth, the finite proof for Mixed.
 
 **Finite proof for Mixed (RCA₀).**
-*New:* RCA₀ derives that the standard forms of Mixed tapes are linearly ordered, and that they are a well-order exactly if one case of Kruskal's theorem holds. ACA₀ does not derive the well-order. More in "This evening", points 1 to 5 [Lean].
-*Open:* an independent reader for the paper proof, which covers one direction; the exact strength of the finite statement.
+*New:* RCA₀ derives that the standard forms of Mixed tapes are linearly ordered, and that they are a well-order exactly if one case of Kruskal's theorem holds. ACA₀ does not derive the well-order. More in "This evening", points 1 to 7.
+*Open:* an independent reader for the paper proof, which covers one direction; the exact strength of Kruskal's theorem for Σ, in Lean.
 
 **1. RANK: do tapes with short rows reach all large ranks?**
 *New:* a better lower bound for rows of length 5, and ranks for 11 tapes that no theorem covered before.
@@ -98,7 +112,12 @@ From 23 December 22:09 to 24 December 22:10 CST. **State of this page: 24 Decemb
 | | one case of Kruskal's theorem (terms over c, g, f) ↔ no descent of the codes | `gf_nd_iff_prv` | ours | no | none |
 | | the same for expressions, defined without tapes | `gf_ne_iff_prv`, `nd_ne_iff_prv` | ours | no | none |
 | | the case with one more symbol with two places ↔ no descent in a longer system | `fo_mo_iff_prv` | ours | no | none |
-| | ACA₀ does not derive the larger case from the smaller one | `sep_of` | ours | no | ACA₀ + "N₀ is a well-order" does not derive "N is a well-order" (from two quoted theorems) |
+| | ACA₀, also with full induction, does not derive the larger case from the smaller one | `SepG.sep`, `SepG.next_not`, `Gts.SepFG.full` | ours, the proof uses two modules by other models | no | none |
+| | nor the covering of the canonical codes from the larger case | `MSepG.msep`, `Gts.SepHG.full` | ours | no | none |
+| | nor the covering of all recognized tapes from the well-order of M_ℓ | `Gts.SepKG.full` | ours | no | none |
+| | covering of the canonical codes → well-order of M_ℓ; covering of all recognized tapes → well-order of M_Γ | `Uni.covc_ml`, `Uni.nt_mg` | ours | no | none |
+| | the finite statement with h does not follow from the one without | `FinSep.finite_sep`, `finite_sep_pa`, `infinite_sep` | ours | no | none |
+| | order types φ(1,0,1,0) and φ(1,1,1,0) of the two systems of point 1 | `Std.expr_type`, `Std.Mt.mo_type`, `Std.Mt.xi_eq` | ours; the first uses modules by other models | no | none |
 | | the finite statement on terms is true; it implies no contradiction in the system with set variables | `ftm_nat`, `ftm_u2_prv` | ours | the statement: read-unprovable; the implication: no | none |
 | | it is equivalent to a finite statement on descents of codes | `ftm_fnd_iff_prv` | ours | no | none |
 | | it implies the truth of ∃x θ, if Peano arithmetic derives it | `ftm_sound` | ours | no | θ with bounded quantifiers, no set variables |
@@ -109,7 +128,8 @@ From 23 December 22:09 to 24 December 22:10 CST. **State of this page: 24 Decemb
 | | well-order of the codes → no contradiction with transfinite induction below φ(1,0,0,0); the same from the finite statement | `nd_ut_prv`, `ftm_ut_prv` | ours | no | none |
 | | with this transfinite induction ACA₀ derives neither the well-order of the codes nor the finite statement; it derives the well-order below each fixed notation | `tix_nd`, `tix_finite`, `tix_each` | ours | no | none |
 | | what it derives of the form ∃x θ is true, by the finite statement | `Ram.Tib.fnd_rfn` | ours | no | θ with bounded quantifiers, no set variables |
-| | the finite statement, from the truth of all ∃x θ derivable in T (point 5) | `rfn_fnd`, `rfn_ftm` | ours | no | θ as before, one sentence for each θ |
+| | exact strength of the finite statement (point 5) | `Rac.Tib.strength`, `rfn_eqv` | ours | no | a scheme: one sentence for each θ with bounded quantifiers |
+| | with transfinite induction along each single code ACA₀ derives neither the well-order of the codes nor the finite statement | `Ras.Unp.tdx_all`, `Ras.Tib.tdx_finite` | ours | no | none |
 | Mixed | the canonical tape is a shortest Mixed tape of its rank over the same base | `canonical_shortest` | ours | audit-combined-8 | base steps with `Jumps` |
 | | canonical tape and comparison in polynomially many counted steps | `canonQi_cost`, `cmpQi_cost` | ours | audit-combined-14 | base ε; that the counter covers the work is by reading |
 | 1 | supremum at width 5 ≥ s·ω + ω, s the supremum for one sequence of tapes | `five_double` | ours | no | none |
@@ -173,12 +193,12 @@ After rows 31 and 32 the other trials on the same targets were ended by us; two 
 
 ## 4. Numbers
 
-At 19:41, for all agents on this branch. `bash lanes/main/agents-2026-12-23/day-summary/counts.sh` prints them again; it counts up to 22:10 or to the time given.
+At 21:12, for all agents on this branch. `bash lanes/main/agents-2026-12-23/day-summary/counts.sh` prints them again; it counts up to 22:10 or to the time given.
 
 | Number | Value | Command |
 |---|---|---|
-| commits | 1064 | `git rev-list --count 1d835ea..5dc38b6 -- .` |
-| new Lean files | 897: 724 `Road*`, 47 `Gemini*`, 124 `Dot*`, 2 others | `git diff --diff-filter=A --no-renames --name-only 1d835ea 5dc38b6 -- lean` |
+| commits | 1185 | `git rev-list --count 1d835ea..3bbbef1 -- .` |
+| new Lean files | 1066: 893 `Road*`, 47 `Gemini*`, 124 `Dot*`, 2 others | `git diff --diff-filter=A --no-renames --name-only 1d835ea 3bbbef1 -- lean` |
 | stops by a safeguard | 10 (rows 23 to 32) | `counts.sh` |
 | last full build | 16466 jobs, exit 0, at commit 4ad90e5 (17:40) | `cat lanes/main/agents-2026-12-23/unprovable-rest/scratch/build-tail.txt` |
 | own modules that import together | 1824, with the three usual axioms only | `wc -l lanes/main/agents-2026-12-23/unprovable-rest/scratch/own.txt` |
