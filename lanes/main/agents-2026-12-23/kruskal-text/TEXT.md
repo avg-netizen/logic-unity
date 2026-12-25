@@ -127,6 +127,7 @@ All names are in the Lean namespace `LogicUnity.CrossRepo.WeakBase`, except the 
 | ACA₀ does not derive (K₁) ⟹ (K₂) | `SepG.sep` | no |
 | nor does ACA₀ with induction for all formulas; Q derives "no descent of tables" and not "no descent in N₂" | `Gts.SepFG.full`, `Gts.SepFG.tco_mo` | no |
 | RCA₀: no descent in N₂ ⟹ Q* has no derivation of the empty sequent; Q does not derive this conclusion | `Gts.SepF.con_of_mo`, `Gts.SepFG.tco_con` | no |
+| ACA₀ with induction for all formulas does not derive (F) ⟹ the same finite form for the terms of (K₂); RCA₀ derives the converse | `FinSep.finite_sep`, `FinSep.fou_ftm_prv` | no |
 | ACA₀ + "E₀ is a well-order" does not derive "E is a well-order" | `SepG.next_not` | no |
 | RCA₀: E is a well-order ⟹ P* has no derivation of the empty sequent; P does not derive this conclusion | `Sep.con_of_next`, `SepG.tlx_con` | no |
 | The two laws of section 3: notations to terms, for N₁ and N₂ | `WoK.QQ_refl`, `Swo.QM_refl` | no |
@@ -142,7 +143,7 @@ All names are in the Lean namespace `LogicUnity.CrossRepo.WeakBase`, except the 
 
 **How to check.** The repository is private; one needs a copy of it. Lean 4.32.0-rc1 with mathlib; in the folder `lean`:
 
-1. `lake build LogicUnity.CrossRepo.RoadRootWeakBase LogicUnity.CrossRepo.RoadWeakBaseSepGSep LogicUnity.CrossRepo.RoadWeakBaseSepFGEnd LogicUnity.CrossRepo.RoadWeakBaseExprCodType LogicUnity.CrossRepo.RoadWeakBaseMTypePhi LogicUnity.CrossRepo.RoadWeakBaseTibCAca`
+1. `lake build LogicUnity.CrossRepo.RoadRootWeakBase LogicUnity.CrossRepo.RoadWeakBaseSepGSep LogicUnity.CrossRepo.RoadWeakBaseSepFGEnd LogicUnity.CrossRepo.RoadWeakBaseExprCodType LogicUnity.CrossRepo.RoadWeakBaseMTypePhi LogicUnity.CrossRepo.RoadWeakBaseTibCAca LogicUnity.CrossRepo.RoadWeakBaseFinSepMain`
 2. A file that imports these six modules, with `#print axioms` for each name of the table. On 24 December this was run against the existing build for all names of the table: each uses only propext, Classical.choice and Quot.sound, the three usual axioms.
 3. Lean does not check that the sentences say what this text says. For that, read the definitions: formulas and axiom systems in `RoadWeakBaseSynDef.lean`, the calculus in `RoadWeakBaseDrvDef.lean`, Peano arithmetic (`PAx`) in `RoadWeakBaseUnprovCons.lean`, (F) in `RoadWeakBaseFiniteTerms.lean`, N₁ and its order in `RoadWeakBaseExprCodStd.lean` (`Ok`, `IsOrd`), N₂ (`Mo`) in `RoadWeakBaseSwapOrdNot.lean`, and the theorems `…_std`, `tru_…`, which restate a sentence in ordinary terms.
 
