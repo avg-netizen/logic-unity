@@ -54,7 +54,7 @@ print, and I have not examined it.
 | Phyrion1343/WO-PTO-Lean | Lean: exact ordinals of some theories as ranks of single 1-Y expressions | no. 7 |
 | hzyhhzy/column-ordinal-notations-hzy | many notation systems with well-ordering proofs, some up to the ordinal of Z_ω; also candidates and pseudo-orders | background only |
 
-**Worked out since:** no. 1 in N:laver-periods (`../laver-periods/NOTE.md`, `TEXT.md`); section 2 in N:patterns-matrices; the outside projects in N:outside-z2.
+**Worked out since:** no. 1 in N:laver-periods (`../laver-periods/NOTE.md`, `TEXT.md`); section 2 in N:patterns-matrices; the outside projects in N:outside-z2 (|Z₂| = type of BM4, |Π¹ₙ-CA₀| = matrices with at most n+1 rows, and the Zermelo result on Laver tables hold as said; "type of iBLP = |Z₃|" is not established). With `PatMat.type_std_le` (N:matrix-lower) the second gives, by citation, κ_N ≥ |Π¹_{N−1}-CA₀|, once our standard matrices with N rows are known to be theirs with at most N rows (not proved in Lean).
 
 ## 3. The ten best
 
