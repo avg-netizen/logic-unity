@@ -1,0 +1,5 @@
+# I: actual cofinal terminal gain must encounter a flexible inverse cell
+**Lean-checked**, DotIClosurePositiveRepairGainCell. On an actual finite live completion path from a genuinely source-true suitable noncore row to Basic failure at arbitrarily late lower roofs, some left coordinate is not positively rigid over ANY chosen earlier parameter a with p≤a and posNext a<gain limit. Earlier cut-off only required a≤x; this eliminates all higher targets with finite rigidity guards as well. For every free positive limit at that parameter the same point lies at a flat inverse-boundary step, by exact positive rigidity/adjoint calculus. This is not assuming signed coverage at a. The next obligation is to exclude the native flexible target (or give a real incompatible example); full I remains open.
+'LogicUnity.CrossRepo.DotIClosurePositiveRepair.cofinal_gain_flexible_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.DotIClosurePositiveRepair.cofinal_gain_flat_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT:0

@@ -1,0 +1,5 @@
+# I: actual CutLimit application of least wide escape
+**Lean-checked**, DotIClosurePositiveRepairCutLadder.lean. Two successive cuts put the limiting reply strictly below the common test roof r, even if the limit equals the first cut. At that r every finite coherent prefix is true, actual finite-support ladder reflection holds, the limiting pair is a valid lower Answer but its completed row is false, and the original parent has another actual completed answer for the very same limiting request. Thus it is a genuine completion failure with fully valid coordinates, not a roof collision or a failure to satisfy the lower Answer. This is an unconditional consequence of any wide SingleEscape at a countable cut-limit, not an existence claim for such a failure. I remains open.
+
+'LogicUnity.CrossRepo.DotIClosurePositiveRepair.cut_limit_wide_escape_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT:0

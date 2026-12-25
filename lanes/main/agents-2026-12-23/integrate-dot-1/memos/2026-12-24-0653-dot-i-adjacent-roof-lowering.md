@@ -1,0 +1,7 @@
+# I: unconditional adjacent-roof lowering at the noncore wall
+**Lean-checked**. DotIClosurePositiveRepairAdjacentRoof. Load the predecessor roof into the bounded reflection test to lower Basic by one roof successor, preserving all actual pins and the extra pointer. Using inclusive proper-point reach, if the source head does not reach the successor roof, no genuine continuation can have its predecessor as a proper point. Hence full native Fact lowers to the predecessor by coinduction, with no PosCover or signed-copy hypothesis. Applies even at the exact reach wall itself. Consequently an exterior first terminal BIRTH is necessarily an INACTIVE LIMIT singleton relative root: no successor birth, only transfinite limits. This sharpens the preceding birth-root dichotomy and excludes any reactivation through finite successor steps. First death is not symmetric. I remains open.
+'LogicUnity.CrossRepo.DotIClosurePositiveRepair.refl_lower_adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.DotIClosurePositiveRepair.basic_lower_adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.DotIClosurePositiveRepair.fact_lower_adjacent_no_reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.DotIClosurePositiveRepair.first_terminal_birth_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT:0

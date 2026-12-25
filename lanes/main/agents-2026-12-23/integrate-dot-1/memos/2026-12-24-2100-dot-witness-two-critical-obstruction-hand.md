@@ -1,0 +1,15 @@
+# 2026-12-24 21:00 CST — two-critical-source obstruction to the next aligned fork (HAND)
+
+NEW PAYOFF of translated equality-band compression. Let A=2^p, B=2^(p+n), R=2^(p+2n), P=2^(p+4n), n>0, with Returns B A and Returns R A (e.g. n and 2n are powers of two dividing p). Suppose there are TWO distinct critical sources 0<c0<c1<B with Triple c0 B R and Triple c1 B R. Then **not Triple B R P**. This closes the first nonvacuous raised family case d=4, n_endpoint=16 for every permitted q, using the d=2 fork, and shows consecutive power-of-two raised forks cannot both hold. Full (F) remains open.
+
+Proof (hand, to formalize). Work at N=P+1. Assume f has signature B and acts B→R→P. Shifted small_band at input R, lower dyadic endpoint A, gives evalL P f≤2^R; unchanged at P and residue_at_jump at R+1 then force x=evalL N f=2^R−2^B.
+
+For i=0,1 choose gi with crit ci and acts ci→B→R. Shifted small_band at B (lower endpoint A) bounds evalL R gi≤2^B; unchanged at R and residue_at_jump at B+1 pin evalL (R+1) gi=2^B−2^ci. Replace gi by the canonical numeral shiftWord (2^B−2^ci−1). The replacement has the same finite evaluation at R+1 and hence exact same signature and images below R+1; lifting to N retains those exact values. At N the literal numeral of gi is vi=2^B−2^ci.
+
+Let hi=f·gi. Since f fixes ci and sends B to R and R to P, the application law gives sig hi=ci, hi(ci)=R, hi(R)=P. Shifted compression at R plus unchanged and residue_at_jump pin evalL N hi=yi=2^R−2^ci. Thus the literal cell V_(2^N)(x,vi)=yi=x+vi. Since c0<c1, 1≤v1<v1+1≤v0<2^B. The first hit of row x is beyond column 2^B, as act f B=R<N. On the first v0 columns its table entries are strictly increasing integers, starting at x+1 and ending exactly x+v0. Therefore every intermediate increment equals 1. In particular V(x,v1)=y1 and V(x,v1+1)=y1+1. Laver recursion gives V(y1,x+1)=y1+1.
+
+But at height N the row y1 has no top hit through column 2^R, because act hi(R)=P<N. Since 1<x+1≤2^R, the row is strictly increasing through x+1. Consequently V(y1,x+1)>V(y1,1)=y1+1, contradiction. No finite enumeration, no assumptions of total F for this obstruction.
+
+Application to raised q,d=4, n_endpoint=16: A=2^q, B=2^(q+4), R=2^(q+8), P=2^(q+16). Returns B A and Returns R A by Scale.divides (q divisible by 8). Triple A B R is Scale.jump (gap 4). Triple 2^(q+2) B R is exactly the previously proved Fork(q,2,8) (scale of Triple 4 16 256). Their two distinct positive sources force ¬Fork(q,4,16). Range.no_fork under Leveled then gives Every H q 4 16, not just a vacuous layout. More generally for d=2^k≥2, Fork(q,d/2,2d) supplies the second source for Triple to B=2^(q+d) and R=2^(q+2d), so it rules out Fork(q,d,4d). A false lower fork alone does not prove a higher fork false or true.
+
+Status HAND, pending compilation of shifted compression and these new modules. The proof avoids the previous failed attempt to descaling the entire table and uses only literal row recurrence, exact critical residues and finite action laws. No numerical value below ε₀ asserted (these are finite natural table indices). 

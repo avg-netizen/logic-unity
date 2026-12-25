@@ -1,0 +1,218 @@
+modules 107 constants in them 1853 reached 19472 theorems among these 13681 modules imported 9449 axioms [propext, Quot.sound, Classical.choice]
+@LogicUnity.CrossRepo.DotIClosurePositiveRepair.classIII_core_failure_or_unbounded_between : ∀ {Ω : Type u_1}
+  [inst : LinearOrder Ω] [inst_1 : WellFoundedLT Ω] (reg : LogicUnity.CrossRepo.ImageCore.Reg Ω),
+  ¬LogicUnity.CrossRepo.ImageCoreNoCrossingCollapse.PosCoreI (LogicUnity.CrossRepo.ImageCoreStageOne.stageOneI reg) →
+    ∃ a b,
+      LogicUnity.CrossRepo.ImageCoreCofinalLift.LastCut a (LogicUnity.CrossRepo.ImageCoreStageOne.stageOneI reg) ∧
+        a ≤ b ∧
+          b < LogicUnity.CrossRepo.ImageCoreStageOne.stageOneI reg ∧
+            LogicUnity.CrossRepo.ImageCorePosCollapseAndTruncation.PosCovers b
+                (LogicUnity.CrossRepo.ImageCoreStageOne.stageOneI reg) ∧
+              ¬LogicUnity.CrossRepo.ImageCorePosCollapseAndTruncation.PosCovers
+                    (LogicUnity.CrossRepo.ImageCoreCofinalLift.stepUp reg b)
+                    (LogicUnity.CrossRepo.ImageCoreStageOne.stageOneI reg) ∧
+                (LogicUnity.CrossRepo.ImageCoreNoCrossingCollapse.PosCoreI b ∨
+                  ∃ p,
+                    a < p ∧
+                      p < b ∧
+                        LogicUnity.CrossRepo.ImageCoreNoCrossingCollapse.PosCoreI p ∧
+                          ∀ (n : ℕ), ∃ y, LogicUnity.CrossRepo.ImageCoreCofinalLift.Width reg (n + 1) p y)
+'LogicUnity.CrossRepo.DotIClosurePositiveRepair.classIII_core_failure_or_unbounded_between' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@LogicUnity.CrossRepo.DotIClosurePositiveRepair.first_positive_failure_wide_loss_or_unbounded_crossing : ∀
+  {Ω : Type u_1} [inst : LinearOrder Ω] [inst_1 : WellFoundedLT Ω] (reg : LogicUnity.CrossRepo.ImageCore.Reg Ω)
+  {a b : Ω} {F : Finset Ω},
+  (Set.Iio b).Countable →
+    ¬LogicUnity.CrossRepo.ImageCoreNoCrossingCollapse.PosCoreI b →
+      LogicUnity.CrossRepo.ImageCoreCofinalLift.Cut a →
+        LogicUnity.CrossRepo.ImageCoreNoCrossingCollapse.PosCoreI a →
+          a ≤ b →
+            LogicUnity.CrossRepo.ImageCorePosCollapseAndTruncation.PosCovers b
+                (LogicUnity.CrossRepo.ImageCoreStageOne.stageOneI reg) →
+              LogicUnity.CrossRepo.DotIClosurePositiveRepair.PositiveDenied reg b F →
+                (∃ p y,
+                    a < p ∧
+                      p < b ∧
+                        LogicUnity.CrossRepo.ImageCoreNoCrossingCollapse.PosCoreI p ∧
+                          LogicUnity.CrossRepo.ImageCoreCofinalLift.Wide reg p y) ∨
+                  ∃ r p V m z,
+                    LogicUnity.CrossRepo.DotIClosureRelativeReach.RelativeRoot r ∧
+                      a < p ∧
+                        p < b ∧
+                          p < r ∧
+                            LogicUnity.CrossRepo.ImageCoreNoCrossingCollapse.PosCoreI p ∧
+                              V.head? = some p ∧
+                                LogicUnity.CrossRepo.SubtleOmega.Fact V m ∧
+                                  m + 2 ≤ V.length ∧
+                                    z ∈ V.dropLast ∧
+                                      r < z ∧
+                                        ∀ (n : ℕ), ∃ y, LogicUnity.CrossRepo.ImageCoreCofinalLift.Width reg (n + 1) p y
+'LogicUnity.CrossRepo.DotIClosurePositiveRepair.first_positive_failure_wide_loss_or_unbounded_crossing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@LogicUnity.CrossRepo.DotIClosurePositiveRepair.lower_to_finite_target : ∀ {Ω : Type u_1} [inst : LinearOrder Ω]
+  [inst_1 : WellFoundedLT Ω] (reg : LogicUnity.CrossRepo.ImageCore.Reg Ω) {q r : Ω} {l n : ℕ} {W : List Ω},
+  LogicUnity.CrossRepo.SubtleOmega.Fact (W ++ [q]) l →
+    ∀ (len : l + 1 ≤ W.length),
+      ¬LogicUnity.CrossRepo.SubtleOmega.Suitable (W ++ [q]) l →
+        ¬(l = 3 ∧ (W ++ [q]).length = 6) →
+          r ≤ q →
+            (∀ t ∈ W, t < r) →
+              r = LogicUnity.CrossRepo.ImageCoreCofinalLift.run reg W[l] (n + 1) →
+                LogicUnity.CrossRepo.SubtleOmega.Fact (W ++ [r]) l
+'LogicUnity.CrossRepo.DotIClosurePositiveRepair.lower_to_finite_target' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@LogicUnity.CrossRepo.DotRankWidthFiveReplay.over_grow : ∀ {H W V : LogicUnity.TrackA.Raw.Pat}
+  {N : LogicUnity.TrackA.Raw.Row} {b c j a k : ℕ},
+  List.length H + 1 = c →
+    List.length N = j + 2 →
+      (∀ x ∈ N, x < b) →
+        b < c →
+          3 ≤ c →
+            LogicUnity.CrossRepo.RoadRank.LinkFrame.RowsFit b c (c + j + 1) W →
+              c + (j + 1 + List.length W) = a →
+                a + List.length V = k →
+                  a < k →
+                    LogicUnity.CrossRepo.RawBLPWellFormed.Valid
+                        (H ++ LogicUnity.Lanes.AstraA7.Stages.block N b c j 0 ++ W ++ V ++
+                          [LogicUnity.CrossRepo.DotRankWidthFiveReplay.closeOver b c a k]) →
+                      LogicUnity.Lanes.AstraA2.Stable (H ++ LogicUnity.Lanes.AstraA7.Stages.block N b c j 0 ++ W ++ V) →
+                        have Z := H ++ LogicUnity.Lanes.AstraA7.Stages.block N b c j 0 ++ W ++ V;
+                        have T := LogicUnity.CrossRepo.RawBLPWellFormed.inserted Z (List.getD N (j + 1) 0) a;
+                        LogicUnity.TrackA.Raw.case
+                              (Z ++ [LogicUnity.CrossRepo.DotRankWidthFiveReplay.closeOver b c a k]) =
+                            LogicUnity.TrackA.Raw.Case.M ∧
+                          LogicUnity.TrackA.Raw.M
+                              (Z ++ [LogicUnity.CrossRepo.DotRankWidthFiveReplay.closeOver b c a k]) =
+                            some
+                              (Z ++
+                                (LogicUnity.Lanes.AstraA7.Stages.block
+                                    (N ++ List.insertionSort (fun x1 x2 => x1 ≤ x2) T) a k (j + T.length) 0 ++
+                                  List.map
+                                    (LogicUnity.TrackA.Raw.mapRow
+                                      (LogicUnity.CrossRepo.DotRankWidthFiveReplay.raiseOver b c a k (c + j + 1)
+                                        T.length))
+                                    W))
+'LogicUnity.CrossRepo.DotRankWidthFiveReplay.over_grow' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LogicUnity.CrossRepo.DotRankWidthFiveReplay.close2_grow : ∀ {H W : LogicUnity.TrackA.Raw.Pat}
+  {N : LogicUnity.TrackA.Raw.Row} {b c j a : ℕ},
+  List.length H + 1 = c →
+    List.length N = j + 2 →
+      (∀ x ∈ N, x < b) →
+        b < c →
+          3 ≤ c →
+            LogicUnity.CrossRepo.RoadRank.LinkFrame.RowsFit b c (c + j + 1) W →
+              c + (j + 1 + List.length W) = a →
+                LogicUnity.CrossRepo.RawBLPWellFormed.Valid
+                    (H ++ LogicUnity.Lanes.AstraA7.Stages.block N b c j 0 ++ W ++
+                      [LogicUnity.Lanes.AstraA7.Stages.pair b c a,
+                        LogicUnity.CrossRepo.DotRankWidthFiveReplay.close2 b c a]) →
+                  LogicUnity.Lanes.AstraA2.Stable
+                      (H ++ LogicUnity.Lanes.AstraA7.Stages.block N b c j 0 ++ W ++
+                        [LogicUnity.Lanes.AstraA7.Stages.pair b c a]) →
+                    have Z :=
+                      H ++ LogicUnity.Lanes.AstraA7.Stages.block N b c j 0 ++ W ++
+                        [LogicUnity.Lanes.AstraA7.Stages.pair b c a];
+                    LogicUnity.TrackA.Raw.case (Z ++ [LogicUnity.CrossRepo.DotRankWidthFiveReplay.close2 b c a]) =
+                        LogicUnity.TrackA.Raw.Case.M ∧
+                      LogicUnity.TrackA.Raw.M (Z ++ [LogicUnity.CrossRepo.DotRankWidthFiveReplay.close2 b c a]) =
+                        some
+                          (Z ++
+                            (LogicUnity.Lanes.AstraA7.Stages.block (N ++ [b, c]) a (a + 1) (j + 2) 0 ++
+                              List.map
+                                (LogicUnity.TrackA.Raw.mapRow
+                                  (LogicUnity.CrossRepo.DotRankWidthFiveReplay.raise2 b c (c + j + 1) a))
+                                W))
+'LogicUnity.CrossRepo.DotRankWidthFiveReplay.close2_grow' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LogicUnity.CrossRepo.DotRankWidthFiveReplay.ladder_decorated_ranked : ∀ {H P Q : LogicUnity.TrackA.Raw.Pat}
+  {u : LogicUnity.CrossRepo.DotRankWidthFiveReplay.Header} {p : ℕ} {β : Ordinal.{0}},
+  LogicUnity.CrossRepo.DotRankWidthFiveReplay.Ladder H u →
+    LogicUnity.CrossRepo.RawBLPWellFormed.Valid H →
+      LogicUnity.Lanes.AstraA2.Stable H →
+        LogicUnity.TrackA.Raw.HasRankRaw H β →
+          p = List.length H + 1 →
+            u.h < p →
+              u.d < p →
+                LogicUnity.CrossRepo.DotRankWidthFiveSeam.Generic.Aligned
+                    (LogicUnity.CrossRepo.DotRankWidthFiveSeam.Typed.PairRel p u.h u.b u.c u.d) H P Q →
+                  LogicUnity.CrossRepo.RawBLPWellFormed.Valid P →
+                    ∃ w α,
+                      LogicUnity.CrossRepo.RawPairEncoding.Allowed w ∧
+                        LogicUnity.TrackA.Raw.HasRankRaw (LogicUnity.CrossRepo.RawPairEncoding.encode w) α ∧
+                          LogicUnity.TrackA.Raw.HasRankRaw P (β + α)
+'LogicUnity.CrossRepo.DotRankWidthFiveReplay.ladder_decorated_ranked' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.dot_block_relayHistory : ∀
+  {w : LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.World} {x : w.Ctx}
+  {D : LogicUnity.TrackA.Raw.Pat} {b c : ℕ},
+  LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Persistent w →
+    LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Block w x b c D →
+      ∀ (bs : List Bool),
+        LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Block w x b c
+          (LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.dot_relayHistory
+            b c D bs)
+'LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.dot_block_relayHistory' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.dot_route_frames : ∀
+  (q : ℕ)
+  (X :
+    LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.DotNativeDonor)
+  (o : LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Site) (C : List ℕ)
+  (p : ℕ),
+  LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.DotNativePrior
+      X o →
+    X.older.length ≤ C.length →
+      LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.Allows
+        (LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.rooted
+          C.length)
+        o C p
+        (LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.dotRouteStage
+          X o C p q)
+'LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.dot_route_frames' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@LogicUnity.CrossRepo.DotWitnessRaisedBand.two_sources_no_fork : ∀ {p n c₀ c₁ : ℕ},
+  LogicUnity.CrossRepo.RealizeTapePointwise.Returns (2 ^ (p + n)) (2 ^ p) →
+    LogicUnity.CrossRepo.RealizeTapePointwise.Returns (2 ^ (p + n + n)) (2 ^ p) →
+      0 < c₀ →
+        c₀ < c₁ →
+          c₁ < 2 ^ (p + n) →
+            LogicUnity.CrossRepo.RealizeTapePointwise.Triple c₀ (2 ^ (p + n)) (2 ^ (p + n + n)) →
+              LogicUnity.CrossRepo.RealizeTapePointwise.Triple c₁ (2 ^ (p + n)) (2 ^ (p + n + n)) →
+                ¬LogicUnity.CrossRepo.RealizeTapePointwise.Triple (2 ^ (p + n)) (2 ^ (p + n + n))
+                    (2 ^ (p + n + n + n + n))
+'LogicUnity.CrossRepo.DotWitnessRaisedBand.two_sources_no_fork' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@LogicUnity.CrossRepo.DotWitnessRaisedBand.no_fork_four : ∀ {q : ℕ},
+  LogicUnity.CrossRepo.RealizeCompletion.Raised.Range q 4 16 →
+    ¬LogicUnity.CrossRepo.RealizeCompletion.Raised.Fork q 4 16
+'LogicUnity.CrossRepo.DotWitnessRaisedBand.no_fork_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LogicUnity.CrossRepo.DotWitnessRaisedBand.every_four_sixteen : ∀ {q : ℕ},
+  LogicUnity.CrossRepo.RealizeCompletion.Raised.Range q 4 16 →
+    ∀ (H : LogicUnity.CrossRepo.AppDyadicCritical.Leveled), LogicUnity.CrossRepo.RealizeCompletion.Raised.Every H q 4 16
+'LogicUnity.CrossRepo.DotWitnessRaisedBand.every_four_sixteen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@LogicUnity.CrossRepo.DotWitnessRaisedBand.consecutive_every : ∀ {q d : ℕ},
+  LogicUnity.CrossRepo.RealizeCompletion.Raised.Range q d (4 * d) →
+    LogicUnity.CrossRepo.RealizeCompletion.Raised.Range q (2 * d) (8 * d) →
+      ∀ (H : LogicUnity.CrossRepo.AppDyadicCritical.Leveled),
+        LogicUnity.CrossRepo.RealizeCompletion.Raised.Every H q d (4 * d) ∨
+          LogicUnity.CrossRepo.RealizeCompletion.Raised.Every H q (2 * d) (8 * d)
+'LogicUnity.CrossRepo.DotWitnessRaisedBand.consecutive_every' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LogicUnity.CrossRepo.DotWitnessRaisedBand.second_source_iff : ∀ {q k : ℕ},
+  2 ^ (k + 3) ∣ q →
+    ((∃ c,
+        0 < c ∧
+          c < 2 ^ (q + 2 ^ (k + 1)) ∧
+            c ≠ 2 ^ q ∧
+              LogicUnity.CrossRepo.RealizeTapePointwise.Triple c (2 ^ (q + 2 ^ (k + 1)))
+                (2 ^ (q + 2 ^ (k + 1) + 2 ^ (k + 1)))) ↔
+      LogicUnity.CrossRepo.RealizeTapePointwise.Triple (2 ^ (q + 2 ^ k)) (2 ^ (q + 2 ^ (k + 1)))
+        (2 ^ (q + 2 ^ (k + 1) + 2 ^ (k + 1))))
+'LogicUnity.CrossRepo.DotWitnessRaisedBand.second_source_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

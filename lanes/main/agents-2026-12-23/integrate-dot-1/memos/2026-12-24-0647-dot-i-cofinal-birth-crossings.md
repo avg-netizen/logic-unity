@@ -1,0 +1,7 @@
+# I: actual noncore gain decomposes into singleton births and old-core crossings
+**Lean-checked**. DotIClosurePositiveRepairBirthGain. A cofinal positive gain beyond the whole source component splits: if true roofs also recur cofinally, the cofinal birth roots are singleton relative roots; otherwise there is a first such birth at or beyond the gain boundary with every earlier roof after one cutoff false. At the actual noncore posNext(b) cap, in the co-recurrent branch, every sufficiently late singleton birth can be chosen at a relative root with an actual nontrivial older positive-core-headed proper crossing (head < b). Thus gain births and core crossings must coexist at the SAME points, not unrelated heights. Existing residual only gave arbitrary cofinal relative roots. This is a direct native configuration for the next attack, not a proof that it cannot exist. I remains open.
+'LogicUnity.CrossRepo.DotIClosurePositiveRepair.terminal_next_birth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.DotIClosurePositiveRepair.cofinal_terminal_gain_birth_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.DotIClosurePositiveRepair.final_band_root_old_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.DotIClosurePositiveRepair.actual_cap_cofinal_birth_crossings' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT:0

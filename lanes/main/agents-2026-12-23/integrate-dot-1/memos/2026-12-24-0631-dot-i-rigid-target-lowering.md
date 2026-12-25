@@ -1,0 +1,6 @@
+# I: terminal completion lower with guarded targets instead of full parameter
+**Lean-checked**, DotIClosurePositiveRepairRigidLower. The native paired reflection lowers at a smaller parameter a when the fixed prefix lies below a and every actual left pin has an individual finite positive rigidity guard. All guards are collected in a finite joint test. Coinduction then lowers the ENTIRE noncore terminal completion game provided the original left pins and the future request gap are rigid over a. There is no assumption that unrelated points among the original left coordinates, all right receivers, or arbitrary test inputs are fixed. This extends the first-pivot cover to finite guard pinning; no uniform finite guard bound is needed. Conditional on the guards, which must now be constructed or their failure identified; I remains open.
+'LogicUnity.CrossRepo.DotIClosurePositiveRepair.prefl_lower_rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.DotIClosurePositiveRepair.basic_paired_lower_rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.DotIClosurePositiveRepair.terminal_lower_rigid_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT:0
