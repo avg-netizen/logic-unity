@@ -1,0 +1,150 @@
+modules 31 constants 354 with other axioms []
+@boost_stage : ∀ {R : OriginalProblems.Patterns.Rows},
+  OriginalProblems.Patterns.presents (fun x => x ≤ 3) false R →
+    ∀ {T z i : LogicUnity.CrossRepo.DotWalls3Transfinite.O},
+      LogicUnity.CrossRepo.R3FirstReduct.RowTargetsAbove R 3 T →
+        z < T →
+          R 3 z T →
+            0 < i →
+              i < boostLimit →
+                WallStage R 3 (towerM T i) (indexedR R (LogicUnity.CrossRepo.RnGeneralCoreHierarchy.coreBoundN 3) T i)
+@boost_wall_actual_index : ∀ {R : OriginalProblems.Patterns.Rows},
+  OriginalProblems.Patterns.presents (fun x => x ≤ 3) false R →
+    ∀ {T z i : LogicUnity.CrossRepo.DotWalls3Transfinite.O},
+      LogicUnity.CrossRepo.R3FirstReduct.RowTargetsAbove R 3 T →
+        z < T →
+          R 3 z T →
+            i < boostLimit →
+              towerM (Proofs.N61.canonicalAnswer 2) i <
+                  LogicUnity.CrossRepo.RnGeneralCarlsonRecurrence.thetaB R
+                    (LogicUnity.CrossRepo.RnGeneralCoreHierarchy.coreBoundN 3) ∧
+                LogicUnity.CrossRepo.RnGeneralCarlsonRecurrence.lhB R
+                    (LogicUnity.CrossRepo.RnGeneralCoreHierarchy.coreBoundN 3)
+                    (towerM (Proofs.N61.canonicalAnswer 2) i) =
+                  indexedWall R (LogicUnity.CrossRepo.RnGeneralCoreHierarchy.coreBoundN 3) T i
+@R3_compare_through_epsilon_root_omega : ∀ {R : OriginalProblems.Patterns.Rows},
+  OriginalProblems.Patterns.presents (fun x => x ≤ 3) false R →
+    ∀ {T z x y : LogicUnity.CrossRepo.DotWalls3Transfinite.O},
+      LogicUnity.CrossRepo.R3FirstReduct.RowTargetsAbove R 3 T →
+        z < T →
+          R 3 z T →
+            x < y →
+              y < epsilonRoot T * Ordinal.omega0 →
+                ∃ v, ComponentRead T x y v ∧ ∀ (k : ℕ), 1 ≤ k → k ≤ 3 → (R k x y ↔ RowAnswer.baseHolds z T k v)
+@rowThree_chain_middle_ge_epsilon_root_omega : ∀ {R : OriginalProblems.Patterns.Rows},
+  OriginalProblems.Patterns.presents (fun x => x ≤ 3) false R →
+    ∀ {T z x y c : LogicUnity.CrossRepo.DotWalls3Transfinite.O},
+      LogicUnity.CrossRepo.R3FirstReduct.RowTargetsAbove R 3 T →
+        z < T → R 3 z T → x < y → y < c → R 3 x y → R 3 y c → epsilonRoot T * Ordinal.omega0 ≤ y
+@boost_first_roof_absorbs_root : ∀ {R : OriginalProblems.Patterns.Rows},
+  OriginalProblems.Patterns.presents (fun x => x ≤ 3) false R →
+    ∀ {T z : LogicUnity.CrossRepo.DotWalls3Transfinite.O},
+      LogicUnity.CrossRepo.R3FirstReduct.RowTargetsAbove R 3 T →
+        z < T →
+          R 3 z T →
+            T * boostLimit +
+                LogicUnity.CrossRepo.RnGeneralCarlsonRecurrence.lhB R
+                  (LogicUnity.CrossRepo.RnGeneralCoreHierarchy.coreBoundN 3) boostLimit =
+              LogicUnity.CrossRepo.RnGeneralCarlsonRecurrence.lhB R
+                (LogicUnity.CrossRepo.RnGeneralCoreHierarchy.coreBoundN 3) boostLimit
+@local_hardWallConverse_before_first_new_roof : ∀ {R : OriginalProblems.Patterns.Rows},
+  OriginalProblems.Patterns.presents (fun x => x ≤ 3) false R →
+    ∀ {T z y : LogicUnity.CrossRepo.DotWalls3Transfinite.O},
+      LogicUnity.CrossRepo.R3FirstReduct.RowTargetsAbove R 3 T →
+        z < T →
+          R 3 z T →
+            y <
+                LogicUnity.CrossRepo.RnGeneralCarlsonRecurrence.lhB R
+                  (LogicUnity.CrossRepo.RnGeneralCoreHierarchy.coreBoundN 3) boostLimit →
+              LogicUnity.CrossRepo.RnSerialCalibration.HardWall R y →
+                y ∈ LogicUnity.CrossRepo.RnSignedWallLemma.PosMinSet R 3
+@least_missing_wall_index_epsilon : ∀ {n : ℕ},
+  2 ≤ n →
+    ∀ {H₀ : LogicUnity.CrossRepo.DotWalls3Transfinite.O},
+      H₀ < LogicUnity.CrossRepo.RnGeneralCoreHierarchy.coreBoundN n →
+        LogicUnity.CrossRepo.Walls3GlobalBoundBarrier.IsLeastNonPosWall (Proofs.N27.canon (fun x => x ≤ n) false) n H₀ →
+          ∃
+            lam <
+              LogicUnity.CrossRepo.RnGeneralCarlsonRecurrence.thetaB (Proofs.N27.canon (fun x => x ≤ n) false)
+                (LogicUnity.CrossRepo.RnGeneralCoreHierarchy.coreBoundN n),
+            LogicUnity.CrossRepo.RnGeneralCarlsonRecurrence.lhB (Proofs.N27.canon (fun x => x ≤ n) false)
+                  (LogicUnity.CrossRepo.RnGeneralCoreHierarchy.coreBoundN n) lam =
+                H₀ ∧
+              Ordinal.omega0 ^ lam = lam
+@converse_iff_epsilon : ∀ {n : ℕ},
+  2 ≤ n →
+    (LogicUnity.CrossRepo.RnGeneralKappaRecursion.HardWallConverseN n ↔
+      ∀
+        i <
+          LogicUnity.CrossRepo.RnGeneralCarlsonRecurrence.thetaB (Proofs.N27.canon (fun x => x ≤ n) false)
+            (LogicUnity.CrossRepo.RnGeneralCoreHierarchy.coreBoundN n),
+        Ordinal.omega0 ^ i = i →
+          LogicUnity.CrossRepo.RnGeneralCarlsonRecurrence.lhB (Proofs.N27.canon (fun x => x ≤ n) false)
+              (LogicUnity.CrossRepo.RnGeneralCoreHierarchy.coreBoundN n) i ∈
+            Proofs.N61.canonicalRange n)
+converse_three_iff : LogicUnity.CrossRepo.RnGeneralKappaRecursion.HardWallConverseN 3 ↔
+  ∀
+    i <
+      LogicUnity.CrossRepo.RnGeneralCarlsonRecurrence.thetaB (Proofs.N27.canon (fun x => x ≤ 3) false)
+        (LogicUnity.CrossRepo.RnGeneralCoreHierarchy.coreBoundN 3),
+    boostLimit ≤ i →
+      Ordinal.omega0 ^ i = i →
+        LogicUnity.CrossRepo.RnGeneralCarlsonRecurrence.lhB (Proofs.N27.canon (fun x => x ≤ 3) false)
+            (LogicUnity.CrossRepo.RnGeneralCoreHierarchy.coreBoundN 3) i ∈
+          Proofs.N61.canonicalRange 3
+@nested_ge : ∀ {R : OriginalProblems.Patterns.Rows},
+  OriginalProblems.Patterns.presents (fun x => x ≤ 3) false R →
+    ∀ {T z x a t y : LogicUnity.CrossRepo.RoadWalls3FirstRoof.O},
+      LogicUnity.CrossRepo.R3FirstReduct.RowTargetsAbove R 3 T →
+        z < T → R 3 z T → x < a → a < t → t < y → R 2 x y → R 3 a t → epsilonRoot T * Ordinal.omega0 ≤ y
+@first_roof_gt : ∀ {R : OriginalProblems.Patterns.Rows},
+  OriginalProblems.Patterns.presents (fun x => x ≤ 3) false R →
+    ∀ {T z : LogicUnity.CrossRepo.RoadWalls3FirstRoof.O},
+      LogicUnity.CrossRepo.R3FirstReduct.RowTargetsAbove R 3 T →
+        z < T →
+          R 3 z T →
+            epsilonRoot T * Ordinal.omega0 <
+              LogicUnity.CrossRepo.RnGeneralCarlsonRecurrence.lhB R
+                (LogicUnity.CrossRepo.RnGeneralCoreHierarchy.coreBoundN 3) boostLimit
+@first_roof_le_nested : ∀ {R : OriginalProblems.Patterns.Rows},
+  OriginalProblems.Patterns.presents (fun x => x ≤ 3) false R →
+    ∀ {T z : LogicUnity.CrossRepo.RoadWalls3FirstRoof.O},
+      LogicUnity.CrossRepo.R3FirstReduct.RowTargetsAbove R 3 T →
+        z < T →
+          R 3 z T →
+            LogicUnity.CrossRepo.RnGeneralCarlsonRecurrence.lhB R
+                (LogicUnity.CrossRepo.RnGeneralCoreHierarchy.coreBoundN 3) boostLimit ≤
+              Proofs.N61.canonicalValue 3 nest
+@first_roof_eq_nested : ∀ {R : OriginalProblems.Patterns.Rows},
+  OriginalProblems.Patterns.presents (fun x => x ≤ 3) false R →
+    ∀ {T z : LogicUnity.CrossRepo.RoadWalls3FirstRoof.O},
+      LogicUnity.CrossRepo.R3FirstReduct.RowTargetsAbove R 3 T →
+        z < T →
+          R 3 z T →
+            (∀ (y : LogicUnity.CrossRepo.DotWalls3Transfinite.O),
+                epsilonRoot T * Ordinal.omega0 < y →
+                  y < Proofs.N61.canonicalValue 3 nest → ¬LogicUnity.CrossRepo.RnSerialCalibration.HardWall R y) →
+              LogicUnity.CrossRepo.RnGeneralCarlsonRecurrence.lhB R
+                    (LogicUnity.CrossRepo.RnGeneralCoreHierarchy.coreBoundN 3) boostLimit =
+                  Proofs.N61.canonicalValue 3 nest ∧
+                LogicUnity.CrossRepo.RnGeneralCarlsonRecurrence.lhB R
+                    (LogicUnity.CrossRepo.RnGeneralCoreHierarchy.coreBoundN 3) boostLimit ∈
+                  Proofs.N61.canonicalRange 3
+@next_missing : ∀ {T z H₀ : LogicUnity.CrossRepo.RoadWalls3FirstRoof.O},
+  LogicUnity.CrossRepo.R3FirstReduct.RowTargetsAbove (Proofs.N27.canon (fun x => x ≤ 3) false) 3 T →
+    z < T →
+      Proofs.N27.canon (fun x => x ≤ 3) false 3 z T →
+        LogicUnity.CrossRepo.RnGeneralCarlsonRecurrence.lhB (Proofs.N27.canon (fun x => x ≤ 3) false)
+              (LogicUnity.CrossRepo.RnGeneralCoreHierarchy.coreBoundN 3) boostLimit ∈
+            Proofs.N61.canonicalRange 3 →
+          H₀ < LogicUnity.CrossRepo.RnGeneralCoreHierarchy.coreBoundN 3 →
+            LogicUnity.CrossRepo.Walls3GlobalBoundBarrier.IsLeastNonPosWall (Proofs.N27.canon (fun x => x ≤ 3) false) 3
+                H₀ →
+              ∃
+                i <
+                  LogicUnity.CrossRepo.RnGeneralCarlsonRecurrence.thetaB (Proofs.N27.canon (fun x => x ≤ 3) false)
+                    (LogicUnity.CrossRepo.RnGeneralCoreHierarchy.coreBoundN 3),
+                LogicUnity.CrossRepo.RnGeneralCarlsonRecurrence.lhB (Proofs.N27.canon (fun x => x ≤ 3) false)
+                      (LogicUnity.CrossRepo.RnGeneralCoreHierarchy.coreBoundN 3) i =
+                    H₀ ∧
+                  boostLimit < i ∧ Ordinal.omega0 ^ i = i

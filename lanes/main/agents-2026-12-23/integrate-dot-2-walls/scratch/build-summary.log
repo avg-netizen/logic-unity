@@ -1,0 +1,63 @@
+Build completed successfully (5489 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 295900 kB
+wallStage_succ' depends on axioms: [propext, choice, Quot.sound]
+wallStage_limit' depends on axioms: [propext, choice, Quot.sound]
+R3_wallStage_transfinite' depends on axioms: [propext, choice, Quot.sound]
+R3_wallStage_at_R2Answer' depends on axioms: [propext, choice, Quot.sound]
+R3_first_target_stage_at_R2Answer' depends on axioms: [propext,
+walls3_counterexample_root_gt_R2_exponential' depends on axioms: [propext,
+towerWallStage' depends on axioms: [propext, choice, Quot.sound]
+TowerHardMark.hard' depends on axioms: [propext, choice, Quot.sound]
+TowerRead.sound' depends on axioms: [propext, choice, Quot.sound]
+TowerRead.output_bounded' depends on axioms: [propext, choice, Quot.sound]
+TowerRead.total_at_stage' depends on axioms: [propext, choice, Quot.sound]
+R3_compare_through_R2_exponential' depends on axioms: [propext,
+R3_compare_by_R2_first_edge' depends on axioms: [propext, choice, Quot.sound]
+local_hardWallConverse_R2_exponential' depends on axioms: [propext,
+base_calculator_checks' depends on axioms: [propext, choice, Quot.sound]
+least_missing_wall_index_epsilon' depends on axioms: [propext,
+first_target_index' depends on axioms: [propext, choice, Quot.sound]
+least_missing_R3_index_strictly_above_R2' depends on axioms: [propext,
+stage_index_cofinal' depends on axioms: [propext, choice, Quot.sound]
+stage_index_succ' depends on axioms: [propext, choice, Quot.sound]
+towerWall_at_actual_index' depends on axioms: [propext, choice, Quot.sound]
+wallStage_indexed_general' depends on axioms: [propext, choice, Quot.sound]
+indexed_tower_complete' depends on axioms: [propext, choice, Quot.sound]
+indexed_tower_actual_index' depends on axioms: [propext, choice, Quot.sound]
+bootstrap_initial' depends on axioms: [propext, choice, Quot.sound]
+bootstrap_step' depends on axioms: [propext, choice, Quot.sound]
+boostLimit_epsilon' depends on axioms: [propext, choice, Quot.sound]
+local_hardWallConverse_next_epsilon' depends on axioms: [propext,
+least_wall_root_at_least_next_epsilon' depends on axioms: [propext,
+boost_stage' depends on axioms: [propext, choice, Quot.sound]
+boost_wall_actual_index' depends on axioms: [propext, choice, Quot.sound]
+exponent_lt_boost_index' depends on axioms: [propext, choice, Quot.sound]
+lhB_eq_lhValN_two_below_first' depends on axioms: [propext,
+WallEval.sound' depends on axioms: [propext, choice, Quot.sound]
+WallEval.total' depends on axioms: [propext, choice, Quot.sound]
+GlobalRead.sound' depends on axioms: [propext, choice, Quot.sound]
+GlobalRead.output_bounded' depends on axioms: [propext, choice, Quot.sound]
+GlobalRead.total' depends on axioms: [propext, choice, Quot.sound]
+R3_global_compare_by_R2_first_edge' depends on axioms: [propext,
+GlobalRead.no_outgoing_three' depends on axioms: [propext,
+rowThree_chain_middle_ge_boost' depends on axioms: [propext,
+boost_frontier_is_wall_sup' depends on axioms: [propext, choice, Quot.sound]
+boost_frontier_min1' depends on axioms: [propext, choice, Quot.sound]
+boost_frontier_kappa' depends on axioms: [propext, choice, Quot.sound]
+triple_middle_gt_frontier' depends on axioms: [propext, choice, Quot.sound]
+canonical_triple_beyond_boost' depends on axioms: [propext,
+boost_frontier_in_domain' depends on axioms: [propext, choice, Quot.sound]
+boost_frontier_kappa_unconditional' depends on axioms: [propext,
+boost_frontier_reach_double' depends on axioms: [propext, choice, Quot.sound]
+boost_first_roof_absorbs_root' depends on axioms: [propext,
+boost_first_roof_ge_root_omega' depends on axioms: [propext,
+local_hardWallConverse_before_first_new_roof' depends on axioms: [propext,
+local_hardWallConverse_root_omega' depends on axioms: [propext,
+ComponentRead.total' depends on axioms: [propext, choice, Quot.sound]
+ComponentRead.sound' depends on axioms: [propext, choice, Quot.sound]
+R3_compare_through_epsilon_root_omega' depends on axioms: [propext,
+ComponentRead.no_outgoing_three' depends on axioms: [propext,
+rowThree_chain_middle_ge_epsilon_root_omega' depends on axioms: [propext,
+
+Build completed successfully (5490 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 330640 kB
