@@ -1129,7 +1129,7 @@ Each of the ten was compiled once without the import, without an error. Nothing 
 
 ## 5. The other modules, all tracks
 
-Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. This section lists the 1278 other modules `Road*.lean`, one line each: the title in the head of the file and the first theorem or definition named there. It is made by `lanes/main/agents-2026-12-23/last-build/scratch/modules.py`; what rests on these modules is not computed. "+" means: added after 24 December, 11:27. Whose draft or operations a module uses is said for the modules with "+", and for a few others, where the head of the file or a note says it; some modules of the last part, from before 22 December, may be by other agents. For what is by Gemini or Dot among the *imports*, see the heads of the root files `RoadRoot*.lean`; these build whole tracks, `RoadRootRest` the modules outside the five tracks, and are not listed here.
+Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. This section lists the 1312 other modules `Road*.lean`, one line each: the title in the head of the file and the first theorem or definition named there. It is made by `lanes/main/agents-2026-12-23/last-build/scratch/modules.py`; what rests on these modules is not computed. "+" means: added after 24 December, 11:27. Whose draft or operations a module uses is said for the modules with "+", and for a few others, where the head of the file or a note says it; some modules of the last part, from before 22 December, may be by other agents. For what is by Gemini or Dot among the *imports*, see the heads of the root files `RoadRoot*.lean`; these build whole tracks, `RoadRootRest` the modules outside the five tracks, and are not listed here.
 
 ### 5.1 CROSS-ROOT without one measure and Track A (69)
 
@@ -1637,7 +1637,7 @@ Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. T
 - **`MainTrackTwrProgram`** A program for the rule. `run_read`
 - **`MainTrackTwrRule`** The rule on finite diagrams for the towered action. `Tower.map_id`
 
-### 5.7 RCA₀ and stronger theories (WEAK BASE) (663)
+### 5.7 RCA₀ and stronger theories (WEAK BASE) (692)
 
 - **`RoadWeakBaseBasOrd`** Tapes over any base step, part 3: the order of the canonical tapes, in every model of RCA₀. `tp_lin`
 - **`RoadWeakBaseBasRead`** Tapes over any base step, part 2: unique reading over the step S, in every model of RCA₀. `unique_reading`
@@ -1748,6 +1748,14 @@ Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. T
 - **`RoadWeakBaseFinCanonStd`** Finite objects: on ℕ the coded canonical source is the one of the chain. `can_std`
 - **`RoadWeakBaseFinChain`** The principle KT(Σ) excludes descending sequences of sources, in every model of RCA₀ (section 10 of the paper proof). `no_descent_src`
 - **`RoadWeakBaseFinCmp`** Finite objects: the comparator in every model of RCA₀.
+- **`RoadWeakBaseFinCodHt`** + The finite form for canonical codes: heights of the names, and the sizes of their values. `qs_v`
+- **`RoadWeakBaseFinCodLab`** + The finite form for canonical codes: the height of a quotient of a set of labels. `hv_quo`
+- **`RoadWeakBaseFinCodLow`** + The finite form of covering for canonical codes implies the finite form for descents in M_ℓ. `rows_fk`
+- **`RoadWeakBaseFinCodMain`** + The finite form of covering for canonical codes is the finite form for descents in M_ℓ, and the finite ladder. `flc_iff_sml`
+- **`RoadWeakBaseFinCodPi2`** + The finite forms for terms and for canonical codes as sentences ∀k ∃w θ with bounded θ. `flcPi2`
+- **`RoadWeakBaseFinCodQuo`** + The finite form for canonical codes: the height of a quotient of a name. `hw_qq`
+- **`RoadWeakBaseFinCodSen`** + The finite form of covering for canonical codes, as a sentence without a set variable. `Flc`
+- **`RoadWeakBaseFinCodUp`** + The finite form for descents in M_ℓ implies the finite form of covering for canonical codes. `good_of_sml`
 - **`RoadWeakBaseFinCover`** Finite objects: an embedding of the trees does not lower the value, in every model of RCA₀ (section 7 of the paper proof). `sr_sh`
 - **`RoadWeakBaseFinGamCod`** + Transfinite induction along the system M_ℓ with heights in M_Γ: codes of formulas.
 - **`RoadWeakBaseFinGamCode`** + Transfinite induction along the system M_ℓ with heights in M_Γ: sizes of codes.
@@ -1961,11 +1969,29 @@ Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. T
 - **`RoadWeakBaseKtOrdF`** + The lower side for all terms over c, g, h, k, f: the system F, the map to the terms, and fuSent ⟹ ftSent over RCA₀. `Fts`
 - **`RoadWeakBaseKtOrdK`** + The lower side for Kruskal's theorem over Σ: the system K, the map to the trees, and ktSent ⟹ kkSent over RCA₀. `Kks`
 - **`RoadWeakBaseKtOrdTop`** + The systems M_Γ, F and K one above the other. `mg_kapF`
+- **`RoadWeakBaseKtUpCDrv`** + Second-order arithmetic on codes with the rule of transfinite induction along the system K, in every model of RCA₀. `lc_eq`
+- **`RoadWeakBaseKtUpCEnd`** + Kruskal's theorem for the trees over Σ, KT(Σ), is not derivable from the well-order of K, in ACA₀ with induction for all formulas. `con_kp_prv`
+- **`RoadWeakBaseKtUpCFal`** + The system S with transfinite induction along the system K: a closed tree for each instance of a true formula ¬Λ(m,n), in every model of RCA₀. `fq_spec`
+- **`RoadWeakBaseKtUpCGMain`** + Gödel's second theorem for ACA₀ with induction for all formulas and transfinite induction along the system K. `dt_ti`
+- **`RoadWeakBaseKtUpCGPi`** + The derivations of S with the rule TI along the system K as ∃z θ, and the consistency as ∀z θ. `pDer`
+- **`RoadWeakBaseKtUpCGThy`** + ACA₀ with induction for all formulas and transfinite induction along the system K. `TKk`
+- **`RoadWeakBaseKtUpCOrd`** + Transfinite induction along the system K, part 1: membership in K is given by formulas ∃x θ, θ bounded. `pKk`
+- **`RoadWeakBaseKtUpCRed`** + The system S with transfinite induction along the system K: the reduction, in every model of RCA₀. `step_ti`
+- **`RoadWeakBaseKtUpCSum`** + The heights of the reduction in K⁺, in every model of RCA₀. `pos_lt`
+- **`RoadWeakBaseKtUpCTop`** + The systems K and K⁺ one above the other. `kk_w0`
+- **`RoadWeakBaseKtUpCTre`** + The system S with transfinite induction along the system K: closed trees, their end sequents and heights, in every model of RCA₀. `NL`
+- **`RoadWeakBaseKtUpLow`** + The lower side for Kruskal's theorem over Σ with all four atoms: the system K⁺, the map to the trees, and ktSent ⟹ kpSent over RCA₀. `Kps`
+- **`RoadWeakBaseKtUpName`** + The upper side for Kruskal's theorem over Σ, part 1: names for sets of trees. `quo_memT`
+- **`RoadWeakBaseKtUpSen`** + The upper side for Kruskal's theorem over Σ, part 3: the sentences, and the derivation in RCA₀. `Uni.kp_kt_prv`
+- **`RoadWeakBaseKtUpVal`** + The upper side for Kruskal's theorem over Σ, part 2: the values of the names, in the system K⁺. `om`
 - **`RoadWeakBaseKtcLow`** The case of Kruskal's theorem, part 4: from recognized tapes to terms, in every model of RCA₀. `G_leg`
 - **`RoadWeakBaseKtcSen`** The case of Kruskal's theorem, part 5: the sentences, and derivations in RCA₀. `ntSent`
 - **`RoadWeakBaseKtcTree`** The case of Kruskal's theorem, part 1: small signatures, and trees of sources as terms of a small signature, in every model of RCA₀. `Nt`
 - **`RoadWeakBaseKtcUp`** The case of Kruskal's theorem, part 2: from terms to recognized tapes, in every model of RCA₀. `D_refl`
 - **`RoadWeakBaseKtcWord`** The case of Kruskal's theorem, part 3: words that write a label into an exponent, in every model of RCA₀. `rd_Bw`
+- **`RoadWeakBaseLadOrdGen`** + The order types of the ladder, part 2: one theorem for all systems. `cE_r`
+- **`RoadWeakBaseLadOrdOrd`** + The order types of the ladder, part 1: the ordinals. `R_gt_a`
+- **`RoadWeakBaseLadOrdType`** + The order types of the ladder, part 3: M_ℓ, M_Γ, F, K and K⁺. `ml_type`
 - **`RoadWeakBaseLgsStd`** On ℕ the legal sources of the models are the legal sources of the library. `lg_bij`
 - **`RoadWeakBaseLinCod`** RCA₀ derives: KT(Σ) implies that the canonical codes are a well-order. `codSent`
 - **`RoadWeakBaseLinDfn`** One formula for a relation or a function given in all models of RCA₀. `Df.rec1`
@@ -1988,6 +2014,9 @@ Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. T
 - **`RoadWeakBaseMTypePhi`** + The function φ with several places that names the order types is the usual one. `phi_V`
 - **`RoadWeakBaseMTypeRank`** + The system M has on ℕ the order type φ(1,1,1,0). `mo_type`
 - **`RoadWeakBaseMain`** The result in one theorem, and the check on ℕ. `rca_main`
+- **`RoadWeakBaseMaxTyDef`** + Maximal order types, part 1: the definition, and two rules. `ext_of_map`
+- **`RoadWeakBaseMaxTyRow`** + Maximal order types, part 2: trees and terms. `kt_max`
+- **`RoadWeakBaseMaxTyTape`** + Maximal order types, part 3: the coverings of tapes, and the lowest row. `cod_max`
 - **`RoadWeakBaseMifFun`** Lists of minimal copies by one function, in every model of RCA₀. `idx_fun`
 - **`RoadWeakBaseMifList`** Each pattern has finitely many minimal copies, in every model of RCA₀. `min_list`
 - **`RoadWeakBaseMifSen`** Finitely many minimal copies, as sentences derivable in RCA₀. `finX_prv`
@@ -2361,7 +2390,7 @@ Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. T
 - **`RoadMixedSetFit`** Mixed sets, part 3: a chart does not show its tape. `outside`
 - **`RoadMixedSetLink`** Mixed sets, part 1: rows that follow from rows. `link`
 
-### 5.9 Other rows of the roadmap (72)
+### 5.9 Other rows of the roadmap (77)
 
 - **`RoadClosureETwoPins`** + One row of E with two fixed low pins. `two_wall`
 - **`RoadClosureEWalls`** + From one wall of E to a larger one. `wall_add`
@@ -2393,9 +2422,14 @@ Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. T
 - **`RoadPatMatAnc`** + Patterns and Bashicu matrices: the ancestors of a column. `Anc.of_prev`
 - **`RoadPatMatCopy`** + Patterns and Bashicu matrices: the ancestors after an expansion. `copy_within`
 - **`RoadPatMatDef`** + Bashicu matrices with N rows: the definitions. `root`
+- **`RoadPatMatGap`** + From N = 2 on, the standard matrices do not have all values of patterns. `gap_low`
+- **`RoadPatMatHun`** + Hunter's standard Bashicu matrices, with any number of rows, and those with at most N rows. `Hun`
+- **`RoadPatMatHunRow`** + Bashicu matrices: zero rows at the bottom do not matter. `ent`
+- **`RoadPatMatHunWo`** + Hunter's standard Bashicu matrices: the well-order and its parts by rows. `type_hun`
 - **`RoadPatMatRefl`** + Finite reflection with the relations to the target.
 - **`RoadPatMatStd`** + Patterns and Bashicu matrices: the order of the standard matrices. `expand_zero`
 - **`RoadPatMatVal`** + The patterns of resemblance of order N reach the Bashicu matrices with N rows. `cov_expand`
+- **`RoadPatOrdTrans`** + Transfer of copies to the target.
 - **`RoadRankAChain`** One limit row closes any copy chain of sound tail changes.
 - **`RoadRankADiagonal`** RANK (a): the Mixed height `H` is attained, so `R ≠ H`.
 - **`RoadRankAboveStarts`** + One tape above all starters. `floor_rank`
@@ -2512,4 +2546,4 @@ Author unknown, written on 24 December, filed unchanged; statements compared, pr
 In `lean/`, but in no root file:
 
 - **`GeminiCrossRootOrdECallOut`** A call leads out of `OrdE`. `call_leads_out` *(row 1, N:integrate-gemini-7)* Lean needs up to 12.3 GB for this file and `tools/build.sh` stops at 6 GB, so it was checked alone (`tools/bigrun.sh`), with the three standard axioms, and has no compiled form in the build folder. Statement checked.
-- Modules of running lanes, committed, not in the last full build: `RoadWeakBaseKtUpLow`, `RoadWeakBaseKtUpName`, `RoadWeakBaseKtUpSen`, `RoadWeakBaseKtUpVal`.
+- Modules of running lanes, committed, not in the last full build: `RoadPatMatCov`, `RoadPatMatCovVal`.
