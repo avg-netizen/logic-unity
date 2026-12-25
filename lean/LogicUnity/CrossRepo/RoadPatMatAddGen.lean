@@ -11,7 +11,7 @@ strictly increasing map of its points to ordinals `≠ 0` that sends `≤ₖ` to
   there is a pattern of value `≥ α` with a smaller `av`, then the order type of `S` is at most `canonicalCoreType n true`.
   For the set of all values this is half of Carlson's compensation conjecture (`half_of_descent`); the condition says
   that `low α`, the least `av Q` over all patterns `Q` of value `≥ α`, is strictly increasing (`descent_iff`).
-* `av_not_monotone`: the simpler condition "smaller value, smaller `av`" is false for every `n ≥ 1`.
+* `RoadPatMatAddMono.av_not_monotone`: the simpler condition "smaller value, smaller `av`" is false for every `n ≥ 1`.
 -/
 
 namespace LogicUnity.CrossRepo.PatMat.Add
