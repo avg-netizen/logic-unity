@@ -58,6 +58,32 @@ The final covering lies below β = f(C). If f is chosen with f(C) = e(A), this g
 
 Nothing here uses all of R_ω: the step works in each R_M with M ≥ N, and also if addition is in the language [Lean].
 
+### With addition: one relation less
+
+**Definitions.** R_n⁺ is defined like R_n, with the graph of ordinal addition also in the language. For a finite set of ordinals, its *diagram* records the order, the relations ≤₁, …, ≤ₙ, the sums that stay inside, and which point is 0. We ask that each member that is a sum of two smaller ordinals is such a sum inside the set. The set is *minimal* if no other set of this kind with the same diagram lies pointwise below it. The *core* of R_n⁺ is the set of all members of minimal sets.
+
+> **Theorem** [Lean]. For every n ≥ 1, the standard matrices with n+1 rows have order type at most that of the core of R_n⁺.
+
+For n = 1 the core has the length of the ordinal of KPℓ₀ (Carlson 2001 [source]), so by the citations of section 5 the two sides are equal.
+
+**The relations.** Write y = δ + s, where s is the last term of the normal form of y, and last(y) = s. The n+1 relations between y < y′ are:
+
+| Row | y ⊲ y′ if | Comes from |
+|---|---|---|
+| 1 | y′ = δ + v with s ≤₁ v | ≤₁ |
+| 2 | also last(y) < last(y′) | addition |
+| k+1, for 2 ≤ k ≤ n | also last(y) ≤ₖ last(y′) | ≤ₖ |
+
+*Example.* Let g ≤₂ r and r ≤₁ r + r. Then there is r* < r with g ≤₂ r*, and the points g, r, r + r* realize (0,0,0)(1,1,1)(2,1,1). With ≤₂ between the points themselves, r + r* would not do, because a point β with α <₂ β is never a sum of smaller ordinals.
+
+**The step.** Let f realize A in these relations, a = last(f(R)), c = f(C) and t = last(c). Let b = v for the pair f(R), c in row 1, so a ≤₁ b. Reflection from b to a copies finite sets below a and keeps sums. Adding a common left summand changes none of the relations, so the copies can be put where they are needed:
+
+- *R is the 0-parent of C:* below f(R), as in the pure case.
+- *1-parent:* between f(R) and c. Since a < t, there is room for copies above any point below c.
+- *k-parent, k ≥ 2:* also between f(R) and c. Now a <ₖ t. "There are copies above every given point" is true in a and passes to t. So the last terms of the copies can be chosen above any given points p < t. If p ≤ᵢ t with i < k, they can also be chosen with p ≤ᵢ last(z′), for each copy z′ of a point z with a ≤ᵢ last(z). This gives the relations between different copies.
+
+A copied indecomposable point may become a sum. We then replace it by the first term of its normal form; the diagram contains the sums x + s = s, so the order stays strict. Finally each finite set has a copy inside the core that lies pointwise below it. So the least last value of a realization of A is in the core, and it falls with every expansion. ∎
+
 ## 4. The matrices do not describe the patterns
 
 One could hope that every value of a pattern is the value of a standard matrix. For N = 1 this holds for all 625 patterns with at most 7 points [computation]. For N = 2 and N = 3 it is false.
@@ -109,7 +135,7 @@ Step 4 is needed because the definition in step 3 asks the theory to prove only 
 
 - *Carlson 2001*, last section, on the structure with all the relations: "We expect the core of R_ω to yield a notation system for the ordinal of formal second order number theory" [source; the subscript is not legible in our scan]. The core is the set of ordinals that occur in least copies. That paper has addition in the language. For the pure structure, section 5 gives the direction "at least".
 - *Wilken 2021*, introduction: "It seems plausible that Rₙ-patterns (n < ω) just suffice to analyze set-theoretic systems of Πₘ-reflection (m < ω)" [source]. Theories with Πₘ-reflection do not come near Π¹₂-comprehension [source: Stanford Encyclopedia, Proof Theory, appendix D.2]. So by section 5 the pure patterns of order 3 would already go beyond them.
-- *Compensation.* Wilken reports a conjecture of Carlson: patterns of order n with addition are as strong as pure ones of order n+1. For n = 1 this is a theorem. For n = 2, Wilken claims, without proof there, that notations from the first ω weakly inaccessible cardinals cover the core with addition [source]. Such notations should stay below |Π¹₂-CA₀| [by reading, from the same appendix and Arai 2022, "An ordinal analysis of a single stable ordinal"]. If so, this claim, the conjecture for n = 2 and section 5 for N = 3 cannot all be right. We do not know which one fails; an expert should look at this first.
+- *Compensation.* Wilken reports a conjecture of Carlson: patterns of order n with addition are as strong as pure ones of order n+1. For n = 1 this is a theorem. Our bound with addition agrees with the conjecture in one direction: with addition, order n reaches at least one more row, n+1 rows, as the pure patterns of order n+1 do (section 3). For n = 2, Wilken claims, without proof there, that notations from the first ω weakly inaccessible cardinals cover the core with addition [source]. Such notations should stay below |Π¹₂-CA₀| [by reading, from the same appendix and Arai 2022, "An ordinal analysis of a single stable ordinal"]. If so, this claim, the conjecture for n = 2 and section 5 for N = 3 cannot all be right. We do not know which one fails; an expert should look at this first.
 
 ## 7. State
 
@@ -119,6 +145,7 @@ Step 4 is needed because the definition in step 3 asks the theory to prove only 
 | Copy laws | `copy_within`, `copy_left`, `copy_cross`, `copy_far` | Lean |
 | The step; expansion ends | `cov_expand`, `val_lt`, `lt_wf` | Lean |
 | Type for N rows ≤ κ_N | `type_std_le` | Lean |
+| With addition: copies; the step; type for n+1 rows ≤ core of R_n⁺ | `Add.copy_one`, `Add.copy_top`; `Add.add_step`; `Add.type_std_le_core` | Lean |
 | All rows; the set is Hunter's | `type_all_le`; `type_hun` | Lean |
 | Patterns missed by the matrices, N = 2, 3 | `gap_two`, `gap_three` | Lean |
 | κ₂ = 1^∞ | `HeightChainUpper.answer` | Lean, older modules |
@@ -132,5 +159,6 @@ The names without prefix are in the namespace `LogicUnity.CrossRepo.PatMat`. All
 2. An upper bound for κ₃ by the proof-theoretic ordinal of a theory, or by a notation system. It would follow from a positive answer to point 3 by correct rules (section 5).
 3. Is the order e(P) ≤ e(Q) decidable for order 3? On the standard matrices it is the lexicographic order (`std_lt_iff` [Lean]).
 4. For which N ≥ 4 are there values that no standard matrix has? The inequalities of section 4 hold for all N ≥ 2; that A is standard was checked only for N = 2 and 3.
+5. For n ≥ 2, does the core of R_n⁺ reach matrices with more than n+1 rows? Is its order type κ_{n+1}? We have no upper bound for it.
 
 **Sources opened** (the places used, not always the whole text). T. J. Carlson, *Elementary patterns of resemblance*, APAL 108 (2001); *Patterns of resemblance of order 2*, APAL 158 (2009); *Generalizing Kruskal's theorem to pairs of cohabitating trees*, draft of 2008 and journal version of 2016. T. J. Carlson and G. Wilken, *Tracking chains of Σ₂-elementarity*, APAL 163 (2012), 23–67. G. Wilken, *Pure patterns of order 2*, APAL 169 (2018), arXiv 1608.08421; *A glimpse of Σ₃-elementarity*, in: The Legacy of Kurt Schütte, Springer 2020; *Pure Σ₂-elementarity beyond the core*, APAL 172 (2021), arXiv 1710.01870. R. Hunter, *Well-orderedness of the Bashicu matrix system*, arXiv 2307.04606v3. **Not opened:** Kreisel's own text; the 2018 proof for two rows that Hunter cites.
