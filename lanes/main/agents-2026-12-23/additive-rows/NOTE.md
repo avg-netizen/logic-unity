@@ -116,6 +116,8 @@ What the programs do not check: (R1), (R2), and the choice of X, D and η in the
 | three rows ≥ Π¹₂-CA₀ | outside theorem, Kreisel's theorem, comparison by reading |
 | ω weakly inaccessibles < Π¹₂-CA₀ | reading, from Arai 2022 and the Stanford Encyclopedia |
 
+**Second reading** (`../conflict-links/NOTE.md`, 25 December): all three links hold; Kreisel's theorem is not needed for the direction used; the text cited for the claim (Wilken 2020) could not be opened. So: the results do not fit the printed claim; nothing is said about an error in an argument.
+
 Point 2 still rests on three links that are not in our Lean. Whether it goes into a text for outside is not decided here.
 
 **In Lean** since `additive-lean`: `Ordinal.type (PatMat.StdLt (n+1)) ≤ canonicalCoreType n true` for n ≥ 1.
