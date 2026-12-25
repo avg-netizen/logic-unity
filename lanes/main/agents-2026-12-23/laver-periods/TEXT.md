@@ -110,10 +110,11 @@ and ZFC proves it. We expect that it can be avoided: if PA proves "U implies the
 consistency of PA, against Gödel's second theorem, and the consistency of PA would suffice. This requires carrying out section 3 inside PA, which
 we have not done.
 
-**An independent claim.** The repository github.com/hzyhhzy/laver-table-results (December 2026, folder `zermelo`) announces a much stronger theorem with a Lean proof:
+**An independent result.** The repository github.com/hzyhhzy/laver-table-results (December 2026, folder `zermelo`) announces a much stronger theorem with a Lean proof:
 Zermelo set theory with full separation, together with all true Π⁰₁ sentences, does not prove that the first-row periods of the tables A_m are unbounded. The
-convention for the tables is the same. If this is right, then step 1 alone shows that not even Zermelo set theory proves the limit, and neither Qi's bound nor the soundness of PA is
-needed. According to its README, most of the repository was obtained by an AI system. We have read the argument and have not verified it. Nothing above depends on it.
+convention for the tables is the same. With it, step 1 alone shows that not even Zermelo set theory proves the limit, and neither Qi's bound nor the soundness of PA is
+needed. According to its README, most of the repository was obtained by an AI system. We compiled the Lean files, replayed them in the kernel and read the
+definitions in the statement; we have not worked through the proof. Nothing above depends on it.
 
 ## 4. Is the limit true?
 

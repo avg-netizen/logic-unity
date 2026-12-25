@@ -48,23 +48,23 @@ source. The text that could go to the authors is `TEXT.md`; nothing has been sen
 **Soundness of PA** is used once: from "PA ⊢ U" to "U". Only soundness for Π⁰₂ sentences is needed. It could be replaced by the consistency of PA if PA proved "U implies Σ₁-reflection for PA".
 That means formalizing LU-A-T3 in PA, which is not done.
 
-## 4. An outside claim, not yet checked
+## 4. An outside result in Lean, checked in the lane `outside-z2`
 
 github.com/hzyhhzy/laver-table-results, folder `zermelo` (December 2026; by its README mostly obtained by an AI system; no licence for the whole). Claim: Zermelo set theory with foundation and full
-separation, plus all true Π⁰₁ sentences, does not prove U (`Zerm.Z_truePiOne_not_proves`). The check of the Lean files in isolation runs in the lane `outside-z2` and **is not finished**. I read
-`README.md`, `proof.md` and two Lean files as text and ran nothing.
+separation, plus all true Π⁰₁ sentences, does not prove U (`Zerm.Z_truePiOne_not_proves`). The lane `outside-z2` (its NOTE, section 5a, commit c632b05, 24 December) has built the
+Lean files in isolation, with a kernel replay, standard axioms only, and has read the definitions; its judgement is "holds as said". I read `README.md`, `proof.md` and two Lean files as text and ran nothing.
 
 - *Convention:* the same as Aguilera and Iannella for n = 2^m. Their tables live on the residues modulo 2^m, with 0 in the place of 2^m, defined by a⋆1 = a+1 and left distributivity;
   `Zerm.standard_periods` says that the arithmetic sentence is true iff for every x some table on 2^m elements has all periods of row 1 greater than x. That is U.
-- *Consequence, if right:* the printed Conjecture 1 fails even for Zermelo set theory in place of PA, by the first row of the table above alone. Neither Qi's bound nor the soundness of PA is needed.
-- *Plausible?* Yes, as far as reading goes. If U is false, V_{ω+ω} is the model. If U is true, a nonstandard model is built whose arithmetic is controlled by paths of finite
+- *Consequence:* the printed Conjecture 1 fails even for Zermelo set theory in place of PA, by the first row of the table above alone. Neither Qi's bound nor the soundness of PA is needed.
+- *The argument on paper* is plausible, as far as my reading goes. If U is false, V_{ω+ω} is the model. If U is true, a nonstandard model is built whose arithmetic is controlled by paths of finite
   tables, with a seed that a total period function would contradict by diagonalization; sets are then graphs coded by labels. The stated obstacle to Replacement is where one expects it. I did not
   verify the central sections 4 to 6 (qualification, comprehension, the limit).
 
 **Comparison with LU-A-T3.** Theirs is far stronger in the theory: Z instead of PA. In the form "PA + all true Π⁰₁ sentences does not prove U" ours is a
 special case of theirs. Ours says more in one respect: F *eventually exceeds* every provably total function of PA. Theirs gives, for each provably total function h of Z,
 only that G exceeds h infinitely often (if U is true); otherwise U would follow in Z from a true Π⁰₁ sentence. The proofs share the
-finite tables of Dougherty and Jech, but theirs uses neither patterns nor ordinals. For no. 4 of the literature note (strength of "A_∞ is free") it would raise the lower side from "not in PA" to "not in Z". The gap up to
+finite tables of Dougherty and Jech, but theirs uses neither patterns nor ordinals. For no. 4 of the literature note (strength of "A_∞ is free") it raises the lower side from "not in PA" to "not in Z". The gap up to
 "an n-huge cardinal for every n" stays large. Neither result says that U implies the consistency of the theory in question.
 
 ## 5. Is the limit false?
