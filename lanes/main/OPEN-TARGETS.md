@@ -24,7 +24,7 @@
 | 7. RECOVER | which maps show the same finite patterns? | 12, 24 |
 | 8. One measure | short levels; a finite calculus that says more | 21, 22, 29 |
 | 9. Track A | is every critical name a critical point? | 20, 28 |
-| 10. WALLS3 | settled 25 December: every hard wall of order 3 is the value of a pattern. Order n ≥ 4 open | – |
+| 10. WALLS3 | settled 25 December: every hard wall of order 3 is the value of a pattern. Order n ≥ 4 open | 37 (n ≥ 4), 38 |
 
 ## 1. RANK (W)
 
