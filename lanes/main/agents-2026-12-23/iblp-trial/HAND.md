@@ -3,14 +3,16 @@
 25 December 2026 · Claude (Opus 5.6), lane D, with lane C. By hand; nothing here is in Lean. The outside operation is used by its definition
 (`sources/qi-repo-definitions-of-iblp.txt`, quoted as Def. n) and by one cited lemma (U); nothing is copied.
 
-**State (second round, `iblp-top`).** The relation of section 5 passes from a tape to every call of it, by hand, from the cited lemma (U) and **one statement on marks, (Rec)**, which is tested and not proved.
+**State (second round, `iblp-top`).** The relation of section 5 passes from a tape to every call of it, by hand, from cited facts and **one open statement, (Wm)**: a mark completion keeps the law (W). It is tested and not proved.
 The former open step (Top) is **false** below D, and so are (Ex) and (Sep), by which I had hoped to prove it (section 6). It is not needed: lane C's ladder (Lemma 7) replaces it.
 
 ## 0. Open or cited
 
 - **(U), cited** (lane C: `Sound.ready` in the outside file, for diagrams reached from D). For a diagram whose last row n has pivot p ≥ 1: if p ≤ y ≤ n, x is a point of row y
   and min A_n ≤ x < p, then x is a point of A_n. So the copy exists.
-- **(Rec), open.** Section 4.
+- **(Strict), cited** (lane C's reading of the outside file, `allRows030`, `Complete.bare`, `Bare.lookup`, `Sound.rows`). In every diagram reached from D: a mark is a target and not the last point, its trace exists, and (M3) below holds.
+  The outside mark completion does not remove double points, and still all rows of all reached diagrams are strictly increasing.
+- **(Wm), open.** Section 4.
 - **End of the argument, cited**: D is accessible for the outside operation (`acc030`), the outside well-order used as a hypothesis.
 
 ## 1. Notation
@@ -66,7 +68,7 @@ of row t_i for i = 0, …, j−2; if it fails, the mark is skipped. In the outsi
 
 > **(Rec)** If the end v of a mark b has a record of size q ≥ 1, then rec(t_i) = {t_{i+1}+1, …, t_{i+1}+q} for i = 0, …, j−2.
 
-For traces of length 2 (j = 1) there is nothing to show; the marks of the ladder in section 5 are of this kind.
+For traces of length 2 (j = 1) there is nothing to show. (Rec) is tested, not proved. Lemma 3 therefore uses the outside form, without condition (3), and (Strict).
 
 **Lemma 2.** For every mark b in a row r:
 (M0) b is a target, so it has a source. (M1) r is short or medium, p(r) < b < r. (M2) The trace exists. (M3) The point after θ in A_r is lim(v). (M4) Row b is short.
@@ -82,23 +84,26 @@ Proof, step by step.
 - (M0), (M1): copying keeps places; completion keeps pairs, and shifts marks and pivot alike; long rows never receive marks.
 - *Mark completion*: Lemma 3. ∎
 
-**Lemma 3 (from (Rec)).** Let b be a mark of r whose end v has the record s_1 < … < s_q. No s_i and none of b+1, …, b+q is in A_r before; every s_i lies between θ and the next point x; the point after b is > b+q.
-After the insertion: all old pairs are pairs; (s_i, b+i) are pairs; first point, pivot and lim(r) are unchanged; (W) and (M0)–(M4) hold.
+**Lemma 3 (from (Strict)).** Let b be a mark of r whose end v has the record s_1 < … < s_q. No s_i and none of b+1, …, b+q is in A_r before; every s_i lies between θ and the next point x; the point c after b is > b+q.
+After the insertion all old pairs are pairs, (s_i, b+i) are pairs, and first point, pivot and lim(r) are unchanged.
 
 Proof.
 1. *The s_i.* They lie between p(v) = θ and the old lim(v) = x (M3), and θ, x are neighbours in A_r. By (M1) θ and x are ≤ p(r) < b.
-2. *The points b+i.* rec(b) has size q: b = v, or (Rec) for i = 0. The rows are done in order, b < r, so all points > b of row r have been shifted by q. Row b is a copied row, not a new member of a family: a point of a row
-   that waits is the image of a point of a copied row, and p of the first member of a family is such a point again.
+2. *The points b+i.* By (Strict) the 2q inserted points are new and distinct. So c, the point after b, is none of b+1, …, b+q, and c > b+q.
 3. *Two marks* of one row do not disturb each other: sources and the points after them are ≤ p(r) < all marks, and different marks have different sources.
 4. *Pairs.* Let (a_h, a_{h+l}) be a pair, θ = a_{k−l}, b = a_k. As r is not long, k ≤ 2l. If h ≤ k−l, then a_{h+l} ≤ b and a_{h+l} ≥ x: the q points s_i come between, no b+i does.
-   If h > k−l, then a_h ≥ x and a_h ≤ p(r) < b < a_{h+l}: all b+i come between, no s_i does. The step grows by q in both cases.
-5. *Traces.* p(t_i + h) = t_{i+1}+h for h ≤ q by (Rec) and (2b), and p(v+h) = s_h. So the trace of b+h exists and ends in v+h; lim(v+h) is s_{h+1}, for h = q the old lim(v) = x: (M3). For b itself the point after θ is now
-   s_1 = lim(v). The rows b+h are short: b is short, so its family is.
-6. *(W)*: s_q is followed by the old lim(v) = x on the way. And b+q, …, b is a way. ∎
+   If h > k−l, then a_h ≥ x and a_h ≤ p(r) < b < a_{h+l}: all b+i come between, no s_i does. The step grows by q in both cases. ∎
 
-Also: ways only gain points in a completion. q(r) changes only if q(r) = b is a mark; then it becomes b+q, whose way passes b.
+**(Wm), open.** *After the mark completions of a row, (W) still holds for it.* The s_i make no difficulty: they are on the way of x. What has to be shown is that the way of c passes b+q, …, b+1, b. If c = r, then q(r) = b+q after the insertion,
+and one needs only that row b has at least q new rows in its family. If c < r, row c is finished, and its way must have received the b+i itself. This is needed for every length of the trace.
 
-**What I know about (Rec).** It follows from
+(Wm) follows from (Rec) together with
+- (M7) if the point c after a mark b of r is < r, let y be the last point > b on the way of c; then q(y) = b, b is a mark of y, and its source in y is one of t_1, …, t_j.
+
+For then the mark b of y ends in some t_e with a record of size q, by (Rec); so b+q, …, b+1 come between y and b on the way. A simpler law, "(K): the point after a mark b is b+1", is false: smallest case S (2,3,4)[0,1,2,4,5]/3 [0,1,2,3,4,5*,6]/4 [0,1,2,3,4,5*,7]/4, 7 rows.
+In all cases seen where it fails, row b+1 has the mark b with a source on the same trace.
+
+**What I know about (Rec).** It follows, with (W) and (M4) for the earlier rows, from
 
 - (M5) for neighbours w = t_i, v' = t_{i+1} of a trace (i ≤ j−2), z = lim(w): q(z) = v', v' is a mark of z, and its source in z is one of t_{i+2}, …, t_j.
 
@@ -147,7 +152,7 @@ kept by Def. 10(a).
 
 *Completion.* Let W be the way of φ(lim(r)). As the step is ≥ 2, lim(r) < r; so all rows on W come before R_0 and are finished. e_i and lim(R_i) are neighbours in A_{R_i}, so by (W) all e_i are on W.
 X does R_0, R_1, … in this order, first the marks, then the native completion:
-- Marks of R_i: R_g has the record rec(R_g) and trace length 2, so by Lemma 3 (without (Rec)) R_i gets the pairs (s, R_g+h), s the h-th point of rec(R_g), and the marks R_g+h. Other marks lose no pair. Pivot, lim, first point and type stay.
+- Marks of R_i: R_g has the record rec(R_g) and trace length 2, so by Lemma 3 R_i gets the pairs (s, R_g+h), s the h-th point of rec(R_g), and the marks R_g+h. Other marks lose no pair. Pivot, lim, first point and type stay.
 - Native: rec(R_i) consists of all points of W strictly between e_i and lim(R_i).
 
 So the members of all these families, in order, L_0 < L_1 < …, have as pivots **all points of W from φ(p(r)) up to below φ(lim(r))**, each once. They form a ladder again: (L1), (L2) by (2a), (2b); (L3) by the marks; (L4) by (2d).
@@ -162,7 +167,7 @@ Ladders are translated with their marks. For m = 0 cut the last row off. ∎
 
 Rules that drop the last row: cut X before row N.
 
-**Theorem (by hand, from (U) and (Rec)).** If T is covered by X, with ladders, then every call of T is covered in the same way by a diagram reached from X by at least one step of the outside operation. So, with `acc030`, every tape below D has a rank,
+**Theorem (by hand, from (U), (Strict) and (Wm)).** If T is covered by X, with ladders, then every call of T is covered in the same way by a diagram reached from X by at least one step of the outside operation. So, with `acc030`, every tape below D has a rank,
 bounded by the rank of D for the outside operation.
 
 ## 6. Three false statements
@@ -190,7 +195,9 @@ What stands of the first round on tapes: laws (S2)–(S6) are not used any more;
 | (F1), (F2), (Q), partners by the ladder, (L1)–(L4) | all 1,146,149 pairs with at most 14 rows; 12.5 million calls of guided walks (tapes up to 90 rows), 338,000 ladders with 2 to 5 steps | 0 |
 | (W), (Full) for diagrams | 198,000 rows | 0 |
 | (M0)–(M4), (M5) for diagrams | 384,000 calls, 1.2 million marks, traces of length 2 to 9 | 0 |
-| (Rec), condition (3), no point there before | 648,000 used marks, traces of length 2 to 5 | 0 |
+| (Rec), condition (3), no point there before | 648,000 used marks (`hand_marks.py`); 1.2 million in `xmarks.cpp`, traces of length 2 to 6 | 0 |
+| (W) after all completions, (M7) | `xmarks.cpp`: 7.3 million calls, 9.3 million rows with marks, 12 million cases of (M7); all 271,900 diagrams with at most 10 rows | 0 |
+| (K) | the same program | many |
 | the two laws for (M5) at spliced copies | 1.1 million calls, 540,000 marks with end below the pivot | 0 |
 | (Top), first form | the same walks | 66,626 |
 
@@ -198,7 +205,7 @@ After section 6 one should not trust such counts too far: three statements with 
 
 ## 8. Weak points
 
-1. (Rec) is open for traces of length ≥ 3. In the walks with tapes only traces of length 2 were used by a completion; longer ones occur in diagrams reached from D on other paths.
+1. (Wm) is open. In an earlier version of Lemma 3 I had claimed (W) after a mark completion from (Rec) alone; the way from c down to b+q was missing there. It needs (M7) as well.
 2. One author for sections 2–5, one check by lane C; Lemma 7 is lane C's, checked by me.
-3. (U), `acc030` and the missing condition (3) are quoted as lane C read them; I did not open the outside file. That `op` is the operation of the definitions rests on lane C's comparison.
+3. (U), (Strict), `acc030` and the missing condition (3) are quoted as lane C read them; I did not open the outside file. That `op` is the operation of the definitions rests on lane C's comparison.
 4. The result would be on the upper side: ranks for the tapes below D from the outside well-order. It says nothing on lower bounds, and nothing on the ordinal of D.
