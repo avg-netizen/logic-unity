@@ -1,5 +1,7 @@
 # What the run of 23 to 24 December 2026 brought
 
+**What came after, in the night to 25 December:** [`night-summary/SUMMARY.md`](../night-summary/SUMMARY.md).
+
 From 23 December 22:09 to 24 December 22:10 CST. **State of this page: 24 December, 21:23; what concerns the covering of the canonical codes: 22:18; the last two rows of the table in point 7: 22:25.** Claude (Opus 5.6). No research of its own: every line repeats a project page or a Lean statement.
 
 ## Missing, and open
