@@ -5,7 +5,7 @@
 ## What is missing
 
 1. **No person outside the project has read the proofs or the definitions.** The proofs were written by sessions of one language model, Claude (Opus 5.6), and checked in Lean. The definition of the values and the theorem κ₂ = 1^∞ are in older modules, in part by other models. No second session has read the new statements.
-2. **There is no upper bound for N ≥ 3**, and no comparison with ordinals of theories inside our Lean. Section 5 gets such a comparison by citation. It rests on two recent Lean projects by other people, whose proofs we have not read.
+2. **For N ≥ 3 there is only a very rough upper bound**, by hand, and none by the proof-theoretic ordinal of a theory; and there is no comparison with ordinals of theories inside our Lean. Section 5 gets such a comparison by citation. It rests on two recent Lean projects by other people, whose proofs we have not read.
 3. The search for earlier work was short (section 6).
 
 **Grades.** [Lean]: proved in Lean 4. [hand]: proof on paper, by us. [computation]: checked by a program. [source]: quoted from a text that we have opened. [outside]: theorem of another project in Lean, which we built and whose axioms we checked, without reading the proof. [memory]: quoted without opening a source.
@@ -95,7 +95,9 @@ Step 4 is needed because the definition in step 3 asks the theory to prove only 
 - *The definitions agree.* Their patterns are the finite substructures of R₂; up to isomorphism these are the patterns of section 1 (Wilken 2018, Corollary 4.8). Coverings are the same, addition is absent, and no closure condition is asked. They use R₂ and κ₂ uses R_ω, but the values for order 2 are the same in both [Lean].
 - *Consequence.* κ₂ = |Π¹₁-CA₀|, as Carlson conjectured in the draft of 2008. With steps 2 to 4, κ₂ is also the order type of the standard matrices with two rows, although these miss some values (section 4).
 
-**N ≥ 3.** We know no upper bound, except that κ_N is countable.
+**N ≥ 3.** We know only a rough upper bound [hand; no second reader]. If L_α is Σ_N-elementary in L_β, for α < β that are limits of admissible ordinals, then α ≤_N β. So κ_N ≤ σ_N, where σ_N is the least β such that the α < β with L_α Σ_N-elementary in L_β are cofinal in β. And all κ_N lie at or below the least β for which L_β satisfies ZF without the power set axiom. These are not proof-theoretic ordinals; they are larger than all recursive ordinals.
+
+Π¹_{N+1}-CA₀ proves that each pattern of order N has a covering [hand; two theorems of Simpson's book are used, as quoted in arXiv 2411.17415]. We also have a list of rules that prove inequalities between values, each rule proved correct. On all patterns of order 3 with at most 4 points they decide the order [computation]. If they do so for all patterns of order N, then κ_N < |Π¹_{N+1}-CA₀|; if for every N, then sup κ_N = |Z₂| by the citations above [hand]. Without a hypothesis we do not know whether κ₃ is a recursive ordinal.
 
 ## 6. What we found in print
 
@@ -127,7 +129,7 @@ The names without prefix are in the namespace `LogicUnity.CrossRepo.PatMat`. All
 **Open.**
 
 1. Is κ_N equal to the type of the standard matrices with N rows, for N ≥ 3? Because of section 4 a proof cannot go by equality of values.
-2. Any upper bound for κ₃ by a theory or a notation system.
+2. An upper bound for κ₃ by the proof-theoretic ordinal of a theory, or by a notation system. It would follow from a positive answer to point 3 by correct rules (section 5).
 3. Is the order e(P) ≤ e(Q) decidable for order 3? On the standard matrices it is the lexicographic order (`std_lt_iff` [Lean]).
 4. For which N ≥ 4 are there values that no standard matrix has? The inequalities of section 4 hold for all N ≥ 2; that A is standard was checked only for N = 2 and 3.
 
