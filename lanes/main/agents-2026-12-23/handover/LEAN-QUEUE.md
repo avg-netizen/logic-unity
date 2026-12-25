@@ -1,6 +1,6 @@
 # What waits for Lean (24 December 2026, 21:25)
 
-All Lean runs of ours were stopped at 21:22, because memory and swap were used up. `tools/PAUSE` holds back `check.sh` and `build.sh`; to go on, move it to `tools/PAUSE.off`. The user has been asked whether and when. One run at a time, start with at least 10 GB available. The private scripts `cover-upper/scratch-end/chk.sh`, `patterns-lean/scratch/chk.sh` and the last two steps of `last-build/scratch/last.sh` do not look at `PAUSE`.
+Since 21:26 the T14, a second computer, is available for Lean: `tools/t14.sh` (its first lines explain it). On the main machine Lean stays stopped (memory used up at 21:22): `tools/PAUSE` holds back `check.sh` and `build.sh`. To go on there: move it to `tools/PAUSE.off`, one run at a time, at least 10 GB available. The private scripts `cover-upper/scratch-end/chk.sh`, `patterns-lean/scratch/chk.sh` and the last two steps of `last-build/scratch/last.sh` do not look at `PAUSE`.
 
 In this order:
 
