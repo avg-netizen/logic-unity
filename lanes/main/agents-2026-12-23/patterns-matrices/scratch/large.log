@@ -1,0 +1,16 @@
+rows 2, columns <= 6: extended arrays 4847 (prefix standard), not a pattern: 0; standard 1285; entry differs from number of ancestors: 0 ; same pattern twice: 0 
+  pairs covered: 294271, of these against the order: 0 ; smaller but not covered: 530699, first (0,0)(0,0)(0,0) < (0,0)(1,0)
+  expansions 5140, not covered by the matrix itself: 2858, first (0,0)(1,0)[2] = (0,0)(0,0)(0,0)
+  copy laws checked 3099, failures 0
+rows 3, columns <= 5: extended arrays 5345 (prefix standard), not a pattern: 0; standard 1372; entry differs from number of ancestors: 0 ; same pattern twice: 0 
+  pairs covered: 356403, of these against the order: 0 ; smaller but not covered: 584103, first (0,0,0)(0,0,0)(0,0,0) < (0,0,0)(1,0,0)
+  expansions 5488, not covered by the matrix itself: 3408, first (0,0,0)(1,0,0)[2] = (0,0,0)(0,0,0)(0,0,0)
+  copy laws checked 3618, failures 0
+rows 4, columns <= 4: extended arrays 1306 (prefix standard), not a pattern: 0; standard 419; entry differs from number of ancestors: 0 ; same pattern twice: 0 
+  pairs covered: 44488, of these against the order: 0 ; smaller but not covered: 43083, first (0,0,0,0)(0,0,0,0)(0,0,0,0) < (0,0,0,0)(1,0,0,0)
+  expansions 1676, not covered by the matrix itself: 1068, first (0,0,0,0)(1,0,0,0)[2] = (0,0,0,0)(0,0,0,0)(0,0,0,0)
+  copy laws checked 1131, failures 0
+rows 2, columns <= 7: extended arrays 33799 (prefix standard), not a pattern: 0; standard 7256; entry differs from number of ancestors: 0 ; same pattern twice: 0 
+  pairs covered: 6243376, of these against the order: 0 ; smaller but not covered: 20077764, first (0,0)(0,0)(0,0) < (0,0)(1,0)
+  expansions 29024, not covered by the matrix itself: 16623, first (0,0)(1,0)[2] = (0,0)(0,0)(0,0)
+  copy laws checked 17910, failures 0

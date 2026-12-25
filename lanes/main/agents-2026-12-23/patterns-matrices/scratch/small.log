@@ -1,0 +1,28 @@
+rows 1, columns <= 3: extended arrays 9 (prefix standard), not a pattern: 0; standard 7; entry differs from number of ancestors: 0 ; same pattern twice: 0 
+  pairs covered: 20, of these against the order: 0 ; smaller but not covered: 1, first (0)(0)(0) < (0)(1)
+  expansions 28, not covered by the matrix itself: 7, first (0)(1)[2] = (0)(0)(0)
+  copy laws checked 9, failures 0
+rows 1, columns <= 7: extended arrays 526 (prefix standard), not a pattern: 0; standard 199; entry differs from number of ancestors: 0 ; same pattern twice: 0 
+  pairs covered: 10815, of these against the order: 0 ; smaller but not covered: 8886, first (0)(0)(0) < (0)(1)
+  expansions 796, not covered by the matrix itself: 300, first (0)(1)[2] = (0)(0)(0)
+  copy laws checked 342, failures 0
+rows 2, columns <= 3: extended arrays 22 (prefix standard), not a pattern: 0; standard 14; entry differs from number of ancestors: 0 ; same pattern twice: 0 
+  pairs covered: 81, of these against the order: 0 ; smaller but not covered: 10, first (0,0)(0,0)(0,0) < (0,0)(1,0)
+  expansions 56, not covered by the matrix itself: 23, first (0,0)(1,0)[2] = (0,0)(0,0)(0,0)
+  copy laws checked 27, failures 0
+rows 2, columns <= 4: extended arrays 122 (prefix standard), not a pattern: 0; standard 56; entry differs from number of ancestors: 0 ; same pattern twice: 0 
+  pairs covered: 1076, of these against the order: 0 ; smaller but not covered: 464, first (0,0)(0,0)(0,0) < (0,0)(1,0)
+  expansions 224, not covered by the matrix itself: 110, first (0,0)(1,0)[2] = (0,0)(0,0)(0,0)
+  copy laws checked 123, failures 0
+rows 2, columns <= 5: extended arrays 752 (prefix standard), not a pattern: 0; standard 251; entry differs from number of ancestors: 0 ; same pattern twice: 0 
+  pairs covered: 16290, of these against the order: 0 ; smaller but not covered: 15085, first (0,0)(0,0)(0,0) < (0,0)(1,0)
+  expansions 1004, not covered by the matrix itself: 532, first (0,0)(1,0)[2] = (0,0)(0,0)(0,0)
+  copy laws checked 582, failures 0
+rows 3, columns <= 3: extended arrays 45 (prefix standard), not a pattern: 0; standard 25; entry differs from number of ancestors: 0 ; same pattern twice: 0 
+  pairs covered: 250, of these against the order: 0 ; smaller but not covered: 50, first (0,0,0)(0,0,0)(0,0,0) < (0,0,0)(1,0,0)
+  expansions 100, not covered by the matrix itself: 51, first (0,0,0)(1,0,0)[2] = (0,0,0)(0,0,0)(0,0,0)
+  copy laws checked 57, failures 0
+rows 3, columns <= 4: extended arrays 445 (prefix standard), not a pattern: 0; standard 165; entry differs from number of ancestors: 0 ; same pattern twice: 0 
+  pairs covered: 7906, of these against the order: 0 ; smaller but not covered: 5624, first (0,0,0)(0,0,0)(0,0,0) < (0,0,0)(1,0,0)
+  expansions 660, not covered by the matrix itself: 386, first (0,0,0)(1,0,0)[2] = (0,0,0)(0,0,0)(0,0,0)
+  copy laws checked 417, failures 0
