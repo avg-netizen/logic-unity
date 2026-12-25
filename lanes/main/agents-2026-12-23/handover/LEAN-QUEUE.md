@@ -9,7 +9,7 @@ In this order:
    - Check and repair the drafts: `drafts/RoadWeakBaseCovUpBoxTop`, `scratch-end/RoadWeakBaseCovUpEndK2` (Lemma 6, kind 2, and the induction), `drafts/RoadWeakBaseCovUpSys`, `scratch-end/RoadWeakBaseCovUpEndFin` (`Uni.ml_covc`). Print the axioms.
 2. **The full build** (`last-build/NOTE.md`): needs 20 GB. If 1 is done first, it is included.
 3. **Patterns of order 2** (`patterns-lean/NOTE.md`): drafts `Sen`, `Nat`, `Cov`, `Iff`, `Eq`.
-4. **From tapes back to terms with h** (`finite-tapes-h/NOTE.md`): drafts `RoadWeakBaseFinTapSize`, `RoadWeakBaseFinTapMain`.
+4. **The form with h does not give the one for tapes** (`finite-tapes-h/NOTE.md`): drafts `RoadWeakBaseFinTapSize`, `RoadWeakBaseFinTapMain`.
 5. **The two highest separations** (`kt-order/NOTE.md`): module `Top` and the two ports, 21 modules written by scripts.
 
 Nothing in a draft may be cited before Lean has accepted it.
