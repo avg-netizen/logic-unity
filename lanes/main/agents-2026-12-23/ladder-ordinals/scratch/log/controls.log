@@ -1,0 +1,12 @@
+control noshift
+ BAD {'order': 14, 'not a value': 2}
+ BAD {'order': 344, 'not a value': 1}
+failures 521
+control x=2
+ BAD {}
+ BAD {'value not below the bound': 196, 'the bound is a value': 1}
+failures 197
+control x=4
+ BAD {}
+ BAD {'not a value: shape': 8}
+failures 8

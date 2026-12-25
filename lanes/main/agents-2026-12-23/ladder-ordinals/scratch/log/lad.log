@@ -1,0 +1,8 @@
+codes {'value': 5399, 'pair': 485821, 'equal, not the same': 2544, 'ordinal': 2656, 'epsilon': 1678} BAD {}
+M {'value': 5400, 'pair': 486000, 'equal, not the same': 2062, 'ordinal': 3521, 'epsilon': 2459} BAD {}
+Ml {'value': 5400, 'pair': 486000, 'equal, not the same': 2162, 'ordinal': 3615, 'epsilon': 2554} BAD {}
+Mg {'value': 5400, 'pair': 486000, 'equal, not the same': 1994, 'ordinal': 3716, 'epsilon': 2665} BAD {}
+F {'value': 5398, 'pair': 485644, 'equal, not the same': 1838, 'ordinal': 4219, 'epsilon': 3139} BAD {}
+K {'value': 5400, 'pair': 486000, 'equal, not the same': 1252, 'ordinal': 4216, 'epsilon': 3234} BAD {}
+K+ {'value': 5400, 'pair': 486000, 'equal, not the same': 6656, 'ordinal': 4476, 'epsilon': 3509} BAD {}
+failures 0
