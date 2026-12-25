@@ -343,7 +343,7 @@ With Theorem B1, the type of the core of R₂⁺ is the supremum of these types,
 
 ### 6.6 Three checks
 
-- *All k at once.* The proof does not show in T₂ that all C_k^∞ are well-ordered: that would need an induction for a Σ¹₃ formula. This is as it must be. With step A and C the supremum of their types is |T₂|, so T₂ cannot prove it.
+- *All k at once.* The proof does not show in T₂ that all C_k^∞ are well-ordered: that would need an induction for a Σ¹₃ formula. This is as it must be. With step A and C the supremum of their types is |T₂|, so T₂ cannot prove it, not even with true Σ¹₁ sentences added. Let W be this statement, "every C_k^∞ is well-ordered". It is a true Π¹₁ sentence on explicit computable orders; T₂ proves each instance and not the whole. Over ACA₀, W follows from the reflection principle "every Π¹₁ sentence provable in T₂ is true", and with one true Σ¹₁ sentence added, which expresses the equality of the ordinals, W is equivalent to it [hand; N:chains-reverse]. Whether ACA₀ alone proves the equivalence depends on whether the outside proof of (C) can be carried out there; this is open here.
 - *Weaker models.* Both halves of Lemma 4 pass from "true" to "true in M" for a formula "there is N′ (Π¹₁ ∧ Σ¹₁)", which says that N′ is well-ordered. β-models agree with the truth for Σ¹₁ formulas only, and with them the proof stops.
 - *Order 1.* Without ⊏₂ there is nothing to agree about: k good points, one after the other, are enough. This gives |Π¹₁-CA₀| for the core of R₁⁺ [sketch by hand], the known value.
 
@@ -417,7 +417,7 @@ We do not know where the difference comes from. We found no argument for the sen
 5. Section 5 uses your rules in well-founded structures whose relations satisfy the laws and reflect, but need not be the true ones. Is a proof of this kind known?
 6. Is the reading of the compensation conjecture in 8.1 the one you intend? For orders n ≥ 3 the core has gaps: is the order type meant, or the supremum, and which form of the relations?
 
-*To anyone who knows subsystems of second order arithmetic:* is section 6 right? The points on which it depends most are that C(Q/N) is arithmetical in N (6.1), the class of "N is a model" (6.2), and that *(down)* and *(up)* are used without comprehension for them (6.3).
+*To anyone who knows subsystems of second order arithmetic:* is section 6 right? The points on which it depends most are that C(Q/N) is arithmetical in N (6.1), the class of "N is a model" (6.2), and that *(down)* and *(up)* are used without comprehension for them (6.3). And: is "every C_k^∞ is well-ordered" equivalent over ACA₀ to Π¹₁ reflection for Π¹₂-CA₀ (6.6)?
 
 *A test without matrices.* The core contains points g₀ <₂ g₁ <₂ … <₂ g_L for every L. Let c_L be the least possible g_L. The main theorem says that the supremum of the c_L is |Π¹₂-CA₀|. One L with c_L beyond the notations of section 9, or a bound for all c_L by these notations, would settle the question there.
 
