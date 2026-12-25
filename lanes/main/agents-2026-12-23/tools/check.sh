@@ -4,7 +4,8 @@
 S=$(pwd); M=/home/other/.cache/logic-unity-olean-mirror; A=$(basename "$(dirname "$S")")
 O=$M/agents/$A; mkdir -p $O
 # Waits in the queue that all agents share (slots and memory); the time limit counts from the start of Lean.
-export LEAN_SLOT_MIN_GB=${LEAN_SLOT_MIN_GB:-10}  # a Lean run takes up to 6 GB; leave 4 for the rest of the machine
+# Wait for 10 GB outside the shared queue, so that a waiting run of ours holds up nobody else.
+until [ $(awk '/^MemAvailable/{print int($2/1048576)}' /proc/meminfo) -ge ${OUR_MIN_GB:-10} ]; do sleep 3; done
 Q=/home/other/storage/projects/palace2/projects/gemini-mcp/bin/lean-slot
 export LEAN_PATH=$O:$M/scratch:$M
 start=$(date +%s)
