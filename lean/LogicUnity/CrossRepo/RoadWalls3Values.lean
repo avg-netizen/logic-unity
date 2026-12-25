@@ -9,7 +9,10 @@ import LogicUnity.CrossRepo.RoadWalls3SecondLimit
 * `Exact.core_isLeast`: the core bound is the least ordinal that is `≤₁` every ordinal above it;
 * `Exact.exists_copy`: below every covering of a finite set there is an isomorphic one, inside the core;
 * `Exact.rowOne_iff`: at a limit `δ` of values, `δ ≤₁ b` iff all finite sets reflect below `δ` by coverings, for every `b`;
-* `Exact.lhB_eq`, `Exact.thetaB_eq`: the wall number `i` below the core is the value number `i`.
+* `Exact.isoCopy_iff_unique`: every finite set has a pointwise least covering that is an isomorphism iff minimal coverings are unique;
+* `Exact.mem_sourceCore_iff`, `Exact.core_isLUB`: the core of the catalogue (by isomorphic copies) is the one by coverings, its supremum is the core bound;
+* `lhB_eq`, `thetaB_eq`: the wall number `i` below the core is the value number `i`.
+`answer_three_epsilon`: the order type of the values of order three is an epsilon number.
 For `n = 3` the laws for the walls hold without the condition that all earlier walls are values (section `Laws`).
 -/
 namespace LogicUnity.CrossRepo.RoadWalls3Values
@@ -114,6 +117,86 @@ theorem rowOne_iff (E : Exact R n) (hR : presents (· ≤ n) false R) (hn : 1 �
   rw [← posMinSet_eq_canonicalRange hn hR] at cof
   exact ⟨coverReflects_of_rowOne hR hn h0 cof, rowOne_of_coverReflects hR hn h0 hb (fun _ _ => E.hardWall_posMin hR hn) cof⟩
 
+/-- **What is left of Carlson's theorem on isominimal copies.** Every finite set has a copy that lies pointwise below every covering
+if and only if minimal coverings are unique. -/
+theorem isoCopy_iff_unique (E : Exact R n) : EveryFinsetHasIsoCopyN R n ↔
+    ∀ (U : Finset O) (f g : O → O), Minimal R n U f → Minimal R n U g → ∀ x ∈ U, f x = g x := by
+  constructor
+  · intro h U f g mf mg x hx
+    obtain ⟨e, he, iso⟩ := h U
+    obtain ⟨ce, le⟩ := isoCopy_is_pointwiseLeastCov he iso
+    have key : ∀ f, Minimal R n U f → f x = e x := fun f m => le_antisymm (m.2 e ce (le f m.1) x hx) (le f m.1 x hx)
+    rw [key f mf, key g mg]
+  · intro h U
+    obtain ⟨f, m, -⟩ := exists_minimal_below (isCoveringN_id (rows := R) (n := n) U)
+    refine ⟨f, E U f m, fun g hg y hy => ?_⟩
+    obtain ⟨x, hx, rfl⟩ := Finset.mem_image.1 hy
+    obtain ⟨g', m', le⟩ := exists_minimal_below (covering_comp m.1 hg)
+    exact (h U f g' m m' x hx).trans_le (le x hx)
+
+/-- Every value is the last point of a finite set that no covering makes smaller at any point. -/
+theorem value_tight (hR : presents (· ≤ n) false R) (hn : 1 ≤ n) {H : O} (h : H ∈ canonicalRange n) :
+    ∃ U : Finset O, H ∈ U ∧ (∀ x ∈ U, x ≤ H) ∧ Minimal R n U id := by
+  obtain ⟨V, HV, top, min⟩ := (mem_canonicalRange_iff_witnessed hR hn).1 h
+  obtain ⟨f, m, le⟩ := exists_minimal_below (isCoveringN_id (rows := R) (n := n) V)
+  have fH : f H = H := le_antisymm (le H HV) (min f m.1)
+  refine ⟨V.image f, Finset.mem_image.2 ⟨H, HV, fH⟩, fun y hy => ?_, isCoveringN_id _, fun g hg gle y hy => ?_⟩
+  · obtain ⟨x, hx, rfl⟩ := Finset.mem_image.1 hy; exact (le x hx).trans (top x hx)
+  · obtain ⟨x, hx, rfl⟩ := Finset.mem_image.1 hy
+    exact m.2 (g ∘ f) (covering_comp m.1 hg) (fun i hi => gle _ (Finset.mem_image_of_mem f hi)) x hx
+
+/-- The core of the catalogue (points of finite sets of which no *isomorphic* copy is pointwise smaller) is the set of the points of
+finite sets of which no *covering* is pointwise smaller: the relations that fail play no part. -/
+theorem mem_sourceCore_iff (E : Exact R n) (hR : presents (· ≤ n) false R) {a : O} :
+    a ∈ sourceCore n false R ↔ ∃ U : Finset O, a ∈ U ∧ Minimal R n U id := by
+  constructor
+  · rintro ⟨m, d, f, ⟨⟨mono, -, hd⟩, least⟩, i, rfl⟩
+    have mem : ∀ i, f i ∈ Finset.univ.image f := fun i => Finset.mem_image_of_mem f (Finset.mem_univ i)
+    refine ⟨Finset.univ.image f, mem i, isCoveringN_id _, fun g hg gle x hx => ?_⟩
+    obtain ⟨j, -, rfl⟩ := Finset.mem_image.1 hx
+    obtain ⟨e, me, le⟩ := exists_minimal_below hg
+    have he := E _ e me
+    have r : RealizesSigned R n false d (e ∘ f) := by
+      refine ⟨fun i j ij => he.1 (mem i) (mem j) (mono ij), fun h => by simp at h, ?_⟩
+      rw [← hd, signedDiagram_exact]
+      refine ⟨fun k i j => ?_, fun h => by simp at h⟩
+      rcases Nat.eq_zero_or_pos k.val with k0 | k0
+      · have : ∀ u v : O, R k.val u v ↔ R 0 u v := fun u v => by rw [k0]
+        rw [this, this, hR.1, hR.1]; exact he.1.le_iff_le (mem i) (mem j)
+      · exact he.2 _ (mem i) _ (mem j) k k0 (Nat.lt_succ_iff.1 k.isLt)
+    have := congrFun (least (e ∘ f) r fun i => (le _ (mem i)).trans (gle _ (mem i))) j
+    exact this.symm.trans_le (le _ (mem j))
+  · rintro ⟨U, ha, m⟩
+    let f : Fin U.card → O := U.orderEmbOfFin rfl
+    have fi : StrictMono f := (U.orderEmbOfFin rfl).strictMono
+    have rng : ∀ x ∈ U, ∃ i, f i = x := fun x hx => by
+      have : x ∈ Set.range (U.orderEmbOfFin rfl) := by rw [Finset.range_orderEmbOfFin]; exact hx
+      exact this
+    refine ⟨_, signedDiagram R n false f, f, ⟨⟨fi, fun h => by simp at h, rfl⟩, fun g hg gle => ?_⟩, rng a ha⟩
+    have ext : ∀ i, Function.extend f g id (f i) = g i := fun i => fi.injective.extend_apply _ _ i
+    have cov : IsCoveringN R n U (Function.extend f g id) := by
+      refine ⟨fun x hx y hy xy => ?_, fun x hx y hy k k1 kn r => ?_⟩ <;>
+      obtain ⟨i, rfl⟩ := rng x hx <;> obtain ⟨j, rfl⟩ := rng y hy <;> rw [ext, ext]
+      · exact hg.1 (fi.lt_iff_lt.1 xy)
+      · exact ((signedDiagram_exact.1 hg.2.2).1 ⟨k, Nat.lt_succ_of_le kn⟩ i j).2 r
+    funext i
+    refine le_antisymm (gle i) ?_
+    have := m.2 _ cov (fun x hx => by obtain ⟨j, rfl⟩ := rng x hx; rw [ext]; exact gle j) (f i) (U.orderEmbOfFin_mem rfl i)
+    rwa [ext] at this
+
+/-- The core bound is the supremum of the core. -/
+theorem core_isLUB (E : Exact R n) (hR : presents (· ≤ n) false R) (hn : 1 ≤ n) :
+    (∀ a ∈ sourceCore n false R, a < coreBoundN n) ∧ ∀ b < coreBoundN n, ∃ a ∈ sourceCore n false R, b < a := by
+  constructor
+  · intro a ha
+    obtain ⟨U, aU, m⟩ := (E.mem_sourceCore_iff hR).1 ha
+    obtain ⟨f, mf, -, le, low⟩ := E.exists_copy hR hn m.1
+    exact (m.2 f mf.1 le a aU).trans_lt (low a aU)
+  · intro b hb
+    obtain ⟨⟨c, hc⟩, h⟩ := Ordinal.lt_iSup_iff.1 (show b < ⨆ c : {c : ℕ // pattern n c}, canonicalValue n c.1 from hb)
+    obtain ⟨U, HU, -, m⟩ := value_tight hR hn ⟨c, hc, rfl⟩
+    exact ⟨_, (E.mem_sourceCore_iff hR).2 ⟨U, HU, m⟩, h⟩
+
 end Exact
 
 private theorem iio_iso {a b : O} (e : Set.Iio a ≃o Set.Iio b) : ∀ x : Set.Iio a, (e x).1 = x.1 := by
@@ -180,6 +263,14 @@ theorem exists_copy_three {U : Finset O} {g : O → O} (hg : IsCoveringN R 3 U g
     ∃ f, Minimal R 3 U f ∧ IsIsoOnN R 3 U f ∧ (∀ x ∈ U, f x ≤ g x) ∧ ∀ x ∈ U, f x < coreBoundN 3 :=
   (exact_three hR).exists_copy hR (by decide) hg
 
+/-- The core of order three of the catalogue, by coverings, and its supremum. -/
+theorem core_three : (∀ a, a ∈ sourceCore 3 false R ↔ ∃ U : Finset O, a ∈ U ∧ Minimal R 3 U id) ∧
+    (∀ a ∈ sourceCore 3 false R, a < coreBoundN 3) ∧ ∀ b < coreBoundN 3, ∃ a ∈ sourceCore 3 false R, b < a :=
+  ⟨fun _ => (exact_three hR).mem_sourceCore_iff hR, (exact_three hR).core_isLUB hR (by decide)⟩
+
+theorem isoCopy_iff_unique_three : EveryFinsetHasIsoCopyN R 3 ↔
+    ∀ (U : Finset O) (f g : O → O), Minimal R 3 U f → Minimal R 3 U g → ∀ x ∈ U, f x = g x := (exact_three hR).isoCopy_iff_unique
+
 theorem rowOne_iff_three {δ b : O} (h0 : 0 < δ) (hb : δ ≤ b) (cof : ∀ β < δ, ∃ W ∈ canonicalRange 3, β < W ∧ W < δ) :
     R 1 δ b ↔ CoverReflects R 3 δ b := (exact_three hR).rowOne_iff hR (by decide) h0 hb cof
 
@@ -193,6 +284,8 @@ theorem kappa_limit_three {l : O} (h : Order.IsSuccLimit l) (hl : l < canonicalA
 end Three
 
 theorem coverRowOneN_three : CoverRowOneN 3 := walls3_iff_coverRowOne_three.1 RoadWalls3CoverExact.walls3
+
+theorem wallBound_three : WallBoundEqCanonical 3 := RoadWalls3CoverExact.walls3
 
 theorem wallSup_three : wallSup (canon (· ≤ 3) false) = coreBoundN 3 ∧
     SignedMinSet (canon (· ≤ 3) false) 3 = PosMinSet (canon (· ≤ 3) false) 3 := by
@@ -235,13 +328,30 @@ theorem post_law (r : ℕ) (di : d < i) (hi : i < canonicalAnswer 3) (H : MarkDe
     (N : ¬ MarkDepth (PostMarker r) (d + 1) i) : w i = postPeriodCap (k i) (r + 1) + w d :=
   (post_stage_depth_exact (by decide) r d di (ix hi) (earlier_three hi) H N).1
 
+/-- The value number `γ + ω^β` from the value number `β`. -/
+theorem sum_law {c b : O} (h : c + ω ^ b < canonicalAnswer 3) : w (c + ω ^ b) = k (c + ω ^ b) + w b :=
+  lhB_add_opow_of_wallEqCanonical (by decide) wallBound_three h
+
+theorem double_iff_epsilon (h0 : 0 < i) (hi : i < canonicalAnswer 3) : S 1 (k i) (k i + k i) ↔ ω ^ i = i :=
+  kappaB_rowOne_double_iff_epsilon_of_wallEqCanonical (by decide) wallBound_three h0 hi
+
 end Laws
+
+/-- **The order type `κ₃` of the values of the patterns of order three is an epsilon number.** -/
+theorem answer_three_epsilon : ω ^ canonicalAnswer 3 = canonicalAnswer 3 :=
+  canonicalAnswerN_epsilon_of_wallEqCanonical (by decide) wallBound_three fun v _ =>
+    (exact_three (presents_canon _ _)).core_reaches (presents_canon _ _) (by decide) (by rw [add_assoc]; exact le_self_add)
 #print axioms Exact.hardWall_iff
 #print axioms Exact.core_isLeast
 #print axioms Exact.exists_copy
+#print axioms Exact.isoCopy_iff_unique
+#print axioms Exact.value_tight
 #print axioms lhB_eq
 #print axioms core_isLeast_three
+#print axioms core_three
 #print axioms wallSup_three
 #print axioms epsilon_law
 #print axioms post_law
+#print axioms sum_law
+#print axioms answer_three_epsilon
 end LogicUnity.CrossRepo.RoadWalls3Values
