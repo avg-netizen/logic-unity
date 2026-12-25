@@ -7,7 +7,7 @@
 1. **The separation in section 2 rests on two quoted theorems.** That the first of them applies here is an argument by hand.
 2. **No person outside the project has read the proofs or the definitions.** The authors and readers of the results in the table of section 4 are sessions of one language model, Claude (Opus 5.6); some older modules that four of the proofs use come from other models (section 4). For section 1 a second session compared the unprovability statements with their definitions; for most of section 2 this has not been done yet (table in section 4).
 3. **The exact strength of the finite statement is not proved.** What we expect is in section 5.
-4. The Lean sentence for the first well-order speaks of certain finite codes, not of the expressions defined below. That the two orders are the same is proved by hand, from lemmas that are in Lean (section 2).
+4. The order type of the first system is proved in Lean for certain finite tables of numbers that stand for the expressions. That the expressions have the same type is proved by hand, from lemmas in Lean (section 2).
 5. The names φ(1,0,1,0) and φ(1,1,1,0) are not in Lean. The first is a rewriting by hand of a theorem in Lean. The second is only read off the form of the notations.
 6. Several original papers were not opened (list at the end of section 4).
 
@@ -53,14 +53,16 @@ A sum is *sorted* if no pair in it is smaller than the next one. In N₁ and N�
 - **N₂**: 0, ⟨0; p, q; s⟩, ⟨1; 0, q; s⟩ and ⟨2; 0, 0; s⟩, with p, q and the expressions in s again from N₂, and all exponents 0. Here stages may fall.
 
 **Theorem.** RCA₀ derives:
-1. **(K₁) ⟺ no infinite sequence in N₁ descends** [Lean, for the codes; see below];
+1. **(K₁) ⟺ no infinite sequence in N₁ descends** [Lean];
 2. **(K₂) ⟺ no infinite sequence in N₂ descends** [Lean]. It is the same if embeddings may exchange the two places of h [Lean].
 
-*On the codes in 1.* The Lean sentence speaks of finite tables of numbers. Each table belongs to an expression of N₁, each expression of N₁ is ≡ to that of exactly one table, and the orders agree [hand, from lemmas in Lean]. For the tables RCA₀ derives also that the order is linear, so (K₁) says that they are a well-order [Lean].
+The meaning of the right side of 1 on ℕ is proved in Lean for an inductive type of expressions and for the order given by the clauses above; the clauses determine the order [Lean].
 
-**Sizes.** The order type of N₁, with ≡ as equality, is the least ξ with φ(1,0,0,ξ) = ξ [Lean, for the tables over ℕ], that is φ(1,0,1,0) = ϑ(Ω³+Ω) [hand]. This agrees with the upper bound ϑ(Ω³+Ω) for the terms in T₁ that follows from Theorem 6 of Van der Meeren, Rathjen and Weiermann, "Well-partial-orderings and the big Veblen number" [source]. From its form N₂ should have the type φ(1,1,1,0) [not proved].
+*Tables.* Some results below speak of finite tables of numbers instead of expressions. Each table belongs to an expression of N₁, each expression of N₁ is ≡ to that of exactly one table, and the orders agree [hand, from lemmas in Lean]. RCA₀ derives: no infinite sequence of tables descends if and only if no infinite sequence in N₁ does [Lean]. For the tables it derives also that the order is linear; so (K₁) says that they are a well-order [Lean].
 
-**Provability.** Neither ACA₀, nor ACA₀ with induction for all formulas, derives that no sequence in N₁ descends [Lean]. So neither derives (K₁), by the theorem, nor (K₂), because RCA₀ derives (K₂) ⟹ (K₁) [Lean]. Π¹₁-CA₀ derives both [Lean].
+**Sizes.** The order type of N₁, with ≡ as equality, is the least ξ with φ(1,0,0,ξ) = ξ [Lean for the tables over ℕ; for N₁ by hand], that is φ(1,0,1,0) = ϑ(Ω³+Ω) [hand]. This agrees with the upper bound ϑ(Ω³+Ω) for the terms in T₁ that follows from Theorem 6 of Van der Meeren, Rathjen and Weiermann, "Well-partial-orderings and the big Veblen number" [source]. From its form N₂ should have the type φ(1,1,1,0) [not proved].
+
+**Provability.** Neither ACA₀, nor ACA₀ with induction for all formulas, derives that no sequence of tables descends [Lean]. So neither derives that no sequence in N₁ descends, nor (K₁), by the equivalences, nor (K₂), because RCA₀ derives (K₂) ⟹ (K₁) [Lean]. Π¹₁-CA₀ derives both [Lean].
 
 **A finite form for N₁.** RCA₀ derives: (F) holds if and only if for every k there is n such that no n of the tables descend where the table number i has at most k + i rows [Lean].
 
@@ -109,9 +111,11 @@ All names are in the Lean namespace `LogicUnity.CrossRepo.WeakBase`, except the 
 | PAT and the usual Peano arithmetic | `Unprov.pa_pat_iff_prv` | no |
 | RCA₀: (F) ⟺ the finite form for the tables | `Feq.ftm_fnd_iff_prv` | no |
 | (K₁) is `gfSent`; its meaning on ℕ | `Uni.gf_std` | yes |
-| RCA₀: (K₁) ⟺ no descent, ⟺ well-order (N₁, as tables) | `Uni.gf_nd_iff_prv`, `Uni.gf_cod_iff_prv` | no |
-| ACA₀, also with full induction, does not derive "no descent" | `Unprov.eps_unprov`, `Gts.Unp.sox_nd` | yes |
-| Π¹₁-CA₀ derives (F), (K₁), (K₂) and both statements on descents; ACA₀ none of them | `Unprov.between` | no |
+| RCA₀: (K₁) ⟺ no descent in N₁ | `Uni.gf_ne_iff_prv` | no |
+| The meaning of "no descent in N₁" on ℕ; the clauses of the order | `Std.ne_std`, `Std.cmp_ord`, `Std.ord_unique` | no |
+| RCA₀: no descent of tables ⟺ no descent in N₁; (K₁) ⟺ the tables are a well-order | `Uni.nd_ne_iff_prv`, `Uni.gf_cod_iff_prv` | no |
+| ACA₀, also with full induction, does not derive "no descent of tables" | `Unprov.eps_unprov`, `Gts.Unp.sox_nd` | yes |
+| Π¹₁-CA₀ derives (F), (K₁), (K₂), no descent of tables and none in N₂; ACA₀ none of them | `Unprov.between` | no |
 | RCA₀: (K₂) ⟺ no descent in N₂; the same with exchange in h | `Uni.fo_mo_iff_prv`, `Uni.sw_mo_iff_prv` | no |
 | ACA₀ does not derive (K₁) ⟹ (K₂), *if* ACA₀ + "E₀ is a well-order" does not derive "E is a well-order" | `Uni.sep_of` | no |
 | ACA₀ + "E₀ is a well-order" is consistent | `Uni.nzer_consistent` | no |
@@ -122,13 +126,13 @@ All names are in the Lean namespace `LogicUnity.CrossRepo.WeakBase`, except the 
 
 **Older parts by other models.** By a trace of the constants that the proofs use, four theorems of the table rest in part on modules that the project ascribes to other language models: `Ftm.ftm_nat` (truth of (F)) and `Uni.nzer_consistent` (the consistency used in the separation) on one such module, `Unprov.between` on one, `qi_type` on at least thirty. Lean checks these proofs like all others.
 
-**By hand:** the link between N₁ and the tables; the name φ(1,0,1,0); that Walsh's theorem applies. **Quoted:** Walsh's theorem; Gödel's second theorem for ACA₀ + "E₀ is a well-order"; everything under "What was known". No other statement in the table depends on a quoted theorem.
+**By hand:** that N₁ and the tables have the same order type; the name φ(1,0,1,0); that Walsh's theorem applies. **Quoted:** Walsh's theorem; Gödel's second theorem for ACA₀ + "E₀ is a well-order"; everything under "What was known". No other statement in the table depends on a quoted theorem.
 
 **How to check.** The repository is private; one needs a copy of it. Lean 4.32.0-rc1 with mathlib; in the folder `lean`:
 
-1. `lake build LogicUnity.CrossRepo.RoadRootWeakBase LogicUnity.CrossRepo.PointerCoverTypeExact`
-2. A file that imports these two modules, with `#print axioms` for each name of the table. On 24 December this was run against the existing build for all names of the table: each uses only propext, Classical.choice and Quot.sound, the three usual axioms.
-3. Lean does not check that the sentences say what this text says. For that, read the definitions: formulas and axiom systems in `RoadWeakBaseSynDef.lean`, the calculus in `RoadWeakBaseDrvDef.lean`, Peano arithmetic (`PAx`) in `RoadWeakBaseUnprovCons.lean`, (F) in `RoadWeakBaseFiniteTerms.lean`, N₂ (`Mo`) in `RoadWeakBaseSwapOrdNot.lean`, and the theorems `…_std`, `tru_…`, which restate a sentence in ordinary terms.
+1. `lake build LogicUnity.CrossRepo.RoadRootWeakBase LogicUnity.CrossRepo.RoadWeakBaseExprCodStd LogicUnity.CrossRepo.PointerCoverTypeExact`
+2. A file that imports these three modules, with `#print axioms` for each name of the table. On 24 December this was run against the existing build for all names of the table: each uses only propext, Classical.choice and Quot.sound, the three usual axioms.
+3. Lean does not check that the sentences say what this text says. For that, read the definitions: formulas and axiom systems in `RoadWeakBaseSynDef.lean`, the calculus in `RoadWeakBaseDrvDef.lean`, Peano arithmetic (`PAx`) in `RoadWeakBaseUnprovCons.lean`, (F) in `RoadWeakBaseFiniteTerms.lean`, N₁ and its order in `RoadWeakBaseExprCodStd.lean` (`Ok`, `IsOrd`), N₂ (`Mo`) in `RoadWeakBaseSwapOrdNot.lean`, and the theorems `…_std`, `tru_…`, which restate a sentence in ordinary terms.
 
 One direction of the theorem for N₁, from (K₁) to the well-order, has a complete proof on paper that does not mention Lean: `finite-paper/PROOF.md`. It defines the order as here (its section 2), and also the tables. Its section 18 has instructions for an independent reader. Such a reading has not taken place.
 
