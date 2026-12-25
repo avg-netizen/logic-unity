@@ -66,7 +66,7 @@ relation is linear and decidable is only true, not provable in Z₂. By Kreisel'
 
 **Judgement: holds as said**, with that one step outside Lean.
 
-## 4. hzyhhzy: read, build running
+## 4. hzyhhzy, proof-theoretic-ordinal-results: built, axioms clean
 
 **End theorem:** `BMSBounds.pto_eq_rowLimit (n : ℕ) : pto n = rowLimit (n+1)`, no hypotheses. (The reflection principle `FixedReflection n`, a
 hypothesis of some lemmas, is proved for every n ≥ 1 in `positive_reflection`.)
@@ -79,7 +79,13 @@ hypothesis of some lemmas, is proved for every n ≥ 1 in `positive_reflection`.
   one may ask for a primitive recursive relation.
 - Its file `Upper/prepare.py` writes 35 further modules from Goucher's sources (no network, hashes checked); run in the sandbox.
 
-Build, axioms and replay: open.
+- Build: 515 of 515 modules (217 of Goucher's at `fd800ecc`, 298 of its own with the 35 written ones), no warnings; 111 s and about 5 min, five jobs.
+- Axioms of `pto_eq_rowLimit`, `primitivePto_eq_pto`, `aca_eq_epsilon`, `pi11_eq_two_rows`, `Segment.independent_all`: `propext`,
+  `Classical.choice`, `Quot.sound`. No other axiom in any of the 362 axiom reports of the build.
+- Text search as in section 3, also on the 35 written modules: nothing found; higher `maxHeartbeats` and `maxRecDepth` only.
+- Kernel replay: open.
+
+**Judgement: holds as said**, with the same step outside Lean (Kreisel) between this definition of the ordinal and the usual one.
 
 ## 5. hzyhhzy, laver-table-results: only `zermelo/lean` and `iblp/030/lean`
 
@@ -118,4 +124,9 @@ not use Qi's bound. It says nothing on ZFC, and not whether the periods are unbo
 
 **Judgement:** well-order of this initial segment: holds as said, for the system as defined there. "Order type = |Z₃|": not established by the Lean code.
 
-Build: iBLP compiled (2 modules, 48 s); Zermelo open. Axioms and replay open.
+### 5c. Build and checks
+
+- iBLP: 2 modules, 48 s. Zermelo: 109 modules (51 own, 58 from `finite-order/lean` and `laver_table_lower_bounds/lean`), 48 s. No warnings.
+- Axioms of all theorems named in 5a and 5b: `propext`, `Classical.choice`, `Quot.sound`.
+- Kernel replay from nothing, with everything imported (`leanchecker --fresh`): `Successor` (with `IBLP030`) 114 s with waiting, `ZConclusion` 112 s; both exit 0.
+- Text search as in section 3: nothing found in the files used.
