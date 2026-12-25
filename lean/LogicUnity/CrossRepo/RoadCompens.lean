@@ -10,7 +10,7 @@ import LogicUnity.CrossRepo.OneRowCore
 `canonicalAnswer (n+1)` is the order type of the values of the pure patterns of order `n+1`.
 Both are at least the order type `Ordinal.type (StdLt (n+1))` of the standard matrices with `n+1` rows.
 Here are the statements of the two halves, and what follows if one of the two sides *is* that type.
-None of the two halves is proved here.
+None of the two halves is proved here. For `n = 1` both are proved in `RoadCompensOne` (`compensation_one`).
 -/
 
 namespace LogicUnity.CrossRepo.RoadCompens

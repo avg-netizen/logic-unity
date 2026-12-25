@@ -48,4 +48,4 @@ b is the value of w(x), computed one level higher: there x gets the value ϑ₁(
 
 - `texts.py`: one change, in ROADMAP-DETAILS. The log paragraph is written.
 - The headers of `RnWilken2007SkolemHull.lean` ("`≤` is open here"), `RoadPatMatAddOne.lean` ("the other half for n = 1 is not proved here") and `RoadCompens.lean` ("None of the two halves is proved here") are true of those files, but should now point to `RoadCompensOne`. I did not change them.
-- `Wilken2007SkolemBridge` in `RnWilken2007Assignment.lean` has μ = 1^∞ as a hypothesis field. That field can now be filled with `mu_eq`; its other fields I did not look at.
+- `Wilken2007SkolemBridge` in `RnWilken2007Assignment.lean` has μ = 1^∞ as a hypothesis field. That field is now proved (`mu_eq`), but the record has no instance, because of its other fields (`../compensation-one-plain/NOTE.md`, section 2).

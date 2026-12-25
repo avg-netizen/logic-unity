@@ -18,7 +18,8 @@ they are used for the relations `T R 1`, `T R 2` between sums in `R₁⁺`.
 
 Results: `oneInf_le_mu`, and with the older theorems on pure order two
 **`lower_one`: `canonicalAnswer 2 ≤ canonicalCoreType 1 true`**, one half of the compensation conjecture for `n = 1`.
-The other half for `n = 1` is not proved here (`upper_one_iff`).
+The other half for `n = 1` is not proved here (`upper_one_iff`); it is `RoadCompensOne.upper_one`, and both together are
+`RoadCompensOne.compensation_one`.
 -/
 
 namespace LogicUnity.CrossRepo.RoadPatMatAddOne

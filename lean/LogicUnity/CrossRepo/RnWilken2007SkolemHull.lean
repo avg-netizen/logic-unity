@@ -24,8 +24,8 @@ Formalizes unconditionally in Lean 4 Gunnar Wilken (2007),
    - Dynamic periodicity under `π_{σ,τ}` (Corollary 5.7).
    - `τ-≤₁`-localization (Corollary 5.9).
    - `infOp τ = min {α > τ | α <₁ ∞}` for every `τ ∈ E₁`,
-     **`epsilonIntersectionMin = oneInf stdΩ = upsilon 1`** (NOT proved in this file; `≥` is
-     `RoadPatMatAddOne.oneInf_le_mu`, `≤` is open here), and the complete classification
+     **`epsilonIntersectionMin = oneInf stdΩ = upsilon 1`** (not proved in this file; the first
+     equation is `RoadCompensOne.mu_eq`), and the complete classification
      **`unboundedRowOne R α ↔ ∃ ρ > 0, α = upsilon ρ`** (Corollary 5.10).
 5. **Higher `R_n⁺` transfer below `1^∞` and `R1Calculator` checks below `ε₀` (`by decide`).**
 -/
