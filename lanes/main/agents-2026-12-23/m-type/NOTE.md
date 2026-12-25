@@ -9,7 +9,7 @@
 1. No second reader. No kernel replay (memory); official build and `#print axioms` only.
 2. The model is ℕ with all sets. Nothing is said about provability, and RCA₀ does not speak of the ordinal.
 3. The expressions are numbers (`Mo`, comparator `cE`). A version for an inductive type and any order with the clauses, as `expr_type` for N₁, was not made.
-4. φ is the function of the project, `FiniteArityVeblen.V (ω^·) [1,1,1] 0`. The clause for its last place is proved here (`mu_fix`); that the whole function is the one of the literature is not checked here.
+4. (Settled, 24 December, 20:30: `RoadWeakBaseMTypePhi`.) φ is the function of the project, `FiniteArityVeblen.V (ω^·)`. It satisfies the usual clauses for φ with several places, and no other function does (`phi_V`, `phi_unique`). That these are the clauses of the literature is from memory; no paper was opened.
 5. φ(1,0,1,0) = ϑ(Ω³+Ω) stays by hand.
 6. No test by program was made. The proof in Lean covers all expressions.
 7. No root file imports the modules; `RoadRootWeakBase.lean` would need `import LogicUnity.CrossRepo.RoadWeakBaseMTypeRank`.
@@ -20,6 +20,8 @@
 - `mo_rank`: the same without classes: a map f from M onto the ordinals below φ(1,1,1,0), with `cE u v = .lt ↔ f u < f v` and `cE u v = .eq ↔ f u = f v`.
 - `mu_fix`: φ(1,1,1,0) is the least ξ with φ(1,1,0,ξ) = ξ.
 - `xi_eq`: the least ξ with φ(1,0,0,ξ) = ξ is φ(1,0,1,0). So `qi_type` and `expr_type` give the type φ(1,0,1,0) for the canonical codes and for N₁.
+
+- `phi_V`, `phi_unique`: the clauses `IsPhi` hold for the φ of the project and determine it: φ(0,…,0,x) = ω^x; for a > 0, x ↦ φ(P,a,0,…,0,x) enumerates the common fixed points of y ↦ φ(P,b,y,0,…,0), b < a. `mo_type_phi`, `xi_phi`: the two types, for any φ with these clauses.
 
 ## Proof
 
@@ -37,4 +39,4 @@ One shift is needed: if q = 0 and φ(0,p,0,0) = p, then 1 + σ(s) stands for σ(
 
 ## Files
 
-`lean/LogicUnity/CrossRepo/RoadWeakBaseMType{Ord,Rank}.lean`; official build `build-1.log` (5955 jobs, exit 0); axioms propext, Classical.choice, Quot.sound; no `sorry`. `texts.py`: nine changes for `kruskal-text/TEXT.md`, EXPOSITION.md and ROADMAP.md.
+`lean/LogicUnity/CrossRepo/RoadWeakBaseMType{Ord,Rank,Phi}.lean`; official build of the first two `build-1.log` (5955 jobs, exit 0); axioms propext, Classical.choice, Quot.sound; no `sorry`. `RoadWeakBaseMTypePhi.lean`: official build `build-2.log`, same axioms. `texts.py`: nine changes, applied; `texts2.py`: two more for `kruskal-text/TEXT.md`.
