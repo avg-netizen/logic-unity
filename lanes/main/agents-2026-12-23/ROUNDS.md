@@ -60,5 +60,15 @@ Waiting for the user: route 2 of `zfc-review` (next to row 36), and who takes ro
 |---|---|
 | D | zfc-lower-lean, done 05:18 (f76154d: `expansionsEnd_of_ranked`, `standard_end_iff_ranked`, `rankWitness_size`, `one_ends_of_total`); the hypothesis of `rankWitness_size` is gone by lane F's bridge; zfc-one-tape, handed back before the pause (8296803: not decided; the encoding cannot give one; `rankWitness_lt_core` in Lean); to go on: statement (d) in `zfc-one-tape/NOTE.md`, section 4, then a lower bound for F; resting |
 | F | zfc-covers-lean, done 05:13 (47cba61: `expansionsEnd_of_callsEnd`, Lemmas A to C with own proofs); zfc-matrix-bridge, done 05:21 (f89e7fa: `form_expand`, `standard_iff`, `rankWitness_type` without hypothesis); resting |
-| C | zfc-iblp-lean: covering lemmas with the four outside facts as hypotheses (running) |
+| C | zfc-iblp-lean, done 05:40 (a2bf3a7: from `Facts D`, D and all it reaches have ranks; no gap in the hand proof); to go on: fill `Facts D` in the private copy on the T14, beginning with the agreement of the two operations; drop `Slim`; coverings of the 37 tapes; resting |
 | A | zfc-displays-lean, done 05:08 (e40e861, 443add9: one display with n+1 points gives ranks at width n; long charts give displays); zfc-weak-displays, done 05:11 (aca93c2: display ⟹ weak display ⟹ long lists ⟹ certificates ⟹ ranks, at every width; at width 4 only reflection is left); building a system at n = 4 and `CertConverse` wait for the user (next to row 36); resting |
+
+## Paused 25 December, 05:42 (user: pause at 06:00)
+
+All lanes have handed back, nothing runs. Order proposed for going on:
+1. Seventh full build and replay (all modules since 83ceb55).
+2. Novelty check of the lower bound (`zfc-lower`, `zfc-matrix-bridge`) and of patterns with addition.
+3. C: connect `Facts D` with the outside file.
+4. D: statement (d) of `zfc-one-tape`; then the part on Qi's f (Theorem 2), whose outside lemmas we have not built.
+
+Waiting for the user: building systems with few points at width 4 (`HasWeak 4`), `CertConverse`, and route 2 of `zfc-review`, all next to row 36; who takes rows 11, 12, 36 and the rest of 35.
