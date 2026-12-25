@@ -1,0 +1,30 @@
+rows 1, columns <= 7, standard 199
+  L2 later columns restricted are not larger: 3403 ok, 0 fail 
+  L1 identity on the common beginning: 10814 ok, 1 fail (0)(1)(1)(1) in (0)(1)(2)(0)(1)(1)(1)
+  L3 closed under minimum: 2277 ok, 0 fail 
+  L4 leftmost covering is the identity on P: 2277 ok, 0 fail 
+rows 2, columns <= 5, standard 251
+  L2 later columns restricted are not larger: 2235 ok, 0 fail 
+  L1 identity on the common beginning: 16286 ok, 4 fail (0,0)(1,0)(1,0) in (0,0)(1,1)(0,0)(1,0)(1,0)
+  L3 closed under minimum: 16289 ok, 1 fail (0,0)(1,1) in (0,0)(1,1)(2,0)(3,1)(1,1)
+  L4 leftmost covering is the identity on P: 16286 ok, 4 fail (0,0)(1,0)(1,0) in (0,0)(1,1)(0,0)(1,0)(1,0)
+rows 2, columns <= 6, standard 1285
+  L2 later columns restricted are not larger: 17745 ok, 0 fail 
+  L1 identity on the common beginning: 294189 ok, 82 fail (0,0)(1,0)(1,0) in (0,0)(1,1)(0,0)(1,0)(1,0)
+  L3 closed under minimum: 16289 ok, 1 fail (0,0)(1,1) in (0,0)(1,1)(2,0)(3,1)(1,1)
+  L4 leftmost covering is the identity on P: 16286 ok, 4 fail (0,0)(1,0)(1,0) in (0,0)(1,1)(0,0)(1,0)(1,0)
+rows 3, columns <= 4, standard 165
+  L2 later columns restricted are not larger: 904 ok, 0 fail 
+  L1 identity on the common beginning: 7906 ok, 0 fail 
+  L3 closed under minimum: 7906 ok, 0 fail 
+  L4 leftmost covering is the identity on P: 7906 ok, 0 fail 
+rows 3, columns <= 5, standard 1372
+  L2 later columns restricted are not larger: 12974 ok, 0 fail 
+  L1 identity on the common beginning: 356349 ok, 54 fail (0,0,0)(1,0,0)(1,0,0) in (0,0,0)(1,1,0)(0,0,0)(1,0,0)(1,0,0)
+  L3 closed under minimum: 356392 ok, 11 fail (0,0,0)(1,1,0) in (0,0,0)(1,1,0)(2,0,0)(3,1,0)(1,1,0)
+  L4 leftmost covering is the identity on P: 356349 ok, 54 fail (0,0,0)(1,0,0)(1,0,0) in (0,0,0)(1,1,0)(0,0,0)(1,0,0)(1,0,0)
+rows 4, columns <= 4, standard 419
+  L2 later columns restricted are not larger: 2378 ok, 0 fail 
+  L1 identity on the common beginning: 44488 ok, 0 fail 
+  L3 closed under minimum: 44488 ok, 0 fail 
+  L4 leftmost covering is the identity on P: 44488 ok, 0 fail 

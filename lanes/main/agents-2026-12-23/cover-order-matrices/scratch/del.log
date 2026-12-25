@@ -1,0 +1,35 @@
+rows 1, columns <= 8, standard 485
+  D1 same type: standard: 6649 ok, 923 fail (0)(1)(0)(1) p=0 q=1 -> (0)(0)(1)
+  D2 same type: not larger: 7572 ok, 0 fail 
+  D3 same type: relations restricted: 7572 ok, 0 fail 
+  D1a all p<q: standard: 10032 ok, 1379 fail (0)(1)(0)(1) p=0 q=1 -> (0)(0)(1)
+  D2a all p<q: not larger: 11411 ok, 0 fail 
+  D3a all p<q: relations restricted: 11411 ok, 0 fail 
+rows 2, columns <= 6, standard 1285
+  D1 same type: standard: 9894 ok, 1102 fail (0,0)(1,0)(0,0)(1,0) p=0 q=1 -> (0,0)(0,0)(1,0)
+  D2 same type: not larger: 10996 ok, 0 fail 
+  D3 same type: relations restricted: 10996 ok, 0 fail 
+  D1a all p<q: standard: 15756 ok, 1989 fail (0,0)(1,0)(0,0)(1,0) p=0 q=1 -> (0,0)(0,0)(1,0)
+  D2a all p<q: not larger: 17745 ok, 0 fail 
+  D3a all p<q: relations restricted: 17745 ok, 0 fail 
+rows 2, columns <= 7, standard 7256
+  D1 same type: standard: 69756 ok, 11825 fail (0,0)(1,0)(0,0)(1,0) p=0 q=1 -> (0,0)(0,0)(1,0)
+  D2 same type: not larger: 81581 ok, 0 fail 
+  D3 same type: relations restricted: 81581 ok, 0 fail 
+  D1a all p<q: standard: 122069 ok, 21067 fail (0,0)(1,0)(0,0)(1,0) p=0 q=1 -> (0,0)(0,0)(1,0)
+  D2a all p<q: not larger: 143136 ok, 0 fail 
+  D3a all p<q: relations restricted: 143136 ok, 0 fail 
+rows 3, columns <= 5, standard 1372
+  D1 same type: standard: 7515 ok, 562 fail (0,0,0)(1,0,0)(0,0,0)(1,0,0) p=0 q=1 -> (0,0,0)(0,0,0)(1,0,0)
+  D2 same type: not larger: 8077 ok, 0 fail 
+  D3 same type: relations restricted: 8077 ok, 0 fail 
+  D1a all p<q: standard: 11844 ok, 1130 fail (0,0,0)(1,0,0)(0,0,0)(1,0,0) p=0 q=1 -> (0,0,0)(0,0,0)(1,0,0)
+  D2a all p<q: not larger: 12974 ok, 0 fail 
+  D3a all p<q: relations restricted: 12974 ok, 0 fail 
+rows 4, columns <= 4, standard 419
+  D1 same type: standard: 1561 ok, 56 fail (0,0,0,0)(1,0,0,0)(0,0,0,0)(1,0,0,0) p=0 q=1 -> (0,0,0,0)(0,0,0,0)(1,0,0,0)
+  D2 same type: not larger: 1617 ok, 0 fail 
+  D3 same type: relations restricted: 1617 ok, 0 fail 
+  D1a all p<q: standard: 2259 ok, 119 fail (0,0,0,0)(1,0,0,0)(0,0,0,0)(1,0,0,0) p=0 q=1 -> (0,0,0,0)(0,0,0,0)(1,0,0,0)
+  D2a all p<q: not larger: 2378 ok, 0 fail 
+  D3a all p<q: relations restricted: 2378 ok, 0 fail 
