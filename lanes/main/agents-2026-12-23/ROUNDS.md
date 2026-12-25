@@ -58,7 +58,7 @@ Waiting for the user: route 2 of `zfc-review` (next to row 36), and who takes ro
 
 | Lane | Task |
 |---|---|
-| D | zfc-lower-lean, done 05:18 (f76154d: `expansionsEnd_of_ranked`, `standard_end_iff_ranked`, `rankWitness_size`, `one_ends_of_total`); after the bridge: one short module that makes `rankWitness_size` unconditional; resting |
-| F | zfc-covers-lean, done 05:13 (47cba61: `expansionsEnd_of_callsEnd`, Lemmas A to C with own proofs); zfc-matrix-bridge: `ParentMatrix.expand` against the number form and the standard matrices already used here (running) |
+| D | zfc-lower-lean, done 05:18 (f76154d: `expansionsEnd_of_ranked`, `standard_end_iff_ranked`, `rankWitness_size`, `one_ends_of_total`); the hypothesis of `rankWitness_size` is gone by lane F's bridge; zfc-one-tape: one tape with rank at least the order type of all standard matrices (running) |
+| F | zfc-covers-lean, done 05:13 (47cba61: `expansionsEnd_of_callsEnd`, Lemmas A to C with own proofs); zfc-matrix-bridge, done 05:21 (f89e7fa: `form_expand`, `standard_iff`, `rankWitness_type` without hypothesis); resting |
 | C | zfc-iblp-lean: covering lemmas with the four outside facts as hypotheses (running) |
 | A | zfc-displays-lean, done 05:08 (e40e861, 443add9: one display with n+1 points gives ranks at width n; long charts give displays); zfc-weak-displays, done 05:11 (aca93c2: display ⟹ weak display ⟹ long lists ⟹ certificates ⟹ ranks, at every width; at width 4 only reflection is left); building a system at n = 4 and `CertConverse` wait for the user (next to row 36); resting |
