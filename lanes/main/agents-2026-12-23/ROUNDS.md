@@ -72,3 +72,17 @@ All lanes have handed back, nothing runs. Order proposed for going on:
 4. D: statement (d) of `zfc-one-tape`; then the part on Qi's f (Theorem 2), whose outside lemmas we have not built.
 
 Waiting for the user: building systems with few points at width 4 (`HasWeak 4`), `CertConverse`, and route 2 of `zfc-review`, all next to row 36; who takes rows 11, 12, 36 and the rest of 35.
+
+## Resumed 25 December, 13:36 (user: "continue for 8 hrs", so until about 21:35)
+
+Common rules for this stretch: work on `main`; read `lanes/main/BLOCKED-OPUS56.md` before starting and take up nothing listed there (rows 33 to 36 are new); filing a finished result of Gemini or Dot on such a row is allowed, going on with the row is not; at a safeguard stop: write nothing of it again, report at once. Lean through `tools/guard.sh`, one run at a time on this machine. No Astra. Inbox files are read, never changed. Nothing is deleted. Not to be started, waiting for the user: `HasWeak 4`/`HasLong 4`, `CertConverse`, route 2 of `zfc-review`.
+
+| Lane | Task | Folder | State |
+|---|---|---|---|
+| F | Dot's results on WALLS3 of 25 Dec, checked and filed; what they leave open of `HardWallConverseN 3` | `integrate-dot-walls3` | running |
+| A | Gemini's results on RECOVER since 24 Dec, 23:04, checked and filed | `integrate-gemini-8` | running |
+| B | the remaining results of Gemini and Dot since 24 Dec, 23:04 (returns, witnesses, cross-root, patterns, Track A, displaced roots), checked and filed | `integrate-gemini-9` | running |
+| C | `Facts D` from the outside file, in the private copy on the T14; then `Slim`; then the 37 tapes | `zfc-facts` | running |
+| D | statement (d) of `zfc-one-tape`; then Theorem 2 on Qi's f | `zfc-total-f` | running |
+| E | novelty of the lower bound for ranks and of patterns with addition | `novelty` | running |
+| build | seventh full build and replay, after A, B and F have filed | `last-build` | waits |
