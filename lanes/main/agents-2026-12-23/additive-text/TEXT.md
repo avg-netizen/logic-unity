@@ -133,15 +133,15 @@ These are Carlson's generating rules (2009, sections 8 to 10 and 13). A rule for
 
 > C_k^∞ = the set of all sums over L_k, with the lexicographic order.
 
-The rules decide by a finite search whether an insertion is allowed. So L_k is listed by a program, and its order is that of ℚ. The program is part of our files (`stg`, `names`), and Lean proves that it computes this construction for a list e of the required kind. That the resulting order is recursive in the formal sense is clear from the program, but is not itself a theorem in Lean.
+The rules decide by a finite search whether an insertion is allowed. So L_k is listed by a program, and its order is that of ℚ. The program is part of our files (`stg`, `names`; in the plain form `prog`), and Lean proves that it computes this construction for a list e of the required kind. The orders C_k^∞ are recursive in the formal sense, uniformly in k: there is one computable relation R(k, x, y) on the natural numbers which for each k is a copy of C_k^∞ [Lean: `CoreTwo.Recursive`].
 
 ### 4.2 The theorem
 
-> **Theorem B1** [Lean: `core_generated_prog`, `core_type_prog`]. For each k, C_k^∞ is well-ordered and isomorphic to an initial segment of the core of R₂⁺. The core is the union of these segments. So its order type is the supremum of the types of the C_k^∞.
+> **Theorem B1** [Lean: `CoreTwo.coreTwo`; in the library `core_generated_prog`, `core_type_prog`]. For each k, C_k^∞ is well-ordered and isomorphic to an initial segment of the core of R₂⁺. The core is the union of these segments. So its order type is the supremum of the types of the C_k^∞.
 
 The theorem speaks of the elementary relations ≤₁, ≤₂ and of the core as defined in section 2.
 
-> A statement of the generated orders from plain definitions, for readers who want to check this theorem without our library, is in preparation: *[file name to be entered here: lane C, `core-two-plain`]*.
+> For readers who want to check this theorem without our library, `RoadCoreTwoPlain` states it from plain definitions. There the rules are given as a relation between two stages, and the theorem holds for every sequence of steps in which each step that is allowed at some time is carried out then or later. The names of the new points do not matter.
 
 *Source and proof.* For Carlson's variant of the relations this is his theorem (2009, Lemmas 14.8 and 14.9). The proof in Lean does not cite him and takes a different way. In outline:
 
@@ -417,14 +417,14 @@ We do not know where the difference comes from. We found no argument for the sen
 | Step | Statement, from plain definitions | Theorems |
 |---|---|---|
 | A | `RoadStrengthPlain` (matrices, expansion, order types, chains, 1^∞) with sections 1 and 3 of `RoadOrderThreePlain` (≤ₖ, isominimal sets, the core). They need mathlib only | `Strength.strength`; statement `Bound`. In the library: `PatMat.Add.type_std_le_core`, for n = 2 `type_three_rows` |
-| B1 | *[lane C, `core-two-plain`: file name to be entered]* | `RoadCoreGen.core_generated_prog`, `core_type_prog`, `cp_wo` |
+| B1 | `RoadCoreTwoPlain` (stages, the three rules, C_k^∞, the program, computability), with sections 1 and 3 of `RoadOrderThreePlain` and `HasType` of `RoadStrengthPlain` | `CoreTwo.coreTwo`. In the library: `RoadCoreGen.core_generated_prog`, `core_type_prog`, `cp_wo` |
 | B2 | – (models and templates are defined in `RoadFreeExt*`) | `RoadFree.ck_wf`, `refl_holds`, `chains` |
 | 8.2 | `RoadCompensOnePlain` | `CompensOne.compensOne` |
 | 8.3 | `RoadRulesGap`, on the definitions of `RoadOrderThreePlain` | `no_generation`, `no_chain` |
 
 `Strength.core_eq` shows that the core of the plain definitions is the one of the library, for every n.
 
-**Not in Lean:** section 6; that the listed order of section 4 is recursive in the formal sense; everything that speaks of theories, except inside the outside project.
+**Not in Lean:** section 6; everything that speaks of theories, except inside the outside project.
 
 **Credits.**
 
