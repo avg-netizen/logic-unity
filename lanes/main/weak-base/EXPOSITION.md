@@ -259,7 +259,7 @@ For a statement φ, "no" means: it is proved in Lean that no derivation of φ fr
 | Kruskal's theorem for the terms over c, g, h, f, also with exchange in h | the system M; its order type on ℕ is φ(1,1,1,0) [`Std.Mt.mo_type`; no second reader yet; N:m-type] | no | no | yes | `fo_mo_iff_prv`, `sw_mo_iff_prv` |
 | Covering for canonical tapes | a system M_ℓ, longer than M [covering ⟹ well-order in Lean, N:cover-lower; the converse by hand and tested by program, not in Lean, N:cover-order] | no | no | yes | `covc_ml`: a lower bound |
 | Covering for recognized tapes; Kruskal's theorem for a class of terms over c, g, h, k, f | a system M_Γ, longer than M_ℓ [covering ⟹ well-order in Lean; the converse by hand and tested by program, not in Lean; no second reader yet; N:nt-order]. ACA₀ with induction for all formulas does not derive this covering from the well-order of M_ℓ [`Gts.SepKG.full`] | no | no | yes | `cov_nt_prv`; `nt_mg`: a lower bound |
-| KT(Σ) | a system K, longer than M_Γ [by hand and tested by program, not in Lean; no second reader yet; N:fu-order] | no | no | yes | `pi1_kt` |
+| KT(Σ) | a system K, longer than M_Γ [by hand and tested by program; no second reader yet; N:fu-order. In Lean: KT(Σ) implies that K without three of its members has no descending sequence, `kt_kk_prv`; N:kt-order] | no | no | yes | `pi1_kt` |
 | No sequence of notations descends below ε₀; below Γ₀; below φ(1,0,0,0) | these notations | no | no | yes | `epsSent`, `gamSent`, `phiSent` |
 | The finite form for terms over c, g, f; for descents of canonical tapes; the two are equivalent | | no | no | yes | `Feq.ftm_fnd_iff_prv` |
 | The finite form for terms over c, f; for tapes with the bound k + i; with 2^(k^(i+1)) | | no | no | yes | `ftcSent`, `flmArSent`, `ffmArSent` |
