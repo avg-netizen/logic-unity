@@ -1,0 +1,2 @@
+labels {'steps': 792, 'set_bound_wrong': 0, 'value_bound_wrong': 0, 'code_bound_wrong': 0, 'largest_log_ratio': 0.145, 'largest_code_ratio': 2.5, 'largest_lz_over_s': 5.83}
+names {'steps': 600, 'name_bound_wrong': 0, 'value_bound_wrong': 0, 'largest_qs_over_N': 12.95, 'control_wrong': 286, 'largest_N': {0: 55, 1: 205, 2: 1205, 3: 4623}}
