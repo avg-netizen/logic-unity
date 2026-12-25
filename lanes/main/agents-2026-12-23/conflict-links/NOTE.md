@@ -13,7 +13,7 @@ So no link breaks, and the conflict stands as a conflict between a theorem (Lean
 
 ## Weak points first
 
-* **Not opened:** G. Wilken, *A glimpse of Σ₃-elementarity* (2020), cited in the claim as "[61]". Springer's page is not readable without access, and I found no free copy. If a proof or a different wording of the claim is there, I have not seen it. An OIST annual report (2023) was also not readable (the server asks for a browser check; I did not go further).
+* **Not opened:** G. Wilken, *A glimpse of Σ₃-elementarity* (2020), cited in the claim as "[61]". (Opened on 25 December, afternoon: the same claim, p. 421, without proof; `../novelty/WALLS3-LITERATURE-2.md`, section 4.) Springer's page is not readable without access, and I found no free copy. If a proof or a different wording of the claim is there, I have not seen it. An OIST annual report (2023) was also not readable (the server asks for a browser check; I did not go further).
 * I had read lane B's note once for `additive-general` before this order. So my judgement is not blind. I made it from the sources before opening sections 1 and 5 again; section 4 below compares.
 * Carlson 2009 was read in the author's file "October 16, 2008" from his page, not in the journal's print. Page numbers are those of that file.
 * 3b is a proof sketch by hand on quoted theorems, not one quoted sentence that says it.
