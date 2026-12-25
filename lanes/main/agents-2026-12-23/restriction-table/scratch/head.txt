@@ -1,0 +1,31 @@
+import RetOne
+import LogicUnity.CrossRepo.RoadWeakBaseCltRec
+import LogicUnity.CrossRepo.RoadWeakBaseCltOcc
+
+/-!
+# WEAK BASE: the restriction theorem at the level of the closed sets of names with sums and marks
+
+In every model of RCA₀. The names over an order (D, L) are the names `NmD D L` of the calculus with order, sums and marks; a term is a seed or "no seed" with a list of marks. `Pat D L y`: y lists a closed set of names.
+
+* `hull_own`, `hull_min`: the least closed set that contains the points of a tuple s consists of 0, 1, the beginnings of the points, the beginnings of their terms, and the marks that occur.
+* `Hl D L s y`: y is the least closed set that contains the points of s. **`Tyc D L s t`**: t is the type of s: the datum of this closed set and the places of the points. `tyc_ex`, `tyc_uniq`. `tyc_copy`: the points at the same places of a copy have the same type.
+* **`ResC 𝔐 m`**: the restriction theorem for m points: for each set Θ of types there is a finite list T of elements of Θ such that over every well-order the minimal tuples with a type in Θ are the least tuples of the types in T, and below each tuple with a type in Θ there is one of these.
+* **`resC_of_good`**: good pairs for m-tuples of names over ω give `ResC 𝔐 m`, for each m ≥ 1 of the model.
+-/
+
+universe u
+
+namespace LogicUnity.CrossRepo.WeakBase.Ret
+open LogicUnity.CrossRepo.WeakBase Res Rea
+variable {𝔐 : Model.{u}} [RCA0 𝔐]
+open RCA0
+
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+
+/-! ### The least closed set of a tuple -/
+
+section
+variable {D L : Set 𝔐.N} (l : Lin D L) {v : 𝔐.N} (hv : ∀ q, q < len v → ent v q ∈ NmD D L)
+include l hv
+

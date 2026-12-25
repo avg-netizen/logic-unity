@@ -1,0 +1,5 @@
+lean-slot: waiting for a free slot (10s so far, 11 GB available); this run starts by itself, do not start it again
+RoadWeakBaseKruTree EXIT 0 in 27 s
+lean-slot: waiting for a free slot (5s so far, 10 GB available); this run starts by itself, do not start it again
+RoadWeakBaseKruKt.lean:1:0: error: object file '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/build/lib/lean/LogicUnity/CrossRepo/RoadWeakBaseKruTree.olean' of module LogicUnity.CrossRepo.RoadWeakBaseKruTree does not exist
+RoadWeakBaseKruKt EXIT 1 in 9 s

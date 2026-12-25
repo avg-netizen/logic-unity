@@ -1,0 +1,5 @@
+'LogicUnity.CrossRepo.WeakBase.Gts.SepKG.con_mg_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Gts.SepKG.tml_mg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Gts.SepKG.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Gts.SepKG.full_covc' depends on axioms: [propext, Classical.choice, Quot.sound]
+RoadWeakBaseSepKEnd EXIT 0 in 3 s

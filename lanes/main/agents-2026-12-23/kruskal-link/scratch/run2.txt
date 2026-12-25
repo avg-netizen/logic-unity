@@ -1,0 +1,34 @@
+T2.lean:142:82: warning: This simp argument is unused:
+  false_and
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲false_imp_iff, true_and]
+T2.lean:177:140: error: Insufficient number of fields for `⟨...⟩` constructor: Constructor `Eq.refl` does not have explicit fields, but 2 were provided
+T2.lean:178:154: error: Insufficient number of fields for `⟨...⟩` constructor: Constructor `Eq.refl` does not have explicit fields, but 3 were provided
+T2.lean:198:22: error: Application type mismatch: The argument
+  a
+has type
+  hd (cons q (cons a✝ 0)) ∈ D
+of sort `Prop` but is expected to have type
+  𝔐.N
+of sort `Type u` in the application
+  Exists.intro a
+T2.lean:200:28: error: Application type mismatch: The argument
+  a
+has type
+  hd (cons q (cons a✝ (cons a' 0))) ∈ D
+of sort `Prop` but is expected to have type
+  𝔐.N
+of sort `Type u` in the application
+  Exists.intro a
+T2.lean:202:26: error: Application type mismatch: The argument
+  a
+has type
+  hd (cons q (cons a✝ (cons a' (cons a'' 0)))) ∈ D
+of sort `Prop` but is expected to have type
+  𝔐.N
+of sort `Type u` in the application
+  Exists.intro a
+T2.lean:252:38: warning: This simp argument is unused:
+  two_ne_zero'
+T2.lean:264:57: warning: This simp argument is unused:
+  two_ne_one'
+T2 EXIT 1 in 15 s

@@ -1,0 +1,4 @@
+lean-slot: waiting for a free slot (2s so far, 14 GB available); this run starts by itself, do not start it again
+T2 EXIT 0 in 69 s
+lean-slot: waiting for a free slot (3s so far, 14 GB available); this run starts by itself, do not start it again
+T_KruStd EXIT 0 in 17 s

@@ -1,0 +1,429 @@
+### LogicUnity.CrossRepo.PlainMeas.all_levels  (RoadCrossRootMainPlainMeasProof:31)
+theorem all_levels : AllLevels.{u} := fun κ V h _ =>
+
+### LogicUnity.CrossRepo.PlainMeas.measurable_iff  (RoadCrossRootMainPlainJMeas:147)
+theorem measurable_iff : MeasurableIff.{u} := by
+
+### LogicUnity.CrossRepo.PlainMeas.one_measure_plus  (RoadCrossRootMainPlainMoreProof:35)
+theorem one_measure_plus : OneMeasurePlus.{u} := fun κ V V' h h' d => by
+
+### LogicUnity.CrossRepo.PlainMeas.limit_condensation_normal  (RoadCrossRootMainPlainLalProof:116)
+theorem limit_condensation_normal : LimitCondensationNormal.{u} := by
+
+### LogicUnity.CrossRepo.PlainMeas.limit_iterates_exist  (RoadCrossRootMainPlainAleProof:72)
+theorem limit_iterates_exist : LimitIteratesExist.{u} := by
+
+### LogicUnity.CrossRepo.PlainMeas.iterates_unique  (RoadCrossRootMainPlainMeasBase:337)
+/-- **Uniqueness of iterates**, with the maps. -/
+theorem iterates_unique : IteratesUnique.{v, w} := by
+
+### LogicUnity.CrossRepo.PlainMeas.limit_iterates_wf  (RoadCrossRootMainPlainAleProof:95)
+theorem limit_iterates_wf : LimitIteratesWellFounded.{u} := by
+
+### LogicUnity.CrossRepo.PlainMeas.wf_long  (RoadCrossRootMainPlainLong:21)
+/-- **Well-founded iterates from κ⁺ of L[V] on**, along every well-order, for each limit δ. No measure on all subsets is needed. -/
+theorem wf_long {κ δ : Ordinal.{u}} {V : Set ZFSet.{u}} (hδ : Order.IsSuccLimit δ) (h : NormalFor V κ δ) (l : succL V κ ≤ δ) : WfIterates V κ δ := by
+
+### LogicUnity.CrossRepo.PlainMeas.limit_ultrapower_level  (RoadCrossRootMainPlainAleProof:104)
+theorem limit_ultrapower_level : LimitUltrapowerLevel.{u} := by
+
+### LogicUnity.CrossRepo.PlainMeas.limit_ultrapower_theta  (RoadCrossRootMainPlainAleProof:134)
+theorem limit_ultrapower_theta : LimitUltrapowerTheta.{u} := by
+
+### LogicUnity.CrossRepo.PlainMeas.limit_compare_theta  (RoadCrossRootMainPlainAleProof:168)
+theorem limit_compare_theta : LimitCompareTheta.{u} := by
+
+### LogicUnity.CrossRepo.PlainMeas.limit_agree_club  (RoadCrossRootMainPlainAleProof:219)
+theorem limit_agree_club : LimitAgreeClub.{u} := by
+
+### LogicUnity.CrossRepo.PlainMeas.two_kappas  (RoadCrossRootMainPlainClaProof:28)
+theorem two_kappas : TwoKappas.{u} := by
+
+### LogicUnity.CrossRepo.MainCoitPart.Dir.Cld.Low.short_fails  (RoadCrossRootMainCoitLowBoth:130)
+/-- **The bound is needed.** U is a normal measure on all subsets of κ, V = `fam U`. For each e < κ⁺ of L[V] there is a length d with e, κ < d < κ⁺ of L[V], ω·d = d, such that for each A with ω·δ = δ ≥ κ⁺ of L[V]
+the first stage L_{d₁}[V₁] of L_d[V] has a measure on κ₁ > κ, and κ₁ is not the image of κ in any stage of L_δ[V]. The stages exist by `wf_fam`. -/
+theorem short_fails (U : NormalMeasure Ω) {e : Ordinal.{u}} (he : e < Bnd.plus (fam U) (typeLT Ω)) : ∃ (B : Type u) (_ : LinearOrder B) (_ : WellFoundedLT B) (c' : B) (hE' : Omc (typeLT B)) (H' : NormalAt (fam U) (place c') (typeLT B)),
+    place c' = typeLT Ω ∧ e < typeLT B ∧ typeLT B < Bnd.plus (fam U) (typeLT Ω) ∧
+    ∀ (A : Type u) [LinearOrder A] [WellFoundedLT A] (c : A) (hE : Omc (typeLT A)) (H : NormalAt (fam U) (place c) (typeLT A)), place c = typeLT Ω → Bnd.plus (fam U) (typeLT Ω) ≤ typeLT A →
+    ∀ (W W' : Type u) [LinearOrder W] [WellFoundedLT W] [LinearOrder W'] [WellFoundedLT W'] [∀ a : W, Stages.WfI hE H (Iio a)] [∀ a : W', Stages.WfI hE' H' (Iio a)] (a' s' : W'), IsMin a' → a' ⋖ s' →
+      typeLT Ω < Stages.kp hE' H' s' ∧ ∀ b : W, Stages.kp hE H b ≠ Stages.kp hE' H' s' := by
+
+### LogicUnity.CrossRepo.PlainMeas.short_same_kappa  (RoadCrossRootMainPlainClaProof:44)
+theorem short_same_kappa : ShortSameKappa.{u} := by
+
+### LogicUnity.CrossRepo.MainCoitPart.Dir.Ale.map_sigma  (RoadCrossRootMainCoitAleSeed:28)
+/-- **The maps are Σ₁-elementary.** φ is a bounded formula. -/
+theorem map_sigma {n : ℕ} (φ : Fm (n+1)) (x : Fin n → DIter hE H I) :
+    (∃ y, φ.Sat (dS hE H J) (Fin.snoc (fun i => map hE H hσ (x i)) y : Fin (n+1) → DIter hE H J)) ↔
+      ∃ y, φ.Sat (dS hE H I) (Fin.snoc x y : Fin (n+1) → DIter hE H I) := by
+
+### LogicUnity.CrossRepo.PlainMeas.maps_elementary_card  (RoadCrossRootMainPlainMoreProof:305)
+theorem maps_elementary_card : MapsElementaryCard.{u} := by
+
+### LogicUnity.CrossRepo.MainCoitPart.Cert.exists_bad  (RoadCrossRootMainCoitElemFail:238)
+/-- **For every limit κ there is an ample δ > κ such that for no normal V the map M → M_I is elementary**, for every order I that is not empty. -/
+theorem exists_bad {κ : Ordinal.{u}} (h : 0 < κ) : ∃ (A : Type u) (_ : LinearOrder A) (_ : WellFoundedLT A) (c : A) (hE : Ample (typeLT A)),
+    place c = κ ∧ ∀ (V : Set ZFSet.{u}) (H : NormalAt V (place c) (typeLT A)) (I : Type u) [LinearOrder I] [Nonempty I],
+      ∃ χ : F 1, TrM A V χ ![kapL c V hE] ∧ ¬ TrI hE H I χ ![SIter.cst hE H I (kapL c V hE)] := by
+
+### LogicUnity.CrossRepo.MainCoitPart.inner_fails  (RoadCrossRootMainCoitCrdCard:197)
+/-- **In this case there are failing cardinals above each ordinal**: for each α ≥ κ the cardinal δ = ℵ_{α+κ} is one. V is normal at all levels, for example a normal measure on all
+subsets of κ. -/
+theorem inner_fails {V : Set ZFSet.{u}} {κ : Ordinal.{u}} (H : ∀ δ, NormalAt V κ δ) (κ0 : 0 < κ) (all : ∀ x : ZFSet.{u}, ∃ d, x ∈ Lev V d) {α : Ordinal.{u}} (κα : κ ≤ α) :
+    ∃ (A : Type u) (_ : LinearOrder A) (_ : WellFoundedLT A) (c : A) (hE : Ample (typeLT A)) (H : NormalAt V (place c) (typeLT A)),
+      place c = κ ∧ typeLT A = (ℵ_ (α + κ)).ord ∧ ∀ (I : Type u) [LinearOrder I] [Nonempty I], ¬ LosAll hE H I ∧ ¬ CstElem hE H I := by
+
+### LogicUnity.CrossRepo.PlainMeas.disagree_below  (RoadCrossRootMainCoitBndPlain:66)
+/-- **Below κ⁺ of L[V]**: for each e < μ there are small levels L_d[V'], L_d'[V''] of lengths > e that disagree with V, on y and on y', and y, which is in V', is in L_d'[V''] and not in V''. -/
+theorem disagree_below {e : Ordinal.{u}} (l : e < plusL V κ) : ∃ V' d y V'' d' y', Differ κ V' d y V ∧ Differ κ V'' d' y' V ∧ e < d ∧ e < d' ∧ y ∈ L V'' d' ∧ y ∉ V'' := by
+
+### LogicUnity.CrossRepo.PlainMeas.disagree_at_plus  (RoadCrossRootMainCoitGapPlain:33)
+/-- **At the length μ = κ⁺ of L[V]**, if μ has cofinality ω. -/
+theorem disagree_at_plus : ∃ V' y, Differ κ V' (plusL V κ) y V ∧ plusL V κ < plusL V' κ := by
+
+### LogicUnity.CrossRepo.PlainMeas.agree_exact  (RoadCrossRootMainCoitBndPlain:78)
+/-- **From κ⁺ of L[V] on.** V' is a normal measure on κ for L_d[V'], d ≥ μ. Then V' and V agree on the common sets iff κ⁺ of L[V'] is at most d. -/
+theorem agree_exact {V' : Set ZFSet.{u}} {d : Ordinal.{u}} (l : plusL V κ ≤ d) (h' : NormalFor V' κ d) : (∀ y ∈ L V' d, y ∈ L V d → (y ∈ V' ↔ y ∈ V)) ↔ plusL V' κ ≤ d := by
+
+### LogicUnity.CrossRepo.PlainMeas.small_level  (RoadCrossRootMainPlainMoreProof:248)
+theorem small_level : SmallLevel.{u} := by
+
+### LogicUnity.CrossRepo.MainCoitPart.Tru.small_level_exact  (RoadCrossRootMainCoitTruExample:228)
+/-- **The whole picture.** The only hypothesis is a normal measure on all subsets of one well-ordered set. -/
+theorem small_level_exact {Ω : Type u} [LinearOrder Ω] [WellFoundedLT Ω] (U0 : NormalMeasure Ω) : ∃ (W : Set ZFSet.{u}) (κ d : Ordinal.{u}), ω ≤ κ ∧ κ < d ∧ d.card ≤ ℵ₀ ∧ Ample d ∧ Ptw W d (Fin.elim0 : Fin 0 → _) ∧ WfAll W κ d ∧ UniAll W κ d ∧
+    -- normal at d and at d + 1
+    NormalAt W κ d ∧ NormalAt W κ (Order.succ d) ∧
+    -- a map from ω onto κ in L_{d+2}[W], none in L_{d+1}[W]
+    (∃ g ∈ Lev W (Order.succ (Order.succ d)), ∃ f : ℕ → Iio κ, Function.Bijective f ∧ ∀ z, z ∈ g ↔ ∃ n, z = ZFSet.pair (nu n) (f n).1.toZFSet) ∧
+    (¬ ∃ g ∈ Lev W (Order.succ d), (∀ n x x', ZFSet.pair (nu n) x ∈ g → ZFSet.pair (nu n) x' ∈ g → x = x') ∧ ∀ x < κ, ∃ n, ZFSet.pair (nu n) x.toZFSet ∈ g) ∧
+    -- no extension is normal at d + 2
+    (∀ W' : Set ZFSet.{u}, W ⊆ W' → ∀ e, Order.succ (Order.succ d) ≤ e → ¬ NormalAt W' κ e) ∧
+    -- the only one with this κ
+    ∀ (W' : Set ZFSet.{u}) (d' : Ordinal.{u}) (m : ℕ) (q : Fin m → Lev W' d'), κ < d' → d'.card ≤ ℵ₀ → Ample d' → NormalAt W' κ d' → WfAll W' κ d' → UniAll W' κ d' → Ptw W' d' q →
+      d = d' ∧ Lev W d = Lev W' d' ∧ ∀ y ∈ Lev W d, y ∈ W ↔ y ∈ W' := by
+
+### LogicUnity.CrossRepo.MainCoitPart.Tru.countable_unique  (RoadCrossRootMainCoitTruExample:202)
+/-- **At most one countable level for each κ.** -/
+theorem countable_unique {W W' : Set ZFSet.{u}} {κ d d' : Ordinal.{u}} (kd : κ < d) (kd' : κ < d') (cd : d.card ≤ ℵ₀) (cd' : d'.card ≤ ℵ₀) (a : Ample d) (a' : Ample d') (H : NormalAt W κ d) (H' : NormalAt W' κ d')
+    (wf : WfAll W κ d) (wf' : WfAll W' κ d') (un : UniAll W κ d) (un' : UniAll W' κ d') {m m' : ℕ} {q : Fin m → Lev W d} {q' : Fin m' → Lev W' d'} (P : Ptw W d q) (P' : Ptw W' d' q') :
+    d = d' ∧ Lev W d = Lev W' d' ∧ ∀ y ∈ Lev W d, y ∈ W ↔ y ∈ W' := by
+
+### LogicUnity.CrossRepo.MainCoitPart.exists_level_card  (RoadCrossRootMainCoitWeak:209)
+/-- **The statement for a cardinal.** κ is uncountable, and no strategy of the first player wins a game of a length below κ⁺ on κ.
+Then there are an ample δ with κ < δ < κ⁺ and a V such that V is a normal measure on κ for L_δ[V], and the iterates of (L_δ[V], ∈, V)
+along all well-orders are well-founded. (A is a well-order of type δ, and c its element with place κ.) -/
+theorem exists_level_card {κ : Cardinal.{u}} (h : ℵ₀ < κ) (hyp : ∀ δ < (Order.succ κ).ord, Answers κ.ord.ToType δ) :
+    ∃ (A : Type u) (_ : LinearOrder A) (_ : WellFoundedLT A) (c : A) (hE : Ample (typeLT A)) (V : Set ZFSet.{u})
+      (H : NormalAt V (place c) (typeLT A)), place c = κ.ord ∧ typeLT A < (Order.succ κ).ord ∧
+      (∀ (I : Type u) [LinearOrder I] [WellFoundedLT I], WellFounded (SIter.mem hE H I)) ∧
+      ∀ θ : Cardinal.{u}, θ.IsRegular → κ < θ → ∃ E : Ordinal.{u}, Ample E ∧ typeLT A ≤ E ∧ θ.ord < E ∧
+        ∃ e : SIter hE H (Stage θ) ≃ Lev (clubZ θ) E, IsoLev (Stage θ) θ E e := by
+
+### LogicUnity.CrossRepo.MainMeasSum.sumDecided  (RoadCrossRootMainMeasSumOrder:186)
+/-- **The club filter decides the relations definable from order and addition.** -/
+def sumDecided (r : θ.IsRegular) (h : ℵ₀ < θ) : Decided r h where
+  rel := sumRel θ
+
+### LogicUnity.CrossRepo.MainMeasSum.all_named  (RoadCrossRootMainMeasSumName:194)
+/-- **Every point has a name.** -/
+theorem all_named (p : (plus r h).Iter I) : ∃ L, pt r h L = p := by
+
+### LogicUnity.CrossRepo.MainMeasSum.cmp_iff  (RoadCrossRootMainMeasSumComp:307)
+/-- **The comparison is right in every iterate**, for every regular uncountable θ and every linear order of the
+indices. -/
+theorem cmp_iff (L L' : Tm I) : cmp L L' = true ↔ pt r h L < pt r h L' := by
+
+### LogicUnity.CrossRepo.MainBench.Level.Passes  (RoadCrossRootMainBenchDef:106)
+/-- **The test**, first score. -/
+def Passes : Prop :=
+
+### LogicUnity.CrossRepo.MainBench.Level.Types  (RoadCrossRootMainBenchContDef:43)
+/-- **Condition B**: every finite set of points is a copy of a pattern with as many points, and the pattern determines what its copies look like. -/
+def Types : Prop := ∀ w n (x : Fin n → L.Pt w), 0 < n → StrictMono x →
+
+### LogicUnity.CrossRepo.MainBench.Level.Few  (RoadCrossRootMainBenchContDef:51)
+/-- **Condition F**: for each n only finitely many patterns with n points, up to having the same copies everywhere. -/
+def Few : Prop := ∀ n, (L.copyFam n).Finite
+
+### LogicUnity.CrossRepo.MainBench.typ_no_least  (RoadCrossRootMainBenchLabDef:327)
+/-- **A pattern that decides all facts of the language about its points, and has copies, but no least one**: the pattern of (2,3,7), of which (3,4,5) is a
+copy as well. -/
+theorem typ_no_least : CopY r h (typ r h (tri r h 2 3 7 : Fin 3 → (plus r h).Iter I)) (tri r h 2 3 7 : Fin 3 → (plus r h).Iter I) ∧
+    ¬ ∃ x : Fin 3 → (plus r h).Iter I, CopY r h (typ r h (tri r h 2 3 7 : Fin 3 → (plus r h).Iter I)) x ∧
+      ∀ y : Fin 3 → (plus r h).Iter I, CopY r h (typ r h (tri r h 2 3 7 : Fin 3 → (plus r h).Iter I)) y → x ≤ y := by
+
+### LogicUnity.CrossRepo.MainBench.lab_not_least  (RoadCrossRootMainBenchLabDef:357)
+/-- **In no world does every pattern that occurs have a least copy.** -/
+theorem lab_not_least (w : Iterate.{u, v}) : ¬ lab.Least w := fun H => by
+
+### LogicUnity.CrossRepo.MainBench.lab_front  (RoadCrossRootMainBenchLabDef:192)
+/-- **The second score holds in every world.** -/
+theorem lab_front (w : Iterate.{u, v}) : lab.Front w := by
+
+### LogicUnity.CrossRepo.MainMeasClos.Cl  (RoadCrossRootMainMeasClosDef:48)
+/-- **Closed under the parts of the normal form.** -/
+structure Cl (S : Set ((plus r h).Iter I)) : Prop where
+  zero : o0 r h ∈ S
+  one : o1 r h ∈ S
+  sum : ∀ p ∈ S, ∀ a b, Last r h p a b → a ∈ S ∧ b ∈ S
+  mul : ∀ p ∈ S, ∀ x m, Fac r h p x m → x ∈ S ∧ m ∈ S
+
+/-- p is a sum or a product of points of S below p. -/
+def Val (S : Set ((plus r h).Iter I)) (p : (plus r h).Iter I) : Prop :=
+
+### LogicUnity.CrossRepo.MainMeasClos.in_hull  (RoadCrossRootMainMeasClosPat:457)
+/-- **Every tuple lies in a closed set**, which is the least one. -/
+theorem in_hull [WellFoundedLT I] {n : ℕ} (x : Fin n → (plus r h).Iter I) : ∃ (m : ℕ) (y : Fin m → (plus r h).Iter I) (s : Fin n → Fin m), StrictMono y ∧
+    Cl r h (range y) ∧ x = y ∘ s ∧ ∀ S, Cl r h S → range x ⊆ S → range y ⊆ S := by
+
+### LogicUnity.CrossRepo.MainBench.clos_passes  (RoadCrossRootMainBenchClosDef:162)
+/-- **The level of closed sets passes the test**, for all regular uncountable θ and all well-orders of the indices, and for both closures. -/
+theorem clos_passes (k : Bool) : (clos.{u, v} k).Passes := Level.passes_of (clos_occ k) (clos_uniform k) (clos_recover k)
+
+### LogicUnity.CrossRepo.MainBench.clos_few  (RoadCrossRootMainBenchClosDef:169)
+/-- **Condition F.** -/
+theorem clos_few (k : Bool) : (clos.{u, v} k).Few := fun n =>
+
+### LogicUnity.CrossRepo.MainBench.clos_rep  (RoadCrossRootMainBenchClosDef:59)
+/-- **The patterns represent exactly the finite closed sets**, all of them, up to isomorphism. -/
+theorem clos_rep (k : Bool) :
+    (∀ (w : Iterate.{u, v}) (S : Set ((plus w.reg w.unc).Iter w.I)), S.Finite ∧ Cls w.reg w.unc k S ↔ ∃ D : KPat k, Is w.reg w.unc D.1 S) ∧
+    (∀ (w : Iterate.{u, v}) (S : Set ((plus w.reg w.unc).Iter w.I)) (D E : KPat k), Is w.reg w.unc D.1 S → Is w.reg w.unc E.1 S → D = E) ∧
+    (∀ (w w' : Iterate.{u, v}) (S : Set ((plus w.reg w.unc).Iter w.I)) (S' : Set ((plus w'.reg w'.unc).Iter w'.I)) (D E : KPat k),
+      Is w.reg w.unc D.1 S → Is w'.reg w'.unc E.1 S' → (D = E ↔ Iso w.reg w.unc w'.reg w'.unc S S')) ∧
+    (∀ (w : Iterate.{u, v}) (D : KPat k) (x : Fin D.1.1 → (plus w.reg w.unc).Iter w.I), (clos k).Copy D w x → StrictMono x) ∧
+    ∀ (w : Iterate.{u, v}) (D : KPat k), Infinite w.I → (clos k).Occurs D w := by
+
+### LogicUnity.CrossRepo.MainBench.ax_iff  (RoadCrossRootMainBenchClaxDef:135)
+/-- **A pattern satisfies the list if and only if it is the pattern of a finite closed set.** -/
+theorem ax_iff (D : Dat) : Ax D ↔ CP true D := by
+
+### LogicUnity.CrossRepo.MainBench.axl_occurs_iff  (RoadCrossRootMainBenchClaxDef:359)
+/-- The same count for the patterns that satisfy the list: along a finite order this is all that is left of the question. -/
+theorem axl_occurs_iff (w : Iterate.{u, v}) (D : {D : Dat // Ax D}) : axl.Occurs D w ↔ Infinite w.I ∨ sdN D.1 ≤ Nat.card w.I :=
+
+### LogicUnity.CrossRepo.MainBench.clos_names  (RoadCrossRootMainBenchClosSub:263)
+/-- **The minimal copies of any pattern are the chosen parts of the least copies of finitely many patterns of closed sets**, which a program finds from the pattern
+alone, in every world with the same list. And the chosen parts of all their copies are copies of the pattern. -/
+theorem clos_names (k : Bool) (D : Dat) : (∀ q ∈ cov D, CP k q.1) ∧ ∀ w : Iterate.{u, v},
+    (∀ q ∈ cov D, ∀ (P : CP k q.1) (X : Fin q.1.1 → (plus w.reg w.unc).Iter w.I) (y : Fin D.1 → (plus w.reg w.unc).Iter w.I),
+      (clos k).Copy ⟨q.1, P⟩ w X → Part q.2 X y → lab.Copy D w y) ∧
+    ∀ y : Fin D.1 → (plus w.reg w.unc).Iter w.I, Minimal (lab.Copy D w) y ↔
+      ∃ q ∈ cov D, ∃ (P : CP k q.1) (X : Fin q.1.1 → (plus w.reg w.unc).Iter w.I), (clos k).LeastCopy ⟨q.1, P⟩ w X ∧ Part q.2 X y := by
+
+### LogicUnity.CrossRepo.MainBench.clos_const  (RoadCrossRootMainBenchClosSub:322)
+/-- **Every point without a seed is a constant of the level.** -/
+theorem clos_const (k : Bool) (L : List (List ℕ)) : ∃ (D : KPat k) (i : Fin D.1.1), (∀ w : Iterate.{u, v}, Infinite w.I → (clos k).Occurs D w) ∧
+    ∀ (w : Iterate.{u, v}) (x : Fin D.1.1 → (plus w.reg w.unc).Iter w.I), (clos k).Copy D w x → x i = pt w.reg w.unc (con L w.I) := by
+
+### LogicUnity.CrossRepo.MainBench.pcl_rep  (RoadCrossRootMainBenchPclDef:163)
+/-- **The patterns represent exactly the finite closed sets**, all of them, up to isomorphism. -/
+theorem pcl_rep :
+    (∀ (w : Iterate.{u, v}) (S : Set ((times w.reg w.unc).Iter w.I)), S.Finite ∧ Cl w.reg w.unc S ↔ ∃ D : LPat, Is w.reg w.unc D.1 S) ∧
+    (∀ (w : Iterate.{u, v}) (S : Set ((times w.reg w.unc).Iter w.I)) (D E : LPat), Is w.reg w.unc D.1 S → Is w.reg w.unc E.1 S → D = E) ∧
+    (∀ (w w' : Iterate.{u, v}) (S : Set ((times w.reg w.unc).Iter w.I)) (S' : Set ((times w'.reg w'.unc).Iter w'.I)) (D E : LPat),
+      Is w.reg w.unc D.1 S → Is w'.reg w'.unc E.1 S' → (D = E ↔ Iso w.reg w.unc w'.reg w'.unc S S')) ∧
+    (∀ (w : Iterate.{u, v}) (D : LPat) (x : Fin D.1.1 → (times w.reg w.unc).Iter w.I), pcl.Copy D w x → StrictMono x) ∧
+    ∀ (w : Iterate.{u, v}) (D : LPat), Infinite w.I → pcl.Occurs D w := by
+
+### LogicUnity.CrossRepo.MainBench.pcl_passes  (RoadCrossRootMainBenchPclDef:156)
+/-- **The level of closed sets with order, sums and products passes the test**, for all regular uncountable θ and all well-orders of the indices. -/
+theorem pcl_passes : (pcl.{u, v}).Passes := Level.passes_of pcl_occ pcl_uniform pcl_recover
+
+### LogicUnity.CrossRepo.MainBench.pcl_rigid  (RoadCrossRootMainBenchPclSub:187)
+/-- **If a term with an exponent occurs, all copies in all worlds are the images of one copy under embeddings.** The world of this copy has one seed for each closed
+letter other than ω. -/
+theorem pcl_rigid (D : LPat) (p : Pw D.1) : ∃ (W : Iterate.{u, v}) (c : Fin D.1.1 → (times W.reg W.unc).Iter W.I), Finite W.I ∧ pcl.Copy D W c ∧
+    ∀ (w : Iterate.{u, v}) (y : Fin D.1.1 → (times w.reg w.unc).Iter w.I), pcl.Copy D w y → ∃ g, pcl.Emb W w g ∧ y = g ∘ c := by
+
+### LogicUnity.CrossRepo.MainCoitPart.undecidable  (RoadCrossRootMainMeasMemUndec:243)
+/-- **The limit from above**: with three fixed bounded formulas as facts, occurrence is undecidable in every iterate, and so is the value
+of names: the point n+2 of q(n) has the value 0 or 1, the same in all copies, and no program finds it for all q(n) that occur. -/
+theorem undecidable : ∃ R : Fin 3 → Fm 3, ∀ {A : Type u} [LinearOrder A] [WellFoundedLT A] {c : A} {V : Set ZFSet.{u}}
+    (hE : Ample (typeLT A)) (H : NormalAt V (place c) (typeLT A)) (I : Type u) [LinearOrder I],
+    (¬ ComputablePred fun p => OccF (siterS hE H I) R p) ∧ (¬ ComputablePred fun n => OccF (siterS hE H I) R (qp n)) ∧
+    (∀ n x, Holds (siterS hE H I) R (qp n) x → x (n+2) = numI hE H I 0 ∨ x (n+2) = numI hE H I 1) ∧
+    (∀ n x y, Holds (siterS hE H I) R (qp n) x → Holds (siterS hE H I) R (qp n) y → x (n+2) = y (n+2)) ∧
+    ¬ ∃ t : ℕ → Bool, Computable t ∧ ∀ n x, Holds (siterS hE H I) R (qp n) x → (t n = true ↔ x (n+2) = numI hE H I 0) := by
+
+### LogicUnity.CrossRepo.MainMeasOt.type_nor  (RoadCrossRootMainMeasOtName:172)
+/-- **The order type of N(X)** for a well-order X. -/
+theorem type_nor (X : Type u) [LinearOrder X] [WellFoundedLT X] : typeLT (Nor X) = ω ^ (ω ^ (ω : Ordinal.{u}) * (1 + typeLT X)) := (onto_nor (onto_type X)).type
+
+### LogicUnity.CrossRepo.MainMeasMov.one_mover  (RoadCrossRootMainMeasMovNat:35)
+/-- **One mover is enough to destroy least copies**, along every infinite well-order. -/
+theorem one_mover {α : Ordinal.{u}} (h : ω ≤ α) :
+    (∃ ρ : Fin 9 → Iio α, StrictMono ρ ∧ Ext one ρ) ∧
+    ¬ ∃ ρ : Fin 9 → Iio α, (StrictMono ρ ∧ Ext one ρ) ∧
+      ∀ ρ' : Fin 9 → Iio α, StrictMono ρ' → Ext one ρ' → ∀ i, ρ i ≤ ρ' i := by
+
+### LogicUnity.CrossRepo.MainBench.oneMover_not_passes  (RoadCrossRootMainBenchMove:86)
+theorem oneMover_not_passes : ¬ (oneMover.{u}).Passes := fun h => oneMover_not_least ⟨ω, le_rfl⟩ (h.2.1 _)
+
+### LogicUnity.CrossRepo.MainMfr.movers_uniform  (RoadCrossRootMainBenchMfrFront:52)
+/-- **One program for all infinite index orders.** F gets a code of α (`exists_code`: every α has one) and a pattern. -/
+theorem movers_uniform : ∃ F : Option (List ℕ) × Q → List (List (List ℕ)), Computable F ∧ ∀ (w : Inf.{u}) (a : Option (List ℕ)), Code a w.1 → ∀ q,
+    (∀ v ∈ F (a, q), ∃ c, Minimal ((movers.{u} f hf).Copy q w) c ∧ Level.Names (L := movers.{u} f hf) (w := w) (nu w.1) v c) ∧
+
+### LogicUnity.CrossRepo.MainMeasBoth.closedMovers_passes  (RoadCrossRootMainMeasBothBench:327)
+/-- **The closed patterns with movers pass the whole test.** -/
+theorem closedMovers_passes : closedMovers.{u}.Passes :=
+
+### LogicUnity.CrossRepo.MainBenchCont.least_om  (RoadCrossRootMainBenchContMov:44)
+theorem least_om (D : closedMovers.{u}.Pat) {c} (h : closedMovers.LeastCopy D om c) (i : Fin D.1.1) : (c i).1 = (i.val : Ordinal.{u}) := by
+
+### LogicUnity.CrossRepo.MainBenchMrp.mrp_passes  (RoadCrossRootMainBenchMrpLevel:312)
+/-- **The level passes the five parts of the test, for all ordinals.** -/
+theorem mrp_passes : mrp.{u}.Passes :=
+
+### LogicUnity.CrossRepo.MainBenchMrp.mrp_rep  (RoadCrossRootMainBenchMrpLevel:258)
+/-- **The representation theorem.** (1) The copies of the patterns are exactly the finite closed sets of points. (2) Two finite closed sets, in any two worlds, are copies of one pattern iff they
+are isomorphic for the two relations. (3) A set is a copy of a pattern in one way. (4) Every pattern has a copy in every world α ≥ ω^ω. -/
+theorem mrp_rep :
+    (∀ (α : Ordinal.{u}) (S : Set (Iio α)), (∃ (D : mrp.{u}.Pat) (c : Fin (mrp.size D) → Iio α), mrp.Copy D α c ∧ Set.range c = S) ↔ S.Finite ∧ Cl S) ∧
+    (∀ (α β : Ordinal.{u}) (S : Set (Iio α)) (S' : Set (Iio β)), S.Finite → Cl S → ((∃ (D : mrp.{u}.Pat) (c : Fin (mrp.size D) → Iio α) (c' : Fin (mrp.size D) → Iio β),
+      mrp.Copy D α c ∧ mrp.Copy D β c' ∧ Set.range c = S ∧ Set.range c' = S') ↔ Iso S S')) ∧
+    (∀ (α : Ordinal.{u}) (D : mrp.{u}.Pat) (c c' : Fin (mrp.size D) → Iio α), mrp.Copy D α c → mrp.Copy D α c' → Set.range c = Set.range c' → c = c') ∧
+    ∀ (α : Ordinal.{u}) (D : mrp.{u}.Pat), ω ^ (ω : Ordinal.{u}) ≤ α → mrp.Occurs D α := by
+
+### LogicUnity.CrossRepo.MainBenchMrp.weak_orders  (RoadCrossRootMainBenchMrpSub:279)
+/-- **How much a pattern says**: the patterns with n + 1 points are the weak orders of n steps. (1) Every list e of numbers gives a pattern whose steps are ordered as the numbers of e.
+(2) Two patterns with equally many points and the same order of the steps have the same copies. -/
+theorem weak_orders : (∀ e : List ℕ, ∃ D : mrp.{u}.Pat, mrp.size D = e.length + 1 ∧ ∀ s < e.length, ∀ t < e.length, (Stp D.1 s t ↔ e.getD s 0 ≤ e.getD t 0)) ∧
+    ∀ (n : ℕ) (d d' : List (ℕ × ℕ × ℕ × ℕ) × List (ℕ × ℕ)), Good (n, d) → Good (n, d') → (∀ s < n - 1, ∀ t < n - 1, (Stp (n, d) s t ↔ Stp (n, d') s t)) →
+      ∀ (α : Ordinal.{u}) (x : Fin n → Iio α), Copy (n, d) x ↔ Copy (n, d') x := by
+
+### LogicUnity.CrossRepo.MainBenchMrp.mmp_passes  (RoadCrossRootMainBenchMmpMap:114)
+/-- **The level with maps passes the five parts**, with the same embeddings. -/
+theorem mmp_passes : mmp.{u}.Passes := by
+
+### LogicUnity.CrossRepo.MainBenchMrp.mmp_rep  (RoadCrossRootMainBenchMmpMap:234)
+/-- **The representation theorem with maps.** (1) The copies are exactly the finite closed sets with k partial maps between their points, each belonging to a mover. (2) Two such diagrams, in any
+two worlds, are copies of one pattern iff they are isomorphic with the maps. (3) Every pattern has a copy in every world α ≥ ω^ω. -/
+theorem mmp_rep :
+    (∀ (α : Ordinal.{u}) (k : ℕ) (S : Set (Iio α)) (R : Fin k → Iio α → Iio α → Prop),
+      (∃ (P : mmp.{u}.Pat) (c : Fin (mmp.size P) → Iio α), mmp.Copy P α c ∧ Shows P.1 c S R) ↔ Diag S R) ∧
+    (∀ (α β : Ordinal.{u}) (k : ℕ) (S : Set (Iio α)) (R : Fin k → Iio α → Iio α → Prop) (S' : Set (Iio β)) (R' : Fin k → Iio β → Iio β → Prop), Diag S R → Diag S' R' →
+      ((∃ (P : mmp.{u}.Pat) (c : Fin (mmp.size P) → Iio α) (c' : Fin (mmp.size P) → Iio β), mmp.Copy P α c ∧ mmp.Copy P β c' ∧ Shows P.1 c S R ∧ Shows P.1 c' S' R') ↔ IsoM S R S' R')) ∧
+    ∀ (α : Ordinal.{u}) (P : mmp.{u}.Pat), ω ^ (ω : Ordinal.{u}) ≤ α → mmp.Occurs P α := by
+
+### LogicUnity.CrossRepo.MainBenchMrp.mmp_expand  (RoadCrossRootMainBenchMmpMap:102)
+/-- **The maps add no condition.** -/
+theorem mmp_expand (P : mmp.{u}.Pat) (α : Ordinal.{u}) (c : Fin (mmp.size P) → Iio α) : mmp.Copy P α c ↔ mrp.Copy (bare P) α c :=
+
+### LogicUnity.CrossRepo.MainBenchMrp.nmv_passes_iff  (RoadCrossRootMainBenchNmvIff:208)
+/-- **The level passes the five parts iff h is computable.** -/
+theorem nmv_passes_iff : (nmv.{u} b h).Passes ↔ Computable h :=
+
+### LogicUnity.CrossRepo.MainBenchMrp.add_passes  (RoadCrossRootMainBenchNrpAdd:360)
+/-- **The level of the closed sets of ξ ↦ β + ξ passes the five parts, for every ordinal β.** -/
+theorem add_passes (β : Ordinal.{u}) : (rep fun x : Ordinal.{u} => β + x).Passes := by
+
+### LogicUnity.CrossRepo.MainBenchMrp.mul_passes  (RoadCrossRootMainBenchNrpMul:279)
+/-- **The level of the closed sets of ξ ↦ ω·ξ passes the five parts.** -/
+theorem mul_passes : (rep fun x : Ordinal.{u} => ω * x).Passes := by
+
+### LogicUnity.CrossRepo.MainBenchMrp.closed_rep  (RoadCrossRootMainBenchNrpExt:265)
+/-- **The representation theorem.** The level passes the five parts. (1) The copies are exactly the finite closed sets (and the empty set). (2) Two of them, in any two worlds, are copies of one pattern iff they
+are isomorphic. (3) The maps that keep the copies are the embeddings. (4) Every finite set has a finite least closed superset, which does not go above it. (5) Every finite set lies in a copy whose pattern determines
+what its copies look like, and there are finitely many kinds for each size. -/
+theorem closed_rep {S : Ordinal.{u} → Ordinal.{u}} (h : Shift S) : (rep S).Passes ∧
+    (∀ (α : Ordinal.{u}) (A : Set (Iio α)), (A.Finite ∧ (A = ∅ ∨ ClS S A)) ↔ ∃ (P : (rep S).Pat) (c : Fin ((rep S).size P) → Iio α), (rep S).Copy P α c ∧ Set.range c = A) ∧
+    (∀ (α β : Ordinal.{u}) (A : Set (Iio α)) (B : Set (Iio β)), A.Finite → ClS S A → ClS S B →
+      ((∃ (P : (rep S).Pat) (c : Fin ((rep S).size P) → Iio α) (d : Fin ((rep S).size P) → Iio β), (rep S).Copy P α c ∧ (rep S).Copy P β d ∧ Set.range c = A ∧ Set.range d = B) ↔ IsoS S A B)) ∧
+    (∀ α β : Ordinal.{u}, (rep S).Recover α β) ∧
+    (∀ (α : Ordinal.{u}) (F : Set (Iio α)), F.Finite → ∃ A : Set (Iio α), A.Finite ∧ ClS S A ∧ F ⊆ A ∧ (∀ B, ClS S B → F ⊆ B → A ⊆ B) ∧ ∀ a ∈ A, (a : Ordinal.{u}) = 0 ∨ ∃ x ∈ F, a ≤ x) ∧
+    (rep S).Lies ∧ (rep S).Few := by
+
+### LogicUnity.CrossRepo.MainBenchMrp.mul_news  (RoadCrossRootMainBenchNrpGen:83)
+/-- **ω·ξ: new names, and information of its own, along every α > ω^ω.** -/
+theorem mul_news {α : Ordinal.{u}} (hα : ω ^ (ω : Ordinal.{u}) < α) : News (repPart.{u} fun x => ω * x) α ∧ Own (repPart.{u} fun x => ω * x) α := by
+
+### LogicUnity.CrossRepo.MainBenchEnx.enx_passes  (RoadCrossRootMainBenchEnxLevel:145)
+/-- **The level passes the five parts of the test, for all α > 0.** -/
+theorem enx_passes : enx.{u}.Passes :=
+
+### LogicUnity.CrossRepo.MainBenchEnx.enx_rep  (RoadCrossRootMainBenchEnxCeil:494)
+/-- **The representation theorem.** (1) The copies of the patterns are exactly the finite closed sets of points. (2) Two such sets, in any two worlds, are copies of one pattern iff they are isomorphic
+for `Easier`, `Tight` and `Fst`. (3) A set is a copy of a pattern in one way. (4) Every pattern has a copy in every world α ≥ ω^(ω·ω). -/
+theorem enx_rep :
+    (∀ (α : enx.{u}.World) (S : Set (Iio α.1)), (∃ (D : enx.{u}.Pat) (c : Fin (enx.size D) → Iio α.1), enx.Copy D α c ∧ Set.range c = S) ↔ S.Finite ∧ ClN S) ∧
+    (∀ (α β : enx.{u}.World) (S : Set (Iio α.1)) (S' : Set (Iio β.1)), S.Finite → ClN S → ClN S' → ((∃ (D : enx.{u}.Pat) (c : Fin (enx.size D) → Iio α.1) (c' : Fin (enx.size D) → Iio β.1),
+      enx.Copy D α c ∧ enx.Copy D β c' ∧ Set.range c = S ∧ Set.range c' = S') ↔ IsoN S S')) ∧
+    (∀ (α : enx.{u}.World) (D : enx.{u}.Pat) (c c' : Fin (enx.size D) → Iio α.1), enx.Copy D α c → enx.Copy D α c' → Set.range c = Set.range c' → c = c') ∧
+    ∀ (α : enx.{u}.World) (D : enx.{u}.Pat), Wn ≤ α.1 → enx.Occurs D α := by
+
+### LogicUnity.CrossRepo.MainBenchMrp.abs_iff  (RoadCrossRootMainBenchRpcAbs:110)
+/-- **Closed sets are the absolute sets.** -/
+theorem abs_iff {S : Ordinal.{u} → Ordinal.{u}} (hS : StrictMono S) {A : Set (Iio α)} (ne : A.Nonempty) : ClS S A ↔ Absolute S A := by
+
+### LogicUnity.CrossRepo.MainBenchElf.lift  (RoadCrossRootMainBenchElfLift:401)
+/-- **The general step**: from a calculus on the exponents with ceiling γ to one on the points with ceiling ω^γ. -/
+noncomputable def lift : Cal.{u} (ω ^ γ) where
+  Pat := {p : C.Pat × List ℕ // GoodL C p}
+
+### LogicUnity.CrossRepo.MainBenchElf.tower_names  (RoadCrossRootMainBenchElfIter:61)
+/-- **The points with names in some stage are exactly the ordinals below ε₀.** -/
+theorem tower_names (z : Ordinal.{u}) : (∃ (n : ℕ) (D : (tower.{u} n).Pat), z ∈ rng ((tower n).size D) ((tower n).low D)) ↔ z < ε₀ := by
+
+### LogicUnity.CrossRepo.MainBenchElf.tower_all  (RoadCrossRootMainBenchElfIter:131)
+/-- **Each normal form is a name.** -/
+theorem tower_all {o : ONote} (h : o.NF) : ∃ (n : ℕ) (D : (tower.{0} n).Pat), ∃ i < (tower n).size D, (towerNote n).note D i = o := by
+
+### LogicUnity.CrossRepo.MainBenchElf.any_ceiling  (RoadCrossRootMainBenchElfCst:534)
+/-- **The interface does not bound the ceiling.** Let a program compare f k and f l, where f enumerates the ordinals below ρ without repetition. Then some calculus of closed sets has the ceiling ω + ρ + ω: its
+level passes the five parts, has `Few`, and exactly the ordinals below ω + ρ + ω have names. All of them below ω + ρ are fixed by all embeddings. -/
+theorem any_ceiling {ρ : Ordinal.{u}} {f : ℕ → Ordinal.{u}} {R : ℕ → ℕ → Bool} (pR : Primrec₂ R) (hr : Set.range f = Iio ρ) (hf : Function.Injective f) (hR : ∀ a b, R a b = true ↔ f a < f b) :
+    ∃ C : Cal.{u} (ω + ρ + ω), C.level.Passes ∧ C.level.Few ∧ (∀ z, (∃ D, z ∈ rng (C.size D) (C.low D)) ↔ z < ω + ρ + ω) ∧
+      ∀ A g, IsLowerSet A → C.Emb A g → ∀ x ∈ A, x < ω + ρ → g x = x :=
+
+### LogicUnity.CrossRepo.MainBenchBys.points_only  (RoadCrossRootMainBenchBysIts:67)
+/-- **What is defined from the points alone is the same in all systems of iterates, for all measures**: it is a statement about the indices. -/
+theorem points_only {n : ℕ} {Φ : Prp.{u} n} (h : Inv Φ) (M : Its.{u, u+1}) {α : Ordinal.{u}} (c : Fin n → Iio α) : Φ (red M) α (fun i => (red M).pt (c i)) ↔ Φ can α c :=
+
+### LogicUnity.CrossRepo.MainBenchBys.same_truth  (RoadCrossRootMainBenchBysIts:83)
+/-- **Two tuples of points of the same order satisfy the same bounded formulas** with parameters from L_δ[V], also in two different iterates. -/
+theorem same_truth {n k : ℕ} (φ : Fm n) (a : Fin n → Lev V (typeLT A) ⊕ Fin k) {I J : Type u} [LinearOrder I] [LinearOrder J] {x : Fin k → I} {y : Fin k → J} (o : ∀ i j, x i < x j ↔ y i < y j) :
+    φ.Sat (dS hE H I) (arg hE H a I x) ↔ φ.Sat (dS hE H J) (arg hE H a J y) := by
+
+### LogicUnity.CrossRepo.MainBenchBys.param_iff  (RoadCrossRootMainBenchBysSee:50)
+theorem param_iff (B : Lev V (typeLT A)) (sub : B.1 ⊆ (place c).toZFSet) (ρ : Fin 1 → Ordinal.{u}) : DefRel hE H (.mem 0 1) (inArg B) ρ ↔ B.1 ∈ V := by
+
+### LogicUnity.CrossRepo.MainBenchBys.rf_core  (RoadCrossRootMainBenchBysMap:74)
+/-- **The core of reflection by maps in T is an initial segment of (ε₀, <, ≤₁).** -/
+theorem rf_core (mono : ∀ τ ∈ T, StrictMono τ) (one : id ∈ T) (comp : ∀ σ ∈ T, ∀ τ ∈ T, σ ∘ τ ∈ T) :
+    ∃ γ : Ordinal.{0}, γ ≤ epsilon 0 ∧ ∃ e : Subtype (CorePointB (rfHier mono one comp).toOrderTwo) ≃o Set.Iio γ, ∀ x y, Rf T x.1 y.1 ↔ R1Calculator.PureR1.R1 (e x).1 (e y).1 :=
+
+### LogicUnity.CrossRepo.MainBenchCtt.blk_passes  (RoadCrossRootMainBenchCttTrick:303)
+/-- **The level passes the five parts of the test.** -/
+theorem blk_passes : blk.{u}.Passes :=
+
+### LogicUnity.CrossRepo.MainBenchCtt.blk_types  (RoadCrossRootMainBenchCttTrick:308)
+/-- **Every finite set of points is a copy of a pattern that determines its copies.** -/
+theorem blk_types : blk.{u}.Types := by
+
+### LogicUnity.CrossRepo.MainBenchCtt.blk_few  (RoadCrossRootMainBenchCttTrick:316)
+/-- **Finitely many kinds for each size.** -/
+theorem blk_few : blk.{u}.Few := by
+
+### LogicUnity.CrossRepo.MainBenchUip.ramsey_ord  (RoadCrossRootMainBenchUipDir:336)
+/-- **The partition property.** For each finite tuple p below W^ω and each colouring of tuples with finitely many colours there is a map h such that h ∘ g ∘ p has the same colour for all
+maps g. -/
+theorem ramsey_ord {n r : ℕ} (p : Fin n → Ordinal.{u}) (hp : ∀ a, p a < W ^ (ω : Ordinal.{u})) (c : (Fin n → Ordinal.{u}) → Fin r) :
+    ∃ h, Emb h ∧ ∃ d, ∀ g, Emb g → c (h ∘ g ∘ p) = d := by
+
+### LogicUnity.CrossRepo.MainBenchUip.ramsey_nor  (RoadCrossRootMainBenchUipLev:92)
+/-- **The partition property of the points along ℕ.** -/
+theorem ramsey_nor {n r : ℕ} (p : Fin n → Nor ℕ) (c : (Fin n → Nor ℕ) → Fin r) : ∃ h, EmbN h ∧ ∃ d, ∀ g, EmbN g → c (h ∘ g ∘ p) = d := by
+
+### LogicUnity.CrossRepo.PlainMeas.short_to_measure  (RoadCrossRootMainPlainClaProof:85)
+theorem short_to_measure : ShortToMeasure.{u} := by
+
+### LogicUnity.CrossRepo.MainMeasBoth.gen_least  (RoadCrossRootMainMeasBothPat:236)
+/-- **Closed patterns with order, sums and movers have a least copy** along every index order that carries a copy. The seeds are at the places `pl e i`, so the names
+of the least copy do not depend on the index order. -/
+theorem gen_least {α : Ordinal.{w}} [Nonempty (Iio α)] {D : Data} {e : List ℕ} (g : Gaps D e) (v : List (Tm (Fin D.1))) {N : ℕ} (hN : Pw N (v ++ sds D.1))
+    {y : Fin (nms v).length → (plus r h).Iter (Iio α)} (hy : JCop r h (gen r h D v N) y) :
+    ∃ b : ∀ i : Fin D.1, pl e i < α, JCop r h (gen r h D v N) (ptr r h v fun i => (⟨pl e i, b i⟩ : Iio α)) ∧
+      ∀ z, JCop r h (gen r h D v N) z → ∀ a, ptr r h v (fun i => (⟨pl e i, b i⟩ : Iio α)) a ≤ z a := by
+

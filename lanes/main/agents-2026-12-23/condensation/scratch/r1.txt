@@ -1,0 +1,2 @@
+bigrun: exit 0, peak 2942 MB
+EXIT 0

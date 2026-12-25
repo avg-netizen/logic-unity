@@ -1,0 +1,14 @@
+import TwrAction
+open Alexander313.Carlson
+#print Str.map
+#print Str.IsIso
+#print Str.IsPattern
+#check @Str.map_isIso
+#check @Str.IsIso.isPattern
+#check @Str.IsIso.symm
+#check @Str.IsIso.trans
+#check @Str.IsIso.lt_iff
+#check @List.idxOf_lt_length_iff
+#check @List.pairwise_flatMap
+#check @List.getElem_idxOf
+#check @List.idxOf_getElem

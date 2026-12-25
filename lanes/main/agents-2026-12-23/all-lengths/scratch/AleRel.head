@@ -1,0 +1,351 @@
+import AleBase
+
+/-!
+# The functions and relations on κ that are elements of L_δ[V], for each limit δ
+
+`RL V R`, `SFun V f`, `KF V f` are the notions of `CoitDirRel`. There δ is a limit of limit ordinals; here δ is any limit ordinal, for example κ + ω.
+`rl_iff`, `sfun_iff`: R is an element of L_δ[V] if and only if it is given at the tuples by a relation in `Bq`, and f by a function in `BF`. So closure of L_δ[V] under the
+operations of logic is closure of `Bq` and `BF`.
+
+`dm`: **the functions κⁿ → κ and the relations on κ in L_δ[V], with the filter of V, are a structure `Measured`**, for V normal at δ and any limit δ.
+-/
+
+namespace LogicUnity.CrossRepo.MainCoitPart.Dir.Ale
+open Set Ordinal FirstOrder Cardinal
+open Rel
+open PlainMeas.Jh (p1 p2 p1_pair p2_pair p1_not p2_not)
+
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+
+universe u
+
+/-! ### Parts of pairs, tuples -/
+
+section Tuples
+variable {V : Set ZFSet.{u}} {δ : Ordinal.{u}} {k : ℕ} [LE : Fact (Order.IsSuccLimit δ)] {f g : (Fin k → ZFSet.{u}) → ZFSet.{u}}
+
+theorem pair_uu {a b s : ZFSet.{u}} (h : ZFSet.pair a b ∈ s) : a ∈ s.sUnion.sUnion ∧ b ∈ s.sUnion.sUnion := by
+  have h1 : ({a, b} : ZFSet.{u}) ∈ s.sUnion := ZFSet.mem_sUnion.mpr ⟨_, h, by rw [ZFSet.pair, ZFSet.mem_pair]; exact .inr rfl⟩
+  exact ⟨ZFSet.mem_sUnion.mpr ⟨_, h1, ZFSet.mem_pair.mpr (.inl rfl)⟩, ZFSet.mem_sUnion.mpr ⟨_, h1, ZFSet.mem_pair.mpr (.inr rfl)⟩⟩
+theorem pair_u (a b : ZFSet.{u}) : a ∈ (ZFSet.pair a b).sUnion ∧ b ∈ (ZFSet.pair a b).sUnion := by
+  have h1 : ({a, b} : ZFSet.{u}) ∈ ZFSet.pair a b := by rw [ZFSet.pair, ZFSet.mem_pair]; exact .inr rfl
+  exact ⟨ZFSet.mem_sUnion.mpr ⟨_, h1, ZFSet.mem_pair.mpr (.inl rfl)⟩, ZFSet.mem_sUnion.mpr ⟨_, h1, ZFSet.mem_pair.mpr (.inr rfl)⟩⟩
+
+theorem left_mem {X : Set ZFSet.{u}} (t : Trans' X) {a b : ZFSet.{u}} (h : ZFSet.pair a b ∈ X) : a ∈ X := by
+  obtain ⟨y, hy, h'⟩ := ZFSet.mem_sUnion.mp (pair_u a b).1
+  exact t _ (t _ h _ hy) _ h'
+
+theorem mem_p1 {s z : ZFSet.{u}} : z ∈ p1 s ↔ ∃ a ∈ s.sUnion, ∃ b ∈ s.sUnion, s = ZFSet.pair a b ∧ z ∈ a := by
+  by_cases c : ∃ a b, s = ZFSet.pair a b
+  · obtain ⟨a, b, rfl⟩ := c
+    rw [p1_pair]
+    exact ⟨fun h => ⟨a, (pair_u a b).1, b, (pair_u a b).2, rfl, h⟩, fun ⟨a', _, b', _, e, h⟩ => by rw [(ZFSet.pair_inj.mp e).1]; exact h⟩
+  · rw [p1_not c]; exact ⟨fun h => absurd h (ZFSet.notMem_empty _), fun ⟨a, _, b, _, e, _⟩ => absurd ⟨a, b, e⟩ c⟩
+theorem mem_p2 {s z : ZFSet.{u}} : z ∈ p2 s ↔ ∃ a ∈ s.sUnion, ∃ b ∈ s.sUnion, s = ZFSet.pair a b ∧ z ∈ b := by
+  by_cases c : ∃ a b, s = ZFSet.pair a b
+  · obtain ⟨a, b, rfl⟩ := c
+    rw [p2_pair]
+    exact ⟨fun h => ⟨a, (pair_u a b).1, b, (pair_u a b).2, rfl, h⟩, fun ⟨a', _, b', _, e, h⟩ => by rw [(ZFSet.pair_inj.mp e).2]; exact h⟩
+  · rw [p2_not c]; exact ⟨fun h => absurd h (ZFSet.notMem_empty _), fun ⟨a, _, b, _, e, _⟩ => absurd ⟨a, b, e⟩ c⟩
+
+theorem BF.fst (hf : BF V δ k f) : BF V δ k fun v => p1 (f v) := by
+  refine .cut ((bq_ex (Q := fun v a => ∃ b ∈ (f (Fin.init v)).sUnion, f (Fin.init v) = ZFSet.pair a b ∧ v (Fin.last k) ∈ a) hf.up.sU
+    (bq_ex (Q := fun v b => f (Fin.init (Fin.init v)) = ZFSet.pair (v (Fin.last (k+1))) b ∧ Fin.init v (Fin.last k) ∈ v (Fin.last (k+1))) hf.up.up.sU
+      ((bq_eq hf.up.up.up (.pair vb vb)).and (bq_mem vb vb)))).congr fun v => mem_p1) fun a ha => ?_
+  obtain ⟨a', ha', k1⟩ := hf.1 a ha
+  refine ⟨a', ha', fun v hv z hz => ?_⟩
+  obtain ⟨x, _, y, _, e, hz⟩ := mem_p1.mp hz
+  have t := lev_transitive (V := V) a'
+  exact t _ (left_mem t (e ▸ k1 v hv)) _ hz
+theorem BF.snd (hf : BF V δ k f) : BF V δ k fun v => p2 (f v) := by
+  refine .cut ((bq_ex (Q := fun v a => ∃ b ∈ (f (Fin.init v)).sUnion, f (Fin.init v) = ZFSet.pair a b ∧ v (Fin.last k) ∈ b) hf.up.sU
+    (bq_ex (Q := fun v b => f (Fin.init (Fin.init v)) = ZFSet.pair (v (Fin.last (k+1))) b ∧ Fin.init v (Fin.last k) ∈ b) hf.up.up.sU
+      ((bq_eq hf.up.up.up (.pair vb vb)).and (bq_mem vb vb)))).congr fun v => mem_p2) fun a ha => ?_
+  obtain ⟨a', ha', k1⟩ := hf.1 a ha
+  refine ⟨a', ha', fun v hv z hz => ?_⟩
+  obtain ⟨x, _, y, _, e, hz⟩ := mem_p2.mp hz
+  have t := lev_transitive (V := V) a'
+  exact t _ (right_mem t (e ▸ k1 v hv)) _ hz
+
+theorem BF.prod (hf : BF V δ k f) (hg : BF V δ k g) : BF V δ k fun v => ZFSet.prod (f v) (g v) := by
+  refine .cut ((bq_ex (Q := fun v a => ∃ b ∈ g (Fin.init v), v (Fin.last k) = ZFSet.pair a b) hf.up (bq_ex (Q := fun v b => Fin.init v (Fin.last k) = ZFSet.pair (v (Fin.last (k+1))) b) hg.up.up
+    (bq_eq vb (.pair vb vb)))).congr fun v => ZFSet.mem_prod) fun a ha => ?_
+  obtain ⟨a1, h1, k1⟩ := hf.1 a ha
+  obtain ⟨a2, h2, k2⟩ := hg.1 a ha
+  refine ⟨_, lsucc (lsucc (max_lt h1 h2)), fun v hv z hz => ?_⟩
+  obtain ⟨x, hx, y, hy, rfl⟩ := ZFSet.mem_prod.mp hz
+  exact pair_two (lev_mono (le_max_left _ _) (lev_transitive (V := V) _ _ (k1 v hv) _ hx)) (lev_mono (le_max_right _ _) (lev_transitive (V := V) _ _ (k2 v hv) _ hy))
+
+/-- The set of the values g(y), y ∈ x. -/
+noncomputable def im (g : ZFSet.{u} → ZFSet.{u}) (x : ZFSet.{u}) : ZFSet.{u} := ZFSet.range fun y : {y : ZFSet.{u} // y ∈ x} => g y.1
+theorem mem_im {g : ZFSet.{u} → ZFSet.{u}} {x z : ZFSet.{u}} : z ∈ im g x ↔ ∃ y ∈ x, z = g y := by
+  rw [im, ZFSet.mem_range]
+  exact ⟨fun ⟨y, e⟩ => ⟨y.1, y.2, e.symm⟩, fun ⟨y, h, e⟩ => ⟨⟨y, h⟩, e.symm⟩⟩
+theorem BF.im {h : (Fin k → ZFSet.{u}) → ZFSet.{u} → ZFSet.{u}} (hf : BF V δ k f) (hh : BF V δ (k+1) fun v => h (Fin.init v) (v (Fin.last k))) : BF V δ k fun v => im (h v) (f v) := by
+  refine .cut ((bq_ex (Q := fun v y => v (Fin.last k) = h (Fin.init v) y) hf.up (bq_eq vb ?_)).congr fun v => mem_im) fun a ha => ?_
+  · refine (hh.ren (Fin.snoc (fun i => i.castSucc.castSucc) (Fin.last (k+1)) : Fin (k+1) → Fin (k+2))).congr fun v => ?_
+    beta_reduce; rw [Fin.snoc_last]
+    exact congrArg (fun w => h w (v (Fin.last (k+1)))) (funext fun i => by simp [Fin.init])
+  · obtain ⟨a1, h1, k1⟩ := hf.1 a ha
+    obtain ⟨a2, h2, k2⟩ := hh.1 _ (max_lt ha h1)
+    refine ⟨a2, h2, fun v hv z hz => ?_⟩
+    obtain ⟨y, hy, rfl⟩ := mem_im.mp hz
+    have := k2 (Fin.snoc v y) (Fin.lastCases (by rw [Fin.snoc_last]; exact lev_mono (le_max_right _ _) (lev_transitive (V := V) _ _ (k1 v hv) _ hy))
+      fun i => by rw [Fin.snoc_castSucc]; exact lev_mono (le_max_left _ _) (hv i))
+    simpa only [Fin.init_snoc, Fin.snoc_last] using this
+
+theorem BF.ztup : ∀ {n : ℕ} {F : Fin n → (Fin k → ZFSet.{u}) → ZFSet.{u}}, (∀ i, BF V δ k (F i)) → BF V δ k fun v => ztup fun i => F i v
+  | 0, _, _ => .emp
+  | 1, _, h => h 0
+  | _+2, _, h => (BF.ztup fun i => h i.castSucc).pair (h (Fin.last _))
+
+/-- The entries of a tuple. -/
+noncomputable def cd : ∀ (n : ℕ), Fin n → ZFSet.{u} → ZFSet.{u}
+  | 0, i, _ => i.elim0
+  | 1, _, z => z
+  | n+2, i, z => (Fin.lastCases (motive := fun _ => ZFSet.{u}) (p2 z) (fun j => cd (n+1) j (p1 z)) i : ZFSet.{u})
+theorem cd_ztup : ∀ {n : ℕ} (w : Fin n → ZFSet.{u}) (i : Fin n), cd n i (MainCoitPart.ztup w) = w i
+  | 0, _, i => i.elim0
+  | 1, w, i => by rw [Subsingleton.elim i 0]; rfl
+  | n+2, w, i => by
+    refine Fin.lastCases ?_ (fun i => ?_) i
+    · simp only [cd, Fin.lastCases_last, MainCoitPart.ztup, p2_pair]
+    · simp only [cd, Fin.lastCases_castSucc, MainCoitPart.ztup, p1_pair, cd_ztup]; rfl
+theorem BF.cd : ∀ {n : ℕ} (i : Fin n) {f : (Fin k → ZFSet.{u}) → ZFSet.{u}}, BF V δ k f → BF V δ k fun v => cd n i (f v)
+  | 0, i, _, _ => i.elim0
+  | 1, _, _, h => h
+  | n+2, i, f, h => by
+    refine Fin.lastCases ?_ (fun i => ?_) i
+    · exact h.snd.congr fun v => by simp only [Ale.cd, Fin.lastCases_last]
+    · exact (BF.cd i h.fst).congr fun v => by simp only [Ale.cd, Fin.lastCases_castSucc]
+
+theorem Bq.one {P : ZFSet.{u} → Prop} (h : Bq V δ 1 fun v => P (v 0)) (hf : BF V δ k f) : Bq V δ k fun v => P (f v) := h.comp (F := fun _ => f) fun _ => hf
+theorem BF.one {g : ZFSet.{u} → ZFSet.{u}} (h : BF V δ 1 fun v => g (v 0)) (hf : BF V δ k f) : BF V δ k fun v => g (f v) := h.comp (F := fun _ => f) fun _ => hf
+theorem set_mem {P : ZFSet.{u} → Prop} (h : Bq V δ 1 fun v => P (v 0)) {w : ZFSet.{u}} (hw : w ∈ Lev V δ) : ZFSet.sep P w ∈ Lev V δ :=
+  (BF.sep (k := 0) (Q := fun _ z => P z) (.cst hw) (h.one vb)).into (v := Fin.elim0) fun i => i.elim0
+end Tuples
+
+variable {A : Type u} [LinearOrder A] [WellFoundedLT A] {c : A} {V : Set ZFSet.{u}} {n k : ℕ}
+
+theorem kap_mem : (place c).toZFSet ∈ Lev V (typeLT A) := (ord_mem _ _).mpr (typein_lt_type _ c)
+
+section Large
+variable (hL : Order.IsSuccLimit (typeLT A))
+include hL
+
+variable (c V) in
+/-- The set of all tuples of length n. -/
+theorem exists_ts : ∀ n : ℕ, ∃ y ∈ Lev V (typeLT A), ∀ z, z ∈ y ↔ ∃ s : Fin n → Iio c, z = otup (pl c s)
+  | 0 => by
+    haveI : Fact (Order.IsSuccLimit (typeLT A)) := ⟨hL⟩
+    refine ⟨{∅}, (BF.sing (k := 0) .emp).into (v := Fin.elim0) fun i => i.elim0, fun z => ZFSet.mem_singleton.trans ⟨fun e => ⟨Fin.elim0, e⟩, fun ⟨_, e⟩ => e⟩⟩
+  | 1 => ⟨_, kap_mem (c := c), fun z => mem_kap.trans ⟨fun ⟨x, e⟩ => ⟨fun _ => x, e⟩, fun ⟨s, e⟩ => ⟨s 0, e⟩⟩⟩
+  | n+2 => by
+    haveI : Fact (Order.IsSuccLimit (typeLT A)) := ⟨hL⟩
+    obtain ⟨y, hy, ky⟩ := exists_ts (n+1)
+    refine ⟨ZFSet.prod y (place c).toZFSet, (BF.prod (k := 0) (.cst hy) (.cst (kap_mem (c := c)))).into (v := Fin.elim0) fun i => i.elim0, fun z => ZFSet.mem_prod.trans ⟨?_, ?_⟩⟩
+    · rintro ⟨a, ha, b, hb, rfl⟩
+      obtain ⟨s, rfl⟩ := (ky a).mp ha
+      obtain ⟨x, rfl⟩ := mem_kap.mp hb
+      refine ⟨sn s x, ?_⟩
+      change _ = ZFSet.pair (ztup (n := n+1) (Fin.init fun i => (pl c (sn s x) i).toZFSet)) (pl c (sn s x) (Fin.last _)).toZFSet
+      refine congrArg₂ ZFSet.pair (congrArg ztup (funext fun i => ?_)) ?_
+      · simp [Fin.init, pl, sn]
+      · simp [pl, sn]
+    · rintro ⟨s, rfl⟩
+      exact ⟨_, (ky _).mpr ⟨fun i => s i.castSucc, rfl⟩, _, mem_kap.mpr ⟨s (Fin.last _), rfl⟩, rfl⟩
+
+theorem rl_iff {R : Set (Fin n → Iio c)} : RL V R ↔ ∃ P : ZFSet.{u} → Prop, (Bq V (typeLT A) 1 fun v => P (v 0)) ∧ ∀ s, P (otup (pl c s)) ↔ s ∈ R := by
+  haveI : Fact (Order.IsSuccLimit (typeLT A)) := ⟨hL⟩
+  constructor
+  · rintro ⟨y, hy, ky⟩
+    refine ⟨fun z => z ∈ y, bq_mem vb (.cst hy), fun s => (ky _).trans ⟨fun ⟨s', h, e⟩ => ?_, fun h => ⟨s, h, rfl⟩⟩⟩
+    rwa [show s = s' from funext fun i => Subtype.ext (place_inj (congrFun (otup_inj e) i))]
+  · rintro ⟨P, hP, kP⟩
+    obtain ⟨y, hy, ky⟩ := exists_ts c V hL n
+    refine ⟨_, set_mem hP hy, fun z => ZFSet.mem_sep.trans ⟨?_, ?_⟩⟩
+    · rintro ⟨h1, h2⟩
+      obtain ⟨s, rfl⟩ := (ky z).mp h1; exact ⟨s, (kP s).mp h2, rfl⟩
+    · rintro ⟨s, h, rfl⟩; exact ⟨(ky _).mpr ⟨s, rfl⟩, (kP s).mpr h⟩
+
+theorem sfun_iff {f : (Fin n → Iio c) → ZFSet.{u}} : SFun V f ↔ ∃ g : ZFSet.{u} → ZFSet.{u}, (BF V (typeLT A) 1 fun v => g (v 0)) ∧ ∀ s, g (otup (pl c s)) = f s := by
+  haveI : Fact (Order.IsSuccLimit (typeLT A)) := ⟨hL⟩
+  constructor
+  · rintro ⟨y, hy, ky⟩
+    refine ⟨fun t => (ZFSet.sep (fun w => ZFSet.pair t w ∈ y) y.sUnion.sUnion).sUnion,
+      (BF.sep (Q := fun v w => ZFSet.pair (v 0) w ∈ y) (BF.cst hy).sU.sU (bq_mem (.pair vb vb) (.cst hy))).sU, fun s => ?_⟩
+    have key (w : ZFSet.{u}) : ZFSet.pair (otup (pl c s)) w ∈ y ↔ w = f s := by
+      rw [ky]
+      constructor
+      · rintro ⟨s', e⟩
+        obtain ⟨e1, e2⟩ := ZFSet.pair_inj.mp e
+        rwa [show s = s' from funext fun i => Subtype.ext (place_inj (congrFun (otup_inj e1) i))]
+      · rintro rfl; exact ⟨s, rfl⟩
+    ext z
+    rw [ZFSet.mem_sUnion]
+    constructor
+    · rintro ⟨w, hw, hz⟩
+      rw [← (key w).mp (ZFSet.mem_sep.mp hw).2]; exact hz
+    · intro hz
+      have := (key _).mpr rfl
+      exact ⟨f s, ZFSet.mem_sep.mpr ⟨(pair_uu this).2, this⟩, hz⟩
+  · rintro ⟨g, hg, kg⟩
+    obtain ⟨y, hy, ky⟩ := exists_ts c V hL n
+    refine ⟨_, (BF.im (k := 0) (h := fun _ t => ZFSet.pair t (g t)) (.cst hy) (.pair vb (hg.one vb))).into (v := Fin.elim0) fun i => i.elim0, fun z => mem_im.trans ⟨?_, ?_⟩⟩
+    · rintro ⟨t, ht, rfl⟩
+      obtain ⟨s, rfl⟩ := (ky t).mp ht; exact ⟨s, by rw [kg]⟩
+    · rintro ⟨s, rfl⟩; exact ⟨_, (ky _).mpr ⟨s, rfl⟩, by rw [kg]⟩
+
+/-- **Relations between values** of functions in L_δ[V]. -/
+theorem rl_of {F : Fin k → (Fin n → Iio c) → ZFSet.{u}} (hF : ∀ i, SFun V (F i)) {Q : (Fin k → ZFSet.{u}) → Prop} (hQ : Bq V (typeLT A) k Q) : RL V {s | Q fun i => F i s} := by
+  haveI : Fact (Order.IsSuccLimit (typeLT A)) := ⟨hL⟩
+  choose g hg kg using fun i => (sfun_iff hL).mp (hF i)
+  exact (rl_iff hL).mpr ⟨fun t => Q fun i => g i t, hQ.comp hg, fun s => by simp only [kg]; exact Iff.rfl⟩
+/-- **Functions of values.** -/
+theorem sfun_bf {F : Fin k → (Fin n → Iio c) → ZFSet.{u}} (hF : ∀ i, SFun V (F i)) {g : (Fin k → ZFSet.{u}) → ZFSet.{u}} (hg : BF V (typeLT A) k g) : SFun V fun s => g fun i => F i s := by
+  haveI : Fact (Order.IsSuccLimit (typeLT A)) := ⟨hL⟩
+  choose f hf kf using fun i => (sfun_iff hL).mp (hF i)
+  exact (sfun_iff hL).mpr ⟨fun t => g fun i => f i t, hg.comp hf, fun s => by simp only [kf]⟩
+theorem sfun_bounded {f : (Fin n → Iio c) → ZFSet.{u}} (h : SFun V f) : ∃ a < typeLT A, ∀ s, f s ∈ Lev V a := by
+  obtain ⟨y, hy, ky⟩ := h
+  obtain ⟨a, ha, hy⟩ := lev_lt hL hy
+  have t := lev_transitive (V := V) a
+  exact ⟨a, ha, fun s => right_mem t (t _ hy _ ((ky _).mpr ⟨s, rfl⟩))⟩
+/-- **Functions given by their graph.** -/
+theorem sfun_of {F : Fin k → (Fin n → Iio c) → ZFSet.{u}} (hF : ∀ i, SFun V (F i)) {G : (Fin n → Iio c) → ZFSet.{u}} {a : Ordinal.{u}}
+    (ha : a < typeLT A) (hG : ∀ s, G s ∈ Lev V a) {Q : (Fin (k+1) → ZFSet.{u}) → Prop} (hQ : Bq V (typeLT A) (k+1) Q)
+    (e : ∀ s, ∀ y ∈ Lev V a, Q (Fin.snoc (fun i => F i s) y) ↔ y = G s) : SFun V G := by
+  haveI : Fact (Order.IsSuccLimit (typeLT A)) := ⟨hL⟩
+  obtain ⟨B, hB, kB⟩ := box (V := V) (δ := typeLT A) ha
+  have := sfun_bf hL hF (g := fun v => (ZFSet.sep (fun y => Q (Fin.snoc v y)) B).sUnion)
+    (BF.sep (Q := fun v y => Q (Fin.snoc v y)) (.cst (lev_mono (hL.succ_lt ha).le hB)) (hQ.congr fun v => by rw [Fin.snoc_init_self])).sU
+  convert this using 1
+  funext s
+  ext z
+  rw [ZFSet.mem_sUnion]
+  constructor
+  · exact fun hz => ⟨G s, ZFSet.mem_sep.mpr ⟨(kB _).mpr (hG s), (e s _ (hG s)).mpr rfl⟩, hz⟩
+  · rintro ⟨y, hy, hz⟩
+    obtain ⟨h1, h2⟩ := ZFSet.mem_sep.mp hy
+    rw [← (e s y ((kB _).mp h1)).mp h2]; exact hz
+
+theorem sfun_co (i : Fin n) : SFun V fun s : Fin n → Iio c => (place (s i).1).toZFSet := by
+  haveI : Fact (Order.IsSuccLimit (typeLT A)) := ⟨hL⟩
+  exact (sfun_iff hL).mpr ⟨cd n i, BF.cd i vb, fun s => cd_ztup _ i⟩
+theorem sfun_cst {y : ZFSet.{u}} (hy : y ∈ Lev V (typeLT A)) : SFun V fun _ : Fin n → Iio c => y := by
+  haveI : Fact (Order.IsSuccLimit (typeLT A)) := ⟨hL⟩
+  exact (sfun_iff hL).mpr ⟨fun _ => y, .cst hy, fun _ => rfl⟩
+theorem sfun_tupl (n : ℕ) : SFun V fun s : Fin n → Iio c => otup (pl c s) := by
+  haveI : Fact (Order.IsSuccLimit (typeLT A)) := ⟨hL⟩
+  exact (sfun_iff hL).mpr ⟨fun t => t, vb, fun _ => rfl⟩
+/-- **Composition.** -/
+theorem SFun.comp {f : (Fin k → Iio c) → ZFSet.{u}} (hf : SFun V f) {g : Fin k → (Fin n → Iio c) → Iio c} (hg : ∀ i, KF V (g i)) : SFun V fun s => f fun i => g i s := by
+  haveI : Fact (Order.IsSuccLimit (typeLT A)) := ⟨hL⟩
+  obtain ⟨f', h1, h2⟩ := (sfun_iff hL).mp hf
+  have := sfun_bf hL hg (h1.one (BF.ztup (F := fun i v => v i) fun i => .vr i))
+  convert this using 1
+  funext s; exact (h2 _).symm
+theorem RL.comp {R : Set (Fin k → Iio c)} (hR : RL V R) {g : Fin k → (Fin n → Iio c) → Iio c} (hg : ∀ i, KF V (g i)) : RL V {s | (fun i => g i s) ∈ R} := by
+  haveI : Fact (Order.IsSuccLimit (typeLT A)) := ⟨hL⟩
+  obtain ⟨P, h1, h2⟩ := (rl_iff hL).mp hR
+  have := rl_of hL hg (h1.one (BF.ztup (F := fun i v => v i) fun i => .vr i))
+  convert this using 1
+  ext s; exact (h2 _).symm
+theorem SFun.re {f : (Fin n → Iio c) → ZFSet.{u}} (h : SFun V f) (ρ : Fin n → Fin k) : SFun V fun s : Fin k → Iio c => f (s ∘ ρ) :=
+  SFun.comp hL h (g := fun i s => s (ρ i)) fun i => sfun_co hL _
+theorem RL.reindex {R : Set (Fin n → Iio c)} (h : RL V R) (ρ : Fin n → Fin k) : RL V {s : Fin k → Iio c | s ∘ ρ ∈ R} :=
+  RL.comp hL h (g := fun i s => s (ρ i)) fun i => sfun_co hL _
+theorem RL.compl {R : Set (Fin n → Iio c)} (h : RL V R) : RL V Rᶜ := by
+  haveI : Fact (Order.IsSuccLimit (typeLT A)) := ⟨hL⟩
+  obtain ⟨P, h1, h2⟩ := (rl_iff hL).mp h
+  exact (rl_iff hL).mpr ⟨fun t => ¬ P t, h1.not, fun s => not_congr (h2 s)⟩
+theorem RL.inter {R S : Set (Fin n → Iio c)} (h : RL V R) (k : RL V S) : RL V (R ∩ S) := by
+  haveI : Fact (Order.IsSuccLimit (typeLT A)) := ⟨hL⟩
+  obtain ⟨P, h1, h2⟩ := (rl_iff hL).mp h
+  obtain ⟨P', h1', h2'⟩ := (rl_iff hL).mp k
+  exact (rl_iff hL).mpr ⟨fun t => P t ∧ P' t, h1.and h1', fun s => and_congr (h2 s) (h2' s)⟩
+theorem RL.union {R S : Set (Fin n → Iio c)} (h : RL V R) (k : RL V S) : RL V (R ∪ S) := by
+  haveI : Fact (Order.IsSuccLimit (typeLT A)) := ⟨hL⟩
+  obtain ⟨P, h1, h2⟩ := (rl_iff hL).mp h
+  obtain ⟨P', h1', h2'⟩ := (rl_iff hL).mp k
+  exact (rl_iff hL).mpr ⟨fun t => P t ∨ P' t, h1.or h1', fun s => or_congr (h2 s) (h2' s)⟩
+
+theorem otup_sn (s : Fin n → Iio c) (x : Iio c) : ztup (Fin.snoc (fun i => cd n i (otup (pl c s))) (place x.1).toZFSet : Fin (n+1) → ZFSet.{u}) = otup (pl c (sn s x)) := by
+  refine congrArg ztup (funext fun i => ?_)
+  refine Fin.lastCases ?_ (fun i => ?_) i
+  · simp [pl, sn]
+  · rw [Fin.snoc_castSucc, otup, cd_ztup]; simp [pl, sn]
+theorem bf_sn : BF V (typeLT A) 2 fun v => ztup (Fin.snoc (fun i => cd n i (v 0)) (v 1) : Fin (n+1) → ZFSet.{u}) := by
+  haveI : Fact (Order.IsSuccLimit (typeLT A)) := ⟨hL⟩
+  refine BF.ztup (F := fun i v => (Fin.snoc (fun i => cd n i (v 0)) (v 1) : Fin (n+1) → ZFSet.{u}) i) (Fin.lastCases ?_ fun i => ?_)
+  · simp only [Fin.snoc_last]; exact vb
+  · simp only [Fin.snoc_castSucc]; exact BF.cd i vb
+
+theorem RL.ex {R : Set (Fin (n+1) → Iio c)} (h : RL V R) : RL V {s | ∃ x, sn s x ∈ R} := by
+  haveI : Fact (Order.IsSuccLimit (typeLT A)) := ⟨hL⟩
+  obtain ⟨P, h1, h2⟩ := (rl_iff hL).mp h
+  refine (rl_iff hL).mpr ⟨fun t => ∃ w ∈ (place c).toZFSet, P (ztup (Fin.snoc (fun i => cd n i t) w : Fin (n+1) → ZFSet.{u})), bq_ex (Q := fun v w => P (ztup (Fin.snoc (fun i => cd n i (v 0)) w : Fin (n+1) → ZFSet.{u})))
+    (.cst kap_mem) (h1.one (bf_sn hL)), fun s => ⟨?_, ?_⟩⟩
+  · rintro ⟨w, hw, h⟩
+    obtain ⟨x, rfl⟩ := mem_kap.mp hw
+    rw [otup_sn hL] at h; exact ⟨x, (h2 _).mp h⟩
+  · rintro ⟨x, h⟩; exact ⟨_, mem_kap.mpr ⟨x, rfl⟩, by rw [otup_sn hL]; exact (h2 _).mpr h⟩
+
+/-- **The sections of a relation in L_δ[V]** are in one level, and the set of s with a large section is again in L_δ[V]. -/
+theorem rl_sect {R : Set (Fin (n+1) → Iio c)} (h : RL V R) : (∃ a < typeLT A, ∀ s : Fin n → Iio c, zs c {x | sn s x ∈ R} ∈ Lev V a) ∧
+    RL V {s : Fin n → Iio c | zs c {x | sn s x ∈ R} ∈ V} := by
+  haveI : Fact (Order.IsSuccLimit (typeLT A)) := ⟨hL⟩
+  obtain ⟨P, h1, h2⟩ := (rl_iff hL).mp h
+  have S : BF V (typeLT A) 1 fun v => ZFSet.sep (fun w => P (ztup (Fin.snoc (fun i => cd n i (v 0)) w : Fin (n+1) → ZFSet.{u}))) (place c).toZFSet :=
+    .sep (Q := fun v w => P (ztup (Fin.snoc (fun i => cd n i (v 0)) w : Fin (n+1) → ZFSet.{u}))) (.cst kap_mem) (h1.one (bf_sn hL))
+  have e (s : Fin n → Iio c) : ZFSet.sep (fun w => P (ztup (Fin.snoc (fun i => cd n i (otup (pl c s))) w : Fin (n+1) → ZFSet.{u}))) (place c).toZFSet = zs c {x | sn s x ∈ R} := by
+    ext z
+    rw [ZFSet.mem_sep, mem_zs]
+    constructor
+    · rintro ⟨hz, h⟩
+      obtain ⟨x, rfl⟩ := mem_kap.mp hz
+      rw [otup_sn hL] at h; exact ⟨x, (h2 _).mp h, rfl⟩
+    · rintro ⟨x, h, rfl⟩; exact ⟨mem_kap.mpr ⟨x, rfl⟩, by rw [otup_sn hL]; exact (h2 _).mpr h⟩
+  let S' (t : ZFSet.{u}) : ZFSet.{u} := ZFSet.sep (fun w => P (ztup (Fin.snoc (fun i => cd n i t) w : Fin (n+1) → ZFSet.{u}))) (place c).toZFSet
+  refine ⟨sfun_bounded hL ((sfun_iff hL).mpr ⟨S', S, e⟩), (rl_iff hL).mpr ⟨fun t => S' t ∈ V, bq_big S, fun s => ?_⟩⟩
+  rw [mem_setOf_eq, ← e]
+
+theorem KF.lt {f g : (Fin n → Iio c) → Iio c} (hf : KF V f) (hg : KF V g) : RL V {s | f s < g s} := by
+  haveI : Fact (Order.IsSuccLimit (typeLT A)) := ⟨hL⟩
+  have := rl_of hL (F := ![fun s => (place (f s).1).toZFSet, fun s => (place (g s).1).toZFSet]) (Fin.forall_fin_two.mpr ⟨hf, hg⟩)
+    (Q := fun v => v 0 ∈ v 1) (.of_loc fun _ _ => .mem _ _)
+  convert this using 1
+  ext s; exact (Ordinal.toZFSet_mem_toZFSet_iff.trans place_lt).symm
+theorem KF.eq {f g : (Fin n → Iio c) → Iio c} (hf : KF V f) (hg : KF V g) : RL V {s | f s = g s} := by
+  haveI : Fact (Order.IsSuccLimit (typeLT A)) := ⟨hL⟩
+  have := rl_of hL (F := ![fun s => (place (f s).1).toZFSet, fun s => (place (g s).1).toZFSet]) (Fin.forall_fin_two.mpr ⟨hf, hg⟩)
+    (Q := fun v => v 0 = v 1) (.of_loc fun _ _ => .eq _ _)
+  convert this using 1
+  ext s; exact ⟨fun h => congrArg (fun x : Iio c => (place x.1).toZFSet) h, fun h => Subtype.ext (place_inj (Ordinal.toZFSet_injective h))⟩
+/-- A function with its graph in L_δ[V]. -/
+theorem KF.of_graph {f : (Fin n → Iio c) → Iio c} (h : RL V {t : Fin (n+1) → Iio c | t (Fin.last n) = f (t ∘ Fin.castSucc)}) : KF V f := by
+  haveI : Fact (Order.IsSuccLimit (typeLT A)) := ⟨hL⟩
+  obtain ⟨P, h1, h2⟩ := (rl_iff hL).mp h
+  refine sfun_of hL (k := n) (F := fun i s => (place (s i).1).toZFSet) (fun i => sfun_co hL i) (typein_lt_type _ c) (fun s => place_lev' _)
+    (Q := fun v => v (Fin.last n) ∈ (place c).toZFSet ∧ P (ztup v)) ((bq_mem vb (.cst kap_mem)).and (h1.one (BF.ztup (F := fun i v => v i) fun i => .vr i))) fun s y _ => ?_
+  have q (x : Iio c) : P (ztup (Fin.snoc (fun i => (place (s i).1).toZFSet) (place x.1).toZFSet : Fin (n+1) → ZFSet.{u})) ↔ x = f s := by
+    have e : (ztup (Fin.snoc (fun i => (place (s i).1).toZFSet) (place x.1).toZFSet : Fin (n+1) → ZFSet.{u})) = otup (pl c (sn s x)) := by
+      refine congrArg ztup (funext fun i => ?_)
+      refine Fin.lastCases ?_ (fun i => ?_) i <;> simp [pl, sn]
+    rw [e, h2]
+    simp only [mem_setOf_eq, sn, Fin.snoc_last]
+    rw [show (Fin.snoc s x : Fin (n+1) → Iio c) ∘ Fin.castSucc = s from funext fun i => by simp only [Function.comp_apply, Fin.snoc_castSucc] ]
+  rw [Fin.snoc_last]
+  constructor
+  · rintro ⟨a1, a2⟩
+    obtain ⟨x, rfl⟩ := mem_kap.mp a1
+    rw [(q x).mp a2]
+  · rintro rfl; exact ⟨mem_kap.mpr ⟨_, rfl⟩, (q _).mpr rfl⟩
+end Large
+
+/-! ### The measure -/
+
+section Measure
+variable (hL : Order.IsSuccLimit (typeLT A)) (H : NormalAt V (place c) (typeLT A))
+

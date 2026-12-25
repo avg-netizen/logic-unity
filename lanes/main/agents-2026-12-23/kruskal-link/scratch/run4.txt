@@ -1,0 +1,111 @@
+lean-slot: waiting for a free slot (8s so far, 13 GB available); this run starts by itself, do not start it again
+RoadWeakBaseKruTree EXIT 0 in 19 s
+lean-slot: waiting for a free slot (8s so far, 13 GB available); this run starts by itself, do not start it again
+T2.lean:253:38: warning: This simp argument is unused:
+  two_ne_zero'
+T2.lean:265:57: warning: This simp argument is unused:
+  two_ne_one'
+T2 EXIT 0 in 27 s
+lean-slot: waiting for its turn (10s so far, 13 GB available); this run starts by itself, do not start it again
+T_KruStd.lean:21:38: error: Type mismatch
+  mem_relSet.mp ?m.90
+has type
+  ?m.85 = ?m.83 ?m.84 ?m.85
+but is expected to have type
+  g.val x = f x
+T_KruStd.lean:64:15: error: Type mismatch
+  kid_le (List.map ?m.133 (kids a)) (List.mem_map_of_mem h)
+has type
+  ?m.133 c ≤ Std.cl (List.map ?m.133 (kids a))
+but is expected to have type
+  (have this := ↑c;
+    this) ≤
+    have this := Std.cl (List.map Subtype.val (kids a));
+    this
+T_KruStd.lean:92:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  if b < p m then ?m.437 else ?m.438
+in the target expression
+  r ((fun k => if k < p m then f k else g (m + (k - p m))) a) ((fun k => if k < p m then f k else g (m + (k - p m))) b)
+case pos
+e n : standard.N
+Q : QO standard
+w : Wqo Q
+A : Type := { t // Kt Q.D n t }
+r : A → A → Prop := fun a b => Kem Q 0 ↑a ↑b
+this : IsPreorder A r
+kids : A → List { t // Kt Q.D n t }
+hk : ∀ (a : A), tl ↑a = Std.cl (List.map Subtype.val (kids a))
+small :
+  ∀ (a c : A),
+    c ∈ kids a →
+      (have this := ↑c;
+        this) <
+        have this := ↑a;
+        this
+dive : ∀ (s a c : A), c ∈ kids a → r s c → r s a
+f : ℕ → A
+bad : PartiallyWellOrderedOn.IsBadSeq r univ f
+min :
+  ∀ (n_1 : ℕ),
+    PartiallyWellOrderedOn.IsMinBadSeq r
+      (fun a =>
+        have this := ↑a;
+        this)
+      univ n_1 f
+S : Set A := {c | ∃ i, c ∈ kids (f i)}
+g : ℕ → A
+gb : ∀ (m n : ℕ), m < n → ¬r (g m) (g n)
+p : ℕ → ℕ
+hp : ∀ (n_1 : ℕ), g n_1 ∈ kids (f (p n_1))
+m : ℕ
+hm : ∀ (k : ℕ), p m ≤ p k
+a b : ℕ
+ab : a < b
+h :
+  r ((fun k => if k < p m then f k else g (m + (k - p m))) a) ((fun k => if k < p m then f k else g (m + (k - p m))) b)
+hb : b < p m
+⊢ False
+T_KruStd.lean:93:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  if b < p m then ?m.442 else ?m.443
+in the target expression
+  r ((fun k => if k < p m then f k else g (m + (k - p m))) a) ((fun k => if k < p m then f k else g (m + (k - p m))) b)
+case neg
+e n : standard.N
+Q : QO standard
+w : Wqo Q
+A : Type := { t // Kt Q.D n t }
+r : A → A → Prop := fun a b => Kem Q 0 ↑a ↑b
+this : IsPreorder A r
+kids : A → List { t // Kt Q.D n t }
+hk : ∀ (a : A), tl ↑a = Std.cl (List.map Subtype.val (kids a))
+small :
+  ∀ (a c : A),
+    c ∈ kids a →
+      (have this := ↑c;
+        this) <
+        have this := ↑a;
+        this
+dive : ∀ (s a c : A), c ∈ kids a → r s c → r s a
+f : ℕ → A
+bad : PartiallyWellOrderedOn.IsBadSeq r univ f
+min :
+  ∀ (n_1 : ℕ),
+    PartiallyWellOrderedOn.IsMinBadSeq r
+      (fun a =>
+        have this := ↑a;
+        this)
+      univ n_1 f
+S : Set A := {c | ∃ i, c ∈ kids (f i)}
+g : ℕ → A
+gb : ∀ (m n : ℕ), m < n → ¬r (g m) (g n)
+p : ℕ → ℕ
+hp : ∀ (n_1 : ℕ), g n_1 ∈ kids (f (p n_1))
+m : ℕ
+hm : ∀ (k : ℕ), p m ≤ p k
+a b : ℕ
+ab : a < b
+h :
+  r ((fun k => if k < p m then f k else g (m + (k - p m))) a) ((fun k => if k < p m then f k else g (m + (k - p m))) b)
+hb : ¬b < p m
+⊢ False
+T_KruStd EXIT 1 in 24 s

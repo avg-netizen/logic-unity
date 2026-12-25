@@ -1,0 +1,110 @@
+theorem one_ne' {i j : ℕ} (h : i ≠ j) : (L i : 𝔐.N) ≠ L j := fun e => h (L_inj.mp e)
+theorem tru_ng {C : 𝔐.N} (h : Tru C) : Fls (ng C) := by rcases tru_cases h with ⟨a, rfl⟩ | ⟨a, b, n, rfl⟩ <;> simp [Fls, *]
+/-- **The step at a cut**, for both sorts of trees. -/
+theorem step_K {s : Bool} {C T U : 𝔐.N} (hc : sh C = 0 ∨ s = false) (hT : Gd s T) (hU : Gd s U) (i : ∀ m X, StH s T ∧ (¬ kd T = L 0 → StC s T m X (ch m T))) (j : ∀ m X, StH s U ∧ (¬ kd U = L 0 → StC s U m X (ch m U))) (m X : 𝔐.N) :
+    StH s (sK C T U) ∧ (¬ kd (sK C T U) = L 0 → StC s (sK C T U) m X (ch m (sK C T U))) := by
+  have oT := vn_tO T hT
+  have oU := vn_tO U hU
+  have H := hdr_K (C := C) (T := T) (U := U)
+  -- the premises, for a premise e of T and for a premise e of U
+  have left {m m' e : 𝔐.N} (a : StC s T m X e) (R : In T X ∨ (¬ kd T = L 3 ∧ X = Adf m T) → X ≠ C → In (sK C T U) X ∨ (¬ kd (sK C T U) = L 3 ∧ X = Adf m' (sK C T U))) :
+      StC s (sK C T U) m' X (sK C e U) := by
+    obtain ⟨a1, a2, a3, a4⟩ := a
+    refine ⟨gd_K.mpr ⟨hc, a1, hU⟩, by rw [tO_K, tO_K]; exact vs_l (vn_tO _ a1).1 oU.1 oT.1 a2, by rw [tb_K, tb_K]; exact max_le_max (max_le_max a3 le_rfl) le_rfl, fun k => ?_⟩
+    rcases in_K.mp k with ⟨k, n⟩ | k
+    exacts [R (a4 k) n, .inl (in_K.mpr (.inr k))]
+  have right {m m' e : 𝔐.N} (a : StC s U m X e) (R : In U X ∨ (¬ kd U = L 3 ∧ X = Adf m U) → X ≠ ng C → In (sK C T U) X ∨ (¬ kd (sK C T U) = L 3 ∧ X = Adf m' (sK C T U))) :
+      StC s (sK C T U) m' X (sK C T e) := by
+    obtain ⟨a1, a2, a3, a4⟩ := a
+    refine ⟨gd_K.mpr ⟨hc, hT, a1⟩, by rw [tO_K, tO_K]; exact vs_r (vn_tO _ a1).1 oT.1 oU.1 a2, by rw [tb_K, tb_K]; exact max_le_max (max_le_max le_rfl a3) le_rfl, fun k => ?_⟩
+    rcases in_K.mp k with k | ⟨k, n⟩
+    exacts [.inl (in_K.mpr (.inl k)), R (a4 k) n]
+  have gT : tb s T ≤ tb s (sK C T U) := by rw [tb_K]; exact (le_max_left _ _).trans (le_max_left _ _)
+  have gU : tb s U ≤ tb s (sK C T U) := by rw [tb_K]; exact (le_max_right _ _).trans (le_max_left _ _)
+  rw [ch_K]
+  by_cases c : Hit (hdr T) C
+  · by_cases c0 : kd T = L 0
+    · -- C is a true literal
+      rw [if_pos c, if_pos c0] at H ⊢
+      obtain ⟨H1, -, -⟩ := hdr_tri H
+      have t : Tru C := by
+        rcases (i 0 0).1 with h | h | h | h | h
+        exacts [c.2 ▸ h.2.1, absurd (c0.symm.trans h.1) (one_ne' (by norm_num)), absurd (c0.symm.trans h.1) (one_ne' (by norm_num)), absurd (c0.symm.trans h) (one_ne' (by norm_num)),
+          absurd (c0.symm.trans h.1) (one_ne' (by norm_num))]
+      exact ⟨.inr (.inr (.inr (.inl H1))), fun _ => ⟨hU, by rw [tO_K]; exact lt_pos oT.1 oU.1 oT.2, gU, fun k => .inl (in_K.mpr (.inr ⟨k, fun e => in_nfls hU k (e ▸ tru_ng t)⟩))⟩⟩
+    · by_cases c' : Hit (hdr U) (ng C)
+      · -- both formulas are principal
+        rw [if_pos c, if_neg c0, if_pos c'] at H ⊢
+        obtain ⟨H1, H2, -⟩ := hdr_tri H
+        have nz : ¬ kd (sK C T U) = L 3 := by rw [H1]; exact one_ne' (by norm_num)
+        have f1 : ¬ kd (sK C T U) = L 1 := by rw [H1]; exact one_ne' (by norm_num)
+        have f2 : ¬ kd (sK C T U) = L 2 := by rw [H1]; exact one_ne' (by norm_num)
+        have cT : (kd T = L 1 ∧ Cj C) ∨ (kd T = L 2 ∧ Dj C) := by
+          have e : pr T = C := c.2
+          rcases (i 0 0).1 with h | h | h | h | h
+          · exact absurd h.1 c0
+          · exact .inl ⟨h.1, e ▸ h.2.1⟩
+          · exact .inr ⟨h.1, e ▸ h.2.1⟩
+          · rcases c.1 with g | g | g <;> exact absurd (g.symm.trans h) (one_ne' (by norm_num))
+          · rcases c.1 with g | g | g <;> exact absurd (g.symm.trans h.1) (one_ne' (by norm_num))
+        have cd : Cj C ∨ Dj C := cT.imp And.right And.right
+        have cd' : Cj (ng C) ∨ Dj (ng C) := cd.elim (fun h => .inr h.ng) fun h => .inl h.ng
+        have cU : (kd U = L 1 ∧ Cj (ng C)) ∨ (kd U = L 2 ∧ Dj (ng C)) := by
+          have e : pr U = ng C := c'.2
+          rcases (j 0 0).1 with h | h | h | h | h
+          · exact absurd (e ▸ h.2.1) (cj_ntru cd')
+          · exact .inl ⟨h.1, e ▸ h.2.1⟩
+          · exact .inr ⟨h.1, e ▸ h.2.1⟩
+          · rcases c'.1 with g | g | g <;> exact absurd (g.symm.trans h) (one_ne' (by norm_num))
+          · rcases c'.1 with g | g | g <;> exact absurd (g.symm.trans h.1) (one_ne' (by norm_num))
+        have n12 : (L 1 : 𝔐.N) ≠ L 2 := one_ne' (by norm_num)
+        have aT : Adf (wit T U) T = Sub C (wit T U) := by
+          have e : pr T = C := c.2
+          rcases cT with h | h
+          · rw [Adf, if_pos h.1, e]
+          · rw [Adf, if_neg (h.1.symm ▸ n12.symm), if_pos h.1, e, wit, if_pos h.1]
+        have aU : Adf (wit T U) U = ng (Sub C (wit T U)) := by
+          have e : pr U = ng C := c'.2
+          rw [← sub_ng cd]
+          rcases cU with h | h
+          · rw [Adf, if_pos h.1, e]
+          · have k1 : ¬ kd T = L 2 := by
+              rcases cT with g | g
+              · rw [g.1]; exact n12
+              · exact absurd h.2 (cj_dj g.2.ng)
+            rw [Adf, if_neg (h.1.symm ▸ n12.symm), if_pos h.1, e, wit, if_neg k1]
+        refine ⟨.inr (.inr (.inr (.inr ⟨H1, ?_⟩))), fun _ => ?_⟩
+        · rw [H2, tb_K]; exact (cc_sub cd hc _).mono (le_max_right _ _)
+        · by_cases m0 : m = 0
+          · rw [if_pos m0]
+            refine left ((i _ X).2 c0) fun k n => k.imp (fun k => in_K.mpr (.inl ⟨k, n⟩)) fun k => ⟨nz, ?_⟩
+            rw [k.2, aT, Adf, if_neg f1, if_neg f2, if_pos m0, H2]
+          · rw [if_neg m0]
+            have u0 : ¬ kd U = L 0 := by rcases cU with h | h <;> (rw [h.1]; exact one_ne' (by norm_num))
+            refine right ((j _ X).2 u0) fun k n => k.imp (fun k => in_K.mpr (.inr ⟨k, n⟩)) fun k => ⟨nz, ?_⟩
+            rw [k.2, aU, Adf, if_neg f1, if_neg f2, if_neg m0, H2]
+      · -- the last rule is that of U
+        rw [if_pos c, if_neg c0, if_neg c'] at H ⊢
+        obtain ⟨H1, H2, H3⟩ := hdr_same H
+        have A : Adf m (sK C T U) = Adf m U := by rw [Adf, Adf, H1, H2, H3]
+        have n (g : kd U = L 0 ∨ kd U = L 1 ∨ kd U = L 2) : pr U ≠ ng C := fun e => c' ⟨g, e⟩
+        refine ⟨?_, fun nz => ?_⟩
+        · unfold StH; rw [H1, H2]
+          rcases (j 0 0).1 with h | h | h | h | h
+          exacts [.inl ⟨h.1, h.2.1, in_K.mpr (.inr ⟨h.2.2, n (.inl h.1)⟩)⟩, .inr (.inl ⟨h.1, h.2.1, in_K.mpr (.inr ⟨h.2.2, n (.inr (.inl h.1))⟩)⟩),
+            .inr (.inr (.inl ⟨h.1, h.2.1, in_K.mpr (.inr ⟨h.2.2, n (.inr (.inr h.1))⟩)⟩)), .inr (.inr (.inr (.inl h))), .inr (.inr (.inr (.inr ⟨h.1, h.2.mono gU⟩)))]
+        · rw [H1] at nz
+          exact right ((j m X).2 nz) fun k n => k.imp (fun k => in_K.mpr (.inr ⟨k, n⟩)) fun k => ⟨H1 ▸ k.1, A ▸ k.2⟩
+  · -- the last rule is that of T
+    rw [if_neg c] at H ⊢
+    obtain ⟨H1, H2, H3⟩ := hdr_same H
+    have A : Adf m (sK C T U) = Adf m T := by rw [Adf, Adf, H1, H2, H3]
+    have n (g : kd T = L 0 ∨ kd T = L 1 ∨ kd T = L 2) : pr T ≠ C := fun e => c ⟨g, e⟩
+    refine ⟨?_, fun nz => ?_⟩
+    · unfold StH; rw [H1, H2]
+      rcases (i 0 0).1 with h | h | h | h | h
+      exacts [.inl ⟨h.1, h.2.1, in_K.mpr (.inl ⟨h.2.2, n (.inl h.1)⟩)⟩, .inr (.inl ⟨h.1, h.2.1, in_K.mpr (.inl ⟨h.2.2, n (.inr (.inl h.1))⟩)⟩),
+        .inr (.inr (.inl ⟨h.1, h.2.1, in_K.mpr (.inl ⟨h.2.2, n (.inr (.inr h.1))⟩)⟩)), .inr (.inr (.inr (.inl h))), .inr (.inr (.inr (.inr ⟨h.1, h.2.mono gT⟩)))]
+    · rw [H1] at nz
+      exact left ((i m X).2 nz) fun k n => k.imp (fun k => in_K.mpr (.inl ⟨k, n⟩)) fun k => ⟨H1 ▸ k.1, A ▸ k.2⟩
+

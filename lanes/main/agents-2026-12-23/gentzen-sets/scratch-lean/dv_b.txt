@@ -1,0 +1,44 @@
+
+/-! ### Operations that change bound variables of one sort -/
+
+section
+variable {G : 𝔐.N → 𝔐.N → 𝔐.N → 𝔐.N} (hG : Fn fun v : Fin 3 → 𝔐.N => G (v 0) (v 1) (v 2)) (b : Bool) (q k s X A B F : 𝔐.N)
+/-- G at the leaves; k grows by 1 below a node that binds a variable of the sort b. `ins` is of this kind. -/
+noncomputable def sbo (x : 𝔐.N) : 𝔐.N := sbR hG fn_ndN (pair (vl b) q) k x
+theorem fn_sbo : Fn fun v : Fin 3 → 𝔐.N => sbo hG b (v 0) (v 1) (v 2) := (fn_sbR (hG := hG) (hM := fn_ndN)).app3 (by rdd) (.var 1) (.var 2)
+@[simp] theorem so_zero : sbo hG b q k 0 = 0 := sbR_zero
+variable {hG b q k} in
+theorem so_lf {x : 𝔐.N} (x0 : x ≠ 0) (h : Lf (hd x)) : sbo hG b q k x = G (pair (vl b) q) k x := sbR_lf x0 h
+variable {hG b q k} in
+theorem so_bin {x : 𝔐.N} (x0 : x ≠ 0) (h : Bin (hd x)) : sbo hG b q k x = ndN (hd x) (sbo hG b q k (p1 x)) (sbo hG b q k (p2 x)) := sbR_bin x0 h
+variable {hG b q k} in
+theorem so_qu {x : 𝔐.N} (x0 : x ≠ 0) (h : Qu (hd x)) : ∃ i, i ≤ 1 ∧ (∀ q', dp (pair (vl b) q') (hd x) = i) ∧ sbo hG b q k x = ndN (hd x) (sbo hG b q (k + i) (p1 x)) 0 := by
+  obtain ⟨j, e, -⟩ := h.lab
+  refine ⟨dp (pair (vl b) q) (hd x), dp_le _ _, fun q' => by rw [e, dp_vl, dp_vl], sbR_qu x0 h⟩
+variable {hG b q k} in
+theorem so_junk {x : 𝔐.N} (h : ¬ Lf (hd x)) (h' : ¬ Bin (hd x)) (h'' : ¬ Qu (hd x)) : sbo hG b q k x = 0 := sbR_junk h h' h''
+theorem so_nd {j : ℕ} (h : Bin (L j : 𝔐.N)) : sbo hG b q k (nd j A B) = nd j (sbo hG b q k A) (sbo hG b q k B) := by rw [so_bin (nd_ne _ _ _) (by rwa [hd_nd])]; simp
+theorem so_qd {j : ℕ} (h : Qu (L j : 𝔐.N)) : sbo hG b q k (nd j F 0) = nd j (sbo hG b q (k + ic b j) F) 0 := by
+  rw [sbo, sbR_qu (nd_ne _ _ _) (by rwa [hd_nd])]; simp [dp_vl, sbo]
+@[simp] theorem so_Sc : sbo hG b q k (Sc s) = Sc (sbo hG b q k s) := by rw [so_nd _ _ _ _ _ _ (by simp), so_zero]
+@[simp] theorem so_Ad : sbo hG b q k (Ad A B) = Ad (sbo hG b q k A) (sbo hG b q k B) := so_nd _ _ _ _ _ _ (by simp)
+@[simp] theorem so_Mu : sbo hG b q k (Mu A B) = Mu (sbo hG b q k A) (sbo hG b q k B) := so_nd _ _ _ _ _ _ (by simp)
+@[simp] theorem so_Eq : sbo hG b q k (Eq' A B) = Eq' (sbo hG b q k A) (sbo hG b q k B) := so_nd _ _ _ _ _ _ (by simp)
+@[simp] theorem so_Ne : sbo hG b q k (Ne' A B) = Ne' (sbo hG b q k A) (sbo hG b q k B) := so_nd _ _ _ _ _ _ (by simp)
+@[simp] theorem so_An : sbo hG b q k (An A B) = An (sbo hG b q k A) (sbo hG b q k B) := so_nd _ _ _ _ _ _ (by simp)
+@[simp] theorem so_Or : sbo hG b q k (Or' A B) = Or' (sbo hG b q k A) (sbo hG b q k B) := so_nd _ _ _ _ _ _ (by simp)
+@[simp] theorem so_El : sbo hG b q k (El s X) = El (sbo hG b q k s) (sbo hG b q k X) := so_nd _ _ _ _ _ _ (by simp)
+@[simp] theorem so_Nl : sbo hG b q k (Nl s X) = Nl (sbo hG b q k s) (sbo hG b q k X) := so_nd _ _ _ _ _ _ (by simp)
+@[simp] theorem so_Al : sbo hG b q k (Al F) = Al (sbo hG b q (k + ic b 10) F) := so_qd _ _ _ _ _ (by simp)
+@[simp] theorem so_Ex : sbo hG b q k (Ex' F) = Ex' (sbo hG b q (k + ic b 11) F) := so_qd _ _ _ _ _ (by simp)
+@[simp] theorem so_Cm : sbo hG b q k (Cm F) = Cm (sbo hG b q (k + ic b 12) F) := so_qd _ _ _ _ _ (by simp)
+@[simp] theorem so_As : sbo hG b q k (As F) = As (sbo hG b q (k + ic b 17) F) := so_qd _ _ _ _ _ (by simp)
+@[simp] theorem so_Es : sbo hG b q k (Es F) = Es (sbo hG b q (k + ic b 18) F) := so_qd _ _ _ _ _ (by simp)
+theorem ins_so (t x : 𝔐.N) : ins b t k x = sbo fn_insG b t k x := rfl
+variable {hG b q} in
+/-- ¬ commutes with such an operation, on formulas; and the height of the quantifiers over sets stays. -/
+theorem so_ng {A K J : 𝔐.N} (h : Fm K J A) (k : 𝔐.N) : sbo hG b q k (ng A) = ng (sbo hG b q k A) ∧ sh (sbo hG b q k A) = sh A := by
+  refine sb_ind (R := fun A k => (∃ K, K < K + 1 ∧ True) → sbo hG b q k (ng A) = ng (sbo hG b q k A) ∧ sh (sbo hG b q k A) = sh A) ?_ ?_ ?_ ?_ ?_ ?_ A k ⟨0, lt_succ_self _, trivial⟩
+  all_goals sorry
+end
+end LogicUnity.CrossRepo.WeakBase.Gts

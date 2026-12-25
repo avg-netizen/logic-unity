@@ -1,0 +1,302 @@
+import RoadWeakBaseGtsTre
+
+/-!
+# WEAK BASE, the system S with set variables: the reduction, in every model of RCA₀
+
+A closed tree T is read as an infinitary derivation, whose last rule is computed from T, as for PAT (`RoadWeakBaseGtzRed`).
+* `kd T`: its kind: 0 an axiom, 1 a conjunctive rule (∧, ∀x, ∀X, ∈), 2 a disjunctive rule (∨, ∃x, ∃X, ∉), 3 repetition, 4 cut. `pr T`: its formula. `wt T`: the witness; for ∃X it is the value of the set term.
+* `ch m T`: the premise number m. For ∀X only the leaf that is this premise gets the value m for its variable. At a set axiom the premise is `sI`. Below a cut on D, `sE` becomes `Rn`, the node `sR` taken fr D times, over the cut of two `sE`.
+* **`step`**: each premise is a tree of the same sort, with a smaller notation and no larger bound; its end sequent is that of T with at most the formula that the rule adds; a cut on set quantifiers has a smaller height, `Cc`.
+* **`step_empty`**: if the end sequent of a lower tree T is empty and its bound is 0, then the same holds for `ch 0 T`, which has a smaller notation.
+* **`s_of_gam`**: if no sequence of the notations φ_a(b) + … (those of `RoadWeakBaseLopNot` with first arguments 0) descends, then there is no d with `Der d` and `need d = 0`: **S does not derive the empty sequent**.
+-/
+
+universe u
+
+namespace LogicUnity.CrossRepo.WeakBase.Gts
+open LogicUnity.CrossRepo.WeakBase LogicUnity.CrossRepo.WeakBase.Gtz RCA0
+variable {𝔐 : Model.{u}} {n m : ℕ} [RCA0 𝔐]
+
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+
+/-! ### The cuts allowed below a bound -/
+
+/-- **The cut on P is allowed below the bound b**: in lower trees P has no quantifier over sets and rank below b; in upper trees the height of P is below b, or 0. -/
+def Cc (s : Bool) (b P : 𝔐.N) : Prop := if s then sh P = 0 ∧ fr P < b else sh P ≤ pd b
+theorem sig_cc (s : Bool) : Sig0 𝔐 fun v : Fin 2 → 𝔐.N => Cc s (v 0) (v 1) := by cases s <;> simp only [Cc, if_true, Bool.false_eq_true, if_false] <;> gdd [fn_sh.app1, fn_fr.app1]
+theorem pd_mono {x y : 𝔐.N} (l : x ≤ y) : pd x ≤ pd y := by
+  rcases zero_or_succ x with e | ⟨z, e⟩
+  · rw [e, pd_zero]; exact zero_le
+  · rcases zero_or_succ y with e' | ⟨w, e'⟩
+    · rw [e, e'] at l; exact absurd (l.antisymm zero_le) (succ_ne_zero _)
+    · rw [e, e'] at l ⊢; rw [pd_succ, pd_succ]; exact le_of_add_le_add_right l
+theorem le_pd {x y : 𝔐.N} (l : x < y) : x ≤ pd y := by
+  rcases zero_or_succ y with e | ⟨w, e⟩
+  · rw [e] at l; exact absurd l (not_lt_zero _)
+  · rw [e] at l ⊢; rw [pd_succ]; exact (lt_succ_le _ _).mp l
+section
+variable {s : Bool} {b b' C P : 𝔐.N}
+theorem Cc.mono (h : Cc s b P) (l : b ≤ b') : Cc s b' P := by cases s; exacts [le_trans (show sh P ≤ pd b from h) (pd_mono l), ⟨h.1, h.2.trans_le l⟩]
+theorem Cc.rk (h : Cc s b P) : rk' s P ≤ pd b := by cases s; exacts [h, le_pd h.2]
+theorem Cc.gd (h : Cc s b P) : sh P = 0 ∨ s = false := by cases s; exacts [.inr rfl, .inl h.1]
+theorem cc_sub (h : Cj C ∨ Dj C) (k : sh C = 0 ∨ s = false) (n : 𝔐.N) : Cc s (rk' s C) (Sub C n) := by
+  cases s
+  · exact sh_sub h n
+  · have k := k.resolve_right (by simp)
+    exact ⟨le_antisymm (by have := sh_sub h n; rwa [k, pd_zero] at this) zero_le, fr_sub h k n⟩
+end
+
+/-! ### A true literal of an axiom -/
+
+section
+variable {j s t u v ρ : 𝔐.N}
+/-- **Each closed axiom has a true literal**, in every model of RCA₀. -/
+theorem ax_true (h : Der (dAx j s t u v)) : ∃ Y, Mem Y (axl j s t u v) ∧ Tru (ev ρ Y) := by
+  obtain ⟨hj, hs, ht, hu, hv⟩ := der_ax.mp h
+  obtain ⟨a, ha⟩ := ev_tm (ρ := ρ) hs
+  obtain ⟨b, hb⟩ := ev_tm (ρ := ρ) ht
+  obtain ⟨c, hc⟩ := ev_tm (ρ := ρ) hu
+  obtain ⟨d, hd⟩ := ev_tm (ρ := ρ) hv
+  have hS {t v : 𝔐.N} (h : ev ρ t = cst v) := ev_Sc h
+  rcases hj with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> simp only [axl, L_inj] <;> norm_num
+  · simp only [ha, hb, tru_Eq, tru_Ne]; exact em _
+  · simp only [ha, tru_Eq]
+  · simp only [ha, hb, hc, tru_Eq, tru_Ne]
+    by_cases e : a = b
+    · by_cases f : a = c
+      · exact .inr (.inr (e.symm.trans f))
+      · exact .inr (.inl f)
+    · exact .inl e
+  · simp only [ha, hb, ev_Sc ha, ev_Sc hb, tru_Eq, tru_Ne]
+    by_cases e : a = b; exacts [.inr (by rw [e]), .inl e]
+  · simp only [ha, hb, hc, hd, ev_Ad ha hc, ev_Ad hb hd, tru_Eq, tru_Ne]
+    by_cases e : a = b
+    · by_cases f : c = d
+      · exact .inr (.inr (by rw [e, f]))
+      · exact .inr (.inl f)
+    · exact .inl e
+  · simp only [ha, hb, hc, hd, ev_Mu ha hc, ev_Mu hb hd, tru_Eq, tru_Ne]
+    by_cases e : a = b
+    · by_cases f : c = d
+      · exact .inr (.inr (by rw [e, f]))
+      · exact .inr (.inl f)
+    · exact .inl e
+  · rw [ev_Sc ha, tru_Ne]; exact succ_ne_zero _
+  · rw [ev_Sc ha, ev_Sc hb, ha, hb, tru_Ne, tru_Eq]
+    by_cases e : a = b; exacts [.inr e, .inl fun f => e (succ_inj _ _ f)]
+  · rw [ev_Ad hb (ev_cst ρ 0), hb, tru_Eq, _root_.add_zero]
+  · rw [ev_Ad hb (ev_Sc hc), ev_Sc (ev_Ad hb hc), tru_Eq, add_assoc]
+  · rw [ev_Mu hb (ev_cst ρ 0), tru_Eq, MulZeroClass.mul_zero]
+  · rw [ev_Mu hb (ev_Sc hc), ev_Ad (ev_Mu hb hc) hb, tru_Eq, mul_add, mul_one]
+end
+open Classical in
+/-- The first true literal among the values of the first three entries of l. -/
+noncomputable def ftl (ρ l : 𝔐.N) : 𝔐.N := if Tru (ev ρ (hd l)) then ev ρ (hd l) else if Tru (ev ρ (hd (tl l))) then ev ρ (hd (tl l)) else ev ρ (hd (tl (tl l)))
+open Classical in
+theorem fn_ftl : Fn fun v : Fin 2 → 𝔐.N => ftl (v 0) (v 1) := by unfold ftl; gdd [sig_tru, fn_ev.app2]
+/-- The list 0 has no true entry. -/
+theorem tru_ne {ρ l : 𝔐.N} (h : Tru (ev ρ (hd l))) : l ≠ 0 := by
+  rintro rfl
+  rw [le_antisymm (hd_le (0 : 𝔐.N)) zero_le, ev_zero] at h
+  rcases h with h | h <;> exact nd_ne _ _ _ h.1.symm
+theorem ftl_spec {ρ l : 𝔐.N} (h : ∃ Y, Mem Y l ∧ Tru (ev ρ Y)) (s : tl (tl (tl l)) = 0) : Tru (ftl ρ l) ∧ ∃ Y, Mem Y l ∧ ftl ρ l = ev ρ Y := by
+  obtain ⟨Y, m, y⟩ := h
+  unfold ftl
+  obtain ⟨l0, m⟩ := mem_iff.mp m
+  split_ifs with h1 h2
+  · exact ⟨h1, _, mem_iff.mpr ⟨l0, .inl rfl⟩, rfl⟩
+  · exact ⟨h2, _, mem_iff.mpr ⟨l0, .inr (mem_iff.mpr ⟨tru_ne h2, .inl rfl⟩)⟩, rfl⟩
+  · have m := m.resolve_left fun e => h1 (e ▸ y)
+    obtain ⟨l1, m⟩ := mem_iff.mp m
+    have m := m.resolve_left fun e => h2 (e ▸ y)
+    obtain ⟨l2, m⟩ := mem_iff.mp m
+    have m := m.resolve_right (by rw [s]; exact mem_nil)
+    exact ⟨m ▸ y, _, mem_iff.mpr ⟨l0, .inr (mem_iff.mpr ⟨l1, .inr (mem_iff.mpr ⟨l2, .inl rfl⟩)⟩)⟩, rfl⟩
+
+/-! ### The last rule -/
+
+open Classical in
+/-- The last rule at a leaf. -/
+noncomputable def hdL (d ρ : 𝔐.N) : 𝔐.N :=
+  if hd d = L 0 then Gtz.tri (L 0) (ftl ρ (need d)) 0 else if hd d = L 1 then Gtz.tri (L 2) (ev ρ (Or' (q2 d) (q3 d))) (q1 d) else if hd d = L 2 then Gtz.tri (L 1) (ev ρ (An (q1 d) (q2 d))) 0
+  else if hd d = L 3 then Gtz.tri (L 2) (ev ρ (Ex' (q1 d))) (p1 (ev ρ (q2 d))) else if hd d = L 4 then Gtz.tri (L 1) (ev ρ (Al (q1 d))) 0
+  else if hd d = L 7 then (if Tru (ev ρ (Ne' (q1 d) (q2 d))) then Gtz.tri (L 0) (ev ρ (Ne' (q1 d) (q2 d))) 0 else Gtz.tri (L 3) 0 0)
+  else if hd d = L 8 then Gtz.tri (L 1) (ev ρ (El (q2 d) (Cm (q1 d)))) 0 else if hd d = L 9 then Gtz.tri (L 2) (ev ρ (Nl (q2 d) (Cm (q1 d)))) 0
+  else if hd d = L 10 then Gtz.tri (L 2) (ev ρ (Es (q1 d))) (ev ρ (q2 d)) else if hd d = L 11 then Gtz.tri (L 1) (ev ρ (As (q1 d))) 0 else Gtz.tri (L 3) 0 0
+open Classical in
+theorem fn_hdL : Fn fun v : Fin 2 → 𝔐.N => hdL (v 0) (v 1) := by unfold hdL Gtz.tri; ddd [fn_ftl.app2, fn_need.app1, fn_ev.app2, sig_tru]
+open Classical in
+/-- The last rule at C, ¬C. -/
+noncomputable def hdI (C : 𝔐.N) : 𝔐.N := if Tru C then Gtz.tri (L 0) C 0 else if Tru (ng C) then Gtz.tri (L 0) (ng C) 0 else if Cj C then Gtz.tri (L 1) C 0 else Gtz.tri (L 1) (ng C) 0
+open Classical in
+theorem fn_hdI : Fn fun v : Fin 1 → 𝔐.N => hdI (v 0) := by unfold hdI Gtz.tri; ddd [fn_ng.app1, sig_tru, sig_cj]
+open Classical in
+noncomputable def hdrT (H : 𝔐.N → 𝔐.N) (x : 𝔐.N) : 𝔐.N :=
+  if hd x = L 0 then hdL (q4 x) (q5 x) else if hd x = L 1 ∨ hd x = L 3 then (if fst (H (q4 x)) = L 4 then Gtz.tri (L 3) 0 0 else H (q4 x))
+  else if hd x = L 4 then hdI (q1 x) else if hd x = L 5 then Gtz.tri (L 2) (ng (q1 x)) (q2 x)
+  else if Hit (H (q4 x)) (q1 x) then (if fst (H (q4 x)) = L 0 then Gtz.tri (L 3) 0 0 else if Hit (H (q5 x)) (ng (q1 x)) then
+    Gtz.tri (L 4) (Sub (q1 x) (if fst (H (q4 x)) = L 2 then snd (snd (H (q4 x))) else snd (snd (H (q5 x))))) 0 else H (q5 x)) else H (q4 x)
+open Classical in
+theorem hdr_ex : ∃ F : 𝔐.N → 𝔐.N, Fn (fun v : Fin 1 → 𝔐.N => F (v 0)) ∧ ∀ x, x ≠ 0 → F x = hdrT F x := by
+  obtain ⟨F, hF, e⟩ := rec_one (𝔐 := 𝔐) (H := fun x s => hdrT (fun y => ent s y) x) (by unfold hdrT Gtz.tri; ddd [sig_hit, fn_Sub.app2, fn_hdL.app2, fn_hdI.app1, fn_ng.app1])
+  refine ⟨F, hF, fun x x0 => ?_⟩
+  obtain ⟨s, h, val⟩ := e x
+  rw [h]; unfold hdrT; beta_reduce; rw [val _ (q4_lt x0), val _ (q5_lt x0)]
+/-- The last rule of T: kind, formula, witness. -/
+noncomputable def hdr (T : 𝔐.N) : 𝔐.N := hdr_ex.choose T
+theorem fn_hdr : Fn fun v : Fin 1 → 𝔐.N => hdr (v 0) := hdr_ex.choose_spec.1
+/-- **The kind of the last rule**; its formula; its witness. -/
+noncomputable def kd (T : 𝔐.N) : 𝔐.N := fst (hdr T)
+noncomputable def pr (T : 𝔐.N) : 𝔐.N := fst (snd (hdr T))
+noncomputable def wt (T : 𝔐.N) : 𝔐.N := snd (snd (hdr T))
+theorem fn_kd : Fn fun v : Fin 1 → 𝔐.N => kd (v 0) := (fn_hdr.app1 (.var 0)).fst
+theorem fn_pr : Fn fun v : Fin 1 → 𝔐.N => pr (v 0) := (fn_hdr.app1 (.var 0)).snd.fst
+theorem fn_wt : Fn fun v : Fin 1 → 𝔐.N => wt (v 0) := (fn_hdr.app1 (.var 0)).snd.snd
+open Classical in
+/-- The witness for a cut with both formulas principal. -/
+noncomputable def wit (T U : 𝔐.N) : 𝔐.N := if kd T = L 2 then wt T else wt U
+theorem fn_wit : Fn fun v : Fin 2 → 𝔐.N => wit (v 0) (v 1) := by unfold wit; gdd [fn_kd.app1, fn_wt.app1]
+section
+variable {d ρ T U C : 𝔐.N}
+theorem hdr_L : hdr (sL d ρ) = hdL d ρ := by rw [hdr, hdr_ex.choose_spec.2 _ (dn_ne _ _ _ _ _ _), hdrT]; simp
+open Classical in
+theorem hdr_R : hdr (sR T) = if kd T = L 4 then Gtz.tri (L 3) 0 0 else hdr T := by rw [hdr, hdr_ex.choose_spec.2 _ (dn_ne _ _ _ _ _ _), hdrT]; simp [kd, hdr]
+open Classical in
+theorem hdr_E : hdr (sE T) = if kd T = L 4 then Gtz.tri (L 3) 0 0 else hdr T := by rw [hdr, hdr_ex.choose_spec.2 _ (dn_ne _ _ _ _ _ _), hdrT]; simp [kd, hdr]
+theorem hdr_I : hdr (sI C) = hdI C := by rw [hdr, hdr_ex.choose_spec.2 _ (dn_ne _ _ _ _ _ _), hdrT]; simp
+theorem hdr_J (m : 𝔐.N) : hdr (sJ C m) = Gtz.tri (L 2) (ng C) m := by rw [hdr, hdr_ex.choose_spec.2 _ (dn_ne _ _ _ _ _ _), hdrT]; simp
+open Classical in
+theorem hdr_K : hdr (sK C T U) = if Hit (hdr T) C then (if kd T = L 0 then Gtz.tri (L 3) 0 0 else if Hit (hdr U) (ng C) then Gtz.tri (L 4) (Sub C (wit T U)) 0 else hdr U) else hdr T := by
+  rw [hdr, hdr_ex.choose_spec.2 _ (dn_ne _ _ _ _ _ _), hdrT]; simp only [hd_dn, L_inj, q1_dn, q4_dn, q5_dn]; norm_num; rfl
+theorem hdr_tri {k P w : 𝔐.N} (h : hdr T = Gtz.tri k P w) : kd T = k ∧ pr T = P ∧ wt T = w := by simp [kd, pr, wt, h, Gtz.tri]
+theorem hdr_same (h : hdr T = hdr U) : kd T = kd U ∧ pr T = pr U ∧ wt T = wt U := by simp [kd, pr, wt, h]
+end
+
+/-! ### The premises -/
+
+open Classical in
+theorem chn_ex : ∃ F : 𝔐.N → 𝔐.N → 𝔐.N, Fn (fun v : Fin 2 → 𝔐.N => F (v 0) (v 1)) ∧ ∀ p n, F p n = if n = 0 then sL (q4 (fst p)) (snd p) else
+    sK (rep false (cst (pd n)) 0 (ev (snd p) (q1 (fst p)))) (F p (pd n)) (sL (q5 (fst p)) (upd (snd p) (fv (q2 (fst p))) (pd n))) := by
+  obtain ⟨F, hF, e⟩ := rec_sum (𝔐 := 𝔐) (H := fun p n s => if n = 0 then sL (q4 (fst p)) (snd p) else
+    sK (rep false (cst (pd n)) 0 (ev (snd p) (q1 (fst p)))) (ent s (pair p (pd n))) (sL (q5 (fst p)) (upd (snd p) (fv (q2 (fst p))) (pd n)))) (by unfold upd; ddd [(fn_rep _).app3, fn_ev.app2])
+  refine ⟨F, hF, fun p n => ?_⟩
+  obtain ⟨s, h, val⟩ := e p n
+  rw [h]; split_ifs with h
+  · rfl
+  · rw [val _ _ (add_lt_add_right (pd_lt h) p)]
+/-- **The n cuts from A(0) to A(n)**, for the induction d. -/
+noncomputable def chn (d ρ n : 𝔐.N) : 𝔐.N := chn_ex.choose (pair d ρ) n
+theorem fn_chn : Fn fun v : Fin 3 → 𝔐.N => chn (v 0) (v 1) (v 2) := Fn.app2 (F := chn_ex.choose) chn_ex.choose_spec.1 (by rdd) (.var 2)
+theorem chn_zero (d ρ : 𝔐.N) : chn d ρ 0 = sL (q4 d) ρ := by rw [chn, chn_ex.choose_spec.2, if_pos rfl, fst_pair, snd_pair]
+theorem chn_succ (d ρ n : 𝔐.N) : chn d ρ (n + 1) = sK (rep false (cst n) 0 (ev ρ (q1 d))) (chn d ρ n) (sL (q5 d) (upd ρ (fv (q2 d)) n)) := by
+  rw [chn, chn_ex.choose_spec.2, if_neg (succ_ne_zero _), pd_succ, fst_pair, snd_pair]; rfl
+
+theorem rn_ex : ∃ F : 𝔐.N → 𝔐.N → 𝔐.N, Fn (fun v : Fin 2 → 𝔐.N => F (v 0) (v 1)) ∧ (∀ T, F T 0 = T) ∧ ∀ T n, F T (n + 1) = sR (F T n) := by
+  classical
+  obtain ⟨F, hF, e⟩ := rec_sum (𝔐 := 𝔐) (H := fun T n s => if n = 0 then T else sR (ent s (pair T (pd n)))) (by ddd)
+  refine ⟨F, hF, fun T => ?_, fun T n => ?_⟩
+  · obtain ⟨s, h, -⟩ := e T 0; rw [h, if_pos rfl]
+  · obtain ⟨s, h, val⟩ := e T (n + 1); rw [h, if_neg (succ_ne_zero _), pd_succ, val _ _ (add_lt_add_right (lt_succ_self n) T)]
+/-- **The node `sR` taken n times.** -/
+noncomputable def Rn (T n : 𝔐.N) : 𝔐.N := rn_ex.choose T n
+theorem fn_Rn : Fn fun v : Fin 2 → 𝔐.N => Rn (v 0) (v 1) := rn_ex.choose_spec.1
+theorem rn_zero (T : 𝔐.N) : Rn T 0 = T := rn_ex.choose_spec.2.1 T
+theorem rn_succ (T n : 𝔐.N) : Rn T (n + 1) = sR (Rn T n) := rn_ex.choose_spec.2.2 T n
+
+open Classical in
+/-- The premise number m at a leaf. -/
+noncomputable def chL (m d ρ : 𝔐.N) : 𝔐.N :=
+  if hd d = L 2 then (if m = 0 then sL (q4 d) ρ else sL (q5 d) ρ) else if hd d = L 4 then sL (q4 d) (upd ρ (fv (q2 d)) m) else if hd d = L 5 then chn d ρ (p1 (ev ρ (q3 d)))
+  else if hd d = L 6 then sK (ev ρ (q1 d)) (sL (q4 d) ρ) (sL (q5 d) ρ) else if hd d = L 7 then sI (ev ρ (El (q2 d) (q3 d))) else if hd d = L 11 then sL (q4 d) (upd ρ (fX (q2 d)) m) else sL (q4 d) ρ
+theorem fn_chL : Fn fun v : Fin 3 → 𝔐.N => chL (v 0) (v 1) (v 2) := by unfold chL upd; ddd [fn_ev.app2, fn_chn.app3]
+open Classical in
+noncomputable def chT (H : 𝔐.N → 𝔐.N → 𝔐.N) (m x : 𝔐.N) : 𝔐.N :=
+  if hd x = L 0 then chL m (q4 x) (q5 x) else if hd x = L 1 then (if kd (q4 x) = L 4 then sK (pr (q4 x)) (sR (H 0 (q4 x))) (sR (H 1 (q4 x))) else sR (H m (q4 x)))
+  else if hd x = L 3 then (if kd (q4 x) = L 4 then Rn (sK (pr (q4 x)) (sE (H 0 (q4 x))) (sE (H 1 (q4 x)))) (fr (pr (q4 x))) else sE (H m (q4 x)))
+  else if hd x = L 4 then sJ (if Cj (q1 x) then q1 x else ng (q1 x)) m else if hd x = L 5 then sI (Sub (q1 x) (q2 x))
+  else if Hit (hdr (q4 x)) (q1 x) then (if kd (q4 x) = L 0 then q5 x else if Hit (hdr (q5 x)) (ng (q1 x)) then
+    (if m = 0 then sK (q1 x) (H (wit (q4 x) (q5 x)) (q4 x)) (q5 x) else sK (q1 x) (q4 x) (H (wit (q4 x) (q5 x)) (q5 x))) else sK (q1 x) (q4 x) (H m (q5 x))) else sK (q1 x) (H m (q4 x)) (q5 x)
+open Classical in
+theorem ch_ex : ∃ F : 𝔐.N → 𝔐.N → 𝔐.N, Fn (fun v : Fin 2 → 𝔐.N => F (v 0) (v 1)) ∧ ∀ m x, x ≠ 0 → F m x = chT F m x := by
+  obtain ⟨F, hF, e⟩ := Gtz.rec_call (𝔐 := 𝔐) (H := fun m x s => chT (fun m y => ent s (pair m y)) m x) (B := fun m x => m + 1 + wit (q4 x) (q5 x))
+    (by unfold chT; ddd [sig_hit, sig_cj, fn_Rn.app2, fn_fr.app1, fn_Sub.app2, fn_chL.app3, fn_hdr.app1, fn_kd.app1, fn_pr.app1, fn_wit.app2, fn_ng.app1]) (by ddd [fn_wit.app2])
+  refine ⟨F, hF, fun m x x0 => ?_⟩
+  obtain ⟨s, h, val⟩ := e m x
+  have a : m ≤ m + 1 + wit (q4 x) (q5 x) := by rw [add_assoc]; exact le_self_add
+  have b : 1 ≤ m + 1 + wit (q4 x) (q5 x) := by rw [add_assoc, add_left_comm]; exact le_self_add
+  rw [h]; unfold chT; beta_reduce
+  rw [val _ _ a (q4_lt x0), val _ _ a (q5_lt x0), val _ _ zero_le (q4_lt x0), val _ _ b (q4_lt x0), val _ _ le_add_self (q4_lt x0), val _ _ le_add_self (q5_lt x0)]
+/-- **The premise number m of T.** -/
+noncomputable def ch (m T : 𝔐.N) : 𝔐.N := ch_ex.choose m T
+theorem fn_ch : Fn fun v : Fin 2 → 𝔐.N => ch (v 0) (v 1) := ch_ex.choose_spec.1
+section
+variable {d ρ T U C m : 𝔐.N}
+theorem ch_L : ch m (sL d ρ) = chL m d ρ := by rw [ch, ch_ex.choose_spec.2 _ _ (dn_ne _ _ _ _ _ _), chT]; simp
+open Classical in
+theorem ch_R : ch m (sR T) = if kd T = L 4 then sK (pr T) (sR (ch 0 T)) (sR (ch 1 T)) else sR (ch m T) := by rw [ch, ch_ex.choose_spec.2 _ _ (dn_ne _ _ _ _ _ _), chT]; simp [ch]
+open Classical in
+theorem ch_E : ch m (sE T) = if kd T = L 4 then Rn (sK (pr T) (sE (ch 0 T)) (sE (ch 1 T))) (fr (pr T)) else sE (ch m T) := by rw [ch, ch_ex.choose_spec.2 _ _ (dn_ne _ _ _ _ _ _), chT]; simp [ch]
+open Classical in
+theorem ch_I : ch m (sI C) = sJ (if Cj C then C else ng C) m := by rw [ch, ch_ex.choose_spec.2 _ _ (dn_ne _ _ _ _ _ _), chT]; simp
+theorem ch_J (n : 𝔐.N) : ch m (sJ C n) = sI (Sub C n) := by rw [ch, ch_ex.choose_spec.2 _ _ (dn_ne _ _ _ _ _ _), chT]; simp
+open Classical in
+theorem ch_K : ch m (sK C T U) = if Hit (hdr T) C then (if kd T = L 0 then U else if Hit (hdr U) (ng C) then
+    (if m = 0 then sK C (ch (wit T U) T) U else sK C T (ch (wit T U) U)) else sK C T (ch m U)) else sK C (ch m T) U := by
+  rw [ch, ch_ex.choose_spec.2 _ _ (dn_ne _ _ _ _ _ _), chT]; simp only [hd_dn, L_inj, q1_dn, q4_dn, q5_dn]; norm_num; rfl
+end
+/-! ### The step -/
+
+/-- The formula that the last rule of T adds to the premise number m. -/
+noncomputable def Adf (m T : 𝔐.N) : 𝔐.N := open Classical in if kd T = L 1 then Sub (pr T) m else if kd T = L 2 then Sub (pr T) (wt T) else if m = 0 then pr T else ng (pr T)
+theorem fn_Adf : Fn fun v : Fin 2 → 𝔐.N => Adf (v 0) (v 1) := by unfold Adf; gdd [fn_kd.app1, fn_pr.app1, fn_wt.app1, fn_Sub.app2, fn_ng.app1]
+/-- What holds of the last rule of T. -/
+def StH (s : Bool) (T : 𝔐.N) : Prop :=
+  (kd T = L 0 ∧ Tru (pr T) ∧ In T (pr T)) ∨ (kd T = L 1 ∧ Cj (pr T) ∧ In T (pr T)) ∨ (kd T = L 2 ∧ Dj (pr T) ∧ In T (pr T)) ∨ kd T = L 3 ∨ (kd T = L 4 ∧ Cc s (tb s T) (pr T))
+/-- What holds of the premise e = `ch m T`, for a formula X. -/
+def StC (s : Bool) (T m X e : 𝔐.N) : Prop := Gd s e ∧ vLt (tO e) (tO T) ∧ tb s e ≤ tb s T ∧ (In e X → In T X ∨ (¬ kd T = L 3 ∧ X = Adf m T))
+theorem sig_StH (s : Bool) : Sig0 𝔐 fun v : Fin 1 → 𝔐.N => StH s (v 0) := by unfold StH; gdd [fn_kd.app1, fn_pr.app1, sig_tru, sig_cj, sig_dj, sig_in.ap2, (sig_cc _).ap2, (fn_tb _).app1]
+theorem sig_StC (s : Bool) {a b c d : (Fin n → 𝔐.N) → 𝔐.N} (ha : Fn a) (hb : Fn b) (hc : Fn c) (hd : Fn d) : Sig0 𝔐 fun v => StC s (a v) (b v) (c v) (d v) := by
+  unfold StC; gdd [(sig_gd _).ap1, sig_vLt.ap2, fn_tO.app1, (fn_tb _).app1, sig_in.ap2, fn_kd.app1, fn_Adf.app2]
+
+/-- From the end sequent of a premise of d to that of d. -/
+theorem in_leaf {d e ρ σ X Z : 𝔐.N} (h : ∀ Y, Mem Y (need e) → Mem Y (need d) ∧ ev σ Y = ev ρ Y ∨ ev σ Y = Z) (k : In (sL e σ) X) : In (sL d ρ) X ∨ X = Z := by
+  obtain ⟨f, Y, m, rfl⟩ := in_L.mp k
+  rcases h Y m with ⟨a, b⟩ | a
+  · exact .inl (in_L.mpr ⟨f, Y, a, b⟩)
+  · exact .inr a
+theorem in_prin {d ρ Y : 𝔐.N} (m : Mem Y (need d)) (h : Cj (ev ρ Y) ∨ Dj (ev ρ Y)) : In (sL d ρ) (ev ρ Y) := in_L.mpr ⟨cj_nfls h, Y, m, rfl⟩
+
+/-- **The cuts for an induction.** -/
+theorem chn_spec {A a t d e ρ X : 𝔐.N} (h : Der (dInd A a t d e)) (n : 𝔐.N) : Gd false (chn (dInd A a t d e) ρ n) ∧ vLt (tO (chn (dInd A a t d e) ρ n)) (dO (dInd A a t d e)) ∧ tb false (chn (dInd A a t d e) ρ n) ≤ dh (dInd A a t d e) ∧
+    (In (chn (dInd A a t d e) ρ n) X → In (sL (dInd A a t d e) ρ) X ∨ X = rep false (cst n) 0 (ev ρ A)) := by
+  obtain ⟨-, -, hd, he, hA, fr⟩ := der_ind.mp h
+  have o1 := vn_dO d hd
+  have o2 := vn_dO e he
+  have w := lt_vw_vs o1.1 o2.1
+  refine strong1 (R := fun n => Gd false (chn (dInd A a t d e) ρ n) ∧ vLt (tO (chn (dInd A a t d e) ρ n)) (dO (dInd A a t d e)) ∧ tb false (chn (dInd A a t d e) ρ n) ≤ dh (dInd A a t d e) ∧
+    (In (chn (dInd A a t d e) ρ n) X → In (sL (dInd A a t d e) ρ) X ∨ X = rep false (cst n) 0 (ev ρ A)))
+    (by gdd [(sig_gd _).ap1, sig_vLt.ap2, fn_tO.app1, (fn_tb _).app1, sig_in.ap2, fn_chn.app3, (fn_rep _).app3]) (fun n ih => ?_) n
+  rcases zero_or_succ n with rfl | ⟨n, rfl⟩
+  · rw [chn_zero, q4_dn, gd_L, tO_L, tb_L, dO_ind, dh_ind]
+    refine ⟨hd, w.1, (le_max_left _ _).trans (le_max_left _ _), fun k => ?_⟩
+    refine in_leaf (fun Y m => ?_) k
+    by_cases c : Y = ins false (cst 0) 0 A
+    · exact .inr (by rw [c, ev_ins (ev_cst ρ 0)])
+    · exact .inl ⟨need_ind.mpr (.inr (.inl ⟨m, c⟩)), rfl⟩
+  · obtain ⟨i1, i2, i3, i4⟩ := ih n (lt_succ_self n)
+    rw [chn_succ, gd_K, tO_K, tb_K, in_K, q5_dn, q2_dn, q1_dn, gd_L, tO_L, tb_L, show rk' false (rep false (cst n) 0 (ev ρ A)) = sh A from (sh_rep (sh_cst _) _ _).trans (sh_ev _ _)]
+    rw [dO_ind] at i2 ⊢
+    rw [dh_ind] at i3 ⊢
+    refine ⟨⟨.inr rfl, i1, he⟩, below_vw (vn_tO _ i1).1 o2.1 i2 w.2, max_le (max_le i3 ((le_max_right _ _).trans (le_max_left _ _))) (le_max_right _ _), ?_⟩
+    rintro (⟨k, c⟩ | ⟨k, c⟩)
+    · exact .inl ((i4 k).resolve_right c)
+    · have u : ev (upd ρ (fv a) n) (fv a) = cst n := by rw [ev_fv, get_same]
+      have q := ev_upd (ρ := ρ) (m := n) A hA
+      obtain ⟨f, Y, m, rfl⟩ := in_L.mp k
+      by_cases c1 : Y = ng (ins false (fv a) 0 A)
+      · exact absurd (by rw [c1, ev_ng, ev_ins u, q]) c
+      by_cases c2 : Y = ins false (Sc (fv a)) 0 A
+      · exact .inr (by rw [c2, ev_ins (ev_Sc u), q])
+      · exact .inl (in_L.mpr ⟨f, Y, need_ind.mpr (.inr (.inr ⟨m, c1, c2⟩)), ev_upd Y (fr Y m c1 c2)⟩)
+

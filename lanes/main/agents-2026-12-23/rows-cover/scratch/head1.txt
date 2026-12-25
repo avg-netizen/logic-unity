@@ -1,0 +1,47 @@
+import LogicUnity.CrossRepo.RoadWeakBaseUrdSum
+
+/-!
+# WEAK BASE, the tree of a reading, part 1: renaming the letters of a word changes the script of the word only by the renaming, in every model of RCA₀
+
+`er t`: the script t with every letter replaced by 0. `sx f t`: the base letters q of t are renamed to f q, and each exponent r is replaced by er r. (`Skl.sk` keeps of an exponent only its notation cnf(r); the tree of a script needs its form.)
+* **`sx_rd`**: (REN) for `sx`: words with corresponding letters have scripts of one form. The proof is that of `Skl.sk_rd`, with er in place of cnf.
+* `sA_two`, **`sA_eq`**: two words of one length whose letters are links to the same places, or name equal trees, have the same tree of the script. (`Urd.sum_eq` says this for the sums.)
+-/
+
+universe u
+
+namespace LogicUnity.CrossRepo.WeakBase.Rco
+variable {𝔐 : Model.{u}} [RCA0 𝔐]
+open RCA0 Skl Urd
+
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+
+theorem er_ex : ∃ F : 𝔐.N → 𝔐.N → 𝔐.N, Fn (fun v : Fin 2 → 𝔐.N => F (v 0) (v 1)) ∧ ∀ i t, F i t = scr t 0 (say 0) (seq (F i (pa t)) (F i (pb t))) (loop (F i (pa t)) (F i (pb t))) :=
+  rec_scr (z := fun _ _ => 0) (a := fun _ _ => say 0) (b := fun _ _ x y => seq x y) (c := fun _ _ x y => loop x y) (.const _) (by sdd) (by sdd) (by sdd)
+/-- The script t with every letter replaced by 0. -/
+noncomputable def er (t : 𝔐.N) : 𝔐.N := er_ex.choose 0 t
+theorem fn_er : Fn fun v : Fin 1 → 𝔐.N => er (v 0) := (er_ex (𝔐 := 𝔐)).choose_spec.1.app2 (.const 0) (.var 0)
+section
+variable {q p i j s t u t' u' x x' E E' w w' d : 𝔐.N}
+@[simp] theorem er_nil : er (0 : 𝔐.N) = 0 := by rw [er, er_ex.choose_spec.2, scr_nil]
+@[simp] theorem er_say : er (say p) = say 0 := by rw [er, er_ex.choose_spec.2, scr_say]
+@[simp] theorem er_seq : er (seq s t) = seq (er s) (er t) := by rw [er, er_ex.choose_spec.2, scr_seq, pa_seq, pb_seq]; rfl
+@[simp] theorem er_loop : er (loop s t) = loop (er s) (er t) := by rw [er, er_ex.choose_spec.2, scr_loop, pa_loop, pb_loop]; rfl
+theorem lv_er (w : Ws t) : lv (er t) = 0 ↔ lv t = 0 := by
+  rw [← not_iff_not]
+  refine w.ind1 (R := fun t => ¬ lv (er t) = 0 ↔ ¬ lv t = 0) (by rdd [fn_er.app1, fn_lv.app1]) (by simp) (fun p => by simp) (fun s t _ _ a b => ?_) (fun s t _ _ a _ => ?_)
+  · rw [er_seq]; exact (lv_seq _ _).trans ((or_congr a b).trans (lv_seq _ _).symm)
+  · rw [er_loop, lv_loop, lv_loop]; exact a
+/-- The tree of an exponent does not see the letters. -/
+theorem sA_er (w : Ws t) : sA 0 (er t) = sA 0 t := by
+  refine w.ind1 (R := fun t => sA 0 (er t) = sA 0 t) (by rdd [fn_er.app1, fn_sA.app2]) (by simp) (fun p => by rw [er_say, sA_say', sA_say']) (fun s t _ _ a b => by rw [er_seq, sA_seq, sA_seq, a, b]) (fun s t vs _ a b => ?_)
+  rw [er_loop, sA_loop, sA_loop, a, b]
+  by_cases c : lv s = 0
+  · rw [if_pos c, if_pos ((lv_er vs).mpr c)]
+  · rw [if_neg c, if_neg fun h => c ((lv_er vs).mp h)]
+
+/-! ### The form of a script -/
+
+section
+variable {f g : 𝔐.N → 𝔐.N} (hf : Fn fun v : Fin 1 → 𝔐.N => f (v 0)) (hg : Fn fun v : Fin 1 → 𝔐.N => g (v 0))

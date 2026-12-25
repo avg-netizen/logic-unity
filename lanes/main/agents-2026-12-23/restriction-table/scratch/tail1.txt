@@ -1,0 +1,146 @@
+
+end
+
+section
+variable {D L : Set 𝔐.N} (l : Lin D L) {y : 𝔐.N} (hy : Pat D L y)
+include l hy
+
+/-- With a name, a closed set contains its beginnings. -/
+theorem occ_pre : ∀ p, p < len y → ∀ k, k < len (ent y p) + 1 → ∃ q, q < len y ∧ PreR (ent y p) k (ent y q) := by
+  refine strong1 (by bdd [sig_preR, Fn0.len, Fn0.ent]) fun p ih hp k hk => ?_
+  rcases ((lt_succ_le _ _).mp hk).eq_or_lt with e | h
+  · exact ⟨p, hp, e.symm, fun _ _ => rfl⟩
+  obtain ⟨n, en⟩ := (zero_or_succ (len (ent y p))).resolve_left fun e => not_lt_zero k (e ▸ h)
+  obtain ⟨⟨a, ha, a1, a2⟩, -⟩ := hy.2.sum p hp n (en ▸ lt_succ_self n) en
+  have ap := (hy.1.lt_iff (names_lin l) ha hp).mp (lexL.mpr (lexS_prefix en a1 a2))
+  obtain ⟨q, hq, q1, q2⟩ := ih a ap ha k (by rw [a1, ← en]; exact h)
+  exact ⟨q, hq, q1, fun i hi => (q2 i hi).trans (a2 i (hi.trans_le ((lt_succ_le _ _).mp (en ▸ h))))⟩
+
+/-- With a term, a closed set contains its beginnings. -/
+theorem occ_trm : ∀ p, p < len y → len (ent y p) = 1 → ∀ k, k < len (snd (ent (ent y p) 0)) + 1 → ∃ q, q < len y ∧ TrmR (ent (ent y p) 0) k (ent y q) := by
+  refine strong1 (by bdd [sig_trmR, Fn0.len, Fn0.ent, Fn0.snd]) fun p ih hp e1 k hk => ?_
+  rcases ((lt_succ_le _ _).mp hk).eq_or_lt with e | h
+  · exact ⟨p, hp, e1, rfl, e.symm, fun _ _ => rfl⟩
+  obtain ⟨n, en⟩ := (zero_or_succ (len (snd (ent (ent y p) 0)))).resolve_left fun e => not_lt_zero k (e ▸ h)
+  obtain ⟨⟨a, ha, a1, a2, a3, a4⟩, -⟩ := hy.2.mul p hp e1 n (en ▸ lt_succ_self n) en
+  have ap : a < p := (hy.1.lt_iff (names_lin l) ha hp).mp (lexL.mpr ((lexS_one a1 e1).mpr (tl.mpr (.inr ⟨a2, lexL.mpr (lexS_prefix en a3 a4)⟩))))
+  obtain ⟨q, hq, q0, q1, q2, q3⟩ := ih a ap ha a1 k (by rw [a3, ← en]; exact h)
+  exact ⟨q, hq, q0, q1.trans a2, q2, fun i hi => (q3 i hi).trans (a4 i (hi.trans_le ((lt_succ_le _ _).mp (en ▸ h))))⟩
+
+/-- **A closed set that contains the points of v contains the names of `HullP v`.** -/
+theorem hull_min {v : 𝔐.N} (has : Has y v) {z : 𝔐.N} (hz : z ∈ NmD D L) (h : HullP v z) : ∃ p, p < len y ∧ ent y p = z := by
+  have mem {p : 𝔐.N} (hp : p < len y) : ent y p ∈ NmD D L := hy.1.dom p hp
+  rcases h with h | ⟨q, hq, k, hk, h⟩ | ⟨q, hq, i, hi, k, hk, h⟩ | ⟨q, hq, i, hi, k, hk, h⟩
+  · obtain ⟨p, hp, o⟩ := hy.2.one
+    exact ⟨p, hp, one_uniq (mem hp) hz o h⟩
+  · obtain ⟨p, hp, e⟩ := has q hq
+    obtain ⟨r, hr, r1, r2⟩ := occ_pre l hy p hp k (e.symm ▸ hk)
+    exact ⟨r, hr, seq_ext (mem hr).1 hz.1 (r1.trans h.1.symm) fun i hi => by have hi := r1 ▸ hi; rw [r2 i hi, h.2 i hi, e]⟩
+  all_goals
+    obtain ⟨p, hp, e⟩ := has q hq
+    obtain ⟨p', hp', e1, e2⟩ := occ_term l hy p hp i (e.symm ▸ hi)
+    rw [e] at e2
+  · obtain ⟨r, hr, k'⟩ := occ_trm l hy p' hp' e1 k (e2.symm ▸ hk)
+    exact ⟨r, hr, trmR_uniq (mem hr) hz (e2 ▸ k') h⟩
+  · obtain ⟨r, hr, k'⟩ := (occ_seed l hy p' hp' e1).1 k (e2.symm ▸ hk)
+    exact ⟨r, hr, mrk_uniq (mem hr) hz (e2 ▸ k') h⟩
+end
+
+/-- **y is the least closed set of names that contains the points of s.** -/
+def Hl (D L : Set 𝔐.N) (s y : 𝔐.N) : Prop := (Pat D L y ∧ Has y s) ∧ ∀ y', Pat D L y' → Has y' s → ∀ p, p < len y → ∃ q, q < len y' ∧ ent y' q = ent y p
+/-- **t is the type of the tuple s of names**: the datum of its closed set, and the places of the points. -/
+def Tyc (D L : Set 𝔐.N) (s t : 𝔐.N) : Prop := ∃ y, Hl D L s y ∧ (t = pair (fst t) (snd t) ∧ (AxD (fst t) ∧ CopD D L (fst t) y) ∧ Plc y s (snd t))
+/-- s is an m-tuple of names over (D, L). -/
+def Ptn (D L : Set 𝔐.N) (m s : 𝔐.N) : Prop := Pts (TD D) (TL L) m s
+
+section
+variable {D L : Set 𝔐.N} (l : Lin D L) {m s : 𝔐.N}
+include l
+
+theorem hl_iff (m0 : 0 < m) (hs : Ptn D L m s) {y : 𝔐.N} : Hl D L s y ↔ (Pat D L y ∧ Has y s) ∧ ∀ p, p < len y → HullP s (ent y p) := by
+  have hs' : ∀ q, q < len s → ent s q ∈ NmD D L := fun q hq => hs.2.2 q (hs.2.1 ▸ hq)
+  refine and_congr_right fun ⟨h1, h2⟩ => ⟨fun h p hp => ?_, fun h y' k1 k2 p hp => hull_min l k1 k2 (h1.1.dom p hp) (h p hp)⟩
+  obtain ⟨y', k1, k2, k3⟩ := hull_own l hs' ⟨0, hs.2.1.symm ▸ m0⟩
+  obtain ⟨q, hq, e⟩ := h y' k1 k2 p hp
+  exact e ▸ k3 q hq
+
+theorem hl_ex (m0 : 0 < m) (hs : Ptn D L m s) : ∃ y, Hl D L s y := by
+  have hs' : ∀ q, q < len s → ent s q ∈ NmD D L := fun q hq => hs.2.2 q (hs.2.1 ▸ hq)
+  obtain ⟨y, k1, k2, k3⟩ := hull_own l hs' ⟨0, hs.2.1.symm ▸ m0⟩
+  exact ⟨y, (hl_iff l m0 hs).mpr ⟨⟨k1, k2⟩, k3⟩⟩
+
+theorem plc_ex {y : 𝔐.N} (h : Has y s) : ∃ σ, Plc y s σ := by
+  obtain ⟨σ, h1, h2, h3⟩ := exists_seq (R := fun i p => p < len y ∧ ent y p = ent s i) (by bdd [Fn0.ent]) (len s) h
+  exact ⟨σ, h1, h2, h3⟩
+
+/-- **Every tuple has a type.** -/
+theorem tyc_ex (m0 : 0 < m) (hs : Ptn D L m s) : ∃ t, Tyc D L s t := by
+  obtain ⟨y, hy⟩ := hl_ex l m0 hs
+  obtain ⟨E, h1, -⟩ := ax_of_closed l hy.1.1
+  obtain ⟨σ, h2⟩ := plc_ex l hy.1.2
+  exact ⟨pair E σ, y, hy, by rw [fst_pair, snd_pair], by rwa [fst_pair], by rwa [snd_pair]⟩
+
+/-- **The type is unique.** -/
+theorem tyc_uniq {t t' : 𝔐.N} (h : Tyc D L s t) (h' : Tyc D L s t') : t = t' := by
+  obtain ⟨y, a, e, b, c⟩ := h; obtain ⟨y', a', e', b', c'⟩ := h'
+  have ln := b.2.1.len; have ln' := b'.2.1.len
+  obtain ⟨u1, rfl⟩ := uniq_names l b.1.1 b'.1.1 b.2 b'.2 fun z => by
+    rw [← ln, ← ln']
+    constructor
+    · rintro ⟨i, hi, rfl⟩; exact a.2 y' a'.1.1 a'.1.2 i hi
+    · rintro ⟨i, hi, rfl⟩; exact a'.2 y a.1.1 a.1.2 i hi
+  rw [e, e', u1]
+  refine congrArg _ (seq_ext c.1 c'.1 (c.2.1.trans c'.2.1.symm) fun i hi => ?_)
+  have hi := c.2.1 ▸ hi
+  obtain ⟨p1, p2⟩ := c.2.2 i hi; obtain ⟨q1, q2⟩ := c'.2.2 i hi
+  exact (a.1.1.1.eq_iff (names_lin l) p1 q1).mp (p2.trans q2.symm)
+end
+
+/-! ### The same type along a copy -/
+
+section
+variable {D L D' L' : Set 𝔐.N} (l : Lin D L) (l' : Lin D' L')
+
+/-- Renaming keeps `HullP`. -/
+theorem hull_nr {S M : 𝔐.N → 𝔐.N → Prop} (kS : PI L L' S) (kM : PI (NLt 𝔐) (NLt 𝔐) M) {s ρ z z' : 𝔐.N} (e : len ρ = len s) (R : ∀ q, q < len s → NR S M (ent s q) (ent ρ q)) (r : NR S M z z') (h : HullP s z) : HullP ρ z' := by
+  have kT := kS.term kM
+  -- the marks at the same places of a term
+  have mk {q i : 𝔐.N} (hq : q < len s) (hi : i < len (ent s q)) := (R q hq).2.2.2 i hi
+  rcases h with h | ⟨q, hq, k, hk, h1, h2⟩ | ⟨q, hq, i, hi, k, hk, h0, h1, h2, h3⟩ | ⟨q, hq, i, hi, k, hk, h⟩
+  · exact .inl (r.one h)
+  · refine .inr (.inl ⟨q, e.symm ▸ hq, k, (R q hq).2.2.1 ▸ hk, r.2.2.1.symm.trans h1, fun i hi => ?_⟩)
+    exact (kT _ _ _ _ (r.2.2.2 i (h1.symm ▸ hi)) (mk hq (hi.trans_le ((lt_succ_le _ _).mp hk)))).2.mp (h2 i hi)
+  · have t := mk hq hi
+    have f := r.first h0
+    refine .inr (.inr (.inl ⟨q, e.symm ▸ hq, i, (R q hq).2.2.1 ▸ hi, k, t.2.2.2.2.2.1 ▸ hk, r.2.2.1.symm.trans h0, TR.fst_eq kS f t h1, f.2.2.2.2.2.1.symm.trans h2, fun j hj => ?_⟩))
+    exact (kM _ _ _ _ (f.2.2.2.2.2.2 j (h2.symm ▸ hj)) (t.2.2.2.2.2.2 j (hj.trans_le ((lt_succ_le _ _).mp hk)))).2.mp (h3 j hj)
+  · have t := mk hq hi
+    obtain ⟨j, j1, j2⟩ := r.mrk h
+    refine .inr (.inr (.inr ⟨q, e.symm ▸ hq, i, (R q hq).2.2.1 ▸ hi, k, t.2.2.2.2.2.1 ▸ hk, ?_⟩))
+    exact (kM _ _ _ _ j2 (t.2.2.2.2.2.2 k hk)).2.mp rfl ▸ j1
+
+include l l'
+/-- The points at the places σ of a copy d. -/
+theorem at_ex {d σ m E : 𝔐.N} (hd : CopD D' L' E d) (h : ∀ i, i < m → ent σ i < fst E) : ∃ ρ, Ptn D' L' m ρ ∧ ∀ i, i < m → ent ρ i = ent d (ent σ i) := by
+  obtain ⟨ρ, h1, h2, h3⟩ := seq_fn (g := fun i => ent d (ent σ i)) (by bdd [Fn0.ent]) m
+  exact ⟨ρ, ⟨h1, h2, fun i hi => h3 i hi ▸ hd.1.dom _ (h i hi)⟩, h3⟩
+
+/-- **The points at the same places of a copy have the same type.** -/
+theorem tyc_copy {m s t d ρ : 𝔐.N} (m0 : 0 < m) (hs : Ptn D L m s) (h : Tyc D L s t) (hd : CopD D' L' (fst t) d) (hρ : Ptn D' L' m ρ) (e : ∀ i, i < m → ent ρ i = ent d (ent (snd t) i)) : Tyc D' L' ρ t := by
+  obtain ⟨y, a, b, ⟨A, c⟩, g⟩ := h
+  obtain ⟨⟨a1, a2⟩, a3⟩ := (hl_iff l m0 hs).mp a
+  have C := (copD_iff c).mp hd
+  have R := copy_ren l l' a1 C
+  have n1 := c.1.len; have n2 := hd.1.len
+  obtain ⟨kM, -⟩ := C.mark_ok l l' a1.1 a1.2.one
+  have pl {i : 𝔐.N} (hi : i < m) := g.2.2 i (hs.2.1.symm ▸ hi)
+  have g' : Plc d ρ (snd t) := by
+    refine ⟨g.1, g.2.1.trans (hs.2.1.trans hρ.2.1.symm), fun i hi => ?_⟩
+    have hi := hρ.2.1 ▸ hi
+    exact ⟨n2.trans n1.symm ▸ (pl hi).1, (e i hi).symm⟩
+  refine ⟨d, (hl_iff l' m0 hρ).mpr ⟨⟨copD_closed l' A hd, fun i hi => ⟨_, g'.2.2 i hi⟩⟩, fun p hp => ?_⟩, b, ⟨A, hd⟩, g'⟩
+  have hp : p < len y := n1.symm ▸ n2 ▸ hp
+  refine hull_nr (C.seed_PI l l' a1.1) kM (hρ.2.1.trans hs.2.1.symm) (fun q hq => ?_) (R p hp) (a3 p hp)
+  have hq := hs.2.1 ▸ hq
+  rw [e q hq, ← (pl hq).2]; exact R _ (pl hq).1
+end

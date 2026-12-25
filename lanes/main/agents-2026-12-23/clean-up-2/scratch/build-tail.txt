@@ -1,0 +1,8 @@
+63234:error: LogicUnity/CrossRepo/RoadFiniteProofOrder.lean:3348:28: unsolved goals
+63261:error: LogicUnity/CrossRepo/RoadFiniteProofOrder.lean:3361:19: unsolved goals
+63314:error: LogicUnity/CrossRepo/RoadFiniteProofOrder.lean:3547:12: Type mismatch
+63328:error: LogicUnity/CrossRepo/RoadFiniteProofOrder.lean:3550:15: Expected type must not contain free variables
+63340:error: LogicUnity/CrossRepo/RoadFiniteProofOrder.lean:3568:17: Expected type must not contain free variables
+63367:error: Lean exited with code 1
+63676:error: build failed
+63677:EXIT 1 ; PEAK anonymous memory of a descendant: 3895496 kB

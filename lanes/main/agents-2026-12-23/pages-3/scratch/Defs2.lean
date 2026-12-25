@@ -1,0 +1,20 @@
+import LogicUnity.CrossRepo.RoadCrossRootMainStage0
+import LogicUnity.CrossRepo.RoadCrossRootMainTrackTwrAction
+import LogicUnity.CrossRepo.RoadCrossRootMainTrackChainValue
+open Alexander313.Carlson LogicUnity.CrossRepo
+#print FirstCondition
+#print LinkedCondition
+#print CofinalCondition
+#print prefixFirst
+#print Str.IsCovering
+#print MainTrack.Chain.first
+#print MainTrack.Chain.Starts
+#print MainTrack.Chain.mark
+#print MainTrack.Chain.base
+#print MainTrack.Chain.top
+#print MainTrack.Chain.block
+#print MainTrack.Twr.Low
+#print MainTrack.Twr.val
+#print MainTrack.Chain.slide
+#print MainTrack.Twr.shove
+#check @MainTrack.Chain.first_starts

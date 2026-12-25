@@ -1,0 +1,6 @@
+lean-slot: waiting for its turn (10s so far, 12 GB available); this run starts by itself, do not start it again
+T2.lean:253:38: warning: This simp argument is unused:
+  two_ne_zero'
+T2.lean:265:57: warning: This simp argument is unused:
+  two_ne_one'
+T2 EXIT 0 in 34 s

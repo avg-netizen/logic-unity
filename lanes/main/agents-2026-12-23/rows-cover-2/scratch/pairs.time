@@ -1,0 +1,6 @@
+Terminated                 /home/other/storage/projects/palace2/projects/gemini-mcp/bin/lean-slot timeout 3000 /home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/lean -j2 --run $S/PairsMain.lean $S/${1:-tapes.txt} $S/${2:-skel.txt} > $S/Pairs.out 2>&1
+EXIT 143
+
+real	6m47.665s
+user	6m46.683s
+sys	0m0.946s

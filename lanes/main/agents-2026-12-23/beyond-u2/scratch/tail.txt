@@ -1,0 +1,26 @@
+
+/-! ### The ordinals for transfinite induction -/
+
+/-- **The notation of the node "A(n) by induction up to n"**, for a premise with the notation δ; and that of the inference for all m below n. -/
+noncomputable def tiJ (δ n : 𝔐.N) : 𝔐.N := vw (vs δ (vS (vw n)))
+noncomputable def tiW (δ n : 𝔐.N) : 𝔐.N := vw (vs δ (vw n))
+theorem fn_tiJ : Fn fun v : Fin 2 → 𝔐.N => tiJ (v 0) (v 1) := by unfold tiJ; rdd [fn_vw.app1, fn_vS.app1, fn_vs.app2]
+theorem fn_tiW : Fn fun v : Fin 2 → 𝔐.N => tiW (v 0) (v 1) := by unfold tiW; rdd [fn_vw.app1, fn_vs.app2]
+section
+variable {δ m n : 𝔐.N}
+theorem vn_tiJ (hd : Vn δ) (hn : Vn n) : Vn (tiJ δ n) := vn_vw (vn_vs hd (vn_vS (vn_vw hn)))
+theorem vn_tiW (hd : Vn δ) (hn : Vn n) : Vn (tiW δ n) := vn_vw (vn_vs hd (vn_vw hn))
+theorem lt_tiW (hd : Vn δ) (hn : Vn n) : vLt δ (tiW δ n) := (lt_vw_vs hd (vn_vw hn)).1
+theorem tiW_lt (hd : Vn δ) (hn : Vn n) : vLt (tiW δ n) (tiJ δ n) :=
+  vw_lt (vn_vs hd (vn_vw hn)) (vn_vs hd (vn_vS (vn_vw hn))) (vs_r (vn_vw hn) hd (vn_vS (vn_vw hn)) (lt_vS (vn_vw hn)))
+theorem one_vw (h : Vn a) : vLt one' (vw a) := by rw [vLt, one', vw, tv_same]; exact pos_vS h
+/-- **The cut of the step at n is below the node n.** -/
+theorem ti_cut (hd : Vn δ) (hn : Vn n) : vLt (vs (tiW δ n) δ) (tiJ δ n) := below_vw (vn_tiW hd hn) hd (tiW_lt hd hn) (vLt_tr (lt_tiW hd hn) (tiW_lt hd hn))
+/-- **For m below n the node m, also with 1 added, is below the inference at n.** -/
+theorem tiJ_lt (hd : Vn δ) (hm : Vn m) (hn : Vn n) (l : vLt m n) : vLt (vS (tiJ δ m)) (tiW δ n) := by
+  have w : vLt (vS (vw m)) (vw n) := below_vw (vn_vw hm) vn_one (vw_lt hm hn l) (one_vw hn)
+  have k := vn_vs hd (vn_vw hn)
+  exact below_vw (vn_tiJ hd hm) vn_one (vw_lt (vn_vs hd (vn_vS (vn_vw hm))) k (vs_r (vn_vS (vn_vw hm)) hd (vn_vw hn) w)) (one_vw k)
+theorem tiJ_mono (hd : Vn δ) (hm : Vn m) (hn : Vn n) (l : vLt m n) : vLt (tiJ δ m) (tiJ δ n) :=
+  vLt_tr (lt_vS (vn_tiJ hd hm)) (vLt_tr (tiJ_lt hd hm hn l) (tiW_lt hd hn))
+end

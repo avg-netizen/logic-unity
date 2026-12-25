@@ -1,0 +1,154 @@
+# Roadmap to the full I-1 programme
+
+State of 23 December 2026, 23:11 CST. This file says which goals are worked on, what is done and what is missing. It is a short version: every sentence that was cut stands unchanged in [`ROADMAP-DETAILS.md`](ROADMAP-DETAILS.md), under the same headings. If a sentence here says "with hypotheses", the exact statement is there.
+
+**How to read it.** *Details* means the same heading in `ROADMAP-DETAILS.md`. `N:x` means `lanes/main/agents-2026-12-23/x/NOTE.md`. Notation (C, U, R, H, D, S, K, total F, …): Details, "Notation".
+**Grades:** [Lean] filed with a passing check · [lane] checked in a lane file, not filed as a module · [source] read in a paper · [hand] argument, not formalized · [conj] conjecture · [computation] result of a program, not proved. uncommitted: in the working tree only, not audited. *Not audited*: no second reader of the statements; some were read by the main thread.
+**Other records.** Where each proof stands: `lanes/main/cross-root/LOG.md` for CROSS-ROOT, stage 3 and Track A, `lanes/main/full-i1-2026-12-20/PROGRESS.md` for the rest. Who holds a target: `_Inbox/gemini/logic-unity/claims/`; file a claim before you start and release it when you stop. The user's priority and method (`I1-PROGRAMME.md`, "Priority") and the user's decisions stand above all of these.
+
+## Rule for targets
+
+Keep a target only for a named need that nothing already meets. "Open" is not a reason. To add one, state the claim, the component of `I1-PROGRAMME.md` (section 4) that needs it, what settles it either way, and what uses the result. When a need is met, move the target to "Pruned" in the same commit, and keep its results.
+
+## Where this is going
+
+I-1 asks for a finite calculus of embedding patterns that mirrors the large-cardinal hierarchy and can be used in proof theory. The model is Carlson's calculus of order two. It has four parts: which finite patterns occur, unique pointwise-least copies, a computable comparison of names, and agreement between different hierarchies on the patterns they share [source: Carlson 2009, 2011; Details]. The next step he named are structures "with embeddings which move ordinals" [source: 2001, §13].
+
+**When is a level finished?** It needs all of these:
+1. a recursive finite calculus with those four results, hypotheses stated;
+2. a theorem saying which embeddings the patterns recover;
+3. comparison under iteration, where that applies;
+4. strength bounds from both sides;
+5. a use in an actual proof;
+6. by decision 7: `Level.Types` and `Level.Few`, or a representation theorem for an independently specified calculus of finite closed structures (full text below).
+
+Track A also needs one construction that yields its four families and carries a theorem between them.
+
+**No level is finished.** With the copies that are meant (seeds that fit the movers, dyadic charts), no level whose patterns contain moving maps passes the whole test. Points 1 and 2 are one definition, `Level.Passes`, with five parts [Lean, `RoadCrossRootMainBench`, audit 26]. It does not judge the choice of patterns: with constants as patterns, empty examples pass it (`tag_passes`) [Lean, Details]. Points 3 to 5 are not in the definition.
+
+| Level | Five parts of `Passes` | Decision 7 | Pointer |
+|---|---|---|---|
+| Stage 0, language without zero and sum | yes, `zero_passes` [Lean] | both conditions [Lean, audit C1] | N:test-content |
+| One measure, order; patterns are lists of names | yes, for the points with a name, `order_passes` [Lean] | no | N:benchmark-test |
+| One measure, finite closed sets with order, sums and marks (`clos`) | yes, along all well-orders, `clos_passes` [Lean, audit C1] | representation theorem `clos_rep` [Lean, audit C1] | N:closed-sets |
+| Order with moving maps, all patterns | no: least copies fail along every infinite order (`oneMover_not_passes`) [Lean]; the second score of decision 3 holds along every infinite ordinal (`movers_front_all`) [Lean, not audited] | no | N:movers-front |
+| Order with moving maps, class `closedMovers` | yes, along all infinite ordinals [Lean, audit 33] | no: `Types` fails, and its condition is no closure of sets [Lean, not audited] | N:mover-rep |
+| Order, relations defined from moving maps (`mrp`) | yes, for all ordinals, `mrp_passes` [Lean, not audited] | representation theorem `mrp_rep` [Lean, not audited]; whether the level counts is a question to the user | N:mover-rep |
+| Mixed, charts as copies | least copies open: MIXED-MINIMA, blocked row 11 | not reached | Details |
+
+Other calculi, among them products and sets of all patterns: Details, "3. One measure".
+
+### Stages
+
+The stages organize work. They are not a chain of implications or of consistency strengths. The theorem behind each entry of "Has", with its hypotheses: N:stages (not for 2a, nor for results after 12:15 on 23 December).
+
+| Stage | Has | Lacks |
+|---|---|---|
+| 0. Pure R₂ | The four benchmark results, without zero and sum; the height C identified independently; a primitive recursive well-order of type C; cut-elimination heights and a consistency reversal in the ambient logic [Lean, N:stages]. | Nothing as a control case. |
+| 0+. Higher rows, arithmetic | Partial order-three comparison, signed positions, WQO criteria on height ideals [Lean, with hypotheses, N:stages]. | Global recognition and comparison. WALLS3 is parked. |
+| 2a. Native E and I | Joint rows, completion, invariance, countable cores; positive closure on I (A-R2312) [as filed, Details]. | CLOSURE (blocked rows 4–6); signed occurrence; least copies; effective comparison; rank calibration. |
+| 2b. Recursive Mixed | From the raw tape: recognition, exact comparison, a canonical representative, a chain name for the exact rank, a translator that runs; structural WQO; base change; the least chart of the stem [Lean, with hypotheses, N:stages]. | MIXED-MINIMA (row 11); RECOVER (row 12); a weak-base result (paper proof [hand], see FINITE PROOF); strength bounds from both sides; comparison under iteration. Valid tapes attain ranks that no Mixed tape has, H among them [Lean, `RoadRankADiagonal`]. |
+| 2c. Unrestricted Qi tapes | Validity decidable; ranks for all valid tapes under I3 or a normal measure; comparison under one root that passes a test; names on `CompositeInput`; under total F the list of all minimal charts [Lean, with hypotheses, N:stages]. | CROSS-ROOT; a WQO monotone for the rank beyond some classes; an upper bound for R without a measure or I3, or with a notation. Under total F some valid tape has no least unlabelled chart [Lean, `Counter.no_least`]. |
+| 3. One measure: levels L_δ[V] | If ω·δ = δ > κ, well-founded iterates are levels again, and two of the same length θ, θ regular and above \|δ\| and \|δ′\|, are comparable [Lean, not audited, N:closed-delta]. From κ⁺ on, κ determines the levels and the measure on them (`unique_plus`) [Lean]; below κ⁺ not for all δ, if κ has a normal measure on all its subsets [Lean, N:disagree-mixed]. | Limits δ with ω·δ ≠ δ; the other gaps under ONE MEASURE; several measures; strength from both sides. |
+| 3. One measure: calculi | Finite closed sets with sums: representation theorem, five parts, a list of axioms [Lean, audit C1]; all of it provable in RCA₀ [hand, N:closed-strength]. Order with moving maps: see the table above. | A use in a proof that needs the calculus; formal proofs in RCA₀; for moving maps, comparison under iteration and strength; blocked rows 21 and 22; a calculus that says something about the measure itself (`lanes/main/stage-3/EXPOSITION.md`, section 3). |
+| 4. Strong, Woodin, supercompact | Admission ideas only. | Everything. |
+| 5. I3 and I2 | About I3 only: moving elementary maps of a limit rank with Laver's laws, total F, ranks for all valid patterns, membership iterations and their comparison, factorization of movers [Lean, with hypotheses, N:stages]. | Recognition of abstract data; the strength of the critical test; I2; proof use at that strength. |
+| Track A | Under total F the same laws for four families over ℕ, each embedded in the critical names in exactly one way (`four_common`) [Lean, audit 19]. Forms over all linear orders [Lean, Details]. | One construction for all four families, with maps in both directions (row 20). Pure patterns of order 2 cannot have these laws with arrows that preserve R₁ (`core_no_laws`) [Lean]; ptykes are not covered. |
+
+## Active targets
+
+Both stay active by decision 5. For blocked parts only name and row number stand here; state and settling condition are in Details.
+
+| Target | State | Open | Settled by |
+|---|---|---|---|
+| **RANK**: locate the supremum of the ranks. For components 4, 6, 8 | R ≠ H, and H + ε₀ ≤ U ≤ R [Lean, `RoadRankADiagonal`]. Under a normal measure or I3, R is at most a countable ordinal D [Lean, Details]. | (W): blocked row 3. An upper bound for R without displays, or one with a notation; it needs a new idea. | such a bound; an upper bound meeting a lower-bound law would be the first exact rank calibration beyond C. For (W): Details. Not wanted: more attained ranks, one diagonal at a time |
+| **WITNESSES**: does a least chart survive one real completion? For components 2, 3, 6, 12 | (R) is refuted under `Leveled` [Lean, uncommitted, definitions not audited, A-R2442–2444]. | (F): blocked rows 2 and 8. | Details |
+
+## Queue
+
+| Target | State | Open | Settled by |
+|---|---|---|---|
+| **CROSS-ROOT**: names for valid tapes of rank below H, from the tape alone (`MainQuestion`). For components 3 to 6 | Solved on the class `NamedC tabS`, which contains `OrdK` (`names_named`) [Lean]. One comparison is never wrong and halts exactly on the pairs `Comparable` (`compare_ranks`) [Lean]. First reading: `lanes/main/cross-root/START-HERE.md`. | All valid tapes below H. Blocked parts: rows 1, 7, 9, 10, 13–19. Not blocked, for example: useful running times. Exact forms: `RoadCrossRootMainOpen`. | the map with its correctness proof, or a reduction showing that the comparison is not computable on valid inputs |
+| **RECOVER**: which generated actions show the same patterns? For component 2 and point 2 of the test | On an action's own critical names all actions show the same patterns; on arbitrary points they do not [Lean, with hypotheses, Details]. | Blocked row 12. | Details |
+| **ONE MEASURE (a)**: comparison of two levels L_δ[U], L_δ′[U′]. For components 1, 7, 11 | Proved if ω·δ = δ, see stage 3. Collapses for these δ; for closed κ ≤ κ′ and lengths from κ⁺ of L[V] and κ′⁺ of L[V′] on, V′ is the measure of a stage of L_δ[V] on the common sets; for shorter second lengths this fails [Lean, not audited, with hypotheses, N:low-delta]. A cardinal δ can fail Łoś's theorem for all formulas, depending on the universe [Lean, not audited, N:card-los]. | See the list below. | the theorem for limits δ with ω·δ ≠ δ, or a reason why it stops there, and the points of the list |
+| **ONE MEASURE (b)**: a finite calculus for the iterates with addition, or with membership | Addition: see stage 3. Membership between arbitrary sets is too much: undecidable for some list of three bounded formulas (`undecidable`) [Lean, audit 32]. | Chosen next step: ordinals with the points κ_i and a fixed list of sets, each with a computable rule for names. Rows 21, 22 are blocked. More open points, also on names of measures: Details, "3. One measure". | which patterns occur, comparison and recovery, with least copies scored by decision 3 |
+
+**Open in ONE MEASURE (a)** (Details, "ONE MEASURE" and "3. One measure"):
+- limits δ with ω·δ ≠ δ (lane `all-lengths`);
+- a short first level against a long second one; two short levels on κ < κ′ that are not stages of the same V at some lengths (N:low-delta);
+- a collapse with κ′ = κ, κ not a subset of the part, d < κ⁺ of L[V′]: do V and V′ agree? (N:low-delta);
+- let U be a normal measure on all subsets of κ and μ the κ⁺ of L[U]. If μ has cofinality ω, some small level of length μ disagrees with U (`disagree_at_plus`) [Lean, not audited, N:agree-gap]. Open: μ < κ⁺ of uncountable cofinality; κ⁺ many such levels if μ < κ⁺;
+- uniqueness for δ < κ⁺ when κ has no normal measure on all subsets; uniqueness of levels with definable elements without Łoś's theorem for all formulas (N:small-levels-3);
+- a criterion for Łoś's theorem at cardinals δ that are the δ-th cardinal of L_δ[V] (N:card-los).
+
+Well-foundedness of the iterates is a hypothesis in most of these theorems. For a normal measure on all subsets of κ it is proved (`wf_measure`) [Lean].
+
+## Parked, open
+
+Open questions with a written state. A new round needs a new idea; work that is under way is not stopped.
+
+| Target | State | Settled by |
+|---|---|---|
+| **CLOSURE** on E and I. For components 3, 6, 9 | Open; blocked rows 4–6 (decision 1). | Details |
+| **MIXED-MINIMA**. For component 3 | Open; blocked row 11. | Details |
+| **FINITE PROOF**: a proof over RCA₀ that the canonical order of Mixed (base `epsStep 5`) has no infinite descent, from a WQO principle for terms. For components 5, 8, 10 | The paper proof is complete [hand, `lanes/main/agents-2026-12-23/finite-proof-second/PROOF.md`]; three readings found no wrong step, all by sessions of one model. The chain is also in Lean, without a formal system RCA₀ [Lean, `wo_of_tree_wqo_free`, with hypotheses, Details]. Models of RCA₀ are defined and the frame holds in them [Lean, audit C2, N:weak-base]; the larger part is open. | the weak-base derivation with coding and comparator total on their domain, or a countermodel separating the principles. No independence claim without a further reduction |
+
+## Later, each behind a gate
+
+| Target | State | Gate |
+|---|---|---|
+| **ALL ORDERS**: does a bare moving rank map prove Critical? | Partial results [Lean and source, Details]. | a consumer and a new structural argument |
+| **TWO MEASURES**: a supported language for a two-step iteration of a coherent pair | Not started (decision 6). | a further decision of the user; an agreed specification of coherence and of the comparison maps |
+| **HIGHER ROWS**: order-three pairs outside the proved interval; additive base | Open. | a moving consumer, or the reopening condition of WALLS3 |
+| **NAMES FORGOTTEN**: what must a named refinement keep when its names are forgotten? | Answered in general and for one measure without moving maps [Lean, audit C1, N:names-forgotten]; open for Mixed. | to be decided before a named success counts towards Mixed; touches blocked rows 1 and 11 |
+| **TRACK A**: one construction with the same arrows and supports on all four families | See the stage table; in words: `lanes/main/track-a/EXPOSITION.md`. | `Limit.Exact`, blocked row 20 |
+| **WILKEN-BRIDGE**: a translation between the native rows and Wilken's arithmetic | Known in part [as filed, Details]. | lowest priority (decision 4). First step: name source, target and the operation to be transported |
+
+## Blocked for Opus 5.6 agents
+
+`lanes/main/BLOCKED-OPUS56.md` has 22 rows. Read it before you take or give a target; add a row at every stop. Blocked closes nothing: every row was open when the work stopped, and other models may take it.
+Rows: RANK (W) 3; WITNESSES (F) 2, 8; CLOSURE 4–6; CROSS-ROOT 1, 7, 9, 10, 13–19; MIXED-MINIMA 11; RECOVER 12; Track A `Limit.Exact` 20; one measure 21, 22.
+
+## Pruned
+
+The reason for each and what would reopen it: Details, "Pruned".
+- Done: CONE (`B = O`), HEIGHT (`C = W`, `W = O`, `A = C`), DESCENT on the BO cone.
+- Answered or met as posed: ALGEBRA, REALIZE (one process).
+- At their stopping points: MEASURE, DOUBLETREE, COMPILER, COITERATE, PA-USE, WEAKBASE.
+- Refuted, false or excluded: a single least unlabelled chart for every tape; "every mover is iterable" and "an iterable copy of every mover"; strict comparison of all Qi tapes inside R₂; "Mixed covers the valid tapes up to rank" and "R = H".
+- No consumer: the last row of the table in Details.
+
+The row with the user's decisions, word for word:
+
+| Pruned | Why | Reopens if |
+|---|---|---|
+| **Standing user decisions.** The SHELVED block (ZFC rank existence, G35(a,b), G38, weaker rank hypotheses); WALLS3 parked (2026-12-18); `A = C` demoted (2026-12-18, since proved) | user decisions | the user asks, or the stated reopening condition is met (WALLS3: a description of pure R₃ on `[T·ω^ω, coreBoundN 3)`) |
+
+## Decisions of the user, 23 December 2026
+
+Asked with the page `lanes/main/agents-2026-12-23/decisions/DECISIONS.md`; answered about 14:08 CST. For 1 to 3 the user left the choice to us: "whatever makes the overall programme stronger". What we chose:
+
+1. **CLOSURE.** Both lines had their last round and stay open questions with a written residual. No further round without a new idea. Work that another model already has under way on one of them is not stopped by this.
+2. **Mixed is the first benchmark level**, reported separately from unrestricted tapes. "Finished" is withheld until it passes the whole test in "Where this is going", not only least copies, a recovery theorem and a weak-base result.
+3. **Two scores for least copies:** the unlabelled calculus reports the finite set of minimal charts; the named calculus keeps Carlson-style leastness. A finite set of minima does not count as passing the unique-least-copy test. The same holds for one measure with moving maps (stage 3).
+
+Answered by the user:
+
+5. **Order of RANK and WITNESSES:** left open by the user. Both stay on the Active list. That a target is blocked for Opus 5.6 agents does not take it off the list, because the user may give it to another agent.
+6. **Inner models:** yes, as recommended: the work on one measure goes on. Two measures are not started; a written specification would come first, then a new decision.
+
+Decided by the user at about 17:20 CST, on the advice of Astra (`lanes/astra/R-open-questions-2/REPLY.md`), which we recommended:
+
+7. **What counts as finished.** `Level.Passes` stays as it is. The two conditions `Level.Types` (every nonempty finite set of points is a copy of a pattern that determines its copies) and `Level.Few` (finitely many kinds for each size) are reported beside the score. A level counts as finished only with both of them, **or** with a representation theorem for an independently specified calculus of finite closed structures: closure defined from the intended structure, a proof that the calculus represents all its finite closed diagrams with the intended copies, and a theorem saying what restriction to arbitrary finite observations preserves. The closure and the embeddings need a justification of their own, fixed beforehand; lying in some larger copy is not enough. Decision 3 stays: a finite list of minima earns the second score only. Comparison under iteration where applicable, strength bounds from both sides and use in a proof stay separate requirements.
+8. **When to change course:** the rule in the next section.
+9. **FINITE PROOF:** a proof in Lean is the ideal and stays the goal; for continuing the work the paper proof over RCA₀, graded [hand], is enough (user: "a lean proof is ideal, but for continuing the work, I guess the paper proof is ok"). So other targets may build on the paper proof, always with its grade, and the formal proof stays open. The paper proof is complete only when a reader independent of the proof has reconstructed every arrow on the number codes (totality of parser and comparator, legality, L1 and L2, the normal-form identities, the induction formulas, sequence comprehension) and recorded a verdict for each. On acceptance it gives two relative bounds for the covering principle; exact strength, reversals, independence, and the completion of Mixed stay open.
+
+## When to change course
+
+Candidate A keeps its priority while it advances the programme. Progress counts only when it supplies a named programme need or materially narrows its stated settling condition. A failed prediction is informative and no reason to leave.
+
+**The rule (user, 23 December, decision 8; it replaces the earlier rule and our proposal of the same day):** At a roadmap review, if every current Candidate A route to a named programme need is settled without supplying it, or parked with a written residual and no new proposed attack, report the impasse to the user. Compare available alternatives by the obstruction each demonstrably removes. Recommend a change of priority only on that evidence, and only to a candidate with a proved representation theorem addressing a named obstruction. A restriction on one model never counts as exhaustion of a route. The user decides.
+
+## Open questions to the user
+
+**Still to be asked:** whether a level whose patterns decide the moving maps but do not contain them counts as a level with moving maps (`mrp`, `lanes/main/agents-2026-12-23/mover-rep/NOTE.md`); whether a separate Lean project with the library `revmat` (Lean 4.36.0) may be set up for the proof about RCA₀ (`lanes/main/agents-2026-12-23/weak-base/NOTE.md`); whether Astra should read `PROOF.md` as an outside check.

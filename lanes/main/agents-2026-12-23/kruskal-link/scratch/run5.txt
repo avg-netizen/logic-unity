@@ -1,0 +1,46 @@
+lean-slot: waiting for a free slot (7s so far, 14 GB available); this run starts by itself, do not start it again
+T2.lean:264:4: error: unsolved goals
+case inr.inr.inl.inr.inr.inr.inr.inr
+𝔐 : Model
+inst✝ : RCA0 𝔐
+Q : QO 𝔐
+T : ∀ (p q : 𝔐.N), p ∈ Q.D → q ∈ Q.D → Less Q.L p q
+s t : 𝔐.N
+hD : Q.D ∈ 𝔐.sets
+l1 : ∀ (q a x : 𝔐.N), a < cons q (cons a x)
+lt : ∀ (q x : 𝔐.N), x < cons q x
+q : 𝔐.N
+hq : q ∈ Q.D
+x y : 𝔐.N
+ih :
+  ∀ y_1 < cons q (cons x (cons y 0)),
+    ∀ (z : 𝔐.N), Kt Q.D three z → Kt Q.D three y_1 → Emb (enc z) (enc y_1) → Kem Q 0 z y_1
+ht : Kt Q.D three (cons q (cons x (cons y 0)))
+hx : Kt Q.D three x
+hy : Kt Q.D three y
+I : ∀ (z : 𝔐.N), Kt Q.D three z → Kt Q.D three x → Emb (enc z) (enc x) → Kem Q 0 z x
+J : ∀ (z : 𝔐.N), Kt Q.D three z → Kt Q.D three y → Emb (enc z) (enc y) → Kem Q 0 z y
+p : 𝔐.N
+hp : p ∈ Q.D
+a b c : 𝔐.N
+hs : Kt Q.D three (cons p (cons a (cons b (cons c 0))))
+na : enc (cons p (cons a (cons b (cons c 0)))) ≠ atom 1
+ha : Kt Q.D three a
+hb : Kt Q.D three b
+hc : Kt Q.D three c
+h : (1 = 0 ∧ enc c = atom 1) ∧ Emb (enc a) (enc x) ∧ Emb (enc b) (enc y)
+⊢ Kem Q 0 (cons p (cons a (cons b (cons c 0)))) (cons q (cons x (cons y 0)))
+T2 EXIT 1 in 25 s
+lean-slot: waiting for a free slot (9s so far, 14 GB available); this run starts by itself, do not start it again
+T_KruStd.lean:64:15: error: Type mismatch
+  kid_le (List.map Subtype.val (kids a)) (List.mem_map_of_mem h)
+has type
+  @LE.le standard.N (@Preorder.toLE standard.N instDistribLatticeOfLinearOrder.toSemilatticeInf.toPreorder) (↑c)
+    (Std.cl (List.map Subtype.val (kids a)))
+but is expected to have type
+  @LE.le ℕ (@Preorder.toLE ℕ Nat.instPreorder)
+    (have this := ↑c;
+    this)
+    (have this := Std.cl (List.map Subtype.val (kids a));
+    this)
+T_KruStd EXIT 1 in 23 s

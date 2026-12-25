@@ -1,0 +1,188 @@
+import LogicUnity.CrossRepo.RoadWeakBaseGtsDrv
+import LogicUnity.CrossRepo.RoadWeakBaseGtzHilIdn
+
+/-!
+# WEAK BASE, the system S: derived rules, and A, ¬A for every formula, inside every model of RCA₀
+
+* **`Dv Γ`**: some derivation d of S has all formulas of its end sequent in Γ. `Dv.ax`, `Dv.or`, `Dv.and`, `Dv.exi`, `Dv.all`, `Dv.ind`, `Dv.cut`, `Dv.xs`, `Dv.me`, `Dv.nm`, `Dv.exs`, `Dv.als`: the rules in this form; weakening is `Dv.mono`.
+* `sbo`: an operation that changes bound variables of one sort only; `ins` and `opn` are of this kind. `opn b q k x`: free variables of the sort b for all open places from k on at once; the place i gets the variable q − (i − k).
+* **`idn_fm`: S derives A, ¬A for every A with `Fm 0 0 A`**, nonstandard ones included. For t ∈ X this comes from the axiom `dXs` with t = t, for set variables and set terms X alike.
+* `Dv.impI`, `Dv.impL`, `Dv.impE`: the rules for ¬A ∨ B, read as A → B.
+-/
+
+universe u
+
+namespace LogicUnity.CrossRepo.WeakBase.Gts
+open LogicUnity.CrossRepo.WeakBase LogicUnity.CrossRepo.WeakBase.Gtz RCA0
+open LogicUnity.CrossRepo.WeakBase.Gtz.Hil (mns_of mns_le mns_succ succ_le fst_lt snd_lt)
+variable {𝔐 : Model.{u}} {n m : ℕ} [RCA0 𝔐]
+
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+
+/-! ### The rules -/
+
+/-- **S derives Γ**: some derivation has all formulas of its end sequent in Γ. -/
+def Dv (Γ : Set 𝔐.N) : Prop := ∃ d, Der d ∧ ∀ X, Mem X (need d) → X ∈ Γ
+
+namespace Dv
+variable {Γ Δ : Set 𝔐.N} {A B C F T Y s t u v a : 𝔐.N}
+theorem mono (h : Dv Γ) (k : Γ ⊆ Δ) : Dv Δ := by obtain ⟨d, h, m⟩ := h; exact ⟨d, h, fun X x => k (m X x)⟩
+theorem ax (j : ℕ) (hj : Ix (L j : 𝔐.N)) (hs : Tm 0 s) (ht : Tm 0 t) (hu : Tm 0 u) (hv : Tm 0 v) (h : ∀ X, Mem X (axl (L j) s t u v) → X ∈ Γ) : Dv Γ :=
+  ⟨dAx (L j) s t u v, der_ax.mpr ⟨hj, hs, ht, hu, hv⟩, fun X m => h X (by rwa [need_ax] at m)⟩
+theorem xs (hs : Tm 0 s) (ht : Tm 0 t) (hY : St 0 0 Y) : Dv ({Ne' s t, Nl s Y, El t Y} : Set 𝔐.N) :=
+  ⟨dXs s t Y, der_xs.mpr ⟨hs, ht, hY⟩, fun X m => by simpa using need_xs.mp m⟩
+theorem orl (h : Dv (insert A Γ)) (f : Fm 0 0 (Or' A B)) : Dv (insert (Or' A B) Γ) := by
+  obtain ⟨d, h, m⟩ := h
+  refine ⟨dOr 0 A B d, der_or.mpr ⟨.inl rfl, f, h⟩, fun X x => ?_⟩
+  rcases need_or.mp x with e | ⟨x, n⟩
+  · exact .inl e
+  · rw [if_pos rfl] at n; exact .inr ((m X x).resolve_left n)
+theorem orr (h : Dv (insert B Γ)) (f : Fm 0 0 (Or' A B)) : Dv (insert (Or' A B) Γ) := by
+  obtain ⟨d, h, m⟩ := h
+  refine ⟨dOr 1 A B d, der_or.mpr ⟨.inr rfl, f, h⟩, fun X x => ?_⟩
+  rcases need_or.mp x with e | ⟨x, n⟩
+  · exact .inl e
+  · rw [if_neg one_ne] at n; exact .inr ((m X x).resolve_left n)
+theorem or (h : Dv (insert A (insert B Γ))) (f : Fm 0 0 (Or' A B)) : Dv (insert (Or' A B) Γ) :=
+  (((h.orl f).mono (Set.insert_comm _ _ _).subset).orr f).mono (by simp)
+theorem and (h : Dv (insert A Γ)) (k : Dv (insert B Γ)) (f : Fm 0 0 (An A B)) : Dv (insert (An A B) Γ) := by
+  obtain ⟨d, h, m⟩ := h
+  obtain ⟨e, k, n⟩ := k
+  refine ⟨dAnd A B d e, der_and.mpr ⟨f, h, k⟩, fun X x => ?_⟩
+  rcases need_and.mp x with e | ⟨x, q⟩ | ⟨x, q⟩
+  exacts [.inl e, .inr ((m X x).resolve_left q), .inr ((n X x).resolve_left q)]
+theorem exi (h : Dv (insert (ins false t 0 A) Γ)) (f : Fm 0 0 (Ex' A)) (ht : Tm 0 t) : Dv (insert (Ex' A) Γ) := by
+  obtain ⟨d, h, m⟩ := h
+  refine ⟨dEx A t d, der_ex.mpr ⟨f, ht, h⟩, fun X x => ?_⟩
+  rcases need_exi.mp x with e | ⟨x, q⟩
+  exacts [.inl e, .inr ((m X x).resolve_left q)]
+theorem all (h : Dv (insert (ins false (fv a) 0 A) Γ)) (f : Fm 0 0 (Al A)) (oA : ¬ Oc (fv a) A) (o : ∀ X ∈ Γ, ¬ Oc (fv a) X) : Dv (insert (Al A) Γ) := by
+  obtain ⟨d, h, m⟩ := h
+  refine ⟨dAl A a d, der_all.mpr ⟨f, h, oA, fun X x q => o X ((m X x).resolve_left q)⟩, fun X x => ?_⟩
+  rcases need_all.mp x with e | ⟨x, q⟩
+  exacts [.inl e, .inr ((m X x).resolve_left q)]
+theorem ind (h : Dv (insert (ins false (cst 0) 0 A) Γ)) (k : Dv (insert (ng (ins false (fv a) 0 A)) (insert (ins false (Sc (fv a)) 0 A) Γ))) (f : Fm 1 0 A) (ht : Tm 0 t) (oA : ¬ Oc (fv a) A)
+    (o : ∀ X ∈ Γ, ¬ Oc (fv a) X) : Dv (insert (ins false t 0 A) Γ) := by
+  obtain ⟨d, h, m⟩ := h
+  obtain ⟨e, k, n⟩ := k
+  refine ⟨dInd A a t d e, der_ind.mpr ⟨f, ht, h, k, oA, fun X x q q' => o X (((n X x).resolve_left q).resolve_left q')⟩, fun X x => ?_⟩
+  rcases need_ind.mp x with e | ⟨x, q⟩ | ⟨x, q, q'⟩
+  exacts [.inl e, .inr ((m X x).resolve_left q), .inr (((n X x).resolve_left q).resolve_left q')]
+theorem cut (h : Dv (insert C Γ)) (k : Dv (insert (ng C) Γ)) (f : Fm 0 0 C) : Dv Γ := by
+  obtain ⟨d, h, m⟩ := h
+  obtain ⟨e, k, n⟩ := k
+  refine ⟨dCut C d e, der_cut.mpr ⟨f, h, k⟩, fun X x => ?_⟩
+  rcases need_cut.mp x with ⟨x, q⟩ | ⟨x, q⟩
+  exacts [(m X x).resolve_left q, (n X x).resolve_left q]
+/-- From A(t) to t ∈ {x : A}. -/
+theorem me (h : Dv (insert (ins false t 0 A) Γ)) (f : Fm 0 0 (El t (Cm A))) : Dv (insert (El t (Cm A)) Γ) := by
+  obtain ⟨d, h, m⟩ := h
+  refine ⟨dMe A t d, der_me.mpr ⟨f, h⟩, fun X x => ?_⟩
+  rcases need_me.mp x with e | ⟨x, q⟩
+  exacts [.inl e, .inr ((m X x).resolve_left q)]
+/-- From ¬A(t) to t ∉ {x : A}. -/
+theorem nm (h : Dv (insert (ng (ins false t 0 A)) Γ)) (f : Fm 0 0 (Nl t (Cm A))) : Dv (insert (Nl t (Cm A)) Γ) := by
+  obtain ⟨d, h, m⟩ := h
+  refine ⟨dNm A t d, der_nm.mpr ⟨f, h⟩, fun X x => ?_⟩
+  rcases need_nm.mp x with e | ⟨x, q⟩
+  exacts [.inl e, .inr ((m X x).resolve_left q)]
+/-- ∃ for sets. -/
+theorem exs (h : Dv (insert (ins true T 0 F) Γ)) (f : Fm 0 0 (Es F)) (hT : St 0 0 T) : Dv (insert (Es F) Γ) := by
+  obtain ⟨d, h, m⟩ := h
+  refine ⟨dEs F T d, der_es.mpr ⟨f, hT, h⟩, fun X x => ?_⟩
+  rcases need_es.mp x with e | ⟨x, q⟩
+  exacts [.inl e, .inr ((m X x).resolve_left q)]
+/-- ∀ for sets. -/
+theorem als (h : Dv (insert (ins true (fX a) 0 F) Γ)) (f : Fm 0 0 (As F)) (oA : ¬ Oc (fX a) F) (o : ∀ X ∈ Γ, ¬ Oc (fX a) X) : Dv (insert (As F) Γ) := by
+  obtain ⟨d, h, m⟩ := h
+  refine ⟨dAs F a d, der_as.mpr ⟨f, h, oA, fun X x q => o X ((m X x).resolve_left q)⟩, fun X x => ?_⟩
+  rcases need_as.mp x with e | ⟨x, q⟩
+  exacts [.inl e, .inr ((m X x).resolve_left q)]
+theorem empty (h : Dv (∅ : Set 𝔐.N)) : ∃ d : 𝔐.N, Der d ∧ need d = 0 := by
+  obtain ⟨d, h, m⟩ := h
+  exact ⟨d, h, nil_iff.mpr fun X x => m X x⟩
+end Dv
+
+/-! ### Free variables -/
+
+/-- The free variable number a of the sort b. -/
+def vr (b : Bool) (a : 𝔐.N) : 𝔐.N := if b then fX a else fv a
+section
+variable {a s t X A B F i k j : 𝔐.N}
+theorem oc_zero : ¬ Oc a 0 := fun h => (oc_iff.mp h).1 rfl
+theorem oc_nd {j : ℕ} (h : Bin (L j : 𝔐.N)) : Oc a (nd j A B) ↔ Oc a A ∨ Oc a B := by
+  have h' := bin_L.mp h
+  have q : ¬ Qu (L j : 𝔐.N) := fun q => q.nbin h
+  rw [oc_iff]; simp only [hd_nd, p1_nd, p2_nd, L_inj, h, q, true_and, false_and, or_false]
+  have h1 : j ≠ 1 := by omega
+  have h2 : j ≠ 13 := by omega
+  simp [h1, h2, nd_ne]
+theorem oc_qd {j : ℕ} (h : Qu (L j : 𝔐.N)) : Oc a (nd j F 0) ↔ Oc a F := by
+  have h' := qu_L.mp h
+  have q : ¬ Bin (L j : 𝔐.N) := h.nbin
+  rw [oc_iff]; simp only [hd_nd, p1_nd, L_inj, h, q, true_and, false_and, false_or]
+  have h1 : j ≠ 1 := by omega
+  have h2 : j ≠ 13 := by omega
+  simp [h1, h2, nd_ne]
+@[simp] theorem oc_Sc : Oc a (Sc s) ↔ Oc a s := by rw [oc_nd (by simp)]; exact or_iff_left oc_zero
+@[simp] theorem oc_Ad : Oc a (Ad A B) ↔ Oc a A ∨ Oc a B := oc_nd (by simp)
+@[simp] theorem oc_Mu : Oc a (Mu A B) ↔ Oc a A ∨ Oc a B := oc_nd (by simp)
+@[simp] theorem oc_Eq : Oc a (Eq' A B) ↔ Oc a A ∨ Oc a B := oc_nd (by simp)
+@[simp] theorem oc_Ne : Oc a (Ne' A B) ↔ Oc a A ∨ Oc a B := oc_nd (by simp)
+@[simp] theorem oc_An : Oc a (An A B) ↔ Oc a A ∨ Oc a B := oc_nd (by simp)
+@[simp] theorem oc_Or : Oc a (Or' A B) ↔ Oc a A ∨ Oc a B := oc_nd (by simp)
+@[simp] theorem oc_El : Oc a (El A B) ↔ Oc a A ∨ Oc a B := oc_nd (by simp)
+@[simp] theorem oc_Nl : Oc a (Nl A B) ↔ Oc a A ∨ Oc a B := oc_nd (by simp)
+@[simp] theorem oc_Al : Oc a (Al F) ↔ Oc a F := oc_qd (by simp)
+@[simp] theorem oc_Ex : Oc a (Ex' F) ↔ Oc a F := oc_qd (by simp)
+@[simp] theorem oc_Cm : Oc a (Cm F) ↔ Oc a F := oc_qd (by simp)
+@[simp] theorem oc_As : Oc a (As F) ↔ Oc a F := oc_qd (by simp)
+@[simp] theorem oc_Es : Oc a (Es F) ↔ Oc a F := oc_qd (by simp)
+@[simp] theorem oc_cst : ¬ Oc a (cst i) := by rw [oc_iff]; simp
+@[simp] theorem oc_bv : ¬ Oc a (bv i) := by rw [oc_iff]; simp
+@[simp] theorem oc_bX : ¬ Oc a (bX i) := by rw [oc_iff]; simp
+@[simp] theorem oc_fv : Oc a (fv i) ↔ fv i = a := by rw [oc_iff]; simp
+@[simp] theorem oc_fX : Oc a (fX i) ↔ fX i = a := by rw [oc_iff]; simp
+theorem vr_inj {b : Bool} : (fv i = vr b a → i = a ∧ b = false) ∧ (fX i = vr b a → i = a ∧ b = true) := by cases b <;> simp [vr]
+/-- The number of a variable is less than each formula in which it occurs. -/
+theorem oc_lt {b : Bool} {x : 𝔐.N} : Oc (vr b i) x → i < x := by
+  refine sb_ind (R := fun x _ => Oc (vr b i) x → i < x) (by gdd [sig_oc.ap2]) ?_ ?_ ?_ ?_ ?_ x 0
+  · intro _ h; exact absurd h oc_zero
+  · intro x _ x0 h o
+    rcases (oc_iff.mp o).2 with ⟨-, f⟩ | ⟨-, f⟩ | ⟨c, -⟩ | ⟨c, -⟩
+    · rw [← (vr_inj.1 f).1]; exact p1_lt x0
+    · rw [← (vr_inj.2 f).1]; exact p1_lt x0
+    · exact absurd h c.nlf
+    · exact absurd h c.nlf
+  · intro x _ x0 h a b o
+    rcases (oc_iff.mp o).2 with ⟨e, -⟩ | ⟨e, -⟩ | ⟨-, c | c⟩ | ⟨c, -⟩
+    · exact absurd (by rw [e]; simp) h.nlf
+    · exact absurd (by rw [e]; simp) h.nlf
+    · exact (a c).trans (p1_lt x0)
+    · exact (b c).trans (p2_lt x0)
+    · exact absurd h c.nbin
+  · intro x _ x0 h a o
+    rcases (oc_iff.mp o).2 with ⟨e, -⟩ | ⟨e, -⟩ | ⟨c, -⟩ | ⟨-, c⟩
+    · exact absurd (by rw [e]; simp) h.nlf
+    · exact absurd (by rw [e]; simp) h.nlf
+    · exact absurd c h.nbin
+    · exact (a 0 c).trans (p1_lt x0)
+  · intro x _ h1 h2 h3 o
+    rcases (oc_iff.mp o).2 with ⟨e, -⟩ | ⟨e, -⟩ | ⟨c, -⟩ | ⟨c, -⟩
+    · exact absurd (by rw [e]; simp) h1
+    · exact absurd (by rw [e]; simp) h1
+    · exact absurd c h2
+    · exact absurd c h3
+/-- **A variable with a large number does not occur.** -/
+theorem oc_new (b : Bool) {x : 𝔐.N} (h : x ≤ i) : ¬ Oc (vr b i) x := fun o => ((oc_lt o).trans_le h).false
+theorem oc_ng : ∀ A k j : 𝔐.N, Fm k j A → (Oc a (ng A) ↔ Oc a A) := by
+  refine w_ind (R := fun A k j => Oc a (ng A) ↔ Oc a A) (by gdd [fn_ng.app1, sig_oc.ap2]) ?_ ?_ ?_ ?_ ?_
+  · intro k j s t _ _; simp
+  · intro k j t X _ _ _; simp
+  · intro k j A B _ _ a b; simp [a, b]
+  · intro k j F _ a; simp [a]
+  · intro k j F _ a; simp [a]
+theorem tm_mono {t : 𝔐.N} (h : Tm k t) (l : k ≤ j) : Tm j t := Gtz.Hil.tm_mono h l
+end
+end LogicUnity.CrossRepo.WeakBase.Gts

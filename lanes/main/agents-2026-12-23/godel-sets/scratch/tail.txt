@@ -1,0 +1,105 @@
+
+/-! ### Comprehension -/
+
+theorem tm_weak {i k t : 𝔐.N} (h : Gtz.Tm k t) : Gtz.Tm (k + i) t := tm_mono h le_self_add
+/-- More open variables may be allowed. -/
+theorem fm_weak {i i' : 𝔐.N} : ∀ A k j : 𝔐.N, Fm k j A → Fm (k + i) (j + i') A := by
+  have c (k i : 𝔐.N) : k + 1 + i = k + i + 1 := by rw [add_assoc, add_comm 1 i, add_assoc]
+  refine w_ind (R := fun A k j => Fm (k + i) (j + i') A) (by gdd [(sig_w _).ap3]) ?_ ?_ ?_ ?_ ?_
+  · intro k j s t h h'; simp only [w_Eq, w_Ne]; exact ⟨⟨tm_weak h, tm_weak h'⟩, tm_weak h, tm_weak h'⟩
+  · intro k j t X h h' a
+    have : St (k + i) (j + i') X := by
+      rcases sw_cases h' with ⟨-, x, rfl⟩ | ⟨x, rfl, l⟩ | ⟨A, rfl, s, -⟩
+      · exact sw_fX.mpr rfl
+      · exact sw_bX.mpr (l.trans_le le_self_add)
+      · exact sw_Cm.mpr ⟨s, by rw [← c]; exact a A rfl⟩
+    simp only [w_El, w_Nl]; exact ⟨⟨tm_weak h, this⟩, tm_weak h, this⟩
+  · intro k j A B _ _ a b; simp only [w_An, w_Or]; exact ⟨⟨a, b⟩, a, b⟩
+  · intro k j F _ a; rw [c] at a; simp only [w_Al, w_Ex]; exact ⟨a, a⟩
+  · intro k j F _ a; rw [c] at a; simp only [w_As, w_Es]; exact ⟨a, a⟩
+/-- **The set term {x : A(x)}** has no open variables, if A has only x. -/
+theorem cdX_Cm (h : Fm 1 0 A) (s : sh A = 0) : CdX (Cm A) := by
+  have w (k j : 𝔐.N) : Fm (k + 1) j A := by have := fm_weak (i := k) (i' := j) A 1 0 h; rwa [zero_add, add_comm 1 k] at this
+  refine ⟨fun k j => sw_Cm.mpr ⟨s, w k j⟩, fun b c k => ?_⟩
+  cases b
+  · rw [ins_Cm, ic_n3]; exact congrArg (nd 12 · 0) (Hil.ins_id (w k 0)).1
+  · rw [ins_Cm, ic_s3, _root_.add_zero]; exact congrArg (nd 12 · 0) (Hil.ins_id (w 0 k)).2
+
+section
+variable {n k : ℕ} {c : Fin n → 𝔐.N} {C : Fin k → 𝔐.N}
+/-- **Comprehension for an arithmetical formula, on codes.** -/
+theorem cxc (hc : ∀ i, Cd (c i)) (H : ∀ i, CdX (C i)) (φ : Fml Syn.Tm (n+1) k) (a : Arith φ) : Dv {gC C c (Fml.exS (.all (v0 ε X0 ⟺ φ.upS)))} := by
+  have hX : CdX (Cm (gn C c φ)) := cdX_Cm (fm_gn hc H φ) (sh_cG φ a).1
+  have F := fm_gC hc H (Fml.exS (.all (v0 ε X0 ⟺ φ.upS)))
+  rw [gC_exS] at F ⊢
+  refine (Dv.exs (Γ := ∅) (T := Cm (gn C c φ)) ?_ F (hX.st 0 0)).mono (by stt)
+  have H' := cdX_cons H hX
+  rw [(ins_gO hc H _ _).1]
+  refine Dv.gen hc H' bd_empty _ fun x hx => ?_
+  have h' := cd_cons hc hx
+  have G := fm_gC h' H' (v0 ε X0 ⟺ φ.upS)
+  rw [gC_iff, gC_imp, gC_imp, gC_upS] at G ⊢
+  obtain ⟨g1, g2⟩ := w_An.mp G
+  change Fm 0 0 (Or' _ (El x (Cm (gn C c φ)))) at g2
+  have f1 : Fm 0 0 (El x (Cm (gn C c φ))) := (w_Or.mp g2).2
+  have f := fo_gd h' H φ
+  refine Dv.and (Dv.or ?_ g1) (Dv.or ?_ g2) G
+  · change Dv (insert (ng (El x (Cm (gn C c φ)))) _)
+    rw [ng_El]
+    refine Dv.nm ?_ (by have := (w_ng _ _ _ f1).1; rwa [ng_El] at this)
+    rw [(ins_gn hc H φ x).1]
+    exact Dv.idn f.f (.inr (.inl rfl)) (.inl rfl)
+  · rw [Set.insert_comm]
+    change Dv (insert (El x (Cm (gn C c φ))) _)
+    refine Dv.me (A := gn C c φ) ?_ f1
+    rw [(ins_gn hc H φ x).1]
+    exact Dv.idn f.f (.inl rfl) (.inr (.inl rfl))
+end
+
+/-- The closure of a formula, for both kinds of variables. -/
+theorem dv_clS : ∀ {k : ℕ} (φ : Fml Syn.Tm 0 k), (∀ C : Fin k → 𝔐.N, (∀ i, CdX (C i)) → Dv {gC C (nil : Fin 0 → 𝔐.N) φ}) → Dv {gC (nil : Fin 0 → 𝔐.N) (nil : Fin 0 → 𝔐.N) φ.clS}
+  | 0, φ, h => h nil fun i => i.elim0
+  | k+1, φ, h => dv_clS φ.allS fun C H => (Dv.genS (Γ := ∅) (fun i => i.elim0) H bd_empty φ fun Y hY => (h _ (cdX_cons H hY)).mono (by stt)).mono (by stt)
+theorem dv_cl {n k : ℕ} (φ : Fml Syn.Tm n k) (h : ∀ (C : Fin k → 𝔐.N) (c : Fin n → 𝔐.N), (∀ i, CdX (C i)) → (∀ i, Cd (c i)) → Dv {gC C c φ}) : Dv {gC (nil : Fin 0 → 𝔐.N) (nil : Fin 0 → 𝔐.N) φ.cl} :=
+  dv_clS _ fun C H => dv_clN φ H (fun c hc => h C c H hc) nil
+
+theorem basic_ar {χ : Sentence} (h : χ ∈ basic) : Ar χ = true := by
+  simp only [basic, Set.mem_insert_iff, Set.mem_singleton_iff] at h
+  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> rfl
+
+/-- **The code of a sentence in S.** -/
+noncomputable def sC (φ : Sentence) : 𝔐.N := gC nil nil φ
+/-- **Each axiom of `SOx` has a derivation in S on codes.** -/
+theorem dv_ax {χ : Sentence} (h : χ ∈ SOx) : Dv {(sC χ : 𝔐.N)} := by
+  have ind {m k : ℕ} (φ : Fml Syn.Tm (m+1) k) : Dv {(sC (indAx φ) : 𝔐.N)} := dv_cl _ fun C c H hc => cxi hc H φ
+  rcases h with (((h | ⟨m, k, θ, -, rfl⟩) | ⟨m, k, θ, ψ, hθ, -, rfl⟩) | ⟨m, k, φ, a, rfl⟩) | ⟨m, k, φ, rfl⟩
+  · have := dv_emb (Unprov.dv_ax (.inl h) (nil : Fin 0 → 𝔐.N))
+    rwa [← gC_ar (C := nil) (fun i => i.elim0) χ (basic_ar h)] at this
+  · exact ind _
+  · refine dv_cl _ fun C c H hc => ?_
+    have F := fm_gC hc H (Fml.all (θ.ex ⟺ ψ.all) ⟹ Fml.exS (.all (v0 ε X0 ⟺ θ.ex.upS)))
+    rw [gC_imp] at F ⊢
+    exact (Dv.orr (Γ := ∅) ((cxc hc H θ.ex (.not (.all (.not hθ.arith)))).mono (by stt)) F).mono (by stt)
+  · exact dv_cl _ fun C c H hc => cxc hc H φ a
+  · exact ind φ
+
+/-- **D1: what `SOx` derives, S derives on codes**, in every model of RCA₀. -/
+theorem dv_of_prv {φ : Sentence} (p : Prv SOx φ) : Dv {(sC φ : 𝔐.N)} := by
+  obtain ⟨l, m, d⟩ := p
+  have key : ∀ (l : List Sentence) (Γ : Set 𝔐.N), (∀ ψ ∈ l, ψ ∈ SOx) → Dv (Γ ∪ Ng nil nil l) → Dv Γ := by
+    intro l
+    induction l with
+    | nil => intro Γ _ h; exact h.mono (by rintro X (h | ⟨_, h, _⟩); exacts [h, by simp at h])
+    | cons ψ l ih =>
+      intro Γ m h
+      refine Dv.cut (C := gC nil nil ψ) ((dv_ax (m ψ (by simp))).mono (by rintro X rfl; exact .inl rfl)) ?_ (fm_gC (fun i => i.elim0) (fun i => i.elim0) ψ)
+      refine ih _ (fun ψ h => m ψ (by simp [h])) (h.mono ?_)
+      rw [ng_cons]; rintro X (h | rfl | h); exacts [.inl (.inr h), .inl (.inl rfl), .inr h]
+  exact key l _ m ((dv_of_drv d (fun i => i.elim0) fun i => i.elim0).mono (by rintro X (rfl | h); exacts [.inl rfl, .inr h]))
+/-- **D2 on codes.** -/
+theorem dv_mp {n k : ℕ} {c : Fin n → 𝔐.N} {C : Fin k → 𝔐.N} (hc : ∀ i, Cd (c i)) (H : ∀ i, CdX (C i)) {φ ψ : Fml Syn.Tm n k} (h : Dv {gC C c (φ ⟹ ψ)}) (k : Dv {gC C c φ}) : Dv {gC C c ψ} := by
+  rw [gC_imp] at h
+  refine Dv.cut (k.mono (by stt)) ((Dv.impE (Γ := ∅) (h.mono (by stt)) (fm_gC hc H φ) (fm_gC hc H ψ)).mono (by stt)) (fm_gC hc H φ)
+end LogicUnity.CrossRepo.WeakBase.Gts.Unp
+#print axioms LogicUnity.CrossRepo.WeakBase.Gts.Unp.dv_of_prv
+#print axioms LogicUnity.CrossRepo.WeakBase.Gts.Unp.dv_mp

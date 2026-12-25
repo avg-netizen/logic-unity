@@ -1,0 +1,64 @@
+
+/-! ### The tree of a script -/
+
+theorem sA_two {f g : 𝔐.N → 𝔐.N} (hf : Fn fun v : Fin 1 → 𝔐.N => f (v 0)) (hg : Fn fun v : Fin 1 → 𝔐.N => g (v 0)) (w : Ws t) (wu : Ws u) (wu' : Ws u') (h : sx hf t = sx fn_ident u) (h' : sx hg t = sx fn_ident u')
+    (a : ∀ q, Oc q t → f q < leng E ∧ g q < leng E' ∧ nth E (f q) = nth E' (g q)) : sA E u = sA E' u' := by
+  refine w.ind (R := fun t u u' _ => (∀ q, q < t → Oc q t → f q < leng E ∧ g q < leng E' ∧ nth E (f q) = nth E' (g q)) → Ws u → Ws u' → sx hf t = sx fn_ident u → sx hg t = sx fn_ident u' → sA E u = sA E' u')
+    (by rdd [sig_ws.ap1, sig_oc.ap2, hf.app1, hg.app1, fn_leng.app1, fn_nth.app2, (fn_sx hf).app1, (fn_sx hg).app1, (fn_sx fn_ident).app1, fn_sA.app2])
+    (fun u u' _ _ w w' h h' => ?_) (fun p u u' _ a w w' h h' => ?_) (fun s r _ _ A B u u' _ a w w' h h' => ?_) (fun s r vs _ A _ u u' _ a w w' h h' => ?_) u u' 0 (fun q _ => a q) wu wu' h h'
+  · rw [sx_inv0 _ w ((sx_nil _).symm.trans h), sx_inv0 _ w' ((sx_nil _).symm.trans h'), sA_nil, sA_nil]
+  · obtain ⟨q, rfl, e⟩ := sx_inv1 _ w ((sx_say _).symm.trans h)
+    obtain ⟨q', rfl, e'⟩ := sx_inv1 _ w' ((sx_say _).symm.trans h')
+    obtain ⟨b, b', c⟩ := a p (p_lt_say p) (oc_say.mpr rfl)
+    rw [show q = f p from e, show q' = g p from e', sA_say, sA_say, if_pos b, if_pos b', c]
+  · obtain ⟨s1, r1, rfl, ws, wr, e, e'⟩ := sx_inv2 _ w ((sx_seq _).symm.trans h)
+    obtain ⟨s2, r2, rfl, ws', wr', f1, f2⟩ := sx_inv2 _ w' ((sx_seq _).symm.trans h')
+    rw [sA_seq, sA_seq, A _ _ 0 (fun q l o => a q (l.trans (pa_lt_seq _ _).1) (oc_seq.mpr (.inl o))) ws ws' e f1, B _ _ 0 (fun q l o => a q (l.trans (pa_lt_seq _ _).2) (oc_seq.mpr (.inr o))) wr wr' e' f2]
+  · obtain ⟨s1, r1, rfl, ws, wr, e, e'⟩ := sx_inv3 _ w ((sx_loop _).symm.trans h)
+    obtain ⟨s2, r2, rfl, ws', wr', f1, f2⟩ := sx_inv3 _ w' ((sx_loop _).symm.trans h')
+    have l1 := (lv_sx _ _ vs ws e).symm.trans (lv_sx _ _ vs ws' f1)
+    have l2 : sA 0 r1 = sA 0 r2 := by rw [← sA_er wr, ← sA_er wr', ← e', ← f2]
+    rw [sA_loop, sA_loop, A _ _ 0 (fun q l o => a q (l.trans (pa_lt_loop _ _).1) (oc_loop.mpr o)) ws ws' e f1, l2]
+    simp only [l1]
+
+/-- **Related words have equal trees of their scripts.** -/
+theorem sA_eq (l : leng w = leng w') (hw : Scp (leng E) w) (h : ∀ r, r < leng w → Lr (leng E) (leng E') E E' (nth w r) (nth w' r)) : sA E (rd (leng E) w) = sA E' (rd (leng E') w') := by
+  obtain ⟨x, lx, hx⟩ := wdx (leng E) w
+  have link (r : 𝔐.N) (hr : r < leng w) (c : ¬ nth w r < leng E) : mns (nth w r) (leng E) < r := by
+    have := hw r hr
+    rw [← mns_add (not_lt.mp c)] at this; exact lt_of_add_lt_add_left this
+  have s1 : sx (fn_ren (leng w) w (leng E)) (rd (leng w) x) = sx fn_ident (rd (leng E) w) := by
+    refine sx_rd _ lx.symm fun r hr => ?_
+    rw [lx] at hr
+    rw [hx r hr]
+    by_cases c : nth w r < leng E
+    · rw [if_pos c, Let, ren_lt hr]; exact ⟨rfl, .inl ⟨hr, c⟩⟩
+    · rw [if_neg c, Let, ren_ge]
+      exact ⟨(mns_add (not_lt.mp c)).symm, .inr ⟨le_self_add, by ac_rfl⟩⟩
+  have s2 : sx (fn_ren (leng w) w' (leng E')) (rd (leng w) x) = sx fn_ident (rd (leng E') w') := by
+    refine sx_rd _ (l.symm.trans lx.symm) fun r hr => ?_
+    rw [lx] at hr
+    rw [hx r hr]
+    rcases h r hr with ⟨c, c', -⟩ | ⟨c, c', e⟩
+    · rw [if_pos c, Let, ren_lt hr]; exact ⟨rfl, .inl ⟨hr, c'⟩⟩
+    · rw [if_neg c.not_gt, Let, ren_ge, e]
+      exact ⟨(mns_add c').symm, .inr ⟨le_self_add, by ac_rfl⟩⟩
+  have sx : Scp (leng w) x := fun r hr => by
+    rw [lx] at hr; rw [hx r hr]; split_ifs with c
+    · exact hr.trans_le le_self_add
+    · exact add_lt_add_right (link r hr c) _
+  refine sA_two (fn_ren (leng w) w (leng E)) (fn_ren (leng w) w' (leng E')) (ws_rd _ _) (ws_rd _ _) (ws_rd _ _) s1 s2 fun q o => ?_
+  have hq := oc_rd_lt sx o
+  obtain ⟨r, hr, e⟩ := oc_rd o
+  rw [lx] at hr
+  rw [hx r hr] at e
+  by_cases c : nth w r < leng E
+  · rw [if_pos c] at e; subst e
+    rw [ren_lt hr, ren_lt hr]
+    rcases h r hr with k | ⟨k, -⟩
+    · exact k
+    · exact absurd c k.not_gt
+  · rw [if_neg c] at e; exact absurd (e ▸ le_self_add) hq.not_ge
+end
+
+end LogicUnity.CrossRepo.WeakBase.Rco

@@ -1,0 +1,16 @@
+/-!
+# WEAK BASE, from the covering to the next epsilon number, part 3: the sentences, derivations in RCA₀, and the separation from one hypothesis
+
+N: the nested Cantor normal forms over the canonical codes and one more point K above them (`RoadWeakBaseNextEpsNot`). N₀: its part below K, the same system over the codes alone (`n0_iff`).
+* `nextSent`, `nzerSent`: no sequence in N, in N₀, descends. `nextWOSent`, `nzerWOSent`: N, N₀ is a well-order; RCA₀ derives that this says the same (`next_wo_prv`, `nzer_wo_prv`) and that N is a linear order (`next_lin_prv`).
+* **`sw_next_prv`: RCA₀ derives `swSent ⟹ nextSent`**; `fo_next_prv`, **`covc_next_prv`**, `nt_next_prv`: the same from `foSent`, from the covering principle `covcSent` and from `ntSent`.
+* `nzer_nd_prv`, `nzer_gf_prv`: RCA₀ derives `nzerSent ⟹ ndSent` and `nzerSent ⟹ gfSent`.
+* **`next_of_arrow`**: a theory above RCA₀ that derives one of `swSent`, `foSent`, `covcSent`, `ntSent` from one of `gfSent`, `ndSent`, `codSent` derives, with "N₀ is a well-order", that N is a well-order.
+* **`sep_of`**: so none of these twelve implications is derivable in ACA₀, *if* ACA₀ + `nzerWOSent` does not derive `nextWOSent`. `nzer_consistent`: ACA₀ + `nzerWOSent` does not derive the negation of `nzerWOSent`; it holds in ℕ.
+
+**Not proved here: the hypothesis of `sep_of`.** It follows from two quoted theorems.
+1. J. Walsh, *Reflection ranks via infinitary derivations*, arXiv 2107.03521, Theorem 3.1 (proved as Lemma 4.2), in ACA₀: for a notation α and each γ < α, ACA₀ + WO(ε_α) proves that ACA₀ + WO(ε_γ) is Π¹₁-sound, hence consistent. His ε_α consists of the nested Cantor normal forms
+   over 0 and elements ε_a, a in the order, compared as a and b. Take the codes with K and a further point K′ on top, α = K′ and γ = K: the terms below ε_K′ are N, those below ε_K are N₀. His notations need formulas with bounded quantifiers and a proof in elementary arithmetic
+   that the order is linear; Lean gives a derivation in RCA₀. By hand: an isomorphic copy, in which each point carries the computations that show the order to be linear up to that point, meets this, and RCA₀ proves the isomorphism.
+2. Gödel's second theorem for ACA₀ + `nzerWOSent`.
+-/

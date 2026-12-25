@@ -1,0 +1,49 @@
+import LogicUnity.CrossRepo.RoadWeakBaseUnpSetCode
+import LogicUnity.CrossRepo.RoadWeakBaseGtsHilDrv
+import LogicUnity.CrossRepo.RoadWeakBaseUnprovCond
+
+/-!
+# WEAK BASE: what ACA₀ with induction for all formulas derives, S derives on codes
+
+* **`dv_of_drv`**: each rule of the calculus of `RoadWeakBaseDrvDef`, those for sets included. `leib`: equal terms may be replaced, also in t ∈ X.
+* `cxi`: induction for any formula, with set variables and quantifiers over sets. **`cxc`**: comprehension for an arithmetical φ: the set term {x : φ} is put in for X. The axioms of arithmetic come from PAT (`dv_emb`).
+* **`dv_ax`**: each axiom of `SOx` has a derivation in S on codes. **`dv_of_prv`**: so what `SOx` derives, S derives on codes, in every model of RCA₀.
+
+The part on numbers follows `RoadWeakBaseUnprovDrv` line by line.
+-/
+
+universe u
+
+namespace LogicUnity.CrossRepo.WeakBase.Gts.Unp
+open LogicUnity.CrossRepo.WeakBase LogicUnity.CrossRepo.WeakBase.Syn RCA0
+open LogicUnity.CrossRepo.WeakBase.Gtz hiding Tm
+open LogicUnity.CrossRepo.WeakBase.Gtz.Std (Cd cd_fv cd_zero L_zero L_succ L_lt')
+open LogicUnity.CrossRepo.WeakBase.Unprov (cT cT_sub bnd cF gc go tm_cT tm_bnd cd_cons cd_cT fm_cF SOx)
+variable {𝔐 : Model.{u}} [RCA0 𝔐] {Γ Δ : Set 𝔐.N} {A B s t u s' t' a x y : 𝔐.N}
+
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+attribute [local simp] tt_tm
+
+/-- Inclusions between sets that are written out. -/
+local macro "stt" : tactic => `(tactic| (intro X; simp only [Set.mem_insert_iff, Set.mem_singleton_iff, Set.mem_empty_iff_false, or_false]; tauto))
+
+/-! ### Bounded sets of codes, new variables -/
+
+def Bd (Γ : Set 𝔐.N) : Prop := ∃ b, ∀ X ∈ Γ, X ≤ b
+theorem bd_empty : Bd (∅ : Set 𝔐.N) := ⟨0, fun _ h => h.elim⟩
+theorem Bd.ins (h : Bd Γ) (A : 𝔐.N) : Bd (insert A Γ) := by
+  obtain ⟨b, h⟩ := h
+  refine ⟨b + A, ?_⟩
+  rintro X (rfl | m)
+  exacts [le_add_self, (h X m).trans le_self_add]
+/-- A variable for numbers and one for sets that occur in no formula of Γ. -/
+theorem Bd.new (h : Bd Γ) : ∃ a, ∀ X ∈ Γ, ¬ Oc (fv a) X ∧ ¬ Oc (fX a) X := by
+  obtain ⟨b, h⟩ := h; exact ⟨b, fun X m => ⟨oc_new false (h X m), oc_new true (h X m)⟩⟩
+/-- A formula and its negation, both without open variables. -/
+structure Fo (A : 𝔐.N) : Prop where
+  f : Fm 0 0 A
+  g : Fm 0 0 (ng A)
+theorem Fo.mk' (h : Fm 0 0 A) : Fo A := ⟨h, (w_ng _ _ _ h).1⟩
+theorem Fo.idn (h : Fo A) : Dv {A, ng A} := idn_fm h.f
+

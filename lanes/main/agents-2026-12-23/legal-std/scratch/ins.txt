@@ -1,0 +1,42 @@
+theorem cn_inj : ∀ {a b : ONote}, cn a = cn b → a = b
+  | .zero, .zero, _ => rfl
+  | .zero, .oadd _ _ _, h => absurd h.symm (cons_ne _ _)
+  | .oadd _ _ _, .zero, h => absurd h (cons_ne _ _)
+  | .oadd e n a, .oadd e' n' a', h => by
+    obtain ⟨h1, h2⟩ := cons_inj.mp h
+    obtain ⟨h2, h3⟩ := cons_inj.mp h2
+    rw [cn_inj h1, cn_inj h3, PNat.coe_injective (show (n : ℕ) = n' from h2)]
+mutual
+/-- **Different expressions have different codes.** -/
+theorem ce_inj : ∀ {u v : Expr}, ce u = ce v → u = v
+  | .seed, .seed, _ => rfl
+  | .seed, .move _ _ _ _, h => absurd (by rw [ce, ce] at h; exact h.symm) (cons_ne _ _)
+  | .move _ _ _ _, .seed, h => absurd (by rw [ce, ce] at h; exact h) (cons_ne _ _)
+  | .move n p q c, .move n' p' q' c', h => by
+    rw [ce, ce] at h
+    obtain ⟨h1, h⟩ := cons_inj.mp h
+    obtain ⟨h2, h⟩ := cons_inj.mp h
+    obtain ⟨h3, h4⟩ := cons_inj.mp h
+    rw [ce_inj h2, ce_inj h3, cs_inj h4, show n = n' from h1]
+theorem cs_inj : ∀ {c d : Cnf}, cs c = cs d → c = d
+  | [], [], _ => rfl
+  | [], (none, _) :: _, h => absurd (by rw [cs, cs] at h; exact h.symm) (cons_ne _ _)
+  | [], (some _, _) :: _, h => absurd (by rw [cs, cs] at h; exact h.symm) (cons_ne _ _)
+  | (none, _) :: _, [], h => absurd (by rw [cs, cs] at h; exact h) (cons_ne _ _)
+  | (some _, _) :: _, [], h => absurd (by rw [cs, cs] at h; exact h) (cons_ne _ _)
+  | (none, _) :: _, (some _, _) :: _, h => by
+    rw [cs, cs] at h; exact absurd (cons_inj.mp h).1.symm (RCA0.succ_ne_zero _)
+  | (some _, _) :: _, (none, _) :: _, h => by
+    rw [cs, cs] at h; exact absurd (cons_inj.mp h).1 (RCA0.succ_ne_zero _)
+  | (none, e) :: t, (none, e') :: t', h => by
+    rw [cs, cs] at h
+    obtain ⟨-, h⟩ := cons_inj.mp h
+    obtain ⟨h1, h2⟩ := cons_inj.mp h
+    rw [Subtype.ext (cn_inj h1), cs_inj h2]
+  | (some a, e) :: t, (some a', e') :: t', h => by
+    rw [cs, cs] at h
+    obtain ⟨h0, h⟩ := cons_inj.mp h
+    obtain ⟨h1, h2⟩ := cons_inj.mp h
+    rw [Subtype.ext (cn_inj h1), cs_inj h2, ce_inj (RCA0.succ_inj _ _ h0)]
+end
+

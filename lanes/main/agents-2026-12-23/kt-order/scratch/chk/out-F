@@ -1,0 +1,6 @@
+lean-slot: waiting for a free slot (9s so far, 15 GB available); this run starts by itself, do not start it again
+'LogicUnity.CrossRepo.WeakBase.Fto.Qf_refl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Uni.ft_mg_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Uni.kk_ft_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Uni.fu_ft_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+RoadWeakBaseKtOrdF EXIT 0 in 38 s

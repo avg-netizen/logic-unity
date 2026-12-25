@@ -1,0 +1,23 @@
+import LogicUnity.CrossRepo.RoadCrossRootMainStage0
+open Alexander313.Carlson LogicUnity.CrossRepo
+#print Str
+#print Str.IsPattern
+#print Str.CoveringR
+#print Str.IsIso
+#print Str.ofOrdinals
+#print R1
+#print R2
+#print Rn
+#print IsominimalOrdinalSet
+#check @R1_iff
+#check @R2_iff
+#print R
+#check @MainStage0.patterns_occur
+#print Str.KCorrect
+#check @MainTrack.Chain.first
+#print MainTrack.Chain.first
+#print MainTrack.Chain.Starts
+#print MainTrack.Chain.block
+#print MainTrack.Chain.mark
+#print MainTrack.Chain.Low
+#print MainTrack.Twr.Low

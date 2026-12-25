@@ -1,0 +1,3 @@
+59852:info: LogicUnity/CrossRepo/ImageCoreCrossingSplitError.lean:109:0: 'LogicUnity.CrossRepo.ImageCoreCofinalLift.DeniedStep.error' depends on axioms: [propext, Classical.choice, Quot.sound]
+71001:Build completed successfully (16370 jobs).
+71002:EXIT 0 ; PEAK anonymous memory of a descendant: 525756 kB
