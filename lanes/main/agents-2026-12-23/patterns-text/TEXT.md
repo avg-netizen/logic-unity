@@ -111,7 +111,17 @@ Write |T| for the proof-theoretic ordinal of T, and Π¹₀-CA₀ for ACA₀. Fo
 | 3 | the type for N rows is the supremum p_{N−1} of the well-orders that Π¹_{N−1}-CA₀ proves | [outside]: `BMSBounds.pto_eq_rowLimit` in github.com/hzyhhzy/proof-theoretic-ordinal-results, commit dc3aa06 |
 | 4 | p_{N−1} is at least the usual ordinal | immediate: step 3 admits more orders. That they are equal is Kreisel's theorem that true Σ¹₁ sentences do not change the ordinal; from the literature |
 
-Step 4 is there because the definition in step 3 asks the theory to prove only the minimum principle, not that the order is linear. For the supremum, step 3 is `Z2BM4.z2_eq_bm4` in github.com/apgoucher/z2_eq_bm4, commit 9bd7bb0. Steps 2 to 4 are not in our Lean.
+Step 4 is there because the definition in step 3 asks the theory to prove only the minimum principle, not that the order is linear. For the supremum, step 3 is `Z2BM4.z2_eq_bm4` in github.com/apgoucher/z2_eq_bm4, commit 9bd7bb0. Steps 2 to 4 are not in our Lean library.
+
+**All orders together.** For the supremum, steps 1 to 3 are now one theorem that Lean checks from end to end, in a separate place where that project (commit fd800ecc) is compiled next to our library [outside for step 3; steps 1 and 2 are ours; N:romega-z2]. Let |Z₂| be the ordinal defined there. Then:
+
+- |Z₂| ≤ sup κ_N;
+- |Z₂| ≤ the supremum over n of the order types of the cores of R_n⁺;
+- |Z₂| is *smaller* than the order type of the core of R_ω, with and without addition.
+
+The third point is strict for a simple reason [Lean, in our library: `Romega.romega`]. The core of R_ω, where a copy has to keep all the relations ≤₁, ≤₂, …, has points x < y < z with x ≤ₖ y ≤ₖ z for all k. The points x, y realize (0,…,0)(1,…,1) with any number of rows, so z is above the values of all standard matrices (with addition, already y is). If each finite set is compared for finitely many relations only, we have "at least", not "larger". The converse, that the cores of the R_n⁺ all have types below |Z₂|, is known for n ≤ 2 only.
+
+*What this says about proofs* [the same place]. Take any arithmetical relation on the numbers into which the cores of all R_n⁺ can be mapped with their order, for example a common notation system for them. Then Z₂ does not prove that it is well-founded, not even with all true Σ¹₁ sentences as further axioms.
 
 **N = 1.** κ₁ = ε₀ [Lean; stated by Carlson].
 
@@ -133,7 +143,7 @@ Step 4 is there because the definition in step 3 asks the theory to prove only t
 
 **Expectations in print.**
 
-- *Carlson 2001*, last section, on the structure with all the relations: "We expect the core of R_ω to yield a notation system for the ordinal of formal second order number theory" [source; the subscript is not legible in our scan]. The core is the set of ordinals that occur in least copies. That paper has addition in the language. For the pure structure, section 5 gives the direction "at least".
+- *Carlson 2001*, last section, on the structure with all the relations: "We expect the core of R_ω to yield a notation system for the ordinal of formal second order number theory" [source, p. 63; R_ω is defined just before, by α ≤ₙ β iff R_ω|α is a Σₙ-elementary substructure of R_ω|β, for all n ∈ ω]. The core is the set of ordinals that occur in least copies; for R_ω it is not defined separately on that page. That paper has addition in the language. Section 5 gives the direction "at least", with and without addition, in Lean except for reading the definitions. It also shows that the whole core of R_ω is longer than that ordinal, if copies have to keep all relations; so a notation system for exactly this ordinal can then use only a part of the core.
 - *Wilken 2021*, introduction: "It seems plausible that Rₙ-patterns (n < ω) just suffice to analyze set-theoretic systems of Πₘ-reflection (m < ω)" [source]. Theories with Πₘ-reflection do not come near Π¹₂-comprehension [source: Stanford Encyclopedia, Proof Theory, appendix D.2]. So by section 5 the pure patterns of order 3 would already go beyond them.
 - *Compensation.* Wilken reports a conjecture of Carlson: patterns of order n with addition are as strong as pure ones of order n+1. For n = 1 this is a theorem; one half of it, that pure order 2 is not longer than order 1 with addition, is also proved in Lean (`RoadPatMatAddOne.lower_one`, N:compensation-pure). Our bound with addition agrees with the conjecture in one direction: with addition, order n reaches at least one more row, n+1 rows, as the pure patterns of order n+1 do (section 3). For n = 2, Wilken claims, without proof there, that notations from the first ω weakly inaccessible cardinals cover the core with addition [source]. Such notations should stay below |Π¹₂-CA₀| [by reading, from the same appendix and Arai 2022, "An ordinal analysis of a single stable ordinal"]. If so, this claim, the conjecture for n = 2 and section 5 for N = 3 cannot all be right. We now have a proof by hand that this core has order type at most |Π¹₂-CA₀| [N:chains-two; second reading N:read-chains-two]. With our lower bound [Lean] and the outside theorem on the matrices it has exactly that type. This agrees with the conjecture and with section 5, and not with the claim. It does not show an error in an argument, since none is printed; an expert should look at this first.
 
@@ -155,7 +165,9 @@ Step 4 is there because the definition in step 3 asks the theory to prove only t
 | κ₂ = 1^∞ | `HeightChainUpper.answer` | Lean, older modules |
 | Type for two rows = κ₂ | `RoadTwo.type_two` | Lean |
 | κ₂ + 1 is less than the type for three rows | `RoadTwo.first_case_true` | Lean |
-| κ_N ≥ \|Π¹_{N−1}-CA₀\|, sup κ_N ≥ \|Z₂\| | none | citation, section 5 |
+| All standard matrices, with any number of rows: shorter than the core of R_ω, with and without addition | `Romega.romega` | Lean, from plain definitions |
+| sup κ_N ≥ \|Z₂\|; the same for the cores of R_n⁺; core of R_ω > \|Z₂\| | `QiOutside.z2_le_values`, `z2_le_orders`, `z2_lt_romega` | Lean together with the outside project, section 5 |
+| κ_N ≥ \|Π¹_{N−1}-CA₀\| for single N | none | citation, section 5 |
 
 The names without prefix are in the namespace `LogicUnity.CrossRepo.PatMat`. All use only the axioms propext, Classical.choice and Quot.sound. The repository is private.
 
