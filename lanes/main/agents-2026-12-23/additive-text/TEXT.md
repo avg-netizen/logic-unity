@@ -32,7 +32,7 @@ Carlson 2009 later works with a variant of ≤₁, ≤₂, given by finite sets.
 
 **The core.** Take a finite set of ordinals. It is *closed* if each member that is a sum of two smaller ordinals is a sum of two smaller members. Two finite sets are *isomorphic* if the increasing bijection preserves, in both directions, ≤₁, …, ≤ₙ, the graph of + and 0. A closed finite set is *isominimal* if no other closed set isomorphic to it lies pointwise below it. The *core* is the set of all members of isominimal sets.
 
-Some texts take minimal copies among all finite sets, not only the closed ones. For the bound this makes no difference: every ordinal Λ above all members of the core, in either sense, is at least as large as the order type of the matrices [Lean].
+Some texts take minimal copies among all finite sets, not only the closed ones. For the bound this makes no difference: every ordinal Λ above all members of the core, in either sense, is at least as large as the order type of the matrices [Lean]. For the definition with closed sets, which is the one above, the order type of the core itself is at least that of the matrices [Lean].
 
 **The matrices** (Bashicu; version 4, as Hunter defines it). A matrix is a finite sequence of columns of natural numbers, here with n+1 entries each. Rows are numbered from 1.
 
@@ -246,6 +246,8 @@ With Lemma 2, N ∪ {v}, closed under sums, is again a model in 𝕂ⱼ, and N�
 For n = 2 there are also, in `LogicUnity.CrossRepo`: the core lies below Λ if and only if there are chains of each finite length below Λ (`RoadChainsTwo.core_two_lt_iff`, which is 5.2 (1)); and the elementary relations satisfy the hypotheses of Carlson's theorem of 2011 (`RoadCarlson.hyp_canon`).
 
 **Not in Lean:** Theorem 2, that is, sections 5.2 (2) to 5.6; and all statements about theories.
+
+**To check the statement of Theorem 1, two files are enough:** `RoadStrengthPlain` (matrices, chains, 1^∞, all statements) and sections 1 and 3 of `RoadOrderThreePlain` (the relations, isominimal sets, the core). They use mathlib only. `Strength.strength` in `RoadStrengthPlainProof` proves all statements there, among them `Bound` (Theorem 1) and `TwoRows` (the matrices with two rows have type 1^∞).
 
 The Lean theorems use only the axioms propext, Classical.choice and Quot.sound. The repository is private; the files can be made available.
 
