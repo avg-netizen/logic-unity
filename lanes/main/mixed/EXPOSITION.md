@@ -151,7 +151,7 @@ That the canonical tapes are well-ordered follows from their ranks, which are or
 - *The hypothesis KT(Σ) is not shown to be needed.* For the well-order of the canonical tapes no implication is reversed, and the strength of KT(Σ) is not known here. For another statement, that in every sequence of recognized tapes an earlier one is covered by a later one, the exact case of Kruskal's theorem is known; it is one for a smaller class of terms [`cov_nt_prv` in `RoadWeakBaseKtcSen.lean`]. For the same statement on canonical tapes only, that case is enough and a still smaller one is needed (one constant, symbols with one and three places) [`covc_between` in `RoadWeakBaseKcnSen.lean`]; the exact case is open. For the well-order alone the smaller one is enough [`gf_nd_prv` in `RoadWeakBaseWoKruskalSen.lean`]; whether it is needed is open.
 - *No derivation in RCA₀ is written down.* Lean proves that one exists.
 - *The theorem does not test its own definitions.* Its proof that nothing descends uses of the parser only that it is a function of the model; with a wrong parser this part would still be true, but about other objects. That it speaks about the right tapes rests on reading the definitions, and on proofs that for the ordinary numbers they are those of the library [`nat_main`].
-- *No outside reader has gone through it,* neither through the Lean definitions nor through the paper proof. By a decision of the project the paper proof may be used, with its grade, but counts as complete only after an independent reader has checked every arrow.
+- *No outside reader has gone through the Lean definitions.* The short paper proof (`finite-paper/PROOF.md`) was read once by another model, on 25 December: no wrong step, complete after small repairs; the repairs have not been read by a second reader.
 
 **KT(Σ).** Take terms built from four constants a₀,…,a₃ and four symbols b₀,…,b₃ with three arguments each. Let s ⊴ t mean: s = t is a constant, or s ⊴ an argument of t, or s and t begin with the same symbol and the arguments of s embed into those of t, first into first, second into second, third into third. KT(Σ) says: every infinite sequence of such terms has i < j with tᵢ ⊴ tⱼ. This is a true special case of Kruskal's theorem [`Four.wqo`].
 
@@ -229,7 +229,7 @@ For section 5:
 
 | Part | Grade | Read by |
 |---|---|---|
-| The paper proof, base ε: `agents-2026-12-23/finite-proof-second/PROOF.md`; a text for an outside reader: `finite-paper/PROOF.md` | *(hand)* | `finite-proof-audit`, `-second`, `-third`; no wrong step found |
+| The paper proof, base ε: `agents-2026-12-23/finite-proof-second/PROOF.md`; a text for an outside reader: `finite-paper/PROOF.md` | *(hand)* | `finite-proof-audit`, `-second`, `-third`; no wrong step found. The second text: `paper-read`, `read-section-10`, and once another model (`lanes/astra/R-finite-proof-read`), no wrong step, small repairs |
 | Steps (a), (b), (c) and linearity for the ordinary numbers, without ranks of tapes [`covers_iff_emb`, `covers_clash_free`, `before_trans_free`, `before_linear`] | Lean | `audit-10`, `audit-mixed` |
 | In every model of RCA₀, and as sentences, base ε | Lean | `audit-finite-1`, `audit-finite-2`, `audit-final`; row by row in `weak-base/EXPOSITION.md` |
 | Trees of rows [`tree_rows`, `cov_tre`]; ⊑ | Lean | `audit-combined-9`; `audit-combined-13` |
