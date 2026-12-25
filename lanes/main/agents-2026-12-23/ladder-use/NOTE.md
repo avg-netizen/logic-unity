@@ -64,3 +64,9 @@ The first three are in the namespace `WeakBase.MaxTy`, like the names of `max-ty
 ## Checks
 
 Official build of the three modules: "Build completed successfully (13036 jobs)" (`scratch/log/build.log`). Axioms of the main theorems: propext, Classical.choice, Quot.sound. No name clash (`scratch/clash.py`). The parts by Gemini that are used: `covA` with its four theorems.
+
+## The text (`TEXT.md`)
+
+A text for a logician outside the project on the whole ladder; draft, not sent. All Lean names in its table exist and use the three usual axioms (`scratch/Names.lean`, run on the second machine). Literature: short search on 25 December; opened were Carlson, arXiv 1603.01900, and Uftring, arXiv 2507.21877 (the first two thirds), through summaries, and the abstract of Chopra and Pakhomov, arXiv 2602.09830. No maximal order type of a covering was found. Schmidt 1979 was not opened; it may contain the types for the rows of terms and trees.
+
+**Pages:** `texts.py` (2 texts, check only; `LOGTEXT` for the log).
