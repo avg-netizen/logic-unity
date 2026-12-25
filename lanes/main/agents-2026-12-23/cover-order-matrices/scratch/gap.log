@@ -1,0 +1,12 @@
+rows 2, columns <= 5, standard 698
+  G: 123 ok, 0 fail 
+  A: 1149 ok, 0 fail 
+  X: 1134 ok, 0 fail 
+rows 2, columns <= 6, standard 5483
+  G: 2663 ok, 0 fail 
+  A: 17871 ok, 0 fail 
+  X: 9171 ok, 0 fail 
+rows 2, columns <= 7, standard 47832
+  G: 50907 ok, 0 fail 
+  A: 272266 ok, 0 fail 
+  X: 78913 ok, 0 fail 

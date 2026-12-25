@@ -1,0 +1,34 @@
+rows 1, columns <= 7, standard 625
+  H0 but not Max: 28  (0)(0)(0)(0)(1)
+  Std 1 Max 1 H0 1 H1 1: 199  (0)
+  neither Std nor Max: 426  (0)(0)(0)(0)(0)(0)(1)
+  Max+H1 (B) => H1(B[n]): 323 ok, 0 fail 
+  Max(B) => Max(B[n]): 323 ok, 0 fail 
+rows 2, columns <= 5, standard 698
+  H0 but not Max: 297  (0,0)(0,0)(0,0)(0,0)(1,0)
+  Std 1 Max 1 H0 1 H1 0: 12  (0,0)(1,1)(2,0)(3,1)
+  Std 1 Max 1 H0 1 H1 1: 239  (0,0)
+  neither Std nor Max: 447  (0,0)(0,0)(0,0)(0,0)(1,0)
+  Max+H1 (B) => H1(B[n]): 369 ok, 42 fail (0,0)(1,1)(2,1) std n=1 -> (0,0)(1,1)(2,0)(3,1)
+  Max(B) => Max(B[n]): 433 ok, 0 fail 
+rows 2, columns <= 6, standard 5483
+  H0 but not Max: 297  (0,0)(0,0)(0,0)(0,0)(1,0)
+  Std 1 Max 1 H0 1 H1 0: 115  (0,0)(1,1)(2,0)(3,1)
+  Std 1 Max 1 H0 1 H1 1: 1170  (0,0)
+  neither Std nor Max: 4198  (0,0)(0,0)(0,0)(0,0)(0,0)(1,0)
+  Max+H1 (B) => H1(B[n]): 1649 ok, 189 fail (0,0)(1,1)(2,1) std n=1 -> (0,0)(1,1)(2,0)(3,1)
+  Max(B) => Max(B[n]): 2031 ok, 0 fail 
+rows 3, columns <= 5, standard 5119
+  H0 but not Max: 1696  (0,0,0)(0,0,0)(0,0,0)(0,0,0)(1,0,0)
+  Std 1 Max 1 H0 1 H1 0: 159  (0,0,0)(1,1,0)(2,0,0)(3,1,0)
+  Std 1 Max 1 H0 1 H1 1: 1213  (0,0,0)
+  neither Std nor Max: 3747  (0,0,0)(0,0,0)(0,0,0)(0,0,0)(1,0,0)
+  Max+H1 (B) => H1(B[n]): 1482 ok, 446 fail (0,0,0)(1,1,0)(2,1,0) std n=1 -> (0,0,0)(1,1,0)(2,0,0)(3,1,0)
+  Max(B) => Max(B[n]): 2193 ok, 0 fail 
+rows 4, columns <= 4, standard 1062
+  H0 but not Max: 257  (0,0,0,0)(0,0,0,0)(0,0,0,0)(1,0,0,0)
+  Std 1 Max 1 H0 1 H1 0: 28  (0,0,0,0)(1,1,0,0)(2,0,0,0)(3,1,0,0)
+  Std 1 Max 1 H0 1 H1 1: 391  (0,0,0,0)
+  neither Std nor Max: 643  (0,0,0,0)(0,0,0,0)(0,0,0,0)(1,0,0,0)
+  Max+H1 (B) => H1(B[n]): 500 ok, 280 fail (0,0,0,0)(1,1,0,0)(2,1,0,0) std n=1 -> (0,0,0,0)(1,1,0,0)(2,0,0,0)(3,1,0,0)
+  Max(B) => Max(B[n]): 836 ok, 0 fail 
