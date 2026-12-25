@@ -47,7 +47,7 @@ A contradiction (a class above itself, two standard matrices in one class) would
 - The 5 pairs "only ≤" for N = 2 are strict too [hand]. They are B(0,0)(1,1) and (0,0)B⁺(1,0), with B⁺ = B one step higher, so that a ≤₁ everything in B⁺ and a ≤₁ the last point. Two uses of R below a give B, then (0,0)(1,1), and a on top. The program would need more than 7 points.
 - For N = 4, K = 5 is only one more than L = 4; the same margin left 49 pairs for N = 3 before T⁺ and 42 after it, and K = 6 left none.
 
-**Controls.** N = 1: the exact values by Carlson's recurrence (`scratch/c1.py`, with `r1.py` of `patterns-matrices`) are 84 different ones for the 196 patterns with at most 6
+**Controls** (as of stage 2; for N = 2 see section 7). N = 1: the exact values by Carlson's recurrence (`scratch/c1.py`, with `r1.py` of `patterns-matrices`) are 84 different ones for the 196 patterns with at most 6
 points, as many as classes. N = 2: the arithmetic of Carlson and Wilken was **not** used. It was not needed to settle a pair, but there is no independent check of the numbers for N ≥ 2 other than that no contradiction occurred and
 that the rules are proved.
 
@@ -78,7 +78,7 @@ Between x ≤₃ y, T finds pairs ≤₃, but only T⁺ says that x ≤₂ holds
 - Termination is C_N itself; no bound for the size of the search is known. In the tests K = L + 2 was enough, with the 5 exceptions above.
 - Normal forms: none are known for N ≥ 2. The standard matrices are not enough (`../walls3-matrices/NOTE.md`). The classes without a standard matrix met so far contain a point a with a ≤ₘ b directly before a source b with more relations.
 
-**State.** C₁ and C₂ are proved by hand (section 6), without normal forms. Not in Lean, read by nobody else. C₃ is open and not being worked on: it waits for the user's decision, with row 33 (H_N) of `lanes/main/BLOCKED-OPUS56.md`.
+**State.** C₁ and C₂ are proved by hand (section 6), without normal forms. Not in Lean, read by nobody else. C₃ is open.
 
 ## 5. What this gives for `HardWallConverseN 3`
 
@@ -94,7 +94,7 @@ written in the pattern, "true" = by the recursion for ≤₁, …, ≤_N (α ≤
 **6.1 Steps are exact.** After a step: (1) old points keep exactly their relations; (2) the copies have among themselves exactly the relations of the originals; (3) for z below the source point a: z ≤ₘ y′ iff z ≤ₘ y;
 (4) T⁺, a ≤ z < d: z ≤ₘ y″ iff z ≤ₘ d, m ≤ h−1 and a ≤ₘ y; (5) for an old w from the place p on: y′ ≤ₘ w iff p ≤ₘ w (or w = p), y ≤ₘ c, m < k, and for T⁺ also m ≤ h−2.
 These relations satisfy the laws, so nothing is added by closing. A law speaks of three points; with originals and a, c, d these are at most 6 points, and a step restricts to subsets. So a check of all patterns
-with at most 6 points proves it for all patterns of that order (`scratch/exact.py`; run in progress).
+with at most 6 points proves it for all patterns of that order (`scratch/exact.py`; N = 1: 5,187 steps, N = 2: 995,732 steps, none fails).
 
 **6.2 The limit.** Steps commute, since they never change what is there. Let M(P) be the union of a sequence of stages from P in which every possible step is done again and again. Then:
 (a) P ⊢ Q iff Q has a covering in M(P); P ⊢ Q⊕• iff it has one strictly below the last point t. (D and W can be done last.)
@@ -153,4 +153,27 @@ So T₁T₂ and T₂ prove each other, in every context, and each forest is equi
 
 `scratch/pq.cpp` is `po.cpp` with weakenings generated locally and reachability by bit sets; it reproduces all earlier numbers. Logs `scratch/pq1.log`, `pq2.log`.
 
-Runs in progress.
+| N, L | K | classes | pairs | strict | only ≤ | not compared |
+|---|---|---|---|---|---|---|
+| 1, 8 | 11 | 485 | 117,370 | 117,370 | 0 | 0 |
+| 2, 5 | 8 | 272 | 36,856 | 36,856 | 0 | 0 |
+| 2, 6 | 9 | 1,481 | 1,095,940 | 1,095,939 | 1 | 0 |
+| 3, 5 | 7 | 1,734 | 1,502,511 | 1,502,298 | 22 | 191 |
+| 3, 5 | 8 | 1,734 | 1,502,511 | 1,502,431 | 4 | 76 |
+| 4, 4 | 6 | 496 | 122,760 | 122,749 | 10 | 1 |
+
+These are all patterns up to L points, not samples. No contradiction occurred.
+- N = 2, 5 points: the 5 pairs done by hand in section 2 are now strict by program.
+- N = 2, 6 points: the one pair left is again B(0,0)(1,1) and (0,0)B⁺(1,0), with B = (0,0)(1,0)(2,1)(1,1). Two copies are needed at once, more than 9 points. By C₂ it is decided.
+- **N = 3, 5 points: 80 pairs are open.** They all contain one of four patterns, each with 20 pairs: (0,0,0)(1,1,0)(2,2,1)(3,1,1) followed by (3,3,0), (3,2,0) or (3,2,1), and (0,0,0)(1,1,0)(2,1,1)(2,2,1)(3,0,0).
+  Only P ⊢ A is found for them, with A = (0,0,0)(1,1,1) followed by (2,2,0), (2,1,0), (2,1,1), (2,0,0) in this order; the other 19 pairs of each are with patterns near A. Whether K is too small or a rule is missing is not known.
+
+**Control for N = 2 by the arithmetic of Carlson and Wilken** (`scratch/cw.py`, `cmp.py`). Source: G. Wilken, *Pure Σ₂-elementarity beyond the core* (arXiv 1710.01870), Definitions 3.61, 3.62, 3.69, 3.82 and Theorem 4.2 (statements used, proofs not checked).
+Each ordinal is coded by its tracking chain; order, ≤₁ and ≤₂ are read off the chains. No covering rule is used. What had to be transferred:
+- only ordinals below Γ₀. There the index sequences have length at most 2, the function χ is 0 on all indices, and the operators are μ_ε = ω^ξ and λ_ε = ε·ξ + ζ for ε = φ(ξ, η) in Veblen form (own computation from their Definitions 2.42, 2.45, 3.6);
+- only patterns with one root, since such a covering lies in one ≤₁-component; and none with a ≤₂ b ≤₁ c, a ≤₂ c, whose values start at Γ₀;
+- their recursion is the one here with rows ≤₁, ≤₂ (`RnWilken313.presents_rows`).
+
+The program lists all chains up to a size and takes the least covering in this list. So its values are upper bounds, exact only if the list is long enough. It reproduces the values named in the paper: ε₀·ω <₂ ε₀·(ω+1), the reach of ε_ω, φ(2,0)·ω² with two successors.
+- **Up to 4 points: 38 patterns, 22 different values, 22 classes; all 703 pairs agree** (659 strict, 44 equal). Patterns for which the list holds no covering are left out.
+- 5 points: a first run (149 patterns) had lists that were too short, down to cost 6: 120 of 11,026 pairs differed, all where a value was too high, e.g. ε₁ for ε₀. A run with longer lists is going on.

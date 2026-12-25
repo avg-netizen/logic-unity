@@ -167,7 +167,7 @@ def least(P,p1,p2,succ,M):
     return min(st.values())
 def cname(c): return '('+', '.join('('+', '.join(name(x) for x in a)+')' for a in c)+')'
 def struct(F,C,mx):
-    L=None
+    L=None # a list cut at cost C gives upper bounds only; the cost used is printed
     while L is None and C>0: L=build(F,C,mx,CAP); C-=1
     L=sorted(L,key=functools.cmp_to_key(lambda x,y: -1 if less(x,y) else (0 if x==y else 1)))
     assert all(less(L[i],L[i+1]) and not less(L[i+1],L[i]) for i in range(len(L)-1))
@@ -190,6 +190,7 @@ if __name__=='__main__':
     todo=[P for n in range(1,NN+1) for P in patterns(n) if all((0,j) in P[1] for j in range(1,n)) and not any((a,b) in P[2] and (b,c) in P[1] and (a,c) in P[2] for a in range(n) for b in range(n) for c in range(n))]
     print('first indices',len(Fs),'patterns',len(todo),flush=True); seen=0
     for f,F in enumerate(Fs):
+        for g in (cp,cm,prin,ords,prinw): g.cache_clear()
         L,p1,p2,succ,c=struct(F,C,NN); rest=[]
         for P in todo:
             v=least(P,p1,p2,succ,len(L))

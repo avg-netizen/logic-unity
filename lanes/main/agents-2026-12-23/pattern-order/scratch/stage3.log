@@ -1,0 +1,8 @@
+N 1 K 6 patterns 195, steps 5187, not exact 0
+bigrun: exit 0, peak 10 MB
+N 2 K 6 patterns 5482, steps 995732, not exact 0
+bigrun: exit 0, peak 12 MB
+bigrun: exit 0, peak 72 MB
+bigrun: exit 0, peak 8972 MB
+patterns compared 38 different values 22 classes 22 pairs: strict 659 equal 44 differ 0
+Terminated                 sleep 2

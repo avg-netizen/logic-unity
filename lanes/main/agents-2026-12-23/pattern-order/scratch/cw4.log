@@ -1,0 +1,141 @@
+first indices 102 patterns 40
+(0,0) 0 0 ((1))
+# 1 chains 1 cost 8 left 39
+(0,0)(1,0) 1 1 ((w), (1))
+# w chains 2 cost 8 left 38
+(0,0)(1,0)(1,0) 2 2 ((w^(2)), (2))
+# w^(2) chains 3 cost 8 left 37
+(0,0)(1,0)(1,0)(1,0) 3 3 ((w^(3)), (3))
+# w^(3) chains 4 cost 8 left 36
+# w^(4) chains 5 cost 8 left 36
+(0,0)(1,0)(2,0) 5 10 ((w^(w)), (w), (1))
+(0,0)(1,0)(1,0)(2,0) 5 10 ((w^(w)), (w), (1))
+# w^(w) chains 11 cost 8 left 34
+(0,0)(1,0)(2,0)(1,0) 6 11 ((w^(w+1)), (w+1))
+# w^(w+1) chains 12 cost 8 left 33
+# w^(w+2) chains 13 cost 8 left 33
+# w^(w.2) chains 19 cost 8 left 33
+(0,0)(1,0)(2,0)(2,0) 9 30 ((w^(w^(2))), (w^(2)), (2))
+# w^(w^(2)) chains 31 cost 8 left 32
+# w^(w^(2)+1) chains 32 cost 8 left 32
+# w^(w^(3)) chains 54 cost 8 left 32
+(0,0)(1,0)(2,0)(3,0) 12 95 ((w^(w^(w))), (w^(w)), (w), (1))
+# w^(w^(w)) chains 96 cost 8 left 31
+# w^(w^(w)+1) chains 97 cost 8 left 31
+# w^(w^(w+1)) chains 134 cost 8 left 31
+# w^(w^(w^(2))) chains 219 cost 8 left 31
+# w^(w^(w^(w))) chains 345 cost 8 left 31
+(0,0)(1,1) 17 1340 ((e(0), w), (e(0)))
+(0,0)(1,0)(1,1) 17 1340 ((e(0), w), (e(0)))
+(0,0)(1,0)(2,1) 17 1340 ((e(0), w), (e(0)))
+(0,0)(1,0)(1,0)(1,1) 17 1340 ((e(0), w), (e(0)))
+(0,0)(1,0)(1,0)(2,1) 17 1340 ((e(0), w), (e(0)))
+(0,0)(1,0)(2,0)(1,1) 17 1340 ((e(0), w), (e(0)))
+(0,0)(1,0)(2,0)(2,1) 17 1340 ((e(0), w), (e(0)))
+(0,0)(1,0)(2,0)(3,1) 17 1340 ((e(0), w), (e(0)))
+# e(0) chains 1341 cost 8 left 23
+(0,0)(1,0)(2,1)(1,0) 18 954 ((w^(e(0)+1)), (e(0)+1))
+# w^(e(0)+1) chains 955 cost 8 left 22
+# w^(e(0)+2) chains 956 cost 8 left 22
+# w^(e(0)+w) chains 962 cost 8 left 22
+# w^(e(0).2) chains 1110 cost 8 left 22
+# w^(w^(e(0)+1)) chains 1170 cost 8 left 22
+(0,0)(1,0)(2,1)(1,1) 23 2720 ((e(1), w), (e(1)))
+# e(1) chains 2721 cost 8 left 21
+# w^(e(1)+1) chains 1714 cost 8 left 21
+# e(2) chains 3335 cost 8 left 21
+# e(3) chains 3547 cost 8 left 21
+(0,0)(1,1)(1,0) 27 3641 ((e(w), w), (e(w)+1))
+(0,0)(1,0)(1,1)(1,0) 27 3641 ((e(w), w), (e(w)+1))
+(0,0)(1,0)(2,1)(2,0) 27 3641 ((e(w), w), (e(w)+1))
+# e(w) chains 3642 cost 8 left 18
+# e(w+1) chains 3856 cost 8 left 18
+(0,0)(1,1)(1,0)(1,0) 29 3978 ((e(w^(2)), w), (e(w^(2))+2))
+# e(w^(2)) chains 3979 cost 8 left 17
+(0,0)(1,1)(1,0)(2,0) 30 4118 ((e(w^(w)), w), (e(w^(w))+w), (1))
+# e(w^(w)) chains 4119 cost 8 left 16
+(0,0)(1,1)(1,0)(2,1) 31 4427 ((e(e(0)), w), (e(e(0))+e(0), w), (e(0)))
+# e(e(0)) chains 4428 cost 8 left 15
+# e(e(0)+1) chains 4579 cost 8 left 15
+# e(e(1)) chains 4900 cost 8 left 15
+(0,0)(1,1)(1,1) 34 5607 ((phi(2,0), w^(2)), (phi(2,0).2))
+(0,0)(1,0)(1,1)(1,1) 34 5607 ((phi(2,0), w^(2)), (phi(2,0).2))
+(0,0)(1,0)(2,1)(2,1) 34 5607 ((phi(2,0), w^(2)), (phi(2,0).2))
+(0,0)(1,1)(1,0)(1,1) 34 5607 ((phi(2,0), w^(2)), (phi(2,0).2))
+# phi(2,0) chains 5608 cost 8 left 11
+# w^(phi(2,0)+1) chains 3371 cost 8 left 11
+# phi(2,1) chains 6471 cost 8 left 11
+# phi(2,2) chains 6735 cost 8 left 11
+(0,0)(1,1)(1,1)(1,0) 38 6837 ((phi(2,w), w^(2)), (phi(2,w).2+1))
+# phi(2,w) chains 6838 cost 8 left 10
+# phi(2,e(0)) chains 7043 cost 8 left 10
+(0,0)(1,1)(1,1)(1,1) 40 7440 ((phi(3,0), w^(3)), (phi(3,0).3))
+# phi(3,0) chains 7441 cost 8 left 9
+# phi(3,1) chains 7712 cost 8 left 9
+# phi(4,0) chains 7966 cost 8 left 9
+(0,0)(1,1)(2,0) 43 8364 ((phi(w,0), w^(w)), (w^(phi(w,0)+1)), (1))
+(0,0)(1,0)(1,1)(2,0) 43 8364 ((phi(w,0), w^(w)), (w^(phi(w,0)+1)), (1))
+(0,0)(1,0)(2,1)(3,0) 43 8364 ((phi(w,0), w^(w)), (w^(phi(w,0)+1)), (1))
+(0,0)(1,1)(1,1)(2,0) 43 8364 ((phi(w,0), w^(w)), (w^(phi(w,0)+1)), (1))
+# phi(w,0) chains 8365 cost 8 left 5
+# w^(phi(w,0)+1) chains 4914 cost 8 left 5
+# phi(w,1) chains 9385 cost 8 left 5
+# phi(w,2) chains 9679 cost 8 left 5
+(0,0)(1,1)(2,0)(1,0) 47 9785 ((phi(w,w), w^(w)), (w^(phi(w,w)+1)+1))
+# phi(w,w) chains 9786 cost 8 left 4
+# phi(w,e(0)) chains 9988 cost 8 left 4
+(0,0)(1,1)(2,0)(1,1) 49 10470 ((phi(w+1,0), w^(w+1)), (w^(phi(w+1,0)+1)+phi(w+1,0)))
+# phi(w+1,0) chains 10471 cost 8 left 3
+# phi(w+1,1) chains 10772 cost 8 left 3
+# phi(w+2,0) chains 11045 cost 8 left 3
+# phi(w.2,0) chains 11259 cost 8 left 3
+# phi(w^(2),0) chains 11541 cost 8 left 3
+# phi(w^(2),1) chains 11846 cost 8 left 3
+# phi(w^(2)+1,0) chains 12121 cost 8 left 3
+# phi(w^(3),0) chains 12401 cost 8 left 3
+# phi(w^(w),0) chains 12755 cost 8 left 3
+# phi(w^(w),1) chains 13064 cost 8 left 3
+# phi(w^(w)+1,0) chains 13341 cost 8 left 3
+# phi(w^(w+1),0) chains 13635 cost 8 left 3
+# phi(w^(w^(2)),0) chains 14003 cost 8 left 3
+# phi(w^(w^(w)),0) chains 14403 cost 8 left 3
+(0,0)(1,1)(2,0)(2,0) 63 16012 ((phi(e(0),0), e(0)), (w^(phi(e(0),0)+2)), (2))
+# phi(e(0),0) chains 16061 cost 8 left 2
+# w^(phi(e(0),0)+1) chains 8730 cost 8 left 2
+# phi(e(0),1) chains 17408 cost 8 left 2
+# phi(e(0),2) chains 17764 cost 8 left 2
+# phi(e(0),w) chains 17884 cost 8 left 2
+# phi(e(0),e(0)) chains 18103 cost 8 left 2
+# phi(e(0)+1,0) chains 19289 cost 8 left 2
+# phi(e(0)+1,1) chains 19663 cost 8 left 2
+# phi(e(0)+2,0) chains 19983 cost 8 left 2
+# phi(e(0)+w,0) chains 5588 cost 7 left 2
+# phi(e(0).2,0) chains 5677 cost 7 left 2
+# phi(w^(e(0)+1),0) chains 5736 cost 7 left 2
+# phi(e(1),0) chains 5947 cost 7 left 2
+# phi(e(1),1) chains 6042 cost 7 left 2
+# phi(e(1)+1,0) chains 6162 cost 7 left 2
+# phi(e(2),0) chains 6285 cost 7 left 2
+# phi(e(w),0) chains 6405 cost 7 left 2
+# phi(e(e(0)),0) chains 6620 cost 7 left 2
+# phi(phi(2,0),0) chains 6885 cost 7 left 2
+# phi(phi(2,0),1) chains 6982 cost 7 left 2
+# phi(phi(2,0)+1,0) chains 7109 cost 7 left 2
+# phi(phi(2,1),0) chains 7243 cost 7 left 2
+# phi(phi(3,0),0) chains 7455 cost 7 left 2
+# phi(phi(w,0),0) chains 7697 cost 7 left 2
+# phi(phi(w,0),1) chains 7796 cost 7 left 2
+# phi(phi(w,0)+1,0) chains 7929 cost 7 left 2
+# phi(phi(w,1),0) chains 8066 cost 7 left 2
+# phi(phi(w+1,0),0) chains 8287 cost 7 left 2
+# phi(phi(w^(2),0),0) chains 8500 cost 7 left 2
+# phi(phi(w^(w),0),0) chains 8729 cost 7 left 2
+# phi(phi(e(0),0),0) chains 9169 cost 7 left 2
+# phi(phi(e(0),0),1) chains 9270 cost 7 left 2
+# phi(phi(e(0),0)+1,0) chains 9411 cost 7 left 2
+# phi(phi(e(0),1),0) chains 9551 cost 7 left 2
+# phi(phi(e(0)+1,0),0) chains 9783 cost 7 left 2
+# phi(phi(e(1),0),0) chains 10130 cost 7 left 2
+# phi(phi(phi(2,0),0),0) chains 10512 cost 7 left 2
+# phi(phi(phi(w,0),0),0) chains 10845 cost 7 left 2
+# phi(phi(phi(e(0),0),0),0) chains 11352 cost 7 left 2
