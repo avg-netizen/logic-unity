@@ -221,7 +221,7 @@ With Lemma 2, N ∪ {v}, closed under sums, is again a model in 𝕂ⱼ, and N�
 
 ### 5.7 What is used, and three checks
 
-*Theorems on β₂-models.* Π¹₂-CA₀ is equivalent to strong Σ¹₂-DC₀, and this to "every set lies in a coded β₂-model" [source: arXiv 2209.04082, section 1.1, and arXiv 2411.17415, Theorem 2.7; both refer to Simpson's book, VII.7, which we did not open]. The choice of all certificates at once, and the recursion in Lemma 4, need no more than this.
+*Theorems on β₂-models.* Π¹₂-CA₀ is equivalent to strong Σ¹₂-DC₀, and this to "every set lies in a coded β₂-model" [source: arXiv 2209.04082, section 1.1, and arXiv 2411.17415, Theorem 2.7; both refer to Simpson's book, VII.7, which we did not open]. The choice of all certificates at once, and the recursion in Lemma 4, need no more than this. For the version in Lean the count is written out lemma by lemma [hand, N:count-two]: k coded β₂-models, one for each point; all other steps in ACA₀, with Σ¹₁ choice once. The same note proves the theorem on β₂-models from Kondo's uniformization theorem.
 
 *Checks.*
 - The number of β₂-models grows with k. The proof does not give all k at once inside Π¹₂-CA₀, as it must not.

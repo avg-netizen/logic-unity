@@ -59,9 +59,9 @@ C_k is the pattern of k indecomposable points in which each earlier one is ≤�
 
 `Refl`: for each state (T, X) of the construction there is a set M that contains T, with `Agr M T X`.
 
-*In second-order arithmetic* [hand]. "Q is illegal" is Σ¹₁, "N is a model" is Σ¹₂, so both questions are Σ¹₂ with parameters N, T, Q. A coded β₂-model that contains T gives such an M. So one step costs exactly one use of "every set lies in a coded β₂-model", which Π¹₂-CA₀ proves [as quoted in `../kappa-upper/NOTE.md`]. For a single k there are k steps. No chain M₁ ∈ M₂ ∈ … has to be fixed in advance: this form is a little simpler than section 2.4 of the hand proof.
+*In second-order arithmetic* [hand]. "Q is illegal" is Σ¹₁, "N is a model" is a conjunction of a Π¹₁ and a Σ¹₁ formula, so both questions are Σ¹₂ with parameters N, T, Q. A coded β₂-model that contains T gives such an M. So one step costs exactly one use of "every set lies in a coded β₂-model", which Π¹₂-CA₀ proves [as quoted in `../kappa-upper/NOTE.md`]. For a single k there are k steps. No chain M₁ ∈ M₂ ∈ … has to be fixed in advance: this form is a little simpler than section 2.4 of the hand proof.
 
-*Not checked by a machine:* that the other steps (free extensions, unions, Lemma 4) are formalizable in Π¹₂-CA₀. The free extension is arithmetical in N, and the unions are arithmetical in the code of M. The collapse to ordinals is used only in Lean; in the theory one works with codes.
+*Not checked by a machine:* that the other steps (free extensions, unions) are formalizable in Π¹₂-CA₀. This is written out lemma by lemma in `../count-two/NOTE.md` [hand]: they need only ACA₀, and Σ¹₁ choice once. Lemma 4 is not used by `ck_wf`. The free extension is arithmetical in N, and the unions are arithmetical in the code of M. The collapse to ordinals is used only in Lean; in the theory one works with codes.
 
 ## 4. What the Lean version changed
 
