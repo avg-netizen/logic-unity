@@ -6,7 +6,7 @@ Question: lane B proved by hand (`../additive-rows/NOTE.md`, sections 2, 3) that
 
 ## Weak points first
 
-* By hand, one reader (the author). No Lean. The programs test only the facts on matrices, not the reflection.
+* The theorem is by hand, one reader (the author). In Lean are only the facts on ancestors and the copying lemma (section 6). The programs test only the facts on matrices, not the reflection.
 * For n ≤ 2 this is lane B's proof; I read it for this and found no error. What is new is section 3, the case of a bad root in row ≥ 4, and that the other parts do not use n ≤ 2.
 * Relations and core are those of our Lean: ≤ₖ is Σₖ-elementarity in the language 0, +, ≤, ≤₁, …, ≤ₙ with the graph of + on the segment, for all n (`presents (· ≤ n) true`); the core is `canonicalCore n true`. For n ≥ 3 the paper used for n = 2 (Carlson 2009) is not enough, and it is not used here.
 * Nothing is said about outside sizes for four or more rows.
@@ -80,10 +80,12 @@ What would fail: with a <ₖ₋₁ t only, Φ is one quantifier too strong. This
 * n = 1: no, by the known size, as the order says. Section 1 shows it for the nearest idea: "last <₁ last" is row 2 again.
 * n = 2: open. A fourth row ρ ⊆ ⊲₃ would need in the step, for a = last(f(r)) and t = last(c): for all η, p < t with p <₂ t there is a copy D* of D in (η, t) with p <₂ s* whenever a ≤₂ s. In a this is true by (R1). To pass it to t is Π₃, while a <₂ t gives only Π₂. So the exact demand on ρ is that it passes this one kind of Π₃ statements from a to t. I found no relation definable from ≤₁, ≤₂ and + that does so and that is present in the core; the iteration of last terms (last term of the exponent, and so on) gives no elementarity, and I do not see how it could help. That there is none is not shown.
 
-## 6. For a Lean proof
+## 6. What is in Lean
 
-`CP_iff` and the class `Sg` are there for all n and for addition. New against `additive-lean` would be one lemma, (R2) for all k, in place of its `copy_two`: the same statement with the extra hypothesis `R i p t` (i < k) and the extra conclusion `R i p (last (u' j))` whenever `R i a (last (u j))` or `last (u j) = a`. The step then runs as for n = 2. Target: `Ordinal.type (PatMat.StdLt (n+1)) ≤ canonicalCoreType n true` for n ≥ 1.
+* `RoadPatMatAddF4` [Lean]: (F1) `anc_bad`, (F2) `anc_bad_left`, (F4) `copy_first`, for all numbers of rows.
+* `RoadPatMatAddTop` [Lean], on lane F's `RoadPatMatAddDiag` and `RoadPatMatAddRefl`: (R2) for all k ≥ 2, `dg_top` for finite diagrams with sums and `copy_top` for the relations `T R q`. The clause with the points p <_q c, q < k, is the one of section 3.
+* Not in Lean at this commit: the step and the theorem. They belong to `../additive-lean` (lane B; the step is stated for all N there). Target: `Ordinal.type (PatMat.StdLt (n+1)) ≤ canonicalCoreType n true` for n ≥ 1.
 
 ## 7. Files
 
-`scratch/check_rows4.py`, `scratch/check_rows4.log`.
+`scratch/check_rows4.py`, `scratch/check_rows4.log`, `scratch/run.sh`.
