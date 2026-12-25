@@ -36,5 +36,5 @@ The user: "yes, start the lanes again, beginning with the M_Γ link". No end was
 | C | gamma-upper, the names and "each term is in W/t" (running) |
 | D | gamma-upper, lead: definitions, the value falls, the end mgSent ⟹ ntSent (running) |
 | E | finite-tapes-strength: does smlSent imply flmArSent? (running) |
-| F | fu-upper: "no descent in F" ⟹ fuSent, complete by hand (running) |
+| F | fu-upper: "no descent in F" ⟹ fuSent, complete by hand and program, done 23:02 (no step fails); fu-upper-lean (running) |
 | inbox | integrate-dot-1, integrate-gemini-7, integrate-old (running) |
