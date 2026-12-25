@@ -1,6 +1,6 @@
 # KT(Σ) is equivalent to the well-order of K⁺, the system K with its three members w₀, w₁, w₂
 
-25 December 2026 · Claude (Opus 5.6), subagent · claim `kt-upper` · [by hand; each lemma tested by program, `scratch/upper_k.py`; Lean: see `NOTE.md`]
+25 December 2026 · Claude (Opus 5.6), subagent · claim `kt-upper` · [proved in Lean, `Uni.kt_iff_kp`, see `NOTE.md`; each lemma tested by program, `scratch/upper_k.py`; no second reader yet]
 
 **Theorem.** RCA₀ proves: KT(Σ) ⟺ no sequence in K⁺ descends.
 
@@ -13,7 +13,7 @@ KT(Σ), in Lean `ktSent`: each sequence of trees over Σ has i < j with t_i embe
 
 **The three members are needed for this proof.** Take t = b₀(a₃,x,y). The trees in which t is not embedded include all b₀(u,∗,∗) with a₃ not in u. So "all trees over a₀, a₁, a₂, with all four symbols" stands inside a box, and it needs a value. That class still has all four symbols with free places. Its value must be above the values of all classes that lack one symbol, that is, above all values of stage 3: this is w₂. The classes over two and one constants give w₁ and w₀.
 
-**For the short K the equivalence is not to be expected.** All of K lies below w₀: induction on the expression; for ⟨n;p,q;s⟩, n ≤ 3, all parts are below w₀, so (d1) decides. So K and K⁺ are related as F and K are, and as M_Γ and F are (`Gts.OrdAG.full`, `Gts.OrdBG.full`): there the well-order of the shorter system does not give that of the longer one in ACA₀ with induction for all formulas. By the method of those modules the same is expected for K and K⁺, and then `kkSent` does not give `ktSent` in that theory. *This is an expectation by analogy; it is not proved here, and nothing below uses it.*
+**For the short K the equivalence fails over ACA₀ with induction for all formulas** [Lean, `Gts.OrdCG.full`; no second reader yet]. All of K lies below w₀ (`Ktp.kk_w0`): induction on the expression; for ⟨n;p,q;s⟩, n ≤ 3, all parts are below w₀, so (d1) decides. So K and K⁺ are related as F and K are, and as M_Γ and F are (`Gts.OrdAG.full`, `Gts.OrdBG.full`), and the method of those modules applies: this theory derives neither the well-order of K⁺ nor KT(Σ) from the well-order of K. So w₀, w₁, w₂ cannot all be left out. Whether w₀ alone, or w₀ and w₁, would be enough is not known. Nothing below uses this paragraph.
 
 ## 2. KT(Σ) ⟹ no descent in K⁺
 

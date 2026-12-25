@@ -1,0 +1,6 @@
+info: LogicUnity/CrossRepo/RoadWeakBaseSepRed.lean:627:0: 'LogicUnity.CrossRepo.WeakBase.Sep.con_of_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7273/7274] Replayed LogicUnity.CrossRepo.RoadWeakBaseKtUpSen
+info: LogicUnity/CrossRepo/RoadWeakBaseKtUpSen.lean:60:0: 'LogicUnity.CrossRepo.WeakBase.Uni.kp_kt_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadWeakBaseKtUpSen.lean:61:0: 'LogicUnity.CrossRepo.WeakBase.Uni.kt_iff_kp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (7274 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 58276 kB
