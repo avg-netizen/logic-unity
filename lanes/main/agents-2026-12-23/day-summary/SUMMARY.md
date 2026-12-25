@@ -43,7 +43,6 @@ From 23 December 22:09 to 24 December 22:10 CST. **State of this page: 24 Decemb
 | Lane | Question | State |
 |---|---|---|
 | `patterns-lean` | Point 8 in Lean | The map between terms and patterns is in Lean, on ℕ and in models of RCA₀. The equivalences as sentences are not |
-| `last-build` | A full build of all modules | Not run since 17:40; prepared in N:last-build |
 
 **Interruptions.** The memory and the swap of the computer were used up at 20:16, at 21:02 and from 21:12 to 21:22. The first time a helper script of one of our lanes had a part in it. At 21:22 all our Lean runs were stopped.
 
@@ -203,7 +202,7 @@ At 21:23, for all agents on this branch. `bash lanes/main/agents-2026-12-23/day-
 | commits | 1191 | `git rev-list --count 1d835ea..e858abb -- .` |
 | new Lean files | 1067: 894 `Road*`, 47 `Gemini*`, 124 `Dot*`, 2 others | `git diff --diff-filter=A --no-renames --name-only 1d835ea e858abb -- lean` |
 | stops by a safeguard | 10 (rows 23 to 32) | `counts.sh` |
-| last full build | 16466 jobs, exit 0, at commit 4ad90e5 (17:40) | `cat lanes/main/agents-2026-12-23/unprovable-rest/scratch/build-tail.txt` |
+| last full build | 16705 jobs, exit 0, at commit e6750b9 (22:26); 2063 own modules in one import, no name clash, no axiom besides propext, Classical.choice, Quot.sound; unchanged modules came from earlier builds; no kernel replay | `cat lanes/main/agents-2026-12-23/last-build/scratch/{build-tail.txt,All.log,scan.log}` |
 | own modules that import together | 1824, with the three usual axioms only | `wc -l lanes/main/agents-2026-12-23/unprovable-rest/scratch/own.txt` |
 
-New files are files filed in this time. Many `Dot*` and `Gemini*` files were written earlier and are not all checked; `PROVISIONAL-GEMINI.md` says which. Modules after 4ad90e5 were built one by one, not yet in a full build.
+New files are files filed in this time. Many `Dot*` and `Gemini*` files were written earlier and are not all checked; `PROVISIONAL-GEMINI.md` says which. Modules after e6750b9 (`patterns-lean`) are not in the full build.
