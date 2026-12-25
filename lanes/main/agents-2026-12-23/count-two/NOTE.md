@@ -156,7 +156,7 @@ T need not prove anything on R₂⁺, on the core, or uniformly in k. The proofs
 | Fact | Status |
 |---|---|
 | The core is bounded by the last points of the least copies of the C_k | [Lean] `RoadChainsTwo.core_two_lt_iff` for the elementary relations; Carlson 14.10 for his |
-| Ω(L_k) is Carlson's generated order, and this is an initial segment of R₂⁺ that contains the least copy of C_k | [source] Carlson 2009, 14.8, 14.9; for the order as defined in Lean this is lane C's bridge, **not checked here** |
+| Ω(L_k) is Carlson's generated order, and this is an initial segment of R₂⁺ that contains the least copy of C_k | [source] Carlson 2009, 14.8, 14.9; for the order as defined in Lean this is lane C's bridge, not checked here; since then in Lean, `../core-two-generated/NOTE.md` |
 | The two readings of ≤₁, ≤₂ have isomorphic cores | [source] arXiv 1104.1686, Corollaries 0.8, 0.9; hypotheses [Lean] `RoadCarlson.hyp_canon` |
 
 With them every point of the core lies below some type of Ω(L_k), so below |T|. Hence Core(R₂⁺) ≤ |T|.
