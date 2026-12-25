@@ -1,0 +1,11 @@
+ℹ [5635/5635] Built LogicUnity.CrossRepo.RoadWalls3Values (3.2s)
+info: LogicUnity/CrossRepo/RoadWalls3Values.lean:239:0: 'LogicUnity.CrossRepo.RoadWalls3Values.Exact.hardWall_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadWalls3Values.lean:240:0: 'LogicUnity.CrossRepo.RoadWalls3Values.Exact.core_isLeast' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadWalls3Values.lean:241:0: 'LogicUnity.CrossRepo.RoadWalls3Values.Exact.exists_copy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadWalls3Values.lean:242:0: 'LogicUnity.CrossRepo.RoadWalls3Values.lhB_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadWalls3Values.lean:243:0: 'LogicUnity.CrossRepo.RoadWalls3Values.core_isLeast_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadWalls3Values.lean:244:0: 'LogicUnity.CrossRepo.RoadWalls3Values.wallSup_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadWalls3Values.lean:245:0: 'LogicUnity.CrossRepo.RoadWalls3Values.epsilon_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadWalls3Values.lean:246:0: 'LogicUnity.CrossRepo.RoadWalls3Values.post_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (5635 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 297348 kB
