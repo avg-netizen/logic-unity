@@ -1,0 +1,19 @@
+ℹ [4084/4088] Replayed LogicUnity.CrossRepo.RoadWalls3LevelsBase
+info: LogicUnity/CrossRepo/RoadWalls3LevelsBase.lean:337:0: 'LogicUnity.CrossRepo.RoadWalls3Levels.no_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadWalls3LevelsBase.lean:338:0: 'LogicUnity.CrossRepo.RoadWalls3Levels.Cofp.reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [4085/4088] Replayed LogicUnity.CrossRepo.RoadWalls3LevelsGeo
+info: LogicUnity/CrossRepo/RoadWalls3LevelsGeo.lean:451:0: 'LogicUnity.CrossRepo.RoadWalls3Levels.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [4086/4088] Replayed LogicUnity.CrossRepo.RoadWalls3LevelsReal
+info: LogicUnity/CrossRepo/RoadWalls3LevelsReal.lean:238:0: 'LogicUnity.CrossRepo.RoadWalls3Levels.Real.map' depends on axioms: [propext, choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadWalls3LevelsReal.lean:239:0: 'LogicUnity.CrossRepo.RoadWalls3Levels.Real.low' depends on axioms: [propext, choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadWalls3LevelsReal.lean:240:0: 'LogicUnity.CrossRepo.RoadWalls3Levels.exists_real' depends on axioms: [propext, choice, Quot.sound]
+⚠ [4087/4088] Replayed LogicUnity.CrossRepo.RoadWalls3LevelsStep
+warning: LogicUnity/CrossRepo/RoadWalls3LevelsStep.lean:291:41: Variable name `F` is not explicitly referenced.
+info: LogicUnity/CrossRepo/RoadWalls3LevelsStep.lean:366:0: 'LogicUnity.CrossRepo.RoadWalls3Levels.Geo.next' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadWalls3LevelsStep.lean:367:0: 'LogicUnity.CrossRepo.RoadWalls3Levels.Geo.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadWalls3LevelsStep.lean:368:0: 'LogicUnity.CrossRepo.RoadWalls3Levels.Cnt.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [4088/4088] Built LogicUnity.CrossRepo.RoadWalls3LevelsFull (2.9s)
+info: LogicUnity/CrossRepo/RoadWalls3LevelsFull.lean:198:0: 'LogicUnity.CrossRepo.RoadWalls3Levels.full_level' depends on axioms: [propext, choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadWalls3LevelsFull.lean:199:0: 'LogicUnity.CrossRepo.RoadWalls3Levels.next_period' depends on axioms: [propext, choice, Quot.sound]
+Build completed successfully (4088 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 240364 kB
