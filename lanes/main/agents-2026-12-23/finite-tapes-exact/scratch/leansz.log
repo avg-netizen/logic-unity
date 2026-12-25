@@ -1,0 +1,2 @@
+steps 12041 deepest 7 codes 43655 wrong {'Ft': 0, 'Qt': 0, 'cd': 0, 'Mq': 0, 'val': 0} | ratio Ft 3.00 ratio Qt 6.82 | control "codes grow by at most 1": wrong 29051 | list of removed labels / set, in cells: up to 1.6
+steps 11900 deepest 7 codes 43071 wrong {'Ft': 0, 'Qt': 0, 'cd': 0, 'Mq': 0, 'val': 0} | ratio Ft 2.88 ratio Qt 6.86 | control "codes grow by at most 1": wrong 28616 | list of removed labels / set, in cells: up to 1.5

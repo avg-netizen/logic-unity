@@ -1,0 +1,9 @@
+ℹ [7429/7430] Replayed LogicUnity.CrossRepo.RoadWeakBaseFinNmLab
+info: LogicUnity/CrossRepo/RoadWeakBaseFinNmLab.lean:274:0: 'LogicUnity.CrossRepo.WeakBase.FinTap.Hts.hc_quo' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadWeakBaseFinNmLab.lean:275:0: 'LogicUnity.CrossRepo.WeakBase.FinTap.Hts.hn_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadWeakBaseFinNmLab.lean:276:0: 'LogicUnity.CrossRepo.WeakBase.FinTap.Hts.ml_quo' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7430/7430] Built LogicUnity.CrossRepo.RoadWeakBaseFinGamFlm (2.8s)
+info: LogicUnity/CrossRepo/RoadWeakBaseFinGamFlm.lean:30:0: 'LogicUnity.CrossRepo.WeakBase.FinTap.flm_iff_smg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadWeakBaseFinGamFlm.lean:31:0: 'LogicUnity.CrossRepo.WeakBase.FinTap.smg_flm_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (7430 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 333428 kB
