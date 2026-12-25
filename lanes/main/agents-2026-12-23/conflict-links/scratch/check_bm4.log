@@ -1,0 +1,2 @@
+three rows, at most 7 columns: 2912 matrices, 8736 expansions, equal after removal of zero rows; injective: True
+(0000)(1111)[t] = (000)(111)...(ttt) for t <= 5
