@@ -1,0 +1,8 @@
+43:Build completed successfully (2974 jobs).
+44:EXIT 0 ; PEAK anonymous memory of a descendant: 452488 kB
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'LogicUnity.CrossRepo.RoadMatrixCovers.expansionsEnd_of_callsEnd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadMatrixCovers.infinite_calls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadMatrixCovers.standard_acc' depends on axioms: [propext, Classical.choice, Quot.sound]
