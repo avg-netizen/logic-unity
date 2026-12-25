@@ -49,3 +49,17 @@ if __name__=='__main__':
         pP(sh(p)); n+=1
     print('canonical trees parsed',n); 
     for r in sorted(TAIL): print('depth',r,'tails',len(TAIL[r]),[str(x).replace("'",'') for x in list(TAIL[r])[:3]])
+    # every part other than n contains c; no part n under g, k or in the first two places of f; n beside h?
+    rng=random.Random(9); n=0; cnt=Counter()
+    def has(t): return t=='c' or not isinstance(t,str) and any(has(x) for x in (t[2:] if t[0]=='k' else t[1:]))
+    def walk(t):
+        if isinstance(t,str): return
+        assert has(t)
+        for i,x in enumerate(t[2:] if t[0]=='k' else t[1:]):
+            if x=='n': cnt[t[0],i]+=1
+            walk(x)
+    while n<int(sys.argv[1]):
+        p=canon(rsrc(rng,3))
+        if len(str(p))>3000: continue
+        walk(pP(sh(p))); n+=1
+    print('parts other than n without c: 0; places of n:',dict(cnt))

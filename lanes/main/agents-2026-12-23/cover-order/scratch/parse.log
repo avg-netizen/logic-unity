@@ -1,0 +1,5 @@
+canonical trees parsed 6000
+depth 1 tails 1 ['(a, 0)']
+depth 2 tails 1 ['(b, 0, (a, 0), (a, 0), (a, 0))']
+depth 3 tails 1 ['(b, 0, (a, 0), (b, 0, (a, 0), (a, 0), (a, 0)), (a, 0))']
+parts other than n without c: 0; places of n: {('f', 2): 5696}
