@@ -1,4 +1,4 @@
-# On Conjecture 1 of "Non-dyadic Laver algebras"
+# A question on Conjecture 1 of "Non-dyadic Laver algebras"
 
 This text concerns J. P. Aguilera and M. Iannella, *Non-dyadic Laver algebras*, arXiv 2610.06106v1 (5 October 2026), section 5:
 
@@ -6,21 +6,25 @@ This text concerns J. P. Aguilera and M. Iannella, *Non-dyadic Laver algebras*, 
 >
 > **Conjecture 2.** For every a ≥ 2, there is n such that τⁿ(1) = a. Indeed, there are infinitely many such n.
 
+**The question.** Is Conjecture 1 meant with lim sup in place of lim, that is, "PA proves that the periods τⁿ(1) are unbounded"? We ask because the version with
+lim seems to conflict with the bound of Qi that the paper quotes on the page before, and with Conjecture 2.
+
 **Summary.**
 
-- As printed, Conjecture 1 fails: PA does not prove the limit (Theorem 1). The reason is that the sizes n = 2^m are among the n. For these sizes a
-  proof in PA would contradict Qi's bound, which the paper itself quotes.
-- The proof needs no large cardinal. It rests on Qi's published proof, and on two short lemmas that replace the two places where Qi uses
-  elementary embeddings in an essential way.
-- The limit itself is probably false. The computed values say so, and Conjecture 2 contradicts it. We have no proof that it is false.
-- The natural repair is lim sup in place of lim. The argument here says nothing against that version.
+- In the printed form, with lim, PA does not prove the statement (Theorem 1). The reason is that the sizes n = 2^m are among the n. For these sizes a
+  proof in PA would contradict Qi's bound.
+- The proof needs no large cardinal. It rests on Qi's proof, and on three short lemmas for the places where Qi uses elementary embeddings in an
+  essential way or quotes computations with them.
+- Whether the limit itself is true is a separate question, and open as far as we know. The computed values speak against it, and Conjecture 2 contradicts it.
+  We have no proof that it is false.
+- With lim sup in place of lim, nothing here speaks against the conjecture. Both its truth without large cardinals and its provability in PA stay open.
 
 ## 1. Notation
 
 S_n is the algebra on {1, …, n} with a⋆1 = a+1 for a < n, n⋆1 = 1, and a⋆(b+1) = (a⋆b)⋆(a+1) for a ≤ n and b < n (where n⋆1 = 1 is read for a = n).
 τⁿ(a) is the least p with a⋆p = n. The table is computed by a primitive recursion, so PA proves that S_n and τⁿ(1) exist for every n.
 
-For n = 2^m, S_n is the classical Laver table A_m, and τⁿ(1) is the usual period of its first row, a power of two (paper, introduction and Proposition 2.3).
+For n = 2^m, S_n is the classical Laver table A_m, and τⁿ(1) is the usual period of its first row, a power of two (by Proposition 2.4 of the paper it divides n).
 Let
 
 - **U** be the sentence "for every k there is m with τ^{2^m}(1) ≥ 2^k";
@@ -52,7 +56,7 @@ and uₙ₊₁ = 1⋆uₙ. If U holds, F is total. By their Lemma 4.3 and its co
 
 The provably total functions of PA are closed under primitive recursion, so **F is provably total in PA**. (F = 0, 1, 2, 4 at n = 0, 1, 2, 3.)
 
-*Step 4: Qi's bound.* By Theorem 2 below, U implies that F eventually exceeds every provably total function of PA. Apply this to F itself: F(n) > F(n) for
+*Step 4: Qi's bound.* By Theorem 2 below, U implies that F eventually exceeds every provably total function of PA. Apply this to F + 1: F(n) > F(n) + 1 for
 large n, a contradiction. ∎
 
 **Theorem 2** (Qi, with the hypothesis I3 weakened to U). If U holds, then F eventually exceeds every function that is provably total in PA.
@@ -66,8 +70,9 @@ Section 3 removes the assumption.
 
 ## 3. Qi's bound without I3
 
-Assume U. Dougherty and Jech (section 7) then construct an algebra of embeddings on the natural numbers: a set of strictly increasing functions on ω, closed
-under an application a·b and a composition, with cr(a·b) = a(cr b) and (a·b)(a(x)) = a(b(x)), in which every natural number is a critical point. An embedding a has a
+Assume U. Dougherty and Jech (section 7) then construct a "two-sorted embedding algebra" on the natural numbers. Its elements, called embeddings, are those of P_∞ (the
+algebra A_∞ closed under a composition as well) and an identity. Each embedding a acts on ω as a strictly increasing function, written x ↦ a(x); composition acts as composition
+of functions, and there is an application a·b with cr(a·b) = a(cr b) and (a·b)(a(x)) = a(b(x)). Every natural number is a critical point. An embedding a has a
 class [a]ₙ in Aₙ, with [a·b]ₙ = [a]ₙ⋆[b]ₙ, and cr(a) < n holds exactly when [a]ₙ ≠ 2ⁿ. The critical sequence of the generator is F(0), F(1), F(2), …
 
 We went through Qi's sections 2 and 3 and asked at each step what is used about embeddings of V_λ.
@@ -77,11 +82,8 @@ We went through Qi's sections 2 and 3 and asked at each step what is used about 
 | Lemmas 2.1, 2.3, 2.4, 2.8, 2.11; copying, completion, the operation E | a·b moves the critical sequence of b along a | the two laws above |
 | **Lemma 2.5** (Dougherty): m-lined θ₀, θ₁, θ₂ give θ₂ ≥ γ_{2^m} | a counting argument | Lemma A below |
 | **Lemma 2.27** (Steel; Theorem 2.2 of Dougherty's second paper): the order of induction is well-founded | elementarity | Lemma B below |
-| Lemma 3.1 (Dougherty): the images under the 11th left power j₍₁₁₎ | computations in the algebra | transferred by Dougherty and Jech, section 9 |
+| Lemma 3.1 (Dougherty): the images under the 11th left power j₍₁₁₎ | computations in the algebra | Lemma C below |
 | comparison with the hierarchy up to ε₀, and with PA (Weiermann) | ordinals only | no change |
-
-On the fourth line: Dougherty and Jech state that the main theorem of Dougherty's first paper (Ann. Pure Appl. Logic 65, 1993) and the stronger bounds of its later sections
-hold in any nontrivial embedding algebra, because their proofs use only the laws of such algebras.
 
 **Lemma A.** *Let c < t₀ < … < t_m. For each i = 1, …, m let some embedding kᵢ have critical point c, with kᵢ(c) = t_{i−1} and kᵢ(t_{i−1}) = tᵢ. Then the
 interval [c, t_m) contains at least 2^m critical points.*
@@ -94,15 +96,37 @@ interval [c, t_m) contains at least 2^m critical points.*
 *Proof.* In Aₙ one has x⋆y > x for x ≠ 2ⁿ (paper, Proposition 2.3(i)). By assumption [aᵢ]ₙ ≠ 2ⁿ for all i. So [a₀]ₙ < [a₁]ₙ < … < [a_r]ₙ are r+1
 different elements of {1, …, 2ⁿ − 1}. ∎
 
+**Lemma C** (Qi's Lemma 3.1). *Let j be the generator, j₍₁₎ = j, j₍ₙ₊₁₎ = j₍ₙ₎·j, and κ₀, κ₁, … = F(0), F(1), …. Put κ′ = j₍₇₎(κ₂), κ″ = j₍₁₁₎(κ₃), κ‴ = j₍₁₀₎(κ₃). Then
+j₍₁₁₎ maps κ₀, κ₁, κ₂, κ₃ to κ₂, κ₃, κ′, κ″, and j₍₁₁₎·j₍₁₁₎ maps κ₂, κ₃, κ′ to κ′, κ″, κ‴. Moreover κ₃ < κ′ < κ″ < κ‴ < κ₅.*
+
+*Proof.* The number j₍ₙ₎(k) is the largest m for which the period of row n in A_m divides 2^k (rows are read modulo 2^m). The tables up to A₁₃ give j(0), …, j(3) = 1, 2, 4, 8, so
+κ₀, …, κ₃ = 0, 1, 2, 4, and
+
+- j₍₄₎(3) = 4; j₍₇₎(1) = 4; j₍₈₎(2) = 2, j₍₈₎(3) = 4; j₍₉₎(1) = 2; j₍₁₀₎(1) = 2; j₍₁₁₎(0) = 2, j₍₁₁₎(1) = 4;
+- j₍₃₎(4) and j₍ₙ₎(2) for n = 5, 6, 7, 9 are at least 13.
+
+By the second law j₍ₙ₊₁₎(j₍ₙ₎(x)) = j₍ₙ₎(j(x)). Hence j₍₇₎(2) = j₍₇₎(j(1)) = j₍₈₎(4) = j₍₈₎(j(2)) = j₍₉₎(2) = j₍₉₎(j(1)) = j₍₁₀₎(2) = j₍₁₀₎(j(1)) = j₍₁₁₎(2), so j₍₁₁₎(κ₂) = κ′. Further
+j₍₁₁₎(κ′) = j₍₁₁₎(j₍₁₀₎(2)) = j₍₁₀₎(j(2)) = j₍₁₀₎(4) = κ‴. The claim on j₍₁₁₎·j₍₁₁₎ follows by applying j₍₁₁₎ to the action of j₍₁₁₎. The first three inequalities hold because j₍₁₁₎ is strictly increasing.
+For the last one,
+
+  j₍₁₀₎(4) < j₍₁₀₎(j₍₉₎(2)) = j₍₉₎(4) = j₍₉₎(j₍₈₎(3)) = j₍₈₎(8) < j₍₈₎(j₍₇₎(2)) = j₍₇₎(4) < j₍₇₎(j₍₆₎(2)) = j₍₆₎(4) < j₍₆₎(j₍₅₎(2)) = j₍₅₎(4) = j₍₅₎(j₍₄₎(3)) = j₍₄₎(8) < j₍₄₎(j₍₃₎(4)) = j₍₃₎(κ₄),
+
+and j₍₃₎(κ₄) = j₍₃₎(j₍₂₎(κ₃)) = j₍₂₎(κ₄) = κ₅, since j₍₂₎(j(x)) = j(j(x)). ∎
+
+Qi quotes the sharper inequality κ‴ < κ₄ (his κ₃¹⁰ < κ₄) from Dougherty's first paper (Ann. Pure Appl. Logic 65, 1993). It improves the index below from n+4 to n+3, which is not needed here. For such
+results Dougherty and Jech remark, in the proof of their Theorem 9.1: "The results in later sections of that paper use only the properties of an extended two-sorted embedding algebra, so
+the stronger lower bounds obtained there also apply to any nontrivial embedding algebra or two-sorted embedding algebra."
+
 Qi's induction (his Definition 2.28) goes over systems of embeddings, ordered first by the last cardinal θ₋₁, then by the relation "a′ = a·b for some b" between the
 last embeddings. Their critical points, and those of the intermediate embeddings (his Lemma 2.19), lie below θ₋₁. In the algebra on ω, θ₋₁ is a natural number and
 Lemma B gives a finite bound for the second component. So the order is well-founded, and the proof of his Theorem 2.25 goes through. This gives
-F(n+3) ≥ H_{ε₀}(2ⁿ − 1) (his section 3). By the classical theorem on PA, H_{ε₀} eventually exceeds every provably total function, in particular
-n ↦ h(n+3) for an increasing provably total h. This is Theorem 2.
+F(n+4) ≥ H_{ε₀}(2ⁿ − 1) (his section 3, with κ₅ in place of κ₄). By the classical theorem on PA, H_{ε₀} eventually exceeds every provably total function, in particular
+n ↦ h(n+4) for an increasing provably total h. This is Theorem 2.
 
-**What this rests on.** Lemmas A and B are proved here. For the rest we rely on Qi's proof as written. We read it for the purpose of the table and did not
-derive again every step of its combinatorics. We found small slips in the source that do no harm. In Lemma 3.6 the embedding h moves by one place, not by two. In Proposition 3.21 and
-Theorem 3.23 the final equalities with values of Hardy functions should be read as "≥". The acknowledgement in Qi's paper reports a Lean
+**What this rests on.** Lemmas A, B and C are proved here. For the rest we rely on Qi's proof as written. We read it for the purpose of the table and did not
+derive again every step of its combinatorics. We found small slips that do no harm. In Lemma 3.6 the embedding h moves by one place, not by two. In the limit step of
+Proposition 3.21 the last equality should be "≥". In Theorem 3.23 the last equality has the wrong direction, because H_{ε₀}(N−1) = H_{ε₀[N−1]}(N) by definition, where N = 2ⁿ. The result follows from
+his Lemma 3.20 and Proposition 3.21 all the same: with α = ε₀[N−1], m(ε₀[N+1], N) ≥ m(α+1, N) ≥ m(α, N+1) ≥ H_α(N). The acknowledgement in Qi's paper reports a Lean
 formalization of the main theorem by a group in Peking; we have not examined it.
 
 **Where the soundness of PA is used.** Only in step 2, to pass from "PA proves U" to "U is true". This is soundness for sentences ∀∃ over bounded formulas,
@@ -118,7 +142,7 @@ definitions in the statement; we have not worked through the proof. Nothing abov
 
 ## 4. Is the limit true?
 
-Probably not. We computed τⁿ(1) for all n from 3 to 131,072.
+The computed values suggest that it is not. We computed τⁿ(1) for all n from 3 to 131,072.
 
 | Range of n | share with τⁿ(1) = 2 | share with τⁿ(1) ≤ 5 | largest τⁿ(1) |
 |---|---|---|---|
@@ -140,15 +164,15 @@ So period 2 does not seem to die out. We cannot prove that it occurs infinitely 
 
 ## 5. The version with lim sup
 
-If Conjecture 1 is meant as "PA proves that the periods τⁿ(1) are unbounded", section 2 does not apply, because sizes other than 2^m may supply the large
+If Conjecture 1 is read as "PA proves that the periods τⁿ(1) are unbounded", section 2 does not apply, because sizes other than 2^m may supply the large
 periods. The data support unboundedness with moderate growth. New maxima occur at n = 28 (period 10), 40 (12), 124 (16), 280 (28), 3072 (32) and 59,944 (36), and
 there is none after that up to 131,072.
 
 The unboundedness follows from U, so it holds under I3. For PA the only case that matters is therefore the one where U fails, that is, where the period of the
-tables A_m is constant from some m on. One would have to show there that other sizes have arbitrarily large periods. The sizes 3·2^m do not suffice: with q = τ^{2^m}(1) and
+tables A_m is constant from some m on. One would have to show there that other sizes have arbitrarily large periods. The sizes 3·2^m (m ≥ 3) do not suffice: with q = τ^{2^m}(1) and
 r = τ^{2^{m+1}}(1), the period at 3·2^m is always one of q, 2q, q + r. We know no family with provably growing periods.
 
-## 6. Small corrections to section 5 of the paper and to a figure
+## 6. Small remarks on section 5 of the paper and on a figure
 
 - In the second observation the inequality is reversed. For the least n with τ^{2ⁿ}(1) > 16, Qi's bound gives n > m_{ω+2}(2), and his m₀ is m₀(a) = a^a.
 - For powers of 2 the first-row period is non-decreasing, not strictly increasing: it is 16 at 2^9 and at 2^10.
