@@ -1,29 +1,44 @@
 import LogicUnity.CrossRepo.RoadWeakBaseBatStd
 import LogicUnity.CrossRepo.RoadWeakBaseClnNat
-import LogicUnity.CrossRepo.RoadWeakBaseCovOrdSen
+import LogicUnity.CrossRepo.RoadWeakBaseCovUpEndSep
 import LogicUnity.CrossRepo.RoadWeakBaseCvbSen
+import LogicUnity.CrossRepo.RoadWeakBaseExactInd
+import LogicUnity.CrossRepo.RoadWeakBaseExprCodType
 import LogicUnity.CrossRepo.RoadWeakBaseFinLinStd
+import LogicUnity.CrossRepo.RoadWeakBaseFinTapMain
 import LogicUnity.CrossRepo.RoadWeakBaseFnlStd
 import LogicUnity.CrossRepo.RoadWeakBaseGtzCtl
 import LogicUnity.CrossRepo.RoadWeakBaseGtzHilStd
 import LogicUnity.CrossRepo.RoadWeakBaseKrsMain
-import LogicUnity.CrossRepo.RoadWeakBaseLopStd
+import LogicUnity.CrossRepo.RoadWeakBaseKtOrdAEnd
+import LogicUnity.CrossRepo.RoadWeakBaseKtOrdBEnd
+import LogicUnity.CrossRepo.RoadWeakBaseMTypePhi
 import LogicUnity.CrossRepo.RoadWeakBaseMifStd
 import LogicUnity.CrossRepo.RoadWeakBaseNtySen
 import LogicUnity.CrossRepo.RoadWeakBaseOnlSen
 import LogicUnity.CrossRepo.RoadWeakBaseOnlStd
 import LogicUnity.CrossRepo.RoadWeakBaseOrdACov
-import LogicUnity.CrossRepo.RoadWeakBaseRamHilSen
+import LogicUnity.CrossRepo.RoadWeakBasePatRef
 import LogicUnity.CrossRepo.RoadWeakBaseRetDep
+import LogicUnity.CrossRepo.RoadWeakBaseSepFGEnd
+import LogicUnity.CrossRepo.RoadWeakBaseSepGOrd
+import LogicUnity.CrossRepo.RoadWeakBaseSepGSep
+import LogicUnity.CrossRepo.RoadWeakBaseSepHSep
+import LogicUnity.CrossRepo.RoadWeakBaseSepMSep
 import LogicUnity.CrossRepo.RoadWeakBaseSocKrs
-import LogicUnity.CrossRepo.RoadWeakBaseSoundSen
 import LogicUnity.CrossRepo.RoadWeakBaseSynPar
-import LogicUnity.CrossRepo.RoadWeakBaseUnpSetMain
+import LogicUnity.CrossRepo.RoadWeakBaseTibCAca
+import LogicUnity.CrossRepo.RoadWeakBaseTibCGod
+import LogicUnity.CrossRepo.RoadWeakBaseTibMain
+import LogicUnity.CrossRepo.RoadWeakBaseTibSAll
+import LogicUnity.CrossRepo.RoadWeakBaseUnpSetUCon
+import LogicUnity.CrossRepo.RoadWeakBaseUnpTiEach
+import LogicUnity.CrossRepo.RoadWeakBaseUnpTiEmb
 import LogicUnity.CrossRepo.RoadWeakBaseUnprovPaCon
 /-!
 # Root file: RCA₀ (`lanes/main/weak-base/EXPOSITION.md`)
 
-Imports the 22 end modules of the track and proves nothing: whoever builds this file builds all 369 modules of the track, 4049 modules of the project in all (6 of Mixed, 101 of OneMeasure, 608 of CrossRoot among them).
+Imports the 37 end modules of the track and proves nothing: whoever builds this file builds all 608 modules of the track, 4295 modules of the project in all (6 of Mixed, 101 of OneMeasure, 608 of CrossRoot among them).
 Written by `lanes/main/agents-2026-12-23/check-gemini-3/scratch/roots.py`; run it again when a module is added. An end module is one that no other module of the track imports.
 
 **By other agents.** No module by Gemini or Dot is named here; these come in through others. To come in means that a module is imported, not that a result of the track rests on it, and building it is no reading of its statements.

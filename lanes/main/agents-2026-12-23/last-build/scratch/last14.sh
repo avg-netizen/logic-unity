@@ -1,5 +1,5 @@
 #!/bin/bash
-# last14.sh: the last full build on the T14 (needs: `prep.sh write` was run here; nothing else is running there for long).
+# last14.sh: the last full build on the T14, only if the main machine has no memory for last.sh (needs: `prep.sh write` was run here; nothing else is running there for long).
 #   last14.sh start   sends the committed files of lean/, the six root files written by prep.sh (not committed yet) and the lists; starts the run there and waits for its end: run it in the background.
 #                     Its connection keeps the login on the T14 open. Without any login of `other` the system there ends the run; then start again, what was built stays.
 #   last14.sh state   shows how far it is

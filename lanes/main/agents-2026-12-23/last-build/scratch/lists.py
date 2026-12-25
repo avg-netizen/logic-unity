@@ -18,3 +18,4 @@ since=set(git('diff','--name-only','--diff-filter=A','4ad90e5','HEAD','--','lean
 print('HEAD',git('rev-parse','--short','HEAD').strip(),'own',len(own),'new',len(new),'not at HEAD',bad,'imports not committed',imp,'changed files',dirty)
 print('added since 4ad90e5 and not own:',[p for p in since if p.endswith('.lean') and name(p) not in own])
 open(W+'own.txt','w').write('\n'.join(own)+'\n'); open(W+'new.txt','w').write('\n'.join(new)+'\n')
+open(W+'own-noroot.txt','w').write('\n'.join(m for m in own if '.RoadRoot' not in m)+'\n')

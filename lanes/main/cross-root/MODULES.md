@@ -1129,7 +1129,7 @@ Each of the ten was compiled once without the import, without an error. Nothing 
 
 ## 5. The other modules, all tracks
 
-Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. This section lists the 980 other modules `Road*.lean`, one line each: the title in the head of the file and the first theorem or definition named there. It is made by `lanes/main/agents-2026-12-23/clean-up-4/scratch/modules.py`; what rests on these modules is not computed. "+" means: added after 24 December, 11:27. Whose draft or operations a module uses is said for the modules with "+", and for a few others, where the head of the file or a note says it; some modules of the last part, from before 22 December, may be by other agents. For what is by Gemini or Dot among the *imports*, see the heads of the root files `RoadRoot*.lean`; these build whole tracks, `RoadRootRest` the modules outside the five tracks, and are not listed here.
+Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. This section lists the 1217 other modules `Road*.lean`, one line each: the title in the head of the file and the first theorem or definition named there. It is made by `lanes/main/agents-2026-12-23/last-build/scratch/modules.py`; what rests on these modules is not computed. "+" means: added after 24 December, 11:27. Whose draft or operations a module uses is said for the modules with "+", and for a few others, where the head of the file or a note says it; some modules of the last part, from before 22 December, may be by other agents. For what is by Gemini or Dot among the *imports*, see the heads of the root files `RoadRoot*.lean`; these build whole tracks, `RoadRootRest` the modules outside the five tracks, and are not listed here.
 
 ### 5.1 CROSS-ROOT without one measure and Track A (69)
 
@@ -1637,7 +1637,7 @@ Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. T
 - **`MainTrackTwrProgram`** A program for the rule. `run_read`
 - **`MainTrackTwrRule`** The rule on finite diagrams for the towered action. `Tower.map_id`
 
-### 5.7 RCA₀ and stronger theories (WEAK BASE) (371)
+### 5.7 RCA₀ and stronger theories (WEAK BASE) (608)
 
 - **`RoadWeakBaseBasOrd`** Tapes over any base step, part 3: the order of the canonical tapes, in every model of RCA₀. `tp_lin`
 - **`RoadWeakBaseBasRead`** Tapes over any base step, part 2: unique reading over the step S, in every model of RCA₀. `unique_reading`
@@ -1684,15 +1684,65 @@ Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. T
 - **`RoadWeakBaseCltReal`** Every structure that satisfies the list is realized, in every model of RCA₀. `Mu`
 - **`RoadWeakBaseCltRec`** The shifts are recovered, in every model of RCA₀. `rec_names`
 - **`RoadWeakBaseCltTrue`** In the model ℕ the formalized level is the known one. `copD_true`
+- **`RoadWeakBaseCovLowExp`** + A well-order below the covering, part 4: the expressions below φ(ω,0) as exponents, in every model of RCA₀. `Re_refl`
+- **`RoadWeakBaseCovLowLab`** + A well-order below the covering, part 3: exponents for the terms over o, p and v_m, in every model of RCA₀. `ta_refl`
+- **`RoadWeakBaseCovLowMap`** + A well-order below the covering, part 5: the map from M_ℓ to the terms, and covcSent ⟹ mlSent over RCA₀. `exk_nn`
+- **`RoadWeakBaseCovLowSrc`** + A well-order below the covering, part 2: a symbol κ_b for each label b, and canonical sources, in every model of RCA₀. `ts_kap`
+- **`RoadWeakBaseCovLowSysDef`** + The well-order for the covering of the canonical codes, part 1: the system M_ℓ, in every model of RCA₀. `Mls`
+- **`RoadWeakBaseCovLowSysEnd`** + The well-order for the covering of the canonical codes, part 3: the end of the proof, for any map that reflects. `ml_of_good`
+- **`RoadWeakBaseCovLowSysSen`** + The well-order for the covering of the canonical codes, part 2: the laws of M_ℓ, and the sentence. `mo_ml`
+- **`RoadWeakBaseCovLowWord`** + A well-order below the covering, part 1: exponents as trees, and how their words are read, in every model of RCA₀. `rdg_lab`
 - **`RoadWeakBaseCovOrdMap`** + The well-order that belongs to the covering, part 2: from notations over M to canonical codes, in every model of RCA₀. `KK_refl`
 - **`RoadWeakBaseCovOrdNot`** + The well-order that belongs to the covering, part 1: nested Cantor normal forms over the system M and one point above it, in every model of RCA₀. `nfw_lin`
 - **`RoadWeakBaseCovOrdSen`** + The well-order that belongs to the covering, part 3: the sentences, derivations in RCA₀, and the separation from one hypothesis. `covc_mnext_prv`
+- **`RoadWeakBaseCovUpBoxDef`** + The well-order for the covering, upper side: names with boxes, their values, and the quotients. `nc`
+- **`RoadWeakBaseCovUpBoxKeep`** + The well-order for the covering, upper side: the quotient W/t loses no term in which t is not embedded. `keep5`
+- **`RoadWeakBaseCovUpBoxMl`** + The well-order for the covering, upper side: the values of the good names are in M_ℓ. `ml_V`
+- **`RoadWeakBaseCovUpBoxOk`** + The well-order for the covering, upper side: the sets of labels in W/t, and the name of all terms. `ok_qq`
+- **`RoadWeakBaseCovUpBoxTerm`** + The well-order for the covering, upper side: the terms as trees, and Lemma 1. `emb_Kl`
+- **`RoadWeakBaseCovUpBoxTop`** + The well-order for the covering, upper side: the first step. `nm_first`
+- **`RoadWeakBaseCovUpDown`** + The well-order for the covering of the canonical codes, upper side, part 6: the quotient goes down. `quo_lt`
+- **`RoadWeakBaseCovUpEnd`** + The well-order for the covering of the canonical codes, upper side: the end, from an abstract system of names. `covc_of_sys`
+- **`RoadWeakBaseCovUpEndCn`** + The well-order for the covering of the canonical codes, upper side: Lemma 6 for the terms c and n. `down_c`
+- **`RoadWeakBaseCovUpEndDn`** + The well-order for the covering of the canonical codes, upper side: Lemma 6 in the kinds 0 and 1. `nx_new`
+- **`RoadWeakBaseCovUpEndFin`** + The well-order for the covering of the canonical codes: both directions over RCA₀. `ml_covc`
+- **`RoadWeakBaseCovUpEndHit`** + The well-order for the covering of the canonical codes, upper side: the replaced box, and the name N. `hit_ex`
+- **`RoadWeakBaseCovUpEndK2`** + The well-order for the covering of the canonical codes, upper side: Lemma 6 in kind 2, and for all terms. `down2`
+- **`RoadWeakBaseCovUpEndNm`** + The well-order for the covering of the canonical codes, upper side: the good names, and the bounds for their members. `Iv`
+- **`RoadWeakBaseCovUpEndSep`** + Separations above the covering of the canonical codes, without a hypothesis. `full_covc'`
+- **`RoadWeakBaseCovUpEndSum`** + The well-order for the covering of the canonical codes, upper side: sums with many equal members. `insB_lt`
+- **`RoadWeakBaseCovUpEndVal`** + The well-order for the covering of the canonical codes, upper side: the three kinds of values, and how they go down. `V0_lt`
+- **`RoadWeakBaseCovUpGood`** + The well-order for the covering of the canonical codes, upper side, part 9: the quotient of a good name is good. `gd_quo`
+- **`RoadWeakBaseCovUpKeep`** + The well-order for the covering of the canonical codes, upper side, part 10: nothing is lost. `quo_keep`
+- **`RoadWeakBaseCovUpLab`** + The well-order for the covering, upper side: the labels as the trees of the ranking. `emb_of_lt`
+- **`RoadWeakBaseCovUpMem`** + The well-order for the covering of the canonical codes, upper side, part 7: the clauses of membership and quotient.
+- **`RoadWeakBaseCovUpName`** + The well-order for the covering of the canonical codes, upper side, part 2: names for sets of labels, and their values. `ml_v`
+- **`RoadWeakBaseCovUpOrd`** + The well-order for the covering of the canonical codes, upper side, part 1: expressions of stage 0. `sub_lt`
+- **`RoadWeakBaseCovUpQuo`** + The well-order for the covering of the canonical codes, upper side, part 5: membership and quotient. `lab_zero`
+- **`RoadWeakBaseCovUpRel`** + The well-order for the covering of the canonical codes, upper side, part 8: comparison of words, good names.
+- **`RoadWeakBaseCovUpStep`** + The well-order for the covering of the canonical codes, upper side, part 3: each step on the names goes down. `W_new`
+- **`RoadWeakBaseCovUpSys`** + The well-order for the covering, upper side: the system of names, but for Lemma 6. `upSys`
+- **`RoadWeakBaseCovUpTmCan`** + The well-order for the covering, upper side: the terms behind canonical tapes, part 2: the canonical sources. `cp_can`
+- **`RoadWeakBaseCovUpTmEnd`** + The well-order for the covering, upper side: from good pairs of terms to good pairs of canonical codes. `covc_of_cp`
+- **`RoadWeakBaseCovUpTmRead`** + The well-order for the covering, upper side: the terms behind canonical tapes, part 1: the reading. `Cp`
+- **`RoadWeakBaseCovUpTree`** + The well-order for the covering of the canonical codes, upper side, part 4: label trees, their order, words. `lt_iff`
 - **`RoadWeakBaseCvbCov`** Covering over any base step, part 2: covering, the order, good pairs, in every model of RCA₀. `cvr_tap`
 - **`RoadWeakBaseCvbSen`** Covering over any base step, part 3: one sentence for every base step. `stpTreeSent`
 - **`RoadWeakBaseCvbTree`** Covering over any base step, part 1: the rows determine the tree, and equal rows do not depend on the step, in every model of RCA₀. `tree_rows`
 - **`RoadWeakBaseDrvCmp`** The completeness theorem for derivations in second-order arithmetic. `complete`
 - **`RoadWeakBaseDrvDef`** Derivations in second-order arithmetic, and soundness. `Drv.sound`
 - **`RoadWeakBaseDrvRca`** Derivability in RCA₀. `rca_prv`
+- **`RoadWeakBaseExactAca`** + The exact strength, part 7: the system S₀, S with induction only for formulas without quantifiers over sets. `der_ax₀`
+- **`RoadWeakBaseExactAcaRfn`** + The exact strength, part 8: the scheme for the theory without induction for all formulas. `TP₀.tp`
+- **`RoadWeakBaseExactDec`** + The exact strength, part 1: canonical codes and their order by bounded formulas. `pCod`
+- **`RoadWeakBaseExactInd`** + The exact strength, part 6: from transfinite induction to "no sequence of codes below c descends", inside S. `prog_seq`
+- **`RoadWeakBaseExactMain`** + The exact strength, part 3: the finite statement follows from the truth of derivable ∃-sentences. `psi_prv`
+- **`RoadWeakBaseExactRfn`** + The exact strength, part 5: the scheme. `rfn_fnd`
+- **`RoadWeakBaseExactSen`** + The exact strength, part 4: the system S with "the codes below c are a well-order" for each code c, and the sentence. `tp_ext`
+- **`RoadWeakBaseExactTree`** + The exact strength, part 2: the tree of the finite descents. `ub_ex`
+- **`RoadWeakBaseExprCod`** + The well-order of the canonical codes, said for expressions. `nd_ne_iff_prv`
+- **`RoadWeakBaseExprCodStd`** + What `neSent` says in ℕ. `cmp_ord`
+- **`RoadWeakBaseExprCodType`** + The order type of the expressions. `expr_type`
 - **`RoadWeakBaseFinBound`** Finite objects: the recursion of the parser (section 3, item 5 of the paper proof), its form and its bounds. `rec_fuel`
 - **`RoadWeakBaseFinCanon`** Finite objects: the canonical source, in every model of RCA₀ (section 2, "Tidy, print", first part). `rec_stage`
 - **`RoadWeakBaseFinCanonStd`** Finite objects: on ℕ the coded canonical source is the one of the chain. `can_std`
@@ -1705,10 +1755,49 @@ Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. T
 - **`RoadWeakBaseFinOrd`** Finite objects: the comparator is a total preorder, in every model of RCA₀ (L1). `cE_T3`
 - **`RoadWeakBaseFinRec`** Finite objects: recursion on codes in every model of RCA₀. `rec_size`
 - **`RoadWeakBaseFinScript`** Finite objects: lists, sums and scripts in every model of RCA₀ (sections 2 and 3 of the paper proof). `rec_one`
+- **`RoadWeakBaseFinSepCod`** + Transfinite induction along all canonical codes with heights in M: codes of formulas.
+- **`RoadWeakBaseFinSepCode`** + Transfinite induction along all canonical codes with heights in M: sizes of codes.
+- **`RoadWeakBaseFinSepDesc`** + Transfinite induction along all canonical codes with heights in M: the sizes of the heights, in every model of RCA₀. `lz_vs`
+- **`RoadWeakBaseFinSepDrv`** + Transfinite induction along all canonical codes with heights in M: derivations as codes.
+- **`RoadWeakBaseFinSepDv`** + Transfinite induction along all canonical codes with heights in M: rules for the derivations.
+- **`RoadWeakBaseFinSepEmb`** + Transfinite induction along all canonical codes with heights in M: S is a part.
+- **`RoadWeakBaseFinSepFml`** + Transfinite induction along all canonical codes with heights in M: formulas.
+- **`RoadWeakBaseFinSepMain`** + The finite forms of the two cases of Kruskal's theorem are different over ACA₀. `fouSent`
+- **`RoadWeakBaseFinSepNd`** + The rule of transfinite induction along all canonical codes, in the calculus with the point above them. `ti_all`
+- **`RoadWeakBaseFinSepPath`** + Transfinite induction along all canonical codes with heights in M: the reduction along false formulas.
+- **`RoadWeakBaseFinSepRed`** + Transfinite induction along all canonical codes with heights in M: the reduction.
+- **`RoadWeakBaseFinSepSum`** + Heights in the system M, with a point above all canonical codes, in every model of RCA₀. `kLt_cod`
+- **`RoadWeakBaseFinSepTre`** + Transfinite induction along all canonical codes with heights in M: the trees.
+- **`RoadWeakBaseFinSepTree`** + Transfinite induction along all canonical codes with heights in M: the weights of the trees.
+- **`RoadWeakBaseFinSepTrm`** + Transfinite induction along all canonical codes with heights in M: terms.
+- **`RoadWeakBaseFinSepUp`** + By the finite form of Kruskal's theorem for terms over c, g, h, f, S with transfinite induction along ALL canonical codes derives no contradiction. `dv_sep`
+- **`RoadWeakBaseFinSepVal`** + Transfinite induction along all canonical codes with heights in M: sets of false formulas.
 - **`RoadWeakBaseFinSource`** Finite objects: sources, their expressions and trees, in every model of RCA₀ (sections 2 and 3 of the paper proof).
 - **`RoadWeakBaseFinSourceStd`** Finite objects: on ℕ the coded functions on notations, scripts and sources are those of the chain. `cp_std`
 - **`RoadWeakBaseFinStd`** Finite objects: on ℕ the coded comparator is the comparator of the chain.
 - **`RoadWeakBaseFinSum`** Finite objects: the operations on sums in every model of RCA₀ (section 6 of the paper proof).
+- **`RoadWeakBaseFinTapCod`** + Transfinite induction along the system M with heights in M_ℓ: codes of formulas.
+- **`RoadWeakBaseFinTapCode`** + Transfinite induction along the system M with heights in M_ℓ: sizes of codes.
+- **`RoadWeakBaseFinTapDesc`** + Transfinite induction along the system M with heights in M_ℓ: the sizes of the heights, in every model of RCA₀. `qs_le`
+- **`RoadWeakBaseFinTapDrv`** + Transfinite induction along the system M with heights in M_ℓ: derivations as codes.
+- **`RoadWeakBaseFinTapDv`** + Transfinite induction along the system M with heights in M_ℓ: rules for the derivations.
+- **`RoadWeakBaseFinTapEmb`** + Transfinite induction along the system M with heights in M_ℓ: S is a part.
+- **`RoadWeakBaseFinTapFml`** + Transfinite induction along the system M with heights in M_ℓ: formulas.
+- **`RoadWeakBaseFinTapMain`** + The finite form for descents in M_ℓ, and what it gives for the finite form of covering. `smlSent`
+- **`RoadWeakBaseFinTapMap`** + The finite form of covering for recognized tapes implies the finite form of Kruskal's theorem for the terms over c, g, h, f. `rows_le`
+- **`RoadWeakBaseFinTapNd`** + Transfinite induction along the system M with heights in M_ℓ: the rule. `ti_all`
+- **`RoadWeakBaseFinTapPad`** + The finite form of covering for recognized tapes: any terms in `Nt` with at most 2^(k^(i+1)) rows. `pad_slow`
+- **`RoadWeakBaseFinTapPath`** + Transfinite induction along the system M with heights in M_ℓ: the reduction along false formulas.
+- **`RoadWeakBaseFinTapQn`** + From the system M_ℓ to the terms in `Nt`, in every model of RCA₀. `nv_refl`
+- **`RoadWeakBaseFinTapRed`** + Transfinite induction along the system M with heights in M_ℓ: the reduction.
+- **`RoadWeakBaseFinTapSep`** + The finite form of covering for recognized tapes is not derivable from the finite forms for terms without h and for descents of canonical codes. `tape_chain`
+- **`RoadWeakBaseFinTapSize`** + The terms of M_ℓ in `Nt`: how many rows their tapes have. `rows_nt`
+- **`RoadWeakBaseFinTapSum`** + Heights in the system M_ℓ, with a point above the system M, in every model of RCA₀. `kLt_cod`
+- **`RoadWeakBaseFinTapTre`** + Transfinite induction along the system M with heights in M_ℓ: the trees.
+- **`RoadWeakBaseFinTapTree`** + Transfinite induction along the system M with heights in M_ℓ: the weights of the trees.
+- **`RoadWeakBaseFinTapTrm`** + Transfinite induction along the system M with heights in M_ℓ: terms.
+- **`RoadWeakBaseFinTapUp`** + By the finite form for descents in M_ℓ, S with transfinite induction along the system M derives no contradiction. `dv_sep`
+- **`RoadWeakBaseFinTapVal`** + Transfinite induction along the system M with heights in M_ℓ: sets of false formulas.
 - **`RoadWeakBaseFinTidy`** Finite objects: tidy keeps the value, and equivalent tidy expressions are equal, in every model of RCA₀ (sections 8a and 9 of the paper proof). `tid_eq`
 - **`RoadWeakBaseFinTree`** Finite objects: trees as codes, the embedding relation, KT(Σ).
 - **`RoadWeakBaseFiniteEqArith`** + The finite forms for terms and for canonical codes, part 6: canonical codes and their order without a set variable. `dCodA`
@@ -1800,6 +1889,29 @@ Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. T
 - **`RoadWeakBaseKruTree`** Ordered trees with labels in a quasi-order, their embedding, and the principle of Kruskal for a bounded branching degree. `kem_printed`
 - **`RoadWeakBaseKswSen`** + A symbol with two exchangeable places, part 2: the sentence, and derivations in RCA₀. `swSent`
 - **`RoadWeakBaseKswSrc`** + A symbol with two exchangeable places, part 1: canonical sources with sorted sums, in every model of RCA₀. `exm_nn`
+- **`RoadWeakBaseKtOrdADrv`** + Second-order arithmetic on codes with the rule of transfinite induction along the system M_Γ, in every model of RCA₀. `lc_eq`
+- **`RoadWeakBaseKtOrdAEnd`** + Kruskal's theorem for all terms over c, g, h, k, f is not derivable from the well-order of M_Γ, in ACA₀ with induction for all formulas. `con_ft_prv`
+- **`RoadWeakBaseKtOrdAFal`** + The system S with transfinite induction along the system M_Γ: a closed tree for each instance of a true formula ¬Λ(m,n), in every model of RCA₀. `fq_spec`
+- **`RoadWeakBaseKtOrdAGMain`** + Gödel's second theorem for ACA₀ with induction for all formulas and transfinite induction along the system M_Γ. `dt_ti`
+- **`RoadWeakBaseKtOrdAGPi`** + The derivations of S with the rule TI along the system M_Γ as ∃z θ, and the consistency as ∀z θ. `pDer`
+- **`RoadWeakBaseKtOrdAGThy`** + ACA₀ with induction for all formulas and transfinite induction along the system M_Γ. `TMg`
+- **`RoadWeakBaseKtOrdAOrd`** + Transfinite induction along the system M_Γ, part 1: membership in M_Γ is given by formulas ∃x θ, θ bounded. `pMg`
+- **`RoadWeakBaseKtOrdARed`** + The system S with transfinite induction along the system M_Γ: the reduction, in every model of RCA₀. `step_ti`
+- **`RoadWeakBaseKtOrdASum`** + The heights of the reduction in F, in every model of RCA₀. `pos_lt`
+- **`RoadWeakBaseKtOrdATre`** + The system S with transfinite induction along the system M_Γ: closed trees, their end sequents and heights, in every model of RCA₀. `NL`
+- **`RoadWeakBaseKtOrdBDrv`** + Second-order arithmetic on codes with the rule of transfinite induction along the system F, in every model of RCA₀. `lc_eq`
+- **`RoadWeakBaseKtOrdBEnd`** + Kruskal's theorem for the trees over Σ, KT(Σ), is not derivable from the well-order of F, in ACA₀ with induction for all formulas. `con_kk_prv`
+- **`RoadWeakBaseKtOrdBFal`** + The system S with transfinite induction along the system F: a closed tree for each instance of a true formula ¬Λ(m,n), in every model of RCA₀. `fq_spec`
+- **`RoadWeakBaseKtOrdBGMain`** + Gödel's second theorem for ACA₀ with induction for all formulas and transfinite induction along the system F. `dt_ti`
+- **`RoadWeakBaseKtOrdBGPi`** + The derivations of S with the rule TI along the system F as ∃z θ, and the consistency as ∀z θ. `pDer`
+- **`RoadWeakBaseKtOrdBGThy`** + ACA₀ with induction for all formulas and transfinite induction along the system F. `TFt`
+- **`RoadWeakBaseKtOrdBOrd`** + Transfinite induction along the system F, part 1: membership in F is given by formulas ∃x θ, θ bounded. `pFt`
+- **`RoadWeakBaseKtOrdBRed`** + The system S with transfinite induction along the system F: the reduction, in every model of RCA₀. `step_ti`
+- **`RoadWeakBaseKtOrdBSum`** + The heights of the reduction in K, in every model of RCA₀. `pos_lt`
+- **`RoadWeakBaseKtOrdBTre`** + The system S with transfinite induction along the system F: closed trees, their end sequents and heights, in every model of RCA₀. `NL`
+- **`RoadWeakBaseKtOrdF`** + The lower side for all terms over c, g, h, k, f: the system F, the map to the terms, and fuSent ⟹ ftSent over RCA₀. `Fts`
+- **`RoadWeakBaseKtOrdK`** + The lower side for Kruskal's theorem over Σ: the system K, the map to the trees, and ktSent ⟹ kkSent over RCA₀. `Kks`
+- **`RoadWeakBaseKtOrdTop`** + The systems M_Γ, F and K one above the other. `mg_kapF`
 - **`RoadWeakBaseKtcLow`** The case of Kruskal's theorem, part 4: from recognized tapes to terms, in every model of RCA₀. `G_leg`
 - **`RoadWeakBaseKtcSen`** The case of Kruskal's theorem, part 5: the sentences, and derivations in RCA₀. `ntSent`
 - **`RoadWeakBaseKtcTree`** The case of Kruskal's theorem, part 1: small signatures, and trees of sources as terms of a small signature, in every model of RCA₀. `Nt`
@@ -1823,6 +1935,9 @@ Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. T
 - **`RoadWeakBaseLsnPat`** The patterns for ξ ↦ β + ξ are one set of the model. `cut_ex`
 - **`RoadWeakBaseLsnSen`** The set of patterns for ξ ↦ β + ξ, `Lies` and `Few`, as sentences derivable in RCA₀. `repS_prv`
 - **`RoadWeakBaseLstStd`** On ℕ least copies of closed tuples are the least copies of `rep S`, for ω·ξ and for ξ ↦ β + ξ. `copM_level`
+- **`RoadWeakBaseMTypeOrd`** + The ordinals of the expressions of the system M, the part on ordinals. `xi_eq`
+- **`RoadWeakBaseMTypePhi`** + The function φ with several places that names the order types is the usual one. `phi_V`
+- **`RoadWeakBaseMTypeRank`** + The system M has on ℕ the order type φ(1,1,1,0). `mo_type`
 - **`RoadWeakBaseMain`** The result in one theorem, and the check on ℕ. `rca_main`
 - **`RoadWeakBaseMifFun`** Lists of minimal copies by one function, in every model of RCA₀. `idx_fun`
 - **`RoadWeakBaseMifList`** Each pattern has finitely many minimal copies, in every model of RCA₀. `min_list`
@@ -1840,6 +1955,8 @@ Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. T
 - **`RoadWeakBaseNextEpsMap`** + From the covering to the next epsilon number, part 2: the map from notations to terms, and its law, in every model of RCA₀. `II_refl`
 - **`RoadWeakBaseNextEpsNot`** + From the covering to the next epsilon number, part 1: nested Cantor normal forms over the canonical codes and one point above them, in every model of RCA₀. `nfw_lin`
 - **`RoadWeakBaseNextEpsSen`** + From the covering to the next epsilon number, part 3: the sentences, derivations in RCA₀, and the separation from one hypothesis. `sw_next_prv`
+- **`RoadWeakBaseNtOrdMap`** + The well-order for the terms behind all recognized tapes, part 2: the map from M_Γ to the terms, and ntSent ⟹ mgSent over RCA₀. `el_ne`
+- **`RoadWeakBaseNtOrdSys`** + The well-order for the terms behind all recognized tapes, part 1: the system M_Γ, in every model of RCA₀. `Mgs`
 - **`RoadWeakBaseNtyIso`** The names with sums and marks as an order ω^Y. `nm_eq`
 - **`RoadWeakBaseNtyOm`** The restriction table for closed sets, with well-orders of the form ω^Y only. `lam_iso`
 - **`RoadWeakBaseNtySen`** The form of the names, and the restriction table for closed sets, as sentences derivable in RCA₀. `eq_prv`
@@ -1869,6 +1986,10 @@ Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. T
 - **`RoadWeakBaseOnlStd`** On ℕ, `Lies` and `Few` of the models against `Level.Lies` and `Level.Few` of `rep S`. `cop_dat`
 - **`RoadWeakBaseOnlTwo`** ξ ↦ β + ξ: exactly when one list serves two worlds. `srv_top`
 - **`RoadWeakBaseOrdACov`** + Weak base: the covering of tapes on the larger class `OrdA`, against the one for recognized tapes. `covA_cone`
+- **`RoadWeakBasePatMap`** + Patterns of resemblance of order 2 and Kruskal's theorem, part 2: embedded iff covered, on ℕ. `le_iff_cov`
+- **`RoadWeakBasePatRef`** + Patterns of resemblance of order 2 and Kruskal's theorem, part 4: covered gives embedded, in every model of RCA₀. `emb_of_cov`
+- **`RoadWeakBasePatStd`** + Patterns of resemblance of order 2 and Kruskal's theorem, part 1: the map from terms to patterns, on ℕ. `pat_small`
+- **`RoadWeakBasePatWord`** + Patterns of resemblance of order 2 and Kruskal's theorem, part 3: the words, in every model of RCA₀.
 - **`RoadWeakBasePitArl`** + Decidable relations: lists, scripts, sources, the tree of a source, the embedding.
 - **`RoadWeakBasePitArp`** + Decidable relations: the parser, recognized tapes, covering.
 - **`RoadWeakBasePitArr`** + Decidable relations, one bounded formula for all models of RCA₀. `PfF.rec1`
@@ -1877,6 +1998,12 @@ Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. T
 - **`RoadWeakBasePitFin`** + A bound for the finite sequences of tapes, in every model of RCA₀. `le_rp`
 - **`RoadWeakBasePitPat`** + "d is a derivation of PAT" and "d is a derivation of the usual Peano arithmetic" are decidable. `aDer`
 - **`RoadWeakBasePitSen`** + The two consistency sentences as ∀x θ with bounded θ, and the four sentences together. `flmPi2_patPi1_prv`
+- **`RoadWeakBaseRacDrv`** + The system S + TI and its derivations as codes, in every model of RCA₀.
+- **`RoadWeakBaseRacFml`** + The system S + TI: which numbers are formulas, and their values, in every model of RCA₀. `tru_Lt`
+- **`RoadWeakBaseRacRed`** + The system S + TI: the reduction, in every model of RCA₀. `step_ti`
+- **`RoadWeakBaseRacSum`** + Natural sum, and two functions that serve as ω^x and ε_x, on the sums of the comparator of the canonical codes, in every model of RCA₀. `vn_vs`
+- **`RoadWeakBaseRacTre`** + The system S + TI: closed trees, their end sequents and notations, in every model of RCA₀. `in_T`
+- **`RoadWeakBaseRacTrm`** + The system S + TI: terms and formulas as codes, in every model of RCA₀. `mk`
 - **`RoadWeakBaseRamAx`** + The clauses for ≺ on the notations below φ(1,0,0,0), and that they fix it, in every model of RCA₀. `ax_chi`
 - **`RoadWeakBaseRamCla`** + The list V of the clauses for ≺ as sequents of S + TI, in every model of RCA₀. `cla`
 - **`RoadWeakBaseRamDrv`** + The system S + TI and its derivations as codes, in every model of RCA₀. `dTi`
@@ -1893,6 +2020,21 @@ Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. T
 - **`RoadWeakBaseRamSum`** + The natural sum, ω^(a+1) and ε_(a+1) on all notations with the ternary Veblen function, in every model of RCA₀. `ti_cut`
 - **`RoadWeakBaseRamTre`** + The system S + TI: closed trees, their end sequents and notations, in every model of RCA₀. `in_T`
 - **`RoadWeakBaseRamTrm`** + The system S + TI: terms and formulas as codes, in every model of RCA₀. `mk`
+- **`RoadWeakBaseRasCla`** + The list V of the clauses for the order of the sums, as sequents of S + TI, in every model of RCA₀. `cla`
+- **`RoadWeakBaseRasDrv`** + The system S + TI and its derivations as codes, in every model of RCA₀.
+- **`RoadWeakBaseRasDv`** + The system S + TI: derived rules, and A, ¬A for every formula, inside every model of RCA₀. `DV.vx`
+- **`RoadWeakBaseRasEmb`** + S is a part of S + TI. `der_emb`
+- **`RoadWeakBaseRasFml`** + The system S + TI: which numbers are formulas, and their values, in every model of RCA₀. `tru_Lt`
+- **`RoadWeakBaseRasHilDrv`** + Second-order arithmetic with arithmetical comprehension and transfinite induction up to each sum of the comparator of the canonical codes, in its usual form, and that its derivations go into S + TI. `hder_dv`
+- **`RoadWeakBaseRasHilFm`** + The formulas of the usual second-order arithmetic with a function symbol χ for ≺, as codes, in every model of RCA₀. `tr`
+- **`RoadWeakBaseRasHilSen`** + That this usual second-order arithmetic does not derive ⊥, as a sentence, and that RCA₀ derives it from "no sequence of canonical codes descends". `nd_uc_prv`
+- **`RoadWeakBaseRasRed`** + The system S + TI: the reduction, in every model of RCA₀. `step_ti`
+- **`RoadWeakBaseRasSnt`** + "S + TI along the sums of the comparator of the canonical codes has no derivation of the empty sequent" as a sentence of second-order arithmetic. `tcSent`
+- **`RoadWeakBaseRasSum`** + Natural sum, and two functions that serve as ω^x and ε_x, on the sums of the comparator of the canonical codes, in every model of RCA₀. `vn_vs`
+- **`RoadWeakBaseRasTab`** + The comparator of the canonical codes as the solution of a finite system of equations, in every model of RCA₀. `fs_bd`
+- **`RoadWeakBaseRasTre`** + The system S + TI: closed trees, their end sequents and notations, in every model of RCA₀. `in_T`
+- **`RoadWeakBaseRasTrm`** + The system S + TI: terms and formulas as codes, in every model of RCA₀. `mk`
+- **`RoadWeakBaseRasUni`** + The clauses for the order of the sums determine χ, in every model of RCA₀. `sat_iff_lt`
 - **`RoadWeakBaseRcmBlk`** Covering by the rows, part 7: all kid blocks, in every model of RCA₀. `blks`
 - **`RoadWeakBaseRcmGood`** Covering by the rows, part 11: the theorems for canonical codes, in every model of RCA₀. `rcv_clash`
 - **`RoadWeakBaseRcmKid`** Covering by the rows, part 6: one kid block, in every model of RCA₀. `Blk.rd`
@@ -1949,6 +2091,58 @@ Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. T
 - **`RoadWeakBaseRstStd`** Printed tapes on the standard numbers.
 - **`RoadWeakBaseSenClo`** The rest of the level of closed sets as sentences, derivable in RCA₀. `full_prv`
 - **`RoadWeakBaseSenNam`** The strength of the level with one named map, as sentences derivable in RCA₀. `lea_prv`
+- **`RoadWeakBaseSepDrv`** + Transfinite induction below K, part 2: the system PAT with the rule of transfinite induction along N₀, and its derivations as codes, in every model of RCA₀. `lc_eq`
+- **`RoadWeakBaseSepFDrv`** + Second-order arithmetic on codes with the rule of transfinite induction along the canonical codes, in every model of RCA₀. `lc_eq`
+- **`RoadWeakBaseSepFFal`** + The system S with transfinite induction along all canonical codes: a closed tree for each instance of a true formula ¬Λ(m,n), in every model of RCA₀. `fq_spec`
+- **`RoadWeakBaseSepFGEnd`** + The first separation for ACA₀ with induction for all formulas. `con_mo_prv`
+- **`RoadWeakBaseSepFGMain`** + Gödel's second theorem for ACA₀ with induction for all formulas and transfinite induction along the canonical codes. `dt_ti`
+- **`RoadWeakBaseSepFGPi`** + The derivations of S with the rule TI along the canonical codes as ∃z θ, and the consistency as ∀z θ. `pDer`
+- **`RoadWeakBaseSepFGThy`** + ACA₀ with induction for all formulas and transfinite induction along the canonical codes. `TCo`
+- **`RoadWeakBaseSepFMap`** + The expressions of the canonical codes in the system M, with the order, in every model of RCA₀. `wr`
+- **`RoadWeakBaseSepFRed`** + The system S with transfinite induction along all canonical codes: the reduction, in every model of RCA₀. `step_ti`
+- **`RoadWeakBaseSepFSum`** + The heights of the reduction in M, in every model of RCA₀. `pos_lt`
+- **`RoadWeakBaseSepFTre`** + The system S with transfinite induction along all canonical codes: closed trees, their end sequents and heights, in every model of RCA₀. `NL`
+- **`RoadWeakBaseSepFal`** + Transfinite induction below K, part 5: a closed tree without cuts for each instance of a true formula ¬Λ(m,n), in every model of RCA₀. `fq_spec`
+- **`RoadWeakBaseSepGEnd`** + The separation from one statement about the reduction. `sep_con`
+- **`RoadWeakBaseSepGMain`** + The separation: Gödel's second theorem for Peano arithmetic with transfinite induction along N₀. `dt_ti`
+- **`RoadWeakBaseSepGOrd`** + The separation: the order of N₀ as ∃z θ with θ bounded. `dCod`
+- **`RoadWeakBaseSepGPi`** + The separation: the derivations of PAT with the rule TI along N₀ as ∃z θ, and the consistency as ∀z θ. `pDer`
+- **`RoadWeakBaseSepGSep`** + Covering, and Kruskal's theorem with one more symbol, do not follow in ACA₀ from the well-order of the canonical codes. `next_not`
+- **`RoadWeakBaseSepGThy`** + The separation: Peano arithmetic with transfinite induction along N₀, and what ACA₀ with "N₀ is a well-order" derives about numbers. `TLx`
+- **`RoadWeakBaseSepHDrv`** + Second-order arithmetic on codes with the rule of transfinite induction along the system M, in every model of RCA₀. `lc_eq`
+- **`RoadWeakBaseSepHEnd`** + The second separation for ACA₀ with induction for all formulas, from one hypothesis. `con_ml_prv`
+- **`RoadWeakBaseSepHFal`** + The system S with transfinite induction along the system M: a closed tree for each instance of a true formula ¬Λ(m,n), in every model of RCA₀. `fq_spec`
+- **`RoadWeakBaseSepHGMain`** + Gödel's second theorem for ACA₀ with induction for all formulas and transfinite induction along the system M. `dt_ti`
+- **`RoadWeakBaseSepHGPi`** + The derivations of S with the rule TI along the system M as ∃z θ, and the consistency as ∀z θ. `pDer`
+- **`RoadWeakBaseSepHGThy`** + ACA₀ with induction for all formulas and transfinite induction along the system M. `TMo`
+- **`RoadWeakBaseSepHRed`** + The system S with transfinite induction along the system M: the reduction, in every model of RCA₀. `step_ti`
+- **`RoadWeakBaseSepHSep`** + The second separation for ACA₀ with induction for all formulas. `full`
+- **`RoadWeakBaseSepHSum`** + The heights of the reduction in M_ℓ, in every model of RCA₀. `pos_lt`
+- **`RoadWeakBaseSepHTre`** + The system S with transfinite induction along the system M: closed trees, their end sequents and heights, in every model of RCA₀. `NL`
+- **`RoadWeakBaseSepKDrv`** + Second-order arithmetic on codes with the rule of transfinite induction along the system M_ℓ, in every model of RCA₀. `lc_eq`
+- **`RoadWeakBaseSepKEnd`** + Kruskal's theorem for the terms behind all recognized tapes is not derivable from the well-order of M_ℓ, in ACA₀ with induction for all formulas. `con_mg_prv`
+- **`RoadWeakBaseSepKFal`** + The system S with transfinite induction along the system M_ℓ: a closed tree for each instance of a true formula ¬Λ(m,n), in every model of RCA₀. `fq_spec`
+- **`RoadWeakBaseSepKGMain`** + Gödel's second theorem for ACA₀ with induction for all formulas and transfinite induction along the system M_ℓ. `dt_ti`
+- **`RoadWeakBaseSepKGPi`** + The derivations of S with the rule TI along the system M_ℓ as ∃z θ, and the consistency as ∀z θ. `pDer`
+- **`RoadWeakBaseSepKGThy`** + ACA₀ with induction for all formulas and transfinite induction along the system M_ℓ. `TMl`
+- **`RoadWeakBaseSepKOrd`** + Transfinite induction along the system M_ℓ, part 1: membership in M_ℓ is given by formulas ∃x θ, θ bounded. `pMl`
+- **`RoadWeakBaseSepKRed`** + The system S with transfinite induction along the system M_ℓ: the reduction, in every model of RCA₀. `step_ti`
+- **`RoadWeakBaseSepKSum`** + The heights of the reduction in M_Γ, in every model of RCA₀. `pos_lt`
+- **`RoadWeakBaseSepKTre`** + The system S with transfinite induction along the system M_ℓ: closed trees, their end sequents and heights, in every model of RCA₀. `NL`
+- **`RoadWeakBaseSepMDrv`** + Over the system M in place of the canonical codes. `lc_eq`
+- **`RoadWeakBaseSepMFal`** + Over the system M in place of the canonical codes. transfinite induction below K, part 5: a closed tree without cuts for each instance of a true formula ¬Λ(m,n), in every model of RCA₀. `fq_spec`
+- **`RoadWeakBaseSepMGMain`** + Over the system M in place of the canonical codes. the separation: Gödel's second theorem for Peano arithmetic with transfinite induction along N₀. `dt_ti`
+- **`RoadWeakBaseSepMGPi`** + Over the system M in place of the canonical codes. the separation: the derivations of PAT with the rule TI along N₀ as ∃z θ, and the consistency as ∀z θ. `pDer`
+- **`RoadWeakBaseSepMGThy`** + Over the system M in place of the canonical codes. the separation: Peano arithmetic with transfinite induction along N₀, and what ACA₀ with "N₀ is a well-order" derives about numbers. `TLx`
+- **`RoadWeakBaseSepMOrd`** + Transfinite induction below K, over the system M, part 1: the order N₀(M) is given by formulas ∃x θ, θ bounded. `pLam`
+- **`RoadWeakBaseSepMRed`** + Over the system M in place of the canonical codes. transfinite induction below K, part 6: the reduction, in every model of RCA₀. `step`
+- **`RoadWeakBaseSepMSep`** + The covering of the canonical codes does not follow in ACA₀ from Kruskal's theorem for the terms over c, g, h, f. `mnext_not`
+- **`RoadWeakBaseSepMSum`** + Over the system M in place of the canonical codes. transfinite induction below K, part 3: the natural sum and ω^x for the notations of N, in every model of RCA₀. `nadd_lt_left`
+- **`RoadWeakBaseSepMTre`** + Over the system M in place of the canonical codes. transfinite induction below K, part 4: closed trees, their end sequents and notations, in every model of RCA₀.
+- **`RoadWeakBaseSepOrd`** + Transfinite induction below K, part 1: the order N₀ is given by formulas ∃x θ, θ bounded. `pLam`
+- **`RoadWeakBaseSepRed`** + Transfinite induction below K, part 6: the reduction, in every model of RCA₀. `step`
+- **`RoadWeakBaseSepSum`** + Transfinite induction below K, part 3: the natural sum and ω^x for the notations of N, in every model of RCA₀. `nadd_lt_left`
+- **`RoadWeakBaseSepTre`** + Transfinite induction below K, part 4: closed trees, their end sequents and notations, in every model of RCA₀.
 - **`RoadWeakBaseSigComp`** + A true formula ∃x θ has a coded derivation (the third condition). `con`
 - **`RoadWeakBaseSklApp`** Finite objects: process, append and concatenated words, in every model of RCA₀ (section 8, third part). `sm_proc`
 - **`RoadWeakBaseSklBase`** Finite objects: scripts and their base letters, in every model of RCA₀ (section 8, first part). `oc_proc`
@@ -1978,12 +2172,55 @@ Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. T
 - **`RoadWeakBaseTapStdParse`** Finite objects: on ℕ the coded parser is the parser of the library, and the canonical codes are the type `QiCode`. `prs_std`
 - **`RoadWeakBaseTapStdRow`** Finite objects: on ℕ the coded rows and the coded print are those of the library. `RR_std`
 - **`RoadWeakBaseTapText`** The tape side of the finite proof as written in the paper text, compared with the library (standard numbers only). `parse_t`
+- **`RoadWeakBaseTibCAca`** + The strength of the finite statement, with ACA₀. `strength`
+- **`RoadWeakBaseTibCCod`** + Codes of formulas in the system S + TI along canonical codes. `dv_of_sox`
+- **`RoadWeakBaseTibCCode`** + The system S + TI along canonical codes: sizes of codes, in every model of RCA₀.
+- **`RoadWeakBaseTibCDesc`** + The system S + TI along canonical codes: the sizes of the heights, in every model of RCA₀. `tid_src`
+- **`RoadWeakBaseTibCDv`** + The system S + TI along canonical codes: rules for its derivations. `dv_iff`
+- **`RoadWeakBaseTibCEmb`** + S is a part of S + TI along canonical codes. `der_emb`
+- **`RoadWeakBaseTibCGod`** + ACA₀ with "no sequence of codes below c descends" for each fixed code c does not derive the finite statement. `ndx_nat`
+- **`RoadWeakBaseTibCNd`** + "no sequence of codes below c descends" in the system S + TI along canonical codes. `ltF`
+- **`RoadWeakBaseTibCPath`** + The system S + TI along canonical codes: the reduction along false formulas, in every model of RCA₀. `safe_desc`
+- **`RoadWeakBaseTibCRfn`** + The finite statement gives 1-consistency of S with "the codes below c are a well-order" for each c. `tp_true`
+- **`RoadWeakBaseTibCTree`** + The system S + TI along canonical codes: the size of the trees in the reduction, in every model of RCA₀. `step_wgT`
+- **`RoadWeakBaseTibCVal`** + The system S + TI along canonical codes: sets of false formulas. `dv_true`
+- **`RoadWeakBaseTibCode`** + The system S + TI: bounds for the values of terms, set terms and formulas, in every model of RCA₀. `ev_leS`
+- **`RoadWeakBaseTibDesc`** + The system S + TI: finite descents of notations below φ(1,0,0,0), in every model of RCA₀. `lv_tO`
+- **`RoadWeakBaseTibMain`** + The system S + TI: the finite forms are not derivable in `TIx`, and they give the truth of derivable existential formulas. `tix_finite`
+- **`RoadWeakBaseTibPath`** + The system S + TI: the reduction along false formulas, in every model of RCA₀. `safe_desc`
+- **`RoadWeakBaseTibSAll`** + The finite forms, for the theory whose axioms speak of the canonical codes only. `tdx_finite`
+- **`RoadWeakBaseTibSCode`** + The system S + TI along canonical codes, with clauses for the order: sizes of codes, in every model of RCA₀.
+- **`RoadWeakBaseTibSDesc`** + The system S + TI along canonical codes, with clauses for the order: the sizes of the heights, in every model of RCA₀. `lz_le`
+- **`RoadWeakBaseTibSPath`** + The system S + TI along canonical codes, with clauses for the order: the reduction along false formulas, in every model of RCA₀. `safe_desc`
+- **`RoadWeakBaseTibSSen`** + ACA₀ with transfinite induction for all formulas along each fixed canonical code does not derive the finite forms. `ftm_tc_prv`
+- **`RoadWeakBaseTibSTree`** + The system S + TI along canonical codes, with clauses for the order: the weights of the trees, in every model of RCA₀. `step_wgT`
+- **`RoadWeakBaseTibSen`** + The system S + TI: the finite forms imply `tiSent` and `utSent`, derived in RCA₀. `ftm_ti_prv`
+- **`RoadWeakBaseTibTree`** + The system S + TI: the size of the trees in the reduction, in every model of RCA₀. `step_wgT`
+- **`RoadWeakBaseTibVal`** + The system S + TI: derivable existential formulas are true, in every model of RCA₀ with the finite form of Kruskal's theorem. `fam`
 - **`RoadWeakBaseUnpSetCode`** + Codes of formulas with set variables, in the system S. `gC_ar`
 - **`RoadWeakBaseUnpSetDrv`** + What ACA₀ with induction for all formulas derives, S derives on codes. `dv_of_drv`
 - **`RoadWeakBaseUnpSetEmb`** + PAT is a part of S. `der_emb`
 - **`RoadWeakBaseUnpSetMain`** + ACA₀ with induction for all formulas does not derive the finite forms. `tru_Bs`
 - **`RoadWeakBaseUnpSetPi`** + The derivations of the systems with set variables as ∃x θ, and their consistency without quantifiers over sets. `sDer`
+- **`RoadWeakBaseUnpSetUCal`** + Working in the usual second-order arithmetic on codes, in every model of RCA₀. `add_cg`
+- **`RoadWeakBaseUnpSetUCon`** + ACA₀ with induction for all formulas does not derive the consistency of the usual coded second-order arithmetic. `u2_s_prv`
+- **`RoadWeakBaseUnpSetUMain`** + Derivations of the system S with set terms go into the usual second-order arithmetic on codes, in every model of RCA₀. `der_hv`
+- **`RoadWeakBaseUnpSetURev`** + The formulas of the system S with set terms, written without set terms, in every model of RCA₀. `un_ng`
+- **`RoadWeakBaseUnpSetURpl`** + A set variable in place of a set term, in the usual system on codes, in every model of RCA₀. `rpl_all`
+- **`RoadWeakBaseUnpTcCod`** + Below each fixed canonical code no sequence of codes descends in TCx; that no sequence of canonical codes descends TCx does not derive. `tcx_code`
+- **`RoadWeakBaseUnpTcCode`** + Codes of formulas with set variables in the system S + TI, and what SOx derives. `cG_emb`
+- **`RoadWeakBaseUnpTcEach`** + Each fixed part of the sums is well-ordered in TCx, all of them together are not. `tcx_each`
+- **`RoadWeakBaseUnpTcMain`** + Transfinite induction up to each fixed sum of the comparator does not give the well-order of the canonical codes. `dv_ti`
+- **`RoadWeakBaseUnpTcOrd`** + The formula for ≺ and the function symbol χ of S + TI. `cl_inst`
+- **`RoadWeakBaseUnpTcPi`** + The system S + TI: its derivations as ∃x θ, and its consistency without quantifiers over sets. `pVn`
+- **`RoadWeakBaseUnpTcThy`** + ACA₀ with induction for all formulas and transfinite induction up to each sum of the comparator. `TCx`
+- **`RoadWeakBaseUnpTiCode`** + Codes of formulas with set variables in the system S + TI, and what SOx derives. `cG_emb`
+- **`RoadWeakBaseUnpTiEach`** + Each fixed part of the notations is well-ordered in TIx, all of them together are not. `tix_each`
+- **`RoadWeakBaseUnpTiEmb`** + S is a part of S + TI. `der_emb`
+- **`RoadWeakBaseUnpTiMain`** + Transfinite induction along each fixed notation below φ(1,0,0,0) does not give the well-order of all of them. `dv_ti`
+- **`RoadWeakBaseUnpTiOrd`** + The formula for ≺ and the function symbol χ of S + TI. `cl_inst`
 - **`RoadWeakBaseUnpTiPi`** + The system S + TI: its derivations as ∃x θ, and its consistency without quantifiers over sets. `pLt`
+- **`RoadWeakBaseUnpTiThy`** + ACA₀ with induction for all formulas and transfinite induction along each notation below φ(1,0,0,0). `TIx`
 - **`RoadWeakBaseUnprovCode`** + The formulas of `Fml` as codes of the system PAT. `cF`
 - **`RoadWeakBaseUnprovCond`** + What is missing for "Peano arithmetic does not derive the finite form". `Cond.second`
 - **`RoadWeakBaseUnprovCons`** + Peano arithmetic as a set of sentences, and what RCA₀ derives about numbers. `PAx`

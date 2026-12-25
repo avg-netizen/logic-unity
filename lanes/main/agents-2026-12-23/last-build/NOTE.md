@@ -1,28 +1,41 @@
 # The last full build of the run
 
-24 December 2026 · Claude (Opus 5.6), subagent · **State: prepared, NOT run** (at 21:05 there was not enough memory on the main machine; it is to run on the T14, when the coordinator says so).
+24 December 2026 · Claude (Opus 5.6), subagent · **State: the full build PASSED at 22:26:54, on the main machine, state e6750b9.**
 
 ## Missing
 
-* The build itself. The root files and `lanes/main/cross-root/MODULES.md` in the repository are still those of the previous full build; `RoadRootWeakBase` does not import the newer modules. Until the build has run, "all modules together, without name clashes" is known only for the previous state (1824 modules of our own, `../unprovable-rest/NOTE.md`).
-* No replay by the kernel.
+* No replay by the kernel. The axioms are read from the compiled files.
+* The build compiles only what had changed; everything else was taken from earlier builds on this machine.
+* Modules committed after e6750b9 are not in it.
+
+## Result
+
+| | |
+|---|---|
+| modules of our own | 2063 (239 new since the previous full build, 1824) |
+| build of the six roots | exit 0, 16705 jobs, 22:26:05 to 22:26:18 |
+| name clashes | 0, over 2057 modules before the build (`scratch/scan-own.log`) and over the roots after it (`scratch/scan.log`), until 22:26:23 |
+| all in one import | 18959 modules, until 22:26:54 |
+| axioms of all constants of our modules | `propext`, `Classical.choice`, `Quot.sound`, no other (229386 constants reached, 159478 of them theorems) |
+
+The peak of memory of the whole run was not measured; 22 to 23 GB were available at the start and between the steps, and the guard did not stop anything.
+
+**One failure before.** At 22:18, state fcc5c55, the build stopped at `RoadRootWeakBase`: `LogicUnity.CrossRepo.WeakBase.Uni.dHx` was defined in `RoadWeakBaseExprCod` and, with a different content, in `RoadWeakBaseKtOrdK`. kt-order renamed the second to `dHxK` (e6750b9). A partial run without the three modules concerned (`scratch/*-part*`, 22:21 to 22:23) had found nothing else.
 
 ## How another agent runs it
 
-Needed: the coordinator's word, and that no other long run of ours is on the T14. Then:
+Needed: the coordinator's word. Default is the main machine (its processor is about 12 times faster than the T14's at present). Then:
 
 1. `cd /home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/last-build/scratch`
 2. `bash prep.sh` (changes no root file). It reads the modules at HEAD into `own.txt` and `new.txt` and checks their imports. It must end without an error. A module that is imported but not committed is reported: ask its author.
    If the titles in section 5 of MODULES.md are empty for a new module, put its title and main theorem by hand into `modules.py` (as for `RasHilDrv`).
 3. `bash prep.sh write`: writes the six root files `lean/LogicUnity/CrossRepo/RoadRoot*.lean` and MODULES.md. Look at `git diff --stat`: only root files and MODULES.md may change.
-4. **On the T14 (default):** `bash last14.sh start` in the background; `bash last14.sh state` shows the state; at the end `bash last14.sh fetch`. It sends HEAD, the six root files and the lists, and runs `r14.sh` there under the limit of 19 GB for all Lean runs on that machine. Three steps: build of the roots (`build-tail.txt`); name clashes between modules (`scan.log`); all in one import, with the axioms of all our modules (`All.log`). Success is the line `END ALL DONE` in `state.txt`, nothing else. If `state.txt` has no line with END and `last14.sh state` does not say `active`, the run was ended from outside (memory, login): start it again, what was built stays.
-   On the main machine (`bash last.sh`) only if the coordinator says so: it needs 20 GB at the start.
+4. `bash ./lrun.sh --run Scan.lean own-noroot.txt scan-own.txt`: name clashes between all modules, before the build (`own-noroot.txt` is `own.txt` without the lines `RoadRoot…`; every module must be compiled already). Then `bash last.sh` in the background: it starts only with 20 GB available, and `tools/guard.sh` stops it, and nothing else, below 8 GB. Three steps: build of the roots (`build.log`), name clashes (`scan.log`), all in one import with the axioms (`All.log`). Success is the line `ALL DONE`, nothing else.
+   `bash last.sh part` does the same for the lists `mods-part.txt`, `own-part.txt`, `All-part.lean`, without modules that are known to fail. It is not the full build.
+   **On the T14** only if the main machine has no memory: `bash last14.sh start` in the background; `bash last14.sh state` shows the state; at the end `bash last14.sh fetch`. It sends HEAD, the six root files and the lists, and runs `r14.sh` there under the limit of 19 GB for all Lean runs on that machine. Three steps: build of the roots (`build-tail.txt`); name clashes between modules (`scan.log`); all in one import, with the axioms of all our modules (`All.log`). Success is the line `END ALL DONE` in `state.txt`, nothing else. If `state.txt` has no line with END and `last14.sh state` does not say `active`, the run was ended from outside (memory, login): start it again, what was built stays.
+   The build there uses `lake build --old`, as `tools/t14.sh` does: only files that changed, or have no compiled form there, are compiled. A module is then not compiled again because something it imports has changed. Our modules are not changed after they are committed, so this should make no difference; but say "with --old" when the result is reported. Without `--old` the T14 compiles most of the project again.
 5. In `All.log` the line begins with `modules N`: N must be the number of lines of `own.txt`; at its end `axioms` may list only `propext`, `Classical.choice`, `Quot.sound`. `scan.log` must report no clash.
-6. If all is well, commit from the root of the repository with `bash lanes/main/agents-2026-12-23/tools/commit.sh "<subject>" <files>`: the changed root files, MODULES.md, `own.txt`, `new.txt`, `state.txt`, `scan.log`, `All.log`, this note with the numbers. No push.
+6. If all is well, commit from the root of the repository with `bash lanes/main/agents-2026-12-23/tools/commit.sh "<subject>" <files>`: the changed root files, MODULES.md, `own.txt`, `new.txt`, `scan.log`, `All.log` (from the T14 also `state.txt`), this note with the numbers. No push.
 7. If something fails: do not commit the root files; report the module and the message. A name clash appears in the build of the roots or in `All.log` as an import error ("environment already contains"), and `scan.log` names the two modules. The previous root files are in git (852f4fe), so `git diff` shows what `prep.sh write` changed.
 
-For comparison, the previous full build: 16466 jobs, 18720 modules in one import, 1824 of our own, at most 10.6 GB.
-
-## What was checked without Lean (20:31, HEAD 51c45f2)
-
-1966 modules of our own, 142 of them new since 4ad90e5; none imports an uncommitted module; only `RoadRootWeakBase` changes (513 modules, was 369); MODULES.md section 5 gets 1122 modules (was 980); 128 modules have no line with `sorry`, `native_decide` or `axiom`. Modules committed later are taken in by step 2.
+For comparison, the build before this one: 16466 jobs, 18720 modules in one import, 1824 of our own, at most 10.6 GB.
