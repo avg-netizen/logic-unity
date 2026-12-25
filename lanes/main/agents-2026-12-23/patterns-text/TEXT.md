@@ -148,6 +148,10 @@ Step 4 is there because the definition in step 3 asks the theory to prove only t
 | With addition: copies; the step; type for n+1 rows ≤ core of R_n⁺ | `Add.copy_one`, `Add.copy_top`; `Add.add_step`; `Add.type_std_le_core` | Lean |
 | All rows; the set is Hunter's | `type_all_le`; `type_hun` | Lean |
 | Patterns missed by the matrices, N = 2, 3 | `gap_two`, `gap_three` | Lean |
+| Every pattern is the pattern of a matrix, standard or not | `RoadStrength.exists_matrix` | Lean |
+| Type for N rows = κ_N, iff the numbers of the chain values are less than that type | `RoadStrength.answer_eq_iff` | Lean |
+| Three rows: the least label is an exact copy, and its last value follows the order of the standard matrices | `RoadStrength.exact_label`, `label_order` | Lean |
+| No standard matrix with three rows has a value number ε₀·ω, …, ε_ω | `RoadStrength.gap_numbers` | Lean |
 | κ₂ = 1^∞ | `HeightChainUpper.answer` | Lean, older modules |
 | κ_N ≥ \|Π¹_{N−1}-CA₀\|, sup κ_N ≥ \|Z₂\| | none | citation, section 5 |
 
