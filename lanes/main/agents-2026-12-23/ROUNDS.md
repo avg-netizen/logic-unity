@@ -32,11 +32,11 @@ The user: "yes, start the lanes again, beginning with the M_Γ link". No end was
 | Slot | Targets since then |
 |---|---|
 | A | patterns-matrices, done 23:19 (5490aff; by hand: κ_N ≥ the matrices with N rows); matrix-lower: this in Lean, with B (running) |
-| B | gamma-upper, section 3: the labels are ranked below Γ, done 23:16; matrix-lower, the expansion of matrices (running) |
+| B | gamma-upper, section 3: the labels are ranked below Γ, done 23:16; matrix-lower, the expansion of matrices, done 25 December 00:22 (5fc9f51: Lemma 2.5, order of the standard matrices); kt-upper, the lower side for K⁺ (running) |
 | C | gamma-upper, the names and "each term is in W/t", done 23:15 (a032dee, 2a97ad7); next-needs-3, done 25 December (215b236, `NOTE-2.md`: only RANK and part (a) of "One measure" have a free step of their own); matrix-tapes: Bashicu matrices into valid tapes, two rows first (running) |
 | D | gamma-upper, lead: definitions, the value falls, the end mgSent ⟹ ntSent, done 23:27 (2f01cdb: `Uni.nt_iff_mg`); size bound for its names, with E (running) |
 | E | finite-tapes-strength, done 23:16 (d7982bb: no; the right system is M_Γ); finite-tapes-exact: smgSent ⟹ flmArSent (running) |
-| F | fu-upper: "no descent in F" ⟹ fuSent, complete by hand and program, done 23:02 (no step fails); fu-upper-lean, done 23:15 (952da31: `Uni.fu_iff_ft`; KT(Σ) follows neither from fuSent nor from covSent, over ACA₀ with induction for all formulas); kt-upper: the well-order of K ⟹ KT(Σ) (running) |
+| F | fu-upper: "no descent in F" ⟹ fuSent, complete by hand and program, done 23:02 (no step fails); fu-upper-lean, done 23:15 (952da31: `Uni.fu_iff_ft`; KT(Σ) follows neither from fuSent nor from covSent, over ACA₀ with induction for all formulas); kt-upper: KT(Σ) ⟺ well-order of K⁺ = K with w₀, w₁, w₂, by hand done 00:16 (886f5d2), Lean running |
 | inbox | integrate-gemini-7, done 23:03 (15 modules checked, 2 drafts, one false "DONE"); integrate-old, done 23:04 (3 modules provisional); integrate-dot-1, done 23:08 (119 modules, all built, statements compared); the full build with all of these, done 23:28 (16873 jobs, 2205 own modules); the next one with the lanes' new modules, done 25 December 00:17 (16916 jobs, 2248 own modules, no clash); check-e-wall-limit, done (four modules on E, author unknown, statements hold, 7a16b99) |
 | literature | laver-periods, done 25 December (f1e2faa: PA does not prove the printed conjecture, by hand from Qi's bound; the lim sup form open); outside-z2: two outside Lean projects in isolation on the T14, then laver-table-results (zermelo, iblp/030), agreed by the user (running) |
 
