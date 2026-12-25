@@ -1,0 +1,27 @@
+'LogicUnity.CrossRepo.WeakBase.Ram.Tib.safe_desc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Ram.Tib.no_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Ram.Tib.dv_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Ram.Tib.tix_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Ram.Tib.ftm_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Ram.Tib.ftm_sound_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Ram.Tib.fnd_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Ram.Tib.fnd_sound_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Ram.Tib.tru_Rfn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Ram.Tib.ftm_rfn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Ram.Tib.fnd_rfn' depends on axioms: [propext, Classical.choice, Quot.sound]
+tix_finite : ¬LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Ram.Unp.TIx
+      LogicUnity.CrossRepo.WeakBase.Ftm.ftmSent ∧
+  ¬LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Ram.Unp.TIx
+        LogicUnity.CrossRepo.WeakBase.Feq.fndSent ∧
+    ¬LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Ram.Unp.TIx
+        LogicUnity.CrossRepo.WeakBase.Fnl.flmArSent
+@fnd_rfn : ∀ {θ : LogicUnity.CrossRepo.WeakBase.Syn.Fml LogicUnity.CrossRepo.WeakBase.Syn.Tm 2 0},
+  LogicUnity.CrossRepo.WeakBase.Syn.Bdd θ →
+    LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA
+      (LogicUnity.CrossRepo.WeakBase.Syn.Fml.imp LogicUnity.CrossRepo.WeakBase.Feq.fndSent (Rfn θ))
+@ftm_sound_iff : ∀ {θ : LogicUnity.CrossRepo.WeakBase.Syn.Fml LogicUnity.CrossRepo.WeakBase.Syn.Tm 1 0},
+  LogicUnity.CrossRepo.WeakBase.Syn.Bdd θ →
+    LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA
+      (LogicUnity.CrossRepo.WeakBase.Syn.Fml.imp LogicUnity.CrossRepo.WeakBase.Ftm.ftmSent
+        (LogicUnity.CrossRepo.WeakBase.Syn.Fml.iff (LogicUnity.CrossRepo.WeakBase.Ram.Unp.Bt θ.ex) θ.ex))
+bigrun: exit 0, peak 5297 MB
