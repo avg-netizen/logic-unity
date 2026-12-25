@@ -1,6 +1,6 @@
 # The order types of the systems of the ladder
 
-25 December 2026 · Claude (Opus 5.6), subagent · claim `ladder-ordinals` · [by hand; tested by program, `scratch/lad.py`; Lean: see `NOTE.md`; no second reader yet]
+25 December 2026 · Claude (Opus 5.6), subagent · claim `ladder-ordinals` · [the order types of the theorem: Lean, modules `RoadWeakBaseLadOrd*`, see `NOTE.md`; section 4, the comparison in section 5 and Theorem 2: by hand; tests by program: `scratch/lad.py`; no second reader yet]
 
 **Theorem.** On ℕ, with ≡ as equality, the systems have these order types.
 
@@ -14,7 +14,7 @@
 | (KT(Σ) gives its well-order) | K | φ(4,0,0,0) | ϑ(Ω³·4) |
 | KT(Σ) | K⁺ | φ(4,0,0,3) | ϑ(Ω³·4+3) |
 
-So the readings in `../fu-order/NOTE.md` with φ were right. No ϑ is needed: φ with four places reaches all of them. The two ϑ bounds quoted there were one too large in the last term (section 5).
+So the readings in `../fu-order/NOTE.md` with φ were right. No ϑ is needed: φ with four places reaches all of them. The ϑ bound quoted there for F was one too large in the last term; the one for KT(Σ) is the bound of the paper, but the type is one step smaller (section 5).
 
 ## 1. The function
 
@@ -84,6 +84,6 @@ No bound is contradicted. Two remarks.
 
 `scratch/lad.py 60 1`, log `scratch/log/lad.log`. For each of the seven systems: about 486,000 pairs, comparator against values; 5,400 values against the bound; 2,656 to 4,476 ordinals in normal form below the bound, each turned back into an allowed expression with this value. **No failure.** The program of the ordinals does not use the comparator of the expressions. Controls (`log/controls.log`): without the shift 521 failures; bound φ(4,0,0,2) for K⁺: 197; bound φ(4,0,0,4): 8 ordinals that are no value. Section 4 and Theorem 2 are not tested.
 
-## 7. Plan for Lean
+## 7. Lean
 
-One proof for all systems: a structure with the class, its sums, the places (d,a) and the properties (i) to (iii) of Lemma 1; then the bound with "allowed form ⟹ below (D,A,B;X)" and back. Port of `RoadWeakBaseMTypeOrd` and `MTypeRank`, about 500 lines. ϑ is not needed; Lemma 3 and Theorem 2 stay by hand.
+Done as follows (modules in `NOTE.md`). One proof for all systems: a structure with the class, its sums, the places (d,a) and the properties (i) to (iii) of Lemma 1; then the bound with "allowed form ⟹ below (D,A,B;X)" and back. Port of `RoadWeakBaseMTypeOrd` and `MTypeRank`. ϑ is not needed; Lemma 3 and Theorem 2 stay by hand.

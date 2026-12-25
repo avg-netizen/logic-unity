@@ -14,7 +14,7 @@
 
 1. **The separations.** To show: ACA₀ with induction for all formulas derives neither ntSent ⟹ fuSent nor fuSent ⟹ ktSent. Needed for each: the lower side in Lean, the port of `RoadWeakBaseSepK*`, and the upper side of the *shorter* system (mgSent ⟹ ntSent; "no descent in F" ⟹ fuSent). Without that upper side one gets only the statement from the well-order of the shorter system, as in `nt-order`.
 2. The upper side for F is SO's proof with one more symbol, the one for K with four symbols of one kind; I wrote only what changes.
-3. The readings with φ are not proved. They agree with the bound ϑ(o(W(Ω))) of Van der Meeren, Rathjen and Weiermann, used in N:kruskal-sizes: ϑ(Ω³+Ω²·2+Ω+1) for F and ϑ(Ω³·4+4) for K. I did not open that paper; the translation from ϑ to φ is from memory. Nothing rests on it.
+3. The readings with φ are not proved. They agree with the bound ϑ(o(W(Ω))) of Van der Meeren, Rathjen and Weiermann, used in N:kruskal-sizes: ϑ(Ω³+Ω²·2+Ω+1) for F and ϑ(Ω³·4+4) for K. I did not open that paper; the translation from ϑ to φ is from memory. Nothing rests on it. **Correction, 25 December (`../ladder-ordinals/PROOF.md`, section 5):** the paper is opened now. Its bound for F is ϑ(Ω³+Ω²·2+Ω), without + 1, and this is φ(1,2,1,0). For KT(Σ) it is ϑ(Ω³·4+4) = φ(4,0,0,4), one step above the type φ(4,0,0,3) of K with the w_i. The readings with φ in the table are proved in Lean.
 4. No second reader.
 
 ## The three questions

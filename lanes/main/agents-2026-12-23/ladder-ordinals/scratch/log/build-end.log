@@ -1,0 +1,4 @@
+info: LogicUnity/CrossRepo/RoadWeakBaseLadOrdType.lean:267:0: 'LogicUnity.CrossRepo.WeakBase.Std.Lad.kp_type' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadWeakBaseLadOrdType.lean:268:0: 'LogicUnity.CrossRepo.WeakBase.Std.Lad.kp_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (5984 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 350076 kB
