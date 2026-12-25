@@ -43,3 +43,5 @@ Definition as in PROOF.md, section 1, and as `inMl` in `../cover-order/scratch/u
 | `Std.mlSent_nat` | `mlSent` is true on ℕ, by the ordinal values of expressions with sorted sums (`Std.ml_expr`, `cmpExpr_spec`) |
 | `ml_of_good` | a function I of the model on M_ℓ with values in D, E on D with E (I u) (I v) → `cE u v ≠ .gt`, and `GoodPairs D E`: then no sequence in M_ℓ descends |
 | `Uni.covc_ml_of` | RCA₀ derives `covcSent ⟹ mlSent`, **if** such D, E, I exist in every model of RCA₀ in which `covcSent` holds. This hypothesis is Lemma 10 with (a) to (c); it is not proved here |
+
+**Mishap, 24 December, about 20:16 to 20:19 CST.** A helper script of this lane (scratchpad, `exp1.sh`) called itself without end; 46,988 bash processes were counted, and the machine ran out of memory at 20:18. Stopped by its task id. Builds, replays or other programs that failed in these minutes may have been hit by it and should be repeated.
