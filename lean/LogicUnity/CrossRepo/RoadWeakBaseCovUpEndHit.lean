@@ -133,11 +133,11 @@ theorem nx_sum {B : List 𝔐.N} (r0 : R ≠ 0) (h : ∀ x ∈ B, New S (V W) (h
 
 /-! ### The name N -/
 
-theorem fb_node (h : j ≠ 1) (x y z : 𝔐.N) : fb (node j x y z) = (if x = 0 then 1 else 0) + (if y = 0 then 1 else 0) + (if z = 0 then 1 else 0) := by
+theorem fb_node' (h : j ≠ 1) (x y z : 𝔐.N) : fb (node j x y z) = (if x = 0 then 1 else 0) + (if y = 0 then 1 else 0) + (if z = 0 then 1 else 0) := by
   classical
   rw [fb_ne (by rwa [lb_node]), Wob.fr, t1_node, t2_node, t3_node]
 open Classical in
-theorem fb_kb (p L d : 𝔐.N) : fb (kb p L d) = if p = 0 then 1 else 0 := by rw [fb_k (lb_kb p L d), kb, t1_node]
+theorem fb_kb' (p L d : 𝔐.N) : fb (kb p L d) = if p = 0 then 1 else 0 := by rw [fb_k (lb_kb p L d), kb, t1_node]
 theorem bd_kb (h : p ≠ 0 → cE (V (pd p)) u = .lt) (k : cE (v L) u = .lt) (m : cE (nu d) u = .lt) : Bd (mS V (kb p L d)) u := by
   rw [mS_k (lb_kb p L d), ad_bd, kb, t1_node, t2_node, t3_node]
   exact ⟨h, bd_ins.mpr ⟨cT_lt.mpr k, bd_ins.mpr ⟨cT_lt.mpr m, bd_nil _⟩⟩⟩
@@ -149,11 +149,11 @@ theorem bd_put {k : ℕ} (k4 : k < 4) (h : fb b = k → Bd (mS V b) (V W)) (g : 
   rw [A_cons k4]; split_ifs with f
   · exact bd_ins.mpr ⟨cT_lt.mpr (bd_V.mpr (h f)), g⟩
   · exact g
-theorem pn_en : Pn S (en : 𝔐.N) := by rw [en]; exact (pn_succ S).mpr (nm_nn S)
-theorem hb_kb (h : Pn S p) (k : S.ok L) (d : 𝔐.N) : Hb S (kb p L d) := by
+theorem pn_en' : Pn S (en : 𝔐.N) := by rw [en]; exact (pn_succ S).mpr (nm_nn S)
+theorem hb_kb' (h : Pn S p) (k : S.ok L) (d : 𝔐.N) : Hb S (kb p L d) := by
   have := lb_kb p L d
   refine ⟨by rwa [kb, t1_node], fun h => absurd this h, fun h => absurd this h, fun _ => by rwa [kb, t2_node]⟩
-theorem hb_node (h : j ≠ 1) (h1 : Pn S x) (h2 : Pn S y) (h3 : Pn S z) : Hb S (node j x y z) := by
+theorem hb_node' (h : j ≠ 1) (h1 : Pn S x) (h2 : Pn S y) (h3 : Pn S z) : Hb S (node j x y z) := by
   refine ⟨by rwa [t1_node], fun _ => by rwa [t2_node], fun _ => by rwa [t3_node], fun k => absurd ?_ h⟩
   rwa [lb_node] at k
 set_option maxHeartbeats 1000000 in
@@ -171,10 +171,10 @@ theorem nN_good {p p' d : 𝔐.N} (n : Nm S W) (a3 : A 3 W ≠ 0) (a2 : A 2 W �
   have nA (k : ℕ) : Fn fun v : Fin 1 → 𝔐.N => A k (nN c (v 0)) := (fn_A k).app1 nf
   have hn : (en : 𝔐.N) ≠ 0 → cE (V (pd en)) (V W) = .lt := fun _ => by rw [en, pd_succ]; exact Vn_low pos (V_ne W)
   -- the two boxes in the place of h[∗,∗], and the two in the place of k[∗; L, ∞]
-  have b1 : fb (node 0 (p + 1) 0 en) = 1 := by rw [fb_node z1]; simp [en_ne, one_ne]
-  have b2 : fb (node 0 0 (p' + 1) en) = 1 := by rw [fb_node z1]; simp [en_ne, one_ne]
-  have b3 (L e : 𝔐.N) : fb (kb 0 L e) = 1 := by rw [fb_kb, if_pos rfl]
-  have b4 (L e : 𝔐.N) : fb (kb (p + 1) L e) = 0 := by rw [fb_kb, if_neg (succ_ne_zero _)]
+  have b1 : fb (node 0 (p + 1) 0 en) = 1 := by rw [fb_node' z1]; simp [en_ne, one_ne]
+  have b2 : fb (node 0 0 (p' + 1) en) = 1 := by rw [fb_node' z1]; simp [en_ne, one_ne]
+  have b3 (L e : 𝔐.N) : fb (kb 0 L e) = 1 := by rw [fb_kb', if_pos rfl]
+  have b4 (L e : 𝔐.N) : fb (kb (p + 1) L e) = 0 := by rw [fb_kb', if_neg (succ_ne_zero _)]
   have m1 : Bd (mS V (node 0 (p + 1) 0 en)) (V W) := bd_node z1 (fun _ => by rw [pd_succ]; exact hp.2) (fun h => absurd rfl h) hn
   have m2 : Bd (mS V (node 0 0 (p' + 1) en)) (V W) := bd_node z1 (fun h => absurd rfl h) (fun _ => by rw [pd_succ]; exact hp'.2) hn
   have m3 {L : 𝔐.N} (h : S.ok L) (e : 𝔐.N) : Bd (mS V (kb 0 L e)) (V W) := bd_kb (fun h => absurd rfl h) (v_low2 S pos h) (nu_low pos (V_ne W) _)
@@ -199,13 +199,13 @@ theorem nN_good {p p' d : 𝔐.N} (n : Nm S W) (a3 : A 3 W ≠ 0) (a2 : A 2 W �
     split_ifs with c1 c2
     · rw [A_ne R0 (by omega), c1, fb_bh, if_neg (by omega)]
       refine ⟨by rw [A_cons (by omega), b1, if_neg (by omega), A_cons (by omega), b2, if_neg (by omega), i3], by rw [A_cons (by omega), b1, if_neg (by omega), A_cons (by omega), b2, if_neg (by omega), i2],
-        (he_cons S).mpr ⟨hb_node S z1 ((pn_succ S).mpr hp.1) (pn_zero S) (pn_en S), (he_cons S).mpr ⟨hb_node S z1 (pn_zero S) ((pn_succ S).mpr hp'.1) (pn_en S), ih'⟩⟩,
+        (he_cons S).mpr ⟨hb_node' S z1 ((pn_succ S).mpr hp.1) (pn_zero S) (pn_en' S), (he_cons S).mpr ⟨hb_node' S z1 (pn_zero S) ((pn_succ S).mpr hp'.1) (pn_en' S), ih'⟩⟩,
         bd_put (by omega) (fun _ => m1) (bd_put (by omega) (fun _ => m2) i0), bd_put (by omega) (fun _ => m1) (bd_put (by omega) (fun _ => m2) i1)⟩
     · have f : fb (hd R) = 1 := by rw [fb_k c2.1, if_pos c2.2]
       have ok := hb.2.2.2 c2.1
       rw [A_ne R0 (by omega), f, if_neg (by omega)]
       refine ⟨by rw [A_cons (by omega), b3, if_neg (by omega), A_cons (by omega), b4, if_neg (by omega), i3], by rw [A_cons (by omega), b3, if_neg (by omega), A_cons (by omega), b4, if_neg (by omega), i2],
-        (he_cons S).mpr ⟨hb_kb S (pn_zero S) ok _, (he_cons S).mpr ⟨hb_kb S ((pn_succ S).mpr hp.1) S.ok_zero _, ih'⟩⟩,
+        (he_cons S).mpr ⟨hb_kb' S (pn_zero S) ok _, (he_cons S).mpr ⟨hb_kb' S ((pn_succ S).mpr hp.1) S.ok_zero _, ih'⟩⟩,
         bd_put (by omega) (fun _ => m3 ok _) (bd_put (by omega) (fun _ => m4 _) i0), bd_put (by omega) (fun _ => m3 ok _) (bd_put (by omega) (fun _ => m4 _) i1)⟩
     · refine ⟨by rw [A_cons (by omega), A_ne R0 (by omega), i3], ?_, (he_cons S).mpr ⟨hb, ih'⟩, bd_put (by omega) (dn (by omega) bd0).2 i0, bd_put (by omega) (dn (by omega) bd1).2 i1⟩
       rw [A_cons (by omega), if_neg fun f => c1 (g _ ((lt_succ_le _ _).mpr (hd_le R)) ((mb_ne R0).mpr (.inl rfl)) f), i2]

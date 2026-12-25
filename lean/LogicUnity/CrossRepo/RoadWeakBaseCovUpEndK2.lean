@@ -108,9 +108,9 @@ theorem down2 (t0 : t ≠ 0) (tc : t ≠ cc) (tn : t ≠ atom 0) (hl : lb t ≠ 
     have eN1 : nx S (Q S) t W (hd R₁) (tl R₁) = cons y0 (cons (kb (z' + 1) 0 0) (tl R₁)) := by
       rw [nx, if_pos j, if_pos ⟨kk, z⟩, eN, eb, hy0]; simp only [kb, t2_node, t3_node]
     rw [eN1] at rA rH rk rg rh rL rM
-    have fy : fb y0 = 1 := by rw [hy0, fb_kb, if_pos rfl]
-    have fz : fb (kb (z' + 1) 0 0) = 0 := by rw [fb_kb, if_neg (succ_ne_zero _)]
-    have fr : fb (hd R₁) = 1 := by rw [eb, fb_kb, if_pos rfl]
+    have fy : fb y0 = 1 := by rw [hy0, fb_kb', if_pos rfl]
+    have fz : fb (kb (z' + 1) 0 0) = 0 := by rw [fb_kb', if_neg (succ_ne_zero _)]
+    have fr : fb (hd R₁) = 1 := by rw [eb, fb_kb', if_pos rfl]
     have ey : Fk y0 := ⟨by rw [hy0, lb_kb], by rw [hy0, kb, t1_node]⟩
     have nz' : ¬ Fk (kb (z' + 1) 0 0) := fun h => succ_ne_zero _ (by have := h.2; rwa [kb, t1_node] at this)
     -- numbers
@@ -143,7 +143,7 @@ theorem down2 (t0 : t ≠ 0) (tc : t ≠ cc) (tn : t ≠ atom 0) (hl : lb t ≠ 
     have hbN : He S (cons y0 (cons (kb (z' + 1) 0 0) (tl R₁))) → He S W' := fun h => rH h n.1
     -- the rest of R₁ is good and its members are below V(W)
     have rest : He S (tl R₁) ∧ Bd (A 0 (tl R₁)) (V W) := restA
-    have he' : He S W' := hbN ((he_cons S).mpr ⟨hb_kb S (pn_zero S) okq _, (he_cons S).mpr ⟨hb_kb S ((pn_succ S).mpr nz) S.ok_zero _, rest.1⟩⟩)
+    have he' : He S W' := hbN ((he_cons S).mpr ⟨hb_kb' S (pn_zero S) okq _, (he_cons S).mpr ⟨hb_kb' S ((pn_succ S).mpr nz) S.ok_zero _, rest.1⟩⟩)
     have b0' : Bd (A 0 W') (V W) := (rA 0 (by omega)).2.2.1 bA0 (bd_put (by omega) (fun h => by omega) (bd_put (by omega)
       (fun _ => bd_kb (fun _ => by rw [pd_succ]; exact lz) (v_low2 S pos S.ok_zero) (nu_low pos (V_ne W) _)) rest.2))
     have nb {x : 𝔐.N} (h : lb x ≠ 1) : x ≠ hd R₁ := fun e => h (by rw [e]; exact fk.1)
@@ -200,7 +200,7 @@ theorem down2 (t0 : t ≠ 0) (tc : t ≠ cc) (tn : t ≠ atom 0) (hl : lb t ≠ 
       have eq : qv W' = qv W := by simp only [qv, eL, mg]
       rw [f] at lt
       refine fin (up 3 (by omega) (by omega)) nh' he' (by rw [up 2 (by omega) (by omega)]; exact a2) (wM mf (nb (by rw [fb_bf]; omega))) (wM mh (nb (by rw [fb_bh]; omega))) nk'
-        (by rw [eL]; exact wM mk (nb (by rw [fb_kb, if_pos rfl]; omega))) (cg.imp (fun h => ng'.trans h) fun h => ⟨ng'.trans h.1, mg.mpr h.2.1, by rw [eL]; exact h.2.2⟩) (.inr ⟨by rw [eq, cE_refl], lt⟩)
+        (by rw [eL]; exact wM mk (nb (by rw [fb_kb', if_pos rfl]; omega))) (cg.imp (fun h => ng'.trans h) fun h => ⟨ng'.trans h.1, mg.mpr h.2.1, by rw [eL]; exact h.2.2⟩) (.inr ⟨by rw [eq, cE_refl], lt⟩)
     · -- the box g[∗]
       have jb : lb (hd R₁) ≠ 1 := fun j => nfk ⟨j, by rw [fb_k j] at f; by_contra z; rw [if_neg z] at f; omega⟩
       have fgb : Fg (hd R₁) := ⟨jb, f⟩
@@ -213,7 +213,7 @@ theorem down2 (t0 : t ≠ 0) (tc : t ≠ cc) (tn : t ≠ atom 0) (hl : lb t ≠ 
       · exact absurd (jt.symm.trans h) t31
       have eN : nx S (Q S) t W (hd R₁) (tl R₁) = [u3 (Q S) t W (hd R₁)].foldr cons (tl R₁) := by rw [nx, if_neg (by rw [jt]; exact t31), if_pos jt]; rfl
       have fu : fb (u3 (Q S) t W (hd R₁)) = 0 := by
-        rw [u3, fb_node jb, if_neg (nq lo3.1 g3), eb]; simp [bg, en_ne]
+        rw [u3, fb_node' jb, if_neg (nq lo3.1 g3), eb]; simp [bg, en_ne]
       have lu : lb (u3 (Q S) t W (hd R₁)) ≠ 1 := by rw [u3, lb_node]; exact jb
       rw [eN] at rk rg rh rL'
       rw [cnt_new nk_ne (by simpa using fun h : Fk _ => lu h.1), ← (nk_ne R₁ r0).2 nfk] at rk
@@ -239,8 +239,8 @@ theorem down2 (t0 : t ≠ 0) (tc : t ≠ cc) (tn : t ≠ atom 0) (hl : lb t ≠ 
       have jb : lb (hd R₁) ≠ 1 := by rw [eb]; exact lb_bh
       have eN : nx S (Q S) t W (hd R₁) (tl R₁) = [u1 (Q S) t W (hd R₁), u2 (Q S) t W (hd R₁)].foldr cons (tl R₁) := by
         rw [nx, if_neg (by rw [jt]; exact z1), if_neg (by rw [jt]; exact (succ_ne_zero _).symm), if_pos jt]; rfl
-      have w1 : fb (u1 (Q S) t W (hd R₁)) = 1 := by rw [u1, fb_node jb, if_neg (nq lo1.1 g1), eb]; simp [bh, en_ne]
-      have w2 : fb (u2 (Q S) t W (hd R₁)) = 1 := by rw [u2, fb_node jb, if_neg (nq lo2.1 g2), eb]; simp [bh, en_ne]
+      have w1 : fb (u1 (Q S) t W (hd R₁)) = 1 := by rw [u1, fb_node' jb, if_neg (nq lo1.1 g1), eb]; simp [bh, en_ne]
+      have w2 : fb (u2 (Q S) t W (hd R₁)) = 1 := by rw [u2, fb_node' jb, if_neg (nq lo2.1 g2), eb]; simp [bh, en_ne]
       rw [eN, cnt_new (P := fun b : 𝔐.N => fb b = 2) nh_ne (by simp [w1, w2]), (nh_ne R₁ r0).1 f, c2, add_assoc] at rh
       have nh' : nh W' = 0 := by
         have := can rh
