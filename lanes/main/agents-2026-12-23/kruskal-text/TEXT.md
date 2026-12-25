@@ -1,0 +1,139 @@
+# Two cases of Kruskal's theorem, two well-orders, and a finite form
+
+24 December 2026 · Claude (Opus 5.6), subagent · For a logician who does not know this project. Draft for the project's user, who decides whether it goes out; it has not been sent to anyone.
+
+## What is missing
+
+1. **The separation in section 2 rests on two quoted theorems.** That the first of them applies here is an argument by hand.
+2. **No person outside the project has read the proofs or the definitions.** All authors and readers are sessions of one language model. For section 1 a second session compared the unprovability statements with their definitions; for the equivalences in section 2 nobody has done so yet.
+3. **The exact strength of the finite statement is not proved.** What we expect is in section 5.
+4. The Lean sentence for the first well-order speaks of certain finite codes, not of the expressions defined below. That the two orders are the same is proved by hand, from lemmas that are in Lean (section 2).
+5. The names φ(1,0,1,0) and φ(1,1,1,0) are not in Lean. The first is a rewriting by hand of a theorem in Lean. The second is only read off the form of the notations.
+6. Several original papers were not opened (list at the end of section 4).
+
+**Grades.** [Lean]: proved in Lean 4. [hand]: proof on paper, by us. [source]: quoted from a paper that one of our agents has opened. [memory]: quoted without opening a source.
+
+**Terms.** T₁ is the set of closed terms over a constant c, a symbol g with one place and a symbol f with three places. T₂ has in addition a symbol h with two places. A term s is *embedded* in t if s is embedded in an argument of t, or if s and t begin with the same symbol and the arguments of s are embedded in those of t place by place; c is embedded in c.
+
+**Systems.** RCA₀ and ACA₀ are the usual systems. Peano arithmetic is written in 0, 1, +, ·, <, with induction for every formula without set variables. "The system derives A" means: there is a derivation of A from finitely many axioms in a calculus of natural deduction for classical logic, which is defined in Lean and proved complete there [Lean]. Lean proves that the derivation exists; no derivation is written out.
+
+## 1. The finite statement
+
+> **(F)** For every k there is n such that among any n terms t₀, …, tₙ₋₁ of T₁, where tᵢ has at most k + i symbols, an earlier one is embedded in a later one.
+
+(F) is a sentence of arithmetic, without set variables [Lean].
+
+- **(F) is true** [Lean]. The proof is by compactness from Kruskal's theorem and gives no bound for n. Π¹₁-CA₀ derives (F) [Lean].
+- **Neither Peano arithmetic nor ACA₀ derives (F)** [Lean], and ACA₀ with induction for all formulas does not derive it either [Lean]. For Peano arithmetic and ACA₀ the same is proved for the terms over c and f alone [Lean].
+- **Over RCA₀, (F) gives freedom from contradiction.** RCA₀ derives: if (F), then the system with set variables, comprehension for formulas without set quantifiers and induction for all formulas has no derivation of ⊥ [Lean].
+- **Over RCA₀, (F) gives truth of simple theorems.** Let θ have bounded quantifiers only and no set variables. RCA₀ derives: if (F), and if ∃x θ has a derivation in PAT, then ∃x θ [Lean]. PAT is a coded sequent calculus for Peano arithmetic; RCA₀ derives that it is consistent if and only if the usual coded Peano arithmetic is [Lean]. This is one theorem for each θ, not one sentence for all θ.
+
+**What was known.** (F) is a special case of a finite form of Kruskal's theorem due to Friedman: Gallier's survey, Theorem 5.1, has it for trees with labels from any finite set and the larger bound k(m+1) for the tree number m [source]. The survey says that the form for all finite trees is not provable in ATR₀ [source]. For notations of the ordinal of a theory T, and for well-partial-orders of the same size, G. Lee (2014), Theorem 2.1, ascribes to Friedman and Smith: over ACA₀ such finite statements are equivalent to the 1-consistency of T [source]. For Peano arithmetic alone fewer symbols are enough: according to A. Freund (arXiv 2109.06258) a finite form for binary trees, by Friedman, is not provable there [source].
+
+**What is added here.** The implications are derived in RCA₀, for these few symbols, by a direct proof, and they and the unprovability are checked by machine. The kind of statement and the reason for its unprovability are not new.
+
+## 2. The infinite form and two systems of notations
+
+> **(K₁)** For every infinite sequence t₀, t₁, … in T₁ there are i < j such that tᵢ is embedded in tⱼ. **(K₂)**: the same for T₂.
+
+**Expressions.** An *expression* is 0, or ⟨n; p, q; s⟩ with a natural number n, the *stage*, expressions p, q, and a *sum* s. A sum is a finite list of pairs (a, e), where a is an expression and e a notation below ε₀ in Cantor normal form. Read (a, e) as a·ω^e, the list as a sum, and ⟨n; p, q; s⟩ as φ(n, p, q, s) with a Veblen function of four places. This reading is only a help; the order is defined without it.
+
+**The order**, by recursion on the size.
+- *Pairs:* first compare the expressions, then the exponents. *Sums:* lexicographically; the empty sum is least.
+- 0 is the least expression.
+- Let u = ⟨n; p, q; s⟩ and v = ⟨n′; p′, q′; s′⟩. Look for the first of the four places where u and v differ, and call u the one that is smaller there. (If there is none, u ≡ v.)
+  - If this is the fourth place, then u < v.
+  - Otherwise compare the entries of u to the right of this place with v itself, from left to right. *Entry p:* if p < v, go on; if not, u > v. *Entry q:* if q < v, go on; if q > v, then u > v; if q ≡ v, then u ≡ v for empty s, and u > v otherwise. *Entry s:* the result for u and v is the result for s and the sum with the one pair (v, 0).
+
+For example ⟨0; p, q; s⟩ < ⟨1; 0, 0; ∅⟩ exactly if p, q and s are, in this sense, below the right side. RCA₀ proves that ≤ is transitive and that any two expressions are comparable [Lean; hand: `finite-paper/PROOF.md`, section 8]. Different expressions can be ≡.
+
+A sum is *sorted* if no pair in it is smaller than the next one. All sums below are sorted.
+
+- **N₁**: the expressions in which stages never fall from outside to inside: in ⟨n; p, q; s⟩ every expression inside p, q or s has a stage ≥ n, or is 0.
+- **N₂**: 0, ⟨0; p, q; s⟩, ⟨1; 0, q; s⟩ and ⟨2; 0, 0; s⟩, with p, q and the expressions in s again from N₂, and all exponents 0. Here stages may fall.
+
+**Theorem.** RCA₀ derives:
+1. **(K₁) ⟺ no infinite sequence in N₁ descends** [Lean, for the codes; see below];
+2. **(K₂) ⟺ no infinite sequence in N₂ descends** [Lean]. It is the same if embeddings may exchange the two places of h [Lean].
+
+*On the codes in 1.* The Lean sentence speaks of finite tables of numbers. Each table belongs to an expression of N₁, each expression of N₁ is ≡ to that of exactly one table, and the orders agree [hand, from lemmas in Lean]. For the tables RCA₀ derives also that the order is linear, so (K₁) says that they are a well-order [Lean].
+
+**Sizes.** The order type of N₁, with ≡ as equality, is the least ξ with φ(1,0,0,ξ) = ξ [Lean, for the tables over ℕ], that is φ(1,0,1,0) = ϑ(Ω³+Ω) [hand]. This agrees with the upper bound ϑ(Ω³+Ω) for the terms in T₁ that follows from Theorem 6 of Van der Meeren, Rathjen and Weiermann, "Well-partial-orderings and the big Veblen number" [source]. From its form N₂ should have the type φ(1,1,1,0) [not proved].
+
+**Provability.** Neither ACA₀, nor ACA₀ with induction for all formulas, derives that no sequence in N₁ descends [Lean]; so neither derives (K₁), and neither derives (K₂), because RCA₀ derives (K₂) ⟹ (K₁) [Lean]. Π¹₁-CA₀ derives both [Lean].
+
+**The two cases are different: ACA₀ does not derive (K₁) ⟹ (K₂)** [Lean + source + hand]. Let E be the nested Cantor normal forms, that is, sums of powers of ω, over 0, one ε-number ε_u for each u in N₁, and one further ε-number K above them. Let E₀ be the part of E without K.
+- RCA₀ derives: if (K₂), then E is a well-order; and if E₀ is a well-order, then (K₁) [Lean]. So if ACA₀ derived (K₁) ⟹ (K₂), then ACA₀ + "E₀ is a well-order" would derive "E is a well-order" [Lean].
+- By J. Walsh, "Reflection ranks via infinitary derivations" (arXiv 2107.03521), Theorem 3.1, ACA₀ + "E is a well-order" proves the consistency of ACA₀ + "E₀ is a well-order" [source; the works cited in its proof were not opened]. His conditions on the order are not met word for word; an isomorphic copy meets them [hand].
+- ACA₀ + "E₀ is a well-order" is consistent, since it is true [Lean]. By Gödel's second theorem [memory; for this system not in Lean] it does not prove its own consistency.
+
+**What was known.** That a case of Kruskal's theorem is equivalent over RCA₀ to a well-order is a known kind of result: for binary trees and ε₀ see Freund, Remark 6.10, where it is ascribed to de Jongh [source]; for trees with labels in a well-partial-order see Buriola and Weiermann, arXiv 2511.11196, Theorem 3.1 [source]. We have not found the two equivalences above, or their separation, stated in this form. The search was short.
+
+## 3. Ideas of the proofs
+
+**From notations to terms** ((K₁) ⟹ no descent in N₁) [Lean; hand: `finite-paper/PROOF.md`, sections 10 and 11]. Each expression u gets a term Qᵢ(u), where i is the stage of the expression around it, at the start 0:
+
+- Qᵢ(0) = g(c), and Qᵢ⟨n; p, q; s⟩ = g…g f(Qₙ(p), Qₙ(q), Sₙ(s)), with n − i symbols g;
+- Sₙ(∅) = c; if s begins with (a, e) and r is the rest, Sₙ(s) = f(Qₙ(a), E(e), Sₙ(r));
+- E(0) = c; E(ω^e·(k+1) + r) = f(k as a term over c and f, E(e), E(r)).
+
+The law is: *if Qᵢ(u) is embedded in Qⱼ(v) and i ≤ j, then u ≤ v.* A descending sequence would therefore give a sequence of terms without i < j as in (K₁). Two things make the law work. The symbol f stands both for expressions and for pairs in a sum; the two cannot be confused, because g occurs in every Qᵢ(u) and in no E(e). And stages are counted from the stage around; if they were counted from 0, the law would be false. The proof is one induction on v, together with the same statement for sums. When Qᵢ(u) goes into an argument of Qⱼ(v), one needs that the parts of v are not above v. When the arguments are embedded one by one, one needs that the order is monotone in each place.
+
+For N₂ the map is ⟨0; p, q; s⟩ ↦ f(p, q, s), ⟨1; 0, q; s⟩ ↦ h(q, f(z, q, s)) and ⟨2; 0, 0; s⟩ ↦ g(f(z, z, s)), with z = g(c) for 0 and the images of p, q, s in their places [Lean]. The first place of h repeats q; that is why an exchange of the places does no harm.
+
+**From bad sequences to notations** (no descent in N₁ ⟹ (K₁)) [Lean]. Let t₀, t₁, … be *bad*: no earlier term is embedded in a later one. After t₀, …, tₙ only certain terms are still allowed. We describe a set of terms by a finite *name* W: a list of boxes g[p] and f[p, q, r], where each place is *free* or holds another name. A term g(x) is allowed by W if x is allowed by p for some box g[p], and similarly for f; a free place allows what W allows; c is always allowed. All terms have the name {g[free], f[free, free, free]}.
+
+*Step.* If t is allowed by W and t ≠ c, take the first box that allows t and replace it by new boxes, one for each argument of t: in this place the name is replaced by its own step for that argument; for the argument c there is no new box. Every term that W allows and in which t is not embedded is still allowed afterwards. *Value.* Each name W gets an expression V(W) in N₁. It is made from the values of the names inside, box by box; boxes with more free places stand further to the left in ⟨0; p, q; s⟩, and while f[free, free, free] is still there, all stages are raised by one. *Descent.* A step makes the value smaller: a box is replaced by finitely many boxes with smaller values, or by boxes with fewer free places. So a bad sequence gives a descending one. All maps are primitive recursive and all inductions are for Π⁰₁ formulas, so RCA₀ is enough.
+
+For T₂ there are boxes h[p, q] too, and a name can contain f[free, free, free] beside h[free, free]. The values of stages 2, 1, 0 in N₂ are for the three cases that then arise [Lean]. The map is, as far as we can tell, the one behind Theorem 2.2 of Rathjen and Weiermann, which we know only from the paper by Van der Meeren, Rathjen and Weiermann. We do not claim it as new.
+
+**The reduction for arithmetic** ((F) ⟹ consistency) [Lean]. This is Gentzen's argument with sizes. Suppose there is a derivation of a contradiction. Read it as a finite tree of closed sequents and give it a notation below ε₀. If the end sequent is empty, a reduction step gives another such tree with a smaller notation. So one gets a₀ > a₁ > a₂ > …, and for some k the notation aᵢ has at most 2^(k^(i+1)) letters. That is too much for the bound k + i in (F). So the descent is slowed down: aᵢ is replaced by many notations ω²·aᵢ + ω·p + q, in which q and then p are counted down until there is room for aᵢ₊₁. The new sequence grows by at most one letter in each step. As terms, its members would be a bad sequence of any length, against (F).
+
+For truth of ∃x θ one starts with a derivation of ∃x θ, supposes that it is false, and shows that the reduction always leads to a sequent of false formulas; so it never stops. For the system with set variables the scheme is the same, with larger notations; those below Γ₀ are enough.
+
+*From here to unprovability:* if Peano arithmetic derived (F), it would derive its own consistency, against Gödel's second theorem. For Peano arithmetic, and for the coded system used for ACA₀ with full induction, this theorem with all its conditions is proved in Lean. For ACA₀ one uses in addition that ACA₀ derives no more sentences without set variables than Peano arithmetic does [Lean].
+
+## 4. What is checked, and how to check it
+
+All names are in the Lean namespace `LogicUnity.CrossRepo.WeakBase`, except the last one.
+
+| Statement | Lean name | Second reading of the statement |
+|---|---|---|
+| (F) is `ftmSent`; its meaning on ℕ; it is true | `Ftm.ftm_std`, `Ftm.ftm_nat` | yes, with the next two |
+| Peano arithmetic and ACA₀ do not derive (F) | `Unprov.finite_unprov` | yes |
+| nor does ACA₀ with induction for all formulas | `Gts.Unp.sox_finite` | yes |
+| RCA₀: (F) ⟹ consistency with set variables; for the usual Peano arithmetic c and f are enough | `Ftm.ftm_u2_prv`, `Ftm.ftc_pa_prv` | not recorded here |
+| RCA₀: (F) ⟹ (∃x θ derivable ⟹ ∃x θ) | `Sound.ftm_sound` | no |
+| PAT and the usual Peano arithmetic | `Unprov.pa_pat_iff_prv` | no |
+| (K₁) is `gfSent`; its meaning on ℕ | `Uni.gf_std` | not recorded here |
+| RCA₀: (K₁) ⟺ no descent, ⟺ well-order (N₁, as tables) | `Uni.gf_nd_iff_prv`, `Uni.gf_cod_iff_prv` | no |
+| ACA₀, also with full induction, does not derive "no descent" | `Unprov.eps_unprov`, `Gts.Unp.sox_nd` | yes |
+| Π¹₁-CA₀ derives (F), (K₁), (K₂) and both statements on descents; ACA₀ none of them | `Unprov.between` | no |
+| RCA₀: (K₂) ⟺ no descent in N₂; the same with exchange in h | `Uni.fo_mo_iff_prv`, `Uni.sw_mo_iff_prv` | no |
+| ACA₀ does not derive (K₁) ⟹ (K₂), *if* ACA₀ + "E₀ is a well-order" does not derive "E is a well-order" | `Uni.sep_of` | no |
+| The two laws of section 3: notations to terms, for N₁ and N₂ | `WoK.QQ_refl`, `Swo.QM_refl` | no |
+| The two lemmas on names: allowed terms, descent | `Wob.quo_mem`, `Wob.V_quo` | no |
+| Completeness of the calculus | `Syn.prv_iff` | not recorded here |
+| Order type for N₁, as tables | `LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.Calibration.qi_type` | not recorded here |
+
+**By hand:** the link between N₁ and the tables; the name φ(1,0,1,0); that Walsh's theorem applies. **Quoted:** Walsh's theorem; Gödel's second theorem for ACA₀ + "E₀ is a well-order"; everything under "What was known". No other result of this text depends on a quoted theorem.
+
+**How to check.** The repository is private; one needs a copy of it. Lean 4.32.0-rc1 with mathlib; in the folder `lean`:
+
+1. `lake build LogicUnity.CrossRepo.RoadRootWeakBase LogicUnity.CrossRepo.PointerCoverTypeExact`
+2. A file that imports these two modules, with `#print axioms` for each name of the table. On 24 December this was run against the existing build for all names of the table except `Unprov.pa_pat_iff_prv`: each uses only propext, Classical.choice and Quot.sound, the three usual axioms.
+3. Lean does not check that the sentences say what this text says. For that, read the definitions: formulas and axiom systems in `RoadWeakBaseSynDef.lean`, the calculus in `RoadWeakBaseDrvDef.lean`, Peano arithmetic (`PAx`) in `RoadWeakBaseUnprovCons.lean`, (F) in `RoadWeakBaseFiniteTerms.lean`, N₂ (`Mo`) in `RoadWeakBaseSwapOrdNot.lean`, and the theorems `…_std`, `tru_…`, which restate a sentence in ordinary terms.
+
+One direction of the theorem for N₁, from (K₁) to the well-order, has a complete proof on paper that does not mention Lean: `finite-paper/PROOF.md`. It defines the order as here (its section 2), and also the tables. Its section 18 has instructions for an independent reader. Such a reading has not taken place.
+
+**Sources opened:** Gallier, "What's so special about Kruskal's theorem and the ordinal Γ₀?"; G. Lee, J. Korean Math. Soc. 51 (2014), 383–402; Freund, arXiv 2109.06258; Van der Meeren, Rathjen, Weiermann (as above); Buriola, Weiermann, arXiv 2511.11196; Walsh, arXiv 2107.03521. Opened means: the quoted places were read, not always the whole paper. **Not opened:** Friedman's own texts; Simpson 1985; Smith 1985; Friedman and Simpson 1985; Rathjen and Weiermann; Schmidt; the works that Walsh cites for his proof.
+
+## 5. What is not claimed
+
+- **No priority.** Neither the kind of statement, nor the unprovability, nor the maps are claimed as new.
+- **No exact strength.** By Lee's Theorem 2.1 one expects (F) to be equivalent to the 1-consistency of ACA₀ together with, for each u in N₁, "the part of N₁ below u is a well-order". That is not proved here; its conditions were only partly checked. Nothing is said about systems between ACA₀ with full induction and Π¹₁-CA₀, and not that Π¹₁-CA₀ is needed.
+- **No bound** for n in (F), and nothing on how fast n grows with k.
+- **Not the fewest symbols, not the smallest bound.** For the terms over c and f alone nothing is said about ACA₀ with induction for all formulas.
+- **The unprovability is proved in Lean,** with its usual means, not in RCA₀.
+- **The separation is not a theorem of Lean.** In Lean it has the hypothesis stated in the table.
+- **Only these symbols.** Nothing is said here about Kruskal's theorem for other finite lists of symbols, or for all finite trees.
