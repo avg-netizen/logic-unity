@@ -1,0 +1,25 @@
+[0, None] 62039 words; not down 0 ; left out 0
+[0, None, 1] 26606 words; not down 0 ; left out 0
+[0, None, 0] 26606 words; not down 0 ; left out 0
+[0, None, None] 26606 words; not down 0 ; left out 0
+[0, 0, None] 26606 words; not down 0 ; left out 0
+[None, 0, None] 26606 words; not down 0 ; left out 0
+[0, None, 1, 1] 6044 words; not down 0 ; left out 0
+[0, None, 0, 1] 6044 words; not down 0 ; left out 0
+[0, None, 1, 0] 6044 words; not down 0 ; left out 0
+[0, None, 0, None] 6044 words; not down 0 ; left out 0
+[0, 0, None, 1] 6044 words; not down 0 ; left out 0
+[None, 0, None, 1] 6044 words; not down 0 ; left out 0
+[0, None, None, 1] 6044 words; not down 0 ; left out 0
+[0, 0, 0, None] 6044 words; not down 0 ; left out 0
+[0, 0, None, 0] 6044 words; not down 0 ; left out 0
+[0, None, None, 0] 6044 words; not down 0 ; left out 0
+[0, None] random 1907 words; not down 0 ; left out 0
+[0, None, 1] random 2051 words; not down 0 ; left out 0
+[0, None, 0] random 2014 words; not down 0 ; left out 0
+[0, None, None] random 2042 words; not down 0 ; left out 0
+[0, 0, None] random 2046 words; not down 0 ; left out 0
+[None, 0, None] random 2059 words; not down 0 ; left out 0
+[0, None, 0, None] random 2141 words; not down 0 ; left out 0
+[0, None, 1, 1] random 2127 words; not down 0 ; left out 0
+[0, 0, None, 0, 1] random 2215 words; not down 0 ; left out 0

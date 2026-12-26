@@ -1,0 +1,12 @@
+4 kinds, words of <= 4 letters: 81 lists, 45603 words; lists with failures: 0 []
+3 kinds, words of <= 5 letters: 27 lists, 77085 words; lists with failures: 0 []
+2 kinds, words of <= 6 letters: 9 lists, 73971 words; lists with failures: 0 []
+[1, None] random 566 words; not down 0 ; left out 0
+[1, None, None] random 610 words; not down 0 ; left out 0
+[1, None, 0] random 612 words; not down 0 ; left out 0
+[1, None, 1] random 600 words; not down 0 ; left out 0
+[1, 1, None] random 599 words; not down 0 ; left out 0
+[0, 1, None, 1] random 631 words; not down 0 ; left out 0
+[1, None, 1, None] random 631 words; not down 0 ; left out 0
+[None, 1, None, 1] random 632 words; not down 0 ; left out 0
+Sat Dec 26 12:37:29 PM CST 2026

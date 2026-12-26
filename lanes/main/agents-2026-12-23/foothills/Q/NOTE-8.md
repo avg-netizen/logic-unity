@@ -58,5 +58,5 @@ Sizes that came out: (1), (0,1), (0,0,1): 0 2 4 6. (1,1), (1,0,1), (0,1,1): 0 2 
 ## 6. Open
 
 * **Outpost 27, for Lean:** rank of w with limits = rank of tr(w) without limits. Without limits the order of single words is [Lean] (`RoadFootRowAll.word_le_iff`, `rank_le_iff`), so this would settle all these lists at once. First case: the list (1), where tr has only the clauses for one kind.
-* One formula for lists with 0 or 1 below a later "none". My first guess is that `translate.py` cannot simply be continued there: points of the next kind without limit in one row join into one exponent (`limfirst.py`, `join`), which is not local in the word. For (1, none) and lists of 0 and none, separate programs exist (NOTE-7). (1, none, 1) has none.
+* **Corrected in NOTE-11: `join` is local, and there is a tested rule.** One formula for lists with 0 or 1 below a later "none". My first guess is that `translate.py` cannot simply be continued there: points of the next kind without limit in one row join into one exponent (`limfirst.py`, `join`), which is not local in the word. For (1, none) and lists of 0 and none, separate programs exist (NOTE-7). (1, none, 1) has none.
 * Limits ≥ 2 below a later "none" ((2, none): NOTE-7, unfinished).

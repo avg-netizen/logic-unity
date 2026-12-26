@@ -1,0 +1,12 @@
+[0, None] 62039 words; not down 0 ; left out 0
+(1,n) local, <= 7 62039 words; not down 0 ; left out 0
+against onenone.py: 62040 words, differ 0
+[1, 0, None] 26606 words; not down 0 ; left out 0
+[0, 1, None] 26606 words; not down 0 ; left out 0
+[1, 1, None] 26606 words; not down 0 ; left out 0
+[1, 0, 0, None] 6044 words; not down 0 ; left out 0
+[1, 1, 0, None] 6044 words; not down 0 ; left out 0
+[0, 1, 0, None] 6044 words; not down 0 ; left out 0
+[1, 0, 1, None] 6044 words; not down 0 ; left out 0
+[0, 0, 1, None] 6044 words; not down 0 ; left out 0
+[1, 1, 1, None] 6044 words; not down 0 ; left out 0
