@@ -57,7 +57,9 @@ A combinatorial proof of termination gives an order on the states such that no r
 
 **21. The place of the unlimited kinds, exactly.** *From NOTE-9, section 5; for lane D.* Conjecture: kinds of bounded reach below an unlimited one are swallowed. *Test:* only kind 2 unlimited, 0 4 = Bachmann–Howard? *Effort* small to medium. *Nearest row* none.
 
-**22. The bound 1, mixed with greater ones.** *From NOTE-10, section 4.* The kinds with a bound ≥ 2 count as unlimited, those with 0 not at all [Lean]. What does a kind with bound 1 add? Computed for kinds 1, …, K unlimited and the rest with bound 1: ψ₀(Ω_(K+1)^Ω_(K+1)^ω). *Question:* the same from above, in Lean; and kinds with bound 1 *between* unlimited ones. *Test:* kind 1 with bound 1, kind 2 unlimited, start 0 4. *Effort* medium. *Nearest row* none.
+**22. The bound 1, mixed with greater ones. — smallest case (1, ∞) climbed [Lean]: bound 1 is swallowed, `NOTE-11.md`; from below for all cases [Lean].** *From NOTE-10, section 4.* The kinds with a bound ≥ 2 count as unlimited, those with 0 not at all [Lean]. What does a kind with bound 1 add? Computed for kinds 1, …, K unlimited and the rest with bound 1: ψ₀(Ω_(K+1)^Ω_(K+1)^ω). *Question:* the same from above, in Lean; and kinds with bound 1 *between* unlimited ones. *Test:* kind 1 with bound 1, kind 2 unlimited, start 0 4. *Effort* medium. *Nearest row* none.
+
+**23. Bounds 0 and 1 count for nothing below a bound ≥ 2.** *From NOTE-11, section 4; the rule is lane D's.* *Next case:* bounds (1, 1, none), start 0 5; from above only. *Obstacle:* a leaf behind a child of greater kind. *Effort* medium. *Nearest row* none.
 
 ## Dead ends
 
