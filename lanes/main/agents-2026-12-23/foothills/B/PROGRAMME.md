@@ -61,9 +61,11 @@ A combinatorial proof of termination gives an order on the states such that no r
 
 **23. Bounds 0 and 1 count for nothing below a bound ≥ 2. — climbed for one bound ≥ 2, all lists below it [Lean], `NOTE-12.md`.** *From NOTE-11, section 4; the rule is lane D's.* *Next case:* bounds (1, 1, none), start 0 5; from above only. *Obstacle:* a leaf behind a child of greater kind. *Effort* medium. *Nearest row* none.
 
-**24. The same with several bounds ≥ 2.** *From NOTE-12.* Bounds 0 and 1 between and below kinds with bounds ≥ 2, from above. *Next case:* (none, 1, none), start 0 5, size ψ₀(Ω₃) by lane D's rule. *Way:* the relation of `RoadFootSwallow` with one level for each bound ≥ 2. *Effort* medium. *Nearest row* none.
+**24. The same with several bounds ≥ 2. — first case climbed: one bound 1 with no bounds below it and only bounds ≥ 2 above it [Lean], `NOTE-13.md`; the rest open.** *From NOTE-12.* Bounds 0 and 1 between and below kinds with bounds ≥ 2, from above. *Next case:* (none, 1, none), start 0 5, size ψ₀(Ω₃) by lane D's rule. *Way:* the relation of `RoadFootSwallow` with one level for each bound ≥ 2. *Effort* medium. *Nearest row* none.
 
 **25. Bounds 0 and 1 above the last bound ≥ 2.** *From NOTE-12.* There they count. *Next case:* (none, 0), start 0 4, size ψ₀(Ω₂²) by lane D's rule. *Effort* medium to high. *Nearest row* none.
+
+**26. Smaller row, no greater rank, without bounds.** *From NOTE-13, section 3.* In the system without bounds: a row that is smaller child by child, and whose parts inside points of smaller kind are dominated already, has no greater rank in any place. *Next case:* kinds 0, 1, 2. *Why:* it is what the rest of outpost 24 needs. *Effort* medium to high. *Nearest row* none.
 
 ## Dead ends
 
