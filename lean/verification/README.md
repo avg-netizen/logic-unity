@@ -179,7 +179,7 @@ python3 lean/verification/check_formalization.py \
 
 The receipt records the installed compiler, matching dependency pins, every
 local dependency's SHA-256, and the number of audited theorems. The workflow
-`.github/workflows/lean-formalization.yml` runs the same gate on Lean changes.
+`.github/workflows/lean-formalization.yml` runs the same gate when it is started by hand (`gh workflow run lean-formalization.yml`).
 The checked [formalization receipt](results/formalization.json) and
 [moment-certificate receipt](results/moment-certificate.json) are saved here.
 The inherited aggregate run passed all 319 local modules and audited 1,248 theorems.
