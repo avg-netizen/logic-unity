@@ -165,3 +165,61 @@ No proof theory and no limit is used for the bound, only for the well-foundednes
 **Not covered.** Rareness from three letters on. Example: F(b) = words with at most k letters b. The word 2 1 1 1 … is top and lies in F(0). There the order is not well-founded: 2 1 2 0, 2 1 1 2 0, 2 1 1 1 2 0, …. For these systems the letters have to be removed one after the other, and the bound "next ε-number" of section 4 stays the only one.
 
 *Not sharp:* for P = words without 0, over 0 < 1, K = ω+1, so the bound is ω^(ω^(ω+1)); the ranks reach ω^ω only [hand]. How large K can be was not looked into.
+
+---
+
+*Fourth climb, 26 December 2026: what falls when copies are raised. General systems, one row, no tapes. Systems and words as in lane B's `RoadFootReachMono` and `NOTE-6.md`.*
+
+## 12. A quantity that falls with every limit saves nothing from a certain height on
+
+**The smallest case.** 0 2 calls 0 1 2 … n, and after that only the usual hydra is left. The quantity is the height n: one limit undoes one exponential ω^·, n limits are enough. So for 0 2 it is finite in every run, but not bounded.
+
+**One limit undoes exactly one exponential** [Lean, `FoothillFall.run`]. Take any linear order, well-founded or not, and any endless descent t₀ > t₁ > … in it. The words t₀t₀, t₀t₁t₁, t₀t₁t₂t₂, … are a run of the copying system over this order, and its limit word is t₀t₁t₂…. So what a limit leaves behind below the exponent is *arbitrary*; no cleverer choice of the quantity gets around this.
+
+**The least quantity.** Let a step lead from descents below a to arbitrary descents below b whenever f(b) < a. For one limit f = ω^·. If ω limits one after the other count as one step, f = ε; and so on along the Veblen functions φ_e. That these stronger steps act in this way is taken from the known theorems on ordinal functions and jumps [from memory, not proved here]; for f = ω^· it is `run`. Let Q_f(a) be the least ordinal that falls with every step.
+- *Something is saved:* at the fixed point number c of f, c ≤ Q_f ≤ ω·(1+c) (`le_Q`, `Q_deriv_le`) [Lean].
+- *Nothing is saved:* if a is a fixed point of the derivative of f, **Q_f(a) = a** (`Q_fixed`, `Q_veblen`) [Lean]. At Γ₀ this holds for every φ_e, e < Γ₀ (`Q_gamma`) [Lean].
+
+With lane B's ranks (`NOTE-6.md`, section 2, computed) this gives, for copies raised from the parent (m = 0):
+
+| Word | Rank | Quantity, one limit per step |
+|---|---|---|
+| 0 2 | ε₀ | ω |
+| 0 2 2 … 2 (c+1 letters 2) | ε_c | at most ω·(1+c): number of letters 2, then a height |
+| 0 3 | φ₂(0) | **φ₂(0), as large as the rank** |
+| 0 (e+2) | φ_(e+1)(0) | the same; with steps of strength φ_e again only ω |
+
+With m = 1, 0 3 has rank Γ₀, and none of these steps saves anything.
+
+*So the answer to the question about the missing quantity:* neither the kinds that return, nor the least height that returns, nor the forests above it can do it, as long as the step is a limit. From 0 3 on the quantity has to be as large as the rank. This is about the method, not about the ending of the runs. *Limit of the statement:* it assumes that the quantity depends only on where the descent begins, and that it has to work for all descents below that point.
+
+## 13. If the step may choose, the kind is enough [Lean, `FoothillKinds`]
+
+The set of kinds is the right quantity after all, but for another step. For each kind v let W_v be the least class of forests that contains a forest
+- as soon as it contains all its calls, if the last leaf stops inside the forest;
+- if the last leaf has kind i+1 ≤ v and passes everything: as soon as it contains all forests with a member of W_i in place of this leaf.
+
+W_v is defined from the W_i with i < v, and this number is all that falls. For the way from a bad forest to a smaller one, one chooses a member of W_i, and this asks about all runs at once. This is the method of Buchholz (1987) for his hydra; nothing in it is new. It is a control.
+
+- `all_W`, `max_wf`: with greatest reach for all finite kinds, all runs end.
+- `free_wf`, `bd_wf`: also with free choice of the stopping place, and for *every* bound m(i) on the reach, finite or not.
+- So the hypothesis "the greater system ends" in lane B's `RoadFootReachMono` and `RoadFootReachCount` is now a theorem.
+
+**The two roads side by side.** Limits: weak steps, but a quantity as large as the rank. Classes: a finite quantity, but each step is an inductive definition. By Buchholz's theorem the inductive definitions cannot be avoided in general [source, from memory].
+
+## 14. Where it stops: a leaf that may pass what it becomes [Lean, `endless`]
+
+A leaf of kind i+1 becomes a point of kind i. If it may pass points of kind i, there is a run without end:
+
+    i(o iʲ(o))  →  i(o iʲ⁺¹(o)),   o a leaf of kind i+1.
+
+So: over points of at least the own kind everything ends, one kind less and it does not. This is the old `one_over` of section 9 in general form.
+
+**Open: the tables in between.** Let a table say for each kind of leaf which kinds of points it may pass. It ends if no leaf passes a smaller kind; it does not end if some leaf of kind i+1 passes kind i. *Not decided:* leaves that pass smaller kinds, but not the one they become. The smallest case: leaves of kind 2 pass points of kind 0 and stop at kind 1. *Why the proof of section 13 fails:* W₀ would need W₁, and W₁ needs W₀. A leaf that was to stop at an outer point can meet a copy of another point of that kind first. *Why it may end all the same:* no copied part of a path contains the kind of its new point; for words over finitely many letters this is enough (section 1).
+
+## 15. Rare sets, letter after letter: not reached (outpost 11)
+
+Two attempts, by hand.
+1. *The order of section 11, with permission.* Let v = t c with t ∈ F(c). Put v below u if both agree as far as both go before c, and c is smaller than the letter of u at its place, or v is longer than u. For every rare F over finitely many letters this is well-founded: in a limit the last lowest places all carry permitted beginnings, one letter c returns, and that contradicts rareness. *But* between two copies that begin at a place, others that begin later change the rest behind it: 2 1 2 0, then 2 1 1 2 0. For these changes the place itself has no permission. So the ranks of the system with fewer letters would have to go into the order; I have no form for this.
+2. *Translate into lane B's words with ordinal letters* (`Rule.wf`: the copied part contains only greater letters), with a code for each letter that depends on what stands before it. Impossible already for "no letter b in F(b)" over 0 < 1 < 2: in 0 1 0 1 0 … each letter would need a smaller code than the one before.
+
