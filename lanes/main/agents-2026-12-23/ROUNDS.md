@@ -188,10 +188,11 @@ One round, reports by 06:45; order: `foothills/BRIEF.md`. The five steps under "
 | D | outpost 4, the laws of a saturation count as a checklist (orders 0 and 1), then 3 | `foothills/D` | running since 05:08 |
 | E | outpost 7, collapsing functions with addition and ω^x, then 6 | `foothills/E` | done 05:15: with + and ω^x beside ψ the criterion stays ("only if" `par_col` [Lean, checked], "if" [hand]); K is at most c steps from S for c monotone functions (`steps_le`), without monotony no bound (`Tower.main`) [Lean, checked] |
 | F | outpost 4, equal pictures on n points but not on n + 1, then 5 | `foothills/F` | done 05:16: for every n ≥ 3 two commuting pairs with equal pictures of all words on n points, not on n + 1 (`same`, `differ`) [Lean, checked]; the law f² = g² leaves countably many pictures, fᵃ = gᵇ otherwise uncountably many [hand, no second reader] |
-| B | outpost 3, decidable reachability for natural systems (Hydra, Worms, notation systems), then 4 for order 1 only | `foothills/B` | running since 05:10 |
+| B | outpost 3, decidable reachability for natural systems (Hydra, Worms, notation systems), then 4 for order 1 only | `foothills/B` | done 05:17: reachability is decidable exactly if the first choice has a computable bound (`decidable_iff_bound`); so for all terminating systems of words that change at the end only, worms among them (`Stack.decidable`, `worm_stack`), and there the states below x are a computable well-order whose type is the rank of x (`rank_bij`) [Lean, checked]; Hydra, Goodstein, notation systems decidable, two undecidable examples, order 1: coverings and core both ε₀ [hand, no second reader] |
 | C | outpost 8, do finitely many plays determine the rank below ε₀, then 7, ordinal grammars; 10 (stacks of stacks) waits for the user | `foothills/C` | running since 05:12 |
 | A | outpost 1, which laws of a local measure give termination, and models not built from embeddings; then 2 | `foothills/A` | running since 05:14 |
 | E | outpost 10, is the ladder finite for finitely many relations closed under minimum; then 11, 9 | `foothills/E` | running since 05:18 |
 | F | outpost 5a, laws and one-sided orders of their groups; then 6 | `foothills/F` | running since 05:18 |
+| B | outpost 10, the smallest copying rule with undecidable reachability; then names in end-only systems (with C) | `foothills/B` | running since 05:20 |
 
 Extended by the user at 05:06: the lanes go on for 8 hours, until about 13:05.
