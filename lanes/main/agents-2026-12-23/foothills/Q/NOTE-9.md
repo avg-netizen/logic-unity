@@ -67,5 +67,5 @@ From two points up on, nothing new happens: such a leaf is the leaf of case 4 at
 
 ## 5. What is left
 
-* Lists "none K times, then limits 0 and 1", K > 0: the claim of NOTE-8, tested, not proved. New there: (a) a leaf without limit passes through closed points; there the translation should commute with the call, compared at the point where the leaf lands; (b) the bounds of section 4 are needed on level K in place of 0, together with what is seen on the levels below K [plan, not tried].
+* **Since proved, NOTE-10.** Lists "none K times, then limits 0 and 1", K > 0: the claim of NOTE-8, tested, not proved. New there: (a) a leaf without limit passes through closed points; there the translation should commute with the call, compared at the point where the leaf lands; (b) the bounds of section 4 are needed on level K in place of 0, together with what is seen on the levels below K [plan, not tried].
 * Lists with 0 or 1 below a later "none", and limits ≥ 2: separate rules (NOTE-7, tested), no translation of words.
