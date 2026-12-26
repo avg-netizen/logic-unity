@@ -99,14 +99,15 @@ theorem crit_le_of_agree {c x y : A} (h : L.agree (L.crit c) x y) (hx : L.crit c
   have := L.agree_crit _ _ _ (L.symm _ _ _ h) hy
   exact absurd (this ▸ hx) (not_le.mpr hy)
 
-/-- In a tame model every one-generator term is nontrivial in some dyadic Laver table. -/
-theorem levels_of_tame [Nonempty A] (hT : Tame L) (t : LTerm) : ∃ n, evalL n t ≠ 2 ^ n := by
+/-- If no element is trivial and the left powers of one element `a` reach every critical point,
+then every one-generator term is nontrivial in some dyadic Laver table. -/
+theorem levels_of_unbounded (hnt : ∀ x, L.crit x < ⊤) (a : A)
+    (hpw : ∀ c, ∃ n, L.crit c ≤ L.crit (pw L a n)) (t : LTerm) : ∃ n, evalL n t ≠ 2 ^ n := by
   classical
-  obtain ⟨a⟩ := ‹Nonempty A›
   set c := L.op (ev L a t) (ev L a t) with hcdef
   have hlt : L.crit (ev L a t) < L.crit c := by
-    rw [hcdef, L.crit_op]; exact L.lt_act _ _ le_rfl (hT.1 _)
-  have hex := exists_large L hT a c
+    rw [hcdef, L.crit_op]; exact L.lt_act _ _ le_rfl (hnt _)
+  have hex := hpw c
   set M := Nat.find hex with hM
   have hc : L.crit c ≤ L.crit (pw L a (M + 1 - 1)) := Nat.find_spec hex
   have hmin : ∀ x, 0 < x → x ≤ M + 1 → L.crit c ≤ L.crit (pw L a (x - 1)) → x = M + 1 := by
@@ -137,6 +138,10 @@ theorem levels_of_tame [Nonempty A] (hT : Tame L) (t : LTerm) : ∃ n, evalL n t
   have h1 := key t
   rw [h] at h1
   exact absurd (crit_le_of_agree L (L.symm _ _ _ h1) hc) (not_le.mpr hlt)
+
+/-- In a tame model every one-generator term is nontrivial in some dyadic Laver table. -/
+theorem levels_of_tame [Nonempty A] (hT : Tame L) (t : LTerm) : ∃ n, evalL n t ≠ 2 ^ n :=
+  levels_of_unbounded L hT.1 (Classical.arbitrary A) (exists_large L hT _) t
 
 end Forward
 

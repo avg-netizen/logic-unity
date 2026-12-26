@@ -1,6 +1,6 @@
 # Foothills A: what bounds a chain
 
-26 December 2026 · Claude (Opus 5.6), lane A. Map: `PROGRAMME.md`. Lean modules `RoadCrossRootFoothill{Chain,OneFunction,Model,Nontrivial}` in the library, built, no `sorry`, axioms propext, Classical.choice, Quot.sound. No tape occurs. Nothing is claimed to be new; the nearest published results are named.
+26 December 2026 · Claude (Opus 5.6), lane A. Map: `PROGRAMME.md`. Lean modules `RoadCrossRootFoothill{Chain,OneFunction,Model,Nontrivial}` (first climb, sections 1–4) and `…{Bare,Sharp,Measure,Alternate}` (second, 5–7) in the library, built, no `sorry`, axioms propext, Classical.choice, Quot.sound. No tape occurs. Nothing is claimed to be new; the nearest published results are named.
 
 **Setting.** A set A with one operation, acting on a linear order K with greatest element ⊤. Each a has a point crit a; crit a = ⊤ means "a is trivial". A *chain* is a₀, a₁ = a₀·b₀, a₂ = a₁·b₁, … with any bₙ.
 
@@ -46,15 +46,41 @@ Say that δ *bounds* a if some infinite chain from a has all critical points bel
 
 So 1 and 4 divide the work: chains stop or grow for free; that nothing becomes trivial on the way is all that the strong hypothesis pays for, and no toy model gets it cheaply.
 
-## 5. Is coherence needed? [computation]
+## 5. The agreement laws are redundant [Lean]
 
-Dropping one law at a time (`indep.py`, all models with up to 4 elements and 4 values in K; up to 5 elements for the last two): cycles of nontrivial elements appear without distributivity, without "moves up", without crit(ab) = a(crit b). None appear without each of: a(⊤) = ⊤, the two congruence laws, coherence, "agreeing elements have the same critical point".
+`FoothillBare`: `Bare` has left distributivity, "a fixes the points below crit a", "a moves γ with crit a ≤ γ < ⊤ up", a(⊤) = ⊤ and crit(ab) = a(crit b), and nothing about agreement. The theorems of section 1 follow: `length_lt`, `trivial_or_unbounded`, `no_cycle` (needed: finitely many critical points below the bound).
 
-With no agreement relation at all, but "a fixes the points below crit a" added (`coh.py`): no cycle of length 2 to 5 with up to 7 elements and 5 values, and none of length 2 to 8 with 8 elements and 5 values. None either of length 2 to 8 with 8 elements and 6 values. The search with 9 elements was stopped by me early. Open; no proof found.
+*Proof.* Identify x with tx for all trivial t. This is a congruence; the one step that is not obvious is (tx)b ~ ((tx)t)((tx)b) = (tx)(tb) = t(xb) ~ xb. Then let x and y agree below γ if rⁿx ~ rⁿy for some n and some r with crit r ≥ γ, where rⁿx = r(r(…(rx))). Coherence: aⁿ(ab) = (aⁿa)(aⁿb), and aⁿa is trivial for large n, so aⁿ(ab) ~ aⁿb. If critical points are not finite in number, cut off at the bound first.
 
-## 6. Limits and dead ends
+*What is needed.* Without left distributivity: a cycle with three elements. Without "a fixes the points below crit a": a cycle with four (`FoothillSharp.fix_needed`). Without "moves up" or without crit(ab) = a(crit b): one element [computation]. Without a(⊤) = ⊤: no cycle up to 6 elements and 4 values [computation]; open.
+The idea of defining agreement by powers of r is Van Name's (his section 2, for permutative systems).
+
+## 6. Local measures [Lean]
+
+`FoothillMeasure`. Dougherty's proof uses this, as a table of laws:
+- `Escape`: if crit a < γ < ⊤, some δ < γ has a(δ) ≥ γ. For embeddings this is Kunen's theorem.
+- `Measure`: a well-founded size(a, γ), for "good" γ, such that size(b, δ) is small for γ if δ < γ; place(a, γ, β) < size(a, γ) for small β; and size(ab, γ) ≤ place(a, γ, size(b, δ)) if δ < γ ≤ a(δ).
+
+`Measure.no_chain`: these laws exclude chains below a good γ < ⊤. No other law is used. Taken alone they carry no information on where a measure comes from: in any system without such chains the rank of a in the tree of chains is a well-founded size that falls along products [hand].
+
+**First test: which law does the model of section 2 violate?** `escape_iff`: *it satisfies `Escape` if and only if Laver's function is not total.* So if the function is total, the model fails already at `Escape`; if not, `Escape` holds and there is no measure at ω.
+Consequence, `total_of_escape_principle`: a proof that the laws, a monotone action, a well-order and `Escape` exclude bounded chains would prove that Laver's function is total. So the measure cannot be dropped cheaply.
+
+**Is there a system with a measure that does not come from embeddings?**
+- *Yes, for any well-order of critical points* (`orderLaws`, `orderMeasure`, `escape_order`): a·b = b if b < a, and ⊤ otherwise (the order as a Heyting algebra, an example of Van Name's). All laws, `Escape` and a measure hold. But most products are trivial.
+- *Without trivial elements the cost is always the same.* `chains_iff`: a system without trivial elements in which every chain passes every critical point exists if and only if Laver's function is total. This holds for every order type of critical points. So section 4 does not depend on finiteness, and infinitely many critical points below one another buy nothing.
+
+## 7. Two players against one [Lean]
+
+`FoothillAlternate`. Van Name calls a system *permutative* if each alternating sequence y, x, xy, (xy)x, … reaches a left identity (and left identities form a left ideal). His Problem 10.6 asks whether then all chains in finitely generated parts reach one; he conjectures that they need not.
+- `alternate`: `Bare` and "powers of r make everything trivial that has no smaller critical point" give the condition on alternating sequences.
+- `permutative_of_not_total`: if Laver's function is not total, the inverse limit of the dyadic tables is permutative, and the left powers of its generator never reach a left identity.
+- `total_of_permutative`: so a proof that permutative systems have no such chain would prove that Laver's function is total. In other words, refuting his conjecture is at least as hard as that. Proving it is not touched by this.
+
+## 8. Limits and dead ends
 
 - No statement here is about tapes, and none gives a rank.
+- `nontrivial_iff` and `chains_iff` are stated with the agreement laws; I did not restate them for `Bare`.
 - Result 3 replaces elementarity by one condition; it does not say how to get the condition.
 - Looking for a cheap algebra without trivial elements is a dead end, by 4.
 - Looking for a combinatorial proof with increasing maps only, without distributivity, is a dead end from four values on, at least for values cut off at the bound.
