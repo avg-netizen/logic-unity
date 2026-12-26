@@ -556,7 +556,7 @@ The rank of a hydra X that is not normal, with any labels at the ground too, is 
 > **Rule.** v_j(nil) = nil. Let X = S k(Z), V = v_j(S), e = k(v_k(Z)).
 > 1. If k < j: v_j(X) = V ⊕ e.
 > 2. If k ≥ j: let m = v_j(Z). The *result with e* is V ⊕ e if this is greater than m; otherwise m if all children of m are ≥ e; otherwise m ⊕ e.
-> 3. If k > j + 1, go down through the labels q = l + 1 < k, greatest first, where l is j or a label > j in X. If v_q(X) is the present result, stop. Otherwise take e = q(v_q(X)) and form the result with this e.
+> 3. If k > j + 1, go down through the labels q = l + 1 < k, greatest first, where l is a label ≥ j in X. *(Corrected: j itself counts only if it occurs in X. Otherwise the recursion would not end below a limit label.)* If v_q(X) is the present result, stop. Otherwise take e = q(v_q(X)) and form the result with this e.
 >
 > At the ground: `term` (S k(Z)) is the result with V = `term` S, m = `term` Z and e = 0(v_0(Z)) for k = 0, e = 0(v_0(X)) for k > 0.
 
@@ -581,3 +581,56 @@ Numbers of failures; `scratch/anylabels.py`, calls with greatest reach, below 7 
 ## 35. Checks of the tenth climb
 
 Lean: official build here of `RoadFootIndexSize`, in no root file, no sorry. Axioms of `size_lt`, `le_size`, `size_lim`, `size_countable`, `size_map`, `ex_fix`, `fix_ct` (printed on the T14): propext, Classical.choice, Quot.sound. Section 31 is corrected: the name ψ₀(Ω_κ) holds only up to λ.
+
+## 36. The rule without a loop, and a proof [hand, no second reader]
+
+### The rule
+
+Notation of section 34. comb(V, m, e) = V ⊕ e if this is > m; else m if all children of m are ≥ e; else m ⊕ e.
+
+> **v_j(S k(Z))**, for k ≥ j, with V = v_j(S), m = v_j(Z): let l be the least label ≥ j in S k(Z), and q = l + 1.
+> - If q < k: let u = v_q(S k(Z)). The value is **max(u, comb(V, m, q(u)))**.
+> - Otherwise it is comb(V, m, k(v_k(Z))).
+>
+> For k < j it is V ⊕ k(v_k(Z)). At the ground: `term`(S k(Z)) = comb(`term` S, `term` Z, 0(u)) with u = v_0(Z) for k = 0, u = v_0(S k(Z)) for k > 0.
+
+It agrees with section 34 on 464,268 pairs (level, hydra) (`scratch/simple.py`). The recursion ends, since fewer labels of X are ≥ q than ≥ j. Below, X = S k(Z), X_j = v_j(X), and "level" means a label j. The *next level* after j is q as above, if q < k. *Last child* e_j: q(X_q) if there is a next level q, else k(Z_k).
+
+### Lemmas
+
+1. **Bound.** If V < r, m ≤ r and all children of r are ≥ e, then comb(V, m, e) ≤ r. If m < r and e′ < e, then comb(V, m, e′) < r. *Proof:* if a < r, look at the first place where they differ; all children of r there and before are ≥ e, so a ⊕ e ≤ r, and a ⊕ e′ < r. Also V < comb, m ≤ comb, and all children of comb(V, m, e) are ≥ e.
+2. **Last child.** All children of X_j, j ≤ k, are ≥ e_j. *By levels:* e_q > e_j for the next level q.
+3. **Higher levels are smaller:** j ≤ q gives X_q ≤ X_j. *By 1 and 2.* If X has no label in [j, q), then X_q = X_j.
+4. **Contents.** For j ≤ q all of G_j(X_q) is ≤ X_j. *By induction on X and the levels:* what is reached in X_q comes from S_q, from Z_q, or is X_{q′} with q′ > q, or Z_k ≤ Z_j. **Hence X_j is normal, and G_j(X_j) < X_j**, for an element of G_j(X_j) is smaller in size, so it is not X_j. This is (a).
+5. **More levels do no harm.** Any finite set of labels that contains those of X may be used for l. *By 1 to 3.* So two hydras can be compared with the same levels.
+6. **Beginnings.** Every proper beginning of X_j is smaller than X′_j, if X′ comes from X by any change at the last leaf that leaves the points on the way.
+
+### (c) Calls make the term smaller
+
+*Outwards.* If Z′_l < Z_l on all levels l ≤ k, then (S k(Z′))_j < (S k(Z))_j on all levels j. By 1 and 2, on the levels from above: V, m′ and u′ are below the value for S k(Z), and e′ is below all its children.
+
+*Leaf away, and copies.* S < S κ on all levels. For S k(Y κ) → S k(Y) … k(Y): each new copy adds something below e_j, use 1 again. It does not matter whether κ is 0.
+
+*A smaller label.* Let D be the contents of the point where the call lands, or the whole hydra; D = A[T κ], all labels of A greater than i, i < κ; and D′ = A[T i(Y)], where Y is the same with fewer copies. For a part W = C[T κ] of D, C an inner part of A, let W′ = C[T i(Y)].
+
+> **Claim.** On levels l > i: W′_l < W_l, whatever Y is. On levels l ≤ i: if Y_l < D_l for all l ≤ i, then **W′_l < D_l**.
+
+*This is the statement that was missing:* on low levels W′ is compared with the whole D and not with W. The first half is "outwards", from T i(Y) and T κ, where i(·) is below all children of (T κ)_l. For the second half add i to the labels; so the next level q after l is ≤ i + 1.
+- *Start,* T i(Y): T_l < D_l and Y_l < D_l. The last child is q(·) with q < i, smaller by induction on the levels, or i(Y_i) with Y_i < D_i. All children of D_l are ≥ q(D_q), or have a greater label.
+- *Step,* S′ k′(W′) with k′ > i: S′_l and W′_l are < D_l. If q ≤ i, the last child is q(u′) with u′ < D_q, by the levels. If q = i + 1, use the first half at level q: u′ is smaller than the value of the part S′ k′(W), which stands in D, or in the contents of its last point.
+
+Then D′_l < D_l for l ≤ i, by induction on the number of copies. The landing point has a label ≤ i, so it sees these levels only, and from there on it is "outwards". At the ground the same with one more level below 0. ∎
+
+### (d) Each smaller normal sum is passed
+
+*One comparison.* Let s < comb(V, m, q(x)), and let comb(V, m′, q(x′)) belong to a call. If s < m gives s < m′, and c < x gives c < x′ for the contents c of the q-children of s, then s < comb(V, m′, q(x′)). Where the value is m ⊕ e, use lemma 6 for the part of m that stays. So passing goes outwards, for s together with all its contents. Let s be normal and below the value.
+
+- *Copies* (leaf 0): s has finitely many children; one copy more than that is enough.
+- *Leaf i + 1, call with i.* First on level i. **If g < D_i and all of G_i(g) is < D_i, then g < D⁽ⁿ⁾_i for n > size of g.** By induction on the size: the elements of G_i(g) are passed one call earlier, and they are all that is compared with Y_i. An s with G_i(s) < s < D_i is such a g. Then the levels l < i from above: a q-child of s has contents c with G_q(c) < c, and c < W_q is passed by the level q.
+- *Leaf of limit label κ.* **Take i < κ above all labels < κ in X and in s.** Then on the levels ≥ i the last child i(·) is above all children of s with labels < κ, already with one copy; on the levels below i as before. This is why a limit leaf needs no rule of its own.
+
+∎ With (a), (c), (d) lane A's `RoadCrossRootFoothillPassValue.rank_eq` gives: **the rank of every hydra X, for calls with greatest reach, is the order type of the normal sums below `term` X**; by `RoadFootIndexReach` the same holds for all calls.
+
+*Checked by program* (`scratch/lemmas.py`), hydras with at most 4 or 5 points: lemma 2 77,720 cases, 3 and 4 652,848 each, 6 2,335,060, first half of the claim 1,689,940, second half 645,120, comb increasing in all three places 400,000 random cases; 0 failures.
+
+**For another agent:** *if a value looks at several levels, do not compare a changed part with the same part before the change. On the levels that the new point can see, compare it with everything up to the place where the call lands.*
