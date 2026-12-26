@@ -1,0 +1,32 @@
+# theorems to keep, by full name; `file M`: module M is copied whole (the statement files)
+file LogicUnity.CrossRepo.RoadRomegaPlain
+LogicUnity.Romega.romega
+file LogicUnity.CrossRepo.RoadCoreTwoPlain
+LogicUnity.CoreTwo.coreTwo
+LogicUnity.CoreTwo.points_wf
+file LogicUnity.CrossRepo.RoadStrengthPlain
+# strength without twoRows
+LogicUnity.Strength.expansionUnique
+LogicUnity.Strength.fromStairs
+LogicUnity.Strength.types
+LogicUnity.Strength.bound
+LogicUnity.Strength.boundCov
+LogicUnity.Strength.boundLeast
+LogicUnity.Strength.boundChains
+LogicUnity.Strength.chainsInCores
+LogicUnity.Strength.coreBelowChains
+file LogicUnity.CrossRepo.RoadOrderThreePlain
+# orderThree without wallsEnumerated and wallLaw
+LogicUnity.OrderThree.leastCopy
+LogicUnity.OrderThree.minimalExactUnique
+LogicUnity.OrderThree.occurs
+LogicUnity.OrderThree.leastCopyAdd
+LogicUnity.OrderThree.minimalExactUniqueAdd
+LogicUnity.OrderThree.occursAdd
+LogicUnity.OrderThree.leastCopySet
+LogicUnity.OrderThree.sameNotion
+LogicUnity.OrderThree.coresAgree
+LogicUnity.OrderThree.wallsAreValues
+LogicUnity.OrderThree.wallsNotValues
+LogicUnity.OrderThree.gap
+LogicUnity.OrderThree.coreBound

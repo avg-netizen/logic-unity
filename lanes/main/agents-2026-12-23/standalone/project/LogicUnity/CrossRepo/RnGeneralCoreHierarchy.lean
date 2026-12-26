@@ -1,0 +1,1100 @@
+-- Origin: logic-unity, module LogicUnity.CrossRepo.RnGeneralCoreHierarchy; 964 of 1700 lines, cut by cut.py.
+-- Author: Gemini Web (producer in our notes).
+import LogicUnity.CrossRepo.RnAllRowCore313
+import LogicUnity.CrossRepo.RnRowKComponents
+import Proofs.N61.FiniteCodeExtensions
+import Proofs.N61.II3Reduction
+
+/-! (Text of the whole file in the library; not everything it names is kept here.)
+
+# General Pure-`R_n` (`1 ≤ m < n`) Core Hierarchy: Incoming `R_m` Chains, `m`-Row Core Agreement, `coreBoundN m`, and Strict `canonicalAnswer m < canonicalAnswer n` Tower
+
+Advances Components 1, 3, 6 & 8 unconditionally in `OriginalProblems.Patterns.presents`:
+
+1. **General Incoming `R_m` Chains (`strict_higher_incoming_rowM`, `exists_strictMono_rowM_below`):**
+   By induction on `m ≥ 1` using exact `Π_m`-complexity formulas `matC m` (`m` quantifier blocks)
+   together with `RnRowKComponents.rowK_closed_right_of_chain` and `rowK_preds_related`,
+   every proper `R j a c` (`a < c`, `j ≥ m + 1`) in any presentation `presents A b R` (both pure
+   `b = false` and additive `b = true`, with `A 1, ..., A m, A j`) admits cofinal incoming `R m`
+   below `a` (`∀ p < a, ∃ w < a, p < w ∧ R m w a`) and a strictly increasing ω-chain `w : ℕ → O`
+   below `a` with `∀ i ≤ k, R m (w i) (w k)`.
+2. **General `m`-Row Agreement & Core Bound `coreBoundN m` (`m ≥ 1`):**
+   - `agree_m_row_below`: below any ordinal `c` where all allowed rows `k > m` are trivial,
+     `R` agrees with `canon (· ≤ m) false` on all rows `0 ≤ r ≤ m` through `c`.
+   - `coreBoundN m := ⨆ c : {c : ℕ // pattern m c}, canonicalValue m c.1`, with strict upper
+     bound `canonicalValue_lt_coreBoundN` (via `addIsolatedTop`).
+   - `no_proper_higher_row_le_coreBoundN`: in any pure presentation `presents A false R` with
+     `A 1, ..., A m`, every proper `R k a c` (`k > m`, `A k`, `a < c`) satisfies `coreBoundN m < c`
+     (and the least target's source satisfies `coreBoundN m ≤ a₀ < c₀`).
+   - `all_row_coreAgreement_N`: every pure presentation `presents A false R` with `A 1, ..., A m`
+     agrees with `canon (· ≤ m) false` on all rows `0 ≤ r ≤ m` through `coreBoundN m`.
+3. **Exact Base Coincidences (`m = 1` and `m = 2`) & `R1Calculator` Checks:**
+   - `coreBoundN_one_eq_eps0 : coreBoundN 1 = ε_ 0` and `canonicalAnswer_one_eq_eps0 : canonicalAnswer 1 = ε_ 0`.
+   - `coreBoundN_two_eq_coreBound : coreBoundN 2 = coreBound`.
+   - `R1Calculator.endpoint` / `intervalCheck` (`by decide`) checks below `ε₀`.
+4. **General `R_m ↪ R_n` (`1 ≤ m ≤ n`) Initial-Segment Hierarchy & Strict Tower (`1 ≤ m < n`):**
+   - `canonicalValue_liftCodeMN`, `canonicalRange_subset_of_le`, and exact initial-segment equality
+     `canonicalRange_eq_lt_coreBoundN : canonicalRange m = {v ∈ canonicalRange n | v < coreBoundN m}`.
+   - `valueIndex_liftMN_eq`: Carlson's κ-enumeration `valueIndex` is preserved verbatim across all `1 ≤ m ≤ n`.
+   - `coreBoundN_strictMono` and `canonicalAnswer_strictMono`: unconditional strict hierarchies
+     `ε₀ = canonicalAnswer 1 < canonicalAnswer 2 < canonicalAnswer 3 < ...` and
+     `ε₀ = coreBoundN 1 < coreBound = coreBoundN 2 < coreBoundN 3 < ...`.
+   - `hasValueRaw_liftMN`: functorial transfer of `RnEncoderRawBLP.HasValueRaw` across all `1 ≤ m ≤ n`.
+-/
+
+namespace LogicUnity.CrossRepo.RnGeneralCoreHierarchy
+
+open Classical OriginalProblems.Patterns Ordinal Proofs.N27 Proofs.N61
+
+open Order (IsSuccLimit)
+
+open LogicUnity.CrossRepo.RnAllRowCore313 (strict_row_target_isLimit)
+
+open LogicUnity.CrossRepo.RnRowKComponents (rowK_preds_related rowK_closed_right_of_chain)
+
+open scoped Ordinal
+
+private abbrev O := Ordinal.{0}
+
+/-! ### 1. Exact `Π_m`-Complexity Formulas `matC m` and General Incoming `R_m` Chains -/
+
+section IncomingRowM
+
+/-- Shift all free variable indices in a `Matrix` by `d`. -/
+private def shiftMat (d : ℕ) : Matrix → Matrix
+  | .eqn i j => .eqn (i + d) (j + d)
+  | .le i j => .le (i + d) (j + d)
+  | .add i j k => .add (i + d) (j + d) (k + d)
+  | .row r i j => .row r (i + d) (j + d)
+  | .neg p => .neg (shiftMat d p)
+  | .conj p q => .conj (shiftMat d p) (shiftMat d q)
+
+private lemma shiftMat_inScope (d : ℕ) :
+    ∀ (p : Matrix) (n : ℕ), p.inScope n → (shiftMat d p).inScope (n + d)
+  | .eqn _ _, _, ⟨h1, h2⟩ => ⟨by omega, by omega⟩
+  | .le _ _, _, ⟨h1, h2⟩ => ⟨by omega, by omega⟩
+  | .add _ _ _, _, ⟨h1, h2, h3⟩ => ⟨by omega, by omega, by omega⟩
+  | .row _ _ _, _, ⟨h1, h2⟩ => ⟨by omega, by omega⟩
+  | .neg p, n, h => shiftMat_inScope d p n h
+  | .conj p q, n, ⟨h1, h2⟩ => ⟨shiftMat_inScope d p n h1, shiftMat_inScope d q n h2⟩
+
+private lemma eval_shiftMat {R : Rows} {A : ℕ → Prop} {b : Bool} (d : ℕ) :
+    ∀ (p : Matrix) (v : ℕ → O),
+      (shiftMat d p).eval R A b v ↔ p.eval R A b (fun i => v (i + d))
+  | .eqn _ _, _ => Iff.rfl
+  | .le _ _, _ => Iff.rfl
+  | .add _ _ _, _ => Iff.rfl
+  | .row _ _ _, _ => Iff.rfl
+  | .neg p, v => not_congr (eval_shiftMat d p v)
+  | .conj p q, v => and_congr (eval_shiftMat d p v) (eval_shiftMat d q v)
+
+/-- Disjunction in `Matrix`. -/
+private def matOr (p q : Matrix) : Matrix := .neg (.conj (.neg p) (.neg q))
+
+private lemma matOr_inScope {p q : Matrix} {n : ℕ} (hp : p.inScope n) (hq : q.inScope n) :
+    (matOr p q).inScope n := ⟨hp, hq⟩
+
+private lemma eval_matOr {R : Rows} {A : ℕ → Prop} {b : Bool} (p q : Matrix) (v : ℕ → O) :
+    (matOr p q).eval R A b v ↔ p.eval R A b v ∨ q.eval R A b v := by
+  simp only [matOr, Matrix.eval]
+  tauto
+
+mutual
+  /-- Combine `p` with a quantifier-free side formula `q` so that under `List.replicate k 1`,
+  `attachOr k p q` factors out `∨ q.eval`. -/
+  def attachOr : ℕ → Matrix → Matrix → Matrix
+    | 0, p, q => matOr p q
+    | k + 1, p, q => attachAnd k p (.neg (shiftMat 1 q))
+
+  /-- Combine `p` with a quantifier-free side formula `q` so that under `List.replicate k 1`,
+  `attachAnd k p q` factors out `∧ q.eval`. -/
+  def attachAnd : ℕ → Matrix → Matrix → Matrix
+    | 0, p, q => .conj p q
+    | k + 1, p, q => attachOr k p (.neg (shiftMat 1 q))
+end
+
+private lemma attachOr_and_inScope :
+    ∀ (k n : ℕ) (p q : Matrix), p.inScope (k + n) → q.inScope n →
+      (attachOr k p q).inScope (k + n) ∧ (attachAnd k p q).inScope (k + n)
+  | 0, n, p, q, hp, hq => by
+    simp only [Nat.zero_add] at hp ⊢
+    exact ⟨matOr_inScope hp hq, ⟨hp, hq⟩⟩
+  | k + 1, n, p, q, hp, hq => by
+    have hq1 : (OriginalProblems.Patterns.Matrix.neg (shiftMat 1 q)).inScope (1 + n) := by
+      simp only [Matrix.inScope]
+      simpa [Nat.add_comm] using shiftMat_inScope 1 q n hq
+    have hp' : p.inScope (k + (1 + n)) := by
+      simpa [Nat.add_assoc, Nat.add_comm, Nat.add_left_comm] using hp
+    have ih := attachOr_and_inScope k (1 + n) p (.neg (shiftMat 1 q)) hp' hq1
+    have heq : k + (1 + n) = k + 1 + n := by omega
+    rw [heq] at ih
+    exact ⟨ih.2, ih.1⟩
+
+private lemma push1_shift (x : O) (v : ℕ → O) (i : ℕ) :
+    push 1 (fun _ : Fin 1 => x) v (i + 1) = v i := by
+  simp [push]
+
+private lemma eval_shift1_push1 {R : Rows} {A : ℕ → Prop} {b : Bool}
+    (q : Matrix) (x : O) (v : ℕ → O) :
+    (shiftMat 1 q).eval R A b (push 1 (fun _ : Fin 1 => x) v) ↔ q.eval R A b v := by
+  rw [eval_shiftMat]
+  have hfun : (fun i => push 1 (fun _ : Fin 1 => x) v (i + 1)) = v :=
+    funext (push1_shift x v)
+  rw [hfun]
+
+private lemma sigma_one_rep {R : Rows} {A : ℕ → Prop} {b : Bool} {L : O}
+    (p : Matrix) (bs : List ℕ) (v : ℕ → O) :
+    sigma R A b L p (1 :: bs) v ↔
+      ∃ x < L, ¬ sigma R A b L p bs (push 1 (fun _ : Fin 1 => x) v) := by
+  simp only [sigma]
+  constructor
+  · rintro ⟨a, ha, h⟩
+    refine ⟨a 0, ha 0, ?_⟩
+    have ha' : (fun _ : Fin 1 => a 0) = a := funext fun i => by fin_cases i; rfl
+    rwa [ha']
+  · rintro ⟨x, hx, h⟩
+    exact ⟨fun _ => x, fun _ => hx, h⟩
+
+/-- Key polarity lemma: `attachOr k` and `attachAnd k` factor a quantifier-free side condition `q`
+out of `sigma _ (List.replicate k 1)` whenever `0 < L`. -/
+private lemma sigma_attachOr_and {R : Rows} {A : ℕ → Prop} {b : Bool} {L : O} (hL : 0 < L) :
+    ∀ (k : ℕ) (p q : Matrix) (v : ℕ → O),
+      (sigma R A b L (attachOr k p q) (List.replicate k 1) v ↔
+        sigma R A b L p (List.replicate k 1) v ∨ q.eval R A b v) ∧
+      (sigma R A b L (attachAnd k p q) (List.replicate k 1) v ↔
+        sigma R A b L p (List.replicate k 1) v ∧ q.eval R A b v)
+  | 0, p, q, v => by
+    simp [attachOr, attachAnd, sigma, eval_matOr, Matrix.eval]
+  | k + 1, p, q, v => by
+    constructor
+    · rw [List.replicate_succ, sigma_one_rep, sigma_one_rep]
+      simp only [attachOr]
+      constructor
+      · rintro ⟨x, hx, h⟩
+        rw [(sigma_attachOr_and hL k p (.neg (shiftMat 1 q)) _).2] at h
+        simp only [Matrix.eval, eval_shift1_push1, not_and, not_not] at h
+        by_cases hq : q.eval R A b v
+        · exact Or.inr hq
+        · exact Or.inl ⟨x, hx, fun hs => hq (h hs)⟩
+      · rintro (⟨x, hx, h⟩ | hq)
+        · refine ⟨x, hx, ?_⟩
+          rw [(sigma_attachOr_and hL k p (.neg (shiftMat 1 q)) _).2]
+          exact fun ⟨hs, _⟩ => h hs
+        · refine ⟨0, hL, ?_⟩
+          rw [(sigma_attachOr_and hL k p (.neg (shiftMat 1 q)) _).2]
+          simp [Matrix.eval, eval_shift1_push1, hq]
+    · rw [List.replicate_succ, sigma_one_rep, sigma_one_rep]
+      simp only [attachAnd]
+      constructor
+      · rintro ⟨x, hx, h⟩
+        rw [(sigma_attachOr_and hL k p (.neg (shiftMat 1 q)) _).1] at h
+        simp only [Matrix.eval, eval_shift1_push1, not_or, not_not] at h
+        exact ⟨⟨x, hx, h.1⟩, h.2⟩
+      · rintro ⟨⟨x, hx, h⟩, hq⟩
+        refine ⟨x, hx, ?_⟩
+        rw [(sigma_attachOr_and hL k p (.neg (shiftMat 1 q)) _).1]
+        simp [Matrix.eval, eval_shift1_push1, h, hq]
+
+/-- `matC m` (`m ≥ 1`) is the exact `m`-block matrix such that `¬ sigma L (matC m) (replicate m 1) v`
+expresses the `Π_m` property `C_m(v 0)` in a limit ordinal `L`:
+- `C_1(w) ↔ ∀ z < L, w < z → R 1 w z`
+- `C_{m+1}(w) ↔ ∀ z < L, w < z → C_m(z) → R (m + 1) w z`. -/
+private def matC : ℕ → Matrix
+  | 0 => .eqn 0 0 -- unused
+  | 1 => .neg (.conj (.neg (.le 0 1)) (.neg (.row 1 1 0)))
+  | m + 2 => attachOr (m + 1) (matC (m + 1)) (matOr (.le 0 1) (.row (m + 2) 1 0))
+
+private lemma matC_inScope : ∀ m ≥ 1, ∀ n ≥ 1, (matC m).inScope (m + n)
+  | 0, h, _, _ => absurd h (by decide)
+  | 1, _, n, hn => by
+    simp only [matC, Matrix.inScope]
+    exact ⟨⟨by omega, by omega⟩, ⟨by omega, by omega⟩⟩
+  | m + 2, _, n, hn => by
+    have ih := matC_inScope (m + 1) (by omega) (n + 1) (by omega)
+    have hq : (matOr (.le 0 1) (.row (m + 2) 1 0)).inScope (n + 1) := by
+      simp only [matOr, Matrix.inScope]
+      exact ⟨⟨by omega, by omega⟩, ⟨by omega, by omega⟩⟩
+    have h1 := (attachOr_and_inScope (m + 1) (n + 1) (matC (m + 1)) _ ih hq).1
+    have heq : m + 1 + (n + 1) = m + 2 + n := by omega
+    rwa [heq] at h1
+
+/-- `matExC m` (`m ≥ 1`) is the `(m + 1)`-block matrix such that
+`sigma L (matExC m) (replicate (m + 1) 1) (fun _ => p)` expresses `∃ w < L, p < w ∧ C_m(w)`. -/
+private def matExC (m : ℕ) : Matrix :=
+  attachOr m (matC m) (.le 0 1)
+
+private lemma matExC_inScope {m : ℕ} (hm : 1 ≤ m) {n : ℕ} (hn : 1 ≤ n) :
+    (matExC m).inScope (m + 1 + n) := by
+  have hc := matC_inScope m hm (1 + n) (by omega)
+  have hq : (Matrix.le 0 1).inScope (1 + n) := ⟨by omega, by omega⟩
+  have h1 := (attachOr_and_inScope m (1 + n) (matC m) (.le 0 1) hc hq).1
+  have heq : m + (1 + n) = m + 1 + n := by omega
+  rwa [heq] at h1
+
+/-- Semantic evaluation of `¬ sigma L (matC m) (replicate m 1) v` as the inductive `Π_m`
+predicate `CProp R L m (v 0)`. -/
+private def CProp (R : Rows) (L : O) : ℕ → O → Prop
+  | 0, _ => True
+  | 1, w => ∀ z < L, w < z → R 1 w z
+  | m + 2, w => ∀ z < L, w < z → CProp R L (m + 1) z → R (m + 2) w z
+
+private lemma not_sigma_matC_iff {R : Rows} {A : ℕ → Prop} {b : Bool} {L : O} (hL : 0 < L) :
+    ∀ (m : ℕ), 1 ≤ m → (∀ r, 1 ≤ r → r ≤ m → A r) → ∀ (v : ℕ → O),
+      ¬ sigma R A b L (matC m) (List.replicate m 1) v ↔ CProp R L m (v 0)
+  | 0, hm, _, _ => absurd hm (by decide)
+  | 1, _, hA, v => by
+    rw [List.replicate_one, sigma_one_rep]
+    simp only [sigma, matC, Matrix.eval, push, hA 1 le_rfl le_rfl, not_exists, not_and,
+      not_not, CProp, true_and]
+    constructor
+    · intro h z hz hwz
+      have h1 := h z hz
+      simp only [show (0 : ℕ) < 1 by decide, ↓reduceDIte, show ¬((1 : ℕ) < 1) by decide,
+        Nat.sub_self] at h1
+      exact h1 (not_le.2 hwz)
+    · intro h z hz hnle
+      simp only [show (0 : ℕ) < 1 by decide, ↓reduceDIte, show ¬((1 : ℕ) < 1) by decide,
+        Nat.sub_self] at hnle ⊢
+      exact h z hz (not_le.1 hnle)
+  | m + 2, _, hA, v => by
+    rw [List.replicate_succ, sigma_one_rep]
+    simp only [not_exists, not_and, not_not, matC, CProp]
+    constructor
+    · intro h z hz hwz hcz
+      have h1 := (sigma_attachOr_and hL (m + 1) (matC (m + 1))
+        (matOr (.le 0 1) (.row (m + 2) 1 0)) (push 1 (fun _ : Fin 1 => z) v)).1.mp (h z hz)
+      rcases h1 with hsig | hor
+      · have hnot : ¬ sigma R A b L (matC (m + 1)) (List.replicate (m + 1) 1)
+            (push 1 (fun _ : Fin 1 => z) v) :=
+          (not_sigma_matC_iff hL (m + 1) (by omega)
+            (fun r hr1 hr2 => hA r hr1 (by omega)) _).2 (by simpa [push] using hcz)
+        exact absurd hsig hnot
+      · rw [eval_matOr] at hor
+        simp only [Matrix.eval, push, hA (m + 2) (by omega) le_rfl, true_and,
+          show (0 : ℕ) < 1 by decide, ↓reduceDIte, show ¬((1 : ℕ) < 1) by decide,
+          Nat.sub_self] at hor
+        rcases hor with hle | hr
+        · exact absurd hwz hle.not_gt
+        · exact hr
+    · intro h z hz
+      rw [(sigma_attachOr_and hL (m + 1) (matC (m + 1))
+        (matOr (.le 0 1) (.row (m + 2) 1 0)) (push 1 (fun _ : Fin 1 => z) v)).1]
+      by_cases hcz : CProp R L (m + 1) z
+      · right
+        rw [eval_matOr]
+        simp only [Matrix.eval, push, hA (m + 2) (by omega) le_rfl, true_and,
+          show (0 : ℕ) < 1 by decide, ↓reduceDIte, show ¬((1 : ℕ) < 1) by decide,
+          Nat.sub_self]
+        by_cases hwz : v 0 < z
+        · exact Or.inr (h z hz hwz hcz)
+        · exact Or.inl (not_lt.1 hwz)
+      · left
+        by_contra hnsig
+        exact hcz ((not_sigma_matC_iff hL (m + 1) (by omega)
+          (fun r hr1 hr2 => hA r hr1 (by omega)) (push 1 (fun _ : Fin 1 => z) v)).1 hnsig)
+
+private lemma sigma_matExC_iff {R : Rows} {A : ℕ → Prop} {b : Bool} {L : O} (hL : 0 < L)
+    {m : ℕ} (hm : 1 ≤ m) (hA : ∀ r, 1 ≤ r → r ≤ m → A r) (v : ℕ → O) :
+    sigma R A b L (matExC m) (List.replicate (m + 1) 1) v ↔
+      ∃ w < L, v 0 < w ∧ CProp R L m w := by
+  rw [List.replicate_succ, sigma_one_rep]
+  refine exists_congr fun w => and_congr_right fun _ => ?_
+  unfold matExC
+  rw [(sigma_attachOr_and hL m (matC m) (.le 0 1) (push 1 (fun _ : Fin 1 => w) v)).1]
+  rw [not_or, not_sigma_matC_iff hL m hm hA]
+  simp only [Matrix.eval, push, not_le, show (0 : ℕ) < 1 by decide, ↓reduceDIte,
+    show ¬((1 : ℕ) < 1) by decide, Nat.sub_self]
+  exact and_comm
+
+private lemma not_sigma_forall_matExC_iff {R : Rows} {A : ℕ → Prop} {b : Bool} {L : O} (hL : 0 < L)
+    {m : ℕ} (hm : 1 ≤ m) (hA : ∀ r, 1 ≤ r → r ≤ m → A r) (v : ℕ → O) :
+    ¬ sigma R A b L (matExC m) (List.replicate (m + 2) 1) v ↔
+      ∀ p < L, ∃ w < L, p < w ∧ CProp R L m w := by
+  rw [List.replicate_succ, sigma_one_rep]
+  simp only [not_exists, not_and, not_not]
+  refine forall_congr' fun p => imp_congr_right fun _ => ?_
+  rw [sigma_matExC_iff hL hm hA]
+  simp [push]
+
+/-- Soundness and completeness of `CProp R L m w` relative to `R m w L` at a limit ordinal `L`. -/
+private lemma CProp_iff_rowM {R : Rows} {A : ℕ → Prop} {b : Bool}
+    (hR : presents A b R) {L : O} (hL : IsSuccLimit L) :
+    ∀ (m : ℕ), 1 ≤ m → (∀ r, 1 ≤ r → r ≤ m → A r) →
+      (∀ r, 1 ≤ r → r < m → ∀ p < L, ∃ w < L, p < w ∧ CProp R L r w) →
+      ∀ w < L, CProp R L m w ↔ R m w L
+  | 0, hm, _, _, _, _ => absurd hm (by decide)
+  | 1, _, hA, _, w, hwL => by
+    constructor
+    · intro hc
+      exact rowOne_right_at_limit hR (hA 1 le_rfl le_rfl) hwL
+        (fun q hq => hL.isSuccPrelimit.lt_iff_exists_lt.mp hq) (fun z hwz hzL => by
+          rcases lt_or_eq_of_le hwz with hlt | rfl
+          · exact hc z hzL hlt
+          · exact row_reflexive hR Nat.one_pos (hA 1 le_rfl le_rfl) w)
+    · intro h1wL z hzL hwz
+      exact rowOne_between hR (hA 1 le_rfl le_rfl) hwz.le hzL.le h1wL
+  | m + 2, _, hA, hcof, w, hwL => by
+    have hprev : ∀ z < L, CProp R L (m + 1) z ↔ R (m + 1) z L :=
+      CProp_iff_rowM hR hL (m + 1) (by omega) (fun r hr1 hr2 => hA r hr1 (by omega))
+        (fun r hr1 hr2 => hcof r hr1 (by omega))
+    constructor
+    · intro hc
+      let S : Set O := {z | z < L ∧ w < z ∧ CProp R L (m + 1) z}
+      have hSne : S.Nonempty := by
+        obtain ⟨z, hzL, hwz, hcz⟩ := hcof (m + 1) (by omega) (by omega) w hwL
+        exact ⟨z, hzL, hwz, hcz⟩
+      have hSbdd : BddAbove S := ⟨L, fun z hz => hz.1.le⟩
+      have hsSup : sSup S = L := by
+        apply le_antisymm (csSup_le hSne fun z hz => hz.1.le)
+        by_contra hlt
+        have hlt' : sSup S < L := lt_of_not_ge hlt
+        obtain ⟨z, hzL, hgz, hcz⟩ := hcof (m + 1) (by omega) (by omega) (max w (sSup S))
+          (max_lt hwL hlt')
+        have hzS : z ∈ S := ⟨hzL, (le_max_left _ _).trans_lt hgz, hcz⟩
+        exact ((le_max_right _ _).trans_lt hgz).not_ge (le_csSup hSbdd hzS)
+      rw [← hsSup]
+      refine rowK_closed_right_of_chain hR (m + 2) (by omega) hA hSne hSbdd
+        (fun z hz => hc z hz.1 hz.2.1 hz.2.2) ?_
+      intro _ y hy z hz hyz
+      have hyR : R (m + 1) y L := (hprev y hy.1).1 hy.2.2
+      have hzR : R (m + 1) z L := (hprev z hz.1).1 hz.2.2
+      exact rowK_preds_related hR (by omega) (fun r hr1 hr2 => hA r hr1 (by omega)) hyz hyR hzR
+    · intro hmwL z hzL hwz hcz
+      have hzR : R (m + 1) z L := (hprev z hzL).1 hcz
+      exact R3FirstLaws.row_succ_respects hR (by omega)
+        (hA (m + 1) (by omega) (by omega)) (hA (m + 2) (by omega) le_rfl)
+        hwz.le hmwL hzR
+
+/-- **General incoming `R m` reflection (for ALL `m ≥ 1`, both pure `b = false` and additive `b = true`).**
+From any proper `R j a c` (`a < c`, `j ≥ m + 1`), incoming `R m` is cofinal in `a`. -/
+theorem strict_higher_incoming_rowM {R : Rows} {A : ℕ → Prop} {b : Bool}
+    (hR : presents A b R) :
+    ∀ (m : ℕ), 1 ≤ m → (∀ r, 1 ≤ r → r ≤ m → A r) →
+      ∀ {j : ℕ}, m + 1 ≤ j → A j → ∀ {a c : O}, a < c → R j a c →
+        ∀ p < a, ∃ w < a, p < w ∧ R m w a
+  | 0, hm, _, _, _, _, _, _, _, _, _, _ => absurd hm (by decide)
+  | 1, _, hA, j, hj, hJ, a, c, hac, h, p, hp =>
+      strict_higher_incoming_rowOne hR (hA 1 le_rfl le_rfl) hj hJ hac h p hp
+  | m + 2, _, hA, j, hj, hJ, a, c, hac, h, p, hp => by
+    have hA_le : ∀ r, 1 ≤ r → r ≤ m + 1 → A r := fun r hr1 hr2 => hA r hr1 (by omega)
+    have hAlim : IsSuccLimit a := strict_row_source_isLimit hR (by omega) hJ hac h
+    have hClim : IsSuccLimit c :=
+      strict_row_target_isLimit hR (hA 2 (by omega) (by omega)) (by omega) hJ hac h
+    -- By IH, for every `1 ≤ r ≤ m + 1`, `R r · a` is cofinal in `a`.
+    have hcof_a_R : ∀ r, 1 ≤ r → r ≤ m + 1 → ∀ q < a, ∃ w < a, q < w ∧ R r w a := by
+      intro r hr1 hr2
+      exact strict_higher_incoming_rowM hR r hr1 (fun s hs1 hs2 => hA s hs1 (by omega))
+        (by omega) hJ hac h
+    -- Convert to `CProp R a r` cofinality by strong induction on `r ≤ m + 1`.
+    have hcof_a_C : ∀ r, 1 ≤ r → r ≤ m + 1 → ∀ q < a, ∃ w < a, q < w ∧ CProp R a r w := by
+      intro r
+      induction r using Nat.strong_induction_on with
+      | h r ihr =>
+        intro hr1 hr2 q hq
+        obtain ⟨w, hwa, hqw, hrwa⟩ := hcof_a_R r hr1 hr2 q hq
+        have hC := (CProp_iff_rowM hR hAlim r hr1 (fun s hs1 hs2 => hA s hs1 (by omega))
+          (fun s hs1 hs2 => ihr s hs2 hs1 (by omega)) w hwa).2 hrwa
+        exact ⟨w, hwa, hqw, hC⟩
+    -- Transfer `CProp` cofinality from `a` to `c` via `R j a c` (`r + 2 ≤ m + 3 ≤ j`).
+    have hcof_c_C : ∀ r, 1 ≤ r → r ≤ m + 1 → ∀ q < c, ∃ w < c, q < w ∧ CProp R c r w := by
+      intro r hr1 hr2
+      have hAr : ∀ s, 1 ≤ s → s ≤ r → A s := fun s hs1 hs2 => hA s hs1 (by omega)
+      have hnsig_a : ¬ sigma R A b a (matExC r) (List.replicate (r + 2) 1) (fun _ => 0) :=
+        (not_sigma_forall_matExC_iff hAlim.bot_lt hr1 hAr _).2 (hcof_a_C r hr1 hr2)
+      have hlen : (List.replicate (r + 2) 1).length ≤ j := by simp; omega
+      have hsc : (matExC r).inScope ((List.replicate (r + 2) 1).sum + 0) := by
+        have hsum : (List.replicate (r + 2) 1).sum = r + 1 + 1 := by simp
+        rw [hsum, Nat.add_zero]
+        exact matExC_inScope hr1 le_rfl
+      have hnsig_c : ¬ sigma R A b c (matExC r) (List.replicate (r + 2) 1) (fun _ => 0) := by
+        rwa [← ((hR.2 j (by omega) hJ a c).mp h).2 _ hlen 0 _ hsc (fun _ => 0)
+          (fun _ h0 => absurd h0 (Nat.not_lt_zero _))]
+      exact (not_sigma_forall_matExC_iff hClim.bot_lt hr1 hAr _).1 hnsig_c
+    -- Therefore `CProp R c (m + 1) z ↔ R (m + 1) z c` for all `z < c`.
+    have hC_c_prev : ∀ z < c, CProp R c (m + 1) z ↔ R (m + 1) z c :=
+      CProp_iff_rowM hR hClim (m + 1) (by omega) hA_le
+        (fun r hr1 hr2 => hcof_c_C r hr1 (by omega))
+    -- Witness `∃ w < c, p < w ∧ CProp R c (m + 2) w` at `w = a < c`!
+    have hCa_in_c : CProp R c (m + 2) a := by
+      intro z hzc haz hcz
+      have hzR : R (m + 1) z c := (hC_c_prev z hzc).1 hcz
+      have haR : R (m + 2) a c :=
+        presented_row_down hR (hA (m + 2) (by omega) le_rfl) hJ (by omega) h
+      exact R3FirstLaws.row_succ_respects hR (by omega)
+        (hA (m + 1) (by omega) (by omega)) (hA (m + 2) (by omega) le_rfl)
+        haz.le haR hzR
+    have hsig_c : sigma R A b c (matExC (m + 2)) (List.replicate (m + 3) 1) (fun _ => p) :=
+      (sigma_matExC_iff hClim.bot_lt (by omega) hA _).2 ⟨a, hac, hp, hCa_in_c⟩
+    -- Reflect `Σ_{m+3}` formula down from `c` to `a` via `R j a c` (`m + 3 ≤ j`).
+    have hlen : (List.replicate (m + 3) 1).length ≤ j := by simp; omega
+    have hsc : (matExC (m + 2)).inScope ((List.replicate (m + 3) 1).sum + 1) := by
+      have hsum : (List.replicate (m + 3) 1).sum = m + 2 + 1 := by simp
+      rw [hsum]
+      exact matExC_inScope (by omega) le_rfl
+    have hsig_a : sigma R A b a (matExC (m + 2)) (List.replicate (m + 3) 1) (fun _ => p) :=
+      (((hR.2 j (by omega) hJ a c).mp h).2 _ hlen 1 _ hsc (fun _ => p)
+        (fun _ _ => hp)).mpr hsig_c
+    obtain ⟨w, hwa, hpw, hCw⟩ := (sigma_matExC_iff hAlim.bot_lt (by omega) hA _).1 hsig_a
+    have hRw : R (m + 2) w a :=
+      (CProp_iff_rowM hR hAlim (m + 2) (by omega) hA
+        (fun r hr1 hr2 => hcof_a_C r hr1 (by omega)) w hwa).1 hCw
+    exact ⟨w, hwa, hpw, hRw⟩
+
+/-- **General strictly increasing `ω`-chain of `R m`-related ordinals below `a` (ALL `m ≥ 1`).** -/
+theorem exists_strictMono_rowM_below {R : Rows} {A : ℕ → Prop} {b : Bool}
+    (hR : presents A b R) {m : ℕ} (hm : 1 ≤ m) (hA : ∀ r, 1 ≤ r → r ≤ m → A r)
+    {j : ℕ} (hj : m + 1 ≤ j) (hJ : A j) {a c : O} (hac : a < c) (h : R j a c) :
+    ∃ w : ℕ → O, StrictMono w ∧ (∀ n, w n < a) ∧ ∀ i k, i ≤ k → R m (w i) (w k) := by
+  have hAlim := strict_row_source_isLimit hR (by omega) hJ hac h
+  have hstep := strict_higher_incoming_rowM hR m hm hA hj hJ hac h
+  let step : {x : O // x < a} → {x : O // x < a} := fun x =>
+    ⟨Classical.choose (hstep x.1 x.2), (Classical.choose_spec (hstep x.1 x.2)).1⟩
+  have hstep_gt : ∀ x : {x : O // x < a}, x.1 < (step x).1 := fun x =>
+    (Classical.choose_spec (hstep x.1 x.2)).2.1
+  have hstep_rm : ∀ x : {x : O // x < a}, R m (step x).1 a := fun x =>
+    (Classical.choose_spec (hstep x.1 x.2)).2.2
+  let w₀ : {x : O // x < a} := step ⟨0, hAlim.bot_lt⟩
+  let seq : ℕ → {x : O // x < a} := fun n => step^[n] w₀
+  have hmono : StrictMono (fun n => (seq n).1) := by
+    apply strictMono_nat_of_lt_succ
+    intro n
+    change (step^[n] w₀).1 < (step^[n + 1] w₀).1
+    rw [Function.iterate_succ_apply']
+    exact hstep_gt _
+  have hrma : ∀ n, R m (seq n).1 a := by
+    intro n
+    cases n with
+    | zero => exact hstep_rm ⟨0, hAlim.bot_lt⟩
+    | succ k =>
+      change R m (step^[k + 1] w₀).1 a
+      rw [Function.iterate_succ_apply']
+      exact hstep_rm _
+  refine ⟨fun n => (seq n).1, hmono, fun n => (seq n).2, fun i k hik => ?_⟩
+  exact rowK_preds_related hR hm hA (hmono.monotone hik) (hrma i) (hrma k)
+
+end IncomingRowM
+
+/-! ### 2. General `m`-Row Agreement Below Any Higher-Row-Trivial Cut (`m ≥ 1`) -/
+
+section LowAgreementN
+
+private noncomputable def elimHighN (m : ℕ) (A : ℕ → Prop) : Matrix → Matrix
+  | .eqn i j => .eqn i j
+  | .le i j => .le i j
+  | .add i j l => .add i j l
+  | .row r i j =>
+      if r = 0 then (if A 0 then .le i j else .neg (.eqn i i))
+      else if r ≤ m then .row r i j
+      else if A r then .eqn i j
+      else .neg (.eqn i i)
+  | .neg p => .neg (elimHighN m A p)
+  | .conj p q => .conj (elimHighN m A p) (elimHighN m A q)
+
+private lemma elimHighN_inScope (m : ℕ) (A : ℕ → Prop) :
+    ∀ (p : Matrix) (n : ℕ), p.inScope n → (elimHighN m A p).inScope n
+  | .eqn _ _, _, h => h
+  | .le _ _, _, h => h
+  | .add _ _ _, _, h => h
+  | .row r i j, _, h => by
+      simp only [Matrix.inScope] at h
+      simp only [elimHighN]
+      split_ifs <;> simp [Matrix.inScope, h.1, h.2]
+  | .neg p, n, h => elimHighN_inScope m A p n h
+  | .conj p q, n, h => ⟨elimHighN_inScope m A p n h.1, elimHighN_inScope m A q n h.2⟩
+
+private def elimZeroN (m : ℕ) : Matrix → Matrix
+  | .eqn i j => .eqn i j
+  | .le i j => .le i j
+  | .add i j l => .add i j l
+  | .row r i j =>
+      if r = 0 then .le i j
+      else if r ≤ m then .row r i j
+      else .neg (.eqn i i)
+  | .neg p => .neg (elimZeroN m p)
+  | .conj p q => .conj (elimZeroN m p) (elimZeroN m q)
+
+private lemma elimZeroN_inScope (m : ℕ) :
+    ∀ (p : Matrix) (n : ℕ), p.inScope n → (elimZeroN m p).inScope n
+  | .eqn _ _, _, h => h
+  | .le _ _, _, h => h
+  | .add _ _ _, _, h => h
+  | .row r i j, _, h => by
+      simp only [Matrix.inScope] at h
+      simp only [elimZeroN]
+      split_ifs <;> simp [Matrix.inScope, h.1, h.2]
+  | .neg p, n, h => elimZeroN_inScope m p n h
+  | .conj p q, n, h => ⟨elimZeroN_inScope m p n h.1, elimZeroN_inScope m q n h.2⟩
+
+private lemma eval_elimHighN {R Rm : Rows} {A : ℕ → Prop} {m : ℕ}
+    (hR : presents A false R) (hA : ∀ r, 1 ≤ r → r ≤ m → A r) {c y : O} (hyc : y ≤ c)
+    (hTriv : ∀ k, m + 1 ≤ k → A k → ∀ x z, z < c → (R k x z ↔ x = z))
+    (hIH : ∀ k ≤ m, ∀ x z, z < y → (R k x z ↔ Rm k x z)) :
+    ∀ (p : Matrix) (n : ℕ) (v : ℕ → O), p.inScope n → (∀ i < n, v i < y) →
+      (p.eval R A false v ↔ (elimHighN m A p).eval Rm (· ≤ m) false v)
+  | .eqn _ _, _, _, _, _ => Iff.rfl
+  | .le _ _, _, _, _, _ => Iff.rfl
+  | .add _ _ _, _, _, _, _ => Iff.rfl
+  | .row r i j, n, v, hs, hv => by
+      simp only [Matrix.inScope] at hs
+      simp only [elimHighN]
+      by_cases hr0 : r = 0
+      · subst hr0
+        by_cases hA0 : A 0
+        · simp [Matrix.eval, hA0, hR.1]
+        · simp [Matrix.eval, hA0]
+      · by_cases hrm : r ≤ m
+        · have hAr : A r := hA r (by omega) hrm
+          simp [Matrix.eval, hr0, hrm, hAr, hIH r hrm _ _ (hv j hs.2)]
+        · have hrm1 : m + 1 ≤ r := by omega
+          by_cases hAr : A r
+          · simp [Matrix.eval, hr0, hrm, hAr,
+              hTriv r hrm1 hAr _ _ ((hv j hs.2).trans_le hyc)]
+          · simp [Matrix.eval, hr0, hrm, hAr]
+  | .neg p, n, v, hs, hv => not_congr (eval_elimHighN hR hA hyc hTriv hIH p n v hs hv)
+  | .conj p q, n, v, hs, hv =>
+      and_congr (eval_elimHighN hR hA hyc hTriv hIH p n v hs.1 hv)
+        (eval_elimHighN hR hA hyc hTriv hIH q n v hs.2 hv)
+
+private lemma eval_elimZeroN {R Rm : Rows} {A : ℕ → Prop} {m : ℕ}
+    (hRm : presents (· ≤ m) false Rm) (hA : ∀ r, 1 ≤ r → r ≤ m → A r) {y : O}
+    (hIH : ∀ k ≤ m, ∀ x z, z < y → (R k x z ↔ Rm k x z)) :
+    ∀ (p : Matrix) (n : ℕ) (v : ℕ → O), p.inScope n → (∀ i < n, v i < y) →
+      (p.eval Rm (· ≤ m) false v ↔ (elimZeroN m p).eval R A false v)
+  | .eqn _ _, _, _, _, _ => Iff.rfl
+  | .le _ _, _, _, _, _ => Iff.rfl
+  | .add _ _ _, _, _, _, _ => Iff.rfl
+  | .row r i j, n, v, hs, hv => by
+      simp only [Matrix.inScope] at hs
+      simp only [elimZeroN]
+      by_cases hr0 : r = 0
+      · subst hr0
+        simp [Matrix.eval, hRm.1]
+      · by_cases hrm : r ≤ m
+        · have hAr : A r := hA r (by omega) hrm
+          simp [Matrix.eval, hr0, hrm, hAr, hIH r hrm _ _ (hv j hs.2)]
+        · simp [Matrix.eval, hr0, hrm]
+  | .neg p, n, v, hs, hv => not_congr (eval_elimZeroN hRm hA hIH p n v hs hv)
+  | .conj p q, n, v, hs, hv =>
+      and_congr (eval_elimZeroN hRm hA hIH p n v hs.1 hv)
+        (eval_elimZeroN hRm hA hIH q n v hs.2 hv)
+
+private lemma sigma_elimHighN {R Rm : Rows} {A : ℕ → Prop} {m : ℕ}
+    (hR : presents A false R) (hA : ∀ r, 1 ≤ r → r ≤ m → A r) {c y : O} (hyc : y ≤ c)
+    (hTriv : ∀ k, m + 1 ≤ k → A k → ∀ x z, z < c → (R k x z ↔ x = z))
+    (hIH : ∀ k ≤ m, ∀ x z, z < y → (R k x z ↔ Rm k x z))
+    (p : Matrix) :
+    ∀ (blocks : List ℕ) (bound : O) (n : ℕ) (v : ℕ → O), bound ≤ y →
+      p.inScope (blocks.sum + n) → (∀ i < n, v i < y) →
+      (sigma R A false bound p blocks v ↔
+        sigma Rm (· ≤ m) false bound (elimHighN m A p) blocks v)
+  | [], bound, n, v, _, hs, hv => by
+      simp only [sigma]
+      exact eval_elimHighN hR hA hyc hTriv hIH p n v (by simpa using hs) hv
+  | k :: ks, bound, n, v, hb, hs, hv => by
+      simp only [sigma]
+      refine exists_congr fun a => and_congr_right fun ha => not_congr ?_
+      have hsum : ks.sum + (k + n) = (k :: ks).sum + n := by
+        simp only [List.sum_cons]; omega
+      refine sigma_elimHighN hR hA hyc hTriv hIH p ks bound (k + n) _ hb (hsum ▸ hs) ?_
+      intro i hi
+      by_cases hik : i < k
+      · simp only [hik, dite_true]; exact (ha _).trans_le hb
+      · simp only [hik, dite_false]; exact hv _ (by omega)
+
+private lemma sigma_elimZeroN {R Rm : Rows} {A : ℕ → Prop} {m : ℕ}
+    (hRm : presents (· ≤ m) false Rm) (hA : ∀ r, 1 ≤ r → r ≤ m → A r) {y : O}
+    (hIH : ∀ k ≤ m, ∀ x z, z < y → (R k x z ↔ Rm k x z))
+    (p : Matrix) :
+    ∀ (blocks : List ℕ) (bound : O) (n : ℕ) (v : ℕ → O), bound ≤ y →
+      p.inScope (blocks.sum + n) → (∀ i < n, v i < y) →
+      (sigma Rm (· ≤ m) false bound p blocks v ↔
+        sigma R A false bound (elimZeroN m p) blocks v)
+  | [], bound, n, v, _, hs, hv => by
+      simp only [sigma]
+      exact eval_elimZeroN hRm hA hIH p n v (by simpa using hs) hv
+  | k :: ks, bound, n, v, hb, hs, hv => by
+      simp only [sigma]
+      refine exists_congr fun a => and_congr_right fun ha => not_congr ?_
+      have hsum : ks.sum + (k + n) = (k :: ks).sum + n := by
+        simp only [List.sum_cons]; omega
+      refine sigma_elimZeroN hRm hA hIH p ks bound (k + n) _ hb (hsum ▸ hs) ?_
+      intro i hi
+      by_cases hik : i < k
+      · simp only [hik, dite_true]; exact (ha _).trans_le hb
+      · simp only [hik, dite_false]; exact hv _ (by omega)
+
+/-- **General `m`-row agreement below any cut `c` where all allowed rows `k > m` are trivial.**
+Works for every `m ≥ 1` and every pure presentation `presents A false R` with `A 1, ..., A m`. -/
+theorem agree_m_row_below {R Rm : Rows} {A : ℕ → Prop} {m : ℕ}
+    (hR : presents A false R) (hA : ∀ r, 1 ≤ r → r ≤ m → A r)
+    (hRm : presents (· ≤ m) false Rm) {c : O}
+    (hTriv : ∀ k, m + 1 ≤ k → A k → ∀ x z, z < c → (R k x z ↔ x = z)) :
+    ∀ y ≤ c, ∀ k ≤ m, ∀ x, R k x y ↔ Rm k x y := by
+  intro y
+  refine WellFoundedLT.induction
+    (motive := fun y => y ≤ c → ∀ k ≤ m, ∀ x, R k x y ↔ Rm k x y) y ?_
+  intro y ih hyc k hk x
+  have hIH : ∀ r ≤ m, ∀ u v, v < y → (R r u v ↔ Rm r u v) :=
+    fun r hr u v hv => ih v hv (hv.le.trans hyc) r hr u
+  rcases Nat.eq_zero_or_pos k with rfl | hpos
+  · rw [hR.1, hRm.1]
+  · have hAk : A k := hA k hpos hk
+    rw [hR.2 k hpos hAk, hRm.2 k hpos hk]
+    refine and_congr_right fun hxy => ⟨fun h blocks hlen n p hs v hv => ?_,
+      fun h blocks hlen n p hs v hv => ?_⟩
+    · have h' := h blocks hlen n (elimZeroN m p) (elimZeroN_inScope m p _ hs) v hv
+      rw [sigma_elimZeroN hRm hA hIH p blocks x n v hxy hs (fun i hi => (hv i hi).trans_le hxy),
+        sigma_elimZeroN hRm hA hIH p blocks y n v le_rfl hs (fun i hi => (hv i hi).trans_le hxy)]
+      exact h'
+    · have h' := h blocks hlen n (elimHighN m A p) (elimHighN_inScope m A p _ hs) v hv
+      rw [sigma_elimHighN hR hA hyc hTriv hIH p blocks x n v hxy hs
+            (fun i hi => (hv i hi).trans_le hxy),
+        sigma_elimHighN hR hA hyc hTriv hIH p blocks y n v le_rfl hs
+            (fun i hi => (hv i hi).trans_le hxy)]
+      exact h'
+
+end LowAgreementN
+
+/-! ### 3. General Order-`m` Core Bound `coreBoundN m` and All-Row Core Agreement (`m ≥ 1`) -/
+
+section CoreBoundN
+
+/-- The order-`m` pure core bound: the supremum of all canonical unmarked order-`m` pattern
+values `canonicalValue m c`. -/
+noncomputable def coreBoundN (m : ℕ) : O :=
+  ⨆ c : {c : ℕ // pattern m c}, canonicalValue m c.1
+
+/-- In any valid order-`m` pattern `c`, every row relation `r ≤ m` respects `≤`. -/
+lemma pattern_rel_le {m c : ℕ} (hc : pattern m c) :
+    ∀ r ≤ m, ∀ {i j : ℕ}, i < size c → j < size c → rel c r i j → i ≤ j
+  | 0, _, _, _, _, _, h => by simpa [rel] using h
+  | r + 1, hr, i, j, hi, hj, h =>
+      pattern_rel_le hc r (by omega) hi hj ((hc.2 r (by omega) i hi j hj j hj).2.1 h)
+
+/-- Append an isolated top point to an order-`m` pattern code `c`. -/
+@[irreducible] noncomputable def addIsolatedTop (m c : ℕ) : ℕ :=
+  encodeMatrix m (size c + 1) (fun k i j =>
+    if i < size c ∧ j < size c then decide (rel c k i j) else decide (i = j))
+
+lemma addIsolatedTop_size (m c : ℕ) : size (addIsolatedTop m c) = size c + 1 := by
+  unfold addIsolatedTop; exact size_encodeMatrix _ _ _
+
+lemma addIsolatedTop_rel_lt {m c k i j : ℕ} (hk1 : 1 ≤ k) (hkm : k ≤ m)
+    (hi : i < size c) (hj : j < size c) :
+    rel (addIsolatedTop m c) k i j ↔ rel c k i j := by
+  unfold addIsolatedTop
+  rw [rel_encodeMatrix _ _ _ hk1 hkm (by omega) (by omega)]
+  simp [hi, hj]
+
+lemma addIsolatedTop_rel_top {m c k i j : ℕ} (hk1 : 1 ≤ k) (hkm : k ≤ m)
+    (hi : i < size c + 1) (hj : j < size c + 1) (htop : ¬(i < size c ∧ j < size c)) :
+    rel (addIsolatedTop m c) k i j ↔ i = j := by
+  unfold addIsolatedTop
+  rw [rel_encodeMatrix _ _ _ hk1 hkm hi hj]
+  simp [htop]
+
+lemma addIsolatedTop_pattern {m c : ℕ} (hc : pattern m c) :
+    pattern m (addIsolatedTop m c) := by
+  refine ⟨by rw [addIsolatedTop_size]; omega, ?_⟩
+  intro r hr x hx y hy z hz
+  rw [addIsolatedTop_size] at hx hy hz
+  have h1r : 1 ≤ r + 1 := by omega
+  have hrm : r + 1 ≤ m := by omega
+  have h0 (a b : ℕ) : rel (addIsolatedTop m c) 0 a b ↔ a ≤ b := by simp [rel]
+  have hrefl : rel (addIsolatedTop m c) (r + 1) x x := by
+    by_cases hx' : x < size c
+    · rw [addIsolatedTop_rel_lt h1r hrm hx' hx']
+      exact (hc.2 r hr x hx' x hx' x hx').1
+    · exact (addIsolatedTop_rel_top h1r hrm hx hx (by omega)).2 rfl
+  have hsub : rel (addIsolatedTop m c) (r + 1) x y → rel (addIsolatedTop m c) r x y := by
+    intro hxy
+    by_cases hlt : x < size c ∧ y < size c
+    · rw [addIsolatedTop_rel_lt h1r hrm hlt.1 hlt.2] at hxy
+      have hrxy := (hc.2 r hr x hlt.1 y hlt.2 y hlt.2).2.1 hxy
+      rcases Nat.eq_zero_or_pos r with rfl | hrpos
+      · simpa [rel] using hrxy
+      · exact (addIsolatedTop_rel_lt hrpos (by omega) hlt.1 hlt.2).2 hrxy
+    · have heq : x = y := (addIsolatedTop_rel_top h1r hrm hx hy hlt).1 hxy
+      subst heq
+      rcases Nat.eq_zero_or_pos r with rfl | hrpos
+      · simp [rel]
+      · exact (addIsolatedTop_rel_top hrpos (by omega) hx hx hlt).2 rfl
+  have htrans : rel (addIsolatedTop m c) (r + 1) x y →
+      rel (addIsolatedTop m c) (r + 1) y z → rel (addIsolatedTop m c) (r + 1) x z := by
+    intro hxy hyz
+    by_cases h1 : x < size c ∧ y < size c
+    · by_cases h2 : y < size c ∧ z < size c
+      · rw [addIsolatedTop_rel_lt h1r hrm h1.1 h1.2] at hxy
+        rw [addIsolatedTop_rel_lt h1r hrm h2.1 h2.2] at hyz
+        rw [addIsolatedTop_rel_lt h1r hrm h1.1 h2.2]
+        exact (hc.2 r hr x h1.1 y h1.2 z h2.2).2.2.1 hxy hyz
+      · have heq : y = z := (addIsolatedTop_rel_top h1r hrm hy hz h2).1 hyz
+        omega
+    · have heq : x = y := (addIsolatedTop_rel_top h1r hrm hx hy h1).1 hxy
+      subst heq; exact hyz
+  have hbet : rel (addIsolatedTop m c) r x y → rel (addIsolatedTop m c) r y z →
+      rel (addIsolatedTop m c) (r + 1) x z → rel (addIsolatedTop m c) (r + 1) x y := by
+    intro hxy hyz hxz
+    by_cases h1 : x < size c ∧ z < size c
+    · have hxy_le : x ≤ y := by
+        rcases Nat.eq_zero_or_pos r with rfl | hrpos
+        · exact (h0 x y).1 hxy
+        · by_cases hlt : x < size c ∧ y < size c
+          · exact pattern_rel_le hc r (by omega) hlt.1 hlt.2
+              ((addIsolatedTop_rel_lt hrpos (by omega) hlt.1 hlt.2).1 hxy)
+          · exact ((addIsolatedTop_rel_top hrpos (by omega) hx hy hlt).1 hxy).le
+      have hyz_le : y ≤ z := by
+        rcases Nat.eq_zero_or_pos r with rfl | hrpos
+        · exact (h0 y z).1 hyz
+        · by_cases hlt : y < size c ∧ z < size c
+          · exact pattern_rel_le hc r (by omega) hlt.1 hlt.2
+              ((addIsolatedTop_rel_lt hrpos (by omega) hlt.1 hlt.2).1 hyz)
+          · exact ((addIsolatedTop_rel_top hrpos (by omega) hy hz hlt).1 hyz).le
+      have hy' : y < size c := by omega
+      rw [addIsolatedTop_rel_lt h1r hrm h1.1 h1.2] at hxz
+      rw [addIsolatedTop_rel_lt h1r hrm h1.1 hy']
+      rcases Nat.eq_zero_or_pos r with rfl | hrpos
+      · exact (hc.2 0 hr x h1.1 y hy' z h1.2).2.2.2
+          (by simpa [rel] using hxy) (by simpa [rel] using hyz) hxz
+      · exact (hc.2 r hr x h1.1 y hy' z h1.2).2.2.2
+          ((addIsolatedTop_rel_lt hrpos (by omega) h1.1 hy').1 hxy)
+          ((addIsolatedTop_rel_lt hrpos (by omega) hy' h1.2).1 hyz) hxz
+    · have heq : x = z := (addIsolatedTop_rel_top h1r hrm hx hz h1).1 hxz
+      subst heq
+      have hxy_le : x ≤ y := by
+        rcases Nat.eq_zero_or_pos r with rfl | hrpos
+        · exact (h0 x y).1 hxy
+        · by_cases hlt : x < size c ∧ y < size c
+          · exact pattern_rel_le hc r (by omega) hlt.1 hlt.2
+              ((addIsolatedTop_rel_lt hrpos (by omega) hlt.1 hlt.2).1 hxy)
+          · exact ((addIsolatedTop_rel_top hrpos (by omega) hx hy hlt).1 hxy).le
+      have hyx_le : y ≤ x := by
+        rcases Nat.eq_zero_or_pos r with rfl | hrpos
+        · exact (h0 y x).1 hyz
+        · by_cases hlt : y < size c ∧ x < size c
+          · exact pattern_rel_le hc r (by omega) hlt.1 hlt.2
+              ((addIsolatedTop_rel_lt hrpos (by omega) hlt.1 hlt.2).1 hyz)
+          · exact ((addIsolatedTop_rel_top hrpos (by omega) hy hx hlt).1 hyz).le
+      have hxy_eq : x = y := le_antisymm hxy_le hyx_le
+      subst hxy_eq; exact hrefl
+  exact ⟨hrefl, hsub, htrans, hbet⟩
+
+/-- Adding an isolated top point strictly increases the canonical value. -/
+theorem canonicalValue_lt_addIsolatedTop {m c : ℕ} (hc : pattern m c) :
+    canonicalValue m c < canonicalValue m (addIsolatedTop m c) := by
+  have hc' := addIsolatedTop_pattern hc
+  have hval := canonicalValue_spec hc
+  have hval' := canonicalValue_spec hc'
+  have hsz : size (addIsolatedTop m c) = size c + 1 := addIsolatedTop_size m c
+  obtain ⟨f, hcov', hgr'⟩ := hval'.1
+  let g : Fin (size c) → O := fun i => f ⟨i.val, by omega⟩
+  have hcov : covers (canon (fun _ => True) false) m c g := by
+    refine ⟨fun i j hij => hcov'.1 (Fin.mk_lt_mk.2 hij), ?_⟩
+    intro k hk i j hij
+    rcases Nat.eq_zero_or_pos k with rfl | hkpos
+    · exact hcov'.2 0 (Nat.zero_le m) ⟨i.val, by omega⟩ ⟨j.val, by omega⟩
+        (by simpa [rel] using hij)
+    · exact hcov'.2 k hk ⟨i.val, by omega⟩ ⟨j.val, by omega⟩
+        ((addIsolatedTop_rel_lt hkpos hk i.isLt j.isLt).2 hij)
+  have hne : 0 < size c := hc.1
+  let last : Fin (size c) := ⟨size c - 1, by omega⟩
+  have hgr_g : IsGreatest (Set.range g) (g last) := by
+    refine ⟨⟨last, rfl⟩, ?_⟩
+    rintro _ ⟨i, rfl⟩
+    exact hcov.1.monotone (show i ≤ last by exact Nat.le_sub_one_of_lt i.isLt)
+  have hle : canonicalValue m c ≤ g last := hval.2 ⟨g, hcov, hgr_g⟩
+  let top : Fin (size (addIsolatedTop m c)) := ⟨size c, by omega⟩
+  have hlt : g last < f top := hcov'.1 (Fin.mk_lt_mk.2 (show size c - 1 < size c by omega))
+  have htop_le : f top ≤ canonicalValue m (addIsolatedTop m c) := hgr'.2 ⟨top, rfl⟩
+  exact (hle.trans_lt hlt).trans_le htop_le
+
+/-- Every canonical order-`m` pattern value lies strictly below `coreBoundN m`. -/
+theorem canonicalValue_lt_coreBoundN {m c : ℕ} (hc : pattern m c) :
+    canonicalValue m c < coreBoundN m := by
+  have hc' := addIsolatedTop_pattern hc
+  exact (canonicalValue_lt_addIsolatedTop hc).trans_le
+    (Ordinal.le_iSup (fun d : {d : ℕ // pattern m d} => canonicalValue m d.1) ⟨_, hc'⟩)
+
+/-- Helper: any strictly increasing ω-chain of `R_all m`-related ordinals below `a` forces
+`coreBoundN m ≤ a`. -/
+private lemma coreBoundN_le_of_chain_all {m : ℕ} {a : O} {w : ℕ → O}
+    (hw_mono : StrictMono w) (hw_lt : ∀ n, w n < a)
+    (hw_rm : ∀ i k, i ≤ k → canon (fun _ => True) false m (w i) (w k)) :
+    coreBoundN m ≤ a := by
+  have hR_all := presents_canon (fun _ => True) false
+  unfold coreBoundN
+  apply Ordinal.iSup_le
+  rintro ⟨d, hd⟩
+  have hval := canonicalValue_spec hd
+  let f : Fin (size d) → O := fun i => w i.val
+  have hcov : covers (canon (fun _ => True) false) m d f := by
+    refine ⟨fun i j hij => hw_mono hij, ?_⟩
+    intro k hk i j hij
+    have hle : i.val ≤ j.val := pattern_rel_le hd k hk i.isLt j.isLt hij
+    rcases Nat.eq_zero_or_pos k with rfl | hkpos
+    · rw [hR_all.1]; exact hw_mono.monotone hle
+    · exact presented_row_down hR_all trivial trivial hk (hw_rm i.val j.val hle)
+  have hne : 0 < size d := hd.1
+  let last : Fin (size d) := ⟨size d - 1, by omega⟩
+  have hgr : IsGreatest (Set.range f) (f last) := by
+    refine ⟨⟨last, rfl⟩, ?_⟩
+    rintro _ ⟨i, rfl⟩
+    exact hcov.1.monotone (Nat.le_sub_one_of_lt i.isLt)
+  have hle : canonicalValue m d ≤ f last := hval.2 ⟨f, hcov, hgr⟩
+  exact hle.trans (hw_lt last.val).le
+
+/-- **No proper row `k > m` in `canon (fun _ => True) false` can have source `< coreBoundN m`.** -/
+theorem no_proper_higher_row_source_lt_coreBoundN_all {m : ℕ} (hm : 1 ≤ m) :
+    ∀ k, m + 1 ≤ k → ∀ a c, a < c → canon (fun _ => True) false k a c →
+      coreBoundN m ≤ a := by
+  intro k hk a c hac h
+  have hR_all := presents_canon (fun _ => True) false
+  obtain ⟨w, hw_mono, hw_lt, hw_rm⟩ :=
+    exists_strictMono_rowM_below hR_all hm (fun _ _ _ => trivial) hk trivial hac h
+  exact coreBoundN_le_of_chain_all hw_mono hw_lt hw_rm
+
+/-- **`canon (fun _ => True) false` agrees with `canon (· ≤ m) false` on all rows `≤ m`
+through `coreBoundN m` (`m ≥ 1`).** -/
+theorem canon_all_agree_m_below_coreBoundN {m : ℕ} (hm : 1 ≤ m) :
+    ∀ y ≤ coreBoundN m, ∀ k ≤ m, ∀ x,
+      canon (fun _ => True) false k x y ↔ canon (· ≤ m) false k x y := by
+  have hR_all := presents_canon (fun _ => True) false
+  have hRm := presents_canon (· ≤ m) false
+  apply agree_m_row_below hR_all (fun _ _ _ => trivial) hRm
+  intro k hk _ x z hzc
+  constructor
+  · intro hxz
+    have hle : x ≤ z := ((hR_all.2 k (by omega) trivial x z).mp hxz).1
+    rcases hle.lt_or_eq with hlt | rfl
+    · have hcb := no_proper_higher_row_source_lt_coreBoundN_all hm k hk x z hlt hxz
+      exact absurd (hcb.trans_lt hlt) hzc.not_gt
+    · rfl
+  · rintro rfl
+    exact row_reflexive hR_all (by omega) trivial x
+
+/-- **General Theorem (ALL `m ≥ 1`):** In ANY pure presentation `presents A false R` with
+`A 1, ..., A m`, no proper row `k > m` (`A k`) can have its target `c ≤ coreBoundN m`.
+(In fact, the least target `c₀` satisfies `coreBoundN m ≤ a₀ < c₀`.) -/
+theorem no_proper_higher_row_le_coreBoundN {R : Rows} {A : ℕ → Prop} {m : ℕ}
+    (hR : presents A false R) (hm : 1 ≤ m) (hA : ∀ r, 1 ≤ r → r ≤ m → A r) :
+    ∀ k, m + 1 ≤ k → A k → ∀ a c, a < c → R k a c → coreBoundN m < c := by
+  let S : Set O := {c | ∃ k, m + 1 ≤ k ∧ A k ∧ ∃ a < c, R k a c}
+  by_cases hne : S.Nonempty
+  · let c₀ := WellFounded.min Ordinal.lt_wf S hne
+    have hc₀_mem : c₀ ∈ S := WellFounded.min_mem Ordinal.lt_wf S hne
+    have hc₀_min : ∀ z ∈ S, c₀ ≤ z := fun z hz =>
+      le_of_not_gt (WellFounded.not_lt_min Ordinal.lt_wf S hz)
+    suffices hcore_lt : coreBoundN m < c₀ by
+      intro k hk hAk a c hac hRac
+      exact hcore_lt.trans_le (hc₀_min c ⟨k, hk, hAk, a, hac, hRac⟩)
+    obtain ⟨k₀, hk₀, hAk₀, a₀, ha₀c₀, hRk₀⟩ := hc₀_mem
+    have hTriv : ∀ k, m + 1 ≤ k → A k → ∀ x z, z < c₀ → (R k x z ↔ x = z) := by
+      intro k hk hAk x z hzc
+      constructor
+      · intro hxz
+        have hle : x ≤ z := ((hR.2 k (by omega) hAk x z).mp hxz).1
+        rcases hle.lt_or_eq with hlt | rfl
+        · exact absurd (hc₀_min z ⟨k, hk, hAk, x, hlt, hxz⟩) hzc.not_ge
+        · rfl
+      · rintro rfl
+        exact row_reflexive hR (by omega) hAk x
+    have hRm := presents_canon (· ≤ m) false
+    have hAgreeM := agree_m_row_below hR hA hRm hTriv
+    suffices hcore_le : coreBoundN m ≤ a₀ from hcore_le.trans_lt ha₀c₀
+    by_contra hlt
+    have ha₀_lt : a₀ < coreBoundN m := lt_of_not_ge hlt
+    obtain ⟨w, hw_mono, hw_lt, hw_rm⟩ :=
+      exists_strictMono_rowM_below hR hm hA hk₀ hAk₀ ha₀c₀ hRk₀
+    have hw_all : ∀ i j, i ≤ j → canon (fun _ => True) false m (w i) (w j) := by
+      intro i j hij
+      have hlt_c₀ : w j < c₀ := (hw_lt j).trans ha₀c₀
+      have hlt_cb : w j < coreBoundN m := (hw_lt j).trans ha₀_lt
+      have hM : canon (· ≤ m) false m (w i) (w j) :=
+        (hAgreeM (w j) hlt_c₀.le m le_rfl (w i)).mp (hw_rm i j hij)
+      exact (canon_all_agree_m_below_coreBoundN hm (w j) hlt_cb.le m le_rfl (w i)).mpr hM
+    exact hlt (coreBoundN_le_of_chain_all hw_mono hw_lt hw_all)
+  · intro k hk hAk a c hac hRac
+    exact absurd ⟨c, k, hk, hAk, a, hac, hRac⟩ hne
+
+/-- **General All-Row Core Agreement (ALL `m ≥ 1`):** Any pure presentation `presents A false R`
+with `A 1, ..., A m` agrees with `canon (· ≤ m) false` and with `canon (fun _ => True) false`
+on all rows `0 ≤ r ≤ m` through `coreBoundN m`. -/
+theorem all_row_coreAgreement_N {R : Rows} {A : ℕ → Prop} {m : ℕ}
+    (hR : presents A false R) (hm : 1 ≤ m) (hA : ∀ r, 1 ≤ r → r ≤ m → A r) :
+    ∀ y ≤ coreBoundN m, ∀ k ≤ m, ∀ x,
+      (R k x y ↔ canon (· ≤ m) false k x y) ∧
+      (R k x y ↔ canon (fun _ => True) false k x y) := by
+  have hTriv : ∀ k, m + 1 ≤ k → A k → ∀ x z, z < coreBoundN m → (R k x z ↔ x = z) := by
+    intro k hk hAk x z hzc
+    constructor
+    · intro hxz
+      have hle : x ≤ z := ((hR.2 k (by omega) hAk x z).mp hxz).1
+      rcases hle.lt_or_eq with hlt | rfl
+      · exact absurd (no_proper_higher_row_le_coreBoundN hR hm hA k hk hAk x z hlt hxz) hzc.not_gt
+      · rfl
+    · rintro rfl
+      exact row_reflexive hR (by omega) hAk x
+  have hRm := presents_canon (· ≤ m) false
+  have hAgreeM := agree_m_row_below hR hA hRm hTriv
+  intro y hy k hk x
+  refine ⟨hAgreeM y hy k hk x, ?_⟩
+  exact (hAgreeM y hy k hk x).trans (canon_all_agree_m_below_coreBoundN hm y hy k hk x).symm
+
+end CoreBoundN
+
+/-! ### 4. General `R_m ↪ R_n` (`1 ≤ m ≤ n`) Initial-Segment Hierarchy & Strict Tower (`1 ≤ m < n`) -/
+
+section InitialSegmentHierarchy
+
+/-- Lift an order-`m` pattern code `c` to order `n ≥ m` by making rows `m + 1 .. n` the identity. -/
+@[irreducible] noncomputable def liftCodeMN (m n c : ℕ) : ℕ :=
+  encodeMatrix n (size c) (fun k i j => if k ≤ m then decide (rel c k i j) else decide (i = j))
+
+theorem liftCodeMN_size (m n c : ℕ) : size (liftCodeMN m n c) = size c := by
+  unfold liftCodeMN; exact size_encodeMatrix _ _ _
+
+theorem liftCodeMN_rel_le {m n c k i j : ℕ} (hk1 : 1 ≤ k) (hkm : k ≤ m) (hkn : k ≤ n)
+    (hi : i < size c) (hj : j < size c) :
+    rel (liftCodeMN m n c) k i j ↔ rel c k i j := by
+  unfold liftCodeMN
+  rw [rel_encodeMatrix _ _ _ hk1 hkn hi hj]
+  simp [hkm]
+
+theorem liftCodeMN_rel_gt {m n c k i j : ℕ} (hk : m + 1 ≤ k) (hkn : k ≤ n)
+    (hi : i < size c) (hj : j < size c) :
+    rel (liftCodeMN m n c) k i j ↔ i = j := by
+  unfold liftCodeMN
+  rw [rel_encodeMatrix _ _ _ (by omega) hkn hi hj]
+  have hnot : ¬ k ≤ m := by omega
+  simp [hnot]
+
+theorem liftCodeMN_pattern {m n c : ℕ} (hm : 1 ≤ m) (hmn : m ≤ n) (hc : pattern m c) :
+    pattern n (liftCodeMN m n c) := by
+  refine ⟨by rw [liftCodeMN_size]; exact hc.1, ?_⟩
+  intro r hr x hx y hy z hz
+  rw [liftCodeMN_size] at hx hy hz
+  have h0 (a b : ℕ) : rel (liftCodeMN m n c) 0 a b ↔ a ≤ b := by simp [rel]
+  have h0c (a b : ℕ) : rel c 0 a b ↔ a ≤ b := by simp [rel]
+  by_cases hrm : r + 1 ≤ m
+  · obtain ⟨hrefl, hsub, htrans, hbet⟩ := hc.2 r (by omega) x hx y hy z hz
+    have h1r : 1 ≤ r + 1 := by omega
+    have hrn : r + 1 ≤ n := by omega
+    refine ⟨(liftCodeMN_rel_le h1r hrm hrn hx hx).2 hrefl, ?_, ?_, ?_⟩
+    · intro hxy
+      have hxy' := hsub ((liftCodeMN_rel_le h1r hrm hrn hx hy).1 hxy)
+      rcases Nat.eq_zero_or_pos r with rfl | hrpos
+      · exact (h0 x y).2 ((h0c x y).1 hxy')
+      · exact (liftCodeMN_rel_le hrpos (by omega) (by omega) hx hy).2 hxy'
+    · intro hxy hyz
+      exact (liftCodeMN_rel_le h1r hrm hrn hx hz).2
+        (htrans ((liftCodeMN_rel_le h1r hrm hrn hx hy).1 hxy)
+          ((liftCodeMN_rel_le h1r hrm hrn hy hz).1 hyz))
+    · intro hxy hyz hxz
+      refine (liftCodeMN_rel_le h1r hrm hrn hx hy).2 (hbet ?_ ?_
+        ((liftCodeMN_rel_le h1r hrm hrn hx hz).1 hxz))
+      · rcases Nat.eq_zero_or_pos r with rfl | hrpos
+        · exact (h0c x y).2 ((h0 x y).1 hxy)
+        · exact (liftCodeMN_rel_le hrpos (by omega) (by omega) hx hy).1 hxy
+      · rcases Nat.eq_zero_or_pos r with rfl | hrpos
+        · exact (h0c y z).2 ((h0 y z).1 hyz)
+        · exact (liftCodeMN_rel_le hrpos (by omega) (by omega) hy hz).1 hyz
+  · have hr1gt : m + 1 ≤ r + 1 := by omega
+    have hrn : r + 1 ≤ n := by omega
+    refine ⟨(liftCodeMN_rel_gt hr1gt hrn hx hx).2 rfl, ?_, ?_, ?_⟩
+    · rw [liftCodeMN_rel_gt hr1gt hrn hx hy]
+      rintro rfl
+      by_cases hreq : r = m
+      · rw [hreq, liftCodeMN_rel_le hm le_rfl hmn hx hx]
+        have hm1 : m - 1 + 1 = m := by omega
+        simpa [hm1] using (hc.2 (m - 1) (by omega) x hx x hx x hx).1
+      · exact (liftCodeMN_rel_gt (by omega) (by omega) hx hx).2 rfl
+    · rw [liftCodeMN_rel_gt hr1gt hrn hx hy, liftCodeMN_rel_gt hr1gt hrn hy hz,
+        liftCodeMN_rel_gt hr1gt hrn hx hz]
+      rintro rfl rfl; rfl
+    · rw [liftCodeMN_rel_gt hr1gt hrn hx hz, liftCodeMN_rel_gt hr1gt hrn hx hy]
+      rintro hxy hyz rfl
+      have hle_xy : x ≤ y := by
+        by_cases hreq : r = m
+        · rw [hreq] at hxy
+          exact pattern_rel_le hc m le_rfl hx hy
+            ((liftCodeMN_rel_le hm le_rfl hmn hx hy).1 hxy)
+        · exact ((liftCodeMN_rel_gt (by omega) (by omega) hx hy).1 hxy).le
+      have hle_yx : y ≤ x := by
+        by_cases hreq : r = m
+        · rw [hreq] at hyz
+          exact pattern_rel_le hc m le_rfl hy hx
+            ((liftCodeMN_rel_le hm le_rfl hmn hy hx).1 hyz)
+        · exact ((liftCodeMN_rel_gt (by omega) (by omega) hy hx).1 hyz).le
+      exact le_antisymm hle_xy hle_yx
+
+private theorem covers_liftCodeMN_iff {R : Rows} (hR : presents (fun _ => True) false R)
+    {m n c : ℕ} (hmn : m ≤ n) (f : Fin (size c) → O) :
+    covers R n (liftCodeMN m n c) (fun i => f ⟨i.val, by rw [← liftCodeMN_size m n c]; exact i.isLt⟩) ↔
+      covers R m c f := by
+  have hsz : size (liftCodeMN m n c) = size c := liftCodeMN_size m n c
+  constructor
+  · rintro ⟨hmono, hrel⟩
+    refine ⟨fun i j hij => hmono (a := ⟨i.val, by omega⟩) (b := ⟨j.val, by omega⟩)
+      (Fin.mk_lt_mk.2 hij), ?_⟩
+    intro k hk i j hij
+    rcases Nat.eq_zero_or_pos k with rfl | hkpos
+    · exact hrel 0 (Nat.zero_le n) ⟨i.val, by omega⟩ ⟨j.val, by omega⟩
+        (by simpa [rel] using hij)
+    · exact hrel k (hk.trans hmn) ⟨i.val, by omega⟩ ⟨j.val, by omega⟩
+        ((liftCodeMN_rel_le hkpos hk (hk.trans hmn) i.isLt j.isLt).2 hij)
+  · rintro ⟨hmono, hrel⟩
+    refine ⟨fun i j hij => hmono (Fin.mk_lt_mk.2 hij), ?_⟩
+    intro k hk i j hij
+    have hi : i.val < size c := by omega
+    have hj : j.val < size c := by omega
+    rcases Nat.eq_zero_or_pos k with rfl | hkpos
+    · exact hrel 0 (Nat.zero_le m) ⟨i.val, hi⟩ ⟨j.val, hj⟩ (by simpa [rel] using hij)
+    · by_cases hkm : k ≤ m
+      · exact hrel k hkm ⟨i.val, hi⟩ ⟨j.val, hj⟩
+          ((liftCodeMN_rel_le hkpos hkm hk hi hj).1 hij)
+      · have heq : i.val = j.val := (liftCodeMN_rel_gt (by omega) hk hi hj).1 hij
+        have hfin : (⟨i.val, hi⟩ : Fin (size c)) = ⟨j.val, hj⟩ := Fin.ext heq
+        dsimp only
+        rw [hfin]
+        exact row_reflexive hR hkpos trivial (f ⟨j.val, hj⟩)
+
+/-- **General Value Preservation (`1 ≤ m ≤ n`):** Lifting an order-`m` pattern code to order `n`
+preserves its canonical unmarked value verbatim. -/
+theorem canonicalValue_liftCodeMN {m n c : ℕ} (hm : 1 ≤ m) (hmn : m ≤ n) (hc : pattern m c) :
+    canonicalValue n (liftCodeMN m n c) = canonicalValue m c := by
+  have hR := presents_canon (fun _ => True) false
+  have hvalm := canonicalValue_spec hc
+  have hvaln := canonicalValue_spec (liftCodeMN_pattern hm hmn hc)
+  have hsz : size (liftCodeMN m n c) = size c := liftCodeMN_size m n c
+  have hle1 : canonicalValue n (liftCodeMN m n c) ≤ canonicalValue m c := by
+    obtain ⟨f, hcovm, hgr⟩ := hvalm.1
+    refine hvaln.2 ⟨fun i => f ⟨i.val, by omega⟩,
+      (covers_liftCodeMN_iff hR hmn f).2 hcovm, ?_⟩
+    refine ⟨?_, ?_⟩
+    · obtain ⟨i, hi⟩ := hgr.1
+      exact ⟨⟨i.val, by omega⟩, hi⟩
+    · rintro _ ⟨i, rfl⟩
+      exact hgr.2 ⟨⟨i.val, by omega⟩, rfl⟩
+  have hle2 : canonicalValue m c ≤ canonicalValue n (liftCodeMN m n c) := by
+    obtain ⟨g, hcovn, hgr⟩ := hvaln.1
+    let f : Fin (size c) → O := fun i => g ⟨i.val, by omega⟩
+    have hcovm : covers (canon (fun _ => True) false) m c f := by
+      refine (covers_liftCodeMN_iff hR hmn f).1 ?_
+      convert hcovn using 1
+    refine hvalm.2 ⟨f, hcovm, ?_⟩
+    refine ⟨?_, ?_⟩
+    · obtain ⟨i, hi⟩ := hgr.1
+      exact ⟨⟨i.val, by omega⟩, hi⟩
+    · rintro _ ⟨i, rfl⟩
+      exact hgr.2 ⟨⟨i.val, by omega⟩, rfl⟩
+  exact le_antisymm hle1 hle2
+
+/-- For all `1 ≤ m ≤ n`, `canonicalRange m ⊆ canonicalRange n`. -/
+theorem canonicalRange_subset_of_le {m n : ℕ} (hm : 1 ≤ m) (hmn : m ≤ n) :
+    canonicalRange m ⊆ canonicalRange n := by
+  rintro v ⟨c, hc, rfl⟩
+  exact ⟨liftCodeMN m n c, liftCodeMN_pattern hm hmn hc, canonicalValue_liftCodeMN hm hmn hc⟩
+
+end InitialSegmentHierarchy
+
+end LogicUnity.CrossRepo.RnGeneralCoreHierarchy

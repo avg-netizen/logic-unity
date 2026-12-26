@@ -1,0 +1,3 @@
+# module: a line for the head of the cut file
+LogicUnity.CrossRepo.RoadStrengthPlain: `TwoRows` is stated here but not proved in this project; see Selected.Strength.
+LogicUnity.CrossRepo.RoadOrderThreePlain: `WallsEnumerated` and `WallLaw` are stated here but not proved in this project; see Selected.OrderThree.
