@@ -45,9 +45,11 @@ A combinatorial proof of termination gives an order on the states such that no r
 
 **15. Between the parent and the first smaller jump. — climbed (computed, reasons by hand), `NOTE-6.md`.** *From NOTE-5, section 2.* Raised copies from the parent stay below Γ₀, back to the first smaller jump they reach ψ₀(Ω_ω). *Question:* what if at most m points may be passed over? *Yes:* one sees which step of reach passes Γ₀. *Effort* medium. *Nearest row* none, as long as there is one letter at a time.
 
-**16. The value formula for bounded passing, complete and proved.** *From NOTE-6, section 2.* Open for jumps ≥ 3 with m ≥ 2; for m = 1 computed without error up to 0 4. *Yes:* ladder of ceilings as a theorem. *Effort* medium. *Nearest row* none.
+**16. The value formula for bounded passing, complete and proved. — first half climbed [Lean]; m = 1 complete [computed]; m ≥ 2 failed, open: `NOTE-7.md`.** *From NOTE-6, section 2.* Open for jumps ≥ 3 with m ≥ 2; for m = 1 computed without error up to 0 4. *Yes:* ladder of ceilings as a theorem. *Effort* medium. *Nearest row* none.
 
-**17. Between Bachmann–Howard and ψ₀(Ω_ω).** *From NOTE-6.* All finite m stay below Bachmann–Howard, no bound gives ψ₀(Ω_ω). *Question:* let m depend on the jump: which ceilings occur between? *Effort* medium. *Nearest row* none, as long as there is one letter at a time.
+**17. Between Bachmann–Howard and ψ₀(Ω_ω). — climbed (computed, one half by hand), `NOTE-7.md`, section 3.** *From NOTE-6.* All finite m stay below Bachmann–Howard, no bound gives ψ₀(Ω_ω). *Question:* let m depend on the jump: which ceilings occur between? *Effort* medium. *Nearest row* none, as long as there is one letter at a time.
+
+**18. Less reach, less rank.** *From NOTE-7, section 3.* If a leaf may pass over fewer points, does every rank stay the same or fall? *Yes:* only the number of unlimited kinds decides between which ψ₀(Ω_k) the ceiling lies. *Test:* m = 0 against m = 1, jumps ≤ 2. *Effort* medium. *Nearest row* none.
 
 ## Dead ends
 
