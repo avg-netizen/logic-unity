@@ -106,3 +106,14 @@ The end modules by Dot and Gemini stand by name in the root files (`roots.py`, `
 * **Cost:** two side by side; at most 101 seconds (`DotIClosureCorePredecessorBandRestore`) and 2.3 GB (`GeminiCrossRootCovECovADisagree`).
 * **Still trusted:** as before Mathlib, the toolchain, the neighbouring projects.
 * **Files:** `../replay-all/scratch/`: `todo-d.tsv` (reasons), `list-d.txt`, `list-e.txt`, `list-f.txt`, `results-d.tsv`. `under.py` now looks at the own modules too and counts the replays of 25 December. `NW=2` sets two workers, `WAIT=0` lets a short urgent list run beside the lanes. The replay now stops below 10 GB of available memory (`guard3.sh`; the shared guard still at 8).
+
+## Build of 25 December, 18:57 to 18:58, evening
+
+Passed on the main machine, **state e7792ed**: six roots, 17469 jobs, exit 0; 0 name clashes over 19723 modules, before the build (19716 modules) also 0; one import of all 2767 modules of `own.txt`; axioms of all their constants, end theorems included (281781 reached, 201391 of them theorems): propext, Classical.choice, Quot.sound. New since 5d700f4: 124 modules.
+
+* **Ours, 101:** 99 `Road*` (groups in `MODULES.md`, 5.12) and `BoundedForm`, `QiForm`.
+* **Gemini, 23:** 20 `GeminiRecover*`, `GeminiPatOrdLSRIncomplete`, `GeminiSeedJ11J13Order`, `GeminiWallsCrossingGeTwo`.
+* **Changed:** the heads of `RnCarlson2001Sec6Amalgamation`, `RnCarlsonPart2SecondRecurrence`, `RnWilken2007Assignment`, `RnWilken2007SkolemHull`.
+* **Words in the code** (comments and strings left out) of all 134 new or changed files, `GeminiTrackAInvPullback` and the root files among them: no `sorry`, `admit`, `native_decide`, `axiom`, `unsafe`, `opaque`, `partial`, `implemented_by`, `extern`, `csimp`, `skipKernelTC` (`scratch/words.py`, `words.log`).
+* **Not in it:** `GeminiCrossRootOrdECallOut` and `GeminiTrackAInvPullback` (memory; the second was built and replayed on the T14, N:zfc-d-lower), and everything uncommitted.
+* **`MODULES.md`:** section 5.12 (groups) is written by hand since N:integrate-gemini-12; `modules.py` now keeps its text. New single lines in 5.9.

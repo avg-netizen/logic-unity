@@ -4444,6 +4444,7 @@ LogicUnity.CrossRepo.RnBeyondCoreOmegaPowOmegaSq
 LogicUnity.CrossRepo.RnBoundedHeightInfEmbWQO
 LogicUnity.CrossRepo.RnCanonicalOrderTypeLaws
 LogicUnity.CrossRepo.RnCanonicalValueLimit
+LogicUnity.CrossRepo.RnCarlson2001Sec6Amalgamation
 LogicUnity.CrossRepo.RnCarlson2016BasicLemmas
 LogicUnity.CrossRepo.RnCarlson2016BasicLemmasDeferred
 LogicUnity.CrossRepo.RnCarlson2016Part1Sec2
@@ -4452,6 +4453,7 @@ LogicUnity.CrossRepo.RnCarlsonIncompressible
 LogicUnity.CrossRepo.RnCarlsonPart2SecondRecurrence
 LogicUnity.CrossRepo.RnCarlsonRecurrence
 LogicUnity.CrossRepo.RnCarlsonRow2Recurrence
+LogicUnity.CrossRepo.RnCarlsonWilken2012NormalForms
 LogicUnity.CrossRepo.RnCarlsonWilkenTracking
 LogicUnity.CrossRepo.RnCategoricity
 LogicUnity.CrossRepo.RnChainSharpHigherTransfer
@@ -4596,6 +4598,8 @@ LogicUnity.CrossRepo.RnUpperWitnessBase
 LogicUnity.CrossRepo.RnUpperWitnessSigma
 LogicUnity.CrossRepo.RnVeblenOmega
 LogicUnity.CrossRepo.RnWilken2006Veblen
+LogicUnity.CrossRepo.RnWilken2007Assignment
+LogicUnity.CrossRepo.RnWilken2007SkolemHull
 LogicUnity.CrossRepo.RnWilken2018Independence
 LogicUnity.CrossRepo.RnWilken313
 LogicUnity.CrossRepo.RnWilkenLandmarks
@@ -4685,15 +4689,20 @@ LogicUnity.CrossRepo.UpperBandPolynomial
 LogicUnity.CrossRepo.VariablePointer
 LogicUnity.CrossRepo.VeblenLink
 LogicUnity.CrossRepo.VeblenLinkBlocks
+LogicUnity.CrossRepo.Walls3AbsorptionIsoReflection
 LogicUnity.CrossRepo.Walls3CaseAMinCardAbsorption
 LogicUnity.CrossRepo.Walls3CaseBElimination
 LogicUnity.CrossRepo.Walls3Complete3pt4ptElimination
+LogicUnity.CrossRepo.Walls3CoverRepair
 LogicUnity.CrossRepo.Walls3GeneralCofinalReflection
 LogicUnity.CrossRepo.Walls3GlobalBoundBarrier
+LogicUnity.CrossRepo.Walls3IsoCoreClosure
 LogicUnity.CrossRepo.Walls3IsoCoreDownwardCofinal
+LogicUnity.CrossRepo.Walls3IsoCoreTruncation
 LogicUnity.CrossRepo.Walls3IsominimalCore
 LogicUnity.CrossRepo.Walls3LaneMin1Source
 LogicUnity.CrossRepo.Walls3LaneTopType
+LogicUnity.CrossRepo.Walls3LeastMin1Reach
 LogicUnity.CrossRepo.Walls3LocalizedIsoReflection
 LogicUnity.CrossRepo.Walls3MaxIsoCoreLift
 LogicUnity.CrossRepo.Walls3Min1ShiftBarrier
@@ -4701,7 +4710,9 @@ LogicUnity.CrossRepo.Walls3MinCardAnatomy
 LogicUnity.CrossRepo.Walls3MulOmegaPowOmega
 LogicUnity.CrossRepo.Walls3OmegaPowOmegaClosure
 LogicUnity.CrossRepo.Walls3OpusCoveringReflection
+LogicUnity.CrossRepo.Walls3PointwiseLeastIso
 LogicUnity.CrossRepo.Walls3PureBlockReduction
+LogicUnity.CrossRepo.Walls3SignedMinTopAnatomy
 LogicUnity.CrossRepo.WeakbaseOrdinalFreeHelpers
 LogicUnity.CrossRepo.WeakbaseRca0Audit
 LogicUnity.CrossRepo.WideAlternatingRun

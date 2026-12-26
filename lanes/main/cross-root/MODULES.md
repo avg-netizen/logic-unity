@@ -1129,7 +1129,7 @@ Each of the ten was compiled once without the import, without an error. Nothing 
 
 ## 5. The other modules, all tracks
 
-Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. This section lists the 1357 other modules `Road*.lean`, one line each: the title in the head of the file and the first theorem or definition named there. It is made by `lanes/main/agents-2026-12-23/last-build/scratch/modules.py`; what rests on these modules is not computed. "+" means: added after 24 December, 11:27. Whose draft or operations a module uses is said for the modules with "+", and for a few others, where the head of the file or a note says it; some modules of the last part, from before 22 December, may be by other agents. For what is by Gemini or Dot among the *imports*, see the heads of the root files `RoadRoot*.lean`; these build whole tracks, `RoadRootRest` the modules outside the five tracks, and are not listed here.
+Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. This section lists the 1456 other modules `Road*.lean`, one line each: the title in the head of the file and the first theorem or definition named there. It is made by `lanes/main/agents-2026-12-23/last-build/scratch/modules.py`; what rests on these modules is not computed. "+" means: added after 24 December, 11:27. Whose draft or operations a module uses is said for the modules with "+", and for a few others, where the head of the file or a note says it; some modules of the last part, from before 22 December, may be by other agents. For what is by Gemini or Dot among the *imports*, see the heads of the root files `RoadRoot*.lean`; these build whole tracks, `RoadRootRest` the modules outside the five tracks, and are not listed here.
 
 ### 5.1 CROSS-ROOT without one measure and Track A (69)
 
@@ -2393,17 +2393,50 @@ Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. T
 - **`RoadMixedSetFit`** Mixed sets, part 3: a chart does not show its tape. `outside`
 - **`RoadMixedSetLink`** Mixed sets, part 1: rows that follow from rows. `link`
 
-### 5.9 Other rows of the roadmap (119)
+### 5.9 Other rows of the roadmap (218)
 
+- **`RoadCarlsonDef`** + Carlson's Definition 5.3 (*Patterns of resemblance of order 2*, 2009). `Covers`
+- **`RoadCarlsonElem`** + The elementary relations satisfy Carlson's Definition 5.3. `inf₁_of_row`
+- **`RoadChainsTwo`** + Chains cover every pattern with addition. `chain_cov`
 - **`RoadClosureETwoPins`** + One row of E with two fixed low pins. `two_wall`
 - **`RoadClosureEWalls`** + From one wall of E to a larger one. `wall_add`
 - **`RoadClosureICofinal`** + Cuts cofinal below S: a changed row is one row with a single high point, the same for all late copies.
 - **`RoadClosureICore`** + A failure of `S = K` with a last cut and `S` a positive core: one gained row. `last_cut_row` *(uses theorems by Dot and Gemini)*
 - **`RoadClosureIHead`** + Class I: a failure of `S = K` always shows at a head that is a positive core in [a, S). `eq_iff_core_heads_kept` *(uses theorems by Dot and Gemini)*
+- **`RoadCompens`** + The two halves of the compensation conjecture.
+- **`RoadCompensOne`** + Order one with addition ends at `1^∞`.
+- **`RoadCompensOneBridge`** + Corollary 5.1 of Wilken's *Assignment* without hypotheses, and the record `Wilken2007SkolemBridge`. `inCore_iff`
+- **`RoadCompensOneCover`** + Coverings and the order of the values. `wf_step`
+- **`RoadCompensOneMin`** + Order one with addition: least finite sets. `copy`
+- **`RoadCompensOnePlain`** + Order 1 with addition ends at 1^∞: the statements from the ground up.
+- **`RoadCompensOnePlainProof`** + The plain statements on order 1 with addition: proofs.
+- **`RoadCompensOneSums`** + Sums of principal ordinals and maps given on the principal ordinals.
+- **`RoadCompensOneTheta`** + The values `nn j b s` in Wilken's functions. `nn_lt_of_lt`
+- **`RoadCompensOneValue`** + The values keep the order. `no_gap`
+- **`RoadCompensOneWorld`** + The value of an ordinal by the value of its reach.
+- **`RoadCoreGenBack`** + From reflection of templates to reflection in a set of ordinals.
+- **`RoadCoreGenComp`** + The program computes the generated orders.
+- **`RoadCoreGenConv`** + On unions of least sets reflection gives back the relations.
+- **`RoadCoreGenCore`** + The core of order 2 with addition, from Carlson's generated orders. `core_generated`
+- **`RoadCoreGenInit`** + Generated sets are initial segments of the core.
+- **`RoadCoreGenLeast`** + The least copy of a free extension.
+- **`RoadCoreGenList`** + Ordinals as sums of lists of indecomposables.
+- **`RoadCoreGenProg`** + Carlson's generating rules as a program on finite data.
+- **`RoadCoreGenRef`** + From reflection in a set of ordinals to reflection of templates.
+- **`RoadCoreGenRel`** + Reflection inside a set of ordinals, and the comparison of two reflecting sets.
+- **`RoadCoreGenStart`** + The start for the assembly. `univ_ref`
+- **`RoadCoreTwoPlain`** + The core of R₂ with addition from Carlson's generating rules: definitions and statements from the ground up.
+- **`RoadCoreTwoPlainCount`** + The program's points are well-ordered: the short way, for the count.
+- **`RoadCoreTwoPlainProg`** + The program gives a generation.
+- **`RoadCoreTwoPlainProof`** + The plain statements on the core of R₂ with addition: proofs.
+- **`RoadCoreTwoPlainRec`** + The program is primitive recursive.
+- **`RoadCoreTwoPlainRef`** + The generations of `RoadCoreTwoPlain`: the laws hold and all relations reflect.
+- **`RoadCoreTwoPlainSeq`** + Sequences of insertions, with arbitrary names for the new points.
 - **`RoadDisplayLongChart`** + Finite charts with long extensions give displays of every finite size. `available_of_longCharts`
 - **`RoadDisplayWeak`** + What the rank of a whole width needs: weak displays, long lists, certificates; at width four only reflection is left. `ranked_of_weak`, `weak_four`
 - **`RoadDisplayWidth`** + One display with n+1 points gives a rank to every valid tape of width at most n; the converse question. `ranked_of_display`, `Converse`
 - **`RoadELeast`** Parameter closure of `E` through least realizations: what the route needs, and where the second hypothesis can fail. `core_iff_low`
+- **`RoadEmptyHypotheses`** + Two records that theorems of ours take as hypotheses have no instance, for reasons of statement: * `sec5_empty`: `Sec5CoreInterface R G` (Carlson 2001, section 5) is contradictory for all `R` and `G`. `sec5_empty`
 - **`RoadFiniteProofAudNota`** FINITE PROOF: arithmetic of the notations below ε₀ by induction on notations.
 - **`RoadFiniteProofAudOrder`** FINITE PROOF: the canonical order is a strict linear order, without ranks.
 - **`RoadFiniteProofAudScope`** FINITE PROOF: the chain in Lean without tape ranks.
@@ -2413,6 +2446,19 @@ Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. T
 - **`RoadFiniteProofSec`** FINITE PROOF, second reading: recursive predicates, and a fold in place of a nested recursion. `ex`
 - **`RoadFiniteProofUpChain`** FINITE PROOF, upper bound: the covering of recognized tapes is a pullback of the tree embedding.
 - **`RoadFiniteProofUpType`** FINITE PROOF, lower end: the order type of the canonical order is above ε₀.
+- **`RoadFreeExtChain`** + Lemma 2, unions of models, and chains of models in a class.
+- **`RoadFreeExtClass`** + The class of extensions, agreement, and the limit N_i (section 2.4).
+- **`RoadFreeExtCover`** + Coverings of an insertion; the template of a finite set; reflection.
+- **`RoadFreeExtLaws`** + Models over a linear order of indecomposables, templates, and insertions.
+- **`RoadFreeExtMain`** + Chains of order 2: the main theorem.
+- **`RoadFreeExtModel`** + Models on ordinals: certificates, Lemma 3, and the extension by a legal template.
+- **`RoadFreeExtMove`** + The free extension as an explicit order: moves and stages.
+- **`RoadFreeExtReal`** + Upward reflection from N, legal templates, and Lemma 1.
+- **`RoadFreeExtRefl`** + The free extension reflects: pairs of new points, and pairs from N upwards.
+- **`RoadFreeExtStart`** + The start of a free extension: a template above all of N.
+- **`RoadFreeExtTools`** + Fair lists, sums over ordinals, restrictions, isomorphic copies.
+- **`RoadFreeExtTop`** + A new good point on top of a model.
+- **`RoadFreeExtUniv`** + Lemma 1, first half: coverings extend over the free extension.
 - **`RoadIblpCall`** + Rule M: the tape's own scan, the cut of the diagram, and one covered call (`cover_M`).
 - **`RoadIblpCopy`** + Lemma 4 of `iblp-trial/HAND.md`: the bare copy of a covered tape is covered by the bare copy.
 - **`RoadIblpCover`** + The covering of a tape by a diagram, and Lemma 7 of `iblp-trial/HAND.md` as a whole: if the bare copies are covered, with ladders, then so are the completed ones (`cover_scan`).
@@ -2420,6 +2466,7 @@ Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. T
 - **`RoadIblpDiagram`** + Diagrams of the iBLP system and their operation, own definitions from the published text (`way_before_native`).
 - **`RoadIblpFacts`** + The outside facts, as hypotheses in our own words, and what they give at every stage of a scan. `Facts`
 - **`RoadIblpFive`** + The covered five-row tapes of `zfc-iblp`, section 4: a decidable form of the covering, and the 37 tapes that were on the list without a theorem. `five_ranked`
+- **`RoadIblpHeight`** + Qi's rank of a covered tape is at most the height of the covering diagram under iBLP steps (`rank_le_height`), and smaller if the tape begins with M or a deletion (`rank_lt_height`).
 - **`RoadIblpLadder`** + One row of a ladder under both completions: the core of Lemma 7 of `iblp-trial/HAND.md`.
 - **`RoadIblpLimit`** + The limit rule (Lemma 8 of `iblp-trial/HAND.md`): repeated copies by a control row {a, n} of step 1.
 - **`RoadIblpMarks`** + The new pairs of a completion by marks: the j-th point of the record of a mark b is paired with b+j (`markC_new_pair`).
@@ -2448,13 +2495,23 @@ Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. T
 - **`RoadOneMeasureNormalShortRest`** + One measure: short levels that `short_normal` does not cover. `short_not_long`
 - **`RoadOneMeasureShort`** + One measure: a short first level on κ < κ', compared without moving the second level. `agree_iff_stationary`
 - **`RoadOneMeasureShortClub`** + One measure: a short first level on κ < κ', if a club of critical points is in L[V']. `club_large`
+- **`RoadOrderThreePlain`** + Patterns of resemblance of order 3: definitions and statements from the ground up.
+- **`RoadOrderThreePlainBase`** + The plain relations ≤ₖ are those of the project.
+- **`RoadOrderThreePlainProof`** + The plain statements on walls, on the core and on the law; `orderThree`.
+- **`RoadOrderThreePlainSets`** + The plain statements on patterns and on finite sets of ordinals: proofs.
+- **`RoadPatMatAddChain`** + Chains and the core of the additive patterns, for every reading of "core".
 - **`RoadPatMatAddCore`** + Standard matrices with n+1 rows and the core of the additive patterns of order n.
 - **`RoadPatMatAddDiag`** + Reflection of finite diagrams with addition. `dg_one`
 - **`RoadPatMatAddF4`** + The bad root in earlier copies. `copy_first`
+- **`RoadPatMatAddGen`** + All pure patterns of order n+1 in the structure of order n with addition. `av_mem`
+- **`RoadPatMatAddMono`** + The least last value with addition does not follow the pure value.
+- **`RoadPatMatAddOne`** + Order one with addition reaches `1^∞`. `lower_one`
 - **`RoadPatMatAddRefl`** + Copies of finite sets with the relations between sums.
 - **`RoadPatMatAddStep`** + Additive patterns: the step.
 - **`RoadPatMatAddSum`** + Last terms, leading terms, and the relations between sums. `T_shift`
+- **`RoadPatMatAddSup`** + The matrices (0…0)(1…1)…(k…k) lie above all patterns.
 - **`RoadPatMatAddTop`** + Copies below the target of a row `k ≥ 2`, with relations to the target.
+- **`RoadPatMatAddTwo`** + Order two with addition is longer than the first part of pure order three. `below_H`
 - **`RoadPatMatAnc`** + Patterns and Bashicu matrices: the ancestors of a column. `Anc.of_prev`
 - **`RoadPatMatCopy`** + Patterns and Bashicu matrices: the ancestors after an expansion. `copy_within`
 - **`RoadPatMatCov`** + Patterns and Bashicu matrices: covering of matrices. `covOrd_iff`
@@ -2470,6 +2527,7 @@ Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. T
 - **`RoadPatMatRefl`** + Finite reflection with the relations to the target.
 - **`RoadPatMatStd`** + Patterns and Bashicu matrices: the order of the standard matrices. `expand_zero`
 - **`RoadPatMatVal`** + The patterns of resemblance of order N reach the Bashicu matrices with N rows. `cov_expand`
+- **`RoadPatOrdNotCN`** + The rules D, W, R, T, T⁺ as derivations, and "C_N is false for every N ≥ 3". `derives_iff_covered`
 - **`RoadPatOrdTrans`** + Transfer of copies to the target.
 - **`RoadRankAChain`** One limit row closes any copy chain of sound tail changes.
 - **`RoadRankADiagonal`** RANK (a): the Mixed height `H` is attained, so `R ≠ H`.
@@ -2493,13 +2551,54 @@ Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. T
 - **`RoadRecoverOne`** + RECOVER, one point: every two movers show the same patterns on one arbitrary point. `one_invariant`
 - **`RoadRecoverPattern`** RECOVER: which generated actions show the same finite patterns. `named_invariant`
 - **`RoadRecoverRank`** RECOVER at limit ranks: movers of two different ranks. `cross_rank`
+- **`RoadRomegaBase`** + The plain relations of R_ω are those of the project.
+- **`RoadRomegaPlain`** + All Bashicu matrices and the core of R_ω: definitions and statements from the ground up.
+- **`RoadRomegaPlainProof`** + All Bashicu matrices and the core of R_ω: proofs.
+- **`RoadRowCrossing`** + The first new relation of a minimal covering, in every pure `Rₙ`.
+- **`RoadRulesGap`** + Sound rules do not generate initial segments, for orders n ≥ 3. `Sound`
 - **`RoadStem256`** The triple 2 ↦ 4 ↦ 256.
 - **`RoadStem256Base`** Rows of sixteen numerals from one saturated orbit.
 - **`RoadStem256Levels`** The four base levels 0, 4, 8, 12 and the numeral 15.
+- **`RoadStrength`** + Patterns of order N against matrices with N rows. `answer_eq_iff`
+- **`RoadStrengthGap`** + How many values lie between two consecutive matrix values: one gap measured. `val_gA`
+- **`RoadStrengthPlain`** + Bashicu matrices and the core of Rₙ with addition: definitions and statements from the ground up.
+- **`RoadStrengthPlainMat`** + The matrices of `RoadStrengthPlain` are those of the project.
+- **`RoadStrengthPlainProof`** + The plain statements on Bashicu matrices and the core of Rₙ with addition: proofs.
+- **`RoadTwoEnd`** + The standard two-row matrices have type κ₂ = 1^∞. `type_two`
+- **`RoadTwoStd`** + Which two-row matrices are standard: a sufficient condition. `step`
+- **`RoadTwoTerm`** + Buchholz's terms as two-row matrices. `ok_encT`
+- **`RoadWalls3CoreGap`** + For orders n ≥ 3 the core of pure Rₙ is not an initial segment. `Gap.copies`
+- **`RoadWalls3CoverExact`** + In pure R₃ a minimal covering adds no relation, and every hard wall below the core is a value.
 - **`RoadWalls3EpsLaw`** + The law for walls after an epsilon number; the converse need only be shown for limits of epsilon numbers. `converse_iff_limit_of_epsilons`
 - **`RoadWalls3FirstRoof`** + What is left of `HardWallConverseN 3` after Dot's modules `DotWalls3Transfinite*`. `converse_iff_epsilon`
 - **`RoadWalls3FirstRoofValue`** + The first new wall of order 3. `first_roof_value`
+- **`RoadWalls3Law`** + The law for the walls of pure order 3, part 3. `law`
+- **`RoadWalls3LawBase`** + The law for the walls of pure order 3, part 1: indices, patterns of finite sets, the context at a wall. `depth_exact`
+- **`RoadWalls3LawBelow`** + The law for the walls of pure order 3, part 4: what it gives. `targets`
+- **`RoadWalls3LawGap`** + The law for the walls of pure order 3, part 5: between two strongly critical numbers.
+- **`RoadWalls3LawReach`** + The law for the walls of pure order 3, part 2: what the wall number `i` reaches at least. `reflect`
+- **`RoadWalls3LevelsBase`** + Hard walls by Veblen levels, part 1: exponents, periods, points that are limits of periods. `Per`
+- **`RoadWalls3LevelsFull`** + Hard walls by Veblen levels, part 5: the complete geometry of level `ζ`, and the next period. `level_rows`
+- **`RoadWalls3LevelsGeo`** + Hard walls by Veblen levels, part 2: the points `Q + L ζ' + b`.
+- **`RoadWalls3LevelsReal`** + Hard walls by Veblen levels, part 3: finite patterns that count second-row targets up to an ordinal. `Real.map`
+- **`RoadWalls3LevelsStep`** + Hard walls by Veblen levels, part 4: from the levels below `ζ` to level `ζ`. `Geo.next`
+- **`RoadWalls3Patterns`** + Order 3: a minimal covering of an abstract pattern is exact, and every pattern of order 3 occurs in pure R₃.
 - **`RoadWalls3SecondLimit`** + The wall converse after the exact laws for the first limit of the Veblen functions and the finite steps after it (Dot). `converse_iff_phi`
+- **`RoadWalls3Unique`** + Order 3: minimal coverings are unique.
+- **`RoadWalls3UniqueCore`** + Consequences of the uniqueness of minimal coverings for order 3. `unique_three`
+- **`RoadWalls3Values`** + Consequences of `minimal_exact` and `walls3` for the pure order R₃. `Exact.hardWall_iff`
+- **`RoadWallsAddCore`** + Hard walls and the core, with addition. `value_iff`
+- **`RoadWallsAddDef`** + Statements with `k` blocks of quantifiers over the ordinals below a point, with addition.
+- **`RoadWallsAddGap`** + With addition, too, the core has a gap for orders n ≥ 3; so there are hard walls below it that are no values.
+- **`RoadWallsAddHat`** + Coverings of finite sets with addition are given by their values on the indecomposable points.
+- **`RoadWallsAddLaw`** + The hard walls of the structures with addition, in increasing order. `walls_enumerated`
+- **`RoadWallsAddPat`** + Abstract patterns of orders 2 and 3 with addition: minimal coverings are exact.
+- **`RoadWallsAddPatOccurs`** + Every pattern of order 2 or 3 with addition occurs.
+- **`RoadWallsAddThree`** + In R₃ with addition a minimal covering adds no relation.
+- **`RoadWallsAddTwo`** + With addition a minimal covering adds no relation of the rows one and two.
+- **`RoadWallsAddUnique`** + With addition, too, minimal coverings are unique (orders 2 and 3).
+- **`RoadWallsAddUniqueCore`** + Isominimal copies with addition, orders 2 and 3. `isoCopy_add`
+- **`RoadWallsDef`** + Statements with `k` blocks of quantifiers over the ordinals below a point.
 - **`RoadWilkenSvo`** Agreement at all indices below the small Veblen ordinal.
 - **`RoadWilkenSvoNative`** The first native parameter and the wall at a finite-arity Veblen value with small index.
 - **`RoadWilkenSvoRepaired`** The repaired wall at a finite-arity Veblen value, and the list version of the residual test.
@@ -2679,3 +2778,4 @@ Author unknown, written on 24 December, filed unchanged; statements compared, pr
 In `lean/`, but in no root file:
 
 - **`GeminiCrossRootOrdECallOut`** A call leads out of `OrdE`. `call_leads_out` *(row 1, N:integrate-gemini-7)* Lean needs up to 12.3 GB for this file and `tools/build.sh` stops at 6 GB, so it was checked alone (`tools/bigrun.sh`), with the three standard axioms, and has no compiled form in the build folder. Statement checked.
+- **`GeminiTrackAInvPullback`** Track A: more words that are not in `Inv i` (see the groups above). It needs 11 to 14 GB; built and replayed on the T14 (N:zfc-d-lower, section 6).
