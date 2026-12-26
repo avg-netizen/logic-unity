@@ -147,6 +147,7 @@ Common rules for this stretch: work on `main`; read `lanes/main/BLOCKED-OPUS56.m
 | D | 22:26, resumed by the user, until about 01:30: test piece, "an insertion keeps the laws" inside a model (count-short, about 500 lines), with `transfer` | `count-test` | running |
 | B | labelled patterns of order 2 without a bound on the ≤₂-depth: well-quasi-ordered under coverings? | `labelled-wqo` | running |
 | F | check, file and push what Codex, Dot and Gemini had finished by 22:00; pages (target 2 refuted, target 5, rows 33, 35, 37) | `integrate-evening` | running |
+| A | 22:28, by the user: after the answer to (F): does the solver with the greatest matching numeral keep charts minimal? | `greatest-numeral` | running |
 | E | one paper from additive-text and patterns-text, as a new draft | `one-paper` | done 20:18: `PAPER.md`, joint draft, about 12,000 words, not sent; `OVERVIEW.md` names the small project; E rests |
 | A | the small project with all five theorems complete | `standalone-3` | done 22:11: all five theorems with every part, 793 files, about 165,000 lines; built and replayed on the T14; A rests |
 | F | new Gemini files since 16:49: order of patterns (row 35) and RECOVER | `integrate-gemini-11` | done 17:27: eleven RECOVER modules filed, the question stays open; PatOrdLSRIncomplete (row 35) had no memo yet |
