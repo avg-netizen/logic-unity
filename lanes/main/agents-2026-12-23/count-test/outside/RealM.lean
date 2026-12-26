@@ -126,14 +126,10 @@ theorem ok_part {X : Num M → Prop} (hN : GdM N) (hS : Lw S) (hL : LinS (topS S
   · exact hO.c5 _ _ _ _ q q1 q2 q3 ((LEi (sgE (ql_mem' q2).2) (tE q3)).2 q4)
   · exact vi' (hO.c8 _ _ _ _ q q1 q2 ((LEi (sgE (ql_mem' q1).2) (tE q2)).2 q3))
 
-/-- **The facts of S on finitely many points G above N give a template that may stand above N** (compare `tmpl_clo`, `Real.sta`). -/
-theorem sta_ex (hDS : DnS S) (hDN : DnS N) (hS : GdM S) (hN : GdM N) (h : SubM N S) (Fr : Fre S) (G F U : Num M)
+/-- **The task V₀ of the facts of S on finitely many points G above N may stand above N** (compare `tmpl_clo`, `Real.sta`). The same V₀ serves for all parts N that contain F. -/
+theorem sta_of (hDN : DnS N) (hS : GdM S) (hN : GdM N) (h : SubM N S) (hd : ¬ S.E d) (w1 : Ops.ln w = Ops.ln G) (w2 : ∀ x, Ops.mem x w → ¬ S.E x ∧ ¬ x = d) (w3 : Inj w)
     (so : ∀ i j, below i j → below j (Ops.ln G) → S.lt (Ops.gt G i) (Ops.gt G j)) (GS : ∀ g, Ops.mem g G → S.E g ∧ ¬ N.E g) (up : ∀ x g, N.E x → Ops.mem g G → S.lt x g)
-    (FN : ∀ x, Ops.mem x F → N.E x) : ∃ V₀ w, StaM N V₀ ∧ Ops.cp 1 V₀ = w ∧ Ops.ln w = Ops.ln G ∧ Inj w ∧ (∀ x, Ops.mem x w → ¬ S.E x) ∧
-      (∀ x t, p1 V₀ x t ↔ ∃ g s, A1 S G F U g s ∧ x = rn G w g ∧ t = mp (rn G w) s) ∧
-      (∀ x y, p2 V₀ x y ↔ ∃ g h, (Ops.mem g G ∧ Ops.mem h G ∧ S.R2 g h) ∧ x = rn G w g ∧ y = rn G w h) ∧ ∀ x y, px V₀ x y ↔ ∃ g, (Ops.mem x F ∧ Ops.mem g G ∧ S.R2 x g) ∧ y = rn G w g := by
-  obtain ⟨z₀, -⟩ := (mem_ex (M := M)).1
-  obtain ⟨d, -, hd⟩ := Fr z₀
+    (FN : ∀ x, Ops.mem x F → N.E x) (tk : Tsk S d G w F U (fun _ => False) V₀) : StaM N V₀ := by
   have dN : ¬ N.E d := fun g => hd (h.sub _ g)
   let S1 : Sr (Num M) := { S with G := N.G }
   have g1 : GdM S1 := by
@@ -147,16 +143,9 @@ theorem sta_ex (hDS : DnS S) (hDN : DnS N) (hS : GdM S) (hN : GdM N) (h : SubM N
     (h.r2 _ _ (hN.gE _ hy)).2 (hC.t3 _ _ hx hy ((h.lt _ _ (hN.gE _ hy)).1 k))⟩
   have hT := top_M g1 tc
   have hT' := top_M hN hC
-  have dS1 : DnS S1 := ⟨hDS.E, hDS.lt, hDS.R1, hDS.R2, hDN.G⟩
-  have dK := dS1.top (dn_hi hDN) d
-  -- new names
-  obtain ⟨w, w1, w2, w3⟩ := new_ex (K := topS S1 (Hi N) d) dK.E (fun b => by
-    obtain ⟨c, c1, c2⟩ := mx_ex b d
-    obtain ⟨x, x1, x2⟩ := Fr c
-    exact ⟨x, lt_tr _ _ _ c1 x1, fun g => g.elim x2 fun e => num_irr _ (lt_tr _ _ _ (e ▸ x1) c2)⟩) (Ops.ln G)
   have dat : Dat (topS S1 (Hi N) d) d G w F fun _ => False := by
-    refine ⟨.inr rfl, fun i j hij hj => .inl (so i j hij hj), fun g hg => .inl (GS g hg).1, w1, w2, w3, fun x hx => .inr ⟨h.sub _ (FN x hx), rfl⟩, fun x g hx hg => .inl (up x g (FN x hx) hg),
-      fun x g hx hg k => ?_, fun _ _ _ _ k => k.elim, fun _ _ _ k => k.elim, fun _ _ _ _ _ _ _ _ _ k => k.elim⟩
+    refine ⟨.inr rfl, fun i j hij hj => .inl (so i j hij hj), fun g hg => .inl (GS g hg).1, w1, fun x hx g => g.elim (w2 x hx).1 (w2 x hx).2, w3, fun x hx => .inr ⟨h.sub _ (FN x hx), rfl⟩,
+      fun x g hx hg => .inl (up x g (FN x hx) hg), fun x g hx hg k => ?_, fun _ _ _ _ k => k.elim, fun _ _ _ k => k.elim, fun _ _ _ _ _ _ _ _ _ k => k.elim⟩
     have k : S.R2 x g := k.elim id fun k => absurd (k.1 ▸ (GS g hg).1) hd
     refine .inr ⟨rfl, ?_, fun y hy q => ?_⟩
     · by_contra hG
@@ -165,26 +154,24 @@ theorem sta_ex (hDS : DnS S) (hDN : DnS N) (hS : GdM S) (hN : GdM N) (h : SubM N
       exact (GS g hg).2 (h3 ▸ p.1 z h2)
     · have yE := hN.gE _ hy
       exact (h.r2 _ _ yE).1 (hS.laws.mix _ _ _ k (hS.g1 _ _ ((h.g _ yE).2 hy) (PT_sg (GS g hg).1) (LL_sg.2 (up y g yE hg))) ((h.lt _ _ yE).2 q))
-  obtain ⟨V₀, hV⟩ := task_ex (w := w) (m := fun _ => False) dK (Dn.congr (show Dn₁ fun x : Num M => ¬ x = x by dn) fun d => ⟨fun k => k rfl, False.elim⟩) (dat.gi hT.lin) d F U
-  have hO := task_ok hT.laws hT.lin dat hV
-  have giG := dat.gi hT.lin
   have r1 : ∀ g s, Ops.mem g G → (∀ i, below i (Ops.ln s) → Ops.mem (Ops.gt s i) F ∨ Ops.mem (Ops.gt s i) G) → ((topS S1 (Hi N) d).R1 g s ↔ S.R1 g s) := fun g s hg hs => by
     refine ⟨fun k => k.elim id fun k => ?_, .inl⟩
     obtain ⟨z, -, h2, h3⟩ := k.2.1
     have : S.E d := h3 ▸ (hs z h2).elim (fun q => h.sub _ (FN _ q)) fun q => (GS _ q).1
     exact absurd this hd
   have r2 : ∀ x g, Ops.mem g G → ((topS S1 (Hi N) d).R2 x g ↔ S.R2 x g) := fun x g hg => ⟨fun k => k.elim id fun k => absurd (k.1 ▸ (GS g hg).1) hd, .inl⟩
-  have t1 : ∀ x t, p1 V₀ x t ↔ ∃ g s, A1 S G F U g s ∧ x = rn G w g ∧ t = mp (rn G w) s := fun x t => (hV.t1 x t).trans (exists_congr fun g => exists_congr fun s =>
-    and_congr_left fun _ => and_congr_right fun hg => and_congr_right fun _ => and_congr_right fun hs => r1 g s hg hs)
+  have hV : Tsk (topS S1 (Hi N) d) d G w F U (fun _ => False) V₀ := ⟨tk.c0, tk.c1,
+    fun x t => (tk.t1 x t).trans (exists_congr fun g => exists_congr fun s => and_congr_left fun _ => and_congr_right fun hg => and_congr_right fun _ => and_congr_right fun hs => (r1 g s hg hs).symm),
+    fun x y => (tk.t2 x y).trans (exists_congr fun g => exists_congr fun g' => and_congr_left fun _ => and_congr_right fun _ => and_congr_right fun hg' => (r2 g g' hg').symm),
+    fun x y => (tk.tx x y).trans (exists_congr fun g => and_congr_left fun _ => and_congr_right fun _ => and_congr_right fun hg => (r2 x g hg).symm), tk.tm⟩
+  have hO := task_ok hT.laws hT.lin dat hV
   have mu0 : ∀ x, ¬ mu V₀ x := fun x hx => by obtain ⟨g, ⟨-, k⟩, -⟩ := (hV.tm _).1 hx; exact k
-  refine ⟨V₀, w, ⟨by rw [hV.c0]; exact dN, ?_, mu0⟩, hV.c1, w1, w3, fun x hx g => w2 x hx (.inl g), t1, fun x y => (hV.t2 x y).trans (exists_congr fun g => exists_congr fun g' =>
-    and_congr_left fun _ => and_congr_right fun _ => and_congr_right fun hg' => r2 g g' hg'), fun x y => (hV.tx x y).trans (exists_congr fun g => and_congr_left fun _ =>
-    and_congr_right fun _ => and_congr_right fun hg => r2 x g hg)⟩
+  refine ⟨by rw [hV.c0]; exact dN, ?_, mu0⟩
   rw [hV.c0]
   have h1 : SubM N S1 := ⟨h.sub, h.lt, h.r1, h.r2, fun _ _ => Iff.rfl, fun x l hx hg k => h.out x l hx hg k⟩
   refine ok_part hN g1.laws hT.lin h1 hd hO hV.c0 (fun x hx => hN.gE _ hx.1) (fun x t i q hi => ?_) mu0 hT'.lin
-  obtain ⟨g, s, k, rfl, rfl⟩ := (t1 _ _).1 q
-  have dr : Dt₁ (rn G w) := dt_rn giG
+  obtain ⟨g, s, k, rfl, rfl⟩ := (hV.t1 _ _).1 q
+  have dr : Dt₁ (rn G w) := dt_rn (dat.gi hT.lin)
   rw [mp_ln dr] at hi
   rw [mp_gt dr _ hi]
   rcases k.2.2.1 i hi with q | q
@@ -193,5 +180,5 @@ theorem sta_ex (hDS : DnS S) (hDN : DnS N) (hS : GdM S) (hN : GdM N) (h : SubM N
 
 #print axioms fr_sub
 #print axioms ok_part
-#print axioms sta_ex
+#print axioms sta_of
 end QiOutside
