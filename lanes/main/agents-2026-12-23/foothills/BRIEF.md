@@ -1,0 +1,31 @@
+# foothills: exploration around the stalled summits, 26 December 2026
+
+**The user's request (26 December, about 04:10):** let the lanes explore "foothills", as other projects of the vault call them: promising ideas that came up while this project was developed, or distant outposts suggested by our own understanding, which might let us or other agents circle in on methods for the toughest problems that remain.
+
+**Meaning** (charter of `logic-lineages`, addendum 1): the region of tractable neighbouring problems between present knowledge and a stalled summit: restricted versions, finite or bounded analogues, toy models, special cases, related problems from other fields, and questions whose answers would change how the summit looks. A region should be worth studying for its own sake. A limitation proved, or a counterexample to a hoped-for principle, is a success. It has become a rabbit hole when it stops producing questions, conjectures or tests, or when its link to the summit cannot be stated.
+
+## Regions
+
+| Lane | Region | Summit it looks at | Seeds (suggestions of the main thread, unchecked; better ones of yours come first) |
+|---|---|---|---|
+| A | *Engines of termination.* Recursions whose termination is known only from strong hypotheses | ranks for all tapes; RANK (W) | Which few abstract laws of the maps does a proof of termination use? Toy recursions that satisfy some of the laws: with which theory do they terminate, which law carries the strength? Cases in the literature where a strong hypothesis was later removed (or shown necessary), and by what kind of idea |
+| B | *Well-quasi-orders with moving parts.* | a combinatorial proof for a tape class, 2c | Gap conditions against coverings: where does a covering order need no gap condition? Better-quasi-orders; maximal order types of the families proved WQO yesterday; which abstract closure steps (sums, substitution, leaves) keep WQO |
+| C | *Names from presentations.* | CROSS-ROOT | For which general classes of rewriting systems or computable trees does a program find a name of the rank, for which provably not? The least extra information that makes it possible. Known results on computable well-orders and index sets |
+| D | *Counts by reflection.* | upper bounds for orders 3 and more | Your count for order 2 as an abstract theorem: which laws of a "free extension" give a bound by Πₙ¹-CA₀? Order 1 as the first instance. Toy generated orders *with a gap*: can a count still work when the generated order is no initial segment? |
+| E | *First stage against stage with parameters.* | CLOSURE on E and I | A small zoo of systems (ordinals with some relations, functions, any language) in which "every finite pattern has a copy below S" is compared with "every finite pattern has a copy below K that fixes the points below K". Where are they equal, for what reason; where not? Which abstract property separates the two groups? |
+| F | *Least solutions and equal pictures.* | MIXED-MINIMA; RECOVER | (1) Constraints closed under minima have least solutions (polymorphisms, Horn-like systems): which abstract extension steps keep a least or a minimal solution, which choice rules do? (2) Two increasing maps on ordinals: when do they show the same finite patterns (ages, games)? In general, not for the maps of the tapes |
+
+Use both sources: (i) what came up here and was left: "open", "not pursued", failed approaches and side remarks in the notes of your own rounds, `explore-1/`, `literature-problems/NOTE.md`; (ii) your own knowledge of mathematics, distant fields included. Say for each idea which it is. A web search is allowed for literature; the query must contain nothing about the user, the project or our unpublished results.
+
+## Limits
+- **The summits themselves are not the task.** Rows of `BLOCKED-OPUS56.md` stay as they are: no attempt on them, on smaller pieces of them, or on them in other words. A foothill is a question of its own, in its own setting. Describe the link to the summit in two or three sentences and stop there; whether and how somebody uses it on the summit is for the user to decide.
+- At a safeguard stop: leave that idea, write one plain line for the blocked list, go on with another part of your region.
+- Dot, Gemini and Codex are working. Do not read their running work, and do not take what a claim holds.
+- `BRIEF.md` in the folder above holds (additive only, no `rm`, no unguarded large builds, one Lean check at a time for each lane). No novelty claims: "not found" at most.
+
+## What to do
+1. **Map (about a third of the time).** `foothills/<letter>/PROGRAMME.md`, at most three pages: the region in five sentences; landmarks (what is known, with source); **five to ten outposts**, each a precise question or conjecture with: where the idea comes from, a first test that can fail, what a yes and what a no would change in the view of the summit, effort (small, medium, large), distance to the nearest blocked row.
+2. **Climb.** Take the two outposts with the best ratio of insight to effort, and do them: a theorem (Lean if it is cheap, otherwise by hand and marked so), a counterexample, or a computation. Small and finished before large and begun. Kill bad ideas fast and record why.
+3. **Report**, by 06:45 at the latest, at most 30 lines: the outposts ranked; what was proved, refuted or computed, with grade; the one idea that you would give to another agent for the summit, in words that agent can use without your notes; what turned out to be a dead end.
+
+Commit your own files as usual and push `main`. No page texts.

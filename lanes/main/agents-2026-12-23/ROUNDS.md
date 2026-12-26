@@ -172,3 +172,16 @@ When resumed, by the user only:
 3. `one-paper/PAPER.md`, section 6, after the Lean proof; then sections 1, 2 and 11 read once for old grades; `additive-text/TEXT.md` has the old state.
 4. Count-test: one replay with `--fresh` of the whole; introductions of `RoadStrengthPlain` and `RoadOrderThreePlain` in the small project.
 5. New mathematics that the lanes may take: labelled patterns not on one ≤₁-chain (without row 41); the count for order 1 by the same method.
+
+## Resumed 26 December, about 04:15: foothills (user: "have the lanes explore foothills")
+
+One round, reports by 06:45; order: `foothills/BRIEF.md`. The five steps under "When resumed" above wait.
+
+| Lane | Region | Folder | State |
+|---|---|---|---|
+| A | engines of termination (ranks) | `foothills/A` | running |
+| B | well-quasi-orders with moving parts (2c) | `foothills/B` | running |
+| C | names from presentations (CROSS-ROOT) | `foothills/C` | running |
+| D | counts by reflection (orders 3 and more) | `foothills/D` | running |
+| E | first stage against stage with parameters (CLOSURE) | `foothills/E` | running |
+| F | least solutions and equal pictures (MIXED-MINIMA, RECOVER) | `foothills/F` | running |
