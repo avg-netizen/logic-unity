@@ -124,6 +124,9 @@ class Fixed(Model):            # one fixed point E = w^E above everything else
     def isE(m, x): return m.cmp('E', x) == 0
     def norm(m, d): return (((('E'), 1),), 0) if d == 'E' else d
     def leads(m, x): return [m.norm(m.deg(x))]
+    def special(m):            # the fixed point E itself, E + 1, E + E, w^(E+1)
+        E = m.norm('E')
+        return [E, m.add(E, m.e0), m.add(E, E), m.e(m.add(E, m.e0))]
     def rnd(m, h=3):
         x = Model.rnd(m, h)
         return m.add((((('E'), 1),), 0), x) if R.random() < .3 else x
@@ -155,6 +158,7 @@ def test(m, rounds):
     pool = [m.rnd() for _ in range(60)]
     pool += [e(x) for x in pool[:25]] + [m.zero, m.e0, e(m.e0)]
     pool += [A(x, m.e0) for x in pool[:15]]
+    if hasattr(m, 'special'): pool += m.special() * 4
     def pick():
         r = R.random()
         return R.choice(pool) if r < .8 else A(R.choice(pool), R.choice(pool))
