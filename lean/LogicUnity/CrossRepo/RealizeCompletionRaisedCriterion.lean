@@ -83,6 +83,8 @@ theorem Range.criterion (h : Range q d n) (H : Leveled) (r : 3 ≤ d) :
     Every H q d n ↔ Check q d n (d-1) :=
   (h.one_layout H r).trans (h.one_test H (singleton (by omega) (by omega)))
 
+/-- The hypothesis `Universal H` is false (`Raised.not_universal` in `CodexForwardCounter`), and the conclusion fails for some
+parameters (`Raised.failures`, with `Range.one_test`). Without it `Range.one_test` and `Range.criterion` still hold. -/
 theorem Range.required (h : Range q d n) (a : DyadicTests.Universal H)
     (l : 2 ≤ i) (u : i < d) : Check q d n i := by
   have p := singleton l u

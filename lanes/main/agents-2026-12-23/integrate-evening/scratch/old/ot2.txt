@@ -1,0 +1,19 @@
+**Settled.** The converse direction (R) is false under total F: a minimal chart of the completed tape can come from one that is not minimal (`reverse_false`, Codex, A-R2442 to 2444, definitions checked N:witness-read). For *least* charts this cannot happen, also under total F (`target_least_projects_least`, Dot, proved again in N:witness-read). No counterexample to (F) is known.
+
+**Left.** Two families of tapes were studied. In the first (F) holds (A-R2440, 2441, Codex; taken from the notes). The second, the *raised family*, has parameters q, d (powers of two) and n, with 2d ≤ n and n + 1 < q; all rows on it assume total F. A *triple* is one word of the tables that makes two prescribed moves in a row. "Comparison": certain numbers have a *height* and are good or bad; for every bad one there is a good one that is higher, up to a fixed bound, or smaller at the same height.
+
+| Case | State |
+|---|---|
+| tapes outside the two families | everything open. For every tape (F) is the same as a question on finite tables: is the reply of the smallest number that solves the row minimal among the replies of all numbers that solve it (`universal_iff_numeric`, Dot, checked N:integrate-dot-2)? This restates (F) and settles no case |
+| raised, n < 4d | (F) holds (`Range.four`, Codex) |
+| raised, 4d ≤ n < 8d, a certain triple does not exist | (F) holds (`Range.no_fork`, Codex) |
+| raised, d = 4, n ≤ 32 or q + n < 2^2059; so all n if q < 2^2058 | (F) holds: the triple does not exist (`four_every_through_thirtytwo`, `four_every_lt_tower2059`, Gemini, checked N:integrate-gemini-9; for n = 16 also `every_four_sixteen`, Dot, by another proof, checked N:integrate-dot-1). Dot's proof needs a second source for the triple before; for d = 8 there is none (`second_source_iff`) |
+| raised, d = 8, n ≤ 64 | (F) holds (`eight_every_through_sixtyfour`, Dot, checked N:integrate-dot-2). The proof does not decide whether the triple exists. It works for d = 4m, n ≤ 8d, m ≥ 2 a power of two, if at q = 0 the triple exists for (m, 4m). For m = 2 it does; for m = 4 it does not, so d = 16 is not reached; for m = 8 (d = 32) this is open |
+| raised, d ≥ 16, n = 4d, the triple exists | open; the **first open cases of this family** are d = 8, n = 65; d = 16, n = 64; and d = 4, n = 33 only with q + n ≥ 2^2059. The comparison at one height (`window_four_iff`, Gemini, statement read; `window_four_iff_slice`, Gemini, checked N:integrate-gemini-3). Whether the triple exists: for d = 2 yes (`fork_d2`, same), but there no tape of the family has a request, so nothing is to be shown; for d = 4 no, if n ≤ 32 or q + n < 2^2059; for d ≥ 8 open. If it exists for d and 4d, then for 2d there is none with n < 16d (`no_fork_below_eight_of_lower_fork`, Gemini, checked N:integrate-gemini-7) |
+| raised, d ≥ 16, 4d < n < 8d, the triple exists | the comparison at the heights from the first triple on (`window_at_firstFork_iff`, Gemini, statement read) |
+| raised, n ≥ 8d (for d = 8: n > 64) | the comparison at all heights in the upper half (`all_layouts`, Codex, for d ≥ 3; statement read) |
+
+One failure in this family would refute (F) (`failure_from`). A proof for it would settle this family only.
+
+**Read first.** N:check-witness-forward, sections 2 and 4; [`full-i1-2026-12-20/WITNESSES.md`](full-i1-2026-12-20/WITNESSES.md).
+

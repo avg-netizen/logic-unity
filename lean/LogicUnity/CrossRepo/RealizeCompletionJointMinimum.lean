@@ -34,6 +34,8 @@ open RawCompletionPrefix (inserted_prefix)
 namespace DyadicTests
 variable {Q : Pat} {i j m n b e p y : ℕ} {r : Row × ℕ}
 
+/-- The forward law (F). **False under `Leveled`**: `Raised.not_universal` in `CodexForwardCounter` (25 December 2026).
+Theorems with the hypothesis `Universal H` are therefore true but say nothing. -/
 def Universal (H : Leveled) :=
   ∀ (P : Pat) (k : ℕ), Step P k → ∀ xs ∈ RoadmapFront.front H P,
     forward H P k xs ∈ RoadmapFront.front H (target P k)
@@ -121,6 +123,8 @@ theorem comparisons (H : Leveled) (m : ℕ) :
   obtain ⟨K,t⟩ := common H m
   exact ⟨K,fun k d => at_stage H (fun i _ => t k d i)⟩
 
+/-- The hypothesis `Universal H` is false (`Raised.not_universal` in `CodexForwardCounter`), so this says nothing about `Joint`.
+Without it `comparisons` still holds: at each single request the solver's reply is minimal exactly if the word is `Lowest` there. -/
 theorem joint_of_universal (h : Universal H) (m : ℕ) :
     ∃ K, ∀ k > K, ∃ N, ∀ n > N,
       Joint H m (high k) (winner H (anchor m) (high k) (Force.start n)) := by

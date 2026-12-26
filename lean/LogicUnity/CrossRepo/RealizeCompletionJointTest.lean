@@ -61,6 +61,8 @@ theorem Joint.least (a : Joint H (m+1) e f) :
     LeastQuad (anchor (m+1)) e ((initial H).act f 2) ((initial H).act f 4) :=
   a.1.least_iff.mpr ⟨a.2 1 (by decide) (by omega),a.2 2 (by decide) (by omega)⟩
 
+/-- The hypothesis `Universal H` is false (`Raised.not_universal` in `CodexForwardCounter`), so this says nothing about `Simultaneous`.
+Whether `Simultaneous` holds is not decided by the failure of `Universal H`. -/
 theorem simultaneous_of_universal (h : Universal H) (m : ℕ) :
     ∃ K, ∀ k > K, Simultaneous (anchor (m+1)) (high k) := by
   obtain ⟨K,d⟩ := joint_of_universal h (m+1)

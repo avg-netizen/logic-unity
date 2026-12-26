@@ -56,6 +56,8 @@ theorem inclusive_iff
   have z := (both_iff (a _ l w) l w d).mp (h _ l w)
   rwa [values_pow m (by omega : j < mark m)] at z
 
+/-- Both hypotheses are false under `Leveled` (`Raised.not_universal` in `CodexForwardCounter`; `ReverseExample.reverse_false`), so this
+says nothing about `Inclusive`. Without them `inclusive_iff` still holds. -/
 theorem inclusive_of_both (f : Universal H) (r : ∀ P i, Step P i → Descends H P i) (m : ℕ) :
     ∃ K, ∀ k > K, ∃ p, LeastEnd H (anchor m) (high k) p ∧
       Inclusive H m (high k) (winner H (anchor m) (high k) p) := by

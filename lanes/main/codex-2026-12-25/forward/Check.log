@@ -1,0 +1,146 @@
+def LogicUnity.CrossRepo.RealizeCompletion.DyadicTests.Universal : Leveled → Prop :=
+fun H =>
+  ∀ (P : LogicUnity.TrackA.Raw.Pat) (k : ℕ),
+    Step P k → ∀ xs ∈ RoadmapFront.front H P, forward H P k xs ∈ RoadmapFront.front H (target P k)
+LogicUnity.CrossRepo.RealizeCompletion.Raised.counterexample (H : Leveled) :
+  ∃ q n,
+    Raised.Range q 16 n ∧
+      Step (Raised.whole q 16 n [15]) (DyadicRows.index q 16) ∧
+        Raised.input q 16 n ∈ RoadmapFront.front H (Raised.whole q 16 n [15]) ∧
+          forward H (Raised.whole q 16 n [15]) (DyadicRows.index q 16) (Raised.input q 16 n) ∉
+            RoadmapFront.front H (target (Raised.whole q 16 n [15]) (DyadicRows.index q 16))
+LogicUnity.CrossRepo.RealizeCompletion.Raised.failures {d : ℕ} (H : Leveled) (wide : 16 ≤ d) (gap : ∃ i, d = 2 ^ i) :
+  ∃ K,
+    ∀ q > K,
+      (∃ i, q = 2 ^ i) →
+        ∃ n,
+          Raised.Range q d n ∧
+            Raised.Range q d (n + 1) ∧ ¬Raised.Pass H q d n [d - 1] ∧ ¬Raised.Pass H q d (n + 1) [d - 1]
+LogicUnity.CrossRepo.RealizeCompletion.Raised.streak {d : ℕ} (H : Leveled) (k : ℕ) (wide : 2 ^ (k + 4) ≤ d)
+  (gap : ∃ i, d = 2 ^ i) :
+  ∃ K,
+    ∀ q > K,
+      (∃ i, q = 2 ^ i) →
+        ∃ n,
+          4 * d ≤ n ∧
+            (∀ m < n, Raised.Range q d m → Raised.Every H q d m) ∧
+              ∀ (m : ℕ),
+                n ≤ m →
+                  m < n + 2 * (k + 1) → Raised.Range q d m ∧ ∀ (i : ℕ), d ≤ i + 4 → i < d → ¬Raised.Pass H q d m [i]
+LogicUnity.CrossRepo.RealizeCompletion.Raised.Range.strict_failure {q d m : ℕ} {L : List ℕ} (a : Raised.Range q d m)
+  (H : Leveled) (p : DyadicRows.Picks d L) (ne : L ≠ []) (bad : ¬Raised.Pass H q d m L) :
+  have P := Raised.whole q d m L;
+  have j := DyadicRows.index q d;
+  have xs := Raised.input q d m;
+  Step P j ∧
+    RealizeTapePointwise.Least P xs ∧
+      RealizeTapeRecognition.Admitted (target P j) (forward H P j xs) ∧
+        ∃ ys, RealizeTapePointwise.Least (target P j) ys ∧ project P j ys = xs ∧ Smaller ys (forward H P j xs)
+LogicUnity.CrossRepo.RealizeCompletion.Raised.Range.greatest_fit {q d n : ℕ} (a : Raised.Range q d n) (H : Leveled) :
+  IsGreatest {x | Raised.Fits q d n x} (Raised.greatestCode q d n)
+LogicUnity.CrossRepo.RealizeCompletion.Raised.Range.greatest_least {q d n : ℕ} {L : List ℕ} (a : Raised.Range q d n)
+  (H : Leveled) (p : DyadicRows.Picks d L) (ne : L ≠ []) :
+  RealizeTapePointwise.Least (target (Raised.whole q d n L) (DyadicRows.index q d))
+    (Raised.result H q d n L (Raised.greatestCode q d n))
+LogicUnity.CrossRepo.RealizeCompletion.Raised.FirstLive.unique_good {q d n m x i k : ℕ} {L : List ℕ}
+  (s : Raised.FirstLive q d n) (a : Raised.Range q d m) (H : Leveled) (wide : 2 ^ (k + 4) ≤ d)
+  (close : m < n + 2 * (k + 1)) (p : DyadicRows.Picks d L) (il : i ∈ L) (late : d ≤ i + 4) (f : Raised.Fits q d m x) :
+  Raised.Good H q d m L x ↔ x = Raised.greatestCode q d m
+LogicUnity.CrossRepo.RealizeCompletion.Raised.Range.ambiguous_iff {q d m : ℕ} (a : Raised.Range q d m) (H : Leveled)
+  (wide : 16 ≤ d) :
+  (∃ x y, Raised.Fits q d m x ∧ Raised.Fits q d m y ∧ x ≠ y) ↔ ∃ n ≤ m, Raised.Range q d n ∧ ¬Raised.Every H q d n
+'LogicUnity.CrossRepo.RealizeCompletion.Raised.counterexample' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RealizeCompletion.Raised.not_universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RealizeCompletion.Raised.failures' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RealizeCompletion.Raised.streak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RealizeCompletion.Raised.Range.strict_failure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RealizeCompletion.Raised.Range.greatest_fit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RealizeCompletion.Raised.Range.greatest_least' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RealizeCompletion.Raised.FirstLive.unique_good' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RealizeCompletion.Raised.Range.ambiguous_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RealizeCompletion.Raised.nested_quarter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RealizeCompletion.Raised.column_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RealizeCompletion.Raised.Range.window_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RealizeCompletion.Raised.Range.capped_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RealizeCompletion.Step.forward_below_double' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RealizeCompletion.Step.double_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RealizeCompletion.Step.double_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RealizeCompletion.Step.forward_double_power' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RealizeCompletion.Step.forward_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RealizeCompletion.Middle.output_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RealizeCompletion.Middle.seed_front' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RealizeCompletion.Raised.four_every' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RealizeCompletion.Raised.eight_every' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RealizeCompletion.Raised.Range.pass_first_eight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RealizeCompletion.Raised.Range.sixteen_iff_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RealizeCompletion.Raised.Range.sixteen_only_offset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RealizeCompletion.Raised.ExactCut.inner' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RealizeCompletion.Raised.Range.bad_iff_shifted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RealizeCompletion.Raised.Range.four_compare' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RealizeCompletion.Raised.Range.four_iff_shifted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RealizeCompletion.Raised.Range.shifted_failure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RealizeCompletion.Raised.Range.four_iff_cell' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RealizeCompletion.Raised.relative_to_alt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RealizeCompletion.Raised.earlier_iff_cell' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RealizeCompletion.Raised.Range.bad_window_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RealizeCompletion.Raised.Range.window_residue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RealizeCompletion.Raised.Frame.no_previous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RealizeCompletion.Raised.Range.offset_fit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RealizeCompletion.Raised.Range.offset_failure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RealizeCompletion.Raised.Range.window_cell_failure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
