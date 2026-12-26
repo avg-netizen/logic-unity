@@ -36,7 +36,7 @@ B_D: lab(x, y) = x if x is a power, y ∈ D and no point of D lies strictly betw
 - The block lemma of `../L/NOTE-7.md`, section 1, gives that e_{ε₁} = ε₁ reaches everything.
 For the second part: the place α is in D, since D is closed and marks of later points of D are copied below α; and α·ω is in its block. Now `tie`. ∎
 
-**So D is fooled, too.** In B_D the point c of `tie` reaches e + q > c·2, and it does not reach everything. So "some x > 0 reaches its double" is true, with a place ≤ ε₁. The colour D shows a collapse only against *bare stretches of fixed length*, as in the theorem of `NOTE-7.md`. If the base itself supplies long blocks that contain nothing new, x·2 is no hard thing to reach. Both D and T compare *lengths*; a collapse needs *new names*. In M every a < x is shown behind x, in B_D only the labels of the last block.
+**So D is fooled, too.** In B_D the point c of `tie` reaches e + q > c·2, and it does not reach everything. So "some x > 0 reaches its double" is true, with a place ≤ ε₁. The colour D shows a collapse only against *bare stretches of fixed length*, as in the theorem of `NOTE-7.md`. If the base itself supplies long blocks that contain nothing new, x·2 is no hard thing to reach. Both D and T compare *lengths*; a collapse needs *new names* (and names that last, see `NOTE-10.md`). In M every a < x is shown behind x, in B_D only the labels of the last block.
 
 *Correction.* `NOTE-7.md` and `NOTE-8.md` are right for the bases that they name. The sentences Φₙ of `NOTE-8.md` do not measure strength over arbitrary rules: Φ₂ is true for B_D.
 
@@ -72,7 +72,7 @@ Section 1 is Lean. Theorem 1: the lowering of free points is taken from region L
 ## 6. Next
 
 1. **Rules y + lab(x) with ties beyond every point: is the place always at least κ*?** (middle; section 4)
-2. **New names instead of lengths** (middle). Replace D(x) by N(x): "every a < x is the label of some value that x reaches". It fails for B_D and holds for M. Does N count correctly, and is the theory with N decidable? It is again a colour, computed by the run.
+2. **New names instead of lengths** (middle). *Answered in `NOTE-10.md`: N fails, too; codes that last suffice.* Replace D(x) by N(x): "every a < x is the label of some value that x reaches". It fails for B_D and holds for M. Does N count correctly, and is the theory with N decidable? It is again a colour, computed by the run.
 3. **Theorem 1 in Lean** (near): the block lemma for a rule where all relations inside a block are known.
 
 ## For the log
