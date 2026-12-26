@@ -16,15 +16,37 @@ variable {M : Str} [T : Tru M] [Th0 M] {N K S : Sr (Num M)} {V f g κ : Num M �
 
 /-! ### 1. Finite maps as numbers -/
 
-theorem fv_ex : ∃ f : Num M → Num M → Num M, Dt₂ f ∧ ∀ τ x, (∃ y, Rn τ x y) → Rn τ x (f τ x) := skol dn_rn
+/-- The first name of x in τ. -/
+def Rf (τ x y : Num M) : Prop := (∃ i, (Ops.lt i (Ops.ln (Ops.cp 1 τ)) ∧ Ops.gt (Ops.cp 1 τ) i = x ∧ y = Ops.gt (Ops.cp 5 τ) i) ∧ ∀ j, Ops.lt j i → ¬ Ops.gt (Ops.cp 1 τ) j = x) ∨ (¬ Ops.mem x (Ops.cp 1 τ) ∧ y = x)
+theorem dn_rf : Dn₃ (Rf (M := M)) := by
+  have a' := dt_ln (M := M); have a2 := dt_gt (M := M); have a3 : Dn₂ (M := M) Ops.lt := dn_below
+  have a4 := dn_mem (M := M); have c1 := dt_cp (M := M) 1; have c5 := dt_cp (M := M) 5
+  show Dn₃ fun τ x y : Num M => Rf τ x y; unfold Rf; dn
+theorem Rf.rn {τ x y : Num M} (h : Rf τ x y) : Rn τ x y := h.imp (fun ⟨i, h, _⟩ => ⟨i, h⟩) id
+theorem Rf.un {τ x y y' : Num M} (h : Rf τ x y) (h' : Rf τ x y') : y = y' := by
+  rcases h with ⟨i, ⟨a1, a2, a3⟩, a4⟩ | ⟨a, a'⟩ <;> rcases h' with ⟨j, ⟨b1, b2, b3⟩, b4⟩ | ⟨b, b'⟩
+  · rcases num_tri i j with k | k | k
+    · exact absurd a2 (b4 i k)
+    · rw [a3, b3, k]
+    · exact absurd b2 (a4 j k)
+  · exact absurd ((mem_pl _ _).2 ⟨i, a1, a2⟩) b
+  · exact absurd ((mem_pl _ _).2 ⟨j, b1, b2⟩) a
+  · rw [a', b']
+theorem rf_ex (τ x : Num M) : ∃ y, Rf τ x y := by
+  by_cases h : Ops.mem x (Ops.cp 1 τ)
+  · obtain ⟨i, h1, h2⟩ := (mem_pl _ _).1 h
+    have a' := dt_ln (M := M); have a2 := dt_gt (M := M); have a3 : Dn₂ (M := M) Ops.lt := dn_below
+    have d : Dn₁ fun i => Ops.lt i (Ops.ln (Ops.cp 1 τ)) ∧ Ops.gt (Ops.cp 1 τ) i = x := by dn
+    obtain ⟨j, j1, j2⟩ := d.least ⟨i, h1, h2⟩
+    exact ⟨_, .inl ⟨j, ⟨j1.1, j1.2, rfl⟩, fun k hk e => j2 k hk ⟨lt_tr _ _ _ hk j1.1, e⟩⟩⟩
+  · exact ⟨x, .inr ⟨h, rfl⟩⟩
+theorem fv_ex : ∃ f : Num M → Num M → Num M, Dt₂ f ∧ ∀ τ x, (∃ y, Rf τ x y) → Rf τ x (f τ x) := skol dn_rf
 /-- The map with the number τ. -/
 noncomputable def fv : Num M → Num M → Num M := (fv_ex (M := M)).choose
 theorem dt_fv : Dt₂ (fv (M := M)) := (fv_ex (M := M)).choose_spec.1
-theorem fv_rn (τ x : Num M) : Rn τ x (fv τ x) := by
-  refine (fv_ex (M := M)).choose_spec.2 τ x ?_
-  by_cases h : Ops.mem x (Ops.cp 1 τ)
-  · obtain ⟨i, h1, h2⟩ := (mem_pl _ _).1 h; exact ⟨_, .inl ⟨i, h1, h2, rfl⟩⟩
-  · exact ⟨x, .inr ⟨h, rfl⟩⟩
+theorem fv_rf (τ x : Num M) : Rf τ x (fv τ x) := (fv_ex (M := M)).choose_spec.2 τ x (rf_ex τ x)
+theorem fv_rn (τ x : Num M) : Rn τ x (fv τ x) := (fv_rf τ x).rn
+theorem fv_iff {τ x y : Num M} : y = fv τ x ↔ Rf τ x y := ⟨fun h => h ▸ fv_rf τ x, fun h => h.un (fv_rf τ x)⟩
 theorem dt_fv₁ (τ : Num M) : Dt₁ (fv τ) := show Dt (Cx.nil M).more fun d => fv τ d.2 from .fn₂ dt_fv (.const _ _) (.last _)
 theorem dt_mv : Dt₂ fun τ l : Num M => mp (fv τ) l := by
   have a := dt_gt (M := M); have a' := dt_ln (M := M); have a3 := dt_fv (M := M); have a4 : Dn₂ (M := M) Ops.lt := dn_below
