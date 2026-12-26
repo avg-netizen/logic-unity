@@ -59,7 +59,11 @@ A combinatorial proof of termination gives an order on the states such that no r
 
 **22. The bound 1, mixed with greater ones. — smallest case (1, ∞) climbed [Lean]: bound 1 is swallowed, `NOTE-11.md`; from below for all cases [Lean].** *From NOTE-10, section 4.* The kinds with a bound ≥ 2 count as unlimited, those with 0 not at all [Lean]. What does a kind with bound 1 add? Computed for kinds 1, …, K unlimited and the rest with bound 1: ψ₀(Ω_(K+1)^Ω_(K+1)^ω). *Question:* the same from above, in Lean; and kinds with bound 1 *between* unlimited ones. *Test:* kind 1 with bound 1, kind 2 unlimited, start 0 4. *Effort* medium. *Nearest row* none.
 
-**23. Bounds 0 and 1 count for nothing below a bound ≥ 2.** *From NOTE-11, section 4; the rule is lane D's.* *Next case:* bounds (1, 1, none), start 0 5; from above only. *Obstacle:* a leaf behind a child of greater kind. *Effort* medium. *Nearest row* none.
+**23. Bounds 0 and 1 count for nothing below a bound ≥ 2. — climbed for one bound ≥ 2, all lists below it [Lean], `NOTE-12.md`.** *From NOTE-11, section 4; the rule is lane D's.* *Next case:* bounds (1, 1, none), start 0 5; from above only. *Obstacle:* a leaf behind a child of greater kind. *Effort* medium. *Nearest row* none.
+
+**24. The same with several bounds ≥ 2.** *From NOTE-12.* Bounds 0 and 1 between and below kinds with bounds ≥ 2, from above. *Next case:* (none, 1, none), start 0 5, size ψ₀(Ω₃) by lane D's rule. *Way:* the relation of `RoadFootSwallow` with one level for each bound ≥ 2. *Effort* medium. *Nearest row* none.
+
+**25. Bounds 0 and 1 above the last bound ≥ 2.** *From NOTE-12.* There they count. *Next case:* (none, 0), start 0 4, size ψ₀(Ω₂²) by lane D's rule. *Effort* medium to high. *Nearest row* none.
 
 ## Dead ends
 
