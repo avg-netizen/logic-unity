@@ -106,6 +106,7 @@ In the first run of the lower bound the map had wrong pairs (its codes for pairs
 | **the same size is that of the terms D_0 τ in Buchholz's notation with D_0, …, D_{N−2}; the supremum over N that of the terms D_0 τ with all D_n** | [Lean] `RoadFootBuchholzLow.start_nu`, `sup_nu`, `start_psi`, `sup_psi` (section 19) |
 | **no bounds, any word that begins with 0: its rank is the order type of the normal sums of D_0 a below its term, and each normal term is reached** | [Lean] `RoadFootTermRank.rank_eq`, `word_rank_eq`, `term_word`, `type_psi` (section 23) |
 | **K > 0 kinds without a bound or with bounds ≥ 2, then e bounds 0: exactly the terms D_0 τ with τ < Ω_{K+1}^(1+e)** | [Lean] `RoadFootZerosSize.start_eq`, `start_nu` (section 20) |
+| the same size as the rank of a word without bounds, 0 (K+2) (2K+4) … (2K+4), e times | [Lean] `RoadFootTermSizes.zeros_eq` (section 24a) |
 | **bound 1 on the kind 1, the others arbitrary: 0 3 has rank Γ₀** | [Lean] `RoadFootBoundOne.start_eq` (section 21); the number also in lane B's `RoadFootGamma.rank_top`, for calls written on forests |
 | one bound ≥ 2 on the top kind, bounds 0 and 1 below it: the size of F nested twice | [Lean] `RoadFootRankSwallow.swallow_eq`, with lane B's `swallow_all` |
 | one bound 1 between kinds without a bound does not count: F nested once less | [Lean] `RoadFootRankTable.between_eq`, with lane B's `between` |
@@ -377,8 +378,14 @@ Lane C's value on level j (`RoadFootRowAll.v j`) is not yet Buchholz's term: con
 
 **For another agent:** *to show that a value belongs to a term, read the term itself as a word. Induction on the last letter then replaces the search for a word that reaches the term.*
 
+## 24a. Bounds 0 above, as a word without bounds [Lean]
+
+`RoadFootTermSizes.lit`: the written terms with levels up to m satisfy the axioms `RoadFootBuchholz.Bz m`, so the sizes of sections 19 and 20 are statements about written terms. `zeros_eq`: bounds ≥ 2 or none on the kinds 1, …, K, K > 0, the bound 0 above: **0 (K+e+2) has the rank of the word 0 (K+2) (2K+4) … (2K+4), e times 2K+4, without any bound.** With K = 1: (none, 0), start 0 4, has the rank of 0 3 6 without bounds; (none, 0, 0), start 0 5, that of 0 3 6 6.
+
+The other sizes of section 5, written as words without bounds [hand, only from the ordinals]: all bounds 0, φ_{N−1}(0): 0 2 4 … 4 with N − 2 times 4. Bound 1, Γ₀: 0 2 4 6. All bounds 1, 0 N: 0 2 4 6 … 6 with N − 2 times 6. Bounds ≥ 2 on K kinds and then 1: 0 (K+2) (2K+4) (3K+6). *A bound 0 at the end is one more point beside the others, a bound 1 one point deeper.*
+
 ## 25. Checks of the seventh climb
 
 Program: rows for D_0 a with at most 7 points. Values: 5,362 normal ones, `ph` increasing, images normal, inverse correct. Terms with kinds ≤ 3: 45,177, all come back through the inverse and through the word itself, 0 failures. First form of the inverse was wrong (377 failures: the case z = M). Runs with kinds ≤ 5, or with 8 points, ended for lack of memory (5 GB) before the last tests.
 
-Lean: official build here, in no root file, no sorry. Axioms of `rank_eq`, `word_rank_eq`, `term_word`, `start_term`, `sup_eq`, `type_psi`, `ph_onto` (printed on the T14): propext, Classical.choice, Quot.sound.
+Lean: official build here, in no root file, no sorry. Axioms of `rank_eq`, `word_rank_eq`, `term_word`, `start_term`, `sup_eq`, `type_psi`, `ph_onto`, `zeros_eq`, `lit` (printed on the T14): propext, Classical.choice, Quot.sound.
