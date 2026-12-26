@@ -11,7 +11,7 @@ Lane B, 25 December 2026. Follows `NOTE.md`. No safeguard stop; no blocked row t
 - each leaf comes before the next point of the chain (`left_spine_wqo`), or
 - all leaves come after the whole chain (`right_spine_wqo`).
 
-**Open: leaves on both sides in the same pattern.** My smallest case in `NOTE.md` contained this mixture. It is the same as two kinds of leaves on one side [hand], so it is already the question for two leaf labels.
+**Open: leaves on both sides in the same pattern.** My smallest case in `NOTE.md` contained this mixture. It would follow from the case of two kinds of leaves on one side, with the order change used for `right_spine_wqo` [hand]; I have not shown the converse.
 
 Module: `lean/LogicUnity/CrossRepo/RoadLabelledSpine.lean` (built; axioms propext, Classical.choice, Quot.sound; no kernel replay).
 
