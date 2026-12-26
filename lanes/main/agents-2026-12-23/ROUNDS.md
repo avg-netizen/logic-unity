@@ -141,7 +141,7 @@ Common rules for this stretch: work on `main`; read `lanes/main/BLOCKED-OPUS56.m
 | A | the small project on another machine (T14), a page for a reader, short headers | `standalone-2` | done 20:03: built on the T14 without network and without our repositories (mathlib as compiled files), same types and axioms; README, short headers; A rests |
 | F | new inbox files since 17:56: `DotLongPort*` | `integrate-dot-longport` | done 20:08: 21 modules by Dot filed; row 39: long rows are unique for right-clean starts (`grown_ports_unique`), open for others; F rests |
 | D | can the last step by hand of the main result (Π¹₂-CA₀ proves each C_k^∞ well-ordered) be done in Lean in the sandbox? plan and first piece | `count-lean` | plan 20:19: `CountGoal.lean` (from the count for each k in all models follows: type of the core = `pto 2`), first half of the model chains; pieces P2b to P7, about 9,000 lines, P6 the largest; D goes on with P3 |
-| B | piece P2b: `BetaChains M n` for all models of `theory n`, n ≥ 1 | `count-beta` | running |
+| B | piece P2b: `BetaChains M n` for all models of `theory n`, n ≥ 1 | `count-beta` | done 20:27: `beta_reflection` (the outside project's `BetaReflection n`, n ≥ 1) and `chains` in the sandbox, no replay yet; B rests |
 | C | a shorter way, by hand: coded models as points, C_k^∞ into the three-row matrices or directly into the theory | `count-short` | running |
 | E | one paper from additive-text and patterns-text, as a new draft | `one-paper` | done 20:18: `PAPER.md`, joint draft, about 12,000 words, not sent; `OVERVIEW.md` names the small project; E rests |
 | A | the small project with all five theorems complete | `standalone-3` | running |
