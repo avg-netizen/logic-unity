@@ -30,14 +30,17 @@ Lane D, Claude Opus 5.6, 26 December 2026. Results: `NOTE.md`. Term systems only
 11. **A direct map for m = 1, K = 0** (Γ₀; L below F). Not at hand without normal forms, `NOTE.md`, section 12. Medium.
 12. **Termination of the unlimited system. DONE [Lean].** `NOTE.md`, section 11.
 13. **Mixed lists with 0 or 1 in several places among bounds ≥ 2**, as (1, u, 1, u): not tested. Small.
-14. **Which exponents b come from words at all?** Only Ω^c·(1 + e). Is there a natural rule for the last leaf that gives sums such as Ω + 1? Small.
+14. **Which exponents b come from words at all?** *Answered [hand, tested]: all sums of powers Ω^c, with top points that keep several rows, `NOTE.md`, section 28.* With lists of bounds only Ω^c·(1 + e). Is there a natural rule for the last leaf that gives sums such as Ω + 1? Small.
 15. **The ordinals in Lean. DONE for all bounds 0 (every N) and for 0 3 with a bound ≥ 2 or none**, `NOTE.md`, section 15.
 16. **0 N without bounds in Lean: equal to the size of F nested N − 1 times. DONE, all N ≥ 2.** `NOTE.md`, section 17.
 17. **Γ₀ for 0 3 with bound 1. DONE [Lean]** for the step relation, any other bounds, `NOTE.md`, section 21. (Lane B had the number before, for calls on forests.) As the size of L below F: not stated.
 18. **Bounds 0 above the last bound ≥ 2. DONE [Lean], both halves, all K and e**, `NOTE.md`, section 20.
 19. **F nested n times in a notation with Ω₁, …, Ω_n. DONE [Lean]**, also the supremum over n, `NOTE.md`, section 19.
-20. **Other systems on top**: for which D is the size of D nested n times the rank of a natural word? The recursion asks only for values as sums and for a point that adds them. Medium.
+20. **Other systems on top. DONE for one nesting [Lean] and as a rule for n nestings [hand; tested]**, `NOTE.md`, sections 27 and 28: for which D is the size of D nested n times the rank of a natural word? The recursion asks only for values as sums and for a point that adds them. Medium.
 21. **One bound 1 above K kinds without a bound** (≥ 2, …, ≥ 2, 1), claim: the terms D_0 τ with τ < Ω^Ω. Lower levels stay; the top level after the pattern of `RoadFootBoundOne`. Smallest case (none, 1), start 0 4. Medium. Near. *With lane B since 11:10; tested rule, Lean draft and plan in `NOTE.md`, section 26.*
 22. **All bounds 1**: 0 N against ψ₀(Ω^(Ω^(N−2))), first 0 4. The contents need values below Ω^Ω, or Veblen functions of several places. Medium.
 23. **0 and 1 mixed above K**: exponent Ω^c·(1 + e). After 21 and 22. Large.
 24. **The rank of every word without bounds as a term. DONE [Lean]**, `NOTE.md`, sections 23 to 25: rank = order type of the normal terms below the term of the word.
+25. **The general statement for n nestings in Lean** (`NOTE.md`, section 27): (i) and (ii) for the top alone. Needs collapses on several levels with parts for each level. Large.
+26. **Labels beyond ω:** 0(κ) against the terms D_0 a with indices below κ, `NOTE.md`, section 29. κ = ω is done [Lean]. Next: the words with labels up to ω against the terms with D_0, …, D_ω. Medium.
+27. **A top that is not finite:** a leaf that chooses the number of rows, against L nested once more. Small. By `rank_start` in Lean for K = 0 if the types may come from ω.

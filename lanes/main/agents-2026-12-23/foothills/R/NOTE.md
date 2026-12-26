@@ -397,3 +397,91 @@ For the bounds (none, …, none, 1), T the last kind. Claim, not proved: 0 (T+2)
 - *A rule* [computation], `scratch/last_one.py`: below T as without bounds. As contents of a T-point, children are added one after the other, and a child of kind T counts as (T, g), g = the row up to it, closed one level lower. `scratch/last_one_steps.py` with lane C's `testlim` (8 copies): no step fails to lower the value, no smaller value left out, for (1) with length 7 (9,524 words), (none, 1) with length 7 (62,040), (none, none, 1) with length 6 (26,607). `scratch/last_one_normal.py`: contents of the 0 with at most 7, 6, 5 points (T = 1, 2, 3; 64,978, 107,724, 46,948 rows): all values normal in lane C's sense, never more than two T-points right above each other.
 - *Lean draft* [sandbox: compiles on the T14, no sorry; not in the library], `scratch/RoadFootLastOneUp.lean`: the values `v`, `s`, `g`, `q`, and that they fall for the parts of a step: `lo_zero`, `lo_copy` (leaf of kind 0), `lo_base`, `lo_chain`, `go_i`, `go_l`, `go_s` (leaf of kind ≤ T), `go_K0`, `go_K1` (a T-leaf that passes no or one point). Missing: these put together for a step of `Bd m`; that all values are normal; that they stay below the claimed term.
 - *Plan for "not less"* [hand, not checked]: in words with at most two T-points right above each other, a step without bounds is also a step with the bound 1, and gives such a word again. So their rank with the bound is at least that without. The words below 0 (T+1) (2T+2) (3T+3) after one step are of this kind; they embed in what 0 (T+2) reaches (`RoadFootReachOne.lift_rank`).
+
+---
+
+*Eighth climb, 26 December 2026: other copying rules on one row.*
+
+## 27. When does a rule have the size of a collapse? One nesting [Lean, `RoadFootDiag`]
+
+*Setting.* A row of points; the last one, with contents w, is changed according to the type of w:
+
+| type of w | the last point becomes |
+|---|---|
+| zero | nothing |
+| succ w′ | any number of points w′ |
+| lim f | one point f n |
+| dia D (the last leaf looks for the point itself) | D(∅), D(D(∅)), D(D(D(∅))), …; D(y) is w with the row y in the place of the leaf |
+
+Contents have values in any well-ordered set Q. Each q ∈ Q has finitely many *parts*, which are values of rows. q is *normal* if its parts lie below its own collapse. (Buchholz's G q < q.) No system need be finite, and no order between constructors is prescribed.
+
+> **(i) Values fall:** w′, f n and D(y) lie below w. For dia: D(y) grows with y, and its parts are at most y or parts of D(∅).
+> **(ii) Nothing normal is left out:** if p < w is normal, then p ≤ w′, or p < f n for some n, or, for dia, p ≤ D(y) as soon as all parts of p are below y.
+>
+> **Then a row of normal contents w₁, …, w_k has the rank ω^c(w₁) + … + ω^c(w_k), where c(w) is the order type of the normal elements below w** (`rank_eq`, `rank_point`).
+
+So (i) and (ii) speak of one content at a time; nothing about runs has to be shown. The core is `cof`: the iteration D(∅), D(D(∅)), … passes every normal element below w, by induction on that element. The collapse c exists for every well-ordered Q and every choice of finite sets of parts (`ex_coll`), and is countable if countably many parts give only countably many elements (`c_lt`). `normal_of`: q′ < q is normal if its parts are bounded by parts of every normal element between; with this no digits have to be compared.
+
+**n nestings** [hand, a sketch; Lean only for n = 1]. Points have kinds 0, …, K, and on top there are further points with rows of kinds ≤ K inside. A leaf of kind j looks for the first point of kind < j. *If (i) and (ii) hold for every row that ends with a top point, for all j ≤ K + 1, with "parts of level ≥ j − 1" (Buchholz's G_{j−1}) in place of "parts", then they hold for all rows, and the rank is counted by the terms D_0 a over the top, with K + 1 collapses.* Reason: a point of kind k with contents w takes over the type of w; only dia_{k+1} finds its point there and becomes lim, and that is `cof` on level k; dia_j with j ≤ k passes on. So only the top has to be checked.
+
+## 28. The example: points that keep several rows
+
+*The rule.* Kinds 0, …, K as in lane B's system without bounds. Above them top points of the types 0, …, s − 1; type t keeps m_t ≥ 1 rows of points of kinds ≤ K. Write T = K + 1.
+- A top point with all rows empty is a leaf: type 0 is the leaf of kind T, as before. Type t + 1 becomes type t, and its first row receives what a leaf of kind T would fetch.
+- A leaf 0 at the end of row i, not the last one, goes away, and row i + 1 receives what a leaf of kind T would fetch.
+- A leaf 0 at the end of the last row: the top point is copied.
+- Leaves of other kinds act as always; for them a top point is a point of high kind.
+
+*In one line:* **a leaf 0 in an earlier row is a leaf T in the next one.**
+
+*Size.* The order is: kind and type first, then row by row. So the top is ω^(Ω + Ω^(m_0) + … + Ω^(m_(s−1))) with Ω = Ω_{K+1}, and
+
+> **the size is ψ₀(Ω_{K+1}^b), b = 1 + Ω^(m_0 − 1) + … + Ω^(m_(s−1) − 1).**
+
+By section 2 this is the size of D nested K + 1 times, for a finite system D with exponent b. All sums of powers of Ω with finite exponents occur. **So for every finite D with exponent b ≥ 1 there is such a rule on one row** [hand, from sections 2, 3 and 27]. L alone has no b; nested n + 1 times it is the supremum of all finite systems nested n times, so here it needs a leaf that chooses s and the m_t.
+
+*This answers outpost 14* [hand]: b = Ω + 1 comes from points with two rows and, above them, points with one row. No list of bounds gives it.
+
+| rows | K = 0 | K = 1 |
+|---|---|---|
+| none | ε₀ | ψ₀(Ω₂) |
+| 1 | ψ₀(Ω²) = φ₂(0) | ψ₀(Ω₂²) |
+| 2 | Γ₀ | ψ₀(Ω₂^Ω₂) |
+| 2, and above it 1 | ψ₀(Ω^(Ω+1)) | ψ₀(Ω₂^(Ω₂+1)) |
+| 3 | ψ₀(Ω^(Ω²)) | ψ₀(Ω₂^(Ω₂²)) |
+
+The third and fifth lines are the claimed sizes of the lists with bounds 1 at the end. *One bound 1 more and one row more do the same.*
+
+**In Lean for K = 0** (`RoadFootRowsTuple`), any s and any m_t ≥ 1, in the form without the leaf T: a type-0 point with empty rows simply falls away. Then b has no "1 +" in front, and the first line above belongs to one row. `cond`: (i) and (ii) hold. `rank_word`: the rank of a point 0 is ω to the order type of the normal elements below its contents. `onto`: every normal element is reached. **`rank_start`: a point 0 with only a leaf of type t in it has the size of the whole collapse over the types below t.** Not in Lean: the names of these sizes, and that this collapse has the size of `Col` for the finite system D.
+
+*Program* (`scratch/rows.py`), the form with the leaf T; for each normal term D_0 a with few points: calls with n < 9 or 10; do they go down, stay normal, and pass the next smaller term of the list?
+
+| K | rows | terms | failures |
+|---|---|---|---|
+| 0 | 1; 2; 3 | 1,783; 5,270; 2,781 | 0 |
+| 0 | 2,1; 1,2; 1,1,1 | 3,481; 3,902; 5,709 | 0 |
+| 1 | 1; 2; 3; 2,1 | 6,240; 15,136; 4,583; 4,812 | 0 |
+| 2 | 2 | 9,518 | 0 |
+| *control: the next row receives leaves only* | K = 0: 2; 2,1; K = 1: 2 | 1,353; 823; 2,527 | 23, 19 and 86 terms left out |
+
+At most 8 points, less for some lists.
+
+**For another agent:** *to find the size of a new rule on one row, write for each kind of last leaf which of the four types it gives, and check (i) and (ii). To invent a rule for a given D, read the fundamental sequences of its terms: cofinality 1, ω, or Ω_j is succ, lim, dia_j.*
+
+## 29. Beyond all finite nestings: a leaf with the label ω [Lean, `RoadFootLabel`]
+
+*What is needed.* With finite labels and calls that never make a label greater than those present, no word goes beyond: each stays below some 0 N, and the supremum is the order type of all D_0 a with finite indices (sections 17 and 23) [Lean, for free choice of the stopping place]. So one sign is needed whose calls give labels without a bound.
+
+*It is enough.* Take labels from a well-order, and lane N's rule (`FoothillLabels.St`, all runs end by `hydra_wf`): **a leaf takes any smaller label**, and passes only points with greater labels than the new one. No limit case, no fundamental sequence.
+
+> - Finite labels: the same ranks as words without bounds (`rk_eq`).
+> - **A point 0 with a leaf ω in it has as rank the order type of all normal sums of D_0 a with all D_n** (`rk_omega`, `rk_omega_psi`), the supremum of 0 2, 0 3, 0 4, …
+> - One more point ω, 0(ω(ω)), is beyond it (`rk_beyond`), and so is 0(κ) for every label κ > ω (`rk_next`).
+
+[literature] The first is ψ₀(Ω_ω). By section 4 [hand] this is the supremum of all finite D nested finitely often. So the answer to the question is yes: **one row, with labels up to ω, goes beyond all of them, and no second row is needed.** What the word carries is one new sign, ω as a jump. Written with numbers, a letter is the sum of the jumps on its path: 0 ω. The jump is found again from the two letters, since a + δ = b has only one solution δ; that the parent is found again too, for every word, is not checked.
+
+*Expected, not proved:* 0(κ) has the size of the terms D_0 a with indices below κ, ψ₀(Ω_κ) for κ ≥ 1, for each label κ. Upper half: values as in section 23 with ordinals as kinds. *Question:* section 23 uses "children of kind ≤ j + 1" and closes a greater child level by level. **What takes the place of this closing at a limit label, where there is no level next below?** Buchholz's terms allow D_ω directly in D_0, so one may start from them and not from lane C's values.
+
+## 30. Checks of the eighth climb
+
+Lean: official build here of `RoadFootRowsTuple` (with `RoadFootDiag`) and `RoadFootLabel`, in no root file, no sorry. Axioms of the theorems named in sections 27 to 29 (printed on the T14): propext, Classical.choice, Quot.sound. Two conditions were changed while proving: for lim one needs p < f n, not p ≤ f n (otherwise only one copy of the last point below is reached); and the parts of an element may also be 0. The sizes in the table of section 28 rest on sections 2 and 3, which are by hand.
