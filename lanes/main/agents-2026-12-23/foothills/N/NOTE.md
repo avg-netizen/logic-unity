@@ -223,3 +223,69 @@ Two attempts, by hand.
 1. *The order of section 11, with permission.* Let v = t c with t ∈ F(c). Put v below u if both agree as far as both go before c, and c is smaller than the letter of u at its place, or v is longer than u. For every rare F over finitely many letters this is well-founded: in a limit the last lowest places all carry permitted beginnings, one letter c returns, and that contradicts rareness. *But* between two copies that begin at a place, others that begin later change the rest behind it: 2 1 2 0, then 2 1 1 2 0. For these changes the place itself has no permission. So the ranks of the system with fewer letters would have to go into the order; I have no form for this.
 2. *Translate into lane B's words with ordinal letters* (`Rule.wf`: the copied part contains only greater letters), with a code for each letter that depends on what stands before it. Impossible already for "no letter b in F(b)" over 0 < 1 < 2: in 0 1 0 1 0 … each letter would need a smaller code than the one before.
 
+---
+
+*Fifth climb, 26 December 2026: which leaves may pass which points. General systems, one row, no tapes.*
+
+## 16. The criterion: draw an arrow i → v [Lean, `FoothillTables`]
+
+A table says for each kind of leaf which kinds of points it may pass. A leaf of kind i+1 becomes a point of kind i. **Draw an arrow i → v if leaves of kind i+1 may pass points of kind v.**
+
+| Arrows | Verdict | Where |
+|---|---|---|
+| no cycle | all runs end, with greatest reach and with free choice | `acyclic_wf`, `tab_wf` |
+| i → i for some i | some run is endless, both ways | `tab_loop` |
+| cycles, but only of length ≥ 2 | **open**; it looks as if all runs end | section 18 |
+
+So smaller kinds may be passed: what counts is not the size of the kinds but that they can be put into some order. "No smaller kind is passed" (section 13) is the case where all arrows go upwards.
+
+**The smallest case, "kind 2 passes kind 0 and stops at kind 1".** The arrow is 1 → 0. It depends on the leaves of kind 1:
+- they do not pass kind 1 (for example, they stop at the parent): no cycle, **all runs end**;
+- they pass kind 1, as in the usual rule: 0 → 1 → 0, open.
+
+**Proof without cycle, by comparison.** Number the kinds so that lv(i) < lv(v) for each arrow. Write a point of kind k as
+
+    N ( a₀ a₁ … a₍k₋₁₎  lv(k)( contents ) ),
+
+N greater than all numbers, aᵢ a leaf of kind lv(i)+1; a leaf of kind k is the same without the last part. If a leaf of kind i+1 moves, let aᵢ move. It can pass all it should, since those points have numbers above lv(i), and N is always passable. It becomes a point of kind lv(i), and before it a₀ … a₍i₋₁₎ are left, which is exactly what a point of kind i needs. So each call is a chain of calls in a system in which no smaller kind is passed (`code_step`), and that one ends by section 13. No new classes are needed.
+
+*Consequence [hand]:* each word of a table without a cycle has at most the rank of its code. So such tables give nothing above Buchholz's hydra with finite labels.
+
+## 17. All tables on three kinds
+
+Points of kind 0, 1, 2, leaves of kind 1 and 2 that may pass something: 64 tables. P(i) = kinds that a leaf of kind i may pass.
+
+| Tables | Number | Verdict |
+|---|---|---|
+| 0 ∈ P(1) or 1 ∈ P(2) | 48 | endless [Lean] |
+| otherwise, not both 1 ∈ P(1) and 0 ∈ P(2) | 12 | end [Lean] |
+| P(1) = {1} or {1, 2}, P(2) = {0} or {0, 2} | 4 | open |
+
+`scratch/tables.cpp` looks for a run in which a word returns enlarged. "Enlarged": siblings are inserted, or the contents of a point are lifted into a new point of the *same* kind; this is kept by the calls for every table [hand]. With starts of ≤ 3 letters and words of ≤ 8 letters it finds such a run for exactly the 48 tables.
+
+## 18. The open case: cycles of length two
+
+*Search, table P(1) = {1, 2}, P(2) = {0, 2}, one copy per call:* no word returns enlarged, for all starts of 4 letters (words up to 14 letters), all starts of 5 letters (words up to 11; 1,512 of the 10,206 starts up to 14) and 19,246 starts of 6 letters (words up to 10). In part of the cases the search was cut off by a limit on the number of words.
+
+*Runs (`scratch/tables-runs.cpp`).* If leaves of kind 0 only fall away and every other call makes one copy, the run from each of the 1,134 starts with 4 letters ends; the longest, from 2 2 2 2, after 3,103,618 calls.
+
+*Without copies beside each other all runs end [hand, sketch].* If leaves of kind 0 only fall away, the points to the left of the path are always pieces of the starting word, so there are finitely many. The path is then a word over finitely many letters. A part of the path that is copied never contains the kind of the new point: that is rareness with count 0, and section 1 applies. A loop i → i is exactly what breaks this. I have not written out the step in which the path enters an old piece.
+
+*What is missing for the whole rule.*
+1. With copies beside each other, the pieces on the left grow, and there are infinitely many of them. In the known cases (section 13) this is where the inductive classes come in.
+2. The classes would be defined in a circle. The real reason: a leaf that was to stop at an outer point meets, in the copy, another point of that kind first. So its contents get a new partner.
+3. *A reduction [hand].* Say that a new point v′ comes after v if the leaf that became v′ passed v or a copy of v. If in no run there is an infinite chain v₁, v₂, … of this kind, all runs end: use the ordinal ranks of the points in this order as kinds, and the code of section 16. (The proof of section 13 works for kinds from any well-order.) With arrows upwards the chain has at most as many members as there are kinds. With 0 → 1 → 0 the kinds alternate, and there is no bound from the kinds.
+
+*The length of these chains (`scratch/tables-chain.cpp`; leaves of kind 0 only fall away, one copy otherwise):*
+
+| Arrows | Starts of 2 letters | 3 letters | 4 letters |
+|---|---|---|---|
+| 0 → 1 (no cycle) | 2 | 2 | 2 |
+| 1 → 0 (no cycle) | 2 | 2 | 2 |
+| 0 → 1 → 0 | 3 (2 1) | 5 (2 2 1) | 7 (2 2 2 1) |
+| 0 → 0 (loop) | grows with the run | grows | grows |
+
+So with the cycle the chains are finite, but two members longer for each further leaf of kind 2. This fits: finite kinds are not enough for all words at once, ordinals may be. For the rule with copies beside each other the runs are too long to be followed to the end.
+
+**Conjecture.** All runs end if and only if no leaf may pass what it becomes. Then a cycle of length ≥ 2 would not be what gives the endless run, only a loop is; and the tables with cycles could be stronger than Buchholz's hydra with finite labels, since point 3 needs ordinals as kinds.
+

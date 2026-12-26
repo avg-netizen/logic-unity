@@ -1,0 +1,87 @@
+# tables.cpp: 64 tables, starts <= 3 letters, words <= 8
+P1=0 P2=0 P3=0 size 3 max 8 copies<=1: starts 135 certificates 0 capped 0 forests seen 11292
+P1=0 P2=1 P3=0 size 3 max 8 copies<=1: starts 135 certificates 0 capped 0 forests seen 15717
+P1=0 P2=2 P3=0 size 3 max 8 copies<=1: starts 135 certificates 1 capped 0 forests seen 15326
+P1=0 P2=3 P3=0 size 3 max 8 copies<=1: starts 135 certificates 1 capped 0 forests seen 14198
+P1=0 P2=4 P3=0 size 3 max 8 copies<=1: starts 135 certificates 0 capped 0 forests seen 16484
+P1=0 P2=5 P3=0 size 3 max 8 copies<=1: starts 135 certificates 0 capped 0 forests seen 19712
+P1=0 P2=6 P3=0 size 3 max 8 copies<=1: starts 135 certificates 2 capped 0 forests seen 18614
+P1=0 P2=7 P3=0 size 3 max 8 copies<=1: starts 135 certificates 2 capped 0 forests seen 15652
+P1=1 P2=0 P3=0 size 3 max 8 copies<=1: starts 135 certificates 3 capped 0 forests seen 11389
+P1=1 P2=1 P3=0 size 3 max 8 copies<=1: starts 135 certificates 3 capped 0 forests seen 13769
+P1=1 P2=2 P3=0 size 3 max 8 copies<=1: starts 135 certificates 4 capped 0 forests seen 14129
+P1=1 P2=3 P3=0 size 3 max 8 copies<=1: starts 135 certificates 4 capped 0 forests seen 14486
+P1=1 P2=4 P3=0 size 3 max 8 copies<=1: starts 135 certificates 3 capped 0 forests seen 15705
+P1=1 P2=5 P3=0 size 3 max 8 copies<=1: starts 135 certificates 3 capped 0 forests seen 17321
+P1=1 P2=6 P3=0 size 3 max 8 copies<=1: starts 135 certificates 5 capped 0 forests seen 16485
+P1=1 P2=7 P3=0 size 3 max 8 copies<=1: starts 135 certificates 5 capped 0 forests seen 15898
+P1=2 P2=0 P3=0 size 3 max 8 copies<=1: starts 135 certificates 0 capped 0 forests seen 16393
+P1=2 P2=1 P3=0 size 3 max 8 copies<=1: starts 135 certificates 0 capped 0 forests seen 22939
+P1=2 P2=2 P3=0 size 3 max 8 copies<=1: starts 135 certificates 1 capped 0 forests seen 22999
+P1=2 P2=3 P3=0 size 3 max 8 copies<=1: starts 135 certificates 1 capped 0 forests seen 20360
+P1=2 P2=4 P3=0 size 3 max 8 copies<=1: starts 135 certificates 0 capped 0 forests seen 22628
+P1=2 P2=5 P3=0 size 3 max 8 copies<=1: starts 135 certificates 0 capped 0 forests seen 27977
+P1=2 P2=6 P3=0 size 3 max 8 copies<=1: starts 135 certificates 2 capped 0 forests seen 29181
+P1=2 P2=7 P3=0 size 3 max 8 copies<=1: starts 135 certificates 2 capped 0 forests seen 24052
+P1=3 P2=0 P3=0 size 3 max 8 copies<=1: starts 135 certificates 4 capped 0 forests seen 11744
+P1=3 P2=1 P3=0 size 3 max 8 copies<=1: starts 135 certificates 4 capped 0 forests seen 13767
+P1=3 P2=2 P3=0 size 3 max 8 copies<=1: starts 135 certificates 5 capped 0 forests seen 13392
+P1=3 P2=3 P3=0 size 3 max 8 copies<=1: starts 135 certificates 5 capped 0 forests seen 14525
+P1=3 P2=4 P3=0 size 3 max 8 copies<=1: starts 135 certificates 4 capped 0 forests seen 16396
+P1=3 P2=5 P3=0 size 3 max 8 copies<=1: starts 135 certificates 4 capped 0 forests seen 17644
+P1=3 P2=6 P3=0 size 3 max 8 copies<=1: starts 135 certificates 6 capped 0 forests seen 17373
+P1=3 P2=7 P3=0 size 3 max 8 copies<=1: starts 135 certificates 6 capped 0 forests seen 17404
+P1=4 P2=0 P3=0 size 3 max 8 copies<=1: starts 135 certificates 0 capped 0 forests seen 18499
+P1=4 P2=1 P3=0 size 3 max 8 copies<=1: starts 135 certificates 0 capped 0 forests seen 24244
+P1=4 P2=2 P3=0 size 3 max 8 copies<=1: starts 135 certificates 1 capped 0 forests seen 20438
+P1=4 P2=3 P3=0 size 3 max 8 copies<=1: starts 135 certificates 1 capped 0 forests seen 19577
+P1=4 P2=4 P3=0 size 3 max 8 copies<=1: starts 135 certificates 0 capped 0 forests seen 25192
+P1=4 P2=5 P3=0 size 3 max 8 copies<=1: starts 135 certificates 0 capped 0 forests seen 28130
+P1=4 P2=6 P3=0 size 3 max 8 copies<=1: starts 135 certificates 2 capped 0 forests seen 24845
+P1=4 P2=7 P3=0 size 3 max 8 copies<=1: starts 135 certificates 2 capped 0 forests seen 17289
+P1=5 P2=0 P3=0 size 3 max 8 copies<=1: starts 135 certificates 5 capped 0 forests seen 15253
+P1=5 P2=1 P3=0 size 3 max 8 copies<=1: starts 135 certificates 5 capped 0 forests seen 19135
+P1=5 P2=2 P3=0 size 3 max 8 copies<=1: starts 135 certificates 6 capped 0 forests seen 15750
+P1=5 P2=3 P3=0 size 3 max 8 copies<=1: starts 135 certificates 6 capped 0 forests seen 17151
+P1=5 P2=4 P3=0 size 3 max 8 copies<=1: starts 135 certificates 5 capped 0 forests seen 18659
+P1=5 P2=5 P3=0 size 3 max 8 copies<=1: starts 135 certificates 5 capped 0 forests seen 22934
+P1=5 P2=6 P3=0 size 3 max 8 copies<=1: starts 135 certificates 7 capped 0 forests seen 16990
+P1=5 P2=7 P3=0 size 3 max 8 copies<=1: starts 135 certificates 7 capped 0 forests seen 16793
+P1=6 P2=0 P3=0 size 3 max 8 copies<=1: starts 135 certificates 0 capped 0 forests seen 22287
+P1=6 P2=1 P3=0 size 3 max 8 copies<=1: starts 135 certificates 0 capped 0 forests seen 30171
+P1=6 P2=2 P3=0 size 3 max 8 copies<=1: starts 135 certificates 1 capped 0 forests seen 28312
+P1=6 P2=3 P3=0 size 3 max 8 copies<=1: starts 135 certificates 1 capped 0 forests seen 25181
+P1=6 P2=4 P3=0 size 3 max 8 copies<=1: starts 135 certificates 0 capped 0 forests seen 28606
+P1=6 P2=5 P3=0 size 3 max 8 copies<=1: starts 135 certificates 0 capped 0 forests seen 34268
+P1=6 P2=6 P3=0 size 3 max 8 copies<=1: starts 135 certificates 2 capped 0 forests seen 34913
+P1=6 P2=7 P3=0 size 3 max 8 copies<=1: starts 135 certificates 2 capped 0 forests seen 23964
+P1=7 P2=0 P3=0 size 3 max 8 copies<=1: starts 135 certificates 6 capped 0 forests seen 12932
+P1=7 P2=1 P3=0 size 3 max 8 copies<=1: starts 135 certificates 6 capped 0 forests seen 15744
+P1=7 P2=2 P3=0 size 3 max 8 copies<=1: starts 135 certificates 7 capped 0 forests seen 14170
+P1=7 P2=3 P3=0 size 3 max 8 copies<=1: starts 135 certificates 7 capped 0 forests seen 16009
+P1=7 P2=4 P3=0 size 3 max 8 copies<=1: starts 135 certificates 6 capped 0 forests seen 14400
+P1=7 P2=5 P3=0 size 3 max 8 copies<=1: starts 135 certificates 6 capped 0 forests seen 16895
+P1=7 P2=6 P3=0 size 3 max 8 copies<=1: starts 135 certificates 8 capped 0 forests seen 15428
+P1=7 P2=7 P3=0 size 3 max 8 copies<=1: starts 135 certificates 8 capped 0 forests seen 16409
+# tables.cpp, P1=6={1,2} P2=5={0,2}
+P1=6 P2=5 P3=0 size 4 max 14 copies<=1: starts 378 certificates 0 capped 48 forests seen 34137830
+P1=6 P2=5 P3=0 size 4 max 14 copies<=1: starts 378 certificates 0 capped 50 forests seen 36351251
+P1=6 P2=5 P3=0 size 4 max 14 copies<=1: starts 378 certificates 0 capped 54 forests seen 39342666
+P1=6 P2=5 P3=0 size 5 max 11 copies<=1: starts 10206 certificates 0 capped 391 forests seen 98022511
+P1=6 P2=5 P3=0 size 5 max 14 copies<=1: starts 378 certificates 0 capped 44 forests seen 48211720
+P1=6 P2=5 P3=0 size 5 max 14 copies<=1: starts 378 certificates 0 capped 47 forests seen 51548298
+P1=6 P2=5 P3=0 size 5 max 14 copies<=1: starts 378 certificates 0 capped 49 forests seen 53406036
+P1=6 P2=5 P3=0 size 5 max 14 copies<=1: starts 378 certificates 0 capped 47 forests seen 52810148
+P1=6 P2=5 P3=0 size 6 max 10 copies<=1: starts 19246 certificates 0 capped 0 forests seen 55283195
+# tables-runs.cpp
+size 4 P1=6 P2=5 k0=0 k=1: end 1134, not finished 0, longest 3103618 from 2222
+# tables-chain.cpp
+size 2 P1=6 P2=4 k0=0 k=1: longest chain in ended runs 2 (12), in 0 others 0 ()
+size 3 P1=6 P2=4 k0=0 k=1: longest chain in ended runs 2 (012), in 0 others 0 ()
+size 2 P1=4 P2=1 k0=0 k=1: longest chain in ended runs 2 (21), in 0 others 0 ()
+size 3 P1=4 P2=1 k0=0 k=1: longest chain in ended runs 2 (021), in 0 others 0 ()
+size 2 P1=6 P2=5 k0=0 k=1: longest chain in ended runs 3 (21), in 0 others 0 ()
+size 3 P1=6 P2=5 k0=0 k=1: longest chain in ended runs 5 (221), in 0 others 0 ()
+size 2 P1=7 P2=4 k0=0 k=1: longest chain in ended runs 1 (01), in 8 others 447 (11)
+size 3 P1=7 P2=4 k0=0 k=1: longest chain in ended runs 1 (001), in 100 others 447 (110)
+size 4 P1=6 P2=5 k0=0 k=1: longest chain in ended runs 7 (2221), in 0 others 0 ()
