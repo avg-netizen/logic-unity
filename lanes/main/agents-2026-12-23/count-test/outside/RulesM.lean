@@ -167,14 +167,14 @@ theorem HisM.ins (hW : Lw K) (hL : LinS K) (hO : Ok K V) {P : Num M → Prop} (h
 
 /-! ### 3. A copy in S gives a covering of the next stage -/
 
-/-- θ is a copy of G over F inside S, for the target lists in U. -/
-structure Kp (S : Sr (Num M)) (F G U : Num M) (θ : Num M → Num M) : Prop where
+/-- θ carries G, with its relations over F in S and the targets in U, into S'. -/
+structure Kp (S S' : Sr (Num M)) (F G U : Num M) (θ : Num M → Num M) : Prop where
   fx : ∀ x, Ops.mem x F → θ x = x
-  E : ∀ g, Ops.mem g G → S.E (θ g)
-  lt : ∀ x g, Ops.mem x F ∨ Ops.mem x G → Ops.mem g G → S.lt x g → S.lt (θ x) (θ g)
+  E : ∀ g, Ops.mem g G → S'.E (θ g)
+  lt : ∀ x g, Ops.mem x F ∨ Ops.mem x G → Ops.mem g G → S.lt x g → S'.lt (θ x) (θ g)
   r1 : ∀ g s, Ops.mem g G → (Ops.mem s U ∨ ∃ g', Ops.mem g' G ∧ s = Ops.sg g') → (∀ i, below i (Ops.ln s) → Ops.mem (Ops.gt s i) F ∨ Ops.mem (Ops.gt s i) G) →
-    S.R1 g s → S.R1 (θ g) (mp θ s)
-  r2 : ∀ x g, Ops.mem x F ∨ Ops.mem x G → Ops.mem g G → S.R2 x g → S.R2 (θ x) (θ g)
+    S.R1 g s → S'.R1 (θ g) (mp θ s)
+  r2 : ∀ x g, Ops.mem x F ∨ Ops.mem x G → Ops.mem g G → S.R2 x g → S'.R2 (θ x) (θ g)
 
 open Classical in
 /-- f, and on the new points θ after f after the old name. -/
@@ -196,7 +196,7 @@ theorem dt_nxt {f θ : Num M → Num M} (hf : Dt₁ f) (hθ : Dt₁ θ) (wi : �
 
 /-- **One step of Lemma 1.** f covers K in S; S has a copy θ of f(G) over f(F) below f(d) and above all f(y), y < d. Then f extends over the insertion. -/
 theorem copy_cov (hW : Lw K) (hL : LinS K) (h : Dat K d G w F m) (hV : Tsk K d G w F U m V) (hS : Lw S) (hLS : LinS S) {f θ : Num M → Num M}
-    (hf : Dt₁ f) (hθ : Dt₁ θ) (c : CovM K S f) (k : Kp S (mp f F) (mp f G) (mp (mp f) U) θ)
+    (hf : Dt₁ f) (hθ : Dt₁ θ) (c : CovM K S f) (k : Kp S S (mp f F) (mp f G) (mp (mp f) U) θ)
     (up : ∀ g, Ops.mem g G → S.lt (θ (f g)) (f d)) (lo : ∀ y g, K.lt y d → Ops.mem g G → S.lt (f y) (θ (f g)))
     (hm : ∀ g, Ops.mem g G → m g → S.R1 (θ (f g)) (Ops.sg (f d))) :
     CovM (Ins K V) S (nxt G w f θ) ∧ (∀ x, K.E x → nxt G w f θ x = f x) ∧ ∀ g, Ops.mem g G → nxt G w f θ (rn G w g) = θ (f g) := by
