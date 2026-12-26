@@ -93,7 +93,7 @@ One constructor with k arguments, over at least k points. Let m be as above.
 
 *Proof.* Work over the rationals. For small changes of a tuple only the signs of the changes count, since the order is natural. Suppose for no i a small raise of argument i wins against lowering all others. Then, for each i in turn, raise argument i by K and lower the others by 1, with K ≥ k. Each step makes the tuple smaller. But in the end every argument has grown, a contradiction. So there is an argument i whose raise always wins, for small changes. From a tuple to one with greater i-th argument one can go on a straight line in small steps, so it wins always. Now keep argument i fixed and repeat with the rest. ∎ (Known in substance, as part of the canonical orders on k-element sets.)
 
-## 9. Two constructors [tables computed; sizes by hand]
+## 9. Two constructors [tables computed; sizes by hand, bounds tested by program]
 
 F: two arguments, smaller one first. L: greater one first. f: one argument. "Below" and "above" are meant in the order of D for all terms. `scratch/tables.py` lists all systems, `scratch/keys.py` checks that the descriptions here cover them all.
 
@@ -109,21 +109,73 @@ F: two arguments, smaller one first. L: greater one first. f: one argument. "Bel
 | F, L mixed, x of F against y′ of L (two tables, by what happens at x = y′) | ε₀ | ω^(ω^(2x))·(y+1), ω^(ω^(2y′+1))·(x′+1), or with 2x+1 and 2y′ |
 | L, L mixed (two tables) | ω | finitely many terms below each term |
 
-**One of two arguments and one of one argument: 8 tables.** F below f: φ₂(0). F above f, and F mixed with f (two tables): ε₀. L below f: ε₀. L above f: **ω^ω**, with bounds z+1 and ω·(y²+x+1). L mixed with f (two tables): ω.
+**One of two arguments and one of one argument: 8 tables.** F below f: φ₂(0). F above f, and F mixed with f (two tables): ε₀. L below f: ε₀. L above f: **ω^ω**, with bounds z+2 and ω·(y²+x+1). L mixed with f (two tables): ω.
+
+**Test** (`scratch/handrows.py`; y² is y·y, y the rank of the greater argument). The bounds of all 14 rows whose size is above ω rise with the terms, on the first 300 terms over two points and on about 5000 pairs of terms per row with arbitrary ordinals as arguments. **Two rows failed at first:** f below F and f below L had z+1 for f(z). Over two points f(0) then gets the value of the second point. With z+2 both pass; the sizes stay.
 
 So up to this size there are only the jumps **ω, ω^ω, ε₀, φ₂(0), Γ₀**. Between ε₀ and Γ₀ two constructors of two arguments give φ₂(0) and nothing else. Mixed constructors never win anything.
 
 *One reason for all jumps.* A constructor that lies above others lists the points that are closed under them. What counts is what the list is made from (successors, sums, ε-numbers), and whether the number of the list is itself a term. If it is a fixed number j, one reaches φ_j; if it is an argument that is compared first, one reaches Γ₀. The ceilings φ_ω(0) and Γ₀ of `../B/NOTE-5.md` (labels n < ω, labels from an ordinal supply) follow the same pattern.
 
-*For region L.* A map of one argument against addition looks like the step from one constructor of one argument (ω) to F (exactly ε₀): the natural candidate is F, a two-place term whose smaller argument, the parameter below the cut, is compared first. This is a guess by analogy; no translation was tried.
+*For region L.* The guess made here before is withdrawn: by `../L/NOTE-2.md`, what makes resemblance of order 1 jump over a map p(x, y) is that p(x, y), above the cut, grows with x, and `Top` is not the dividing line. This fits the tables only in part: there every constructor grows with x, F and L alike, and the order of comparison decides; the common point may be that above the cut only x is left as a parameter, so that x is the first thing compared, as in F [analogy, no proof].
 
-## 10. Dead ends
+## 10. The ordinal can be computed from the table [hand; bounds tested by program]
+
+> **Theorem.** Let D be a system with finitely many constructors, each growing in each argument. The type of its collapse over n points, n at least the greatest arity, is computed from the finite comparison table by the rule below. Program: `scratch/ordinal.py`.
+
+**Step 1: the table is a tree of priorities.**
+
+> **Lemma 1.** There is a key p₀, a₁, p₁, a₂, …, a_k, p_k for each constructor, with a₁, …, a_k its argument places in some order and pᵢ numbers, such that all terms are compared by their keys, lexicographically. Constructors with the same p₀, …, p_{i−1} and equal values so far read their next place aᵢ in the same gap between the values already read.
+
+*Proof.* Work over the rationals. After some values have been read, the constructors still in play have their other arguments in the gaps between these values, and the order is invariant under automorphisms of each gap separately. By section 8 each constructor c has a next place that decides. Write c ≪ d if all terms of c are below all terms of d, and c ~ d if neither c ≪ d nor d ≪ c.
+(a) *If c ~ d, the next places lie in the same gap.* Otherwise let c(x) < d(y), c reading next in gap g, d in h ≠ g. An automorphism of g raises the next value of c as far as we like and leaves that of d; then one of h lowers that of d. So every c-term is below every d-term. In the same way if c has no place left.
+(b) *~ is an equivalence, and its classes are ordered by ≪.* If c ~ d ~ e and c ≪ e, take c(x) > d(y) and d(z) > e(w). Move z, w down in the common gap: c(x) > d(y) > d(z) > e(w), a contradiction.
+(c) *In a class the smaller next value wins.* If x₁ < y₁ but c(x) > d(y), then, as x₁, y₁ can be moved arbitrarily far down and up, every c-term is above every d-term, so d ≪ c.
+Number the classes; this is pᵢ. Fix the next value and repeat. ∎
+
+Checked: the number of such trees is the number of tables that `tables.py` finds by search, without this lemma: 6 (arity 3), 20 (2,2), 8 (2,1), 24 (1,1,1), 48 (2,1,1), 24 (3,1), 60 (3,2), 112 (2,2,1), 300 (2,2,2).
+
+**Step 2: the rule.** A *level* is a class for p₀. The levels are taken from the lowest up. A *record* of a constructor is a place greater than all places read before it. m is the greatest number of records of a constructor in the level. Nothing else of a level counts, except at the very beginning.
+
+| state: the ranks closed under the levels so far | level with m = 0 | m = 1 | m ≥ 2 |
+|---|---|---|---|
+| "short" (a, i): multiples ω^(ω^(a−1))·j, j > i (for a = 0: all j ≥ i) | i + 1 | (a + 1, 0) if all its constructors with m = 1 are unary; otherwise φ(0, j), j ≥ a, read as ω^(ω^j) | ε-numbers φ(1, j), if m = 2 and in no constructor with two records a place between the first one and the greatest is read after the greatest; otherwise φ(1, 0^{m−1}, j) |
+| φ(b, j), j ≥ i, b = (…, b₂, b₁) | i + 1 | φ(b + Ω⁰, j) | φ(b + Ω^{m−1}, j) |
+
+Begin with (0, n). **The type is the least ordinal of the last state.** Here b stands for … + Ω·b₂ + b₁, and the sum is the ordinal sum, which swallows lower terms. So, once products are there,
+
+> **the ordinal is φ at Ω^{m₁−1} + Ω^{m₂−1} + … , summed from the lowest level to the highest.**
+
+A level of many records above others makes these vanish; below them it does not. The bottom is special only because closure under successor, sum and product is not yet there.
+
+**Step 3: upper bound.** Give a term of a level with state φ(b, j ≥ i) the value φ(b, i, with code₁ + 1 added at place m − 1, then code₂ + 1, …), where codeₛ = U^N + (digits: the arguments and numbers of the key from the s-th record to the next) in base U = (rank of the record) + K. In the short states it is ω^(ω^(a−1))·(…) with a linear or polynomial expression, or W·(W·(y + 1) + digits), W = ω^(ω^(a + code₁ + 1)). Two things are needed (points have the values 0, …, n − 1 and lie below all values):
+(i) the arguments lie below the value: each is below its code, and the code is a component of a φ whose last entry is a successor;
+(ii) p < q in D and the arguments of p below val(q) give val(p) < val(q). In one level: the first difference of the keys lies in one segment s; up to there the codes agree, and codeₛ is smaller for p, as the digits are below U. All other codes of p are below val(q), which is closed under sums and products. So the φ-comparison gives val(p) < val(q). From a lower level to a higher one: val(q) is in the state reached after the lower one, so closed under its values.
+By (i), (ii) and `Col.lt_iff` the value is strictly increasing on the collapse. ∎
+
+**Step 4: lower bound.** The rank of a term ϑ(q) is closed under all terms with smaller key and arguments below it. So the ranks at a level belong to the state before it.
+*State φ(b, ·), level with m records.* Take a constructor with m records. For ordinals y₁, …, y_m let the s-th record have rank u_s = u_{s−1} + (k + 1)·(1 + y_s), and every other place the preceding record plus a small number. Places that are not records are read after the record before them, so these terms are ordered like (y₁, …, y_m). Let β be b without its last m − 1 entries. Claim: rank ≥ φ(β, y₁, …, y_m). By induction on y: let δ be the rank and γ < φ(β, y). γ < δ by induction on the normal form of γ: δ is closed under sums; if γ = φ(β′, z) with components below δ and β′ < β, then δ is closed under φ(β′, ·), as it belongs to the state; if β′ = β and z < y, use the term for z; otherwise γ is at most a component of (β, y), all below δ. So a rank δ closed under this level is closed under φ(β, ·), hence φ(β + 1, 0, …, 0, j). For m = 1, count: the y-th term has at least the y-th value of the state.
+*Short states.* Unary, W = ω^(ω^(a−1)): the y-th term has rank at least W·y, and a δ closed under y ↦ W·y with δ a multiple of W is a multiple of ω^(ω^a) (look at the last exponent). One record and a further place: over a limit y₀ there are y₀ terms for each of the greatest arguments y₀ + η, so y₀·n < δ for all n, and then y₀·y₀ < δ; so δ = ω^(ω^j). Two records: for fixed first argument one is in one of these two cases. In the first, stage x multiplies by at least ω^(ω^x) (up to a finite shift), so closed ranks are ε-numbers. In the second, all stages after the first start from ω^(ω^j), and the argument for φ-states applies. The same for m ≥ 3, since x₁ fixed leaves at least the case of two records. ∎
+
+**Tests** (`scratch/ordinal.py check`, `scratch/ordtest.py`).
+- Values rise on all neighbouring pairs of the small terms (50 to 340 per system) for arities (2,2), (2,1), (1,1), 3, (2,2,1).
+- Conditions (i), (ii) with arbitrary ordinals as arguments (sums, ε-numbers, Γ-numbers and beyond, as far as they are below the claimed size): no failure in all systems of arities (1,1), (2,1), (2,2), 3, 4, (2,2,1), (2,2,2), (3,2), (3,3), (3,2,1), (2,2,1,1): 1926 systems, about 770 000 pairs that meet the hypothesis.
+- Control: with the clause on products left out, or a level counted with too few records, the sizes of 113 systems get too small, and the test finds a failure in every one.
+- These tests concern the upper bound only. Lower bound: hand proof; in Lean only for one constructor of arity 2 and the orders ω, ε₀ and Γ₀ of section 6.
+
+**Three constructors.** (2,2,1), 112 tables: ω 10, ω^ω 4, ε₀ 44, φ₂(0) 22, φ₃(0) 4, Γ₀ 24, φ(1,1,0) 4. (2,2,2), 300 tables: ω 24, ε₀ 108, φ₂(0) 42, φ₃(0) 6, Γ₀ 96, φ(1,1,0) 12, φ(2,0,0) 12. New is only that order matters among strong ones: for arities 3 and 2, x,y,z below F gives φ(1,1,0,0), x,y,z above F gives φ(1,0,0,0), as Ω² + Ω and Ω + Ω² = Ω² say.
+
+*No table was found where the reason does not decide.* Mixing constructors in one level never wins anything, for any number of them. Consequences: a finite system never reaches a size that is not φ(finite numbers) or ω^(ω^j)·(i + 1) or finite; and for each such φ there is a system.
+
+*Literature:* one search for the exact type of the lexicographic path order from precedence and arities: not found; suprema and bounds are in print (section 3).
+
+## 11. Dead ends
 
 - *A finite system beyond the small Veblen ordinal*: impossible (section 3).
 - *A separate finite test for the collapse, next to `Up`*: not needed; the collapse asks for nothing more.
 - *Sizes between ω and ε₀ from one constructor of two arguments*: none.
 - *The number m, or the type over Ω, decides the size*: false (section 6).
 
-## 11. Checks
+## 12. Checks
 
-RoadFoothillPath, RoadFoothillEpsilon, RoadFoothillThree: official builds here, in no root file. Axioms propext, Classical.choice, Quot.sound; no sorry. Sections 5, 7 and 9: rows by hand were not computed by program; only the lists of systems were. Small terms of the collapses were not listed, since the proofs in Lean came first.
+RoadFoothillPath, RoadFoothillEpsilon, RoadFoothillThree: official builds here, in no root file. Axioms propext, Classical.choice, Quot.sound; no sorry. Sections 5 and 7: rows by hand. Sections 9 and 10: upper bounds tested by program, lower bounds by hand; no second reader.

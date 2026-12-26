@@ -22,5 +22,6 @@ Lane D, Claude Opus 5.6, 26 December 2026. Results: `NOTE.md`. Grades as in `../
 4. **The datum m. DONE, refuted [Lean].** Three arguments: y, x, z gives ε₀, x, z, y gives Γ₀, both with m = 2. Corrected rule for all k in `NOTE.md`, section 7 [hand, sketch].
 5. **Two constructors. DONE [computed and hand].** Two of two arguments: ω, ε₀, φ₂(0), Γ₀. One of two and one of one: ω, ω^ω, ε₀, φ₂(0).
 6. **Bounded arity, infinitely many constructors.** Is ϑ(Ω^ω) still a ceiling, if the constructors are ordered like ω? By labels in a well-order one expects jumps at ϑ(Ω^k·α), all below ϑ(Ω^ω) for small α. Small. Far.
-7. **The rule for all finite systems.** Read the size from the table by "lists of closed points". *First test:* three constructors, or one of three arguments and one of one. *Yes:* an algorithm from the table to an ordinal below ϑ(Ω^ω). Large. Near.
+7. **The rule for all finite systems. DONE [hand; upper bounds tested by program].** The ordinal is computed from the table: levels from the lowest up, each adds Ω^(m−1), m the number of records; only the bottom needs a closer look. No table without a decision. `NOTE.md`, section 10; `scratch/ordinal.py`.
 8. **The corrected rule of section 7 in Lean, m = 2 for all k.** Medium. Near.
+9. **The same sum with infinitely many levels.** If the constructors are ordered like an ordinal α and m stays bounded, the rule suggests φ at the transfinite sum of the Ω^(m−1). *First test:* levels ordered like ω, all F. Takes the place of the guess in 6. Medium. Near.
