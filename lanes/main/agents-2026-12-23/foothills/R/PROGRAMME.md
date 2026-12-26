@@ -37,7 +37,7 @@ Lane D, Claude Opus 5.6, 26 December 2026. Results: `NOTE.md`. Term systems only
 18. **Bounds 0 above the last bound ≥ 2. DONE [Lean], both halves, all K and e**, `NOTE.md`, section 20.
 19. **F nested n times in a notation with Ω₁, …, Ω_n. DONE [Lean]**, also the supremum over n, `NOTE.md`, section 19.
 20. **Other systems on top**: for which D is the size of D nested n times the rank of a natural word? The recursion asks only for values as sums and for a point that adds them. Medium.
-21. **One bound 1 above K kinds without a bound** (≥ 2, …, ≥ 2, 1), claim: the terms D_0 τ with τ < Ω^Ω. Lower levels stay; the top level after the pattern of `RoadFootBoundOne`. Smallest case (none, 1), start 0 4. Medium. Near.
+21. **One bound 1 above K kinds without a bound** (≥ 2, …, ≥ 2, 1), claim: the terms D_0 τ with τ < Ω^Ω. Lower levels stay; the top level after the pattern of `RoadFootBoundOne`. Smallest case (none, 1), start 0 4. Medium. Near. *With lane B since 11:10; tested rule, Lean draft and plan in `NOTE.md`, section 26.*
 22. **All bounds 1**: 0 N against ψ₀(Ω^(Ω^(N−2))), first 0 4. The contents need values below Ω^Ω, or Veblen functions of several places. Medium.
 23. **0 and 1 mixed above K**: exponent Ω^c·(1 + e). After 21 and 22. Large.
 24. **The rank of every word without bounds as a term. DONE [Lean]**, `NOTE.md`, sections 23 to 25: rank = order type of the normal terms below the term of the word.
