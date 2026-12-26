@@ -496,7 +496,7 @@ This proves the statement expected at the end of section 29, both halves, for la
 > - `sums_wf`: the normal sums over any well-order are well-ordered.
 > - `type_omega`: for κ = ω the order type is the one of section 29, which was reached there through lane C's values.
 
-[literature] The order types are ψ₀(Ω_κ), for κ ≥ 1 as an ordinal. The names are not in Lean.
+[literature, hand] The order types are ψ₀(Ω_κ), for κ ≥ 1 as an ordinal, **as long as κ is not greater than the first fixed point λ of section 33**; beyond λ the usual ψ₀(Ω_κ) stands still up to Ω₁, and the order types here go on growing. The names are not in Lean.
 
 **The answer to the question of section 29: nothing is needed in place of the closing at a limit.** No collapsing function, no values and no fundamental sequences are used. There are three facts about terms as written:
 
@@ -526,3 +526,58 @@ With shorter reach (terms with ≤ 6 points, one copy): 12,878 results, 1,168 of
 ## 32. Checks of the ninth climb
 
 Lean: official build here of `RoadFootIndexHeight` (with `RoadFootIndex`, `RoadFootIndexReach`, `RoadFootIndexRank`), in no root file, no sorry. Axioms of the theorems named in section 31 (printed on the T14): propext, Classical.choice, Quot.sound.
+
+## 33. The size as a function of the label [Lean, `RoadFootIndexSize`; the names by hand]
+
+f(κ) is the order type of the normal sums with indices below κ, so the size of the hydra with labels below κ (section 31). The labels are a given well-order.
+
+> - `size_map`: f(κ) depends only on the order of the labels below κ.
+> - `size_lt`, `le_size`: f is strictly increasing, and κ ≤ f(κ). (Here f(0) = 1, the empty sum.)
+> - `size_lim`: at a limit κ, f(κ) is the supremum of the f(μ), μ < κ. *A term has only finitely many indices.*
+> - `size_countable`: countably many labels below κ give a countable f(κ).
+> - **`fix_ct`: above each countable label κ₀ there is a first countable κ ≥ κ₀ with f(κ) = κ. It is the supremum of κ₀, f(κ₀), f(f(κ₀)), …** (`ex_fix`: the same for any well-order in which these values and suprema exist.)
+
+So for this κ the hydra with labels below κ has as size the order type of its own labels.
+
+**Which ordinal is the first fixed point λ?** Take a collapse with ξ ↦ Ω_ξ among its closure functions, so that Ω_ξ is a value for each ξ already reached.
+
+> λ = **ψ₀(Ω_Ω)**, Ω = Ω₁ [hand, no second reader].
+
+- *λ is at most this.* ω is in the closure set of Ω_Ω. With a countable ξ also Ω_ξ is in it, and Ω_ξ < Ω_Ω, so ψ₀(Ω_ξ) is in it too. So all members of ω, f(ω), f(f(ω)), … are in it, and its countable members are an initial segment.
+- *It is at most λ.* Let ψ₀(ξ) be formed with ξ < Ω_Ω. The greatest cardinal ≤ ξ is Ω_ρ for a countable ρ formed before (a greater ρ gives at least Ω_Ω). By induction ρ < λ, so ψ₀(ξ) ≤ ψ₀(Ω_{ρ+1}) < λ. Sums, and the φ-function if it is a closure function, do not lead out of λ.
+- *f(κ) = ψ₀(Ω_κ) needs that the indices below κ are all reached*, that is κ ≤ ψ₀(Ω_κ). This is so up to λ. From λ on ψ₀(Ω_κ) = λ for all κ ≤ Ω₁, but f(λ + 1) > λ.
+
+*Sources.* [literature, read] M. Rathjen, *Investigations of subsystems of second order arithmetic and set theory in strength between Π¹₁-CA and Δ¹₂-CA + BI: part I* (2010), sections 9, 10, 16: there Φ0ξ runs through the uncountable cardinals and is a closure function, so this ordinal is written ψ0(Φ0Ω₁). It does not occur by itself in the final list; ψ0(ε_{(Φ0Ω₁)+1}) is there as an upper bound for ID_{≺*}, ID* + (BI) and KPl*. The ordinal ψ0(Φ10) of Π¹₁-TR₀ is greater: it also uses uncountable indices. [memory] |ID_ν| = ψ₀(ε_{Ω_ν+1}); since this lies between ψ₀(Ω_ν) and ψ₀(Ω_{ν+1}), going from ν to |ID_ν| again and again has the same limit λ. No source was found that states this for λ in these words.
+
+## 34. The normal term of any hydra, any labels [computed; not proved]
+
+The rank of a hydra X that is not normal, with any labels at the ground too, is the place of a normal sum `term X`. Rows are read from the left. *V ⊕ e*: leave out the children of V that are smaller than e, then put e behind. v_j(X) is the normal contents that a point of label j has instead of X.
+
+> **Rule.** v_j(nil) = nil. Let X = S k(Z), V = v_j(S), e = k(v_k(Z)).
+> 1. If k < j: v_j(X) = V ⊕ e.
+> 2. If k ≥ j: let m = v_j(Z). The *result with e* is V ⊕ e if this is greater than m; otherwise m if all children of m are ≥ e; otherwise m ⊕ e.
+> 3. If k > j + 1, go down through the labels q = l + 1 < k, greatest first, where l is j or a label > j in X. If v_q(X) is the present result, stop. Otherwise take e = q(v_q(X)) and form the result with this e.
+>
+> At the ground: `term` (S k(Z)) is the result with V = `term` S, m = `term` Z and e = 0(v_0(Z)) for k = 0, e = 0(v_0(X)) for k > 0.
+
+*In words.* Step 2: a point k(Z) may be worth less than what is in it, and then the contents count; so 0(1(2)) has the term 0(2). Step 3: S may hold something that counts in a point j but is out of sight for the points of label ≥ q; so 0(0(2) 2) has the term 0(2 1(2)), not 0(2 2).
+
+*Limits.* Only finitely many labels q come into question, and **a leaf of limit label goes down in the same way**: 0(0(ω) ω) has the term 0(ω 1(ω)), not 0(ω ω). A first rule that went down one label at a time and stopped at limits was wrong just here.
+
+*What is tested.* (a) `term X` is a normal sum; (b) `term t` = t for normal sums; (c) each call makes the term smaller; (d) the next smaller normal sum of a list is reached or passed by one call. If (a), (c) and (d) hold for all hydras and all smaller normal sums, then by induction on `hydra_wf` the rank of X is the place of `term X`, that is the order type of the normal sums below it [hand, as `R_le` and `le_R` in `RoadFootIndexRank`].
+
+| hydras X | labels | number | list for (d) | (a) | (b) | (c) | (d) |
+|---|---|---|---|---|---|---|---|
+| ≤ 4 points | 0,1,2,3; 0,2,ω,ω+1; 0,1,3,ω | 3,940 each | 3,901 | 0 | 0 | 0 | 0 |
+| ≤ 5 points | 0,1,ω; 0,2,3; 1,ω,ω+1; 0,ω,ω+2; 0,1,2 | 11,496 each | 39,230 | 0 | 0 | 0 | 0 |
+| *control: without step 3* | 0,1,2,3; 0,2,ω,ω+1 | 3,940 each | 3,901 | 0 | 0 | 3; 3 | 95; 107 |
+
+Numbers of failures; `scratch/anylabels.py`, calls with greatest reach, below 7 copies (8 in the second line). With below 5 copies (d) fails in the second line, because terms of 6 points need more copies.
+
+*Open:* a proof. (c) is the harder half: the value of X on level j must be compared with the values of its parts on all levels between. For finite labels the term of section 24 is proved to have the right rank [Lean]; a second test compares the two rules there: the same contents for a point 0 in all 46,948 cases with at most 5 points and labels 0 to 3, and in 3,940 with at most 4 points and labels 0, 1, 2, 4.
+
+**For another agent:** *a value that should be a rank needs no ranks to be tested. Check that calls make it smaller and that the next smaller normal term is passed; a wrong rule fails on hydras with three or four points.*
+
+## 35. Checks of the tenth climb
+
+Lean: official build here of `RoadFootIndexSize`, in no root file, no sorry. Axioms of `size_lt`, `le_size`, `size_lim`, `size_countable`, `size_map`, `ex_fix`, `fix_ct` (printed on the T14): propext, Classical.choice, Quot.sound. Section 31 is corrected: the name ψ₀(Ω_κ) holds only up to λ.

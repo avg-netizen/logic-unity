@@ -44,4 +44,5 @@ Lane D, Claude Opus 5.6, 26 December 2026. Results: `NOTE.md`. Term systems only
 25. **The general statement for n nestings in Lean** (`NOTE.md`, section 27): (i) and (ii) for the top alone. Needs collapses on several levels with parts for each level. Large.
 26. **Labels beyond ω: DONE [Lean], both halves, all labels κ from any well-order**, `NOTE.md`, section 31: 0(κ), and the whole hydra with labels below κ, against the terms D_0 a with indices below κ.
 27. **A top that is not finite:** a leaf that chooses the number of rows, against L nested once more. Small. By `rank_start` in Lean for K = 0 if the types may come from ω.
-28. **The term of a hydra that is not normal**, for any labels, as in section 24 for finite ones. By section 31 its rank is at most that of a normal one; which one? Medium.
+28. **The term of a hydra that is not normal**, for any labels. *Rule found and tested, not proved*, `NOTE.md`, section 34. Next: a proof that calls make the term smaller. Medium to large.
+29. **The size as a function of the label. DONE [Lean]**, first fixed point ψ₀(Ω_{Ω₁}) [hand], `NOTE.md`, section 33.
