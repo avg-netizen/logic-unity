@@ -66,7 +66,7 @@ theorem Dat.pos (X : Dat Λ B L D σ) {r : Ordinal.{0}} (hr : r ∈ L) (h : r �
 theorem next_pos [WellFoundedLT G] (h : ResP PM R) (hS : Gap S) (N : Num Λ rk) (X : Dat Λ B L D σ) {γ₁ γ : Pt G} {t₁ : Nm G} (hw : Wf S Λ rk t₁)
     (hγ : γ ∈ I B L D γ) (h1 : γ₁ ∈ I B L D γ₁) (l : γ₁ < γ) (eb : blk γ₁ = blk γ) (h2 : Lp σ γ₁ (lp t₁)) (np : ∀ a, γ ≠ v a 0)
     (nc : ∀ x, x ≠ 0 → x ≤ blk γ → z (blk γ) x ⊥ ≤ γ₁ → n (blk γ) < γ) :
-    ∃ π, Pok S Λ π ∧ ex Λ rk (lp t₁) < ex Λ rk (some π) ∧ (∀ k, (∀ r ∈ L, σ r < k) → ∀ x, π = .lb x → x < k) ∧ 
+    ∃ π, Pok S Λ π ∧ ex Λ rk (lp t₁) < ex Λ rk (some π) ∧ (∀ k, (∀ r ∈ L, σ r < k) → ∀ x, π = .lb x → x < k) ∧
       (∀ b, Q R (v b 0) γ → Q R (v b 0) (pt (blk γ) (some π))) ∧
       Lp σ γ (some π) ∧ ok (pt (blk γ) (some π)) ∧ ∃ hat : G → G,
         (∀ d ∈ D, γ₁ < z (blk γ) 0 d → z (blk γ) 0 d ≤ γ → ∀ m, lp t₁ = some (.g m) → m < hat d) ∧

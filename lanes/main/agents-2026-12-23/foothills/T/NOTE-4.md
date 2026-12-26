@@ -88,6 +88,6 @@ This is done directly in a collapse of F over the order "Iic e₀, then the bloc
 
 ## For the log
 
-- 09:43–10:02 and 11:11–11:35 (between them stopped by a usage limit). **The place of the base with marks is exactly the rank of the word 0 3** [Lean], if the places in the gaps are at most as many as ε₀; such a base exists. So both halves of the bridge between lanes L/T, D and B are in Lean for this base, and below this rank there are chains of every finite length. The step that was open: a limit of blocks with all smaller costs has the cost [Lean]. Seven modules, `RoadFoothillBaseCover` to `RoadFoothillBaseRank`.
+- 09:43–10:02 and 11:11–11:34 (between them stopped by a usage limit). **The place of the base with marks is exactly the rank of the word 0 3** [Lean], if the places in the gaps are at most as many as ε₀; such a base exists. So both halves of the bridge between lanes L/T, D and B are in Lean for this base, and below this rank there are chains of every finite length. The step that was open: a limit of blocks with all smaller costs has the cost [Lean]. Seven modules, `RoadFoothillBaseCover` to `RoadFoothillBaseRank`.
 - Uses lane B `RoadFootRankAll.start_eq`, lane D `RoadFoothillNest`, `-Iter`, `-Epsilon`, lane F `RoadFoothillsRule.rule`.
 - No safeguard stop, nothing refused. Not shown: the upper bound for M over the ordinals, a longer G, the first blocks for lengths 2 and 3.
