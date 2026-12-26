@@ -31,12 +31,14 @@ Source: (own) an idea of this round; (seed) from the order; (here) from older no
 | 3 | Can a gap point code the whole list of demands? | own, from fine structure | L_{ω₂} with constant ω₁ | yes there: a second typical way to S < K | small. **Done by hand** | 4, 5; large |
 | **4** | Binary relations and least copies, copies closed under minimum: is one parameter enough? | own | two parameters with one common neighbour | no: one binary relation is enough for any number of parameters | small. **Done**: no | 4, 5; large |
 | **5** | Collapsing functions given by their graph: when is S = K? | own | ψ weakly increasing and nothing else | exact answer: the last growth of ψ decides. Such ψ are neither total nor above the identity, which is what 1 needs | small. **Done** | 4, 5; large |
-| 6 | The ladder: S₀ = S, S_{n+1} = stage for parameters below S_n; K = sup S_n. Which lengths occur? | own | a system with least copies and S₀ < S₁ < S₂ = K; the examples here have length 1 | all lengths up to ω: no hope for "K is reached in one step" in general. A bound from the arity or closure would be a surprise | medium | large |
-| 7 | The same with + and ω^x beside ψ, as in ordinal notations: does "ψ is constant from some point below S on" still decide? | own | + and a colour for Ω alone: by the reason of outpost 1 equality is expected | no: addition can move the information of ψ(S) into the core, a third reason | medium | large |
+| **6** | The ladder: S₀ = S, S_{n+1} = stage for parameters below S_n; K = sup S_n. Which lengths occur? | own | a system with S₀ < S₁ < S₂ | with monotone thresholds at most one step for each function, and this is sharp; with one function without monotony no finite bound (`NOTE-2.md`, 2) | medium. **Done** | large |
+| **7** | A weakly increasing ψ with + and ω^x beside it: does "ψ is constant from some point below S on" still decide? | own | a third reason for equality through addition | yes, it decides. Addition only moves S: past the last growth of ψ if the language has the functions of the closure (`NOTE-2.md`, 1) | medium. **Done**, half in Lean | large |
 | 8 | How hard is it to decide S = K for computable relations on a fixed order such as (ω+1)·2? | own | build relations for a Π₂ or Σ₃ question into the toy example | complete at some level: no simple test can exist in general, a reason has to come from the system | medium | large |
 | 9 | The same question with games of length n in place of one step (Σₙ in place of Σ₁) | here (the relations ≤ₙ) | does the proof of `par_of_tail` survive two moves? | yes: the reason of outpost 1 covers all finite levels | medium | large |
+| 10 | Finitely many relations, copies closed under minimum: is the ladder finite? | the second climb | a system closed under minimum in which one function is used for two steps | yes: for systems with least copies K is finitely many steps away, whatever they are; no: monotony, not least copies, is what counts | medium | 4, 5; large |
+| 11 | Collapse with a closure richer than the language (x ↦ ε_x inside, only + and ω^x outside): S < K? | the second climb | substitution of a smaller critical value for ψ(S) | yes: "language against closure" is the general rule for collapsing functions | medium | large |
 
-Ranking by insight for the effort: 2 with 4, 1, 5, 3, then the open ones 7, 6, 9, 8.
+Ranking of the open ones: 10, 9, 11, 8.
 
 ## Killed
 
