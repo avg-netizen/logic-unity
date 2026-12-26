@@ -5,7 +5,7 @@
 ## Verdict
 
 1. **The hydra with copies two levels up is solved, but not by cases.** Its rank needs three values per element [Lean, `rank_eq`]. With one value there is no formula for the usual cut, not even with finitely many cases chosen in any way [Lean, `not_finite_cases`].
-2. **The program finds the three-value formula from the steps**, and the way from tool to theorem was short: about 170 lines of Lean.
+2. **The program finds the three-value formula from the steps**, and the way from tool to theorem was short: one Lean module of 248 lines, with the counterexample.
 3. **Finite automata do not help if the proposal is given by maps:** still no computable bound for the table [core in Lean, `right_iff`; the automata by hand].
 4. **They do help if the proposal is given by an order:** then "right" is decidable, and a bound can be computed [criterion in Lean, `order_iff`; decidability by hand from a known theorem].
 5. Whether taking apart always ends is *not* decidable for maps given by automata [hand, memory].
