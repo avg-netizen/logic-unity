@@ -184,4 +184,4 @@ One round, reports by 06:45; order: `foothills/BRIEF.md`. The five steps under "
 | C | names from presentations (CROSS-ROOT) | `foothills/C` | running |
 | D | counts by reflection (orders 3 and more) | `foothills/D` | running |
 | E | first stage against stage with parameters (CLOSURE) | `foothills/E` | running |
-| F | least solutions and equal pictures (MIXED-MINIMA, RECOVER) | `foothills/F` | running |
+| F | least solutions and equal pictures (MIXED-MINIMA, RECOVER) | `foothills/F` | done 05:01: least solutions exist in every box exactly if minima of solutions are solutions (`least_iff`); "few minimal solutions" can be destroyed by one comparison (`two_not_compare`); two commuting maps can agree on all pictures with two points and differ on three (`two_points`, `three_points`) [Lean, statements and axioms checked]; pictures of one map listed [hand, no second reader] |
