@@ -78,4 +78,4 @@ The first factor has a shorter term. For the second use (A), for the third (B); 
 - *Limits.* The older proofs took xₖ = the first point after max(yₖ, aₖ) with loss γ_{aₖ}, and said that (yₖ, xₖ) has the type of M, "whatever yₖ is". If aₖ > yₖ this is not an instance of the lemma; there is an extra piece (yₖ, yₖ′]. The absorption (1) repairs it.
 - *Bases.* They compared runs over two bases by their types alone. One needs that the *run* over (x, γ[x]] does not depend on x, that is, layers.
 
-The statement has not changed, and neither has any theorem that uses it.
+The statement here is a little stronger than in `NOTE-5.md`: y need not be closed, similar parameters are defined, and layers are added. No theorem that uses the lemma changes.
