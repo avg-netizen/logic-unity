@@ -161,10 +161,10 @@ theorem cert_part (hv : N.E v) (k : CertM N v) : CertM S v := by
   obtain ⟨α, C⟩ := k
   have αE : ∀ l, N.E (α l) := fun l => (hN.lin.s _ _ (C.lt l)).1
   have e : ∀ l, rs N (α l) = rs S (α l) := fun l => rs_part h hS hN (αE l)
-  refine ⟨α, C.dt, fun l => (h.lt _ _ hv).2 (C.lt l), fun l l' q => (h.lt _ _ (αE l')).2 (C.mo l l' q), fun x q => ?_, fun l => e l ▸ (C.sub l).trans h, fun l V₀ hd hn st => ?_⟩
+  refine ⟨α, C.dt, fun l => (h.lt _ _ hv).2 (C.lt l), fun l l' q => (C.mo l l' q).imp_right (h.lt _ _ (αE l')).2, fun x q => ?_, fun l => e l ▸ (C.sub l).trans h, fun l V₀ hd hn st => ?_⟩
   · obtain ⟨l, hl⟩ := C.cof x ((h.lt _ _ hv).1 q)
     exact ⟨l, (h.lt _ _ (αE l)).2 hl⟩
-  · obtain ⟨l', hl', q⟩ := C.ex l V₀ (fun q => hd (h.sub _ q)) (fun x hx q => hn x hx (h.sub _ q)) (by rw [e l]; exact st)
+  · obtain ⟨l', hl', q⟩ := C.ex l V₀ (fun q => hd ((h.lt _ _ hv).2 q)) (fun x hx q => hn x hx ((h.lt _ _ hv).2 q)) (by rw [e l]; exact st)
     refine ⟨l', hl', q.imp ?_ fun q => by rw [← e l']; exact q⟩
     rintro ⟨g, dg, rg, hg⟩
     refine ⟨g, dg, by rw [← e]; exact rg, fun x hx y hy => ?_⟩

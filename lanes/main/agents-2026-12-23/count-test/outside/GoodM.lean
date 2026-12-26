@@ -64,14 +64,14 @@ theorem rs_sub (hS : Lw S) (hL : LinS S) (h : ∀ x l, S.lt x v → ¬ S.G x →
     fun x hx => ⟨fun k => ⟨k, hx.2⟩, And.left⟩, fun x l hx hg k => rs_PT.2 ⟨(hS.s1 _ _ k).2.1, h x l hx.2 (fun q => hg ⟨q, hx.2⟩) k⟩⟩
 
 /-- **A certificate for v** (compare `Cert`): initial parts of S, increasing to v, such that each task that may stand above a part is realized above it in a later part, or is illegal
-over a later part. The names in the task are not points of S. -/
+over a later part. The names in the task are not points below v. -/
 structure Crt (S : Sr (Num M)) (v : Num M) (α : Num M → Num M) : Prop where
   dt : Dt₁ α
   lt : ∀ l, S.lt (α l) v
-  mo : ∀ l l', below l l' → S.lt (α l) (α l')
+  mo : ∀ l l', below l l' → α l = α l' ∨ S.lt (α l) (α l')
   cof : ∀ x, S.lt x v → ∃ l, S.lt x (α l)
   sub : ∀ l, SubM (rs S (α l)) S
-  ex : ∀ l V₀, ¬ S.E (Ops.cp 0 V₀) → (∀ x, nw V₀ x → ¬ S.E x) → StaM (rs S (α l)) V₀ → ∃ l', Le l l' ∧
+  ex : ∀ l V₀, ¬ S.lt (Ops.cp 0 V₀) v → (∀ x, nw V₀ x → ¬ S.lt x v) → StaM (rs S (α l)) V₀ → ∃ l', Le l l' ∧
     ((∃ g, Dt₁ g ∧ Rl (rs S (α (succ l'))) V₀ g ∧ ∀ x, nw V₀ x → ∀ y, S.lt y (α l) → S.lt y (g x)) ∨ ¬ LegM (rs S (α l')) V₀)
 def CertM (S : Sr (Num M)) (v : Num M) : Prop := ∃ α, Crt S v α
 
@@ -82,7 +82,7 @@ theorem Crt.fin {α : Num M → Num M} (h : Crt S v α) (hD : DnS S) (hL : LinS 
   obtain ⟨b, hb⟩ := bd_l e
   refine ⟨b, fun x hx => ?_⟩
   obtain ⟨i, hi, rfl⟩ := (mem_pl _ _).1 hx
-  exact hL.tr _ _ _ (e2 i hi) (h.mo _ _ (lt_tr _ _ _ (lt_sg _) (hb i (by rw [e1]; exact hi))))
+  exact (h.mo _ _ (lt_tr _ _ _ (lt_sg _) (hb i (by rw [e1]; exact hi)))).elim (fun q => q ▸ e2 i hi) fun q => hL.tr _ _ _ (e2 i hi) q
 
 /-- **Lemma 3.** -/
 theorem good_ref (hD : DnS S) (hS : GdM S) (hW : WfM S) (Fr : Fre S) (hC : ∀ v, S.G v → CertM S v) (h1 : ∀ a b, ¬ S.G a → S.R1 a b → Ref1 S a b) (h2 : ∀ a b, S.R2 a b → Ref2 S a b ∧ Up S a b) :
@@ -109,7 +109,7 @@ theorem good_ref (hD : DnS S) (hS : GdM S) (hW : WfM S) (Fr : Fre S) (hC : ∀ v
   have GE : ∀ g, Ops.mem g G → S.E g := fun g hg => by obtain ⟨y, k, rfl⟩ := (hG g).1 hg; exact r.E _ k
   obtain ⟨L, hL⟩ := uni_ex F H
   obtain ⟨l, hl⟩ := C.fin hD LS L fun x hx => ((hL x).1 hx).elim (fun hx => hP x ((hF x).1 hx)) (hH x)
-  have mo : ∀ {i j x}, Le i j → S.lt x (α i) → S.lt x (α j) := fun h k => h.elim (fun e => e ▸ k) fun h => LS.tr _ _ _ k (C.mo _ _ h)
+  have mo : ∀ {i j x}, Le i j → S.lt x (α i) → S.lt x (α j) := fun h k => h.elim (fun e => e ▸ k) fun h => (C.mo _ _ h).elim (fun q => q ▸ k) fun q => LS.tr _ _ _ k q
   have Fl : ∀ x, Ops.mem x F → S.lt x (α l) := fun x hx => hl x ((hL x).2 (.inl hx))
   -- the task of the facts of S on G
   obtain ⟨d, -, hd⟩ := Fr c
@@ -130,7 +130,7 @@ theorem good_ref (hD : DnS S) (hS : GdM S) (hW : WfM S) (Fr : Fre S) (hC : ∀ v
   have Fw : ∀ x, Ops.mem x F → ¬ nw V₀ x := fun x hx k => nV x k (LS.s _ _ (Fl x hx)).1
   have tV : Tw V₀ := ⟨fun x t k => by obtain ⟨g, s, q, rfl, -⟩ := (tk.t1 _ _).1 k; exact wm g q.1, fun x y k => by obtain ⟨g, g', q, rfl, rfl⟩ := (tk.t2 _ _).1 k; exact ⟨wm g q.1, wm g' q.2.1⟩,
     fun x y k => by obtain ⟨g, q, rfl⟩ := (tk.tx _ _).1 k; exact ⟨Fw x q.1, wm g q.2.1⟩⟩
-  obtain ⟨l', hl', ⟨g, dg, rg, ga⟩ | il⟩ := C.ex l V₀ (by rw [tk.c0]; exact hd) nV (sta l (.inl rfl))
+  obtain ⟨l', hl', ⟨g, dg, rg, ga⟩ | il⟩ := C.ex l V₀ (by rw [tk.c0]; exact fun q => hd (LS.s _ _ q).1) (fun x hx q => nV x hx (LS.s _ _ q).1) (sta l (.inl rfl))
   · -- the task is realized below c
     have rS := (C.sub (succ l')).rl' (rs_laws hS.laws LS _) tV rg
     obtain ⟨θ, dθ, θ1, θ2⟩ := dt_ite (P := fun x => Ops.mem x G) (Dn.rel₂ dn_mem (.last _) (.const _ _)) (dt_comp dg drG) (g := fun x => x) (show Dt₁ fun x : Num M => x from Dt.last (Cx.nil M))
