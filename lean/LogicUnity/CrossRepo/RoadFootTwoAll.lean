@@ -10,6 +10,7 @@ at most `m i` points of kind at least `i`.
 * `start_rank`, `start_rank'`: if each `m i` is 0 or at least 2, then the word 0 N has the same rank as in the system in which the kinds
   with `m i = 0` stop at the parent and all others have no bound. So all bounds from 2 on, finite or not, give the same.
 * `start_less`: less reach, no greater rank, for the words 0 N and such greater bounds.
+* `start_ge`, `count_ge`: the estimates from below hold whatever the other kinds do, also with bounds 1.
 * `count_two`: only the number of kinds with a bound of at least 2 counts (`RoadFootReachCount.count` for these bounds).
 
 *The order* `E`: behind each point of the smaller word there stands in the greater one another point of the same kind; and contents may
@@ -417,8 +418,26 @@ theorem zero_out {q C C'} (h : CE q C C') : ∀ {P j B S X'} (k D), C = (P, j) :
     subst h
     obtain ⟨V, r, e'⟩ := ih k D rfl (.wrap T X' hp e)
     exact ⟨V, (dup _ _ _ _).trans r, e'⟩
+/-- The smaller leaf stops at the parent, the greater one passes the points `A`: this lifts the contents. -/
+theorem lifted {S S' i} {A : Ctx} (hS : E none S S') (hA : ∀ f ∈ A, i ≤ f.2) : ∀ k D,
+    ∃ X, (plug D (it S' i A (k + 2)) ⟶* plug D (pt X 0 nil)) ∧ E none (it S i [] k) X := by
+  intro k
+  induction k with
+  | zero =>
+    intro D
+    refine ⟨pt S' i nil, ?_, .ins _ _ hS⟩
+    obtain ⟨N1, l1, N2, hN⟩ := plug_pt A S' i (plug A S')
+    change plug D (pt S' i (plug A (pt S' i (plug A S')))) ⟶* _
+    rw [hN]; exact spare _ _ _ _ _ _
+  | succ k ih =>
+    intro D
+    obtain ⟨X, r, e⟩ := ih (A ++ ((S', i) :: D))
+    obtain ⟨V, r', e'⟩ := out (m := m) (CE.wraps hA) ((S', i) :: D) (.of i e)
+    refine ⟨pt (pt S' i V) i V, ?_, .pt V hS e'⟩
+    rw [plug_app] at r
+    exact (r.trans r').trans (dup _ _ _ _)
 /-- Each call without a bound is answered with the bounds `m`, and one spare leaf is left. -/
-theorem sim {I : Set ℕ} (hI : ∀ i ∈ I, 2 ≤ m i) (h0 : ∀ i ∉ I, m i = 0) {w v w'} (h : Step (Max I) w v) (e : E (some 0) w w') :
+theorem sim {I : Set ℕ} (hI : ∀ i ∈ I, 2 ≤ m i) {w v w'} (h : Step (Max I) w v) (e : E (some 0) w w') :
     ∃ V, (w' ⟶* pt V 0 nil) ∧ E (some 0) v V := by
   cases h with
   | top =>
@@ -453,23 +472,22 @@ theorem sim {I : Set ℕ} (hI : ∀ i ∈ I, 2 ≤ m i) (h0 : ∀ i ∉ I, m i =
       exact ⟨V3, (((r.trans (r1 C')).trans r2).trans r3).trans r4, e5⟩
     · obtain rfl : A = [] := h.1 q
       obtain ⟨C'', S', Z', r1, c', eS, _⟩ := pl (m := m) eY rfl c (.inr rfl)
-      obtain ⟨V, r2, e2⟩ := short (m := m) (i := i) (q0 := 0) eS .nil (by simp) k C'' (ike 0 B) (by simp)
-      obtain ⟨V3, r4, e5⟩ := out (m := m) c' [] e2
-      rw [List.append_nil] at r4
-      have b : Bd m (i + 1) [] C'' := ⟨by simp, by simp, fun _ _ _ _ => by rw [h0 _ q]; simp⟩
-      refine ⟨V3, ((((r.trans r1).trans (erase' (ex_bd m) _ _ _ _)).trans ?_).trans r2).trans r4, e5⟩
-      exact .single (.go [] C'' S' i (k + 2) b)
+      obtain ⟨A', B', rfl, hb⟩ := ex_bd m (i + 1) C''
+      obtain ⟨X, r2, e2⟩ := lifted (m := m) (i := i) eS (fun f hf => (Nat.le_succ i).trans (hb.1 f hf)) k (A' ++ B')
+      obtain ⟨V, r3, e3⟩ := out (m := m) c' [] (.of _ e2)
+      rw [List.append_nil] at r3
+      exact ⟨V, ((((r.trans r1).trans (erase' (ex_bd m) _ _ _ _)).tail (.go A' B' S' i (k + 2) hb)).trans r2).trans r3, e3⟩
 end way
 
 /-! ## The ranks -/
 section ranks
 variable {m : ℕ → ℕ∞}
-/-- **Two points of reach are enough, for all kinds.** `I` is the set of kinds without a bound; for `m` these kinds have a bound of at
-least 2, the others stop at the parent in both systems. -/
-theorem rank_le {I : Set ℕ} (hI : ∀ i ∈ I, 2 ≤ m i) (h0 : ∀ i ∉ I, m i = 0) {w w'} (e : E (some 0) w w') (h : Acc (Dn (Bd m)) w') :
+/-- **Two points of reach are enough, for all kinds.** `I` is the set of kinds without a bound, the others stop at the parent; for `m`
+the kinds in `I` have a bound of at least 2, and nothing is asked of the others. -/
+theorem rank_le {I : Set ℕ} (hI : ∀ i ∈ I, 2 ≤ m i) {w w'} (e : E (some 0) w w') (h : Acc (Dn (Bd m)) w') :
     ∃ a : Acc (Dn (Max I)) w, a.rank ≤ h.rank := by
   refine RoadFootTwoEnough.le_of_sim (E (some 0)) (fun w v w' s e => ?_) e h
-  obtain ⟨V, r, e'⟩ := sim hI h0 s e
+  obtain ⟨V, r, e'⟩ := sim hI s e
   exact ⟨V, TransGen.tail' r (.top V), e'⟩
 /-- The word 0 N with N = n + 2: a leaf of kind n + 1 on a point of kind 0. -/
 def start (n : ℕ) : F := pt nil 0 (pt nil (n + 1) nil)
@@ -496,21 +514,23 @@ theorem start_step {I n w v} (h : Step (Max I) w v) (e : w = start n) : ∃ k, v
       by_cases q : i + 1 ∈ I
       · have := (h.2 q).1 (nil, 0) (by simp); simp at this
       · exact absurd (h.1 q) (by simp)
-/-- **A bound from 2 on is as good as none.** If each kind has a bound that is 0 or at least 2, then each word 0 N has the same rank as
-in the system in which the kinds with bound 0 stop at the parent and all others go down to the first point of smaller kind. -/
-theorem start_rank (h : ∀ i, m i = 0 ∨ 2 ≤ m i) (n) (a : Acc (Dn (Max {i | m i ≠ 0})) (start n)) (b : Acc (Dn (Bd m)) (start n)) :
-    b.rank = a.rank := by
-  refine le_antisymm (rank_reach (bd_free fun i hi => by simpa using hi) a).2 ?_
-  refine (le_of_lt (fun v s b => ?_) b).2
+/-- From below, for arbitrary bounds on the kinds outside `I`. -/
+theorem start_ge {I : Set ℕ} (hI : ∀ i ∈ I, 2 ≤ m i) (n) (b : Acc (Dn (Bd m)) (start n)) :
+    ∃ a : Acc (Dn (Max I)) (start n), a.rank ≤ b.rank := by
+  refine le_of_lt (fun v s b => ?_) b
   obtain ⟨k, rfl⟩ := start_step s rfl
   obtain ⟨V, r, e⟩ := short (m := m) (S := nil) (S' := nil) (i := n) (q0 := 0) (.bot _) .nil (by simp) k [(nil, 0)] 0 (by simp)
   have b0 : Bd m (n + 1) [] [(nil, 0)] := ⟨by simp, by simp, fun f B' e k => by cases e; simp at k⟩
   have t : TransGen (Step (Bd m)) (start n) (pt (pt nil 0 V) 0 V) :=
     TransGen.trans_left (.single (.go [] [(nil, 0)] nil n (k + 2) b0)) (r.trans ((dup nil 0 [] V).tail (.top _)))
   obtain ⟨c, l⟩ := rank_trans b t
-  obtain ⟨d, l'⟩ := rank_le (I := {i | m i ≠ 0}) (fun i hi => (h i).resolve_left hi) (fun i hi => by simpa using hi)
-    (w := pt nil 0 (it nil n [] k)) (.of _ (.pt V (.bot _) e)) c
+  obtain ⟨d, l'⟩ := rank_le hI (w := pt nil 0 (it nil n [] k)) (.of _ (.pt V (.bot _) e)) c
   exact ⟨d, l'.trans_lt l⟩
+/-- **A bound from 2 on is as good as none.** If each kind has a bound that is 0 or at least 2, then each word 0 N has the same rank as
+in the system in which the kinds with bound 0 stop at the parent and all others go down to the first point of smaller kind. -/
+theorem start_rank (h : ∀ i, m i = 0 ∨ 2 ≤ m i) (n) (a : Acc (Dn (Max {i | m i ≠ 0})) (start n)) (b : Acc (Dn (Bd m)) (start n)) :
+    b.rank = a.rank :=
+  le_antisymm (rank_reach (bd_free fun i hi => by simpa using hi) a).2 (start_ge (fun i hi => (h i).resolve_left hi) n b).2
 theorem image (X) : ∃ X', E none X X' := by
   induction X with
   | nil => exact ⟨nil, .bot _⟩
@@ -534,6 +554,22 @@ theorem start_less {m' : ℕ → ℕ∞} (h : ∀ i, m i ≤ m' i) (h' : ∀ i, 
   rw [start_rank' h']
   exact (rank_reach (bd_free fun i hi => by
     have := h i; rw [show m' i = 0 by simpa using hi] at this; exact le_antisymm this zero_le) _).2
+/-- From below, for arbitrary bounds on the other kinds: if the `K` kinds in `s` have a bound of at least 2, then each word of the
+unlimited system with kinds at most `K` has at most the rank of some word. -/
+theorem count_ge (s : Finset ℕ) (h0 : 0 ∉ s) (h1 : ∀ i ∈ s, 2 ≤ m i) (b) (hb : RoadFootReachCount.Kd s.card b) :
+    ∃ w, (ends b).rank ≤ (ends_bd m w).rank := by
+  classical
+  let t : ℕ → ℕ∞ := fun i => if i ∈ s then ⊤ else 0
+  have e : Bd t = RoadFootReachMono.Max (s : Set ℕ) := by
+    ext i A B
+    exact bd_max (fun i q => if_neg q) (fun i q => if_pos q) i A B
+  obtain ⟨w, hw⟩ := (RoadFootReachCount.count s h0 t (fun i hi => by simp [t, hi])).1 b hb
+  obtain ⟨w', hw'⟩ := image w
+  have H := rank_le (I := (s : Set ℕ)) h1 (.of 0 hw') (ends_bd m w')
+  rw [← e] at H
+  obtain ⟨x, l⟩ := H
+  obtain ⟨y, l'⟩ := hw x
+  exact ⟨w', l'.trans l⟩
 /-- **Only the number of kinds with a bound of at least 2 counts**, if the others stop at the parent. The ranks lie between those of
 the unlimited system with kinds at most `s.card` and with kinds at most `s.card + 1`. -/
 theorem count_two (s : Finset ℕ) (h0 : 0 ∉ s) (h1 : ∀ i ∈ s, 2 ≤ m i) (h2 : ∀ i ∉ s, m i = 0) :
@@ -550,7 +586,7 @@ theorem count_two (s : Finset ℕ) (h0 : 0 ∉ s) (h1 : ∀ i ∈ s, 2 ≤ m i) 
   · intro b hb
     obtain ⟨w, hw⟩ := a b hb
     obtain ⟨w', hw'⟩ := image w
-    have H := rank_le (I := (s : Set ℕ)) h1 h2 (.of 0 hw') (ends_bd m w')
+    have H := rank_le (I := (s : Set ℕ)) h1 (.of 0 hw') (ends_bd m w')
     rw [← e] at H
     obtain ⟨x, l⟩ := H
     obtain ⟨y, l'⟩ := hw x
