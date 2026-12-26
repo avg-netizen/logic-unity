@@ -91,6 +91,8 @@ With the lemma, section 4 of `NOTE-4.md` applies: the points in all K_m are ≤�
 
 **Added later.** The lowering of labels is in Lean for a variant of M, on named points and with marks at the ends of the free points (`../T/NOTE-2.md`; `lowering`, `lower_labels`). For M itself it remains by hand.
 
+**Added later (third climb of T).** 3.5 has a gap: different γ can have the same least power (if a power g reaches g + s, then who reaches g reaches g + s), so v need not be increasing, and in 3.3 the ordinals are indices of names, not all of losses. The statement of 3.5 stands: `rank_M` proves in Lean that α is at least the rank of the word 0 3 (`../T/NOTE-3.md`, section 1).
+
 **What could be wrong.** The whole weight lies on the lowering of labels, that is, on the statement that ≤₁ gives no tie in M. I looked for ties of the kinds that occur elsewhere: a free point that carries a new label (section 2), a point that reaches the end of its block, a power that loses at a given label (this ties a label from above only: it is < z). The lemma says that there are no others. It is the part to check first.
 
 ## 4. A free crossing alone decides nothing
