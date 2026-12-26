@@ -21,6 +21,8 @@ Structures on well-orders in a small language; the *picture set* of a structure 
 | ordinals with their sum, initial segments ω^ξ | a chain of type ω+1, decidable | hand; order Lean |
 | sets of ordinals closed under the sum | the border runs inside: note, sections 1–3 | Lean, hand |
 | sets closed under the sum and x ↦ ω^x | tame with a member below the first fixed point, else possibly wild: note, section 10 | Lean, hand |
+| sets closed under the sum and finitely many Veblen functions, with 0 and 1 | tame exactly for the lists φ_0, …, φ_{n-1} without a gap: note, sections 14–15 | Lean, hand |
+| sets closed under the sum, with a unit and one mark | continuum, antichain; first possible below ω³ | Lean, hand |
 | ω^ξ with marks that look the same from below | countable, wqo | hand |
 | sets closed under the sum, with a unit and infinitely many marks | continuum, antichain | Lean |
 
@@ -35,9 +37,9 @@ Structures on well-orders in a small language; the *picture set* of a structure 
 ## Outposts, ranked
 
 1. **Submonoids of the ordinals**: how many picture sets? Source: the whole of ω^ξ is tame, two maps are wild. Test: ω², then ω³. *Climbed.*
-2. **Marks that look the same from below**: does a mark ever destroy tameness? *Answered: no for one-place maps and for ω^ξ with sums; yes for sets closed under sums, even with a unit (section 11). Open: finitely many marks.*
+2. **Marks that look the same from below**: does a mark ever destroy tameness? *Answered: no for one-place maps and for ω^ξ with sums; yes for sets closed under sums, even with a unit (section 11). One mark is enough for the bad case (section 16).*
 3. **Pictures with one alternation (outpost 8 of F)**. *Dead:* wild for one map on ω, since neighbours are expressible.
 4. **One law, two maps**: is it decidable what occurs? Test: laws whose group is known not to be orderable. Middle; far from the blocked rows.
 5. **Two mixed degrees**: which submonoids without a unit are still tame (section 3, last lines)? Short.
-6. **Closure under other operations** (x ↦ ω^x, fixed points) without closure under parts: does the unit theorem have a counterpart? *Climbed for x ↦ ω^x (section 10).*
+6. **Closure under other operations** (x ↦ ω^x, fixed points) without closure under parts: does the unit theorem have a counterpart? *Climbed (sections 10, 14, 15).*
 7. **Finite pictures themselves** (not the sets) are not wqo already for one map (overlapping chains with triangles at the ends). Does a bound on the overlap repair it? Weak.

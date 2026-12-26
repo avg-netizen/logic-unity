@@ -1,6 +1,6 @@
 # Region H: sums, exponentials and marks, and what a small unit does
 
-First climb: sections 1–8. Second climb: sections 9–13.
+First climb: sections 1–8. Second climb: sections 9–13. Third climb: sections 14–18.
 
 Lean: `lean/LogicUnity/CrossRepo/RoadFoothillsSums.lean`. Scripts with logs: `scratch/border.py` (1,011 tests, 0 bad), `scratch/unit.py` (389,542 pairs, 0 bad). Hand proofs have no second reader. No claim of novelty; a short search did not turn up sections 1–3.
 
@@ -103,7 +103,7 @@ A set I of members of M is a set of marks if for x < y in I and members a, b < x
 
 - **In ω^ξ marks are harmless [hand].** If x ≠ 0 is a mark, not the last one, then x = ω^e: otherwise x = a + b with a, b < x, and the same sum would be y. Conversely any set {ω^e : e ∈ J} is a set of marks. The pictures of (ω^ξ, <, +, I) depend only on the finite words that occur in the line ξ coloured by J, since an increasing map of finitely many exponents that keeps the colour extends to their sums. So there are countably many picture sets, wqo (Higman, Nash-Williams). By section 4 the same holds for every set closed under left differences.
 - **With a unit only they are not** (`marks`, `below`, Lean). For q_1, q_2, … ≥ 2 let M_q contain 0 and all ordinals below ω^ω whose leading coefficient, at degree i ≥ 1, is a sum of copies of q_i and q_i + 1; finite ordinals are free. Mark the least member y_i = ω^i q_i of each degree. A mark swallows every smaller member, so all marks look the same from below. But "some z between a mark y and y + y has z·p = y·(p+1)" holds exactly if p ≥ 2 is one of the q_i. So there are continuum many picture sets with marks, an antichain, while without the marks all of these with infinitely many degrees have the pictures of ω^ω, by the unit theorem.
-- **One mark is enough to destroy wqo:** with one degree i = 1 and q_1 = 2, 3, 4, … this gives an infinite antichain. Whether one mark (or finitely many) can give uncountably many picture sets in a set with a unit is open here; a sketch for one mark points to "countably many", but it is not a proof.
+- **One mark is enough to destroy wqo:** with one degree i = 1 and q_1 = 2, 3, 4, … this gives an infinite antichain. One mark can even give continuum many picture sets in a set with a unit: section 16. (An earlier sketch pointed to "countably many"; it was wrong.)
 
 The reason: without marks the unit theorem may replace a member by a multiple. A mark is a second unit, fixed from above and not from below, and multiples of it are no longer free. What saves the case of ω^ξ is that the mark is the least ordinal of its degree and all others of that degree are measured by it.
 
@@ -119,4 +119,61 @@ General languages only; nothing here was tried on the cores of the summits.
 ## 13. Dead ends and what is left
 
 - "A set closed under sums and x ↦ ω^x needs 1 or some unit": false (`self_copy`).
-- Left: finitely many marks with a unit (countable or not); the missing case of section 10; several operations at once (x ↦ ε_x and so on), where one expects a member below the first fixed point of each operation, and nothing was checked.
+- Left after the second climb: finitely many marks with a unit (now section 16); several operations at once (now section 14); the missing case of section 10.
+
+# Third climb
+
+Lean: `RoadFoothillsVeb.lean`, `RoadFoothillsOneMark.lean`. Script: `scratch/veb.py` (three functions, 1,199,107 tests, 0 bad).
+
+φ_0(x) = ω^x, φ_1(x) = ε_x, and φ_a lists the common fixed points of all φ_b with b < a.
+
+## 14. Sums and φ_0, …, φ_{n-1}: tame
+
+**The shift** (`S_lt`, `S_add`, `S_veblen`, Lean). Let g < ω^g. Writing g for the argument 0 at every depth is a map of all nonzero ordinals into the ordinals that keeps order, sums and *every* function φ_a at once, fixed points included. So (`shift`) every nonempty set closed under sums and the φ_a with a < m, m ≥ 1, contains a copy of all nonzero ordinals below φ_m(0). The answer to "does it contain its own copy of the least one" is yes, without any further hypothesis, for every m, infinite m included.
+
+**Theorem [hand, the map tested].** Let M be nonempty and closed under sums and φ_0, …, φ_{n-1}, n ≥ 1. Call the common fixed points of these functions, that is, the values of φ_n, atoms. Let k be the number of atoms in M (ω if infinite). If M has no atom, or a member below its first atom, then M has the pictures of φ_n(k), with or without 0 according to whether 0 ∈ M. The pictures contain the exact graphs of all n functions. So there are two chains of picture sets.
+
+*From φ_n(k) into M:* the shift with g below the first atom of M, or g = 0 if 0 ∈ M; the i-th atom goes to the i-th atom of M.
+
+*From M into φ_n(k):* let F ⊆ M be finite and W the set of F and all arguments in the normal forms, at every depth. Here every ordinal is a sum of terms φ_a(b) with b < φ_a(b), a < n, and of atoms. Define ν on W from below. An atom in F goes to the next atom. An atom outside F goes to 1 + the largest value so far (0 if there is none). A sum goes to the sum of the terms φ_a(ν(b)), and of φ_{n-1}(ν(w)) for an atom w among its summands. Comparison of φ_a(b) and φ_c(d) uses only the order of b, d and the two values (a = c: b < d; a < c: b < φ_c(d)), so ν is strictly increasing. An atom w as a summand goes to a value of the highest function, so it is still fixed by all lower ones; that it is no longer fixed by φ_{n-1} is not seen, since w ∉ F. Exactness as in section 10. ∎
+
+*Decidable [hand]:* as in section 10. After merging, at most 2|F| + 1 summand values are left, each φ_a(b) with b a member or a hidden argument. The order of all of these, the levels a, and the coefficients at the summand 1 decide everything. A hidden argument can be put at a + 1, …, a + m above the largest member or summand value below it. There is always room unless the next one is a member that differs from a first at the summand 1; that is a linear condition.
+
+So "a member below the first fixed point of each function" may be replaced by the weaker "a member below the first *common* fixed point".
+
+If the first member is an atom, the example of section 10 works with φ_n(0) in place of ε₀, so this case can be wild.
+
+## 15. Which lists of functions: nothing may be left out
+
+**`wild` [Lean].** Let c ≥ 1 be a level that is not in the list L, let a ∈ L be the next level above c, and let all levels below c be in L. For D ⊆ ℕ close 0 and the points φ_c(φ_a(d) + 1), d ∈ D, under sums and the functions of L. Then "some x between φ_a(d) and φ_a(d+1) is fixed by all φ_b, b < c" holds exactly for d ∈ D. The numbers d can be named, since 0 is a member. So there are continuum many picture sets, an antichain.
+
+Smallest case: **ω^x and φ_2, without ε_x.** The set contains 0, all functions are normal, all values are indecomposable, and still every set of numbers can be written in.
+
+If φ_0 itself is missing [hand]: let a be the least level of L, close 0, 1 and the points ω^{φ_a(d)+1}, d ∈ D, and ask for x between φ_a(d) and φ_a(d+1) with φ_a(d) + x = x.
+
+**So for a finite list L of levels: the closed sets that contain 0 and 1 have only countably many picture sets if and only if L is empty or L = {0, …, n-1}.** (Empty: the unit theorem.)
+
+*General lists of normal functions.* The proof in section 14 needs three things of f_0, …, f_{n-1}: values are indecomposable for sums; f_j has its values among the common fixed points of the earlier ones; and nothing is left out, that is, an indecomposable ordinal that is not a common fixed point of all is a value f_j(b) with b below it. These three force f_j = φ_j: the values of f_0 must be all indecomposables, those of f_{j+1} all common fixed points of f_0, …, f_j, and a normal function is given by its values. So the theorem is about the Veblen functions and nothing else; other lists need another proof or fail.
+
+*A failure of another kind [hand]:* **ω^x and x ↦ ω·x.** On exponents the second function adds 1 from the left, so it hides a constant. Let M consist of the ordinals 0 < x < ε₀ with even finite part, and of those with odd finite part, not finite, whose least positive exponent is a natural number i ∈ D. M is closed under sums, ω^x and ω·x, and 2 is a member, below all fixed points. 2 is the only s with ω·s < ω^s < ω·ω·s; from it all ω^i, i ≥ 2, are named; and "some z with ω^i < z < ω^i + 2" holds exactly for i ∈ D. Continuum many. With 0 or 1 in the set this cannot happen, for then all ordinals below ε₀ are members. So the small member must also measure the constants inside the functions.
+
+## 16. One mark is enough to be wild, in spite of a unit
+
+**`one_mark`, `below` [Lean].** For D ⊆ {1, 2, …} let M consist of all finite ordinals, all ωa + r with a, r ≥ 1, and all ω²n + ωa + r with n ≥ 1 and (r ≥ 1 or a ∈ D). M is closed under addition and contains 1. The mark is y = ω + 1, the least infinite member; it swallows all smaller members. Say that x is small if x < u + y and x + y = u + y + y for some member u. For y + x = x this means x = ω²n + ωa with a ∈ D. Then "x and z are small and z + y = x + y·(j+1)" says that j is a difference of D. So one mark gives continuum many picture sets, an antichain, while without the mark all these sets have the pictures of ω³.
+
+Why: y has a last piece 1 that is as small as the unit. Members without that piece are smaller than they should be, and y, being fixed, measures where they are.
+
+**Below ω² this cannot happen [hand].** A subset of ω² closed under addition with a nonzero finite member is finitely generated: the tails of the members with leading coefficient c form a finitely generated set over the finite members, they grow when a fixed leading coefficient is added, and such growing sequences stop. So there are only countably many such sets, with any finite number of named points. The border is again between ω² and ω³.
+
+## 17. The idea for others, third version
+
+Three questions, sharper.
+1. *Smallest piece:* is there a member as small as the smallest hidden piece, constants inside the operations included?
+2. *Nothing left out:* is every ordinal below the first common fixed point either a sum of smaller ones or a value of an operation at a smaller one? A skipped level can be used to write, and 0 does not help against that.
+3. *Nothing singled out:* every named or marked point is a ruler that cannot be stretched. One is enough to read positions, unit or not. Closure under left differences makes marks harmless.
+
+## 18. Dead ends and what is left
+
+- "One mark leaves only countably many": false (section 16).
+- "A member below the first fixed point of each function is enough for any two normal functions": false, for two reasons (section 15).
+- Left: marks together with φ_0, …, φ_{n-1} and 0, where closure under the parts of normal forms holds below the first atom and marks could be harmless; functions with two arguments that are not named level by level; infinite lists of levels with a gap at a limit.
