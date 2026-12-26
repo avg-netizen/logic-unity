@@ -1,6 +1,6 @@
 # Region U: a list for order 1
 
-26 December 2026, lane F. Claim `foothills-u`. Order 1 only; orders 2 and 3, labelled patterns, E and I are not treated. Proofs in `NOTE.md`, `NOTE-2.md`; Lean: `RoadFoothillsMinimal`, `RoadFoothillsPowers`, `RoadFoothillsSlots`, `RoadFoothillsSharp`.
+26 December 2026, lane F. Claim `foothills-u`. Order 1 only; orders 2 and 3, labelled patterns, E and I are not treated. Proofs in `NOTE.md`, `NOTE-2.md`, `NOTE-3.md`; Lean: `RoadFoothillsMinimal`, `-Powers`, `-Slots`, `-Sharp`, `-Height`, `-Heads`, `-Sums`, `-Few`.
 
 | Question | Answer | Grade |
 |---|---|---|
@@ -10,15 +10,20 @@
 | What replaces `picture` | the least covering is exact, over every base of terms in generators | Lean |
 | Copying of n points at a time, order alone | exactly right for pictures with n + 1 points | Lean |
 | Place for copying of n points, order alone | ω^{s(n)}, s(n) = rooted trees with at most n nodes; all below ω^ω | hand, computed to n = 9 |
-| Copying of n powers of ω at a time over 0, + | n = 1: φ(ω, 0); all n together: ϑ(Ω^ω) | hand; main step of the upper bound Lean (`full`) |
+| Copying of n powers of ω at a time over 0, + | n = 1: φ(ω, 0); all n together: ϑ(Ω^ω) | hand; upper bound Lean (`full`, `few`) up to the type of the pictures and the size of the classes |
+| Copying of sets with ≤₁-chains of at most h points, order alone and 0, + | no h is enough; the place is the first point of the first chain with h + 1 points | Lean |
+| Its value over 0, + | ω^ω, φ(ω^ω, 0) for h = 1, 2; h − 1 nested collapses, supremum κ* | hand for h ≤ 2 and the supremum, else sketch |
 | All quantifiers, order alone below ω^ω | decidable, even monadic second order | hand |
 
 ## Outposts, ranked
 
 1. **The theory of (ε₀, <, ≤₁) with all quantifiers** (near). Decidable? The single steps ω^ω, ω^(ω^ω), … seem to be (the first by hand, the others as a sketch). First test: are the types of the steps periodic?
-2. **Copying of n points over 0, +** (middle). *Climbed (`NOTE-2.md`):* no finite n is enough; the supremum over n is the small Veblen ordinal ϑ(Ω^ω), far below full copying. Left: the exact place for n = 2 (φ(ω², 0, 0)?), and the five properties for sums in Lean.
-2a. **Bounded length of ≤₁-chains, any number of points** (middle). The true counterpart of a bounded climb in lane B. Over the order alone: towers, supremum ε₀ [sketch]. Over 0, +: is some finite length enough for κ*? First test: length 2, where the room lemma of region L uses only pairs, but `descend` copies a whole term.
+2. **Copying of n points over 0, +** (middle). *Climbed (`NOTE-2.md`):* no finite n is enough; the supremum over n is the small Veblen ordinal ϑ(Ω^ω), far below full copying. Left: the exact place for n = 2 (φ(ω², 0, 0)?).
+2a. **Bounded length of ≤₁-chains** *Climbed (`NOTE-3.md`):* no length is enough; over 0, + each point more in the chain is one more collapse. Left (near): chains counted through the parameters too; the exact values for h ≥ 3.
+2b. **Which bounds on copying keep a fixed number of collapses?** (middle). The number of new powers cuts off nesting, the length of chains cuts off depth. Region T finds rules with exactly n collapses from the side of the base. Is there one measure of a picture that explains both? First test: the place of ≤ₕ for rule M of region T. By `chain_below` chains of every length lie below its place, the Bachmann–Howard ordinal, so there a longer chain is no new collapse.
 3. **∀∃ for order 1** (middle). Copying is a ∀∃ law. Over the order alone: do the list and copying for all n, with least points for definable classes, prove every true ∀∃-statement? Over 0, +, ω^x this is impossible for every computable list already without ≤₁ (region S, section 1).
 4. **Other bases** (near). `exact` for a base given by a dilator: the list is then the theory of the terms, the four laws, and "points that reach further are generators".
 
 Dead end: Catalan numbers for s(n) (ordered forests); only an upper bound.
+
+Dead end: forests of height ≤ h with free labels, ordered as by Higman and Kruskal. Their type is too small from h = 3 on, because the reach of a point is a place in the same picture.
