@@ -4,7 +4,7 @@ import Simplicial
 /-!
 # What the list proves about entries
 
-In a structure that satisfies the list `Calc` a point need not have a "part from `ω ^ p` on", so
+In a structure that satisfies the list `Base` a point need not have a "part from `ω ^ p` on", so
 the entry of a point at `p` is not defined there. But differences of entries are. `numbers` gives
 finitely many points entries in the natural numbers that behave as they should.
 -/
@@ -13,9 +13,9 @@ set_option linter.unusedSectionVars false
 
 namespace LogicUnity.CrossRepo.RoadFoothillsEntries
 
-open RoadFoothillsCalculus Calc
+open RoadFoothillsCalculus Base
 
-variable {N : Type*} [Calc N]
+variable {N : Type*} [Base N]
 
 /-! ### First consequences -/
 
@@ -35,7 +35,7 @@ theorem le_right (x y : N) : x ≤ x + y := by
   have := add_mono (x := x) (nn y); rwa [add_zero'] at this
 theorem lt_right {x y : N} (h : 0 < y) : x < x + y := by
   have := add_lt (x := x) h; rwa [add_zero'] at this
-theorem e_pos (p : N) : 0 < e p := (nn p).trans_lt (lt_e p)
+theorem e_pos (p : N) : 0 < e p := e_pos' p
 theorem e_mono {p q : N} (h : p ≤ q) : e p ≤ e q := by
   rcases eq_or_lt_of_le h with rfl | h
   · exact le_rfl
@@ -66,7 +66,10 @@ theorem lead_unique {x p : N} (h : e p ≤ x) (h' : x < e (p + e 0)) : lead x = 
 
 theorem lead_e (x : N) : lead (e x) = x := lead_unique le_rfl (e_lt _ _ (lt_succ x))
 
-theorem lead_lt {x : N} (h : 0 < x) : lead x < x := (lt_e _).trans_le (lead_spec x h).1
+theorem lead_le {x : N} (h : 0 < x) : lead x ≤ x := (le_e _).trans (lead_spec x h).1
+
+theorem e_le_of_lead {x : N} (h : 0 < x) (h' : lead x = x) : e x = x :=
+  le_antisymm (by have := (lead_spec x h).1; rwa [h'] at this) (le_e x)
 
 /-- Summands on the left do not make smaller. -/
 theorem le_left (d z : N) : z ≤ d + z := by

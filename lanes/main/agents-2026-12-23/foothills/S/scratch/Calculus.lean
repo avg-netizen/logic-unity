@@ -3,17 +3,19 @@ import LogicUnity.CrossRepo.RoadFoothillsTerms
 /-!
 # Ten axioms for order, sums and `x ↦ ω ^ x`
 
-`Calc` is the list. `sound`: the ordinals below `ε₀` satisfy it. That the list proves every universal
-statement that is true there is `RoadFoothillsComplete.complete`.
+`Calc` is the list for the ordinals below `ε₀`. `Base` is the same list with `x < ω ^ x` weakened to
+`x ≤ ω ^ x` and `0 < ω ^ 0`; it is the list for ordinals with fixed points of `x ↦ ω ^ x`.
+`soundAt`, `sound`: the ordinals below `ε_ o` satisfy `Base`, those below `ε₀` satisfy `Calc`. That
+the lists prove every universal statement that is true there is in `RoadFoothillsComplete`.
 -/
 
 namespace LogicUnity.CrossRepo.RoadFoothillsCalculus
 
 open Ordinal
 
-/-- The list. `e x` stands for `ω ^ x`, `sub y x` for the rest of `y` after `x`, `lead x` for its
+/-- The list with fixed points. `e x` stands for `ω ^ x`, `sub y x` for the rest of `y` after `x`, `lead x` for its
 leading exponent. -/
-class Calc (N : Type*) extends LinearOrder N, Zero N, Add N where
+class Base (N : Type*) extends LinearOrder N, Zero N, Add N where
   e : N → N
   sub : N → N → N
   lead : N → N
@@ -24,16 +26,26 @@ class Calc (N : Type*) extends LinearOrder N, Zero N, Add N where
   add_sub' : ∀ x y : N, x ≤ y → x + sub y x = y
   e_lt : ∀ x y : N, x < y → e x < e y
   absorb : ∀ x y : N, x < e y → x + e y = e y
-  lt_e : ∀ x : N, x < e x
+  le_e : ∀ x : N, x ≤ e x
+  e_zero_pos : (0 : N) < e 0
   lead_spec : ∀ x : N, 0 < x → e (lead x) ≤ x ∧ x < e (lead x + e 0)
   comm : ∀ x y p : N, x < e (p + e 0) → y < e (p + e 0) → x + y + e p = y + x + e p
 
+/-- The list for `ε₀`: `x < ω ^ x`. (Then `le_e` and `e_zero_pos` follow and can be left out.) -/
+class Calc (N : Type*) extends Base N where
+  lt_e : ∀ x : N, x < e x
+
+theorem Base.e_pos' {N : Type*} [Base N] (x : N) : 0 < Base.e x := by
+  rcases eq_or_lt_of_le (Base.zero_le' x) with h | h
+  · rw [← h]; exact Base.e_zero_pos
+  · exact Base.e_zero_pos.trans (Base.e_lt _ _ h)
+
 /-- `0` is neutral on the left as well. -/
-theorem Calc.zero_add' {N : Type*} [Calc N] (x : N) : 0 + x = x := by
-  rcases eq_or_lt_of_le (Calc.zero_le' x) with h | h
-  · rw [← h, Calc.add_zero']
-  · have h1 := Calc.absorb (0 : N) (Calc.lead x) ((Calc.zero_le' _).trans_lt (Calc.lt_e _))
-    rw [← Calc.add_sub' _ _ (Calc.lead_spec x h).1, ← Calc.add_assoc', h1]
+theorem Base.zero_add' {N : Type*} [Base N] (x : N) : 0 + x = x := by
+  rcases eq_or_lt_of_le (Base.zero_le' x) with h | h
+  · rw [← h, Base.add_zero']
+  · have h1 := Base.absorb (0 : N) (Base.lead x) (Base.e_pos' _)
+    rw [← Base.add_sub' _ _ (Base.lead_spec x h).1, ← Base.add_assoc', h1]
 
 theorem absorb_ord {x y : Ordinal.{0}} (h : x < ω ^ y) : x + ω ^ y = ω ^ y := add_omega0_opow h
 
@@ -69,18 +81,18 @@ theorem lt_opow_self {x : Ordinal.{0}} (h : x < ε_ 0) : x < ω ^ x := by
   refine lt_of_le_of_ne (right_le_opow x one_lt_omega0) fun he => ?_
   exact absurd h (not_lt.2 (epsilon_zero_le_of_omega0_opow_le he.symm.le))
 
-/-- **The list is true in `ε₀`.** -/
-noncomputable instance sound : Calc (Set.Iio (ε_ (0 : Ordinal.{0}))) := by
-  have hpow : ∀ x < ε_ (0 : Ordinal.{0}), ω ^ x < ε_ (0 : Ordinal.{0}) := fun x hx => by
-    rw [← omega0_opow_epsilon 0]; exact (opow_lt_opow_iff_right one_lt_omega0).2 hx
-  have hadd : ∀ x < ε_ (0 : Ordinal.{0}), ∀ y < ε_ (0 : Ordinal.{0}), x + y < ε_ 0 :=
+/-- **The list with fixed points is true below `ε_ o`.** -/
+noncomputable instance soundAt (o : Ordinal.{0}) : Base (Set.Iio (ε_ o)) := by
+  have hpow : ∀ x < ε_ o, ω ^ x < ε_ o := fun x hx => by
+    rw [← omega0_opow_epsilon o]; exact (opow_lt_opow_iff_right one_lt_omega0).2 hx
+  have hadd : ∀ x < ε_ o, ∀ y < ε_ o, x + y < ε_ o :=
     fun x hx y hy => by
-      have h := isPrincipal_add_omega0_opow (ε_ (0 : Ordinal.{0}))
+      have h := isPrincipal_add_omega0_opow (ε_ o)
       rw [omega0_opow_epsilon] at h
       exact h hx hy
   exact
-  { (inferInstance : LinearOrder (Set.Iio (ε_ (0 : Ordinal.{0})))) with
-    zero := ⟨0, omega0_pos.trans (omega0_lt_epsilon 0)⟩
+  { (inferInstance : LinearOrder (Set.Iio (ε_ o))) with
+    zero := ⟨0, omega0_pos.trans (omega0_lt_epsilon o)⟩
     add := fun x y => ⟨x.1 + y.1, hadd _ x.2 _ y.2⟩
     e := fun x => ⟨ω ^ x.1, hpow _ x.2⟩
     sub := fun y x => ⟨y.1 - x.1, (Ordinal.sub_le_self _ _).trans_lt y.2⟩
@@ -92,7 +104,8 @@ noncomputable instance sound : Calc (Set.Iio (ε_ (0 : Ordinal.{0}))) := by
     add_sub' := fun x y h => Subtype.ext (Ordinal.add_sub_cancel_of_le h)
     e_lt := fun x y h => (opow_lt_opow_iff_right one_lt_omega0).2 h
     absorb := fun x y h => Subtype.ext (absorb_ord h)
-    lt_e := fun x => lt_opow_self x.2
+    le_e := fun x => right_le_opow x.1 one_lt_omega0
+    e_zero_pos := opow_pos _ omega0_pos
     lead_spec := fun x h => by
       have h0 : x.1 ≠ 0 := ne_of_gt (show (0 : Ordinal.{0}) < x.1 from h)
       refine ⟨opow_log_le_self ω h0, ?_⟩
@@ -103,6 +116,10 @@ noncomputable instance sound : Calc (Set.Iio (ε_ (0 : Ordinal.{0}))) := by
       have hy' : y.1 < ω ^ (p.1 + ω ^ (0 : Ordinal.{0})) := hy
       rw [opow_zero] at hx' hy'
       exact Subtype.ext (comm_ord hx' hy') }
+
+/-- **The list is true below `ε₀`.** -/
+noncomputable instance sound : Calc (Set.Iio (ε_ (0 : Ordinal.{0}))) :=
+  { soundAt 0 with lt_e := fun x => lt_opow_self x.2 }
 
 end LogicUnity.CrossRepo.RoadFoothillsCalculus
 

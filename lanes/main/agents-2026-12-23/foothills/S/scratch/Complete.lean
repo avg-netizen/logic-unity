@@ -4,8 +4,9 @@ import Numbers
 /-!
 # The list proves every universal statement that is true below `ε₀`
 
-`picture`: every finite set of points of a structure that satisfies the list `Calc` has an exact
-copy among the ordinals below `ε₀`. `complete` (and `complete_iff`): a statement without quantifiers in `0`, `+`,
+`picture`: every finite set of points of a structure that satisfies the list `Base` has an exact
+copy among the ordinals; its fixed points can be sent to any increasing places. `complete_at`,
+`complete_at_iff`: a list for the ordinals below `ε_ o`, for every `o`. `complete` (and `complete_iff`): a statement without quantifiers in `0`, `+`,
 `ω ^ x`, `=`, `<` that holds for all ordinals below `ε₀` holds in every such structure. `complete_exists`: a true
 statement `∃ ∀` has closed terms as examples, and the rest holds in every such structure.
 -/
@@ -18,7 +19,7 @@ open Ordinal RoadFoothillsCalculus RoadFoothillsEntries RoadFoothillsLists
 
 set_option linter.unusedSectionVars false
 
-variable {N : Type*} [Calc N]
+variable {N : Type*} [Base N]
 
 /-- Between `a` and `t` there is room for the points that lie there. -/
 theorem room (a : N) (Q : Finset N) : ∀ t : N, (∀ s ∈ Q, a < s ∧ s < t) → a < t →
@@ -27,15 +28,15 @@ theorem room (a : N) (Q : Finset N) : ∀ t : N, (∀ s ∈ Q, a < s ∧ s < t) 
   induction Q using Finset.induction_on_max with
   | empty =>
     intro t _ h
-    simpa [num, Calc.zero_add'] using succ_le h
+    simpa [num, Base.zero_add'] using succ_le h
   | insert m Q hm ih =>
     intro t h _
     have hmQ : m ∉ Q := fun h' => lt_irrefl _ (hm m h')
     have h1 := ih m (fun s hs => ⟨(h s (Finset.mem_insert_of_mem hs)).1, hm s hs⟩)
       (h m (Finset.mem_insert_self _ _)).1
     rw [Finset.card_insert_of_notMem hmQ]
-    change a + (num (Q.card + 1) + Calc.e 0) ≤ t
-    rw [← Calc.add_assoc']
+    change a + (num (Q.card + 1) + Base.e 0) ≤ t
+    rw [← Base.add_assoc']
     exact (RoadFoothillsEntries.add_le _ h1).trans (succ_le (h m (Finset.mem_insert_self _ _)).2)
 
 theorem descending (P : Finset N) : ∃ L : List N, (∀ x, x ∈ L ↔ x ∈ P) ∧ L.Pairwise (· > ·) := by
@@ -73,57 +74,131 @@ theorem solve (E : Finset N) (G : N → (N → Ordinal.{0}) → Ordinal.{0})
     · rw [Function.update_self]
     · rw [Function.update_of_ne (hm t ht).ne]; exact hν t ht
 
-theorem Sl_eps {g : N → Ordinal.{0}} {f : N → ℕ} {L : List N}
-    (h : ∀ q ∈ L, f q ≠ 0 → g q < ε_ 0) : Sl g f L < ε_ 0 := by
-  have hp := isPrincipal_add_omega0_opow (ε_ (0 : Ordinal.{0}))
+theorem eps_add {o x y : Ordinal.{0}} (hx : x < ε_ o) (hy : y < ε_ o) : x + y < ε_ o := by
+  have hp := isPrincipal_add_omega0_opow (ε_ o)
   rw [omega0_opow_epsilon] at hp
-  have h0 : (0 : Ordinal.{0}) < ε_ 0 := omega0_pos.trans (omega0_lt_epsilon 0)
+  exact hp hx hy
+
+theorem Sl_eps {o : Ordinal.{0}} {g : N → Ordinal.{0}} {f : N → ℕ} {L : List N}
+    (h : ∀ q ∈ L, f q ≠ 0 → g q < ε_ o) : Sl g f L < ε_ o := by
   induction L with
-  | nil => exact h0
+  | nil => exact epsilon_pos o
   | cons q L ih =>
-    refine hp ?_ (ih fun r hr => h r (by simp [hr]))
+    refine eps_add ?_ (ih fun r hr => h r (by simp [hr]))
     by_cases hq : f q = 0
-    · rw [hq]; simpa using h0
+    · rw [hq]; simpa using epsilon_pos o
     · have := term_lt (h q (by simp) hq) (f q)
       rwa [omega0_opow_epsilon] at this
 
-theorem lt_e_of_le {x p : N} (h : x ≤ p) : x < Calc.e p := h.trans_lt (Calc.lt_e p)
+theorem le_Sl {g : N → Ordinal.{0}} {f : N → ℕ} {L : List N} {p : N} (hp : p ∈ L) (h : f p ≠ 0) :
+    ω ^ g p ≤ Sl g f L := by
+  induction L with
+  | nil => simp at hp
+  | cons q L ih =>
+    rcases List.mem_cons.1 hp with rfl | hp
+    · refine le_trans ?_ (le_add_of_nonneg_right zero_le)
+      calc ω ^ g p = ω ^ g p * ((1 : ℕ) : Ordinal.{0}) := by simp
+        _ ≤ _ := mul_le_mul_right (by exact_mod_cast Nat.one_le_iff_ne_zero.2 h) _
+    · exact (ih hp).trans (le_add_of_nonneg_left zero_le)
 
-/-- **Exact copies.** -/
-theorem picture (F : Finset N) (h0 : (0 : N) ∈ F) : ∃ ν : N → Ordinal.{0},
-    (∀ x ∈ F, ν x < ε_ 0) ∧ ν 0 = 0 ∧ (∀ x ∈ F, ∀ y ∈ F, x < y → ν x < ν y) ∧
+/-- **Exact copies.** For a finite set `F` of points there is a finite set `E` such that every
+increasing choice of places for the fixed points in `E` gives an exact copy of `F`. -/
+theorem picture (F : Finset N) (h0 : (0 : N) ∈ F) : ∃ E : Finset N, F ⊆ E ∧
+    ∀ ρ : N → Ordinal.{0}, (∀ g ∈ E, ∀ g' ∈ E, Base.e g = g → Base.e g' = g' → g < g' → ρ g < ρ g') →
+    ∃ ν : N → Ordinal.{0},
+    (∀ x ∈ F, ∀ o, (∀ g ∈ E, Base.e g = g → g ≤ x → ρ g < o) → ν x < ε_ o) ∧
+    ν 0 = 0 ∧ (∀ x ∈ F, ∀ y ∈ F, x < y → ν x < ν y) ∧
     (∀ x ∈ F, ∀ y ∈ F, ∀ z ∈ F, x + y = z → ν x + ν y = ν z) ∧
-    ∀ x ∈ F, ∀ y ∈ F, Calc.e x = y → ω ^ ν x = ν y := by
+    (∀ x ∈ F, ∀ y ∈ F, Base.e x = y → ω ^ ν x = ν y) ∧
+    ∀ g ∈ F, Base.e g = g → ν g = ε_ (ρ g) := by
   classical
-  set P : Finset N := F.image Calc.lead ∪
-    (F ×ˢ F).image fun q => Calc.lead (Calc.sub q.2 q.1) with hP
-  set E : Finset N := F ∪ P with hE
-  have FE : ∀ x ∈ F, x ∈ E := fun x hx => Finset.mem_union_left _ hx
+  set V : Finset N := F ∪ F.image Base.lead with hV
+  set P : Finset N := V.image Base.lead ∪
+    (V ×ˢ F).image fun q => Base.lead (Base.sub q.2 q.1) with hP
+  set E : Finset N := V ∪ P with hE
+  have FV : ∀ x ∈ F, x ∈ V := fun x hx => Finset.mem_union_left _ hx
+  have VE : ∀ x ∈ V, x ∈ E := fun x hx => Finset.mem_union_left _ hx
+  have FE : ∀ x ∈ F, x ∈ E := fun x hx => VE x (FV x hx)
   have PE : ∀ x ∈ P, x ∈ E := fun x hx => Finset.mem_union_right _ hx
-  have PF : ∀ x ∈ F, Calc.lead x ∈ P := fun x hx =>
+  have LV : ∀ x ∈ F, Base.lead x ∈ V := fun x hx =>
+    Finset.mem_union_right _ (Finset.mem_image_of_mem _ hx)
+  have PV : ∀ x ∈ V, Base.lead x ∈ P := fun x hx =>
     Finset.mem_union_left _ (Finset.mem_image_of_mem _ hx)
-  have PD : ∀ x ∈ F, ∀ y ∈ F, Calc.lead (Calc.sub y x) ∈ P := fun x hx y hy =>
+  have PD : ∀ x ∈ V, ∀ y ∈ F, Base.lead (Base.sub y x) ∈ P := fun x hx y hy =>
     Finset.mem_union_right _ (Finset.mem_image.2 ⟨(x, y), Finset.mem_product.2 ⟨hx, hy⟩, rfl⟩)
-  obtain ⟨n, n0, n1, n2, n3⟩ := numbers F (E.card + 1)
+  refine ⟨E, FE, fun ρ hρ => ?_⟩
+  obtain ⟨n, n0, n1, n2, n3⟩ := numbers V (E.card + 1)
   obtain ⟨L, hL, hLs⟩ := descending P
   let G : N → (N → Ordinal.{0}) → Ordinal.{0} := fun t g =>
+    if Base.e t = t then ε_ (ρ t) else
     if t ∈ F then Sl g (n t) L else (E.filter (· < t)).sup fun s => g s + 1
+  -- exponents of a point that is no fixed point are smaller
+  have below : ∀ t q, Base.e t ≠ t → n t q ≠ 0 → q < t := fun t q ht hne => not_le.1 fun h1 =>
+    hne (n0 _ _ ((lt_of_le_of_ne (Base.le_e t) (Ne.symm ht)).trans_le (e_mono h1)))
   obtain ⟨ν, hν⟩ := solve E G (by
     intro t _ g g' h
+    by_cases hg : Base.e t = t
+    · simp only [G, hg, if_true]
     by_cases htF : t ∈ F
-    · simp only [G, htF, if_true]
-      refine Sl_congr (fun _ _ => rfl) fun q hq hne => ?_
-      refine h q (PE q ((hL q).1 hq)) (not_le.1 fun h1 => hne (n0 _ _ (lt_e_of_le h1)))
-    · simp only [G, htF, if_false]
+    · simp only [G, hg, htF, if_true, if_false]
+      exact Sl_congr (fun _ _ => rfl) fun q hq hne => h q (PE q ((hL q).1 hq)) (below t q hg hne)
+    · simp only [G, hg, htF, if_false]
       refine Finset.sup_congr rfl fun s hs => ?_
       rw [h s (Finset.mem_filter.1 hs).1 (Finset.mem_filter.1 hs).2])
+  have hνG : ∀ t ∈ E, Base.e t = t → ν t = ε_ (ρ t) := fun t ht hg => by
+    rw [hν t ht]; simp only [G, hg, if_true]
+  have hνF' : ∀ t ∈ F, Base.e t ≠ t → ν t = Sl ν (n t) L := fun t ht hg => by
+    rw [hν t (FE t ht)]; simp only [G, hg, ht, if_true, if_false]
+  have hνS : ∀ t ∈ V, Base.e t = t → ν t = Sl ν (n t) L := fun t ht hg => by
+    have h1 : t ∈ L := (hL t).2 (by have := PV t ht; rwa [← hg, lead_e] at this)
+    have h2 := n1 t (hg.symm ▸ ht)
+    rw [hg] at h2
+    rw [Sl_single hLs h1 h2.1 fun q _ hq => h2.2 q hq, hνG t (VE t ht) hg, omega0_opow_epsilon]
   have hνF : ∀ t ∈ F, ν t = Sl ν (n t) L := fun t ht => by
-    rw [hν t (FE t ht)]; simp only [G, ht, if_true]
-  have hνP : ∀ t ∈ E, t ∉ F → ν t = (E.filter (· < t)).sup fun s => ν s + 1 := fun t ht h => by
-    conv_lhs => rw [hν t ht]
-    simp only [G, h, if_false]
+    by_cases hg : Base.e t = t
+    · exact hνS t (FV t ht) hg
+    · exact hνF' t ht hg
+  have hνP : ∀ t ∈ E, t ∉ F → Base.e t ≠ t → ν t = (E.filter (· < t)).sup fun s => ν s + 1 :=
+    fun t ht h hg => by
+      conv_lhs => rw [hν t ht]
+      simp only [G, hg, h, if_false]
   have ν0 : ν 0 = 0 := by
     rw [hνF 0 h0]; exact Sl_zero fun q _ => n0 _ _ (e_pos q)
+  -- bounds
+  have small : ∀ o : Ordinal.{0}, ∀ k : ℕ, ∀ T ∈ E, (E.filter (· < T)).card ≤ k →
+      (∀ g ∈ E, Base.e g = g → g ≤ T → ρ g < o) → ν T < ε_ o := by
+    intro o k
+    induction k with
+    | zero =>
+      intro T hT hc ho
+      have hemp := Finset.card_eq_zero.1 (Nat.le_zero.1 hc)
+      by_cases hg : Base.e T = T
+      · rw [hνG T hT hg]; exact (veblen_lt_veblen_iff_right (o := 1)).2 (ho T hT hg le_rfl)
+      by_cases hTF : T ∈ F
+      · rw [hνF T hTF]
+        refine Sl_eps fun q hq hne => ?_
+        have : q ∈ E.filter (· < T) :=
+          Finset.mem_filter.2 ⟨PE q ((hL q).1 hq), below T q hg hne⟩
+        rw [hemp] at this; exact absurd this (Finset.notMem_empty q)
+      · rw [hνP T hT hTF hg, hemp]; simpa using epsilon_pos o
+    | succ k ih =>
+      intro T hT hc ho
+      have C : ∀ r ∈ E, r < T → ν r < ε_ o := by
+        intro r hr hrT
+        refine ih r hr (Nat.lt_succ_iff.1 (lt_of_lt_of_le (Finset.card_lt_card ?_) hc))
+          fun g h1 h2 h3 => ho g h1 h2 (h3.trans hrT.le)
+        refine (Finset.ssubset_iff_of_subset fun q hq => ?_).2
+          ⟨r, Finset.mem_filter.2 ⟨hr, hrT⟩, fun h => lt_irrefl _ (Finset.mem_filter.1 h).2⟩
+        exact Finset.mem_filter.2 ⟨(Finset.mem_filter.1 hq).1, (Finset.mem_filter.1 hq).2.trans hrT⟩
+      by_cases hg : Base.e T = T
+      · rw [hνG T hT hg]; exact (veblen_lt_veblen_iff_right (o := 1)).2 (ho T hT hg le_rfl)
+      by_cases hTF : T ∈ F
+      · rw [hνF T hTF]
+        exact Sl_eps fun q hq hne => C q (PE q ((hL q).1 hq)) (below T q hg hne)
+      · rw [hνP T hT hTF hg]
+        exact (Finset.sup_lt_iff (epsilon_pos o)).2 fun s hs =>
+          eps_add (C s (Finset.mem_filter.1 hs).1 (Finset.mem_filter.1 hs).2)
+            (one_lt_omega0.trans (omega0_lt_epsilon o))
   -- the map is increasing
   have mono : ∀ k : ℕ, ∀ T ∈ E, (E.filter (· < T)).card ≤ k → ∀ s ∈ E, s < T → ν s < ν T := by
     intro k
@@ -141,14 +216,18 @@ theorem picture (F : Finset N) (h0 : (0 : N) ∈ F) : ∃ ν : N → Ordinal.{0}
         refine (Finset.ssubset_iff_of_subset fun q hq => ?_).2
           ⟨r, Finset.mem_filter.2 ⟨hr, hrT⟩, fun h => lt_irrefl _ (Finset.mem_filter.1 h).2⟩
         exact Finset.mem_filter.2 ⟨(Finset.mem_filter.1 hq).1, (Finset.mem_filter.1 hq).2.trans hrT⟩
+      by_cases hTg : Base.e T = T
+      · rw [hνG T hT hTg]
+        exact small _ _ s hs le_rfl fun g h1 h2 h3 => hρ g h1 T hT h2 hTg (h3.trans_lt hsT)
       by_cases hTF : T ∈ F
-      · -- the greatest point of `F` up to `s`
-        have hne : (F.filter (· ≤ s)).Nonempty := ⟨0, Finset.mem_filter.2 ⟨h0, nn s⟩⟩
-        set a := (F.filter (· ≤ s)).max' hne with ha
-        obtain ⟨haF, has⟩ := Finset.mem_filter.1 (Finset.max'_mem _ hne)
-        rw [← ha] at haF has
-        have hmax : ∀ r ∈ F, r ≤ s → r ≤ a := fun r hr h =>
-          Finset.le_max' _ _ (Finset.mem_filter.2 ⟨hr, h⟩)
+      · -- the greatest point up to `s` that lies in `F` or is a fixed point
+        have hne : (E.filter fun r => r ≤ s ∧ (r ∈ F ∨ Base.e r = r)).Nonempty :=
+          ⟨0, Finset.mem_filter.2 ⟨FE 0 h0, nn s, Or.inl h0⟩⟩
+        set a := (E.filter fun r => r ≤ s ∧ (r ∈ F ∨ Base.e r = r)).max' hne with ha
+        obtain ⟨haE, has, haF⟩ := Finset.mem_filter.1 (Finset.max'_mem _ hne)
+        rw [← ha] at haE haF has
+        have hmax : ∀ r ∈ E, r ≤ s → r ∈ F ∨ Base.e r = r → r ≤ a := fun r hr h h' =>
+          Finset.le_max' _ _ (Finset.mem_filter.2 ⟨hr, h, h'⟩)
         have haT : a < T := has.trans_lt hsT
         have bound : ∀ j : ℕ, ∀ r ∈ E, a ≤ r → r ≤ s →
             (E.filter fun q => a < q ∧ q ≤ r).card ≤ j → ν r ≤ ν a + j := by
@@ -156,18 +235,19 @@ theorem picture (F : Finset N) (h0 : (0 : N) ∈ F) : ∃ ν : N → Ordinal.{0}
           induction j with
           | zero =>
             intro r hr har _ hj
-            rcases eq_or_lt_of_le har with rfl | har
-            · simp
+            rcases eq_or_lt_of_le har with h | har
+            · rw [← h]; simp
             · have : r ∈ E.filter fun q => a < q ∧ q ≤ r :=
                 Finset.mem_filter.2 ⟨hr, har, le_rfl⟩
               rw [Finset.card_eq_zero.1 (Nat.le_zero.1 hj)] at this
               exact absurd this (Finset.notMem_empty r)
           | succ j ihj =>
             intro r hr har hrs hj
-            rcases eq_or_lt_of_le har with rfl | har
-            · exact le_add_of_nonneg_right zero_le
-            · have hrF : r ∉ F := fun h => absurd har (not_lt.2 (hmax r h hrs))
-              rw [hνP r hr hrF]
+            rcases eq_or_lt_of_le har with h | har
+            · rw [← h]; exact le_add_of_nonneg_right zero_le
+            · have hrF : r ∉ F := fun h => absurd har (not_lt.2 (hmax r hr hrs (Or.inl h)))
+              have hrg : Base.e r ≠ r := fun h => absurd har (not_lt.2 (hmax r hr hrs (Or.inr h)))
+              rw [hνP r hr hrF hrg]
               refine Finset.sup_le fun q hq => ?_
               obtain ⟨hqE, hqr⟩ := Finset.mem_filter.1 hq
               rw [Nat.cast_succ, ← add_assoc]
@@ -181,107 +261,100 @@ theorem picture (F : Finset N) (h0 : (0 : N) ∈ F) : ∃ ν : N → Ordinal.{0}
                 obtain ⟨z1, z2, z3⟩ := Finset.mem_filter.1 hz
                 exact Finset.mem_filter.2 ⟨z1, z2, z3.trans hqr.le⟩
               · refine le_trans ?_ (le_add_of_nonneg_right zero_le)
-                rcases eq_or_lt_of_le haq with rfl | haq
-                · exact le_rfl
-                · exact (C a (FE a haF) haT q hqE haq).le
+                rcases eq_or_lt_of_le haq with h | haq
+                · rw [h]
+                · exact (C a haE haT q hqE haq).le
         set Q := E.filter fun q => a < q ∧ q ≤ s with hQ
         refine (bound Q.card s hs has le_rfl le_rfl).trans_lt ?_
-        -- the first difference of `a` and `T`
-        set d := Calc.sub T a with hd
-        have hTd : a + d = T := Calc.add_sub' _ _ haT.le
-        have hd0 : 0 < d := by
-          refine lt_of_le_of_ne (nn _) fun h => ?_
-          rw [← h, Calc.add_zero'] at hTd; exact haT.ne hTd
-        set p := Calc.lead d with hp
-        have hpP : p ∈ P := PD a haF T hTF
-        have hpT : p < T := (lead_lt hd0).trans_le (hTd ▸ le_left a d)
-        obtain ⟨hn1, hn2, hn3⟩ := n2 a haF d (hTd.symm ▸ hTF) hd0
-        have z1 : ∀ x ∈ F, x ≤ T → ∀ q ∈ L, T ≤ q → n x q = 0 := fun x _ hx q _ hq =>
-          n0 _ _ (lt_e_of_le (hx.trans hq))
-        rw [hνF a haF, hνF T hTF, Sl_filter (z1 a haF haT.le), Sl_filter (z1 T hTF le_rfl)]
         have mem : ∀ q, q ∈ L.filter (fun q => decide (q < T)) ↔ q ∈ P ∧ q < T := fun q => by
           simp [List.mem_filter, hL]
-        refine Sl_less (hLs.filter _) (fun q hq r hr hqr => ?_) ((mem p).2 ⟨hpP, hpT⟩) Q.card
-          (fun q _ hpq => ?_) ?_ ?_
-        · exact C r (PE r ((mem r).1 hr).1) ((mem r).1 hr).2 q (PE q ((mem q).1 hq).1) hqr
-        · rw [← hTd]; exact (hn1 q hpq).symm
-        · rw [← hTd]; exact hn2
-        · rcases eq_or_lt_of_le (nn p) with hp0 | hp0
-          · right
-            have h1 := room a Q T (fun q hq => by
-              obtain ⟨_, q2, q3⟩ := Finset.mem_filter.1 hq
-              exact ⟨q2, q3.trans_lt hsT⟩) haT
-            rw [← hTd] at h1
-            have h3 := hn3 (Q.card + 1)
-              (Nat.succ_le_succ (Finset.card_le_card (Finset.filter_subset _ _))) hp0.symm
-              (le_of_add h1)
-            rw [hTd] at h3
-            rw [← hp0]; omega
-          · left
-            have h1 := C p (PE p hpP) hpT 0 (FE 0 h0) hp0
-            rw [ν0] at h1
-            exact Order.one_le_iff_pos.2 h1
-      · rw [hνP T hT hTF]
+        have z2 : ∀ q ∈ L, T ≤ q → n T q = 0 := fun q _ hq => by
+          by_contra h; exact absurd (below T q hTg h) (not_lt.2 hq)
+        by_cases haV : a ∈ V
+        · -- the first difference of `a` and `T`
+          set d := Base.sub T a with hd
+          have hTd : a + d = T := Base.add_sub' _ _ haT.le
+          have hd0 : 0 < d := by
+            refine lt_of_le_of_ne (nn _) fun h => ?_
+            rw [← h, Base.add_zero'] at hTd; exact haT.ne hTd
+          set p := Base.lead d with hp
+          have hpP : p ∈ P := PD a haV T hTF
+          obtain ⟨hn1, hn2, hn3⟩ := n2 a haV d (hTd.symm ▸ FV T hTF) hd0
+          have hpT : p < T := below T p hTg (by rw [hTd] at hn2; exact (Nat.zero_lt_of_lt hn2).ne')
+          have hνa : ν a = Sl ν (n a) L := haF.elim (hνF a) (hνS a haV)
+          have z1 : ∀ q ∈ L, T ≤ q → n a q = 0 := fun q _ hq => n0 _ _
+            (haT.trans_le (hq.trans (Base.le_e q)))
+          rw [hνa, hνF T hTF, Sl_filter z1, Sl_filter z2]
+          refine Sl_less (hLs.filter _) (fun q hq r hr hqr => ?_) ((mem p).2 ⟨hpP, hpT⟩) Q.card
+            (fun q _ hpq => ?_) ?_ ?_
+          · exact C r (PE r ((mem r).1 hr).1) ((mem r).1 hr).2 q (PE q ((mem q).1 hq).1) hqr
+          · rw [← hTd]; exact (hn1 q hpq).symm
+          · rw [← hTd]; exact hn2
+          · rcases eq_or_lt_of_le (nn p) with hp0 | hp0
+            · right
+              have h1 := room a Q T (fun q hq => by
+                obtain ⟨_, q2, q3⟩ := Finset.mem_filter.1 hq
+                exact ⟨q2, q3.trans_lt hsT⟩) haT
+              rw [← hTd] at h1
+              have h3 := hn3 (Q.card + 1)
+                (Nat.succ_le_succ (Finset.card_le_card (Finset.filter_subset _ _))) hp0.symm
+                (le_of_add h1)
+              rw [hTd] at h3
+              rw [← hp0]; omega
+            · left
+              have h1 := C p (PE p hpP) hpT 0 (FE 0 h0) hp0
+              rw [ν0] at h1
+              exact Order.one_le_iff_pos.2 h1
+        · -- a hidden fixed point: the leading exponent of `T` is larger
+          have hag : Base.e a = a := haF.resolve_left fun h => haV (FV a h)
+          have hT0 : 0 < T := (nn a).trans_lt haT
+          obtain ⟨l1, l2⟩ := Base.lead_spec T hT0
+          set p := Base.lead T with hp
+          have hap : a < p := by
+            refine lt_of_le_of_ne (not_lt.1 fun h => ?_) fun h => haV (h ▸ LV T hTF)
+            have h1 := l2.trans_le (e_mono (succ_le h))
+            rw [hag] at h1; exact lt_asymm h1 haT
+          have hnp : n T p ≠ 0 := by
+            have h1 := (n2 0 (FV 0 h0) T (by rw [Base.zero_add']; exact FV T hTF) hT0).2.1
+            rw [Base.zero_add'] at h1; exact (Nat.zero_lt_of_lt h1).ne'
+          have hpT : p < T := below T p hTg hnp
+          have hpP : p ∈ P := PV T (FV T hTF)
+          have h1 := C p (PE p hpP) hpT a haE hap
+          rw [hνF T hTF]
+          refine lt_of_lt_of_le ?_ (le_Sl ((hL p).2 hpP) hnp)
+          have h2 : (1 : Ordinal.{0}) ≤ ν p := Order.one_le_iff_pos.2 (zero_le.trans_lt h1)
+          refine isPrincipal_add_omega0_opow _ (h1.trans_le (right_le_opow _ one_lt_omega0))
+            ((natCast_lt_omega0 _).trans_le ?_)
+          calc ω = ω ^ (1 : Ordinal.{0}) := (opow_one _).symm
+            _ ≤ ω ^ ν p := opow_le_opow_right omega0_pos h2
+      · rw [hνP T hT hTF hTg]
         exact (lt_add_one (ν s)).trans_le
           (Finset.le_sup (f := fun s => ν s + 1) (Finset.mem_filter.2 ⟨hs, hsT⟩))
   have mono' : ∀ s ∈ E, ∀ T ∈ E, s < T → ν s < ν T := fun s hs T hT h =>
     mono _ T hT le_rfl s hs h
   have hgL : ∀ a ∈ L, ∀ b ∈ L, a < b → ν a < ν b := fun a ha b hb h =>
     mono' a (PE a ((hL a).1 ha)) b (PE b ((hL b).1 hb)) h
-  have small : ∀ k : ℕ, ∀ T ∈ E, (E.filter (· < T)).card ≤ k → ν T < ε_ 0 := by
-    have hlim : ∀ x < ε_ (0 : Ordinal.{0}), x + 1 < ε_ (0 : Ordinal.{0}) := fun x hx => by
-      have hp := isPrincipal_add_omega0_opow (ε_ (0 : Ordinal.{0}))
-      rw [omega0_opow_epsilon] at hp
-      exact hp hx (one_lt_omega0.trans (omega0_lt_epsilon 0))
-    have h00 : (0 : Ordinal.{0}) < ε_ 0 := omega0_pos.trans (omega0_lt_epsilon 0)
-    intro k
-    induction k with
-    | zero =>
-      intro T hT hc
-      have hemp := Finset.card_eq_zero.1 (Nat.le_zero.1 hc)
-      by_cases hTF : T ∈ F
-      · rw [hνF T hTF]
-        refine Sl_eps fun q hq hne => ?_
-        have : q ∈ E.filter (· < T) := Finset.mem_filter.2 ⟨PE q ((hL q).1 hq),
-          not_le.1 fun h1 => hne (n0 _ _ (lt_e_of_le h1))⟩
-        rw [hemp] at this; exact absurd this (Finset.notMem_empty q)
-      · rw [hνP T hT hTF, hemp]; simpa using h00
-    | succ k ih =>
-      intro T hT hc
-      have C : ∀ r ∈ E, r < T → ν r < ε_ 0 := by
-        intro r hr hrT
-        refine ih r hr (Nat.lt_succ_iff.1 (lt_of_lt_of_le (Finset.card_lt_card ?_) hc))
-        refine (Finset.ssubset_iff_of_subset fun q hq => ?_).2
-          ⟨r, Finset.mem_filter.2 ⟨hr, hrT⟩, fun h => lt_irrefl _ (Finset.mem_filter.1 h).2⟩
-        exact Finset.mem_filter.2 ⟨(Finset.mem_filter.1 hq).1, (Finset.mem_filter.1 hq).2.trans hrT⟩
-      by_cases hTF : T ∈ F
-      · rw [hνF T hTF]
-        exact Sl_eps fun q hq hne => C q (PE q ((hL q).1 hq))
-          (not_le.1 fun h1 => hne (n0 _ _ (lt_e_of_le h1)))
-      · rw [hνP T hT hTF]
-        exact (Finset.sup_lt_iff h00).2 fun s hs =>
-          hlim _ (C s (Finset.mem_filter.1 hs).1 (Finset.mem_filter.1 hs).2)
-  refine ⟨ν, fun x hx => small _ x (FE x hx) le_rfl, ν0,
-    fun x hx y hy h => mono' x (FE x hx) y (FE y hy) h, ?_, ?_⟩
+  refine ⟨ν, fun x hx o ho => small o _ x (FE x hx) le_rfl ho, ν0,
+    fun x hx y hy h => mono' x (FE x hx) y (FE y hy) h, ?_, ?_, fun g hg h => hνG g (FE g hg) h⟩
   · intro x hx y hy z hz h
     rcases eq_or_lt_of_le (nn y) with hy0 | hy0
-    · rw [← hy0, Calc.add_zero'] at h
+    · rw [← hy0, Base.add_zero'] at h
       rw [← hy0, ν0, add_zero, h]
     · subst h
       rw [hνF x hx, hνF y hy, hνF _ hz]
-      obtain ⟨g1, -, -⟩ := n2 x hx y hz hy0
-      obtain ⟨g2, g3⟩ := n3 x hx y hy hz hy0
-      obtain ⟨-, g4, -⟩ := n2 0 h0 y (by rwa [Calc.zero_add']) hy0
-      rw [Calc.zero_add'] at g4
-      exact Sl_add hLs hgL ((hL _).2 (PF y hy)) (fun q _ hq => g1 q hq)
-        (fun q _ hq => n0 _ _ ((Calc.lead_spec y hy0).2.trans_le (e_mono (succ_le hq)))) g2
+      obtain ⟨g1, -, -⟩ := n2 x (FV x hx) y (FV _ hz) hy0
+      obtain ⟨g2, g3⟩ := n3 x (FV x hx) y (FV y hy) (FV _ hz) hy0
+      obtain ⟨-, g4, -⟩ := n2 0 (FV 0 h0) y (by rw [Base.zero_add']; exact FV y hy) hy0
+      rw [Base.zero_add'] at g4
+      exact Sl_add hLs hgL ((hL _).2 (PV y (FV y hy))) (fun q _ hq => g1 q hq)
+        (fun q _ hq => n0 _ _ ((Base.lead_spec y hy0).2.trans_le (e_mono (succ_le hq)))) g2
         (by omega) fun q _ hq => g3 q hq
   · intro x hx y hy h
     subst h
     rw [hνF _ hy]
-    refine (Sl_single hLs ((hL x).2 ?_) (n1 x hy).1 fun q _ hq =>
-      (n1 x hy).2 q hq).symm
-    have := PF _ hy
+    refine (Sl_single hLs ((hL x).2 ?_) (n1 x (FV _ hy)).1 fun q _ hq =>
+      (n1 x (FV _ hy)).2 q hq).symm
+    have := PV _ (FV _ hy)
     rwa [lead_e] at this
 
 /-! ### Statements -/
@@ -305,7 +378,7 @@ def Term.val (v : ℕ → N) : Term → N
   | var i => v i
   | zero => 0
   | add s t => s.val v + t.val v
-  | e t => Calc.e (t.val v)
+  | e t => Base.e (t.val v)
 
 /-- Truth in a structure with the list. -/
 def Form.True (v : ℕ → N) : Form → Prop
@@ -336,7 +409,7 @@ noncomputable def Term.parts (v : ℕ → N) : Term → Finset N
   | var i => {v i}
   | zero => {0}
   | add s t => insert (s.val v + t.val v) (s.parts v ∪ t.parts v)
-  | e t => insert (Calc.e (t.val v)) (t.parts v)
+  | e t => insert (Base.e (t.val v)) (t.parts v)
 
 /-- The values of all terms in a statement. -/
 noncomputable def Form.parts (v : ℕ → N) : Form → Finset N
@@ -348,14 +421,18 @@ noncomputable def Form.parts (v : ℕ → N) : Form → Finset N
 theorem Term.val_mem (v : ℕ → N) (t : Term) : t.val v ∈ t.parts v := by
   cases t <;> simp [Term.val, Term.parts]
 
-/-- **The list proves every true universal statement.** If a statement without quantifiers is true
-for all ordinals below `ε₀`, it is true in every structure that satisfies the list. -/
-theorem complete (φ : Form) (h : ∀ v : ℕ → Ordinal.{0}, (∀ i, v i < ε_ 0) → φ.Ord v) (v : ℕ → N) :
+/-- A statement that is true below `δ` is true for points with an exact copy below `δ`. -/
+theorem transfer (φ : Form) {δ : Ordinal.{0}} (h00 : 0 < δ)
+    (h : ∀ v : ℕ → Ordinal.{0}, (∀ i, v i < δ) → φ.Ord v) (v : ℕ → N)
+    (hp : ∃ ν : N → Ordinal.{0}, (∀ x ∈ insert 0 (φ.parts v), ν x < δ) ∧ ν 0 = 0 ∧
+      (∀ x ∈ insert 0 (φ.parts v), ∀ y ∈ insert 0 (φ.parts v), x < y → ν x < ν y) ∧
+      (∀ x ∈ insert 0 (φ.parts v), ∀ y ∈ insert 0 (φ.parts v), ∀ z ∈ insert 0 (φ.parts v),
+        x + y = z → ν x + ν y = ν z) ∧
+      ∀ x ∈ insert 0 (φ.parts v), ∀ y ∈ insert 0 (φ.parts v), Base.e x = y → ω ^ ν x = ν y) :
     φ.True v := by
-  obtain ⟨ν, h1, h2, h3, h4, h5⟩ := picture (insert 0 (φ.parts v)) (Finset.mem_insert_self _ _)
+  obtain ⟨ν, h1, h2, h3, h4, h5⟩ := hp
   let w : ℕ → Ordinal.{0} := fun i => if v i ∈ insert 0 (φ.parts v) then ν (v i) else 0
-  have h00 : (0 : Ordinal.{0}) < ε_ 0 := omega0_pos.trans (omega0_lt_epsilon 0)
-  have hw : ∀ i, w i < ε_ 0 := fun i => by
+  have hw : ∀ i, w i < δ := fun i => by
     by_cases hi : v i ∈ insert 0 (φ.parts v)
     · simp only [w, hi, if_true]; exact h1 _ hi
     · simp only [w, hi, if_false]; exact h00
@@ -412,9 +489,43 @@ theorem complete (φ : Form) (h : ∀ v : ℕ → Ordinal.{0}, (∀ i, v i < ε_
         (ih' fun x hx => hs (by simp [Form.parts, hx]))
   exact (key φ (Finset.subset_insert _ _)).1 (h w hw)
 
+/-- **The list proves every universal statement that is true below `ε_ o`**, together with "there are
+at most `o` fixed points", which says something only if `o` is finite. -/
+theorem complete_at (o : Ordinal.{0}) (φ : Form)
+    (h : ∀ v : ℕ → Ordinal.{0}, (∀ i, v i < ε_ o) → φ.Ord v)
+    (hN : ∀ S : Finset N, (∀ g ∈ S, Base.e g = g) → (S.card : Ordinal.{0}) ≤ o) (v : ℕ → N) :
+    φ.True v := by
+  obtain ⟨E, -, hE⟩ := picture (insert 0 (φ.parts v)) (Finset.mem_insert_self _ _)
+  obtain ⟨ν, h1, h2, h3, h4, h5, -⟩ := hE
+    (fun g => ((E.filter fun g' => Base.e g' = g' ∧ g' < g).card : Ordinal.{0})) (by
+      intro g hg g' _ h1 _ hlt
+      have : (E.filter fun x => Base.e x = x ∧ x < g).card <
+          (E.filter fun x => Base.e x = x ∧ x < g').card := by
+        refine Finset.card_lt_card ((Finset.ssubset_iff_of_subset fun q hq => ?_).2
+          ⟨g, Finset.mem_filter.2 ⟨hg, h1, hlt⟩, fun h => lt_irrefl _ (Finset.mem_filter.1 h).2.2⟩)
+        obtain ⟨q1, q2, q3⟩ := Finset.mem_filter.1 hq
+        exact Finset.mem_filter.2 ⟨q1, q2, q3.trans hlt⟩
+      exact_mod_cast this)
+  refine transfer φ (epsilon_pos o) h v ⟨ν, fun x hx => h1 x hx o fun g hg hgg _ => ?_, h2, h3, h4,
+    h5⟩
+  have h6 : (E.filter fun x => Base.e x = x ∧ x < g).card < (E.filter fun x => Base.e x = x).card := by
+    refine Finset.card_lt_card ((Finset.ssubset_iff_of_subset fun q hq => ?_).2
+      ⟨g, Finset.mem_filter.2 ⟨hg, hgg⟩, fun h => lt_irrefl _ (Finset.mem_filter.1 h).2.2⟩)
+    obtain ⟨q1, q2, -⟩ := Finset.mem_filter.1 hq
+    exact Finset.mem_filter.2 ⟨q1, q2⟩
+  exact lt_of_lt_of_le (by exact_mod_cast h6) (hN _ fun g hg => (Finset.mem_filter.1 hg).2)
+
+/-- **The list for `ε₀` proves every true universal statement.** If a statement without quantifiers
+is true for all ordinals below `ε₀`, it is true in every structure that satisfies the list. -/
+theorem complete {N : Type*} [Calc N] (φ : Form)
+    (h : ∀ v : ℕ → Ordinal.{0}, (∀ i, v i < ε_ 0) → φ.Ord v) (v : ℕ → N) : φ.True v :=
+  complete_at 0 φ h (fun S hS => by
+    have : S = ∅ := Finset.eq_empty_of_forall_notMem fun g hg => (Calc.lt_e g).ne' (hS g hg)
+    simp [this]) v
+
 end
 
-theorem Term.ord_eq (v : ℕ → Set.Iio (ε_ (0 : Ordinal.{0}))) (t : Term) :
+theorem Term.ord_eq {o : Ordinal.{0}} (v : ℕ → Set.Iio (ε_ o)) (t : Term) :
     (t.val v).1 = t.ord fun i => (v i).1 := by
   induction t with
   | var i => rfl
@@ -422,7 +533,7 @@ theorem Term.ord_eq (v : ℕ → Set.Iio (ε_ (0 : Ordinal.{0}))) (t : Term) :
   | add s t is it => simp only [Term.ord, ← is, ← it]; rfl
   | e t it => simp only [Term.ord, ← it]; rfl
 
-theorem Form.ord_iff (v : ℕ → Set.Iio (ε_ (0 : Ordinal.{0}))) (φ : Form) :
+theorem Form.ord_iff {o : Ordinal.{0}} (v : ℕ → Set.Iio (ε_ o)) (φ : Form) :
     φ.True v ↔ φ.Ord fun i => (v i).1 := by
   induction φ with
   | eq s t => simp only [Form.True, Form.Ord, ← Term.ord_eq]; exact Subtype.ext_iff
@@ -435,6 +546,39 @@ theorem complete_iff (φ : Form) : (∀ v : ℕ → Ordinal.{0}, (∀ i, v i < �
     ∀ (N : Type 1) [Calc N] (v : ℕ → N), φ.True v :=
   ⟨fun h _ _ v => complete φ h v, fun h v hv =>
     (Form.ord_iff (fun i => ⟨v i, hv i⟩) φ).1 (h _ _)⟩
+
+theorem fixed_epsilon {x : Ordinal.{0}} (h : ω ^ x = x) : ∃ i, ε_ i = x := by
+  have h1 := mem_range_deriv (f := fun a : Ordinal.{0} => ω ^ a) (isNormal_opow one_lt_omega0) (a := x)
+  obtain ⟨i, hi⟩ := h1.2 h
+  exact ⟨i, by rw [epsilon_eq_deriv]; exact hi⟩
+
+/-- Below `ε_ o` there are at most `o` fixed points. -/
+theorem few_fixed (o : Ordinal.{0}) (S : Finset (Set.Iio (ε_ o))) (hS : ∀ g ∈ S, Base.e g = g) :
+    (S.card : Ordinal.{0}) ≤ o := by
+  classical
+  rcases lt_or_ge o ω with ho | ho
+  · obtain ⟨k, rfl⟩ := lt_omega0.1 ho
+    have h1 : ∀ g ∈ S, ∃ i : ℕ, i < k ∧ g.1 = ε_ (i : Ordinal.{0}) := fun g hg => by
+      have h2 : ω ^ g.1 = g.1 := congrArg Subtype.val (hS g hg)
+      obtain ⟨i, hi⟩ := fixed_epsilon h2
+      have h3 : i < k := (veblen_lt_veblen_iff_right (o := 1)).1 (hi.trans_lt g.2)
+      obtain ⟨i, rfl⟩ := lt_omega0.1 (h3.trans ho)
+      exact ⟨i, by exact_mod_cast h3, hi.symm⟩
+    choose! f f1 f2 using h1
+    have h4 : S.card ≤ (Finset.range k).card := Finset.card_le_card_of_injOn f
+      (fun g hg => Finset.mem_coe.2 (Finset.mem_range.2 (f1 g hg))) fun g hg g' hg' h =>
+        Subtype.ext (by rw [f2 g hg, f2 g' hg', h])
+    rw [Finset.card_range] at h4
+    exact_mod_cast h4
+  · exact (natCast_lt_omega0 _).le.trans ho
+
+/-- **Sound and complete below `ε_ o`.** -/
+theorem complete_at_iff (o : Ordinal.{0}) (φ : Form) :
+    (∀ v : ℕ → Ordinal.{0}, (∀ i, v i < ε_ o) → φ.Ord v) ↔ ∀ (N : Type 1) [Base N],
+      (∀ S : Finset N, (∀ g ∈ S, Base.e g = g) → (S.card : Ordinal.{0}) ≤ o) →
+        ∀ v : ℕ → N, φ.True v :=
+  ⟨fun h _ _ hN v => complete_at o φ h hN v, fun h v hv =>
+    (Form.ord_iff (fun i => ⟨v i, hv i⟩) φ).1 (h _ (few_fixed o) _)⟩
 
 /-- Terms without variables. -/
 def Term.Closed : Term → Prop
@@ -557,3 +701,4 @@ end LogicUnity.CrossRepo.RoadFoothillsComplete
 #print axioms LogicUnity.CrossRepo.RoadFoothillsComplete.complete
 #print axioms LogicUnity.CrossRepo.RoadFoothillsComplete.complete_iff
 #print axioms LogicUnity.CrossRepo.RoadFoothillsComplete.complete_exists
+#print axioms LogicUnity.CrossRepo.RoadFoothillsComplete.complete_at_iff
