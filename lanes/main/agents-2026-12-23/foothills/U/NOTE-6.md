@@ -37,6 +37,8 @@ So **no fixed start ever gives a collapse.** This agrees with `../L/NOTE-3.md`, 
 
 ## 2. Proof of Theorem 1
 
+> A fuller text with a list of what is Lean and what is by hand is `NOTE-11.md`; there the last step is simpler.
+
 *Colours.* Put σ = ω^ω. A point σ·ν + a with 0 < a < σ reaches nothing: over the parameter σ·ν no smaller point has its colour. Let y be any closed point and ξ > 0. The map ξ ↦ y + ξ keeps < and ≤₁, since a + σ = σ and so the candidates behind y are where they are behind 0. So Lemma 1 holds literally, and M starts with (y, next candidate), a bare ω^ω. By Theorem 2 the place is ω^ω·ε₀ = ε₀. *Sums.* By `NOTE-5.md`, section 2, the types there follow the same recursion with a start of the same type. For each depth n both recursions run through the same types, class by class (X₀ = the stretch, X_{h+1} = M after a run through X_h). They become constant with the same value p. The classes X_h are cofinal in ε₀ on one side and in κ* on the other. So (0, ε₀) and (0, κ*) both have type p. ∎
 
 The classes correspond, but not their ordinals: the first chain of h + 1 points begins at a tower of about h letters ω on one side, and after h − 1 collapses on the other.

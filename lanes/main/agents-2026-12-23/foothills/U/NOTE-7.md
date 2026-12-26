@@ -23,10 +23,10 @@ Let s < ε₀ and give x the colour x mod ω^s. ≤₁ is resemblance over the o
 |---|---|
 | the rule for the reach below ε₀; r(i) = the i-th closed point | `RoadFoothillsRuleMod.rule` |
 | the relation for all ordinals, and **the place is ε₀** | `RoadFoothillsPlaceMod.rule_all`, `place` |
-| each first-order sentence in < and ≤₁ has a constant truth value in ω^(s + a) for large a ≤ ε₀ | `RoadFoothillsTowerMod.sentences`; for ω^ω: `sentences_omega` |
+| each first-order sentence in < and ≤₁ has a constant truth value in ω^(s + a) for large a ≤ ε₀ | `RoadFoothillsTowerMod.sentences`; for ω^ω: `sentences_omega`; with quantifiers over sets `RoadFoothillsMonadicMod.sentences`, `certificate` (fourteenth climb, `NOTE-11.md`) |
 | **if x > 0 reaches x·2, then x reaches everything** | `RoadFoothillsDouble.double`, `no_partial_double` |
 
-No hypotheses besides the definition of ≤₁. So the colour side of Theorem 1 of `NOTE-6.md` is in Lean, for first-order sentences. Not in Lean: σ ≥ ε₀, stretches with reaches of their own, sets as quantifiers.
+No hypotheses besides the definition of ≤₁. So the colour side of Theorem 1 of `NOTE-6.md` is in Lean, since the fourteenth climb also for sentences with quantifiers over sets. Not in Lean: σ ≥ ε₀, stretches with reaches of their own.
 
 ## 2. One colour shows the collapse
 
