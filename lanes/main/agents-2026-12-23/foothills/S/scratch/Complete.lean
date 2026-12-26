@@ -421,6 +421,62 @@ noncomputable def Form.parts (v : ℕ → N) : Form → Finset N
 theorem Term.val_mem (v : ℕ → N) (t : Term) : t.val v ∈ t.parts v := by
   cases t <;> simp [Term.val, Term.parts]
 
+/-- An exact copy of a finite set of points keeps the truth of statements about these points. -/
+theorem copy_iff (F : Finset N) (ν : N → Ordinal.{0}) (h2 : ν 0 = 0)
+    (h3 : ∀ x ∈ F, ∀ y ∈ F, x < y → ν x < ν y)
+    (h4 : ∀ x ∈ F, ∀ y ∈ F, ∀ z ∈ F, x + y = z → ν x + ν y = ν z)
+    (h5 : ∀ x ∈ F, ∀ y ∈ F, Base.e x = y → ω ^ ν x = ν y) (v : ℕ → N) (w : ℕ → Ordinal.{0})
+    (hw : ∀ i, v i ∈ F → w i = ν (v i)) (ψ : Form) :
+    ψ.parts v ⊆ F → (ψ.Ord w ↔ ψ.True v) := by
+  have ht : ∀ t : Term, t.parts v ⊆ F → t.ord w = ν (t.val v) := by
+    intro t
+    induction t with
+    | var i =>
+      intro hs
+      exact hw i (hs (by simp [Term.parts]))
+    | zero => intro _; exact h2.symm
+    | add s t is it =>
+      intro hs
+      have s1 : s.parts v ⊆ F := fun x hx => hs (by simp [Term.parts, hx])
+      have s2 : t.parts v ⊆ F := fun x hx => hs (by simp [Term.parts, hx])
+      simp only [Term.ord, Term.val]
+      rw [is s1, it s2]
+      exact h4 _ (s1 (s.val_mem v)) _ (s2 (t.val_mem v)) _ (hs (by simp [Term.parts])) rfl
+    | e t it =>
+      intro hs
+      have s2 : t.parts v ⊆ F := fun x hx => hs (by simp [Term.parts, hx])
+      simp only [Term.ord, Term.val]
+      rw [it s2]
+      exact h5 _ (s2 (t.val_mem v)) _ (hs (by simp [Term.parts])) rfl
+  induction ψ with
+  | eq s t =>
+    intro hs
+    have s1 : s.parts v ⊆ F := fun x hx => hs (by simp [Form.parts, hx])
+    have s2 : t.parts v ⊆ F := fun x hx => hs (by simp [Form.parts, hx])
+    simp only [Form.Ord, Form.True]
+    rw [ht s s1, ht t s2]
+    refine ⟨fun h => ?_, fun h => by rw [h]⟩
+    rcases lt_trichotomy (s.val v) (t.val v) with g | g | g
+    · exact absurd h (h3 _ (s1 (s.val_mem v)) _ (s2 (t.val_mem v)) g).ne
+    · exact g
+    · exact absurd h (h3 _ (s2 (t.val_mem v)) _ (s1 (s.val_mem v)) g).ne'
+  | lt s t =>
+    intro hs
+    have s1 : s.parts v ⊆ F := fun x hx => hs (by simp [Form.parts, hx])
+    have s2 : t.parts v ⊆ F := fun x hx => hs (by simp [Form.parts, hx])
+    simp only [Form.Ord, Form.True]
+    rw [ht s s1, ht t s2]
+    refine ⟨fun h => ?_, fun h => h3 _ (s1 (s.val_mem v)) _ (s2 (t.val_mem v)) h⟩
+    rcases lt_trichotomy (s.val v) (t.val v) with g | g | g
+    · exact g
+    · rw [g] at h; exact absurd h (lt_irrefl _)
+    · exact absurd h (lt_asymm (h3 _ (s2 (t.val_mem v)) _ (s1 (s.val_mem v)) g))
+  | not ψ ih => intro hs; exact not_congr (ih hs)
+  | and ψ χ ih ih' =>
+    intro hs
+    exact and_congr (ih fun x hx => hs (by simp [Form.parts, hx]))
+      (ih' fun x hx => hs (by simp [Form.parts, hx]))
+
 /-- A statement that is true below `δ` is true for points with an exact copy below `δ`. -/
 theorem transfer (φ : Form) {δ : Ordinal.{0}} (h00 : 0 < δ)
     (h : ∀ v : ℕ → Ordinal.{0}, (∀ i, v i < δ) → φ.Ord v) (v : ℕ → N)
@@ -436,58 +492,8 @@ theorem transfer (φ : Form) {δ : Ordinal.{0}} (h00 : 0 < δ)
     by_cases hi : v i ∈ insert 0 (φ.parts v)
     · simp only [w, hi, if_true]; exact h1 _ hi
     · simp only [w, hi, if_false]; exact h00
-  have ht : ∀ t : Term, t.parts v ⊆ insert 0 (φ.parts v) → t.ord w = ν (t.val v) := by
-    intro t
-    induction t with
-    | var i =>
-      intro hs
-      have hi : v i ∈ insert 0 (φ.parts v) := hs (by simp [Term.parts])
-      simp only [Term.ord, Term.val, w, hi, if_true]
-    | zero => intro _; exact h2.symm
-    | add s t is it =>
-      intro hs
-      have s1 : s.parts v ⊆ insert 0 (φ.parts v) := fun x hx => hs (by simp [Term.parts, hx])
-      have s2 : t.parts v ⊆ insert 0 (φ.parts v) := fun x hx => hs (by simp [Term.parts, hx])
-      simp only [Term.ord, Term.val]
-      rw [is s1, it s2]
-      exact h4 _ (s1 (s.val_mem v)) _ (s2 (t.val_mem v)) _ (hs (by simp [Term.parts])) rfl
-    | e t it =>
-      intro hs
-      have s2 : t.parts v ⊆ insert 0 (φ.parts v) := fun x hx => hs (by simp [Term.parts, hx])
-      simp only [Term.ord, Term.val]
-      rw [it s2]
-      exact h5 _ (s2 (t.val_mem v)) _ (hs (by simp [Term.parts])) rfl
-  have key : ∀ ψ : Form, ψ.parts v ⊆ insert 0 (φ.parts v) → (ψ.Ord w ↔ ψ.True v) := by
-    intro ψ
-    induction ψ with
-    | eq s t =>
-      intro hs
-      have s1 : s.parts v ⊆ insert 0 (φ.parts v) := fun x hx => hs (by simp [Form.parts, hx])
-      have s2 : t.parts v ⊆ insert 0 (φ.parts v) := fun x hx => hs (by simp [Form.parts, hx])
-      simp only [Form.Ord, Form.True]
-      rw [ht s s1, ht t s2]
-      refine ⟨fun h => ?_, fun h => by rw [h]⟩
-      rcases lt_trichotomy (s.val v) (t.val v) with g | g | g
-      · exact absurd h (h3 _ (s1 (s.val_mem v)) _ (s2 (t.val_mem v)) g).ne
-      · exact g
-      · exact absurd h (h3 _ (s2 (t.val_mem v)) _ (s1 (s.val_mem v)) g).ne'
-    | lt s t =>
-      intro hs
-      have s1 : s.parts v ⊆ insert 0 (φ.parts v) := fun x hx => hs (by simp [Form.parts, hx])
-      have s2 : t.parts v ⊆ insert 0 (φ.parts v) := fun x hx => hs (by simp [Form.parts, hx])
-      simp only [Form.Ord, Form.True]
-      rw [ht s s1, ht t s2]
-      refine ⟨fun h => ?_, fun h => h3 _ (s1 (s.val_mem v)) _ (s2 (t.val_mem v)) h⟩
-      rcases lt_trichotomy (s.val v) (t.val v) with g | g | g
-      · exact g
-      · rw [g] at h; exact absurd h (lt_irrefl _)
-      · exact absurd h (lt_asymm (h3 _ (s2 (t.val_mem v)) _ (s1 (s.val_mem v)) g))
-    | not ψ ih => intro hs; exact not_congr (ih hs)
-    | and ψ χ ih ih' =>
-      intro hs
-      exact and_congr (ih fun x hx => hs (by simp [Form.parts, hx]))
-        (ih' fun x hx => hs (by simp [Form.parts, hx]))
-  exact (key φ (Finset.subset_insert _ _)).1 (h w hw)
+  exact (copy_iff _ ν h2 h3 h4 h5 v w (fun i hi => by simp only [w, hi, if_true]) φ
+    (Finset.subset_insert _ _)).1 (h w hw)
 
 /-- **The list proves every universal statement that is true below `ε_ o`**, together with "there are
 at most `o` fixed points", which says something only if `o` is finite. -/
@@ -633,6 +639,32 @@ theorem Form.ord_subst (σ : ℕ → Term) (v : ℕ → Ordinal.{0}) (φ : Form)
   | not φ ih => exact not_congr ih
   | and φ ψ ih ih' => exact and_congr ih ih'
 
+/-- Without its first summand an ordinal is smaller. -/
+theorem sub_first_lt {x : Ordinal.{0}} (h0 : x ≠ 0) : x - ω ^ log ω x < x := by
+  have h4 : ω ^ log ω x + (x - ω ^ log ω x) = x :=
+    Ordinal.add_sub_cancel_of_le (opow_log_le_self ω h0)
+  refine lt_of_le_of_ne (Ordinal.sub_le_self _ _) fun h => ?_
+  rw [h] at h4
+  -- `x = ω ^ a + x` is too large
+  have key : ∀ n : ℕ, ω ^ log ω x * n ≤ x := by
+    intro n
+    induction n with
+    | zero => simp
+    | succ n ih =>
+      have : ((n + 1 : ℕ) : Ordinal.{0}) = 1 + n := by rw [add_comm n 1]; push_cast; rfl
+      rw [this, mul_add, mul_one]
+      calc _ ≤ ω ^ log ω x + x := add_le_add_right ih _
+        _ = x := h4
+  have h6 : ω ^ (log ω x + 1) ≤ x := by
+    rw [opow_add, opow_one]
+    refine not_lt.1 fun h7 => ?_
+    obtain ⟨n, hn⟩ := lt_omega0.1 ((lt_mul_iff_div_lt (opow_pos _ omega0_pos).ne').1 h7)
+    have h8 : x < ω ^ log ω x * ((n + 1 : ℕ) : Ordinal.{0}) := by
+      refine (lt_mul_iff_div_lt (opow_pos _ omega0_pos).ne').2 ?_
+      rw [hn]; exact_mod_cast Nat.lt_succ_self n
+    exact absurd h8 (not_lt.2 (key _))
+  exact absurd (lt_opow_succ_log_self one_lt_omega0 x) (not_lt.2 h6)
+
 /-- Every ordinal below `ε₀` is the value of a closed term. -/
 theorem exists_closed (x : Ordinal.{0}) (hx : x < ε_ 0) :
     ∃ t : Term, t.Closed ∧ ∀ v, t.ord v = x := by
@@ -641,35 +673,11 @@ theorem exists_closed (x : Ordinal.{0}) (hx : x < ε_ 0) :
     rcases eq_or_ne x 0 with rfl | h0
     · exact ⟨.zero, trivial, fun _ => rfl⟩
     have h1 : ω ^ log ω x ≤ x := opow_log_le_self ω h0
-    have h2 : log ω x < x := by
-      refine lt_of_lt_of_le (lt_opow_self ((log_le_self ω x).trans_lt hx)) h1
-    have h3 : x < ω ^ (log ω x + 1) := lt_opow_succ_log_self one_lt_omega0 x
-    have h4 : ω ^ log ω x + (x - ω ^ log ω x) = x := Ordinal.add_sub_cancel_of_le h1
-    have h5 : x - ω ^ log ω x < x := by
-      refine lt_of_le_of_ne (Ordinal.sub_le_self _ _) fun h => ?_
-      rw [h] at h4
-      -- `x = ω ^ a + x` is too large
-      have key : ∀ n : ℕ, ω ^ log ω x * n ≤ x := by
-        intro n
-        induction n with
-        | zero => simp
-        | succ n ih =>
-          have : ((n + 1 : ℕ) : Ordinal.{0}) = 1 + n := by rw [add_comm n 1]; push_cast; rfl
-          rw [this, mul_add, mul_one]
-          calc _ ≤ ω ^ log ω x + x := add_le_add_right ih _
-            _ = x := h4
-      have h6 : ω ^ (log ω x + 1) ≤ x := by
-        rw [opow_add, opow_one]
-        refine not_lt.1 fun h7 => ?_
-        obtain ⟨n, hn⟩ := lt_omega0.1 ((lt_mul_iff_div_lt (opow_pos _ omega0_pos).ne').1 h7)
-        have h8 : x < ω ^ log ω x * ((n + 1 : ℕ) : Ordinal.{0}) := by
-          refine (lt_mul_iff_div_lt (opow_pos _ omega0_pos).ne').2 ?_
-          rw [hn]; exact_mod_cast Nat.lt_succ_self n
-        exact absurd h8 (not_lt.2 (key _))
-      exact absurd h3 (not_lt.2 h6)
+    have h2 : log ω x < x := (lt_opow_self ((log_le_self ω x).trans_lt hx)).trans_le h1
     obtain ⟨s, s1, s2⟩ := ih _ h2 (h2.trans hx)
-    obtain ⟨t, t1, t2⟩ := ih _ h5 (h5.trans hx)
-    exact ⟨.add (.e s) t, ⟨s1, t1⟩, fun v => by simp only [Term.ord, s2, t2, h4]⟩
+    obtain ⟨t, t1, t2⟩ := ih _ (sub_first_lt h0) ((sub_first_lt h0).trans hx)
+    exact ⟨.add (.e s) t, ⟨s1, t1⟩, fun v => by
+      simp only [Term.ord, s2, t2, Ordinal.add_sub_cancel_of_le h1]⟩
 
 open Classical in
 /-- **True statements `∃ ∀`.** Let `A` be the set of variables with `∃`, the others have `∀`. If the
