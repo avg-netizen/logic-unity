@@ -41,7 +41,7 @@ The ∃ columns are from `foothills/H/NOTE.md`.
 5. **A repaired form of "between".** *Climbed: decidable, list completed in section 16.*
 6. **"w is a summand of x".** *Climbed: safe, and exactly weak monadic logic over the generators in strength (section 15); two moving places are not safe (section 16).*
 7. **The part of x below w in plain terms only, and generators hidden at any depth.** *Climbed: the first is not safe (section 23); the second is not safe for plain terms, and for given points only finite sets can be said (section 24).*
-8. **∃-statements for sums with ω·x.** Equations such as t + s = ω²s + ω already have solutions of unbounded length. Decidable?
+8. **∃-statements for sums with ω·x.** Equations such as t + s = ω²s + ω already have solutions of unbounded length. Decidable? *In print: yes (Choffrut, "Elementary theory of ordinals with addition and left translation by ω", Theorem 2, sketch). The same paper states that the Π₂ part is undecidable, so section 12 of the note is not new.*
 9. **ω^x with order but without sums.** *Climbed: decidable (section 19, sketch).*
 
 **State after the fourth climb:** the questions of this region are answered; the table in section 25 of the note is the result. What is left are further cases.
