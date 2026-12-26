@@ -1,0 +1,3 @@
+Audit: axioms propext, Classical.choice, Quot.sound; no sorry.
+Build completed successfully (2978 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 256596 kB
