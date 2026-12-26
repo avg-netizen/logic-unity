@@ -57,3 +57,21 @@ If nothing is found, both programs now look for this quick sign themselves and p
 * **PROVED** is not a conjecture. The program has an automaton for "rank x ≤ rank y" and has checked exactly, for all elements, that it is right and that all runs end. The guesses only serve to find the automaton. You trust the program, not a table. (The ranks printed as examples are guesses; only their order is proved.)
 * **NOT PROVED** says nothing about your system. Try a larger `--bound`, or another way of writing the elements: normal forms often help.
 * `--show` prints the automaton.
+
+**8. The proof for Lean: `--lean`** (systems on numbers)
+
+    python3 proveorder.py automatic/lex2.py --lean RoadFootAutoLex.lean
+
+The file imports `LogicUnity.CrossRepo.RoadFootCert` and contains, checked by the kernel (axioms propext, Classical.choice, Quot.sound; no `native_decide`):
+* `step_iff`: what the steps are, as a readable formula. **This is the statement to read**; the tables need no reading.
+* `main`: all runs end, and the automaton `L` reads "rank x ≤ rank y".
+* `order_iff'`: the order as a formula, if FILE also has `def order(a,b,a2,b2)` (see `automatic/lex2.py`).
+* A formula for the rank itself: `RoadFootCert.rank_eq_of`; examples `rank_lex2`, `rank_hydra` in `RoadFootAutoRank`.
+
+Limits: at most 256 states; no `elements` condition and no words yet. 123 states take 100 s.
+
+**9. Trees: `provetree.py`**
+
+    python3 provetree.py trees/hydra2.py
+
+For elements of unbounded width, where words no longer suffice (ranks unbounded in ω^ω and beyond). The automata read binary trees from the leaves up; the head of the program says how to write a file, `trees/hydra2.py` is the pattern: a list of numbers c₀, c₁, … is a spine with chains. If the guesses take too long (new copies of new copies), give a candidate `order`, as in `trees/multiset_pairs.py`; it is checked exactly. No Lean proof yet for trees.
