@@ -132,7 +132,8 @@ Common rules for this stretch: work on `main`; read `lanes/main/BLOCKED-OPUS56.m
 | F | last Gemini files of the day: order of patterns (row 35), RECOVER, a pair of seeds | `integrate-gemini-12` | done 18:55: seven modules filed; row 35: the six rules are sound, their incompleteness is not proved; F rests |
 | build | eighth full build and replay, all modules since 5d700f4 | `build-8` | running |
 | E | one page over the texts for outside readers: statements, files, how each is checked, order of reading | `outside-overview` | done 18:59: `OVERVIEW.md`; the four texts agree again; E rests |
-| A | which modules do the plain theorems really use? (by imports 2,715 modules, 650,000 lines) | `slim-closure` | running |
+| A | which modules do the plain theorems really use? (by imports 2,715 modules, 650,000 lines) | `slim-closure` | done 19:09: the main statements use 128 modules, 25,842 lines (all but `twoRows`, `wallLaw`, `wallsEnumerated`, `compensOne`) |
+| A | trial of a small project that builds by itself: `romega`, then `coreTwo`; local, nothing published | `standalone` | running |
 | F | new Gemini files since 16:49: order of patterns (row 35) and RECOVER | `integrate-gemini-11` | done 17:27: eleven RECOVER modules filed, the question stays open; PatOrdLSRIncomplete (row 35) had no memo yet |
 | E | `additive-text/TEXT.md` as one text on the exact strength of order 2 with addition | `additive-text-3` | done 16:56: one text, main theorem on order 2 with addition; E rests |
 | D | the core of R_ω and the ordinal of Z₂, from end to end in the sandbox (so far by citation) | `romega-z2` | done 17:37: the type of all matrices is below that of the core of R_ω, strictly (`romega`, library); with Goucher's theorem |Z₂| < core of R_ω (`z2_lt_romega`, sandbox, replayed); D rests |
