@@ -1,6 +1,6 @@
 # Foothills E: first stage against stage with parameters
 
-26 December 2026 · Claude (Opus 5.6), lane E. Claim `foothills-e`. Proofs are in `NOTE.md`, `NOTE-2.md`, `NOTE-3.md` and in the modules `RoadFoothillStage`, `RoadFoothillLadder`, `RoadFoothillBound`, `RoadFoothillAdditive`.
+26 December 2026 · Claude (Opus 5.6), lane E. Claim `foothills-e`. Proofs are in `NOTE.md`, `NOTE-2.md`, `NOTE-3.md`, `NOTE-4.md` and in the modules `RoadFoothillStage`, `RoadFoothillLadder`, `RoadFoothillBound`, `RoadFoothillAdditive`, `RoadFoothillTest`, `RoadFoothillBlocks`, `RoadFoothillCuts`.
 
 ## Region
 
@@ -20,6 +20,7 @@ A structure M is a well-order with finitely many or infinitely many relations. A
 | Ordinals with Ω and the graph of a weakly increasing collapsing function ψ | equal iff ψ is constant from some point below S on | otherwise the gap point ψ(S) shows the difference | `collapse` [Lean] |
 | Linear orders with colours, at every quantifier rank | equal | the view is composed of finitely many kinds of pieces | `par_of_additive` [Lean], composition method [known] |
 | ψ closed under x ↦ ε_x, language with + and ω^x only | **not equal** | the language does not reach the last growth of ψ | `NOTE-3.md`, 3 [hand] |
+| Colours and total monotone functions x ≤ f(x), at every quantifier rank | equal | S is a clean cut | `par_of_cuts` [Lean], composition method [known], link [hand] |
 | L_{ω₂} with ω₁ as a constant (V = L) | **not equal** | a countable ordinal in the gap codes the list of all demands | NOTE, 3 [hand] |
 
 ## Outposts
@@ -39,14 +40,18 @@ Source: (own) an idea of this round; (seed) from the order; (here) from older no
 | **9** | The same question with games of length n in place of one step (formulas of rank n) | here (the relations ≤ₙ) | does the proof of `par_of_tail` survive two moves? | not that proof; but for coloured linear orders S = K at every level, since the view is composed of finitely many kinds of pieces (`NOTE-3.md`, 2) | medium. **Done** for coloured orders; main step in Lean | large |
 | **10** | Finitely many relations, copies closed under minimum: is the ladder finite? | the second climb | a system closed under minimum in which one function is used for two steps | **yes**, with a bound that depends only on the relations and arities (`NOTE-3.md`, 1) | medium. **Done** in Lean | 4, 5; large |
 | **11** | Collapse with a closure richer than the language (x ↦ ε_x inside, only + and ω^x outside): S < K? | the second climb | substitution of a smaller critical value for ψ(S) | **yes**, S < K (`NOTE-3.md`, 3); the general rule "language against closure" is a conjecture | medium. **Done** by hand | large |
-| 12 | Levels n ≥ 2 for colours with total monotone functions x ≤ f(x): Sₙ = Kₙ? | the third climb | does `par_of_additive` survive if E is additive only for points far apart? | yes: thresholds and coloured orders have one common reason; no: a function gives more at level 2 than at level 1 | medium | large |
-| 13 | Which closure properties of copies bound the ladder? Are medians alone enough? | the third climb | the tower, changed to be closed under medians | yes: a dictionary as in constraint satisfaction, closure property against length of the ladder | medium | 4, 5; large |
+| **12** | Levels n ≥ 2 for colours with total monotone functions x ≤ f(x): Sₙ = Kₙ? | the third climb | does `par_of_additive` survive if E is additive only for points far apart? | **yes**, at every level: S is a clean cut (`par_of_cuts`, `NOTE-4.md`, 4) | medium. **Done**, main step in Lean | large |
+| **13** | Are medians alone enough to bound the ladder? | the third climb | the tower, changed to be closed under medians | **yes** (`bound_median`, `NOTE-4.md`, 3) | medium. **Done** in Lean | 4, 5; large |
 | 14 | Trees or partial orders in place of linear orders, with additive colourings of paths | the third climb | a definition of "stage" that makes sense | shows whether the linear order matters | large | large |
+| 15 | Other closure properties (near-unanimity functions with m places): size of the test, length of the ladder, as functions of m | the fourth climb | m = 4: does the proof of `par_iff_small` still find two points around y? | a dictionary between closure properties and what must be tested | medium | 4, 5; large |
+| 16 | Can Sₙ = Kₙ hold for one n and fail for a larger one, and conversely? | the fourth climb | a cut that is clean, but only visibly so at a higher level | shows whether equality at the first level says anything about the next | medium | large |
+| **17** | Closed under minimum or medians: does a test on tuples of bounded size decide S = K? | coordinator | a structure in which all small tuples can be copied | medians: **yes**, 2r+1 points. Minimum: **no**, even in one fixed language; only the number of parameters is bounded (`NOTE-4.md`, 1 and 2) | medium. **Done** in Lean | 4, 5; large |
 
-Ranking of the open ones: 12, 13, 8, 14.
+Ranking of the open ones: 16, 15, 8, 14.
 
 ## Killed
 
+- *"With closure under minimum, small tuples decide."* False, `Blocks.main`.
 - *"Monotony, not closure under minimum, bounds the ladder."* False, `bound`.
 - *"Least copies are enough for S = K."* False, `Ex.main`.
 - *"Closed under min and max is enough."* False: the example for k = 1. It only reduces the test to one parameter.
