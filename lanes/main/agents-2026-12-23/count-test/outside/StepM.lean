@@ -1,4 +1,4 @@
-import NewTopM
+import PointM
 
 /-! Not part of our library: this file needs modules of outside projects, which are only in the sandbox on the T14.
 
@@ -27,9 +27,8 @@ structure ChM (B : Sr (Num M)) (X : Num M) (c : Num M → Sr (Num M)) : Prop whe
   k : ∀ n, KlM B X (c n)
   s : ∀ n, SubM (c n) (c (succ n))
   fre : Fre (limS c)
-  gr : ∀ n, ∃ z, (limS c).E z ∧ ¬ (c n).E z
   t1 : ∀ m W D, en m = Ops.pr (Ops.pr W D) (zero M) → Tw W → (∀ x, Pm W x → (c m).E x) → ∀ N', KlM B X N' → SubM (c m) N' → (∃ f, Rz (c m) N' W D f) → ∃ f, Rz (c m) (c (succ m)) W D f
-  t2 : ∀ m V₀ D, en m = Ops.pr (Ops.pr V₀ D) (succ (zero M)) → ∀ N', KlM B X N' → SubM (c m) N' → ¬ N'.E (Ops.cp 0 V₀) → (∀ x, nw V₀ x → ¬ N'.E x) → ¬ LegM N' V₀ → ¬ LegM (c (succ m)) V₀
+  t2 : ∀ m V₀ D, en m = Ops.pr (Ops.pr V₀ D) (succ (zero M)) → (∀ x, Pm V₀ x → (c m).E x) → ∀ N', KlM B X N' → SubM (c m) N' → ¬ N'.E (Ops.cp 0 V₀) → (∀ x, nw V₀ x → ¬ N'.E x) → ¬ LegM N' V₀ → ¬ LegM (c (succ m)) V₀
   wi : ∃ (b : Num M → Num M → Num M) (e : Num M → Num M → Prop), Dt₂ b ∧ Dn₂ e ∧ ∀ m V₀ D, en m = Ops.pr (Ops.pr V₀ D) (zero M) → ¬ LegM (c m) V₀ → IlW (c m) V₀ (b m) (e m)
 
 /-! ### 1. V₀ is realized in its free extension -/
@@ -77,6 +76,22 @@ theorem ChM.ab (hN : LinS N') (hs : SubM (c n) N') (hx : N'.E x) (hn : ¬ (c n).
   · exact absurd (q ▸ hy) hn
   · exact q
   · exact absurd ((h.gd n).lin.s _ _ ((hs.lt _ _ hy).1 q)).1 hn
+
+/-- Each stage has a larger one: one new point without relations is legal. -/
+theorem ChM.gr (n : Num M) : ∃ z, (limS c).E z ∧ ¬ (c n).E z := by
+  obtain ⟨o, ho⟩ := (mem_ex (M := M)).1
+  obtain ⟨d, -, hd⟩ := h.fre (zero M)
+  obtain ⟨x, dx, hx⟩ := h.fre d
+  obtain ⟨V₀, p⟩ := pt_ex d x
+  obtain ⟨m, hm, tm⟩ := en_fair (Ops.pr (Ops.pr V₀ o) (zero M)) n
+  have lg := p.leg (N := c m) (fun k => hd ⟨m, k⟩) (fun k => hx ⟨m, k⟩) (fun e => num_irr _ (e ▸ dx)) (h.k m).mod.dN (h.gd m) (h.k m).mod.wf
+  obtain ⟨V, r, kl', sb⟩ := (h.k m).extend lg
+  obtain ⟨f, -, rf, hf⟩ := h.t1 m V₀ o tm ⟨fun _ _ k => absurd k (p.n1 _ _), fun _ _ k => absurd k (p.n2 _ _), fun _ _ k => absurd k (p.nx _ _)⟩ (fun y hy => by
+    obtain ⟨-, ⟨z, k⟩ | ⟨z, t, i, k, -⟩⟩ := hy
+    · exact absurd k (p.nx _ _)
+    · exact absurd k (p.n1 _ _)) (frS (c m) V) kl' sb ⟨fun x => x, show Dt₁ fun x : Num M => x from Dt.last (Cx.nil M), fr_id r lg.1, fun x hx => ⟨fun y hy => (fr_new r lg.1 hx).2 y hy, fun k => absurd k (ho x)⟩⟩
+  have hx' : nw V₀ x := p.nw.2 rfl
+  exact ⟨f x, ⟨_, rf.E x hx'⟩, fun k => (h.gd (succ m)).lin.irr _ ((hf x hx').1 _ ((h.cs (.inr hm)).sub _ k))⟩
 
 /-- The certificate of the limit. -/
 theorem ChM.cert (d : Num M) : ∃ a b e, Dt₁ a ∧ Dt₁ b ∧ Dn₁ e ∧ Crw (JW b e d) (limS c) fun l => a (Ops.pr d l) := by
@@ -129,11 +144,7 @@ theorem ChM.cert (d : Num M) : ∃ a b e, Dt₁ a ∧ Dt₁ b ∧ Dn₁ e ∧ Cr
     by_cases lg : LegM (c m) V₀
     · left
       -- the free extension is a larger model of the class
-      obtain ⟨V, r, md, sb⟩ := (h.k m).mod.extend lg
-      have I := r.invF
-      have kl' : KlM B X (frS (c m) V) := ⟨md, (h.k m).sub.trans sb, fun x hx g hg k => by
-        have gE := I.gE _ hg
-        exact sb.upR2 (h.gd m).laws ((h.k m).rel x hx g hg ((sb.lt _ _ gE).1 k))⟩
+      obtain ⟨V, r, kl', sb⟩ := (h.k m).extend lg
       obtain ⟨f, df, rf, hf⟩ := q (frS (c m) V) kl' sb ⟨fun x => x, show Dt₁ fun x : Num M => x from Dt.last (Cx.nil M), fr_id r lg.1, fun x hx => ⟨fun y hy => (fr_new r lg.1 hx).2 y hy, fun k => absurd k (ho x)⟩⟩
       exact ⟨f, df, rf, fun x hx y hy => (h.ls _).upL (h.gd _).lin ((hf x hx).1 y ((h.cs (.inr hm)).sub _ (by
         by_contra k; exact (hα l).2.2 y (LL'.s _ _ hy).1 k hy)))⟩
@@ -161,7 +172,9 @@ theorem ChM.star : StarM B X (limS c) := by
     obtain ⟨n, hn'⟩ := h.fin F hF
     obtain ⟨m, hm, tm⟩ := en_fair (Ops.pr (Ops.pr V₀ d) (succ (zero M))) n
     have hm : Le n m := .inr hm
-    refine h.t2 m V₀ d tm N' hK ((h.ls m).trans hs) hd hn lg ?_
+    obtain ⟨o, ho⟩ := (mem_ex (M := M)).1
+    obtain ⟨G₀, U₀, t₀, -⟩ := cp o fun x hx => absurd hx (ho x)
+    refine h.t2 m V₀ d tm (fun x hx => (h.cs hm).sub _ (hn' x (t₀.pm LL' hx))) N' hK ((h.ls m).trans hs) hd hn lg ?_
     obtain ⟨z, z1, z2⟩ := h.gr (succ m)
     obtain ⟨G, U, t, tz⟩ := cp (Ops.sg z) fun x hx => by rw [mem_sg.1 hx]; exact z1
     refine t.leg (H₀ := Ops.sg z) kl.mod (h.gd _) (h.k _).mod.dN (h.ls _) (fun x hx => by rw [mem_sg.1 hx]; exact z1) (fun y _ hy x hx => ?_) tz fun x hx => (h.cs (hm.elim (fun e => .inr (e ▸ below_succ.2 (.inr rfl))) fun e => .inr (lt_tr _ _ _ e (below_succ.2 (.inr rfl))))).sub _ (hn' x hx)

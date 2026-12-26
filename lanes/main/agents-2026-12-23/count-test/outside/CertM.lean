@@ -117,33 +117,105 @@ theorem ref1_iff : Ref1 S a b ↔ RefN S a b := by
     obtain ⟨τ', r1, r2⟩ := h W τ hT hP r' (fun x hx => by rw [e1 x hx]; exact hb x hx) (fun x t k => by rw [em x t k]; exact ht x t k) H hH
     exact ⟨_, dt_fv₁ _, r1, r2⟩
 
-theorem dn_refN (hD : DnS S) : Dn₂ (RefN S) := by
-  have a' := dt_ln (M := M); have a2 := dt_gt (M := M); have a3 : Dn₂ (M := M) Ops.lt := dn_below; have a4 := dn_mem (M := M); have a5 := dt_sg (M := M); have a6 := dt_fv (M := M)
-  have a7 := dt_pr (M := M); have c1 := dt_cp (M := M) 1; have c2 := dt_cp (M := M) 2; have c3 := dt_cp (M := M) 3; have c4 := dt_cp (M := M) 4
-  obtain ⟨s1, s2, s3, s4, -⟩ := hD
-  have q0 : Dn₂ (nw (α := Num M)) := by show Dn₂ fun V x : Num M => nw V x; unfold nw; dn
+/-! The parts of these forms are arithmetical. -/
+theorem dn_nw : Dn₂ (nw (α := Num M)) := by
+  have a4 := dn_mem (M := M); have c1 := dt_cp (M := M) 1
+  show Dn₂ fun V x : Num M => nw V x; unfold nw; dn
+theorem dn_p1 : Dn₃ (p1 (α := Num M)) := by
+  have a4 := dn_mem (M := M); have a7 := dt_pr (M := M); have c2 := dt_cp (M := M) 2
+  show Dn₃ fun V x t : Num M => p1 V x t; unfold p1; dn
+theorem dn_LLr (hD : DnS S) : Dn₂ (LL S.lt) := by
+  have a' := dt_ln (M := M); have a2 := dt_gt (M := M); have a3 : Dn₂ (M := M) Ops.lt := dn_below; have s2 := hD.lt
+  show Dn₂ fun l l' => LL S.lt l l'; unfold LL; dn
+theorem dn_tpr : Dn₂ (Pm (M := M)) ∧ Dn₁ (Tw (M := M)) ∧ ∀ {S : Sr (Num M)}, DnS S → Dn₂ fun W τ => Rl S W (fv τ) := by
+  have a' := dt_ln (M := M); have a2 := dt_gt (M := M); have a3 : Dn₂ (M := M) Ops.lt := dn_below; have a4 := dn_mem (M := M); have a6 := dt_fv (M := M)
+  have a7 := dt_pr (M := M); have c1 := dt_cp (M := M) 1; have c3 := dt_cp (M := M) 3; have c4 := dt_cp (M := M) 4
+  have q0 := dn_nw (M := M); have q2 := dn_p1 (M := M)
   have q1 : Dn₃ (ql (α := Num M)) := by show Dn₃ fun V x y : Num M => ql V x y; unfold ql; dn
-  have q2 : Dn₃ (p1 (α := Num M)) := by show Dn₃ fun V x t : Num M => p1 V x t; unfold p1; dn
   have q3 : Dn₃ (p2 (α := Num M)) := by show Dn₃ fun V x t : Num M => p2 V x t; unfold p2; dn
   have q4 : Dn₃ (px (α := Num M)) := by show Dn₃ fun V x t : Num M => px V x t; unfold px; dn
-  have dL : Dn₂ (LL S.lt) := by show Dn₂ fun l l' => LL S.lt l l'; unfold LL; dn
   have pm : Dn₂ (Pm (M := M)) := by show Dn₂ fun V x : Num M => Pm V x; unfold Pm; dn
-  have tw : Dn₁ (Tw (M := M)) := by
-    refine Dn.congr (show Dn₁ fun W : Num M => (∀ x t, p1 W x t → nw W x) ∧ (∀ x y, p2 W x y → nw W x ∧ nw W y) ∧ ∀ x y, px W x y → ¬ nw W x ∧ nw W y by dn) fun d =>
+  refine ⟨pm, ?_, fun {S} hD => ?_⟩
+  · refine Dn.congr (show Dn₁ fun W : Num M => (∀ x t, p1 W x t → nw W x) ∧ (∀ x y, p2 W x y → nw W x ∧ nw W y) ∧ ∀ x y, px W x y → ¬ nw W x ∧ nw W y by dn) fun d =>
       ⟨fun ⟨a, b, c⟩ => ⟨a, b, c⟩, fun ⟨a, b, c⟩ => ⟨a, b, c⟩⟩
-  have mv := dt_mv (M := M)
-  have rl : Dn₂ fun W τ => Rl S W (fv τ) := by
+  · obtain ⟨s1, s2, s3, s4, -⟩ := hD
+    have mv := dt_mv (M := M)
     have k : ∀ {v : Num M → Num M → Num M}, Dt₂ v → Dn₂ fun W τ => (∀ x, nw W x → S.E (fv τ x)) ∧ (∀ x y, ql W x y → S.lt (fv τ x) (fv τ y)) ∧ (∀ x t, p1 W x t → S.R1 (fv τ x) (v τ t)) ∧
         (∀ x y, p2 W x y → S.R2 (fv τ x) (fv τ y)) ∧ (∀ x y, px W x y → S.R2 (fv τ x) (fv τ y)) ∧ ∀ x, Pm W x → fv τ x = x := by
       intro v hv
       refine .and ?_ (.and ?_ (.and ?_ (.and ?_ (.and ?_ ?_)))) <;> dn
     exact Dn.congr (k mv) fun d => ⟨fun ⟨a, b, c, d, e, f⟩ => ⟨a, b, c, d, e, f⟩, fun ⟨a, b, c, d, e, f⟩ => ⟨a, b, c, d, e, f⟩⟩
+
+theorem dn_refN (hD : DnS S) : Dn₂ (RefN S) := by
+  have a3 : Dn₂ (M := M) Ops.lt := dn_below; have a4 := dn_mem (M := M); have a5 := dt_sg (M := M); have a6 := dt_fv (M := M); have q0 := dn_nw (M := M); have q2 := dn_p1 (M := M)
+  have dL := dn_LLr hD
+  obtain ⟨pm, tw, rl⟩ := dn_tpr (M := M)
+  have rl := rl hD
+  have s2 := hD.lt
   have k : ∀ {v : Num M → Num M → Num M} {R : Num M → Num M → Prop}, Dt₂ v → Dn₂ R → Dn₂ fun a b => ∀ W τ, Tw W → (∀ x, Pm W x → S.lt x a) → R W τ →
       (∀ x, nw W x → (fv τ x = a ∨ S.lt a (fv τ x)) ∧ LL S.lt (Ops.sg (fv τ x)) b) → (∀ x t, p1 W x t → LL S.lt (v τ t) b) →
       ∀ H, (∀ h, Ops.mem h H → S.lt h a) → ∃ τ', R W τ' ∧ ∀ x, nw W x → S.lt (fv τ' x) a ∧ ∀ h, Ops.mem h H → S.lt h (fv τ' x) := by
     intro v R hv hR; dn
-  exact k mv rl
+  exact k (dt_mv (M := M)) rl
 
+/-! ### 3. Relation 2 reflects, copies upwards: arithmetical forms -/
+
+/-- `Ref2`, with numbers for the maps. -/
+def Rf2N (S : Sr (Num M)) (a b : Num M) : Prop :=
+  ∀ W τ, Tw W → (∀ x, Pm W x → S.lt x a) → Rl S W (fv τ) → (∀ x, nw W x → (fv τ x = a ∨ S.lt a (fv τ x)) ∧ S.lt (fv τ x) b) →
+    ∀ H, (∀ h, Ops.mem h H → S.lt h a) → ∃ τ', Rl S W (fv τ') ∧ (∀ x, nw W x → S.lt (fv τ' x) a ∧ ∀ h, Ops.mem h H → S.lt h (fv τ' x)) ∧
+      ∀ x, nw W x → S.R1 (fv τ x) (Ops.sg b) → S.R1 (fv τ' x) (Ops.sg a)
+
+theorem ref2_iff : Ref2 S a b ↔ Rf2N S a b := by
+  constructor
+  · intro h W τ hT hP r hb H hH
+    obtain ⟨f, ⟨df, rf, hf⟩, mk⟩ := h W _ hT hP (dt_fv₁ τ) r hb H hH
+    obtain ⟨τ', e1, e2⟩ := num_ex df (Ops.cp 1 W)
+    exact ⟨τ', (rf.congr hT df (dt_fv₁ _) e1 e2).1, fun x hx => by rw [e1 x hx]; exact hf x hx, fun x hx q => by rw [e1 x hx]; exact mk x hx q⟩
+  · intro h W f hT hP df r hb H hH
+    obtain ⟨τ, e1, e2⟩ := num_ex df (Ops.cp 1 W)
+    obtain ⟨τ', r1, r2, r3⟩ := h W τ hT hP (r.congr hT df (dt_fv₁ _) e1 e2).1 (fun x hx => by rw [e1 x hx]; exact hb x hx) H hH
+    exact ⟨_, ⟨dt_fv₁ _, r1, r2⟩, fun x hx q => r3 x hx (by rw [e1 x hx]; exact q)⟩
+theorem dn_rf2N (hD : DnS S) : Dn₂ (Rf2N S) := by
+  have a4 := dn_mem (M := M); have a5 := dt_sg (M := M); have a6 := dt_fv (M := M); have q0 := dn_nw (M := M)
+  obtain ⟨pm, tw, rl⟩ := dn_tpr (M := M)
+  have rl := rl hD
+  have s2 := hD.lt; have s3 := hD.R1
+  have k : ∀ {R : Num M → Num M → Prop}, Dn₂ R → Dn₂ fun a b => ∀ W τ, Tw W → (∀ x, Pm W x → S.lt x a) → R W τ → (∀ x, nw W x → (fv τ x = a ∨ S.lt a (fv τ x)) ∧ S.lt (fv τ x) b) →
+      ∀ H, (∀ h, Ops.mem h H → S.lt h a) → ∃ τ', R W τ' ∧ (∀ x, nw W x → S.lt (fv τ' x) a ∧ ∀ h, Ops.mem h H → S.lt h (fv τ' x)) ∧
+        ∀ x, nw W x → S.R1 (fv τ x) (Ops.sg b) → S.R1 (fv τ' x) (Ops.sg a) := by
+    intro R hR; dn
+  exact k rl
+
+/-- `Cof`, with numbers for the maps. -/
+def CofN (S : Sr (Num M)) (V a : Num M) : Prop := ∀ H, (∀ h, Ops.mem h H → S.lt h a) → ∃ τ, Rl S V (fv τ) ∧ ∀ x, nw V x → S.lt (fv τ x) a ∧ ∀ h, Ops.mem h H → S.lt h (fv τ x)
+theorem cof_iff {V : Num M} (hT : Tw V) : Cof S V a ↔ CofN S V a := by
+  constructor
+  · intro h H hH
+    obtain ⟨f, df, rf, hf⟩ := h H hH
+    obtain ⟨τ', e1, e2⟩ := num_ex df (Ops.cp 1 V)
+    exact ⟨τ', (rf.congr hT df (dt_fv₁ _) e1 e2).1, fun x hx => by rw [e1 x hx]; exact hf x hx⟩
+  · intro h H hH
+    obtain ⟨τ, r1, r2⟩ := h H hH
+    exact ⟨_, dt_fv₁ _, r1, r2⟩
+theorem dn_cofN (hD : DnS S) : Dn₂ (CofN S) := by
+  have a4 := dn_mem (M := M); have a6 := dt_fv (M := M); have q0 := dn_nw (M := M)
+  have rl := (dn_tpr (M := M)).2.2 hD
+  have s2 := hD.lt
+  have k : ∀ {R : Num M → Num M → Prop}, Dn₂ R → Dn₂ fun V a => ∀ H, (∀ h, Ops.mem h H → S.lt h a) → ∃ τ, R V τ ∧ ∀ x, nw V x → S.lt (fv τ x) a ∧ ∀ h, Ops.mem h H → S.lt h (fv τ x) := by
+    intro R hR; dn
+  exact k rl
+/-- `Up`, with numbers for the maps. -/
+theorem up_iff : Up S a b ↔ ∀ V, Tw V → (∀ x, Pm V x → S.lt x a) → CofN S V a → CofN S V b :=
+  forall_congr' fun V => forall_congr' fun hT => forall_congr' fun _ => imp_congr (cof_iff hT) (cof_iff hT)
+theorem dn_up (hD : DnS S) : Dn₂ (Up S) := by
+  obtain ⟨pm, tw, -⟩ := dn_tpr (M := M)
+  have c := dn_cofN hD; have s2 := hD.lt
+  exact Dn.congr (show Dn₂ fun a b => ∀ V, Tw V → (∀ x, Pm V x → S.lt x a) → CofN S V a → CofN S V b by dn) fun d => up_iff.symm
+
+#print axioms ref2_iff
+#print axioms dn_rf2N
+#print axioms dn_up
 #print axioms list_ind
 #print axioms ref1_iff
 #print axioms dn_refN
