@@ -187,7 +187,7 @@ With lane B's ranks (`NOTE-6.md`, section 2, computed) this gives, for copies ra
 | 0 2 | ε₀ | ω |
 | 0 2 2 … 2 (c+1 letters 2) | ε_c | at most ω·(1+c): number of letters 2, then a height |
 | 0 3 | φ₂(0) | **φ₂(0), as large as the rank** |
-| 0 (e+2) | φ_(e+1)(0) | the same; with steps of strength φ_e again only ω |
+| 0 (e+2), e ≥ 1 | φ_(e+1)(0) | as large as the rank; with steps of strength φ_e again only ω |
 
 With m = 1, 0 3 has rank Γ₀, and none of these steps saves anything.
 
