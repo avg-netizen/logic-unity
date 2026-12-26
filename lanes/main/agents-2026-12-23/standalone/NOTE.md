@@ -107,8 +107,8 @@ All five theorems with every part, and `points_wf`. The small project stays as i
 **Checks.** The main machine was busy (the guard stopped a build there), so the final version was built on the T14 and its compiled files were compared with the library here. The version before it (without rule 4 below) was built here in 659 seconds with 4 threads.
 - **Axioms** of the five theorems and `points_wf`: propext, Classical.choice, Quot.sound. No `sorry`, `native_decide` or declared axiom in the sources.
 - **Printed types** of the six and the five `Results`: the same as in the library.
-- **All constants:** 22,892 in the project; 22,726 have the same type, and definitions the same value. The others: 35 parts of proofs, in 11 theorems, that the elaborator numbers differently, 131 made by the elaborator. No definition differs.
-- **Replay by the kernel**, one module at a time, on the T14: still running when this was committed.
+- **All constants:** 22,892 in the project; 22,726 have the same type, and definitions the same value. The others: 35 parts of proofs, in 10 theorems, that the elaborator numbers differently, 131 made by the elaborator. No definition differs.
+- **Replay by the kernel**, one module at a time, on the T14: all 793 pass, 3,899 seconds (`t14-replay.sh`).
 
 **Rules added to `cut.py`** (the small project comes out the same with them):
 1. `open private … from` a module of mathlib is kept as it stands; `run_cmd` needed nothing.
