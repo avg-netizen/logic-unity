@@ -35,7 +35,11 @@ A combinatorial proof of termination gives an order on the states such that no r
 
 **10. The smallest copying rule with undecidable reachability. — climbed, `NOTE-3.md` part 1.** *From NOTE-2.* Words that change at one end only are decidable, two counters with a clock are not. What about words that a step may change at both ends, or an ordered Hydra in which each cut must make at least two copies? *Test:* can a common part be changed by many copies in turn? *Yes for a natural rule:* the line "copies multiply" against "copies work together" is sharp. *Effort* small to medium. *Nearest row* none.
 
-**11. Which sight between copies still gives names?** *From NOTE-3, part 2, with lane C.* Copies that see nothing of each other: names, ranks below ω^ω. Copies that see everything: no names at ω·2. Guess: comparing letters in a decidable well-order is harmless. *Test:* a rule that looks at two letters. *Yes:* a class with long ranks and names. *Effort* medium. *Nearest row* 32, by the picture only.
+**11. Which sight between copies still gives names? — climbed, `NOTE-4.md`.** *From NOTE-3, part 2, with lane C.* Copies that see nothing of each other: names, ranks below ω^ω. Copies that see everything: no names at ω·2. Guess: comparing letters in a decidable well-order is harmless. *Test:* a rule that looks at two letters. *Yes:* a class with long ranks and names. *Effort* medium. *Nearest row* 32, by the picture only.
+
+**12. How far back may one copy?** *From NOTE-4, section 3.* h t a → h (t b)…(t b) with b < a and at most k letters ≤ b in t. k = 0: ends, ranks known [Lean]. No bound: does not end. *Question:* does it end for every k? Known for the letters 0, 1 with t as long as allowed [hand]. *Test:* a longer search for returning words with letters 0, 1, 2. *Yes:* a sharp line for termination by the reach alone. *Effort* medium. *Nearest row* none.
+
+**13. Raising the copies.** *From NOTE-4, section 4.* One letter at a time, copies raised by a fixed amount, letters from an ordinal. One letter without raising stays below Γ₀; pairs with raising reach ψ₀(Ω_ω). *Question:* which condition on the place keeps this terminating, and does raising alone pass Γ₀? *Effort* medium to large. *Nearest row* 32: only in abstract form.
 
 ## Dead ends
 
