@@ -1,19 +1,22 @@
-# count-test: one insertion inside a model of ACA₀, and what follows for the plan
+# count-test: from one insertion inside a model to the count, up to one statement on finite structures
 
-Lane D, 25 December 2026, Claude Opus 5.6. M is a model of `theory 0` of the outside project, with all true arithmetic (`Tru M`, `Th0 M` of `../count-lean/NOTE.md`, section 6). [sandbox] means: compiled in the sandbox on the T14, only the axioms propext, Classical.choice, Quot.sound, no sorry. Plan and names R1 to R7: `../count-short/NOTE.md`, section 5. Rows 33 and 35 to 39 were not touched.
+Lane D, 25 and 26 December 2026, Claude Opus 5.6. M is a model of `theory 0` of the outside project, with all true arithmetic (`Tru M`, `Th0 M` of `../count-lean/NOTE.md`, section 6). [sandbox] means: compiled in the sandbox on the T14, only the axioms propext, Classical.choice, Quot.sound, no sorry. Plan and names R1 to R7: `../count-short/NOTE.md`, section 5. Rows 33 and 35 to 39 were not touched.
 
 ## 0. Result
 
-1. **The test has succeeded [sandbox].** "An insertion keeps the laws" is proved in ℕ from `RoadFree.ins_laws`, carried over with `transfer`, and gives for each structure N given by sets of M: if N satisfies the laws and the task V is allowed over N, then `Ins N V` satisfies the laws (`ins_M`) and is again given by sets of M (`DnS.ins`).
-2. **It took 1,418 lines, not 500.** About 950 of them are the coding and its bridge to the library, and stay.
-3. **C's reduction is right in detail,** with one change in the wording (section 2).
-4. **For the rest there was a cheaper way than the one planned: prove the statements directly in M.** With a small calculus of lists in M the proofs of the library can be repeated almost line by line, without any bridge.
-5. **In this way the whole combinatorial part of P6 is done [sandbox]:** R1 to R6, the union of a chain of models, the new top, and the induction over the k steps (sections 3 and 4). The final theorem:
+1. **The test has succeeded [sandbox].** "An insertion keeps the laws" is proved in ℕ from `RoadFree.ins_laws`, carried over with `transfer`, and holds in M for each structure given by sets (`ins_M`, `DnS.ins`).
+2. **R1 to R7 are done [sandbox], the chain of models included** (sections 3 to 5). No hypothesis is left:
 
-   > `ck_wf_M`: if `Steps M k`, then every free extension of the empty structure by the pattern C_k (k a number of M, perhaps not standard) is well-ordered in M.
+   > `ck_wf`: let M be a model of Π¹₂-CA₀ (`theory 2`) with true arithmetic, k a number and P a set of M. Then there is a family of sets of M that contains P, is a model of ACA₀, and in which each free extension of the empty structure by the pattern C_k is well-ordered.
 
-   `Steps M k` is the only hypothesis left. It says that the chain of models needed for each of the k steps exists. This is the only place where β-models of (R) are used.
-6. **`Steps` is not proved,** so the count itself, |Π¹₂-CA₀| ≤ o(C_∞), has no complete Lean proof yet. What is missing, with an estimate, is in section 5.
+3. **P4 is done [sandbox]** (`list_wf`): the sums over a well-order are well-ordered.
+4. **The whole count now depends on one statement about finite structures in ℕ [sandbox]:**
+
+   > `core_two_of_run`: if `RunN k` holds for each k, then the core of R₂⁺ has order type |Π¹₂-CA₀| (`pto 2`).
+
+   `RunN k` says: the stages of the program `CoreTwo.prog k`, written as tasks (`Wc k n`), are a run in the sense of `UnionM`, with some arithmetical enumeration of the data. No model, no well-order and no reflection occurs in it (section 6).
+5. **`RunN` is not proved.** So the equality |Π¹₂-CA₀| = o(core of R₂⁺) has no complete Lean proof yet.
+6. **C's reduction is right in detail,** with one change in the wording (section 2). After the first insertion there was a cheaper way than the one planned: to prove the statements directly in M.
 
 ## 1. The coding (R1)
 
@@ -73,55 +76,69 @@ Two simplifications against the library:
 | R4: the free extension reflects | relation 1, relation 2 below a new point, upwards | `FreeReflM`, `UpM`, `MoveM` |
 | R5: realization, legal tasks | the free extension maps into each structure that realizes the task (`UnivM`, `RealM`); `LegM` | `UnivM`, `RealM`, `LegalM` |
 | R6: the class of models | induction along lists over a well-order (`list_ind`); the form of `Ref1` with numbers (`ref1_iff`); certificates; Lemma 3 (`good_ref`); a model is extended by a legal task (`ModM.extend`) | `CertM`, `GoodM`, `ExtM` |
-| R7: union, new top, steps | union of a chain (`lim_mod`); complete templates (`TkD.leg`, `cof_tk`); a new top (`ntop_mod`); from the chain to the hypotheses of the new top (`ChM.cert`, `ChM.star`); k steps (`ck_wf_M`) | `LimM`, `TmplM`, `CofM`, `NewTopM`, `StepM`, `CountM` |
+| R7: union, new top, steps | union of a chain (`lim_mod`); complete templates (`TkD.leg`, `cof_tk`); a new top (`ntop_mod`); from the chain to the hypotheses of the new top (`ChM.cert`, `ChM.star`); k steps (`ck_wf_M`, from the hypothesis `Steps M k`) | `LimM`, `TmplM`, `CofM`, `NewTopM`, `PointM`, `StepM`, `CountM` |
 
 Three points of the construction differ from the library and from C's plan:
 
 - **No ordinals and no collapse.** The free extension over N is itself the larger structure, on the same numbers.
 - **Room for names is a condition.** A model leaves infinitely many numbers free (`Fre`). A run may be told to avoid a reserve (`Room`), so that the free numbers do not run out in the union.
-- **The certificates of a model are three sets** (`CtW`). For each good point v, each l and each task V₀ they give the bound α_v(l) and a witness that V₀ is illegal: a run with a descending set, or a run with a point that does not reflect. The first version had "there is a certificate for each v", with "V₀ is illegal" as a Σ¹₁ clause below number quantifiers. That theorem was also correct. But "there is a model N' with …" was then not visibly Σ¹₂ without a choice principle, and (R) could not have been applied to it. With the three sets, "N is a model" is arithmetical in N and the sets, together with one Π¹₁ clause (well-order), so "there is a model N' with …" is Σ¹₂. *The conversion of this sentence into a formula is [hand], not in Lean.*
+- **The certificates of a model are three sets** (`CtW`). For each good point v, each l and each task V₀ they give the bound α_v(l) and a witness that V₀ is illegal: a run with a descending set, or a run with a point that does not reflect. The first version had "there is a certificate for each v", with "V₀ is illegal" as a Σ¹₁ clause below number quantifiers. That theorem was also correct. But "there is a model N' with …" was then not visibly Σ¹₂ without a choice principle, and (R) could not have been applied to it. With sets as witnesses, "N is a model" is arithmetical in N and the sets, together with one Π¹₁ clause (well-order), so "there is a model N' with …" is Σ¹₂. The conversion of this sentence into a formula is now in Lean (section 5). For it the enumeration of a run had to become a part of the witness, too.
 
-## 5. Lines, and a new estimate
+## 5. The chain of models [sandbox]
 
-| | Estimate of C | Lines now | State |
+| | What | Files | Lines |
 |---|---|---|---|
-| test (R1, insertion, transfer, limit) | 500 | 1,418 | done |
-| R1 and R2, the test included | 1,300 | 3,274 | done, with parts of R3, R4 and R7 |
-| R3 to R7 without the chain | – | 4,719 | done |
-| together | about 4,300 for P3 and P6 | **7,993** | `Steps` open; P3 was a separate 1,500 lines or so in count-lean |
+| names | a model that answers a question may use numbers that are needed later. An involution of the numbers moves its new points out of a finite set; models, runs and witnesses go along with it | `RenM`, `RenR`, `RenT`, `AvoidM` | 778 |
+| formulas | `Un`: a relation is given by one formula for all models at once; the tactic `un` proves this by the form of the definition. So the class of models and the questions of a step are Σ¹₂ with one formula, and two models that agree on Σ¹₂ (`Chains.Same 2`) give the same answers (`ask_same`) | `UnifM` to `AskM` | 1,295 |
+| chain | A ⊂ A′ ⊂ U on the same numbers, A coded in A′, A and U agree on Σ¹₂. The next stage is the least number of an answer in A; the whole chain is a set of A′ (`Cod.seq`); it is a chain in the sense of U (`chm_ex`) | `ChainM`, `StepsM` | 329 |
+| k steps | with `BetaModels.chains` for n = 2 and k + 2 models: `steps_chain`, `ck_wf` | `ClosedM` | 116 |
 
-For comparison: the library needs 5,116 lines for the same theorem over real ordinals (`RoadFreeExt*`). So work directly in M costs about one and a half lines for one line of the library, the test and its bridge included.
+The definition of `fv` in `UnivM` was changed for this: it takes the least index, not a chosen one, since a chosen one has no formula.
 
-**What remains** (guesses from the rate so far, not counted out):
+## 6. The way to the count [sandbox], and what is left
 
-| | What | Lines |
+- **`count_run`** (`OnNat`): if W and e are functions on ℕ with arithmetical graphs, and W is a run for C_k in ℕ with the enumeration e, then "W is a run" is a true arithmetical sentence and holds in every M. So the order of the sums over its union has the minimum property needed in `CountT`.
+- **`count_emb`, `core_two_of_emb`** (`EmbM`): another form. It is enough to have, in each model of ACA₀, an increasing map from the coded order into the sums over any run.
+- **`count_map`, `core_two_of_run`** (`CodeN`): the coded order `Rk` of the library is mapped into the sums over the program. Proved: the tasks `Wc k n` are computable, `Wc k 0` is C_k with k names, and the map is increasing (`mapSL`).
+- `DictN`: points, order and relation 2 of the stage given by `Wc k n` are those of the program; comparison of lists, too. Relation 1 is not yet there.
+
+**Left: `RunN k`.** By parts:
+
+| | What | Lines (guess) |
 |---|---|---|
-| (a) | the class and the two questions of a step as formulas, uniformly in M and its β-submodels; number forms of `Ref2` and `Up` | 500 or more |
-| (b) | a model that answers a question may use numbers that are needed later: rename its new points into a reserve, but not the names of the task | 300 |
-| (c) | the chain itself: least answer in the β-model of level i + 1; the set of all stages; from this `Steps M k` from (R) | 300 |
-| (d) | the link with the statement of the count: `RowCores`, C_k as the pattern of the library, order types (P4, P5) | 500 |
+| (a) | relation 1 of the stage given by a task | 50 |
+| (b) | `Data.put` is the insertion `Ins` with the task of `TT`. The library has it as `copy_of`; with `gen_st` it is enough to check the fields of `Gen` | 250 |
+| (c) | an instruction that can be carried out gives data allowed by `Mv`, and data allowed by `Mv` come from such an instruction | 150 |
+| (d) | the enumeration e: at stage n the data of the instruction, if it can be carried out or if its data are not allowed; otherwise data that are never allowed. It has to be shown that e is arithmetical and that each t returns; for this, that allowed data stay allowed | 150 |
 
-The greatest risk is (a): it is the only part where syntax is needed, and the layer so far avoids syntax through `Dn`, which hides the formula. (b) and (c) look like the parts that are done.
+In (d) lies the only point that needs care: an instruction of the program names its witness b, but the data of `Mv` do not. So an instruction with a wrong witness must not count as the data without it.
 
-## 6. Judgement on C's reduction
+## 7. Lines and judgement
 
-**It is right, and it carries the whole combinatorial part.** Corrections in detail:
+| | Estimate | Lines now | State |
+|---|---|---|---|
+| test (R1, insertion, transfer, limit) | 500 (C) | 1,418 | done |
+| P3 (`Truth`, `Finite` in count-lean) | – | 831 | done |
+| P6 = R1 to R7 with the chain | about 4,300 with P3 (C) | 10,809 | done |
+| P4, P5, P7 | 250 + 700 + 150 (count-lean) | 709 | open: `RunN`, about 600 more |
+
+**C's reduction is right.** Corrections in detail:
 
 1. Parts satisfy the laws only in the weak form `LwF` (section 2).
-2. `Run` need not be a computable function (section 2). The stages and the finite maps are numbers, so "each covering of stage m extends to stage n" is arithmetical, and that is enough for the induction.
+2. `Run` need not be a computable function inside M. The stages are numbers, and the recursion in M gives the run.
 3. Which tasks are allowed is decided over N, not over the finite part.
-4. After the first insertion the transfer from ℕ is used only for small facts on numbers and lists. The finite reduction pays once, at `ins_laws`; from there the direct proofs are shorter.
+4. The transfer from ℕ pays at `ins_laws` and for small facts on numbers and lists. From there the direct proofs are shorter.
+5. The saving against real ordinals is in the ideas, not in the lines: about two lines here for one line of `RoadFreeExt*` (5,116).
 
-*What was harder than thought, after the test:* the room for names; the certificates as sets; the definability of families (each object that is made by recursion must be given by one set for all stages, about 30 lines each time). *What was easier:* everything about reflection. The proofs of the library went over with the same steps.
+*Harder than thought:* the bridge in ℕ to `RoadFree.ins_laws`; the room for names; the certificates as sets; one formula for all models. *Easier:* reflection, where the proofs of the library went over with the same steps; the recursion of the chain; the way back to ℕ, since "W is a run" is itself a true arithmetical sentence.
 
-## 7. Weak points
+## 8. Weak points
 
-- `Steps M k` is a hypothesis. That it follows from (R) is [hand], and only an outline: sections (a) to (c) above. In particular (b) has not been worked out in detail.
-- `ck_wf_M` speaks of "each" run. That a run exists follows from `run_ex` with free numbers, for the empty structure without condition.
-- The 28 files are compiled, with the axioms printed for the main theorems, but there was no kernel replay of them.
-- That `CkM` is the pattern C_k of the library is read off from the definitions, not proved (part of (d)).
+- `RunN` is a hypothesis; that it holds is [hand], an outline only.
+- The 49 files are compiled, with the axioms printed for the main theorems. There was no kernel replay of them.
+- The results use the outside project (`pto`, `theory`, `pto_eq_rowLimit`) and `BetaModels`. They can not be moved into our library as they are.
 
-## 8. Files and checks
+## 9. Files and checks
 
-- `outside/`: 28 files, in this order: Pattern, PatternM, InsM, ListsM, CopyM, RulesM, StartM, ReflM, GenM, StageM, RunM, FreeM, UnionM, FreeReflM, UpM, MoveM, UnivM, RealM, LegalM, CertM, GoodM, ExtM, LimM, TmplM, CofM, NewTopM, StepM, CountM. They need `Truth` and `Finite` of `../count-lean/outside/` and modules of outside projects, which are only in the sandbox on the T14. No sorry; axioms of the main theorems: propext, Classical.choice, Quot.sound.
+- `outside/`: 49 files, in this order: Pattern, PatternM, InsM, ListsM, CopyM, RulesM, StartM, ReflM, GenM, StageM, RunM, FreeM, UnionM, FreeReflM, UpM, MoveM, UnivM, RealM, LegalM, CertM, GoodM, ExtM, LimM, TmplM, CofM, NewTopM, PointM, StepM, CountM, RenM, RenR, RenT, AvoidM, UnifM, UnifS, UnifR, UnifC, SigM, CodeM, AgreeM, SatM, AskM, ChainM, StepsM, ClosedM, OnNat, EmbM, CodeN, DictN; 11,518 lines. They need `Truth`, `Finite`, `CountGoal` of `../count-lean/outside/`, `BetaModels` of `../count-beta/outside/`, `RowCores` of `../row-limit-sandbox/outside/`, and modules of outside projects, which are only in the sandbox on the T14.
 - **Kernel replay of the five files of the last rounds** (CountGoal, ModelChains, Truth, Finite, BetaModels) with `leanchecker --fresh` on the T14: finished without error (EXIT 0, 48 min).
