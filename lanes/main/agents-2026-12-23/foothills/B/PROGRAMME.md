@@ -63,9 +63,11 @@ A combinatorial proof of termination gives an order on the states such that no r
 
 **24. The same with several bounds ≥ 2. — climbed [Lean], `NOTE-15.md`: for every list whose last bound is ≥ 2 or none, 0 N has the size of F nested K times more, K the number of bounds ≥ 2 or none.** *From NOTE-12.* Bounds 0 and 1 between and below kinds with bounds ≥ 2, from above. *Next case:* (none, 1, none), start 0 5, size ψ₀(Ω₃) by lane D's rule. *Way:* the relation of `RoadFootSwallow` with one level for each bound ≥ 2. *Effort* medium. *Nearest row* none.
 
-**25. Bounds 0 and 1 above the last bound ≥ 2.** *From NOTE-12.* There they count. *Next case:* (none, 0), start 0 4, size ψ₀(Ω₂²) by lane D's rule. *Effort* medium to high. *Nearest row* none.
+**25. Bounds 0 and 1 above the last bound ≥ 2. — climbed [Lean] up to outpost 27, `NOTE-16.md`, `RoadFootBoundTable`: from above for every list, exactly for all bounds 0, 1, none, and for at most one bound 1 behind the last bound ≥ 2.** *From NOTE-12.* There they count. *Next case:* (none, 0), start 0 4, size ψ₀(Ω₂²) by lane D's rule. *Effort* medium to high. *Nearest row* none.
 
 **26. Smaller row, no greater rank, without bounds. — FALSE as written here, if "dominated" means "contents smaller"; counterexamples and a variant that held in all tests by lane C, `NOTE-14.md`, section 4. No longer needed for outpost 24.** *From NOTE-13, section 3.* In the system without bounds: a row that is smaller child by child, and whose parts inside points of smaller kind are dominated already, has no greater rank in any place. *Next case:* kinds 0, 1, 2. *Why:* it is what the rest of outpost 24 needs. *Effort* medium to high. *Nearest row* none.
+
+**27. Finite bounds ≥ 2 with two or more bounds 1 behind them, from below.** *From NOTE-16, section 4.* First case (2, 1, 1), start 0 5. The rule and "at most" are known; is the size reached? *Test:* `scratch/twotail.py`, nothing against it. *Way:* the order of `RoadFootTwoOne`, in which also the kind of a point may be raised from K on, together with the picture of `RoadFootOnesLow`. *Effort* medium. *Nearest row* none.
 
 ## Dead ends
 
