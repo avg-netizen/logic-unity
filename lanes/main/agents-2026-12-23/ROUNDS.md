@@ -256,7 +256,8 @@ One round, reports by 06:45; order: `foothills/BRIEF.md`. The five steps under "
 | A | outpost 14: the cycle 0 → 1 → 0, first without copies beside each other; proof or endless run | `foothills/N` | running since 07:41 |
 | C | the tool on published loops and small systems nobody here has treated; which ones are open or have no known rank | `foothills/Q` | running since 07:45 |
 | D | the ordinals of these systems in Lean: words of lane B against terms of collapses, first 0 3 with bound 0 (φ₂(0)), then without bound (F nested twice) | `foothills/R` | running since 07:57 |
-| B | outpost 23: the upper half of the rule for mixed bounds; next case (1, 1, none), start 0 5, then any bounds 0 and 1 below an unlimited kind | `foothills/B` | running since 08:01 |
+| B | outpost 23: the upper half of the rule for mixed bounds; next case (1, 1, none), start 0 5, then any bounds 0 and 1 below an unlimited kind | `foothills/B` | done 08:19: **D's rule holds for every list with exactly one bound ≥ 2, standing last** (`RoadFootSwallow.{swallow_all,swallow_words}`): kinds 1, …, t−1 with bounds 0 or 1 in any order, kind t with at least 2 or none, then 0 (t+2) has the rank of 0 3 without any bound; from above for every bound of kind t and all words with kinds ≤ t (`upper`, `rank_do`, `dominated`) [Lean, axioms checked on the T14, same source]; idea: no code but a relation "row W is dominated by forest Y", the same forest must dominate the row before a point and the contents of the point; "dominated" = no smaller rank wherever it can stand |
 | F | copying of n points at a time over 0, +: the place for n = 1, 2, …; gap to full copying or a finite n that is enough | `foothills/U` | running since 08:09 |
+| B | outpost 24: several bounds ≥ 2 with bounds 0 and 1 between and below them, from above; next case (none, 1, none), start 0 5 | `foothills/B` | running since 08:19 |
 
 Extended by the user at 05:06: the lanes go on for 8 hours, until about 13:05.
