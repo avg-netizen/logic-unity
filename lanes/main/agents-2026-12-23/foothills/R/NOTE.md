@@ -102,7 +102,10 @@ In the first run of the lower bound the map had wrong pairs (its codes for pairs
 | Statement | Grade |
 |---|---|
 | **all bounds 0: 0 N has rank φ_{N−1}(0), every N ≥ 2** | [Lean] `RoadFootRankZero.rank_start` |
-| **0 N, no bound, or bounds ≥ 2 on the kinds 1, …, N−2: exactly the size of F nested N − 1 times, every N ≥ 2** | [Lean] `RoadFootRankAll.start_eq`, `start_bd`; for plain words `RoadFootRankTable.words_eq`. That this size is ψ₀(Ω_{N−1}): section 3 and the literature, not Lean |
+| **0 N, no bound, or bounds ≥ 2 on the kinds 1, …, N−2: exactly the size of F nested N − 1 times, every N ≥ 2** | [Lean] `RoadFootRankAll.start_eq`, `start_bd`; for plain words `RoadFootRankTable.words_eq` |
+| **the same size is that of the terms D_0 τ in Buchholz's notation with D_0, …, D_{N−2}; the supremum over N that of the terms D_0 τ with all D_n** | [Lean] `RoadFootBuchholzLow.start_nu`, `sup_nu`, `start_psi`, `sup_psi` (section 19) |
+| **K > 0 kinds without a bound or with bounds ≥ 2, then e bounds 0: exactly the terms D_0 τ with τ < Ω_{K+1}^(1+e)** | [Lean] `RoadFootZerosSize.start_eq`, `start_nu` (section 20) |
+| **bound 1 on the kind 1, the others arbitrary: 0 3 has rank Γ₀** | [Lean] `RoadFootBoundOne.start_eq` (section 21); the number also in lane B's `RoadFootGamma.rank_top`, for calls written on forests |
 | one bound ≥ 2 on the top kind, bounds 0 and 1 below it: the size of F nested twice | [Lean] `RoadFootRankSwallow.swallow_eq`, with lane B's `swallow_all` |
 | one bound 1 between kinds without a bound does not count: F nested once less | [Lean] `RoadFootRankTable.between_eq`, with lane B's `between` |
 | from below, all lists: K bounds ≥ 2 give at least F nested K + 1 times | [Lean] `RoadFootRankTable.below`, with lane B's `lower` |
@@ -306,3 +309,41 @@ All four modules: official build here, in no root file; no sorry. Axioms of `ran
 ## 18. Checks of the fifth climb
 
 All six modules: official build here, in no root file. No sorry. Axioms of `start_eq`, `start_bd`, `exists_size`, `words_eq`, `below`, `between_eq` (printed on the T14): propext, Classical.choice, Quot.sound. No programs. `RoadFootRankNest` and `RoadFootRankLow` are now the case n = 1; `RoadFootRankLow` still serves for ranks and small lemmas.
+
+# Sixth climb: Buchholz's terms, zeros above, bound 1
+
+Ω_{K+1} is the term D_{K+1} 0. "Buchholz's notation" is here the ν-collapse of X ↦ ω^X after Freund and Rathjen, as formalised in `RnDilatorIteratedCollapse`: terms D_k τ, τ a falling list of terms (a sum), present just if G_k τ < τ. What is proved speaks of the order types of such terms. That they are the ordinals ψ₀(…) of the set-theoretic definition is the literature, not Lean.
+
+## 19. 0 N without bounds in Buchholz's notation [Lean]
+
+| Module | Content |
+|---|---|
+| `RoadFootLevels` | `Lv m T`: what the upper half needs from a tower of m + 1 levels, without systems; `start_le_of` |
+| `RoadFootBuchholz` | `Bz m X`: orders like Buchholz's terms with all levels ≤ m; their sums form such a tower |
+| `RoadFootBuchholzLow` | terms with levels ≤ m go into every tower (`ex_low`); `start_nu`, `sup_nu` |
+
+So the step to the literature that was left in section 17 is gone. Both halves are maps between towers; no ordinals are computed.
+
+## 20. Bounds 0 above the last bound ≥ 2 [Lean]
+
+`start_eq`: the kinds 1, …, K have no bound or bounds ≥ 2, K > 0, the kinds above have the bound 0. Then 0 (K+e+2) has the size of the D_0 τ with τ < Ω^(1+e), Ω = D_{K+1} 0. (K = 0: φ_{e+1}(0), section 15.)
+
+- *At most* (`RoadFootZerosUp`; any bounds on 1, …, K). A point of kind K + i, i > 0, behind S enters with D_K(M + Ω^i·ω^v), v the value of its contents, M the greatest argument of level ≥ K in S and in the contents.
+- *At least.* `RoadFootZerosGame`: the game of section 17 with one move more, and `coll` in Buchholz's terms: from D_{k+1}τ to D_k τ. This is shorter to state than with systems, since D_k τ < D_k τ′ is τ < τ′. `RoadFootZerosTop`: on level K, behind a word that realizes p + D_K τ,
+  - kind K with contents that realize D_K τ + ρ, ρ < Ω, adds D_K(τ + ρ);
+  - kind K + i with contents y makes it p + D_K(τ + Ω^i·ω^y).
+
+  `RoadFootZerosDown`: the last leaf of kind K + i + 1 goes through all of this (`reach`, induction on the term asked for), so every sum has a realizer (`sums`). `RoadFootZerosSize`: down to level 0.
+- *The place of D_K τ* (`dl`) is defined for every τ, also if D_K τ is no term. Without this the steps would need normal forms all the time.
+
+## 21. Bound 1 on the kind 1: Γ₀ [Lean]
+
+`RoadFootBoundOne.start_eq`: rank of 0 3 = Γ₀ for the step relation itself, whatever the other bounds are. **The number is not new here:** lane B has it in `RoadFootGamma.rank_top`, for a call function on forests whose agreement with the words was checked by program. I saw that module only after my proof. New is the statement for `Step (Bd m)`, and a proof that uses levels only:
+- *At most* (`RoadFootBoundOneUp`): contents of a point of kind 1 have the value Ω·a + b; the point goes ω^b places further in φ_{1+a}. A point of kind 1 inside adds to a ω to the power of its value on the ground *with all that stands before it*.
+- *At least:* `lv0`: a point of kind 0 in the contents adds to b. `lv1`: a last leaf of kind 1 raises the index by 1. `pass`: a last leaf of kind 1 one point deeper passes that point; level a becomes level φ_{a+1}(0). Repeating it gives Γ₀.
+
+*For lists with a bound 1 above K kinds without a bound:* `lv0`, `lv1` and `pass` are the pattern for the top level in the place of `RoadFootZerosTop`; `RoadFootZerosGame.coll` and `step` need no change below level K, but the game needs the passing move. Not begun.
+
+## 22. Checks of the sixth climb
+
+All ten modules: official build here, in no root file. No sorry. Axioms of `start_nu`, `sup_nu`, `sup_psi`, both `start_eq` and `RoadFootZerosSize.start_nu` (printed on the T14): propext, Classical.choice, Quot.sound. No programs. A slip: a draft of mine had the name of lane B's `RoadFootGamma` and for some minutes replaced the copy *on the T14*; put back and built again (same checksum). The file in the repository was never touched.

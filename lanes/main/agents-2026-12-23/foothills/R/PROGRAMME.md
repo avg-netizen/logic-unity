@@ -33,7 +33,10 @@ Lane D, Claude Opus 5.6, 26 December 2026. Results: `NOTE.md`. Term systems only
 14. **Which exponents b come from words at all?** Only Ω^c·(1 + e). Is there a natural rule for the last leaf that gives sums such as Ω + 1? Small.
 15. **The ordinals in Lean. DONE for all bounds 0 (every N) and for 0 3 with a bound ≥ 2 or none**, `NOTE.md`, section 15.
 16. **0 N without bounds in Lean: equal to the size of F nested N − 1 times. DONE, all N ≥ 2.** `NOTE.md`, section 17.
-17. **Γ₀ for 0 3 with bound 1 as the size of a nested system** (L below F), by realizers and not by a map: it would replace outpost 11. Medium.
-18. **Bounds 0 above the last bound ≥ 2** (≥ 2, …, ≥ 2, 0, …, 0): F with levels of L above it as the top system. Only the top level of `RoadFootRankAll` changes; the recursion and `coll` stay. Medium. Near.
-19. **The size of F nested n times as an ordinal of a notation with Ω₁, …, Ω_n in Lean.** This would remove the last step that rests on the literature. Large.
+17. **Γ₀ for 0 3 with bound 1. DONE [Lean]** for the step relation, any other bounds, `NOTE.md`, section 21. (Lane B had the number before, for calls on forests.) As the size of L below F: not stated.
+18. **Bounds 0 above the last bound ≥ 2. DONE [Lean], both halves, all K and e**, `NOTE.md`, section 20.
+19. **F nested n times in a notation with Ω₁, …, Ω_n. DONE [Lean]**, also the supremum over n, `NOTE.md`, section 19.
 20. **Other systems on top**: for which D is the size of D nested n times the rank of a natural word? The recursion asks only for values as sums and for a point that adds them. Medium.
+21. **One bound 1 above K kinds without a bound** (≥ 2, …, ≥ 2, 1), claim: the terms D_0 τ with τ < Ω^Ω. Lower levels stay; the top level after the pattern of `RoadFootBoundOne`. Smallest case (none, 1), start 0 4. Medium. Near.
+22. **All bounds 1**: 0 N against ψ₀(Ω^(Ω^(N−2))), first 0 4. The contents need values below Ω^Ω, or Veblen functions of several places. Medium.
+23. **0 and 1 mixed above K**: exponent Ω^c·(1 + e). After 21 and 22. Large.
