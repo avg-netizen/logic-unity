@@ -38,3 +38,5 @@ Commit your own files as usual and push `main`. No page texts.
 - New Lean modules go through `lake` in the usual way (`tools/runlake.sh`), so that they can be imported. No page texts, no audits.
 - Read the other lanes' `foothills/*/NOTE.md` for ten minutes at the start of a climb: a tool of one region may be what another needs. Results so far: F (`least_iff`, `two_points`, `three_points`), D (`witness`, `Collapse.lean`), E (`par_of_tail`, `par_of_control`, `Ex.main`, `collapse`).
 - All limits above stay.
+
+**New region G, "width against length" (lane A, from 05:25):** notation systems and terminating systems with a parameter that bounds the width of a single piece (branching of a tree, length of a row, size of a letter, number of columns that a step may read). Does the part of bounded width already reach all large ranks, or is there a hierarchy? Looks at RANK (W), rows 3 and 31, which are not the task. Folder `foothills/G`.
