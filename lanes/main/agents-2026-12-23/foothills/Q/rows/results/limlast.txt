@@ -1,0 +1,32 @@
+[None, 1] L=7 K=8: 62040 words, 18465 ranks; not down 0, left out 0
+[0, None, 1] L=6 K=7: 26607 words, 8963 ranks; not down 0, left out 0
+[None, None, 1] L=6 K=7: 26607 words, 10105 ranks; not down 0, left out 0
+MemoryError
+
+During handling of the above exception, another exception occurred:
+
+MemoryError
+
+During handling of the above exception, another exception occurred:
+
+MemoryError
+
+During handling of the above exception, another exception occurred:
+
+MemoryError
+
+During handling of the above exception, another exception occurred:
+
+MemoryError
+
+During handling of the above exception, another exception occurred:
+
+MemoryError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/foothills/Q/rows/testlim.py", line 22, in <module>
+    run(int(sys.argv[1]), int(sys.argv[2]), lim, rule(lim))
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+MemoryError
