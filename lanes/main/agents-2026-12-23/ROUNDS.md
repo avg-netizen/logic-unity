@@ -246,7 +246,9 @@ One round, reports by 06:45; order: `foothills/BRIEF.md`. The five steps under "
 | E | outpost 18: for rules read off normal forms, is the place always either small or at least the ordinal of Π¹₁-CA₀; then close region L with one table | `foothills/L` | running since 07:15 |
 | A | outpost 12: tables saying which kinds a leaf may pass; which of them end; smallest case kind 2 passes kind 0 and stops at kind 1 | `foothills/N` | running since 07:21 |
 | F | the ten axioms: in print or not, independent or not; then the same with quantifiers over generators (gap in section 5 of the note) | `foothills/S` | running since 07:22 |
-| B | second reader for lane D's code (m = 2 equals no bound, jumps ≤ 2), then the lower half in Lean | `foothills/B` | running since 07:25 |
-| D | outpost 9: does m ≥ 2 equal no bound for all jumps; smallest case 0 4 with m = 2 | `foothills/R` | running since 07:25 |
+| B | second reader for lane D's code (m = 2 equals no bound, jumps ≤ 2), then the lower half in Lean | `foothills/B` | done 07:27: **for jumps ≤ 2 in Lean, found independently of lane D's code:** if 2 ≤ m 1, the word 0 3 has the same rank with the bound m as without a bound (`RoadFootTwoEnough.top_rank`, `two_enough`) [Lean, checked]; so the hand proof in `foothills/R/NOTE.md`, section 10, is no longer needed and gets no second reader |
+| D | outpost 9: does m ≥ 2 equal no bound for all jumps; smallest case 0 4 with m = 2 | `foothills/R` | changed 07:27: lane B finishes the statement for all jumps in Lean; new task below |
+| B | the same for all jumps: does m ≥ 2 on every kind equal no bound, in Lean | `foothills/B` | running since 07:27 |
+| D | the same statement tested from the other side (search for a counterexample); the full rule for mixed bounds; dictionary written anew | `foothills/R` | running since 07:27 |
 
 Extended by the user at 05:06: the lanes go on for 8 hours, until about 13:05.
