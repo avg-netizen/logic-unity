@@ -158,3 +158,17 @@ Common rules for this stretch: work on `main`; read `lanes/main/BLOCKED-OPUS56.m
 | D | the core of R_ω and the ordinal of Z₂, from end to end in the sandbox (so far by citation) | `romega-z2` | done 17:37: the type of all matrices is below that of the core of R_ω, strictly (`romega`, library); with Goucher's theorem |Z₂| < core of R_ω (`z2_lt_romega`, sandbox, replayed); D rests |
 | E | what is in print on the core of R_ω since 2001 | `romega-literature` | done 17:42: no theorem on the size of that core in print; Carlson's sentence is not refuted, since the paper leaves the definition open; E rests |
 | build | seventh full build and replay, after A, B and F have filed | `last-build` | build passed 14:16 (5d700f4, 330 new modules); `RoadWalls3CoverExact` with all under it replayed; replay of all 353 modules due passed 14:45; eighth build (14 modules and what comes) in the evening |
+
+## Paused 26 December, 01:14 (user: work until about 01:34, then pause)
+
+No lane is running. Everything of ours is committed and pushed. Uncommitted in the tree: running files of Codex and old scratch files.
+
+Result of the evening: `core_two_pto` (count-test): the core of R₂⁺ has order type |Π¹₂-CA₀|, now in Lean in the sandbox with no part by hand only.
+
+When resumed, by the user only:
+
+1. File what Codex, Dot and Gemini finished after 22:00 on 25 December, with a cutoff; ask first what Codex has settled of rows 33, 37, 38, 39, 40, 41.
+2. Full build and replay: Codex's 116 modules, `RoadLabelled*`, the Dot and Gemini modules of the evening have not been through `lake` as a whole.
+3. `one-paper/PAPER.md`, section 6, after the Lean proof; then sections 1, 2 and 11 read once for old grades; `additive-text/TEXT.md` has the old state.
+4. Count-test: one replay with `--fresh` of the whole; introductions of `RoadStrengthPlain` and `RoadOrderThreePlain` in the small project.
+5. New mathematics that the lanes may take: labelled patterns not on one ≤₁-chain (without row 41); the count for order 1 by the same method.
