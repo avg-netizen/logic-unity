@@ -51,9 +51,11 @@ A combinatorial proof of termination gives an order on the states such that no r
 
 **18. Less reach, less rank. — climbed for greater bounds 0 or infinite, and "only the number of unlimited kinds counts" [Lean], `NOTE-8.md`.** *From NOTE-7, section 3.* If a leaf may pass over fewer points, does every rank stay the same or fall? *Yes:* only the number of unlimited kinds decides between which ψ₀(Ω_k) the ceiling lies. *Test:* m = 0 against m = 1, jumps ≤ 2. *Effort* medium. *Nearest row* none.
 
-**19. Lifting contents for finite reach.** *From NOTE-8, section 2.* Rule "at most m points", m finite: does the rank ever fall when all contents X of a point of kind q are replaced by T p(X), kind p ≥ q? *No:* outpost 18 holds for all bounds. *Test:* m = 1, jumps ≤ 2, in Lean below Γ₀; the values gave no counterexample. *Effort* medium. *Nearest row* none.
+**19. Lifting contents for finite reach. — climbed for jumps ≤ 2 (all bounds) and for bounds 0, 1, infinite (all jumps) [Lean]; m ≥ 2 with jumps ≥ 3 open, `NOTE-9.md`.** *From NOTE-8, section 2.* Rule "at most m points", m finite: does the rank ever fall when all contents X of a point of kind q are replaced by T p(X), kind p ≥ q? *No:* outpost 18 holds for all bounds. *Test:* m = 1, jumps ≤ 2, in Lean below Γ₀; the values gave no counterexample. *Effort* medium. *Nearest row* none.
 
 **20. The number of unlimited kinds, others with a finite bound.** *From NOTE-8, section 4.* Is the ceiling still below ψ₀(Ω_(K+2))? *Effort* medium. *Nearest row* none.
+
+**21. The place of the unlimited kinds, exactly.** *From NOTE-9, section 5; for lane D.* Conjecture: kinds of bounded reach below an unlimited one are swallowed. *Test:* only kind 2 unlimited, 0 4 = Bachmann–Howard? *Effort* small to medium. *Nearest row* none.
 
 ## Dead ends
 
