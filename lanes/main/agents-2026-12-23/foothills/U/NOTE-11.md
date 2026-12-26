@@ -31,7 +31,7 @@ Here s < ε₀ is arbitrary; the theorem uses s = ω.
 | H2 | with K₀ = K and K_{h+1} = the points z of K_h that reach the next point ν_h(z) of K_h: all ν_h(0) exist, and their supremum is the place | `../L/NOTE-4.md`, sections 2 and 4 | one, `READING-2.md`; one reason added there (R1) |
 | H3 | the place is the ordinal of Π¹₁-CA₀ | `../L/NOTE-4.md`, section 5 (upper bound), `tower` [Lean] with a translation of notations (lower bound) | none; **needed only for the name κ***, not for the theorem |
 | H4 | Lemma 1′ with (∗) and T: types, with layers, of the intervals before and behind a point depend only on the term of its loss, and are the entries of the run | `LEMMA-1.md` | one independent reading, `READING-1.md` |
-| H5 | the comparison of the two runs | section 3 below | none |
+| H5 | the comparison of the two runs | section 3 below | one, `READING-3.md`: holds, with additions A1–A5 there |
 
 From Lean one uses here, too: `RoadFoothillsSteady.steady`, and that sums, ω-sums and R respect monadic types (`mtp_gsum`, `mtp_rt`), as they are proved for all structures with two relations.
 
