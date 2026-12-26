@@ -68,11 +68,19 @@ For all powers of ω this is `NOTE-4.md`. Others: the ε-numbers; the ω^λ with
 
 *At most κ\**: the proof of `NOTE-4.md`, with K₀ = the limit points of E above ε₀, and with these three points written out.
 
-**4.1 The free points.** Positions: e·2 has the position ω, and e·2 + s the position ω + s. For the order alone (Carlson): a multiple of ε₀, not 0, reaches everything; any other w = θ + ω^a reaches w + a and no further.
+**4.1 The free points.** Positions: e·2 has the position ω, and e·2 + s the position ω + s. For the order alone (Carlson): a multiple of ε₀, not 0, reaches everything; any other w = θ + ω^a reaches w + r(a) and no further, where
+
+ r(ρ₁ + … + ρ_m) = lh(ρ₁) + … + lh(ρ_m) for powers ρ₁ ≥ … ≥ ρ_m of ω, r(0) = 0, lh(ω^b) = ω^b + r(b)
+
+(Carlson, quoted as Prop. 1.1 in Wilken, arXiv 1710.01870). So r(n) = n for n < ω, but r(ω) = ω + 1. The proofs below use only this:
+
+> **(r)** For 1 ≤ a < ε₀: r(a) < ω^a, and r is strictly increasing.
+
+*Proof.* Together, by induction on a. Let a = ρ₁ + … + ρ_m. For a < ω, r(a) = a. For ρᵢ = ω^b with b ≥ 1 we have r(b) < ω^b, so lh(ρᵢ) < ρᵢ·2; so r(a) < ρ₁·ω for a ≥ ω, and ρ₁·ω ≤ ω^a, as ρ₁ = ω^b with b + 1 ≤ a. Let a < a′, and take the first summand in which they differ. If a ends there, r(a′) has a further summand lh(ρ′) ≥ 1. Otherwise ρ < ρ′, and what follows in r(a) is a finite sum of values < ρ·2 (or of 1's), so it is < ρ′ ≤ lh(ρ′). ∎
 
 > **(a)** In a free zone the relation is that of the order alone for the positions, cut off at e⁺.
 
-*Proof.* A tuple in [w, w + a) inside the zone has no relation P within itself or to smaller points, as it contains no point of E. So it may be copied by the rule for the order: to free points close below w, or, if w = e·2, to a point e + x with x new (then the tuple is {w}). A point b < w either loses below w, and then it does not reach the copy if that is close to w, or it reaches w, and then all that w reaches (closing lemma), and the copy. *Not further*: let the last point of position θ, or e if θ = 0, be a parameter. Points e + x have no relations, as e and x are parameters. So a copy of a tuple that shows more has to lie in the zone after θ, which contradicts the rule for the order. *Not beyond e⁺*: e⁺ is seen as a point of E, by p(0, e⁺) = e⁺, and there is none between e and w. ∎
+*Proof.* A tuple in [w, w + r(a)) inside the zone has no relation P within itself or to smaller points, as it contains no point of E. So it may be copied by the rule for the order: to free points close below w, or, if w = e·2, to a point e + x with x new (then a = 1, r(1) = 1, and the tuple is {w}). A point b < w either loses below w, and then it does not reach the copy if that is close to w, or it reaches w, and then all that w reaches (closing lemma), and the copy. *Not further*: let the last point of position θ, or e if θ = 0, be a parameter. Points e + x have no relations, as e and x are parameters. So a copy of a tuple that shows more has to lie in the zone after θ, which contradicts the rule for the order. *Not beyond e⁺*: e⁺ is seen as a point of E, by p(0, e⁺) = e⁺, and there is none between e and w. ∎
 
 > **(b)** Let z ∈ E and let γ = ℓ(z) lie in a free zone. Then its position is below ε₀.
 
@@ -91,7 +99,7 @@ This keeps the relations inside the zone: multiples of ε₀ reach e⁺ before a
 > **(e)** (step (i) of `NOTE-4.md` for free points) Let r be the closure of γ, r′ a copy of r with z′ for z. Then the copy of a point w = (e, position π) is ≥ (e, π) read over z′.
 
 *Proof.* Let e′ be the copy of e; it is a point of E by p(0, e) = e, and e′ is not lower than the value, by induction. It is enough to show that w′ has at least the position π in the zone of e′, or lies beyond it.
-- *π = θ + ω^a < ε₀, a ≥ 1.* Put the points up to w + a that the rule needs into r. They are ≤ γ: by the closing lemma ℓ(w) ≤ γ. The copy w′ has a relation, so it is no point e″ + x with x > 0; it is a free point or a point of E, after the copy of θ. It reaches the copy of w + a, which is ≥ w′ + a by induction on a (a < ω^a below ε₀). The least such point has the position θ′ + ω^a, θ′ ≥ θ.
+- *π = θ + ω^a < ε₀, a ≥ 1.* Put the points up to w + r(a) that the rule needs into the closure of γ. They are ≤ γ: by the closing lemma ℓ(w) ≤ γ. The copy w′ has a relation, so it is no point e″ + x with x > 0; it is a free point or a point of E, after the copy of θ. It reaches the copy of w + r(a), which is ≥ w′ + r(a) by induction on a: by (r) all points between have positions with a last exponent < a. As r is strictly increasing, the least such point has the position θ′ + ω^a, θ′ ≥ θ.
 - *π = θ + 1*: clear.
 - *π = ε₀·k + s, k ≥ 1.* By (d) γ lies beyond the zone, so e⁺ ≤ γ; put e⁺ and the points at ε₀·1, …, ε₀·k into r. Their copies are after e′ and reach the copy of e⁺, a point of E. So each is a multiple of ε₀ in a zone, or a point of E, and the k-th is ≥ ε₀·k. For s go on as before. ∎
 
@@ -102,6 +110,20 @@ With (a)–(e) the steps (ii)–(v) of `NOTE-4.md` hold as they stand. In (iii) 
 ## 5. Correction to `NOTE-4.md`
 
 Its paragraph on free points lowered them to positions below ε₀. That is wrong if the end u·ω of the zone belongs to the set too, see 4.1 (c); and the rule in its section 1 was stated without the exception for multiples of ε₀. The right bound is ε₀·ω, and with it the proof is 4.1–4.2 here. The result does not change. For the base p′ (all x < y·ω) there are no free points, and nothing is concerned.
+
+**The reach of θ + ω^a** (26 December, found by lane F, `../U/NOTE.md`, section 4). Both notes said w + a; right is w + r(a), see 4.1. I went through each place that uses the rule.
+
+| Place | What it uses | Holds? |
+|---|---|---|
+| 4.1 (a), `NOTE-4.md` section 1 | the relation of the order alone, copies close below w; r(1) = 1 for w = e·2 | yes |
+| 4.1 (b) | ε₀ ≤₁ ∞ in the order alone; no formula | yes |
+| 4.1 (c), (d) | the reach depends on the remainder s < ε₀ only and stays below the next multiple of ε₀ | yes |
+| 4.2 (e), `NOTE-4.md` section 3, point 1 | (r): r(a) < ω^a for the recursion, and r strictly increasing for "the least such point" | yes, with (r) |
+| `NOTE-4.md`, points 2 and 3; 4.3; the exact place κ* | nothing beyond the above | yes |
+| `NOTE-7.md`, Theorem 1 and 3.1–3.3 (free points of M) | the remainder below ε₀ decides the reach; the type δ ≤ ε₀ of the possible losses | yes |
+| `NOTE.md`, `NOTE-2.md`, `NOTE-3.md`, `NOTE-6.md` | the formula is not used | – |
+
+So no proof needs the old formula itself. "Strictly increasing" is needed in one place, and it was not said before.
 
 ## 6. The picture after five climbs
 
