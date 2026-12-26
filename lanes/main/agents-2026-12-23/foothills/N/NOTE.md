@@ -497,7 +497,7 @@ With Ω₂ inside, ε_{Ω+a} = ψ₁(Ω₂·(1 + a)), so λ = ψ₀(Ω₂·Ω²)
 
 **Upper half.** Take for θ the least function with the properties used in section 27: θ(a) is the least ε-number γ > ⌊a⌋ with θ(b) < γ for all b < a with ⌊b⌋ < γ. *Claim:* if ψ₀(d) is normal and ⌊a⌋ < ψ₀(d), then θ(a) ≤ γ = ψ₀(d + ω^(Ω+a)). Induction on a: let b < a and ⌊b⌋ < γ. Then ⌊b⌋ < ψ₀(d′) for some normal d′ with d ≤ d′ < d + ω^(Ω+a), and d′ + ω^(Ω+b) is still below d + ω^(Ω+a), so θ(b) < γ. Hence θ(a) < λ whenever a < ε_{Ω²} and ⌊a⌋ < λ. In section 27 all B(X) are below ε_{Ω²}, so by induction every rank is below λ.
 
-**Lower half: the part F.** Closed rows C are rows of points 0(Z). Rows Z consist of points 0(Z), 1(C) and 2(C). F is closed under calls: a leaf 1 stands directly in a point 0 and stops there; a leaf 2 climbs through points 0 and stops at a closed row, which goes into a point 1.
+**Lower half: the part F.** (A proof without ordinals is in section 34; what follows here is the first sketch.) Closed rows C are rows of points 0(Z). Rows Z consist of points 0(Z), 1(C) and 2(C). F is closed under calls: a leaf 1 stands directly in a point 0 and stops there; a leaf 2 climbs through points 0 and stops at a closed row, which goes into a point 1.
 
 *Values.* r(C) is a countable ordinal, Z a value that may be uncountable, i the index of the last ε-number up to what stands before:
 
@@ -552,3 +552,49 @@ So in a point 0, **k leaves of kind 2 are worth ε_{Ω·k}**, not ε_{Ω+k}. Val
 - **Open: the exact value of every forest.** The three versions fail where a leaf 2 stands at the bottom before the moving place. Example: 2 0(2) → 2 0(1(2 0)). The first 2 is copied into a point 1 and counts there in another reading, so 2 0(2) is not the sum of its two points. (The version tried gave it such a sum, and the value rose.)
 - The guess at the end of section 27, k leaves of kind 2 in a point of kind 1 are worth ε_{Ω+k}, is neither proved nor used.
 - **For disjoint tables** (outposts 18 and 20): "short or in full" was the trouble there. Here it disappears for the forests of F, in which no leaf 1 can leave its row. The same restriction can be tried for 0 → 1 → 2 → 0; it would give lower bounds, not termination.
+
+## 34. The lower half as a proof: normal rows, and three facts [hand; computation; the general theorem in Lean]
+
+F, C and Z as in section 31. A *part* of a row is a contents X of a point 1(X) or 2(X) that is reached through points 0 only.
+
+**Order.** A row Z is *big* if its first point is a 2, or a 0(Z′) with Z′ big. Let S be the beginning of a row Z that consists of points 2 and 1, and U the beginning of a row C that consists of points 0(Z) with Z big. Then Z is read as S followed by points 0(Z′), and C as U followed by points 0(Y), Y small. Rows are compared at the first difference; a beginning is smaller. For the pieces:
+- S and S′: point by point, kind first, then contents. U and U′: point by point, by contents.
+- 0(Z) and 0(Z′): by contents. **S against 0(Z): compare S with Z. U against 0(Y): compare the row 1(U) with Y.** Here 0(S) counts as S, and 0(1(U)) as U.
+
+So the order is *not* "first difference, kind first": 0(1 0) is above 1, although 0 is less than 1.
+
+**Normal form |C|.** Add the points from left to right. A new point removes all smaller pieces at the end. A point 1 or 2 is added to the greatest S that is at most the row so far. A point 0(Z), Z big, is added to the greatest U that is at most the row so far.
+
+**Good.** (g1) In no row Z does something small stand in front of something big. (g2) All parts are good; and if X is a part of the point 0(Z) of C, and C ends with this X after everything behind it is taken away, then |X| < |C|, provided that Z is still big. *Normal*: good, and |C| = C.
+
+> **Theorem.** All calls from good rows lead to good rows. **The rank of a good row C is the order type of the normal rows below |C|.** Normal rows are, one by one and in the same order, the normal terms below λ = ψ₀(ε_{Ω²}).
+
+*Terms.* Read S as ε_i, i the sum of Ω·ω^r(X) for the points 2(X) and of ω^r(X) for the points 1(X) (Ω for a first leaf 2, ε₀ for a first leaf 1); 0(Z) in a row Z and 0(Y) as ω^(…); U as ψ₀ of the sum of the ω^(Ω+Z). These are the normal forms of ordinals with indices below Ω², and (g2) says that the ψ₀-arguments are normal. So the order is linear, and |C| is the value of the sums. All functions used are strictly increasing in the contents, and continuous.
+
+*Fact 1: calls fall and stay good.* Two remarks first.
+- **Cut lemma.** Let C be good and end with a part X, in a big point. If X′ is good and |X′| < |X|, then |X′| < |C′|, where C′ is C with X′ for X. *Proof.* Otherwise |X′| begins with some U₁ ≥ U′, U′ the U of |C′|. As |X′| < |X| < |C|, U₁ lies below the U of |C|. So U₁ agrees with U′ up to the place where the two differ, and has there a part X₁ with |X′| ≤ X₁. But U₁ is normal, so X₁ < |X′|. ∎
+- *Inside a part.* If a call changes only the part X, to X′ with |X′| < |X|, then |C| falls, as all functions are strictly increasing, and C′ is good by the cut lemma.
+
+1. *Leaf 0.* S 0 is the successor of S, and finitely many points j(S) are below one point j(S 0). For j = 1, 2 the new part S is below the row by the cut lemma. At the bottom the last point goes away.
+2. *Leaf 1 after S.* S 0(S 0(…)) stays below S 1. The parts are parts of S again, and the row up to them is at least as great as before.
+3. *Leaf 2 in the closed row C.* Let C₀ be C without the leaf, and C_{n+1} be C with 1(C_n) for the leaf. If |X| < |C|, then |C with 1(X)| < |C|: S 1(X) is below S 2; and if the point has become small, |X| < |C| is all that is needed, since the rows below U that are built from smaller parts stay below U. So all |C_n| < |C|. They increase, by induction, so the new part C_n is below C_{n+1}, and (g2) holds. (g1) is clear, since the new point is the last one.
+
+*Fact 2: each normal s < |C| is at most |C′| for some call C′.* By continuity one looks only at the place that moves.
+1. *Leaf 0:* what is below j(S 0) is below finitely many j(S). 2. *Leaf 1:* what is below the next S is below some S 0(S 0(…)).
+3. *Leaf 2,* by induction on the size of s: let U₁ be the greatest U that is at most s. If U₁ differs from |C| before the moving leaf, s is below |C₀| or |C₁|. Otherwise s has at this place S 1(X₁) … 1(X_m) and then smaller things. The X_i are normal, shorter than s, and at most s. So all X_i ≤ |C_n| for one n, and s < |C_{n+2}|, since finitely many points 1(X_i) are below one point 1(C_{n+1}).
+
+*Fact 3:* all runs end: `FoothillWall.wall_tab` [Lean], or the well-order of the terms.
+
+*From the facts to the rank.* `Passing` does not fit as it stands: calls of a normal row pass s only up to normal form. Example: 0(2 1) calls 0(2 0(2)), 0(2 0(2 0(2))), … From the second on they are not normal, as 0(2 0(2)) is above 2, and the first 2 goes away only after everything behind it. So I added a second form in Lean, `RoadCrossRootFoothillPassValue.rank_eq`: good elements, a value |x| in a linear order, facts 1 and 2 for all good elements; the rank is the order type of what is below |x|. ∎
+
+*What follows.* The ranks of the rows of F have the supremum λ. With the upper half of section 31: **the table with walls has size λ** [hand, one writer, no second reader]. The value of 0(2(2)) is not in F; it still rests on the argument in section 31.
+
+*Program* (`scratch/walls-normal.py`, no ordinals in it): fact 1 with n = 0, …, 3; fact 2 as "the next smaller normal row of the list is passed", for every good row, with n < 9.
+
+| rows | good | normal | calls | failures of 1 | failures of 2 |
+|---|---|---|---|---|---|
+| at most 7 points: 46,258 | 28,221 | 4,863 | 112,880 | 0 | 0 |
+| at most 8 points: 335,768 | 184,525 | 21,313 | 738,096 | 0 | 0 |
+| random starts that repeat parts of themselves, and runs from them: 1,007,632 | all | | 3,022,896 | 0 | not tested |
+
+With at most 6 points the order is the same as that of the values of section 32, for all 1,142 normal rows. The definition of "good" was changed four times after failures, with at most 7 points and three seeds as the test. The rows with 8 points and the last line (other seeds) come afterwards. A condition that proved superfluous was then dropped; the numbers did not change.

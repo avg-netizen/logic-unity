@@ -20,6 +20,8 @@
 1. *Steps never leave the normal elements:* `Passing.of_plain`. Show that a step from t gives a normal r < t, and that each s < t is passed by one step.
 2. *Some steps leave them:* `Passing.of_sim`. Choose a part Mx of the steps that keeps normal elements normal, and show the two facts for Mx. Then give a relation "at most" on X such that every step from something at most w t is answered by one or more Mx-steps from w t.
 
+**A second form** (`RoadCrossRootFoothillPassValue`), for systems in which steps from a normal element pass the smaller ones only up to normal form. You give a set of *good* elements G and a value f x in a linear order N, for example the normal form of x. You show, for every good x: a step leads to a good y with f y < f x; and for each s < f x one or more steps lead to some y with s ≤ f y. Then the rank of x is the order type of the elements of N below f x. An example by hand is in `NOTE.md`, section 34.
+
 **Advice.**
 - Order the elements as they are written: greatest part first, then what is inside it. Then "steps fall" is usually clear.
 - For `pass`, follow s and t to the first place where they differ. If the step can still change something behind this place, removing it is enough. If not, the difference is at the place that moves, and s itself says what to put there and how many copies.
