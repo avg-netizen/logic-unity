@@ -549,7 +549,7 @@ So for this κ the hydra with labels below κ has as size the order type of its 
 
 *Sources.* [literature, read] M. Rathjen, *Investigations of subsystems of second order arithmetic and set theory in strength between Π¹₁-CA and Δ¹₂-CA + BI: part I* (2010), sections 9, 10, 16: there Φ0ξ runs through the uncountable cardinals and is a closure function, so this ordinal is written ψ0(Φ0Ω₁). It does not occur by itself in the final list; ψ0(ε_{(Φ0Ω₁)+1}) is there as an upper bound for ID_{≺*}, ID* + (BI) and KPl*. The ordinal ψ0(Φ10) of Π¹₁-TR₀ is greater: it also uses uncountable indices. [memory] |ID_ν| = ψ₀(ε_{Ω_ν+1}); since this lies between ψ₀(Ω_ν) and ψ₀(Ω_{ν+1}), going from ν to |ID_ν| again and again has the same limit λ. No source was found that states this for λ in these words.
 
-## 34. The normal term of any hydra, any labels [computed; not proved]
+## 34. The normal term of any hydra, any labels [computed; proved in section 36]
 
 The rank of a hydra X that is not normal, with any labels at the ground too, is the place of a normal sum `term X`. Rows are read from the left. *V ⊕ e*: leave out the children of V that are smaller than e, then put e behind. v_j(X) is the normal contents that a point of label j has instead of X.
 
@@ -582,7 +582,7 @@ Numbers of failures; `scratch/anylabels.py`, calls with greatest reach, below 7 
 
 Lean: official build here of `RoadFootIndexSize`, in no root file, no sorry. Axioms of `size_lt`, `le_size`, `size_lim`, `size_countable`, `size_map`, `ex_fix`, `fix_ct` (printed on the T14): propext, Classical.choice, Quot.sound. Section 31 is corrected: the name ψ₀(Ω_κ) holds only up to λ.
 
-## 36. The rule without a loop, and a proof [hand, no second reader]
+## 36. The rule without a loop, and a proof [Lean for hydras with ground labels 0; other ground labels by hand]
 
 ### The rule
 
@@ -632,5 +632,14 @@ Then D′_l < D_l for l ≤ i, by induction on the number of copies. The landing
 ∎ With (a), (c), (d) lane A's `RoadCrossRootFoothillPassValue.rank_eq` gives: **the rank of every hydra X, for calls with greatest reach, is the order type of the normal sums below `term` X**; by `RoadFootIndexReach` the same holds for all calls.
 
 *Checked by program* (`scratch/lemmas.py`), hydras with at most 4 or 5 points: lemma 2 77,720 cases, 3 and 4 652,848 each, 6 2,335,060, first half of the claim 1,689,940, second half 645,120, comb increasing in all three places 400,000 random cases; 0 failures.
+
+**In Lean** (`RoadFootIndexTerm`, `RoadFootIndexTermPass`, `RoadFootIndexTermRank`; axioms propext, Classical.choice, Quot.sound; labels from any well-order with least element, no restriction on the labels above the ground). *Limit of the Lean result: the points on the ground have the label 0* (`Gd`). The ground rule for other labels, comb(term S, term Z, 0(u)), is only by hand and program.
+
+- `f Λ X j` is v_j(X), computed with a finite set Λ that contains the labels of X; `lev`: a larger Λ gives the same. `mono`, `good`, `nrm`: lemmas 3 and 4 and normality.
+- `op_hi`, `op_lo`: the claim of (c). `fall`: (a) and (c), calls with greatest reach.
+- `op_passA` (levels from i on), `op_passB` (levels up to i), `copies`, `low_ps`, `pass`: (d). One call is always enough.
+- **`rank_term`: the rank of X, for all calls, is the order type of the normal sums below `term X`.** `rank_same`: it is the rank of the normal hydra `w (term X)`. `rank_lt`: R X < R Y ↔ term X < term Y.
+
+The Lean definition was written from the rule above; it was not run against `simple.py`. The theorem does not depend on that.
 
 **For another agent:** *if a value looks at several levels, do not compare a changed part with the same part before the change. On the levels that the new point can see, compare it with everything up to the place where the call lands.*
