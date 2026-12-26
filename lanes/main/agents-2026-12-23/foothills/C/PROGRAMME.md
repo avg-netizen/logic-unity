@@ -56,3 +56,9 @@ Done, see `NOTE.md`: 1, 2, 3, 4 [Lean]; 5 as far as ω², 6 (one stack: yes; thr
 * 12: answered, yes. Sum, product, ω-th power, comparison and the test "power of ω" are enough; closed are the ordinals below ω^ω^δ, δ a limit. No such step reaches a rank that is closed, in particular no ε-number.
 * 13: answered for strict systems with one stack: decidable, as is strictness. Without strictness comparison for all stacks is undecidable.
 * New: 14 (blocks whose choice influences the rest). Ranking now: 14, 11, completeness in 5; 10 waits for the user.
+
+## State after the fourth climb, `NOTE-4.md`
+
+* 14: answered. The rank ρ of "a smaller letter was taken than possible" bounds the length from both sides, up to one exponential [Lean, `RoadInfluence`]; lane B's stack systems are a case [hand]. A chain of comparisons takes τ to ω^τ and is enough to pass ω^ω^ω; ρ ≥ ω^ω is necessary. ε-numbers need ρ of the same size.
+* Chain grammars: type computable from the names, also with ω^a and "next ε-number" [hand].
+* Left, ranked: 15 (unions of chains without a mark; is well-orderedness decidable for chain grammars), 11, completeness in 5; 10 waits for the user. The region begins to run dry: what is left are more cases of the same theorem.
