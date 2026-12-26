@@ -46,7 +46,7 @@ theorem StM.step (h : StM S X) (C : ChM S X c) (hd : ¬ (limS c).E d) : StM (top
   have good : ∀ x, Ops.mem x X → (limS c).G x := fun x hx => (kl.sub.g _ (h.mod.gd.gE _ (h.good x hx))).2 (h.good x hx)
   have E' : ∀ {x h'}, S.E h' → (S.E x ∧ S.lt x h' ↔ (limS c).E x ∧ (limS c).lt x h') := fun {x h'} hh =>
     ⟨fun k => ⟨kl.sub.sub _ k.1, (kl.sub.lt _ _ hh).2 k.2⟩, fun k => by have k := (kl.sub.lt _ _ hh).1 k.2; exact ⟨(h.mod.gd.lin.s _ _ k).1, k⟩⟩
-  have hp : PreM (limS c) X d := ⟨kl.mod, hd, C.cert, good, kl.rel, fun x hx => by
+  have hp : PreM (limS c) X d := ⟨kl.mod, hd, C.cert d, good, kl.rel, fun x hx => by
     obtain ⟨B, X', N', h1, h2, h3, h4, h5, h6⟩ := h.star x hx
     exact ⟨B, X', N', h1, fun y => (h2 y).trans (E' (h.mod.gd.gE _ (h.good x hx))), ⟨kl.mod, (h4.trans h5).trans kl.sub, fun y hy => kl.rel y (h3 y hy)⟩, h4, h5.trans kl.sub, h6⟩⟩
   have hs := ntop_sub hp
@@ -91,7 +91,8 @@ theorem em_gd : GdM (emS M) :=
     ⟨fun _ _ k => k.elim, fun _ k => k, fun _ _ _ k => k.elim, fun _ _ k => k.elim⟩, fun _ k => k.elim, fun _ _ k => k.elim, fun _ _ k => k.elim⟩
 theorem em_sub (S : Sr (Num M)) : SubM (emS M) S := ⟨fun _ k => k.elim, fun _ _ k => k.elim, fun _ _ k => k.elim, fun _ _ k => k.elim, fun _ k => k.elim, fun _ _ k => k.elim⟩
 theorem em_mod : ModM (emS M) :=
-  ⟨em_dn, em_gd, fun _ _ k => k.elim, fun _ _ ⟨_, k, _⟩ => k.elim, fun b => (up_ex b).imp fun x hx => ⟨hx, id⟩, fun _ k => k.elim, fun _ _ k => k.elim, fun _ _ k => k.elim⟩
+  ⟨em_dn, em_gd, fun _ _ k => k.elim, fun _ _ ⟨_, k, _⟩ => k.elim, fun b => (up_ex b).imp fun x hx => ⟨hx, id⟩,
+    ⟨fun x => x, fun x => x, fun x => x = x, show Dt₁ fun x : Num M => x from Dt.last (Cx.nil M), show Dt₁ fun x : Num M => x from Dt.last (Cx.nil M), by dn, fun _ k => k.elim⟩, fun _ _ k => k.elim, fun _ _ k => k.elim⟩
 
 /-- The numeral k. -/
 def nm (M : Str) [T : Tru M] [Th0 M] : ℕ → Num M

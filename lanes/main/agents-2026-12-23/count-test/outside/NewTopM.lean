@@ -23,7 +23,7 @@ include h hS hN
 theorem SubM.model (dN : DnS N) : ModM N := by
   have gS := hS.gd
   have E : ∀ {x y}, N.E y → S.lt x y → N.E x := fun hy k => (hN.lin.s _ _ ((h.lt _ _ hy).1 k)).1
-  refine ⟨dN, hN, fun c x hc k => ?_, fun P dP ⟨x, hx, px⟩ => ?_, fun b => ?_, fun v hv => ?_, fun a b hab => ?_, fun a b hab => ?_⟩
+  refine ⟨dN, hN, fun c x hc k => ?_, fun P dP ⟨x, hx, px⟩ => ?_, fun b => ?_, ?_, fun a b hab => ?_, fun a b hab => ?_⟩
   · have cE := hN.gE _ hc
     refine (h.r2 _ _ cE).1 (hS.g3 c x ((h.g _ cE).2 hc) fun H hH => ?_)
     obtain ⟨y, k1, k2, k3⟩ := k H fun z hz => (h.lt _ _ cE).1 (hH z hz)
@@ -33,11 +33,14 @@ theorem SubM.model (dN : DnS N) : ModM N := by
     exact ⟨y, y2, y3, fun z hz pz q => y4 z (h.sub _ hz) ⟨hz, pz⟩ ((h.lt _ _ y2).2 q)⟩
   · obtain ⟨x, h1, h2⟩ := hS.fre b
     exact ⟨x, h1, fun q => h2 (h.sub _ q)⟩
-  · have vE := hN.gE _ hv
-    obtain ⟨α, C⟩ := hS.cert v ((h.g _ vE).2 hv)
+  · obtain ⟨a, b, e, C₀⟩ := hS.cert
+    refine ⟨a, b, e, C₀.da, C₀.db, C₀.de, fun v hv => ?_⟩
+    have vE := hN.gE _ hv
+    have C := C₀.k v ((h.g _ vE).2 hv)
+    generalize (fun l => a (Ops.pr v l)) = α at C ⊢
     have αE : ∀ l, N.E (α l) := fun l => E vE (C.lt l)
     have e : ∀ l, rs N (α l) = rs S (α l) := fun l => rs_part h gS hN (αE l)
-    refine ⟨α, C.dt, fun l => (h.lt _ _ vE).1 (C.lt l), fun l l' q => (C.mo l l' q).imp_right (h.lt _ _ (αE l')).1, fun x q => ?_, fun l => ?_, fun l V₀ hd hn st => ?_⟩
+    refine ⟨C.dt, fun l => (h.lt _ _ vE).1 (C.lt l), fun l l' q => (C.mo l l' q).imp_right (h.lt _ _ (αE l')).1, fun x q => ?_, fun l => ?_, fun l V₀ hd hn st => ?_⟩
     · obtain ⟨l, hl⟩ := C.cof x ((h.lt _ _ vE).2 q)
       exact ⟨l, (h.lt _ _ (αE l)).1 hl⟩
     · refine rs_sub hN.laws hN.lin fun x l' hx hg k i hi => ?_
@@ -106,14 +109,14 @@ structure StarM (B : Sr (Num M)) (X : Num M) (N : Sr (Num M)) : Prop where
     ∀ N', KlM B X N' → SubM N N' → ¬ N'.E (Ops.cp 0 V₀) → (∀ x, nw V₀ x → ¬ N'.E x) → LegM N' V₀
 
 /-- A certificate for the whole of N (compare `Crt`). -/
-structure Crw (N : Sr (Num M)) (α : Num M → Num M) : Prop where
+structure Crw (J : Num M → Num M → Sr (Num M) → Prop) (N : Sr (Num M)) (α : Num M → Num M) : Prop where
   dt : Dt₁ α
   E : ∀ l, N.E (α l)
   mo : ∀ l l', below l l' → α l = α l' ∨ N.lt (α l) (α l')
   cof : ∀ x, N.E x → ∃ l, N.lt x (α l)
   sub : ∀ l, SubM (rs N (α l)) N
   ex : ∀ l V₀, ¬ N.E (Ops.cp 0 V₀) → (∀ x, nw V₀ x → ¬ N.E x) → StaM (rs N (α l)) V₀ → ∃ l', Le l l' ∧
-    ((∃ g, Dt₁ g ∧ Rl (rs N (α (succ l'))) V₀ g ∧ ∀ x, nw V₀ x → ∀ y, N.lt y (α l) → N.lt y (g x)) ∨ ¬ LegM (rs N (α l')) V₀)
+    ((∃ g, Dt₁ g ∧ Rl (rs N (α (succ l'))) V₀ g ∧ ∀ x, nw V₀ x → ∀ y, N.lt y (α l) → N.lt y (g x)) ∨ J l V₀ (rs N (α l')))
 
 /-- relation 2 from x to the new top -/
 def Tp (N : Sr (Num M)) (X x : Num M) : Prop := (N.E x ∧ ∀ z, N.E z → ∃ y, N.R2 x y ∧ N.lt z y) ∨ ∃ h, Ops.mem h X ∧ (x = h ∨ N.R2 x h)
@@ -122,7 +125,7 @@ def Tp (N : Sr (Num M)) (X x : Num M) : Prop := (N.E x ∧ ∀ z, N.E z → ∃ 
 structure PreM (N : Sr (Num M)) (X d : Num M) : Prop where
   mod : ModM N
   nE : ¬ N.E d
-  cert : ∃ α, Crw N α
+  cert : ∃ a b e, Dt₁ a ∧ Dt₁ b ∧ Dn₁ e ∧ Crw (JW b e d) N fun l => a (Ops.pr d l)
   good : ∀ h, Ops.mem h X → N.G h
   rel : ∀ h, Ops.mem h X → ∀ g, N.G g → N.lt h g → N.R2 h g
   star : ∀ h, Ops.mem h X → ∃ B X' N', GdM N' ∧ (∀ x, N'.E x ↔ N.E x ∧ N.lt x h) ∧ KlM B X' N ∧ SubM B N' ∧ SubM N' N ∧ StarM B X' N'
@@ -136,7 +139,8 @@ theorem PreM.tp : TopC N (Tp N X) d := by
   have hL := hN.laws
   refine ⟨hp.nE, ?_, ?_, ?_⟩
   · rintro x (⟨xE, k⟩ | ⟨h, hh, rfl | k⟩)
-    · obtain ⟨α, C⟩ := hp.cert
+    · obtain ⟨a, b, e, -, -, -, C⟩ := hp.cert
+      generalize (fun l => a (Ops.pr d l)) = α at C
       obtain ⟨l, hl⟩ := C.cof x xE
       obtain ⟨y, k1, k2⟩ := k _ (C.E l)
       by_contra hG
@@ -212,7 +216,8 @@ theorem ntop_star {h : Num M} (hh : Ops.mem h X) : Ref2 (topS N (Tp N X) d) h d 
       obtain ⟨G, U, t, q⟩ := cp H fun x hx => low' x (hH x hx)
       have GN : ∀ g, Ops.mem g G → N'.E g := fun g hg => low g (q g hg).1
       exact ⟨G, U, t.part sR hR.laws gN'.laws GN FN', fun g hg y hy => (sR.lt _ _ (GN g hg)).1 ((q g hg).2 y hy)⟩
-    obtain ⟨α, C⟩ := hp.cert
+    obtain ⟨a, b, e, -, -, de, C⟩ := hp.cert
+    generalize (fun l => a (Ops.pr d l)) = α at C
     obtain ⟨L₁, hL₁⟩ := uni_ex F H
     obtain ⟨L, hL⟩ := mem_ex.2 L₁ h
     have LN : ∀ x, Ops.mem x L → N.E x := fun x hx => ((hL x).1 hx).elim (fun hx => ((hL₁ x).1 hx).elim (fun hx => sN.sub _ (FN' x hx)) fun hx => ld _ (hH x hx)) fun e => e ▸ hhE
@@ -242,7 +247,7 @@ theorem ntop_star {h : Num M} (hh : Ops.mem h X) : Ref2 (topS N (Tp N X) d) h d 
       obtain ⟨y, hy, e⟩ := e x hx
       rw [e]
       exact ⟨dl _ (gN y hy), fun z hz => (hs.lt _ _ (gN y hy)).2 (ga y hy z (hl z ((hL z).2 (.inl ((hL₁ z).2 (.inr hz))))))⟩
-    · exact absurd (lg l' hl') il
+    · exact absurd (lg l' hl') (JW.not de il)
 
 /-- **N with the new top is a model.** -/
 theorem ntop_mod : ModM (topS N (Tp N X) d) := by
@@ -252,7 +257,9 @@ theorem ntop_mod : ModM (topS N (Tp N X) d) := by
   have dR : DnS (topS N (Tp N X) d) := hp.mod.dN.top (dn_tp hp) d
   have ld : ∀ x, (topS N (Tp N X) d).lt x d → N.E x := fun x k => k.elim (fun k => absurd (hN.lin.s _ _ k).2 hp.nE) And.left
   have dl : ∀ x, N.E x → (topS N (Tp N X) d).lt x d := fun x k => .inr ⟨k, rfl⟩
-  obtain ⟨α, C⟩ := hp.cert
+  obtain ⟨a₀, b₀, e₀, da₀, db₀, de₀, C⟩ := hp.cert
+  obtain ⟨α, hα⟩ : ∃ α, α = fun l => a₀ (Ops.pr d l) := ⟨_, rfl⟩
+  rw [← hα] at C
   have wf : WfM (topS N (Tp N X) d) := fun P dP ⟨x, hx, px⟩ => by
     by_cases q : ∃ x, N.E x ∧ P x
     · obtain ⟨y, y1, y2, y3⟩ := hp.mod.wf P dP q
@@ -275,17 +282,40 @@ theorem ntop_mod : ModM (topS N (Tp N X) d) := by
       obtain ⟨y, k1, -⟩ := key _ (C.E (zero M))
       exact .inr ⟨rfl, .inl ⟨(hN.laws.s2 _ _ k1).1, key⟩⟩
   have e : ∀ l, rs N (α l) = rs (topS N (Tp N X) d) (α l) := fun l => rs_part hs hR hN (C.E l)
-  have cert : ∀ v, (topS N (Tp N X) d).G v → CertM (topS N (Tp N X) d) v := by
-    rintro v (hv | rfl)
-    · exact cert_part hs hR hN (hN.gE _ hv) (hp.mod.cert v hv)
-    · refine ⟨α, C.dt, fun l => dl _ (C.E l), fun l l' q => (C.mo l l' q).imp_right (hs.lt _ _ (C.E l')).2, fun x q => ?_, fun l => e l ▸ (C.sub l).trans hs, fun l V₀ hd hn st => ?_⟩
-      · obtain ⟨l, hl⟩ := C.cof x (ld x q)
-        exact ⟨l, (hs.lt _ _ (C.E l)).2 hl⟩
-      · obtain ⟨l', hl', q⟩ := C.ex l V₀ (fun q => hd (dl _ q)) (fun x hx q => hn x hx (dl _ q)) (by rw [e l]; exact st)
-        refine ⟨l', hl', q.imp ?_ fun q => by rw [← e l']; exact q⟩
-        rintro ⟨g, dg, rg, hg⟩
-        refine ⟨g, dg, by rw [← e]; exact rg, fun x hx y hy => ?_⟩
-        exact (hs.lt _ _ (rg.E x hx).1).2 (hg x hx y ((hs.lt _ _ (C.E l)).1 hy))
+  -- the certificate of d
+  have certd : CrtJ (JW b₀ e₀ d) (topS N (Tp N X) d) d α := by
+    refine ⟨C.dt, fun l => dl _ (C.E l), fun l l' q => (C.mo l l' q).imp_right (hs.lt _ _ (C.E l')).2, fun x q => ?_, fun l => e l ▸ (C.sub l).trans hs, fun l V₀ hd hn st => ?_⟩
+    · obtain ⟨l, hl⟩ := C.cof x (ld x q)
+      exact ⟨l, (hs.lt _ _ (C.E l)).2 hl⟩
+    · obtain ⟨l', hl', q⟩ := C.ex l V₀ (fun q => hd (dl _ q)) (fun x hx q => hn x hx (dl _ q)) (by rw [e l]; exact st)
+      refine ⟨l', hl', q.imp ?_ fun q => by rw [← e l']; exact q⟩
+      rintro ⟨g, dg, rg, hg⟩
+      refine ⟨g, dg, by rw [← e]; exact rg, fun x hx y hy => ?_⟩
+      exact (hs.lt _ _ (rg.E x hx).1).2 (hg x hx y ((hs.lt _ _ (C.E l)).1 hy))
+  have cert : ∃ a b e, CtW (topS N (Tp N X) d) a b e := by
+    obtain ⟨a₁, b₁, e₁, C₁⟩ := hp.mod.cert
+    obtain ⟨π, σ, dπ, -, hπ⟩ := prj (M := M)
+    have d3 : Dt₁ fun q => π (π (π q)) := show Dt (Cx.nil M).more fun d => π (π (π d.2)) from .fn₁ dπ (.fn₁ dπ (.fn₁ dπ (.last _)))
+    have e3 : ∀ v l V₀ i, π (π (π (Ops.pr (Ops.pr (Ops.pr v l) V₀) i))) = v := fun v l V₀ i => by simp only [(hπ _ _).1]
+    have q1 : Dn₁ fun q => π q = d := .eq (.fn₁ dπ (.last _)) (.const _ _)
+    have q3 : Dn₁ fun q => π (π (π q)) = d := .eq d3 (.const _ _)
+    obtain ⟨a, da, a1, a2⟩ := dt_ite q1 da₀ C₁.da
+    obtain ⟨b, db, b1, b2⟩ := dt_ite q3 db₀ C₁.db
+    refine ⟨a, b, fun q => (π (π (π q)) = d ∧ e₀ q) ∨ (¬ π (π (π q)) = d ∧ e₁ q), da, db, .or (.and q3 de₀) (.and q3.not C₁.de), fun v hv => ?_⟩
+    rcases hv with hv | rfl
+    · have vE := hN.gE _ hv
+      have ne : ¬ v = d := fun k => hp.nE (k ▸ vE)
+      have k := cert_part hs hR hN vE (C₁.k v hv)
+      have x1 : (fun l => a (Ops.pr v l)) = fun l => a₁ (Ops.pr v l) := funext fun l => a2 _ (by rw [(hπ _ _).1]; exact ne)
+      have x2 : ∀ l V₀ i, b (Ops.pr (Ops.pr (Ops.pr v l) V₀) i) = b₁ (Ops.pr (Ops.pr (Ops.pr v l) V₀) i) := fun l V₀ i => b2 _ (by rw [e3]; exact ne)
+      rw [x1]
+      refine k.mono fun l V₀ K q => ?_
+      simp only [JW, x2, e3, ne, false_and, not_false_eq_true, true_and, false_or]; exact q
+    · have x1 : (fun l => a (Ops.pr v l)) = fun l => a₀ (Ops.pr v l) := funext fun l => a1 _ (hπ _ _).1
+      have x2 : ∀ l V₀ i, b (Ops.pr (Ops.pr (Ops.pr v l) V₀) i) = b₀ (Ops.pr (Ops.pr (Ops.pr v l) V₀) i) := fun l V₀ i => b1 _ (e3 _ _ _ _)
+      rw [x1]
+      refine (hα ▸ certd).mono fun l V₀ K q => ?_
+      simp only [JW, x2, e3, true_and, not_true_eq_false, false_and, or_false]; exact q
   have r1 : ∀ a b, ¬ (topS N (Tp N X) d).G a → (topS N (Tp N X) d).R1 a b → Ref1 (topS N (Tp N X) d) a b := fun a b hg k => by
     rcases k with k | k
     · obtain ⟨aE, bE, -⟩ := hN.laws.s1 _ _ k
@@ -336,7 +366,7 @@ theorem ntop_mod : ModM (topS N (Tp N X) d) := by
       have ah := (hs.upR2 hN.laws k)
       have hb : (topS N (Tp N X) b).R2 h b := .inr ⟨rfl, .inr ⟨h, hh, .inl rfl⟩⟩
       exact ⟨ref2_tr dR hR (ntop_fre hp) ah hb q1 p1, fun W hT hP hco => p2 W hT (fun x hx => hR.lin.tr _ _ _ (hP x hx) (hR.laws.s2 _ _ ah).2.2) (q2 W hT hP hco)⟩
-  exact ⟨dR, hR, g3, wf, ntop_fre hp, cert, good_ref dR hR wf (ntop_fre hp) cert r1 r2, r2⟩
+  exact ⟨dR, hR, g3, wf, ntop_fre hp, cert, good_ref dR hR wf (ntop_fre hp) (fun v hv => by obtain ⟨a, b, e, k⟩ := cert; exact k.cert hv) r1 r2, r2⟩
 end top
 
 #print axioms SubM.model

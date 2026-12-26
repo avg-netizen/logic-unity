@@ -64,16 +64,58 @@ theorem rs_sub (hS : Lw S) (hL : LinS S) (h : ∀ x l, S.lt x v → ¬ S.G x →
     fun x hx => ⟨fun k => ⟨k, hx.2⟩, And.left⟩, fun x l hx hg k => rs_PT.2 ⟨(hS.s1 _ _ k).2.1, h x l hx.2 (fun q => hg ⟨q, hx.2⟩) k⟩⟩
 
 /-- **A certificate for v** (compare `Cert`): initial parts of S, increasing to v, such that each task that may stand above a part is realized above it in a later part, or is illegal
-over a later part. The names in the task are not points below v. -/
-structure Crt (S : Sr (Num M)) (v : Num M) (α : Num M → Num M) : Prop where
+over a later part. The names in the task are not points below v. J says what "illegal" means: the plain form is ¬ LegM; the form of `CtW` names a witness. -/
+structure CrtJ (J : Num M → Num M → Sr (Num M) → Prop) (S : Sr (Num M)) (v : Num M) (α : Num M → Num M) : Prop where
   dt : Dt₁ α
   lt : ∀ l, S.lt (α l) v
   mo : ∀ l l', below l l' → α l = α l' ∨ S.lt (α l) (α l')
   cof : ∀ x, S.lt x v → ∃ l, S.lt x (α l)
   sub : ∀ l, SubM (rs S (α l)) S
   ex : ∀ l V₀, ¬ S.lt (Ops.cp 0 V₀) v → (∀ x, nw V₀ x → ¬ S.lt x v) → StaM (rs S (α l)) V₀ → ∃ l', Le l l' ∧
-    ((∃ g, Dt₁ g ∧ Rl (rs S (α (succ l'))) V₀ g ∧ ∀ x, nw V₀ x → ∀ y, S.lt y (α l) → S.lt y (g x)) ∨ ¬ LegM (rs S (α l')) V₀)
+    ((∃ g, Dt₁ g ∧ Rl (rs S (α (succ l'))) V₀ g ∧ ∀ x, nw V₀ x → ∀ y, S.lt y (α l) → S.lt y (g x)) ∨ J l V₀ (rs S (α l')))
+abbrev Crt (S : Sr (Num M)) (v : Num M) (α : Num M → Num M) : Prop := CrtJ (fun _ V₀ K => ¬ LegM K V₀) S v α
 def CertM (S : Sr (Num M)) (v : Num M) : Prop := ∃ α, Crt S v α
+
+/-- V and P witness that V₀ is illegal over N: a free extension with a set without least element, or with a relation 2 from N that does not reflect. -/
+def IlW (N : Sr (Num M)) (V₀ : Num M) (V : Num M → Num M) (P : Num M → Prop) : Prop :=
+  ¬ StaM N V₀ ∨ (Run N V₀ V ∧ (((∃ x, (frS N V).E x ∧ P x) ∧ ∀ x, (frS N V).E x → P x → ∃ y, (frS N V).E y ∧ P y ∧ (frS N V).lt y x) ∨
+    ∃ c u, N.E c ∧ ¬ N.E u ∧ (frS N V).R2 c u ∧ ¬ Ref2 (frS N V) c u))
+theorem IlW.not {V : Num M → Num M} {P : Num M → Prop} (h : IlW N V₀ V P) (dP : Dn₁ P) : ¬ LegM N V₀ := fun ⟨h1, h2⟩ => by
+  rcases h with h | ⟨r, ⟨q1, q2⟩ | ⟨c, u, q1, q2, q3, q4⟩⟩
+  · exact h h1
+  · obtain ⟨x, x1, x2, x3⟩ := (h2 V r).1 P dP q1
+    obtain ⟨y, y1, y2, y3⟩ := q2 x x1 x2
+    exact x3 y y1 y2 y3
+  · exact q4 ((h2 V r).2 c u q1 q2 q3)
+theorem IlW.of (h : ¬ LegM N V₀) : ∃ V P, Dt₁ V ∧ Dn₁ P ∧ IlW N V₀ V P := by
+  have t : Dn₁ fun x : Num M => x = x := by dn
+  by_cases st : StaM N V₀
+  · have h : ¬ ∀ V, Run N V₀ V → _ := fun q => h ⟨st, q⟩
+    push Not at h
+    obtain ⟨V, r, h⟩ := h
+    by_cases w : WfM (frS N V)
+    · obtain ⟨c, u, q1, q2, q3, q4⟩ := h w
+      exact ⟨V, _, r.dt, t, .inr ⟨r, .inr ⟨c, u, q1, q2, q3, q4⟩⟩⟩
+    · unfold WfM at w
+      push Not at w
+      obtain ⟨P, dP, q1, q2⟩ := w
+      exact ⟨V, P, r.dt, dP, .inr ⟨r, .inl ⟨q1, q2⟩⟩⟩
+  · exact ⟨fun x => x, _, show Dt₁ fun x : Num M => x from Dt.last (Cx.nil M), t, .inl st⟩
+
+/-- The witness for v, l and V₀ is read off from two sets b and e. -/
+def JW (b : Num M → Num M) (e : Num M → Prop) (v l V₀ : Num M) (K : Sr (Num M)) : Prop :=
+  IlW K V₀ (fun i => b (Ops.pr (Ops.pr (Ops.pr v l) V₀) i)) fun x => e (Ops.pr (Ops.pr (Ops.pr v l) V₀) x)
+/-- **All certificates with their witnesses, as three sets** (`Mod*` of count-lean, section 5: with it "N is a model" needs no choice in Σ¹₂ form). -/
+structure CtW (S : Sr (Num M)) (a b : Num M → Num M) (e : Num M → Prop) : Prop where
+  da : Dt₁ a
+  db : Dt₁ b
+  de : Dn₁ e
+  k : ∀ v, S.G v → CrtJ (JW b e v) S v fun l => a (Ops.pr v l)
+theorem CrtJ.mono {J J' : Num M → Num M → Sr (Num M) → Prop} {α : Num M → Num M} (h : CrtJ J S v α) (g : ∀ l V₀ K, J l V₀ K → J' l V₀ K) : CrtJ J' S v α :=
+  ⟨h.dt, h.lt, h.mo, h.cof, h.sub, fun l V₀ h1 h2 h3 => (h.ex l V₀ h1 h2 h3).imp fun l' q => ⟨q.1, q.2.imp_right (g _ _ _)⟩⟩
+theorem JW.not {b : Num M → Num M} {e : Num M → Prop} (de : Dn₁ e) (h : JW b e v l V₀ K) : ¬ LegM K V₀ :=
+  IlW.not h (Dn.rel₁ de (.fn₂ dt_pr (.const _ _) (.last _)))
+theorem CtW.cert {a b : Num M → Num M} {e : Num M → Prop} (h : CtW S a b e) (hv : S.G v) : CertM S v := ⟨_, (h.k v hv).mono fun _ _ _ q => JW.not h.de q⟩
 
 theorem Crt.fin {α : Num M → Num M} (h : Crt S v α) (hD : DnS S) (hL : LinS S) (L : Num M) (hl : ∀ x, Ops.mem x L → S.lt x v) : ∃ l, ∀ x, Ops.mem x L → S.lt x (α l) := by
   have a := h.dt; have a2 := dt_gt (M := M); have s2 := hD.lt

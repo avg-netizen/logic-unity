@@ -157,11 +157,10 @@ theorem SubM.trans {R : Sr (Num M)} (h' : SubM S R) : SubM N R :=
     h.out x l hx hg ((h'.r1 _ _ (h.sub x hx) (h'.out x l (h.sub x hx) (fun q => hg ((h.g x hx).1 q)) k)).1 k)⟩
 
 /-- A certificate in N is one in S. -/
-theorem cert_part (hv : N.E v) (k : CertM N v) : CertM S v := by
-  obtain ⟨α, C⟩ := k
+theorem cert_part {J : Num M → Num M → Sr (Num M) → Prop} {α : Num M → Num M} (hv : N.E v) (C : CrtJ J N v α) : CrtJ J S v α := by
   have αE : ∀ l, N.E (α l) := fun l => (hN.lin.s _ _ (C.lt l)).1
   have e : ∀ l, rs N (α l) = rs S (α l) := fun l => rs_part h hS hN (αE l)
-  refine ⟨α, C.dt, fun l => (h.lt _ _ hv).2 (C.lt l), fun l l' q => (C.mo l l' q).imp_right (h.lt _ _ (αE l')).2, fun x q => ?_, fun l => e l ▸ (C.sub l).trans h, fun l V₀ hd hn st => ?_⟩
+  refine ⟨C.dt, fun l => (h.lt _ _ hv).2 (C.lt l), fun l l' q => (C.mo l l' q).imp_right (h.lt _ _ (αE l')).2, fun x q => ?_, fun l => e l ▸ (C.sub l).trans h, fun l V₀ hd hn st => ?_⟩
   · obtain ⟨l, hl⟩ := C.cof x ((h.lt _ _ hv).1 q)
     exact ⟨l, (h.lt _ _ (αE l)).2 hl⟩
   · obtain ⟨l', hl', q⟩ := C.ex l V₀ (fun q => hd ((h.lt _ _ hv).2 q)) (fun x hx q => hn x hx ((h.lt _ _ hv).2 q)) (by rw [e l]; exact st)
@@ -181,7 +180,7 @@ structure ModM (N : Sr (Num M)) : Prop where
   g3 : G3 N
   wf : WfM N
   fre : Fre N
-  cert : ∀ v, N.G v → CertM N v
+  cert : ∃ a b e, CtW N a b e
   r1 : ∀ a b, N.R1 a b → Ref1 N a b
   r2 : ∀ a b, N.R2 a b → Ref2 N a b ∧ Up N a b
 
@@ -211,7 +210,8 @@ theorem ModM.extend (hN : ModM N) (hL : LegM N V₀) : ∃ V, Run N V₀ V ∧ M
     refine ⟨x, lt_tr _ _ _ c1 x1, fun ⟨n, q⟩ => ?_⟩
     have q := (((st_inv hN.dN hN.gd (h.ok n).1).2 x).1 q).resolve_left x2
     exact num_irr _ (lt_tr _ _ _ x1 (lt_tr _ _ _ (hb' _ (nr n x q x3)) c2))
-  have cert : ∀ v, (frS N V).G v → CertM (frS N V) v := fun v hv => cert_part hs gd hN.gd (hN.gd.gE _ hv) (hN.cert v hv)
+  obtain ⟨a, b, e, C⟩ := hN.cert
+  have cert : CtW (frS N V) a b e := ⟨C.da, C.db, C.de, fun v hv => cert_part hs gd hN.gd (hN.gd.gE _ hv) (C.k v hv)⟩
   have r2 : ∀ a b, (frS N V).R2 a b → Ref2 (frS N V) a b ∧ Up (frS N V) a b := fun a b hab => by
     obtain ⟨aE, bE, lt⟩ := I.laws.s2 _ _ hab
     by_cases hb : N.E b
@@ -226,7 +226,7 @@ theorem ModM.extend (hN : ModM N) (hL : LegM N V₀) : ∃ V, Run N V₀ V ∧ M
     · have hb := hs.out a b ha hg hab
       exact ref1_part hs gd hN.gd ha hb (hN.r1 _ _ ((I.a1 _ _ ha hb).1 hab))
     · exact fr_ref1 h ha hab
-  exact ⟨V, h, ⟨h.dnF, gd, g3, wf, fre, cert, good_ref h.dnF gd wf fre cert r1 r2, r2⟩, hs⟩
+  exact ⟨V, h, ⟨h.dnF, gd, g3, wf, fre, ⟨a, b, e, cert⟩, good_ref h.dnF gd wf fre (fun v hv => cert.cert hv) r1 r2, r2⟩, hs⟩
 
 #print axioms split
 #print axioms ModM.extend

@@ -139,12 +139,41 @@ theorem lim_gd : GdM (limS c) := by
     exact ⟨k, (hc k).g2 _ _ (((hS k2).g _ ((hc n).gE _ hg)).2 hg) ((hS k1).upR1 (hL m) h)⟩
 end lim
 
+/-- The two parts of a pair. -/
+theorem prj : ∃ π σ : Num M → Num M, Dt₁ π ∧ Dt₁ σ ∧ ∀ x y, π (Ops.pr x y) = x ∧ σ (Ops.pr x y) = y := by
+  have a5 := dt_pr (M := M)
+  obtain ⟨π, d1, h1⟩ := skol (M := M) (R := fun _ q x => ∃ y, q = Ops.pr x y) (by dn)
+  obtain ⟨σ, d2, h2⟩ := skol (M := M) (R := fun _ q y => ∃ x, q = Ops.pr x y) (by dn)
+  refine ⟨π (zero M), σ (zero M), show Dt (Cx.nil M).more fun d => π (zero M) d.2 from .fn₂ d1 (.const _ _) (.last _), show Dt (Cx.nil M).more fun d => σ (zero M) d.2 from .fn₂ d2 (.const _ _) (.last _), fun x y => ?_⟩
+  obtain ⟨y', e⟩ := h1 (zero M) (Ops.pr x y) ⟨x, y, rfl⟩
+  obtain ⟨x', e'⟩ := h2 (zero M) (Ops.pr x y) ⟨y, x, rfl⟩
+  exact ⟨(pr_inj _ _ _ _ e).1.symm, (pr_inj _ _ _ _ e').2.symm⟩
+
+/-- Certificates with witnesses for all members of a chain at once. -/
+def CtF (c : Num M → Sr (Num M)) : Prop := ∃ (a b : Num M → Num M → Num M) (e : Num M → Num M → Prop), Dt₂ a ∧ Dt₂ b ∧ Dn₂ e ∧ ∀ n, CtW (c n) (a n) (b n) (e n)
+
 /-- **The union of a chain of models is a model**, if infinitely many numbers are left over. -/
-theorem lim_mod (dc : DnF c) (hc : ∀ n, ModM (c n)) (hs : ∀ n, SubM (c n) (c (succ n))) (fr : Fre (limS c)) : ModM (limS c) := by
+theorem lim_mod (dc : DnF c) (hw : CtF c) (hc : ∀ n, ModM (c n)) (hs : ∀ n, SubM (c n) (c (succ n))) (fr : Fre (limS c)) : ModM (limS c) := by
   have hg := fun n => (hc n).gd
   have hU := lim_sub dc hg hs
   have gd := lim_gd dc hg hs
-  refine ⟨dc.lim, gd, fun v x ⟨n, hv⟩ k => ?_, fun P dP ⟨x, ⟨n, hx⟩, px⟩ => ?_, fr, fun v ⟨n, hv⟩ => cert_part (hU n) gd (hg n) ((hg n).gE _ hv) ((hc n).cert v hv), ?_, ?_⟩
+  have cert : ∃ a b e, CtW (limS c) a b e := by
+    obtain ⟨a, b, e, da, db, de, C⟩ := hw
+    obtain ⟨π, σ, dπ, -, hπ⟩ := prj (M := M)
+    obtain ⟨ν', dν', hν'⟩ := skol (R := fun _ v n => (c n).G v) (by
+      have k : ∀ {E : Num M → Num M → Prop}, Dn₂ E → Dn₃ fun _ v n : Num M => E n v := by intro E h; dn
+      exact k dc.G)
+    obtain ⟨ν, hν⟩ : ∃ ν, ν = ν' (zero M) := ⟨_, rfl⟩
+    have dν : Dt₁ ν := by rw [hν]; exact show Dt (Cx.nil M).more fun d => ν' (zero M) d.2 from .fn₂ dν' (.const _ _) (.last _)
+    have dq : Dt₁ fun q => ν (π (π (π q))) := show Dt (Cx.nil M).more fun d => ν (π (π (π d.2))) from .fn₁ dν (.fn₁ dπ (.fn₁ dπ (.fn₁ dπ (.last _))))
+    refine ⟨fun q => a (ν (π q)) q, fun q => b (ν (π (π (π q)))) q, fun q => e (ν (π (π (π q)))) q, show Dt (Cx.nil M).more fun d => a (ν (π d.2)) d.2 from .fn₂ da (.fn₁ dν (.fn₁ dπ (.last _))) (.last _),
+      show Dt (Cx.nil M).more fun d => b (ν (π (π (π d.2)))) d.2 from .fn₂ db dq (.last _), Dn.rel₂ de dq (.last _), fun v hv => ?_⟩
+    have vG : (c (ν v)).G v := by rw [hν]; exact hν' _ v hv
+    have k := cert_part (hU _) gd (hg _) ((hg _).gE _ vG) ((C (ν v)).k v vG)
+    simp only [(hπ _ _).1]
+    refine k.mono fun l V₀ K q => ?_
+    simp only [JW, (hπ _ _).1]; exact q
+  refine ⟨dc.lim, gd, fun v x ⟨n, hv⟩ k => ?_, fun P dP ⟨x, ⟨n, hx⟩, px⟩ => ?_, fr, cert, ?_, ?_⟩
   · have vE := (hg n).gE _ hv
     refine ⟨n, (hc n).g3 v x hv fun H hH => ?_⟩
     obtain ⟨y, k1, k2, k3⟩ := k H fun z hz => ((hU n).lt _ _ vE).2 (hH z hz)

@@ -18,15 +18,19 @@ variable {M : Str} [T : Tru M] [Th0 M] {N K S N' B : Sr (Num M)} {c : Num M → 
 def Rz (N N' : Sr (Num M)) (W D : Num M) (f : Num M → Num M) : Prop :=
   Dt₁ f ∧ Rl N' W f ∧ ∀ x, nw W x → (∀ y, N.E y → N'.lt y (f x)) ∧ (Ops.mem x D → N'.G (f x))
 
-/-- **The chain of one step**: models of the class, each a part of the next one, such that each task that some larger model of the class fulfils is fulfilled at some stage. -/
+/-- **The chain of one step**: models of the class, each a part of the next one. Stage m treats the task number `en m`. A task (W, D, 0) is realized in the next stage, if some model of the
+class above stage m realizes it; a task (V₀, D, 1) is illegal over the next stage, if it is so over some model of the class above stage m. The certificates of all stages, and the witnesses for
+"V₀ is illegal over stage m", are given as sets. -/
 structure ChM (B : Sr (Num M)) (X : Num M) (c : Num M → Sr (Num M)) : Prop where
   dc : DnF c
+  cw : CtF c
   k : ∀ n, KlM B X (c n)
   s : ∀ n, SubM (c n) (c (succ n))
   fre : Fre (limS c)
   gr : ∀ n, ∃ z, (limS c).E z ∧ ¬ (c n).E z
-  t1 : ∀ n W D, Tw W → (∀ x, Pm W x → (c n).E x) → ∃ m, Le n m ∧ ∀ N', KlM B X N' → SubM (c m) N' → (∃ f, Rz (c m) N' W D f) → ∃ f, Rz (c m) (c (succ m)) W D f
-  t2 : ∀ n V₀, ∃ m, Le n m ∧ ∀ N', KlM B X N' → SubM (c m) N' → ¬ N'.E (Ops.cp 0 V₀) → (∀ x, nw V₀ x → ¬ N'.E x) → ¬ LegM N' V₀ → ¬ LegM (c (succ m)) V₀
+  t1 : ∀ m W D, en m = Ops.pr (Ops.pr W D) (zero M) → Tw W → (∀ x, Pm W x → (c m).E x) → ∀ N', KlM B X N' → SubM (c m) N' → (∃ f, Rz (c m) N' W D f) → ∃ f, Rz (c m) (c (succ m)) W D f
+  t2 : ∀ m V₀ D, en m = Ops.pr (Ops.pr V₀ D) (succ (zero M)) → ∀ N', KlM B X N' → SubM (c m) N' → ¬ N'.E (Ops.cp 0 V₀) → (∀ x, nw V₀ x → ¬ N'.E x) → ¬ LegM N' V₀ → ¬ LegM (c (succ m)) V₀
+  wi : ∃ (b : Num M → Num M → Num M) (e : Num M → Num M → Prop), Dt₂ b ∧ Dn₂ e ∧ ∀ m V₀ D, en m = Ops.pr (Ops.pr V₀ D) (zero M) → ¬ LegM (c m) V₀ → IlW (c m) V₀ (b m) (e m)
 
 /-! ### 1. V₀ is realized in its free extension -/
 
@@ -63,7 +67,7 @@ theorem ChM.gd (n : Num M) : GdM (c n) := (h.k n).mod.gd
 theorem ChM.ls (n : Num M) : SubM (c n) (limS c) := lim_sub h.dc h.gd h.s n
 theorem ChM.cs {m n : Num M} (e : Le m n) : SubM (c m) (c n) := chain_sub h.dc h.gd h.s e
 theorem ChM.kl : KlM B X (limS c) :=
-  ⟨lim_mod h.dc (fun n => (h.k n).mod) h.s h.fre, (h.k (zero M)).sub.trans (h.ls _), fun x hx g ⟨n, hg⟩ k => ⟨n, (h.k n).rel x hx g hg (((h.ls n).lt _ _ ((h.gd n).gE _ hg)).1 k)⟩⟩
+  ⟨lim_mod h.dc h.cw (fun n => (h.k n).mod) h.s h.fre, (h.k (zero M)).sub.trans (h.ls _), fun x hx g ⟨n, hg⟩ k => ⟨n, (h.k n).rel x hx g hg (((h.ls n).lt _ _ ((h.gd n).gE _ hg)).1 k)⟩⟩
 theorem ChM.fin (L : Num M) (hL : ∀ x, Ops.mem x L → (limS c).E x) : ∃ n, ∀ x, Ops.mem x L → (c n).E x := by
   obtain ⟨n, hn⟩ := lim_pt h.dc h.gd h.s (l := L) fun i hi => hL _ ((mem_pl _ _).2 ⟨i, hi, rfl⟩)
   exact ⟨n, fun x hx => by obtain ⟨i, hi, rfl⟩ := (mem_pl _ _).1 hx; exact hn i hi⟩
@@ -75,7 +79,7 @@ theorem ChM.ab (hN : LinS N') (hs : SubM (c n) N') (hx : N'.E x) (hn : ¬ (c n).
   · exact absurd ((h.gd n).lin.s _ _ ((hs.lt _ _ hy).1 q)).1 hn
 
 /-- The certificate of the limit. -/
-theorem ChM.cert : ∃ α, Crw (limS c) α := by
+theorem ChM.cert (d : Num M) : ∃ a b e, Dt₁ a ∧ Dt₁ b ∧ Dn₁ e ∧ Crw (JW b e d) (limS c) fun l => a (Ops.pr d l) := by
   have kl := h.kl
   have LL' := kl.mod.gd.lin
   obtain ⟨α', dα, hα⟩ := skol (R := fun _ l x : Num M => (limS c).E x ∧ ¬ (c l).E x ∧ ∀ y, (limS c).E y → ¬ (c l).E y → ¬ (limS c).lt y x) (by
@@ -88,7 +92,19 @@ theorem ChM.cert : ∃ α, Crw (limS c) α := by
     exact kl.mod.wf (fun x => ¬ (c l).E x) (k h.dc.E) (h.gr l) |>.imp fun x q => q)
   have rse : ∀ l, rs (limS c) (α l) = c l := fun l => rs_eq (h.ls l) kl.mod.gd (h.gd l) fun x =>
     ⟨fun q => ⟨⟨l, q⟩, h.ab LL' (h.ls l) (hα l).1 (hα l).2.1 q⟩, fun q => by by_contra k; exact (hα l).2.2 x q.1 k q.2⟩
-  refine ⟨α, dα, fun l => (hα l).1, fun l l' q => ?_, fun x ⟨l, hx⟩ => ⟨l, h.ab LL' (h.ls l) (hα l).1 (hα l).2.1 hx⟩, fun l => by rw [rse l]; exact h.ls l, fun l V₀ hd hn st => ?_⟩
+  -- the stage at which V₀ is treated, after l
+  obtain ⟨o, ho⟩ := (mem_ex (M := M)).1
+  obtain ⟨μ, dμ, hμ⟩ := skol (M := M) (R := fun l V₀ m => below l m ∧ en m = Ops.pr (Ops.pr V₀ o) (zero M)) (by
+    have a3 : Dn₂ (M := M) below := dn_below
+    have a5 := dt_pr (M := M); have a6 := dt_en (M := M); dn)
+  have hμ : ∀ l V₀, below l (μ l V₀) ∧ en (μ l V₀) = Ops.pr (Ops.pr V₀ o) (zero M) := fun l V₀ => hμ l V₀ (en_fair _ l)
+  obtain ⟨b, e, db, de, hw⟩ := h.wi
+  obtain ⟨π, σ, dπ, dσ, hπ⟩ := prj (M := M)
+  have dm : Dt₁ fun q => μ (σ (π (π q))) (σ (π q)) := show Dt (Cx.nil M).more fun d => μ (σ (π (π d.2))) (σ (π d.2)) from .fn₂ dμ (.fn₁ dσ (.fn₁ dπ (.fn₁ dπ (.last _)))) (.fn₁ dσ (.fn₁ dπ (.last _)))
+  refine ⟨fun q => α (σ q), fun q => b (μ (σ (π (π q))) (σ (π q))) (σ q), fun q => e (μ (σ (π (π q))) (σ (π q))) (σ q), show Dt (Cx.nil M).more fun d => α (σ d.2) from .fn₁ dα (.fn₁ dσ (.last _)),
+    show Dt (Cx.nil M).more fun d => b (μ (σ (π (π d.2))) (σ (π d.2))) (σ d.2) from .fn₂ db dm (.fn₁ dσ (.last _)), Dn.rel₂ de dm (.fn₁ dσ (.last _)), ?_⟩
+  simp only [(hπ _ _).2]
+  refine ⟨dα, fun l => (hα l).1, fun l l' q => ?_, fun x ⟨l, hx⟩ => ⟨l, h.ab LL' (h.ls l) (hα l).1 (hα l).2.1 hx⟩, fun l => by rw [rse l]; exact h.ls l, fun l V₀ hd hn st => ?_⟩
   · have o : ¬ (c l).E (α l') := fun k => (hα l').2.1 ((h.cs (.inr q)).sub _ k)
     exact (LL'.tot _ _ (hα l).1 (hα l').1).imp_right fun q => q.resolve_right ((hα l).2.2 _ (hα l').1 o)
   · simp only [rse] at st ⊢
@@ -104,9 +120,12 @@ theorem ChM.cert : ∃ α, Crw (limS c) α := by
       obtain ⟨h1, ⟨y, q⟩ | ⟨y, t, i, q, hi, rfl⟩⟩ := hx
       · exact rE (ok.sx _ _ q).2
       · exact nd ((ok.par _ _ i q hi).resolve_left h1)
-    obtain ⟨o, ho⟩ := (mem_ex (M := M)).1
-    obtain ⟨m, hm, q⟩ := h.t1 l V₀ o par.1 par.2
-    refine ⟨m, hm, ?_⟩
+    obtain ⟨hm, tm⟩ := hμ l V₀
+    refine ⟨μ l V₀, .inr hm, ?_⟩
+    have jw : ¬ LegM (c (μ l V₀)) V₀ → JW (fun q => b (μ (σ (π (π q))) (σ (π q))) (σ q)) (fun q => e (μ (σ (π (π q))) (σ (π q))) (σ q)) d l V₀ (c (μ l V₀)) := fun k => by
+      simp only [JW, (hπ _ _).1, (hπ _ _).2]; exact hw _ V₀ o tm k
+    generalize μ l V₀ = m at hm tm jw ⊢
+    have q := h.t1 m V₀ o tm par.1 fun x hx => (h.cs (.inr hm)).sub _ (par.2 x hx)
     by_cases lg : LegM (c m) V₀
     · left
       -- the free extension is a larger model of the class
@@ -116,9 +135,9 @@ theorem ChM.cert : ∃ α, Crw (limS c) α := by
         have gE := I.gE _ hg
         exact sb.upR2 (h.gd m).laws ((h.k m).rel x hx g hg ((sb.lt _ _ gE).1 k))⟩
       obtain ⟨f, df, rf, hf⟩ := q (frS (c m) V) kl' sb ⟨fun x => x, show Dt₁ fun x : Num M => x from Dt.last (Cx.nil M), fr_id r lg.1, fun x hx => ⟨fun y hy => (fr_new r lg.1 hx).2 y hy, fun k => absurd k (ho x)⟩⟩
-      exact ⟨f, df, rf, fun x hx y hy => (h.ls _).upL (h.gd _).lin ((hf x hx).1 y ((h.cs hm).sub _ (by
+      exact ⟨f, df, rf, fun x hx y hy => (h.ls _).upL (h.gd _).lin ((hf x hx).1 y ((h.cs (.inr hm)).sub _ (by
         by_contra k; exact (hα l).2.2 y (LL'.s _ _ hy).1 k hy)))⟩
-    · exact .inr lg
+    · exact .inr (jw lg)
 
 /-- **The limit has `StarM`.** -/
 theorem ChM.star : StarM B X (limS c) := by
@@ -131,19 +150,24 @@ theorem ChM.star : StarM B X (limS c) := by
     obtain ⟨L, hL⟩ := uni_ex F H
     obtain ⟨n, hn'⟩ := h.fin L fun x hx => ((hL x).1 hx).elim (fun q => hP x ((hF x).1 q)) (hH x)
     obtain ⟨D, hD⟩ := sep_ex (R := fun x => N'.G (f x)) (Dn.rel₁ hK.mod.dN.G (.fn₁ df (.last _))) (Ops.cp 1 W)
-    obtain ⟨m, hm, q⟩ := h.t1 n W D hT fun x hx => hn' x ((hL x).2 (.inl ((hF x).2 hx)))
+    obtain ⟨m, hm, tm⟩ := en_fair (Ops.pr (Ops.pr W D) (zero M)) n
+    have hm : Le n m := .inr hm
+    have q := h.t1 m W D tm hT fun x hx => (h.cs hm).sub _ (hn' x ((hL x).2 (.inl ((hF x).2 hx))))
     obtain ⟨f', df', r', hf'⟩ := q N' hK ((h.ls m).trans hs) ⟨f, df, r, fun x hx => ⟨fun y hy => h.ab LN ((h.ls m).trans hs) (r.E x hx) (fun k => hn x hx ⟨m, k⟩) hy, fun k => ((hD x).1 k).2⟩⟩
     refine ⟨f', df', (h.ls _).rl' (h.gd _).laws hT r', fun x hx => ⟨fun y hy => ?_, fun k => ⟨_, (hf' x hx).2 ((hD x).2 ⟨hx, k⟩)⟩⟩⟩
     exact (h.ls _).upL (h.gd _).lin ((hf' x hx).1 y ((h.cs hm).sub _ (hn' y ((hL y).2 (.inr hy)))))
   · intro d w F V₀ hF cp N' hK hs hd hn
     by_contra lg
     obtain ⟨n, hn'⟩ := h.fin F hF
-    obtain ⟨m, hm, q⟩ := h.t2 n V₀
-    refine q N' hK ((h.ls m).trans hs) hd hn lg ?_
+    obtain ⟨m, hm, tm⟩ := en_fair (Ops.pr (Ops.pr V₀ d) (succ (zero M))) n
+    have hm : Le n m := .inr hm
+    refine h.t2 m V₀ d tm N' hK ((h.ls m).trans hs) hd hn lg ?_
     obtain ⟨z, z1, z2⟩ := h.gr (succ m)
     obtain ⟨G, U, t, tz⟩ := cp (Ops.sg z) fun x hx => by rw [mem_sg.1 hx]; exact z1
     refine t.leg (H₀ := Ops.sg z) kl.mod (h.gd _) (h.k _).mod.dN (h.ls _) (fun x hx => by rw [mem_sg.1 hx]; exact z1) (fun y _ hy x hx => ?_) tz fun x hx => (h.cs (hm.elim (fun e => .inr (e ▸ below_succ.2 (.inr rfl))) fun e => .inr (lt_tr _ _ _ e (below_succ.2 (.inr rfl))))).sub _ (hn' x hx)
     exact LL'.tr _ _ _ (h.ab LL' (h.ls _) z1 z2 hx) (hy z (mem_sg.2 rfl))
 end step
 
+#print axioms ChM.cert
+#print axioms ChM.star
 end QiOutside
