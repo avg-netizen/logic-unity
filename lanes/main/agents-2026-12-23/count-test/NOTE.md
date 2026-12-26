@@ -1,4 +1,4 @@
-# count-test: from one insertion inside a model to the count, up to one statement on finite structures
+# count-test: the core of R₂⁺ has order type |Π¹₂-CA₀|
 
 Lane D, 25 and 26 December 2026, Claude Opus 5.6. M is a model of `theory 0` of the outside project, with all true arithmetic (`Tru M`, `Th0 M` of `../count-lean/NOTE.md`, section 6). [sandbox] means: compiled in the sandbox on the T14, only the axioms propext, Classical.choice, Quot.sound, no sorry. Plan and names R1 to R7: `../count-short/NOTE.md`, section 5. Rows 33 and 35 to 39 were not touched.
 
@@ -10,12 +10,12 @@ Lane D, 25 and 26 December 2026, Claude Opus 5.6. M is a model of `theory 0` of 
    > `ck_wf`: let M be a model of Π¹₂-CA₀ (`theory 2`) with true arithmetic, k a number and P a set of M. Then there is a family of sets of M that contains P, is a model of ACA₀, and in which each free extension of the empty structure by the pattern C_k is well-ordered.
 
 3. **P4 is done [sandbox]** (`list_wf`): the sums over a well-order are well-ordered.
-4. **The whole count now depends on one statement about finite structures in ℕ [sandbox]:**
+4. **The count is done [sandbox]:**
 
-   > `core_two_of_run`: if `RunN k` holds for each k, then the core of R₂⁺ has order type |Π¹₂-CA₀| (`pto 2`).
+   > `core_two_pto : HasType (Core 2 true, <) (pto 2)`: the core of R₂⁺ (the union of the isominimal sets) has order type |Π¹₂-CA₀|. `core_two_three_rows` adds that the standard matrices of three rows have the same order type.
 
-   `RunN k` says: the stages of the program `CoreTwo.prog k`, written as tasks (`Wc k n`), are a run in the sense of `UnionM`, with some arithmetical enumeration of the data. No model, no well-order and no reflection occurs in it (section 6).
-5. **`RunN` is not proved.** So the equality |Π¹₂-CA₀| = o(core of R₂⁺) has no complete Lean proof yet.
+   No hypothesis is left; axioms propext, Classical.choice, Quot.sound. `pto n` is the definition of the outside project: the supremum of the order types of the recursive linear orders that `theory n` (Π¹ₙ comprehension, set induction) proves to be well-founded.
+5. The last step (section 6) is that the stages of the program `CoreTwo.prog k` are a run (`run_n`), a statement about finite structures in ℕ.
 6. **C's reduction is right in detail,** with one change in the wording (section 2). After the first insertion there was a cheaper way than the one planned: to prove the statements directly in M.
 
 ## 1. The coding (R1)
@@ -100,18 +100,18 @@ The definition of `fv` in `UnivM` was changed for this: it takes the least index
 - **`count_run`** (`OnNat`): if W and e are functions on ℕ with arithmetical graphs, and W is a run for C_k in ℕ with the enumeration e, then "W is a run" is a true arithmetical sentence and holds in every M. So the order of the sums over its union has the minimum property needed in `CountT`.
 - **`count_emb`, `core_two_of_emb`** (`EmbM`): another form. It is enough to have, in each model of ACA₀, an increasing map from the coded order into the sums over any run.
 - **`count_map`, `core_two_of_run`** (`CodeN`): the coded order `Rk` of the library is mapped into the sums over the program. Proved: the tasks `Wc k n` are computable, `Wc k 0` is C_k with k names, and the map is increasing (`mapSL`).
-- `DictN`: points, order and relation 2 of the stage given by `Wc k n` are those of the program; comparison of lists, too. Relation 1 is not yet there.
+- **`run_n`** (`RunN`): the stages of the program `CoreTwo.prog k`, written as tasks (`Wc k n`), are a run in the sense of `UnionM`, with an arithmetical enumeration of the data. With `core_two_of_run` this gives `core_two_pto`.
 
-**Left: `RunN k`.** By parts:
+How `run_n` is proved:
 
-| | What | Lines (guess) |
+| | What | Name, file |
 |---|---|---|
-| (a) | relation 1 of the stage given by a task | 50 |
-| (b) | `Data.put` is the insertion `Ins` with the task of `TT`. The library has it as `copy_of`; with `gen_st` it is enough to check the fields of `Gen` | 250 |
-| (c) | an instruction that can be carried out gives data allowed by `Mv`, and data allowed by `Mv` come from such an instruction | 150 |
-| (d) | the enumeration e: at stage n the data of the instruction, if it can be carried out or if its data are not allowed; otherwise data that are never allowed. It has to be shown that e is arithmetical and that each t returns; for this, that allowed data stay allowed | 150 |
+| (a) | the stage given by the task `Wc k n` is the structure of the program, relation 1 included, and satisfies `StaM` | `sD_eq`, `sta_tsk`, `gd_prog` (`DictN`, `GenN`) |
+| (b) | `Data.put` is the insertion `Ins` with the task of the copy | `qd_of`, `put_eq` (`PutN`) |
+| (c) | an instruction that can be carried out has data allowed by `Mv`; allowed data stay allowed; allowed data come from an instruction | `mv_iff`, `mv_of_can`, `mv_mono` (`StpN`), `can_of_mv`, `stp_of` (`RunN`) |
+| (d) | the enumeration `eN`: at stage n the data `pt n`, if they fit the step there; otherwise the least data that fit. It is arithmetical, and each data return | `eN_arf`, `fair_n` (`RunN`) |
 
-In (d) lies the only point that needs care: an instruction of the program names its witness b, but the data of `Mv` do not. So an instruction with a wrong witness must not count as the data without it.
+In (d) lay the point that needed care: an instruction of the program names its witness b, but the data of `Mv` do not. If data t are allowed at some stage after m, then an instruction for t is taken with its witness, and a later stage where both this instruction and t are due. If t are never allowed after m, a stage with an instruction that is never carried out serves. Data with other codes for the same lists (repeated or useless entries) are covered by `Mt`, which asks only for the entries that the copy uses.
 
 ## 7. Lines and judgement
 
@@ -120,7 +120,7 @@ In (d) lies the only point that needs care: an instruction of the program names 
 | test (R1, insertion, transfer, limit) | 500 (C) | 1,418 | done |
 | P3 (`Truth`, `Finite` in count-lean) | – | 831 | done |
 | P6 = R1 to R7 with the chain | about 4,300 with P3 (C) | 10,809 | done |
-| P4, P5, P7 | 250 + 700 + 150 (count-lean) | 709 | open: `RunN`, about 600 more |
+| P4, P5, P7 | 250 + 700 + 150 (count-lean) | 1,611 | done |
 
 **C's reduction is right.** Corrections in detail:
 
@@ -130,15 +130,15 @@ In (d) lies the only point that needs care: an instruction of the program names 
 4. The transfer from ℕ pays at `ins_laws` and for small facts on numbers and lists. From there the direct proofs are shorter.
 5. The saving against real ordinals is in the ideas, not in the lines: about two lines here for one line of `RoadFreeExt*` (5,116).
 
-*Harder than thought:* the bridge in ℕ to `RoadFree.ins_laws`; the room for names; the certificates as sets; one formula for all models. *Easier:* reflection, where the proofs of the library went over with the same steps; the recursion of the chain; the way back to ℕ, since "W is a run" is itself a true arithmetical sentence.
+*Harder than thought:* the bridge in ℕ to `RoadFree.ins_laws`; the room for names; the certificates as sets; one formula for all models. *Easier:* reflection, where the proofs of the library went over with the same steps; the recursion of the chain; the way back to ℕ, since "W is a run" is itself a true arithmetical sentence. The dictionary between the program and the runs (`DictN` to `RunN`, 1,019 lines) was guessed at 600.
 
 ## 8. Weak points
 
-- `RunN` is a hypothesis; that it holds is [hand], an outline only.
-- The 49 files are compiled, with the axioms printed for the main theorems. There was no kernel replay of them.
+- [sandbox] only: the 53 files are not a part of our library. At the end all of them were compiled again in order, without error.
+- Kernel replay (`leanchecker`, without `--fresh`, so each file against its compiled imports) only for the last 11 files, ChainM to RunN: EXIT 0. The other 42 files, and the whole with `--fresh`, were not replayed.
 - The results use the outside project (`pto`, `theory`, `pto_eq_rowLimit`) and `BetaModels`. They can not be moved into our library as they are.
 
 ## 9. Files and checks
 
-- `outside/`: 49 files, in this order: Pattern, PatternM, InsM, ListsM, CopyM, RulesM, StartM, ReflM, GenM, StageM, RunM, FreeM, UnionM, FreeReflM, UpM, MoveM, UnivM, RealM, LegalM, CertM, GoodM, ExtM, LimM, TmplM, CofM, NewTopM, PointM, StepM, CountM, RenM, RenR, RenT, AvoidM, UnifM, UnifS, UnifR, UnifC, SigM, CodeM, AgreeM, SatM, AskM, ChainM, StepsM, ClosedM, OnNat, EmbM, CodeN, DictN; 11,518 lines. They need `Truth`, `Finite`, `CountGoal` of `../count-lean/outside/`, `BetaModels` of `../count-beta/outside/`, `RowCores` of `../row-limit-sandbox/outside/`, and modules of outside projects, which are only in the sandbox on the T14.
+- `outside/`: 53 files, in this order: Pattern, PatternM, InsM, ListsM, CopyM, RulesM, StartM, ReflM, GenM, StageM, RunM, FreeM, UnionM, FreeReflM, UpM, MoveM, UnivM, RealM, LegalM, CertM, GoodM, ExtM, LimM, TmplM, CofM, NewTopM, PointM, StepM, CountM, RenM, RenR, RenT, AvoidM, UnifM, UnifS, UnifR, UnifC, SigM, CodeM, AgreeM, SatM, AskM, ChainM, StepsM, ClosedM, OnNat, EmbM, CodeN, DictN, GenN, PutN, StpN, RunN; 12,420 lines. They need `Truth`, `Finite`, `CountGoal` of `../count-lean/outside/`, `BetaModels` of `../count-beta/outside/`, `RowCores` of `../row-limit-sandbox/outside/`, and modules of outside projects, which are only in the sandbox on the T14.
 - **Kernel replay of the five files of the last rounds** (CountGoal, ModelChains, Truth, Finite, BetaModels) with `leanchecker --fresh` on the T14: finished without error (EXIT 0, 48 min).

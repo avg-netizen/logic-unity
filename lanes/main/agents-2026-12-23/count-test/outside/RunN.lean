@@ -250,6 +250,10 @@ theorem run_n (k : ℕ) : RunN k := by
 
 /-- **The order type of the core of R₂⁺ is the ordinal of Π¹₂-CA₀.** -/
 theorem core_two_pto : LogicUnity.Strength.HasType (fun x y : LogicUnity.OrderThree.Core 2 true => x < y) (BMSBounds.pto 2) := core_two_of_run run_n
+/-- The same for the row limits: the core of R₂⁺ and the matrices of three rows have one order type. -/
+theorem core_two_three_rows : LogicUnity.Strength.HasType (fun x y : LogicUnity.OrderThree.Core 2 true => x < y) (BMSBounds.pto 2) ∧
+    LogicUnity.Strength.HasType (LogicUnity.Strength.MatLt 3) (BMSBounds.pto 2) := ⟨core_two_pto, pto_matrices 2⟩
 #print axioms fair_n
+#print axioms core_two_three_rows
 #print axioms core_two_pto
 end QiOutside
