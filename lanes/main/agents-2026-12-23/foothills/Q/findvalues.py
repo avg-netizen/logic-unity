@@ -79,6 +79,58 @@ def dfs(T,xs,pick,cands,steps_first,deadline,stat,want=6):
         out.append((look,v))
     go({},0,evaluator(T,pick,{},steps_first))
     return out
+def limit(q):
+    """the evident limit of three growing ordinals, or None"""
+    a,b,c=q
+    if not a<b<c: return None
+    i=0
+    while i<len(b) and b[i]==c[i]: i+=1
+    if i==len(b) or b[i]==():                     # one more block of the same kind
+        e=c[i]; j=i
+        while j and c[j-1]==e: j-=1
+        return c[:j]+(A.add(e,ONE),) if j==0 or c[j-1]>=A.add(e,ONE) else None
+    if i>=len(a) or a[:i]!=c[:i]: return None
+    e=limit((a[i],b[i],c[i]))
+    return None if e is None else c[:i]+(e,)
+def guesses(T,budget=60000,secs=15):
+    """ranks guessed from the steps alone: calls for n = 1, 2, 3 and the evident limit. None: not decided"""
+    memo={}; left=[budget]; end=time.time()+secs
+    def g(x,depth=0):
+        if x in memo: return memo[x]
+        left[0]-=1
+        if left[0]<0 or depth>900 or time.time()>end: raise Big
+        z=T.case(x)
+        if z[0]=='zero': r=()
+        elif z[0]=='fin':
+            L=[g(y,depth+1) for y in z[1]]; r=None if None in L else A.add(max(L),ONE)
+        else:
+            q=[]
+            for n in (1,2,3):
+                L=[g(y,depth+1) for y in T.calls(x,n)]
+                q.append(None if not L or None in L else max(L))
+            r=None if None in q else limit(q)
+        memo[x]=r; return r
+    return g,left
+def sign(T,show):
+    """two elements whose rests and parts have the same ranks, but not they themselves: then no formula with one value"""
+    if T.kind=='tree': cuts=[('last subtree',lambda t:t[:-1],lambda t:t[-1]),('first subtree',lambda t:t[1:],lambda t:t[0])]
+    elif T.kind=='word': cuts=[('last 0, part lowered by 1',lambda x:x[:M_last(x)] if 0 in x else (),lambda x:tuple(a-1 for a in x[M_last(x)+1:]))]
+    else: return
+    for name,P,S in cuts:
+        seen={}; n=0; hit=None; end=time.time()+20
+        for x in T.el:
+            if x==() or time.time()>end: continue
+            g,_=guesses(T,20000,3)
+            try: r,p,q=g(x),g(P(x)),g(S(x))
+            except (Big,RecursionError): continue
+            if None in (r,p,q): continue
+            n+=1; o=seen.setdefault((p,q),(x,r))
+            if o[1]!=r: hit=(o,x,r,p,q); break
+        if hit:
+            (y,ry),x,r,p,q=hit
+            print(f'  SIGN that one value is not enough for the cut at the {name} (ranks guessed from the steps):\n    {show(y)} has rank {A.show(ry)}\n    {show(x)} has rank {A.show(r)}\n    but in both the rest has rank {A.show(p)} and the part has rank {A.show(q)}')
+        else: print(f'  no such sign for the cut at the {name} among {n} elements whose ranks could be guessed')
+def M_last(x): return max(i for i,a in enumerate(x) if a==0)
 def value_rules(kind,m):
     """rules for several values: maps from a short list, formulas, bases, and which values of the parts are used"""
     if kind=='tree':
@@ -151,6 +203,7 @@ def main():
                     except Fail as f: bad=f'FAILS later: {f.why} at {show(f.x)}'; break
                 if bad: break
             yield look,v,bad or f'passes ({nr} elements on runs, {nb} larger ones)',not bad
+    if not a.values and not a.cases: ap.error('choose --values 1, 2 or 3, or --cases 2 or 3')
     if a.values:
         stat=dict(tried=0,why=collections.Counter(),size=collections.Counter(),far=(0,None,{}))
         out=dfs(T,T.el,lambda j,x:(j,),value_rules(T.kind,a.values),False,end,stat,40)
@@ -161,6 +214,7 @@ def main():
                 print('  '+('FOUND' if good else 'passes on the table only')); [print('    '+n) for n,_ in look.values()]; print('    '+res)
         print(f'  {stat["tried"]} rules tried, {len(out)} pass on the table, {ok} everywhere tested'+(', TIME IS UP' if 'cut' in stat else ''))
         if not ok: print('  NOTHING FOUND; farthest:',stat['far'][0],show(stat['far'][1]),*stat['far'][2].values(),sep='\n    ')
+        if not ok and a.values<3: sign(T,show); print(f'  Try --values {a.values+1}.')
     else:
         xs=T.lim[:200]; R,tests=case_rules(T,xs); print(f'  {len(R)} maps with formulas, {len(tests)} tests that divide the table',flush=True)
         # one case first: where do the best proposals fail?
@@ -262,5 +316,6 @@ def main():
             if first:
                 i=max(first); print(f'  farthest: element {i} of {len(T.lim)}, {show(first[i][0])}: {first[i][2]}')
                 for k,r in first[i][1].items(): print(f'    case {k}: {r[0]}')
+    if a.cases and not ok: sign(T,show); print('  Try --values 2 or 3.')
     print(f'  {time.time()-t0:.0f} s')
 if __name__=='__main__': main()

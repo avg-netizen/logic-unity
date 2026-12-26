@@ -424,5 +424,8 @@ def main():
                 break
             done=False
     if not done: say('  NOTHING FOUND. This says only that the maps are not in the list; see HOWTO.md.')
+    if not done and T.kind in ('tree','word') and not a.automata:
+        import findvalues
+        findvalues.sign(T,show); say(f'  Try: python3 findvalues.py {a.system} --values 2 (or 3)')
     say(f'  {time.time()-t0:.0f} s')
 if __name__=='__main__': main()

@@ -40,3 +40,20 @@ If the calls of x are the same for n = 0, 1, 2, 3, the program takes them as all
 * `--cases`: the program proposes the tests itself (a label above 0, 1 or 2; equality of two parts), best first: those that separate the elements on which some one-case proposal does well.
 * Try `--values 2` and `3` first: these runs are quick to fail, and several values are more often the reason than cases. A quick sign: two elements with the same rank whose use as a part gives different ranks. Then no formula with one value exists for this cut.
 * *From FOUND to names:* `names_of_maps` (`RoadTranslatePhi`) holds for any function r, not only for the rank. Use it for the pairs (j, x) with r(j,x) = value j of x.
+
+If nothing is found, both programs now look for this quick sign themselves and print such a pair. The ranks in it are guessed from the steps for n = 1, 2, 3; where a formula is known, no guess was wrong (`scratch/guess.py`).
+
+**7. Proofs without a human: `proveorder.py`** (needs numpy and scipy)
+
+    python3 proveorder.py automatic/lex2.py
+
+*For which systems?* Those whose steps can be read by a finite automaton, with ranks below some ω^k. Two ways to write them (examples in `automatic/`):
+
+| Numbers | Words |
+|---|---|
+| `VARS=2` and `step(a,b,a2,b2)`: a formula from sums, `==`, `<=`, `<`, `&`, `\|`, `~`, and `proveorder.mod(x,m,r)`. Put every comparison in brackets. | `LETTERS=3` and `RULES=[('1','0*'), …]`: the end 1 of a word is exchanged for any word of 0*. With three entries the first one says what must stand before. |
+| `elements(a,b)`: optional condition | `WORDS='2*1*0*'`: optional, the words that count |
+
+* **PROVED** is not a conjecture. The program has an automaton for "rank x ≤ rank y" and has checked exactly, for all elements, that it is right and that all runs end. The guesses only serve to find the automaton. You trust the program, not a table. (The ranks printed as examples are guesses; only their order is proved.)
+* **NOT PROVED** says nothing about your system. Try a larger `--bound`, or another way of writing the elements: normal forms often help.
+* `--show` prints the automaton.

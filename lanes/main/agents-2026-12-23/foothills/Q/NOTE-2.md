@@ -45,8 +45,8 @@ The head farthest to the right is cut. At height 2 the parent is copied, as usua
 
 **(b) Proposals by an order: a bound exists.** Let the proposal be a relation "x ≤ y" between elements, meant as "rank x ≤ rank y".
 * *Criterion* (`order_iff`) [Lean]: if runs end and ≤ is transitive, then ≤ is right exactly if (1) every step goes strictly down, and (2) whatever is strictly below x is at or below some step of x.
-* Both are first-order. If steps and order are automatic, truth is decidable, and an automaton for the counterexamples can be computed [Khoussainov–Nerode; Blumensath–Grädel: memory]. The number of its states bounds the shortest one.
-* *Price:* the ranks are then below ω^ω [Delhommé, memory].
+* Both are first-order. If steps and order are automatic, truth is decidable, and an automaton for the counterexamples can be computed [Hodgson 1982; Khoussainov–Nerode; Blumensath–Grädel: see `NOTE-3.md`, section 4]. The number of its states bounds the shortest one.
+* *Price:* the ranks are then below some ω^k [Delhommé, see `NOTE-3.md`].
 
 **The difference between (a) and (b)** is one thing: in (a) nobody can compare two values by an automaton. Maps say how to compute a value, an order says how to compare.
 
