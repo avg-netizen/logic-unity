@@ -50,12 +50,15 @@ theorem dn_his {A B : Num M → Sr (Num M)} (h : Dn3 A) (h' : Dn3 B) : Dn₂ fun
     intros; dn
   exact k h1 h'.E h2 h3 h4
 
-theorem fre_st (hD : DnS N) (hN : GdM N) (fr : Fre N) {W : Num M} (hW : StaM N W) : Fre (stS N W) := by
+/-- Room for new names outside N and outside a reserve Rs. -/
+def Room (N : Sr (Num M)) (Rs : Num M → Prop) : Prop := ∀ b, ∃ x, below b x ∧ ¬ N.E x ∧ ¬ Rs x
+
+theorem fre_st {Rs : Num M → Prop} (hD : DnS N) (hN : GdM N) (fr : Room N Rs) {W : Num M} (hW : StaM N W) : Room (stS N W) Rs := by
   intro b
   obtain ⟨b', hb'⟩ := bd_m (Ops.cp 1 W)
   obtain ⟨c, c1, c2⟩ := mx_ex b b'
-  obtain ⟨x, h1, h2⟩ := fr c
-  refine ⟨x, lt_tr _ _ _ c1 h1, fun h => ?_⟩
+  obtain ⟨x, h1, h2, h3⟩ := fr c
+  refine ⟨x, lt_tr _ _ _ c1 h1, fun h => ?_, h3⟩
   rcases ((st_inv hD hN hW).2 x).1 h with h | h
   · exact h2 h
   · exact num_irr _ (lt_tr _ _ _ h1 (lt_tr _ _ _ (hb' _ h) c2))
@@ -63,50 +66,57 @@ theorem fre_st (hD : DnS N) (hN : GdM N) (fr : Fre N) {W : Num M} (hW : StaM N W
 /-- The stages up to n are as they should be. -/
 def Okn (N : Sr (Num M)) (V : Num M → Num M) (n : Num M) : Prop := StaM N (V n) ∧ ∀ j, Le j n → HisM (stS N (V n)) (stS N (V j)).E
 
-/-- If the data are allowed, there is a next stage. -/
-theorem nxt_ex (hD : DnS N) (hN : GdM N) (fr : Fre N) (h : Okn N V n) {t : Num M} (hm : Mv N (fun j => stS N (V j)) n t) :
-    ∃ τ Q W, Cmp t τ ∧ Fr (stS N (V n)) (Ops.cp 0 (V n)) τ ∧ TT (stS N (V n)) τ Q ∧ StaM N W ∧ stS N W = Ins (stS N (V n)) Q := by
+/-- If the data are allowed, there is a next stage; its new names are not in the reserve. -/
+theorem nxt_ex {Rs : Num M → Prop} (dRs : Dn₁ Rs) (hD : DnS N) (hN : GdM N) (fr : Room N Rs) (h : Okn N V n) {t : Num M} (hm : Mv N (fun j => stS N (V j)) n t) :
+    ∃ τ Q W, Cmp t τ ∧ Fr (stS N (V n)) (Ops.cp 0 (V n)) τ ∧ TT (stS N (V n)) τ Q ∧ StaM N W ∧ stS N W = Ins (stS N (V n)) Q ∧
+      ∀ x, nw W x → Rs x → nw (V n) x := by
   obtain ⟨hS, hH⟩ := h
   obtain ⟨hI, -⟩ := st_inv hD hN hS
   have dK := hD.st (V n)
   have fK := fre_st hD hN fr hS
   -- names that are not in K and not e
-  let K' : Sr (Num M) := { stS N (V n) with E := fun x => (stS N (V n)).E x ∨ x = Ops.cp 0 (V n) }
-  have dE : Dn₁ K'.E := .or (Dn.rel₁ dK.E (.last _)) (.eq (.last _) (.const _ _))
+  let K' : Sr (Num M) := { stS N (V n) with E := fun x => (stS N (V n)).E x ∨ x = Ops.cp 0 (V n) ∨ Rs x }
+  have dE : Dn₁ K'.E := .or (Dn.rel₁ dK.E (.last _)) (.or (.eq (.last _) (.const _ _)) (Dn.rel₁ dRs (.last _)))
   obtain ⟨w, w1, w2, w3⟩ := new_ex (K := K') dE (fun b => by
     obtain ⟨c, c1, c2⟩ := mx_ex b (Ops.cp 0 (V n))
-    obtain ⟨x, x1, x2⟩ := fK c
-    exact ⟨x, lt_tr _ _ _ c1 x1, fun g => g.elim x2 fun e => num_irr _ (lt_tr _ _ _ (e ▸ x1) c2)⟩) (Ops.ln (Ops.cp 1 t))
+    obtain ⟨x, x1, x2, x3⟩ := fK c
+    exact ⟨x, lt_tr _ _ _ c1 x1, fun g => g.elim x2 fun g => g.elim (fun e => num_irr _ (lt_tr _ _ _ (e ▸ x1) c2)) x3⟩) (Ops.ln (Ops.cp 1 t))
   obtain ⟨τ, t0, t1, t2, t3, t4, t5⟩ := mk6 (Ops.cp 0 t) (Ops.cp 1 t) (Ops.cp 2 t) (Ops.cp 3 t) (Ops.cp 4 t) w
-  have F : Fr (stS N (V n)) (Ops.cp 0 (V n)) τ := ⟨by rw [t5, t1]; exact w1, by rw [t5]; exact fun x hx => ⟨fun g => w2 x hx (.inl g), fun g => w2 x hx (.inr g)⟩, by rw [t5]; exact w3⟩
+  have F : Fr (stS N (V n)) (Ops.cp 0 (V n)) τ := ⟨by rw [t5, t1]; exact w1, by rw [t5]; exact fun x hx => ⟨fun g => w2 x hx (.inl g), fun g => w2 x hx (.inr (.inl g))⟩, by rw [t5]; exact w3⟩
   have C : Cmp t τ := ⟨t0, t1, t2, t3, t4⟩
   have dat := mv_dat hN (S := fun j => stS N (V j)) hI hH hm C F.1 (fun x hx => (F.2.1 x hx).1) F.2.2
   obtain ⟨Q, hQ⟩ := task_ex (w := Ops.cp 5 τ) (m := fun g => Ops.mem g (Ops.cp 4 τ)) dK (Dn.rel₂ dn_mem (.last _) (.const _ _)) (dat.gi hI.lin) (Ops.cp 0 τ) (Ops.cp 2 τ) (Ops.cp 3 τ)
   have hO := task_ok hI.laws hI.lin dat hQ
   obtain ⟨W, g1, -⟩ := gen_ins dK (gen_self hD hN hS) hO (by rw [hQ.c0, t0]; exact hm.1.2.1) (by unfold nw; rw [hQ.c1]; exact fun g => (F.2.1 _ g).2 rfl)
   obtain ⟨g2, g3⟩ := gen_st hD hN g1
-  exact ⟨τ, Q, W, C, F, hQ, g2, g3⟩
+  refine ⟨τ, Q, W, C, F, hQ, g2, g3, fun x hx rx => ?_⟩
+  have xE : (Ins (stS N (V n)) Q).E x := by rw [← g3]; exact ((st_inv hD hN g2).2 x).2 (.inr hx)
+  rcases xE with k | k
+  · exact (((st_inv hD hN hS).2 x).1 k).resolve_left fun k => g2.ok.new x hx (.inl k)
+  · unfold nw at k; rw [hQ.c1, t5] at k; exact absurd (.inr (.inr rx)) (w2 x k)
 
 /-- **The sequence of the stages.** -/
-theorem run_ex (hD : DnS N) (hN : GdM N) (fr : Fre N) (h0 : StaM N V₀) : ∃ V : Num M → Num M, Dt₁ V ∧ V (zero M) = V₀ ∧ ∀ n, Okn N V n ∧ Stp N V n := by
+theorem run_ex {Rs : Num M → Prop} (dRs : Dn₁ Rs) (hD : DnS N) (hN : GdM N) (fr : Room N Rs) (h0 : StaM N V₀) :
+    ∃ V : Num M → Num M, Dt₁ V ∧ V (zero M) = V₀ ∧ (∀ n, Okn N V n ∧ Stp N V n) ∧ ∀ n x, nw (V n) x → Rs x → nw V₀ x := by
   have s3 := dn3_st hD
   have c0 := dt_cp (M := M) 0; have c1 := dt_cp (M := M) 1; have c5 := dt_cp (M := M) 5
   have a' := dt_ln (M := M); have a2 := dt_gt (M := M); have a3 : Dn₂ (M := M) Ops.lt := dn_below; have a4 := dn_mem (M := M)
   have e := dt_en (M := M); have cm := dn_cmp (M := M)
   let R : Num M → Num M → Num M → Prop := fun n c W => (Mv N (fun j => stS N (Ops.gt c j)) n (en n) ∧ ∃ z τ, Ops.cp 0 z = Ops.gt c n ∧ Cmp (en n) τ ∧
-    Fr (stS N (Ops.gt c n)) (Ops.cp 0 (Ops.gt c n)) τ ∧ TR (stS N (Ops.gt c n)) τ (Ops.cp 1 z) ∧ StaM N W ∧ Ins (stS N (Ops.cp 0 z)) (Ops.cp 1 z) = stS N W) ∨
+    Fr (stS N (Ops.gt c n)) (Ops.cp 0 (Ops.gt c n)) τ ∧ TR (stS N (Ops.gt c n)) τ (Ops.cp 1 z) ∧ (StaM N W ∧ ∀ x, nw W x → Rs x → nw (Ops.gt c n) x) ∧ Ins (stS N (Ops.cp 0 z)) (Ops.cp 1 z) = stS N W) ∨
     (¬ Mv N (fun j => stS N (Ops.gt c j)) n (en n) ∧ W = Ops.gt c n)
   have dR : Dn₃ R := by
-    have k : ∀ {A B : Num M → Num M → Num M → Prop} {C D : Num M → Num M → Prop} {E : Num M → Prop}, Dn₃ A → Dn₃ B → Dn₂ C → Dn₂ D → Dn₁ E →
-        Dn₃ fun n c W => (A n c (en n) ∧ ∃ z τ, Ops.cp 0 z = Ops.gt c n ∧ Cmp (en n) τ ∧ C (Ops.gt c n) τ ∧ B (Ops.gt c n) τ (Ops.cp 1 z) ∧ E W ∧ D z W) ∨ (¬ A n c (en n) ∧ W = Ops.gt c n) := by
-      intro A B C D E hA hB hC hD hE; dn
+    have k : ∀ {A B : Num M → Num M → Num M → Prop} {C D : Num M → Num M → Prop} {E : Num M → Prop} {F : Num M → Num M → Prop}, Dn₃ A → Dn₃ B → Dn₂ C → Dn₂ D → Dn₁ E → Dn₂ F →
+        Dn₃ fun n c W => (A n c (en n) ∧ ∃ z τ, Ops.cp 0 z = Ops.gt c n ∧ Cmp (en n) τ ∧ C (Ops.gt c n) τ ∧ B (Ops.gt c n) τ (Ops.cp 1 z) ∧ (E W ∧ ∀ x, F W x → Rs x → F (Ops.gt c n) x) ∧ D z W) ∨ (¬ A n c (en n) ∧ W = Ops.gt c n) := by
+      intro A B C D E F hA hB hC hD hE hF; dn
+    have dnw : Dn₂ (nw (α := Num M)) := by show Dn₂ fun V x : Num M => nw V x; unfold nw; dn
     have fr' : Dn₂ fun V τ => Fr (stS N V) (Ops.cp 0 V) τ := by
       have g := s3.E
       generalize he : (fun V x => (stS N V).E x) = u at g
       have : Dn₂ fun V τ => Ops.ln (Ops.cp 5 τ) = Ops.ln (Ops.cp 1 τ) ∧ (∀ x, Ops.mem x (Ops.cp 5 τ) → ¬ u V x ∧ ¬ x = Ops.cp 0 V) ∧
         ∀ i j, Ops.lt i j → Ops.lt j (Ops.ln (Ops.cp 5 τ)) → ¬ Ops.gt (Ops.cp 5 τ) i = Ops.gt (Ops.cp 5 τ) j := by dn
       subst he; exact this
-    exact k (dn_mv hD s3) (dn_TR s3) fr' (dn_sreq ((s3.comp c0).ins' c1) s3) (dn_sta hD)
+    exact k (dn_mv hD s3) (dn_TR s3) fr' (dn_sreq ((s3.comp c0).ins' c1) s3) (dn_sta hD) dnw
   obtain ⟨f, df, hf⟩ := skol dR
   obtain ⟨c₀, hc₀⟩ := Ln_nil (M := M)
   have dF : Dt₂ fun n c => Sn c (f n c) := by dn
@@ -136,33 +146,33 @@ theorem run_ex (hD : DnS N) (hN : GdM N) (fr : Fre N) (h0 : StaM N V₀) : ∃ V
     show stS N (Ops.gt (s n) j) = stS N (V j); rw [old n j hj]
   have self : ∀ n, Ops.gt (s n) n = V n := fun n => old n n (.inl rfl)
   -- one step
-  have step : ∀ n, Okn N V n → Stp N V n ∧ Okn N V (succ n) := by
+  have step : ∀ n, Okn N V n → (Stp N V n ∧ ∀ x, nw (V (succ n)) x → Rs x → nw (V n) x) ∧ Okn N V (succ n) := by
     intro n h
     have ex : ∃ W, R n (s n) W := by
       by_cases hm : Mv N (fun j => stS N (V j)) n (en n)
-      · obtain ⟨τ, Q, W, h1, h2, h3, h4, h5⟩ := nxt_ex hD hN fr h hm
+      · obtain ⟨τ, Q, W, h1, h2, h3, h4, h5, h6⟩ := nxt_ex dRs hD hN fr h hm
         obtain ⟨z, z0, z1, -⟩ := mk6 (V n) Q Q Q Q Q
         have gi : Inj (Ops.cp 1 τ) := by
           rw [h1.2.1]; exact fun i j hij hj e => (st_inv hD hN h.1).1.lin.irr _ (e ▸ hm.1.2.2.1 i j hij hj)
         refine ⟨W, .inl ⟨(cong _ _).2 hm, z, τ, ?_⟩⟩
         rw [self, z0, z1]
-        exact ⟨rfl, h1, h2, (TR_iff gi).2 h3, h4, h5.symm⟩
+        exact ⟨rfl, h1, h2, (TR_iff gi).2 h3, ⟨h4, h6⟩, h5.symm⟩
       · exact ⟨_, .inr ⟨fun g => hm ((cong _ _).1 g), rfl⟩⟩
     have hR := hf n (s n) ex
     rw [← V1] at hR
-    have st : Stp N V n := by
-      rcases hR with ⟨hm, z, τ, h0, h1, h2, h3, h4, h5⟩ | ⟨hm, h1⟩
+    have st : Stp N V n ∧ ∀ x, nw (V (succ n)) x → Rs x → nw (V n) x := by
+      rcases hR with ⟨hm, z, τ, h0, h1, h2, h3, ⟨h4, h6⟩, h5⟩ | ⟨hm, h1⟩
       · have hm := (cong _ _).1 hm
-        rw [self] at h0 h2 h3
+        rw [self] at h0 h2 h3 h6
         rw [h0] at h5
         have gi : Inj (Ops.cp 1 τ) := by
           rw [h1.2.1]; exact fun i j hij hj e => (st_inv hD hN h.1).1.lin.irr _ (e ▸ hm.1.2.2.1 i j hij hj)
-        exact .inl ⟨hm, τ, _, h1, h2, (TR_iff gi).1 h3, h4, h5.symm⟩
+        exact ⟨.inl ⟨hm, τ, _, h1, h2, (TR_iff gi).1 h3, h4, h5.symm⟩, h6⟩
       · rw [self] at h1
-        exact .inr ⟨fun g => hm ((cong _ _).2 g), h1⟩
+        exact ⟨.inr ⟨fun g => hm ((cong _ _).2 g), h1⟩, fun x hx _ => h1 ▸ hx⟩
     refine ⟨st, ?_⟩
     obtain ⟨hS, hH⟩ := h
-    rcases st with ⟨hm, τ, Q, h1, h2, h3, h4, h5⟩ | ⟨-, h1⟩
+    rcases st.1 with ⟨hm, τ, Q, h1, h2, h3, h4, h5⟩ | ⟨-, h1⟩
     · obtain ⟨hI, -⟩ := st_inv hD hN hS
       have dat := mv_dat hN (S := fun j => stS N (V j)) hI hH hm h1 h2.1 (fun x hx => (h2.2.1 x hx).1) h2.2.2
       have hO := task_ok hI.laws hI.lin dat h3
@@ -179,7 +189,9 @@ theorem run_ex (hD : DnS N) (hN : GdM N) (fr : Fre N) (h0 : StaM N V₀) : ∃ V
     have k : ∀ {A : Num M → Prop} {B : Num M → Num M → Prop}, Dn₁ A → Dn₂ B → Dn₁ fun n => A (V n) ∧ ∀ j, Le j n → B n j := by intro A B hA hB; dn
     exact k (dn_sta hD) (dn_his (s3.comp dV) (s3.comp dV))
   have ok : ∀ n, Okn N V n := Dn₁.ind dO ⟨by rw [V0]; exact h0, fun j hj => by rw [le_zero hj]; exact HisM.self (st_inv hD hN (by rw [V0]; exact h0)).1.lin⟩ fun n h => (step n h).2
-  exact ⟨V, dV, V0, fun n => ⟨ok n, (step n (ok n)).1⟩⟩
+  refine ⟨V, dV, V0, fun n => ⟨ok n, (step n (ok n)).1.1⟩, ?_⟩
+  have dnw : Dn₂ (nw (α := Num M)) := by show Dn₂ fun V x : Num M => nw V x; unfold nw; dn
+  exact Dn₁.ind (R := fun n => ∀ x, nw (V n) x → Rs x → nw V₀ x) (by dn) (fun x hx _ => V0 ▸ hx) fun n ih x hx rx => ih x ((step n (ok n)).1.2 x hx rx) rx
 
 /-! ### 2. Earlier and later stages -/
 
