@@ -29,4 +29,7 @@
 
 11. **The true bound for stack and counter.** *Conjecture:* about ω^(ω+qk). *Test:* can the level of a letter depend on the counter a second time, above ω^ω? *Yes:* the exponent grows like ω·j. Small to medium.
 12. **d counters without a test, or copying beside a counter.** Kinds are ordered like ℕ^d. *Conjecture:* exponents below about ω^d·qk, and with copying a counter that is copied along may lift the double exponent in the same way. *Test:* (Pass) for exits in ℕ^d, where largest exits need not exist. Medium.
-13. **Which part of reading in turns does the harm?** Two stacks, but the turn may change only a bounded number c of times on a run of one part. *Question:* is there a bound for each c? *Test:* c = 1 and "guess and compare": the pair is guessed on one stack and compared in one pass. *No:* the border runs exactly at point 5 of the test sheet. Small, best ratio.
+13. **Which part of reading in turns does the harm? DONE.** *Result:* with at most c turns ranks stay below ω^(qk)·(c+1). In general the rank is that of the turns, times the bound for what happens between them.
+14. **At most c turns during the life of each letter**, any number in all. *Conjecture:* there is a bound, since a part can then still answer in finitely many ways only. *Test:* the rank of the two stacks together is no longer a sum over turns. Medium.
+
+The region is left here (coordinator, 26 December).

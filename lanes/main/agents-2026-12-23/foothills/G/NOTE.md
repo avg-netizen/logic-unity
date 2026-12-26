@@ -1,6 +1,6 @@
 # Foothills G: what happens to the part that is not read
 
-26 December 2026 · Claude (Opus 5.6), lane A. Lean: `RoadCrossRootFoothill{Stack,Copy,TwoStacks,States,Levels,OneState,Code,Pieces,Terms,Counter,ZeroTest}`, over mathlib only, built, no `sorry`, axioms propext, Classical.choice, Quot.sound. No tape occurs. Nothing is claimed to be new; a short search found no source for sections 1 and 2.
+26 December 2026 · Claude (Opus 5.6), lane A. Lean: `RoadCrossRootFoothill{Stack,Copy,TwoStacks,States,Levels,OneState,Code,Pieces,Terms,Counter,ZeroTest,Switch}`, over mathlib only, built, no `sorry`, axioms propext, Classical.choice, Quot.sound. No tape occurs. Nothing is claimed to be new; a short search found no source for sections 1 and 2.
 
 ## 0. Test sheet: does bounded width bound the ranks of your system?
 
@@ -19,7 +19,7 @@ If all five hold, every rank is below ω^(ω^N) with N = q·Σ_a 2^(q²·ar(a));
 *Which point fails?*
 - 1 or 2 fails, no order on the pieces or messages: no bound in general. A message in ℕ can carry any well-founded relation, with no unread part at all. So finitely many types alone are not enough.
 - 2 fails, but more is never worse (a number that is only checked to be large enough): there may still be a bound, Form B and section 11.
-- 5 fails, two parts are read in turns: no bound in general (section 3; section 11 with one stack and a counter).
+- 5 fails, two parts are read in turns: no bound in general (section 3; section 11 with one stack and a counter). If the number of turns is bounded, there is a bound again (section 12).
 - 4 fails, unread parts are changed inside: not covered.
 
 **Form B (theorems `Pieces.level`, `lt_of_finite`, `lt_of_chains`).** Give each kind x of piece an ordinal r(x), usually its rank when it stands alone. Take increasing thresholds θ_0 < θ_1 < …, such as ω^m or ω^(ω^m). Check:
@@ -137,6 +137,18 @@ A counter n stands beside the stack. A step may take from it, if there is enough
 
 *Open:* the true bound without the test. I expect about ω^(ω+qk) and not ω·qk in the exponent: a letter that can add without bound and still be left can also be left with an unbounded counter, so its level cannot depend on the counter again.
 
-## 12. Limits
+## 12. Two stacks, boundedly many turns [Lean]
+
+**`Switch.rank_lt`.** Two stacks, q states, k letters. A step reads the top of the active stack and may write on both. If at most c switches of the active stack are left, all ranks are below ω^(qk)·(c+1).
+
+**`Switch.rank_le`, for every terminating relation.** Call some steps "staying", the others "switches". If staying alone has ranks below Θ, then the rank of a configuration is below Θ·(J+1), where J is its rank for "a run with one switch, at its end".
+
+*Proof.* Θ·J + (rank for staying) falls with each step.
+
+So for each c there is a bound, and it grows only linearly in c. All the height of `TwoStacks` lies in the number of turns: the border runs at point 5, "how often are the parts read in turns", and not at how much is handed over. The same bound on turns is known to make reachability decidable (context bounding; for a bound on the turns within the life of each letter see La Torre–Napoli 2011; both from search results).
+
+*Open:* unlimited turns, but at most c during the life of each letter.
+
+## 13. Limits
 
 The systems are toys: one place of reading, no order on the letters, no numbers in the entries. An infinite alphabet escapes all bounds, since a letter can name an ordinal.
