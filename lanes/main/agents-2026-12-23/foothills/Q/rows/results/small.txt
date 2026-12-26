@@ -1,0 +1,42 @@
+[1, 1] L=7 K=8: 62040 words, 18229 ranks; not down 0, left out 0
+[1, 0] L=7 K=8: 62040 words, 17330 ranks; not down 0, left out 0
+[0, 1] L=7 K=8: 62040 words, 15518 ranks; not down 0, left out 0
+[0, 0] L=7 K=8: 62040 words, 14651 ranks; not down 0, left out 0
+[1] L=8 K=9: 52787 words, 11754 ranks; not down 0, left out 0
+[0] L=8 K=9: 52787 words, 9868 ranks; not down 0, left out 0
+[1, 1, 1] L=6 K=7: 26607 words, 9986 ranks; not down 0, left out 0
+[0, 1, 1] L=6 K=7: 26607 words, 8939 ranks; not down 0, left out 0
+[1, 0, 1] L=6 K=7: 26607 words, 9446 ranks; not down 0, left out 0
+[1, 1, 0] L=6 K=7: 26607 words, 9815 ranks; not down 0, left out 0
+[0, 0, 1] L=6 K=7: 26607 words, 8403 ranks; not down 0, left out 0
+[0, 1, 0] L=6 K=7: 26607 words, 8771 ranks; not down 0, left out 0
+[1, 0, 0] L=6 K=7: 26607 words, 9275 ranks; not down 0, left out 0
+[0, 0, 0] L=6 K=7: 26607 words, 8234 ranks; not down 0, left out 0
+[1, 1, 1, 1] L=5 K=6: 6045 words, 2830 ranks; not down 0, left out 0
+[1, 0, 1, 0] L=5 K=6: 6045 words, 2705 ranks; not down 0, left out 0
+[0, 1, 0, 1] L=5 K=6: 6045 words, 2600 ranks; not down 0, left out 0
+[1, 0, 0, 1] L=5 K=6: 6045 words, 2668 ranks; not down 0, left out 0
+[0, 1, 1, 0] L=5 K=6: 6045 words, 2637 ranks; not down 0, left out 0
+[1] size: the word 0 2 4 6 | words reaching it: 0 | normal values below it with <= 9 points: 28123 | not hit by `back`: 0
+[1, 1] size: the word 0 2 4 6 6 | words reaching it: 0 | normal values below it with <= 9 points: 32630 | not hit by `back`: 0
+[1, 0] size: the word 0 2 4 6 4 6 | words reaching it: 0 | normal values below it with <= 9 points: 30812 | not hit by `back`: 0
+[0, 1] size: the word 0 2 4 6 | words reaching it: 0 | normal values below it with <= 9 points: 28123 | not hit by `back`: 0
+[0, 0] size: the word 0 2 4 4 | words reaching it: 0 | normal values below it with <= 9 points: 18590 | not hit by `back`: 0
+[1, 1, 1] size: the word 0 2 4 6 6 6 | words reaching it: 0 | normal values below it with <= 9 points: 33621 | not hit by `back`: 0
+[1, 1, 0] size: the word 0 2 4 6 6 4 6 6 | words reaching it: 0 | normal values below it with <= 9 points: 33290 | not hit by `back`: 0
+[1, 0, 1] size: the word 0 2 4 6 6 | words reaching it: 0 | normal values below it with <= 9 points: 32630 | not hit by `back`: 0
+[0, 1, 1] size: the word 0 2 4 6 6 | words reaching it: 0 | normal values below it with <= 9 points: 32630 | not hit by `back`: 0
+[1, 0, 0] size: the word 0 2 4 6 4 6 4 6 | words reaching it: 0 | normal values below it with <= 9 points: 30950 | not hit by `back`: 0
+[0, 1, 0] size: the word 0 2 4 6 4 6 | words reaching it: 0 | normal values below it with <= 9 points: 30812 | not hit by `back`: 0
+[0, 0, 1] size: the word 0 2 4 6 | words reaching it: 0 | normal values below it with <= 9 points: 28123 | not hit by `back`: 0
+[0, 0, 0] size: the word 0 2 4 4 4 | words reaching it: 0 | normal values below it with <= 9 points: 20235 | not hit by `back`: 0
+[1] terms 7380 | word reached 7380 | by search 97 [((0, 2, 4, 5, 7, 9), (0, 2, 4, 6)), ((0, 2, 4, 5, 7, 9, 0), (0, 2, 4, 6, 0)), ((0, 2, 4, 5, 7, 9, 0, 0), (0, 2, 4, 6, 0, 0))] | longest 11 | order wrong 0 | missed 0 []
+[1, 1] terms 8351 | word reached 8351 | by search 98 [((0, 2, 4, 5, 7, 9), (0, 2, 4, 6)), ((0, 2, 4, 5, 7, 9, 0), (0, 2, 4, 6, 0)), ((0, 2, 4, 5, 7, 9, 0, 0), (0, 2, 4, 6, 0, 0))] | longest 11 | order wrong 0 | missed 0 []
+[1, 0] terms 7996 | word reached 7996 | by search 98 [((0, 2, 4, 5, 7, 9), (0, 2, 4, 6)), ((0, 2, 4, 5, 7, 9, 0), (0, 2, 4, 6, 0)), ((0, 2, 4, 5, 7, 9, 0, 0), (0, 2, 4, 6, 0, 0))] | longest 11 | order wrong 0 | missed 0 []
+[0, 1] terms 7380 | word reached 7380 | by search 1975 [((0, 2, 3, 5), (0, 2, 4)), ((0, 2, 3, 5, 0), (0, 2, 4, 0)), ((0, 2, 3, 5, 0, 0), (0, 2, 4, 0, 0))] | longest 16 | order wrong 0 | missed 0 []
+[0, 0] terms 5301 | word reached 5301 | by search 1433 [((0, 2, 3, 5), (0, 2, 4)), ((0, 2, 3, 5, 0), (0, 2, 4, 0)), ((0, 2, 3, 5, 0, 0), (0, 2, 4, 0, 0))] | longest 14 | order wrong 0 | missed 0 []
+[1, 1, 1] terms 585 | word reached 585 | by search 1 [((0, 2, 4, 5, 7, 9), (0, 2, 4, 6))] | longest 6 | order wrong 0 | missed 0 []
+[1, 1, 0] terms 584 | word reached 584 | by search 1 [((0, 2, 4, 5, 7, 9), (0, 2, 4, 6))] | longest 6 | order wrong 0 | missed 0 []
+[1, 0, 1] terms 578 | word reached 578 | by search 1 [((0, 2, 4, 5, 7, 9), (0, 2, 4, 6))] | longest 6 | order wrong 0 | missed 0 []
+[0, 1, 1] terms 578 | word reached 578 | by search 70 [((0, 2, 3, 5), (0, 2, 4)), ((0, 2, 3, 5, 0), (0, 2, 4, 0)), ((0, 2, 3, 5, 0, 0), (0, 2, 4, 0, 0))] | longest 8 | order wrong 0 | missed 0 []
+finished

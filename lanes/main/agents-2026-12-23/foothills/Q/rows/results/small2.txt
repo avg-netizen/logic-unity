@@ -1,0 +1,16 @@
+[1, 1] 5000 random words up to 14 letters: not down 0 ; gap 0
+[1, 0] 5000 random words up to 14 letters: not down 0 ; gap 0
+[0, 1] 5000 random words up to 14 letters: not down 0 ; gap 0
+[0, 0] 5000 random words up to 14 letters: not down 0 ; gap 0
+[1, 1, 1] 3000 random words up to 12 letters: not down 0 ; gap 0
+[1, 0, 1] 3000 random words up to 12 letters: not down 0 ; gap 0
+[0, 1, 0] 3000 random words up to 12 letters: not down 0 ; gap 0
+[1, 1] beginning (0, 3, 6, 9) + 4 : 9914 words, 7997 ranks; not down 0 , left out 0
+[1, 1] beginning (0, 2, 5, 8) + 4 : 8108 words, 6359 ranks; not down 0 , left out 0
+[1, 1] beginning (0, 3, 5, 8) + 4 : 8108 words, 6003 ranks; not down 0 , left out 0
+[1, 1] beginning (0, 3, 6, 8) + 4 : 8108 words, 5888 ranks; not down 0 , left out 0
+[1, 0] beginning (0, 3, 6, 9) + 4 : 9914 words, 7700 ranks; not down 0 , left out 0
+[0, 1] beginning (0, 3, 6, 9) + 4 : 9914 words, 7339 ranks; not down 0 , left out 0
+[1, 0] beginning (0, 2, 5, 8) + 4 : 8108 words, 6113 ranks; not down 0 , left out 0
+[0, 1] beginning (0, 3, 5, 8) + 4 : 8108 words, 5449 ranks; not down 0 , left out 0
+finished
