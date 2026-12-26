@@ -30,3 +30,13 @@ If the calls of x are the same for n = 0, 1, 2, 3, the program takes them as all
 * **NOTHING FOUND** says that no map of the list fits. It does not say that there are no names.
 
 **5. Before you believe a result.** Does your table contain elements on which your system differs from a simpler one? A bound on the letters can hide them. The runs help against this, but look yourself.
+
+**6. When one value is not enough: `findvalues.py`** (same system file; ω-formulas only, no φ)
+
+    python3 findvalues.py systems/hydra_up2.py --values 3     several values per element, the first is the rank
+    python3 findvalues.py systems/tagged.py --cases 2         one value, but two (3: up to four) cases with their own maps
+
+* `--values m`: value j of x is computed from values of its rest and its part; the program chooses the formulas and which values are used. For trees and words only, with a short list of cuts.
+* `--cases`: the program proposes the tests itself (a label above 0, 1 or 2; equality of two parts), best first: those that separate the elements on which some one-case proposal does well.
+* Try `--values 2` and `3` first: these runs are quick to fail, and several values are more often the reason than cases. A quick sign: two elements with the same rank whose use as a part gives different ranks. Then no formula with one value exists for this cut.
+* *From FOUND to names:* `names_of_maps` (`RoadTranslatePhi`) holds for any function r, not only for the rank. Use it for the pairs (j, x) with r(j,x) = value j of x.

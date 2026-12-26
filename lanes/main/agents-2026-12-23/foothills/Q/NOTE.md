@@ -29,7 +29,7 @@ How blind: the program sees only the steps. But I wrote its list of maps, and I 
 
 Hydra, head farthest right, but the copies go *two* levels up where there is room (`systems/hydra_up2.py`).
 * **Trees of height ≤ 3:** the rank is the sum, from left to right, of ω^(p − 1), p the number of points of each subtree at the root [found by the program; 232 + 1,075 + 264 elements]. *Proof* [hand]: cutting a head takes one point away from the last subtree and makes any number of copies of what is left. So if the smaller one has the rank ω^(p−2), the limit is ω^(p−1). The least bound is ω^ω, against ω^ω^ω for the usual hydra on trees of height ≤ 3.
-* **All trees:** nothing found. The lowest two levels follow other rules than the rest, and one formula for all elements does not fit. My guess is that a formula with two or three cases does. The program cannot search for cases yet.
+* **All trees:** nothing found. The lowest two levels follow other rules than the rest, and one formula for all elements does not fit. My guess was that a formula with two or three cases does. **That was wrong:** no finite number of cases is enough, but three values per element are (`NOTE-2.md`).
 
 ## 3. What a table does not show
 

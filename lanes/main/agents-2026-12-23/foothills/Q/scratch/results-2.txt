@@ -1,0 +1,119 @@
+=== findvalues.py systems/hydra_up2 --values 1
+systems/hydra_up2.py: 196 elements up to size 6, 639 more met on runs
+  26 rules tried, 0 pass on the table, 0 everywhere tested
+  NOTHING FOUND; farthest:
+    7
+    ((((),),),)
+    value 0: P + w^S, P = value 0 of the tree without its last subtree, S = value 0 of the last subtree; empty: 0
+  0 s
+=== findvalues.py systems/hydra_up2 --values 2
+systems/hydra_up2.py: 196 elements up to size 6, 639 more met on runs
+  16328 rules tried, 0 pass on the table, 0 everywhere tested
+  NOTHING FOUND; farthest:
+    188
+    (((((),), ((),)),),)
+    value 0: P + w^S, P = value 0 of the tree without its last subtree, S = value 1 of the last subtree; empty: 0
+    value 1: P + 1 + S, P = value 1 of the tree without its last subtree, S = value 0 of the last subtree; empty: 0
+  0 s
+=== findvalues.py systems/hydra_up2 --values 3
+systems/hydra_up2.py: 196 elements up to size 6, 639 more met on runs
+  passes on the table only
+    value 0: P + S, P = value 0 of the tree without its last subtree, S = value 1 of the last subtree; empty: 0
+    value 1: P . w^S, P = value 1 of the tree without its last subtree, S = value 2 of the last subtree; empty: 1
+    value 2: (P + 1) . w^S, P = value 2 of the tree without its last subtree, S = value 0 of the last subtree; empty: 1
+    FAILS later: a step does not lower the value at ((((((),), ((),), ((),), ((),)),),),)
+  FOUND
+    value 0: P + S, P = value 0 of the tree without its last subtree, S = value 1 of the last subtree; empty: 0
+    value 1: P . w^S, P = value 1 of the tree without its last subtree, S = value 2 of the last subtree; empty: 1
+    value 2: (P + 1) . w^(-1+S), P = value 2 of the tree without its last subtree, S = value 2 of the last subtree; empty: 1
+    passes (639 elements on runs, 300 larger ones)
+  FOUND
+    value 0: P + S, P = value 0 of the tree without its last subtree, S = value 1 of the last subtree; empty: 0
+    value 1: (P + 1) . w^S, P = value 1 of the tree without its last subtree, S = value 2 of the last subtree; empty: 1
+    value 2: (P + 1) . w^(-1+S), P = value 2 of the tree without its last subtree, S = value 2 of the last subtree; empty: 1
+    passes (639 elements on runs, 300 larger ones)
+  FOUND
+    value 0: P + w^S, P = value 0 of the tree without its last subtree, S = value 1 of the last subtree; empty: 0
+    value 1: P + S, P = value 1 of the tree without its last subtree, S = value 2 of the last subtree; empty: 0
+    value 2: (P + 1) . w^(-1+S), P = value 2 of the tree without its last subtree, S = value 2 of the last subtree; empty: 1
+    passes (639 elements on runs, 300 larger ones)
+  FOUND
+    value 0: P + w^S, P = value 0 of the tree without its last subtree, S = value 1 of the last subtree; empty: 0
+    value 1: P + 1 + S, P = value 1 of the tree without its last subtree, S = value 2 of the last subtree; empty: 0
+    value 2: (P + 1) . w^S, P = value 2 of the tree without its last subtree, S = value 2 of the last subtree; empty: 0
+    passes (639 elements on runs, 300 larger ones)
+  3853556 rules tried, 16 pass on the table, 8 everywhere tested, TIME IS UP
+  60 s
+=== findvalues.py systems/hydra_up2 --cases 2
+systems/hydra_up2.py: 196 elements up to size 6, 639 more met on runs
+  1386 maps with formulas, 242 tests that divide the table
+  one case: 0 found, 1386 tried
+  best tests: number of points > 2 (1.90 of 2) | (the tree without the first subtree) = (the first subtree) (1.90 of 2) | (what stands before the smallest subtree) = (the last subtree) (1.90 of 2)
+  242 of 242 tests used, 666666 rules tried
+  NOTHING FOUND
+  16 s
+=== findvalues.py systems/hydra_up2 --cases 3
+systems/hydra_up2.py: 196 elements up to size 6, 639 more met on runs
+  1386 maps with formulas, 242 tests that divide the table
+  one case: 0 found, 1386 tried
+  best tests: number of points > 2 (1.90 of 2) | (the tree without the first subtree) = (the first subtree) (1.90 of 2) | (what stands before the smallest subtree) = (the last subtree) (1.90 of 2)
+  1022 of 1022 tests used, 2192652 rules tried
+  NOTHING FOUND
+  58 s
+=== findvalues.py systems/tagged --cases 2
+systems/tagged.py: 242 elements up to size 5, 350 more met on runs
+  22272 maps with formulas, 191 tests that divide the table
+  one case: 0 found, 22272 tried
+  best tests: the mark > 0 (2.00 of 2) | letter after the last least letter > 0 (1.90 of 2) | (the word before the last least letter) = (the word all but the last letter equal to the first) (1.85 of 2)
+  1 of 191 tests used, 66816 rules tried
+  FOUND   test: the mark > 0
+    case 0: P + w^S; P: the word before the last 0; S: the word after the last 0, lowered by 1
+    case 1: P + w^k; P: the word before the last letter; S: -; k: last letter
+    passes (350 elements on runs, 300 larger ones)
+  11 s
+=== findvalues.py systems/worms --cases 2
+systems/worms.py: 75 elements up to size 3, 749 more met on runs
+  44730 maps with formulas, 183 tests that divide the table
+  one case: 1 found, 44730 tried
+  FOUND
+    case 0: P + w^S; P: the word before the last 0; S: the word after the last 0, lowered by 1
+    passes (749 elements on runs, 300 larger ones)
+  1 s
+=== findvalues.py systems/hydra_right --values 2
+systems/hydra_right.py: 196 elements up to size 6, 931 more met on runs
+  FOUND
+    value 0: P + S, P = value 0 of the tree without its last subtree, S = value 1 of the last subtree; empty: 0
+    value 1: P . w^S, P = value 1 of the tree without its last subtree, S = value 1 of the last subtree; empty: 1
+    passes (931 elements on runs, 300 larger ones)
+  FOUND
+    value 0: P + S, P = value 0 of the tree without its last subtree, S = value 1 of the last subtree; empty: 0
+    value 1: (P + 1) . w^S, P = value 1 of the tree without its last subtree, S = value 1 of the last subtree; empty: 1
+    passes (931 elements on runs, 300 larger ones)
+  FOUND
+    value 0: P + w^S, P = value 0 of the tree without its last subtree, S = value 0 of the last subtree; empty: 0
+    passes (931 elements on runs, 300 larger ones)
+  FOUND
+    value 0: P + w^S, P = value 0 of the tree without its last subtree, S = value 1 of the last subtree; empty: 0
+    value 1: P + w^S, P = value 0 of the tree without its last subtree, S = value 0 of the last subtree; empty: 0
+    passes (931 elements on runs, 300 larger ones)
+  13998 rules tried, 40 pass on the table, 40 everywhere tested
+  1 s
+=== findvalues.py systems/hydra_twin --cases 2
+systems/hydra_twin.py: 196 elements up to size 6, 623 more met on runs
+  1386 maps with formulas, 239 tests that divide the table
+  one case: 0 found, 1386 tried
+  best tests: number of points > 2 (1.80 of 2) | (the tree without the first subtree) = (the first subtree) (1.80 of 2) | (what stands before the smallest subtree) = (the last subtree) (1.80 of 2)
+  239 of 239 tests used, 457380 rules tried
+  NOTHING FOUND
+  9 s
+=== findvalues.py systems/hydra_twin --values 2
+systems/hydra_twin.py: 196 elements up to size 6, 623 more met on runs
+  16328 rules tried, 0 pass on the table, 0 everywhere tested
+  NOTHING FOUND; farthest:
+    14
+    (((),), ((),))
+    value 0: P + S, P = value 0 of the tree without its last subtree, S = value 1 of the last subtree; empty: 0
+    value 1: P . w^S, P = value 1 of the tree without its last subtree, S = value 1 of the last subtree; empty: 1
+  0 s
+=== scratch/up2.py
+6917 trees, 1918 more on runs: no failure
