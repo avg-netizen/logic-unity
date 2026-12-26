@@ -13,6 +13,8 @@ Let `b 0, …, b (N - 1)` be a word of natural numbers. There are points `X 0 < 
   of `L2`. `star B φ` says: there is `v` such that the chain of `v` carries a word with letters `≤ B` that satisfies `φ`.
 * `translation`: **a first-order sentence `φ` is true in some finite word with letters `≤ B` iff `star B φ` is true in `(ε₀, <, ≤₁)`.**
 
+* `translation'`: the same in `(κ, <, Q)` for any reflexive relation `Q` with finite chains in which every word is carried by some point.
+
 Not in Lean: anything on the complexity of the satisfiability of sentences on words.
 -/
 
@@ -170,15 +172,17 @@ theorem Al.le {x y p : A.C} {m n : ℕ} (h : m ≤ n) (k : Al A x y n p) : Al A 
 end word
 
 /-- The structure `(ε₀, <, ≤₁)`. -/
-noncomputable def W : Str.{1} := upto Rel ε₀
+noncomputable abbrev W : Str.{1} := upto Rel ε₀
 
-theorem nx_unique {v x y y' : W.C} (h : Nx W v x y) (h' : Nx W v x y') : y = y' := by
+variable {Q : O → O → Prop} {κ : O}
+
+theorem nx_unique {v x y y' : (upto Q κ).C} (h : Nx (upto Q κ) v x y) (h' : Nx (upto Q κ) v x y') : y = y' := by
   rcases lt_trichotomy y.1 y'.1 with l | l | l
   · exact absurd ⟨y, h.1, l, h.2.1⟩ h'.2.2
   · exact Subtype.ext l
   · exact absurd ⟨y', h'.1, l, h'.2.1⟩ h.2.2
 
-theorem le_unique {v x : W.C} {c c' : ℕ} (h : Le W v x c) (h' : Le W v x c') : c = c' := by
+theorem le_unique {v x : (upto Q κ).C} {c c' : ℕ} (h : Le (upto Q κ) v x c) (h' : Le (upto Q κ) v x c') : c = c' := by
   obtain ⟨y, h1, h2, h3⟩ := h; obtain ⟨y', h1', h2', h3'⟩ := h'
   obtain rfl := nx_unique h1 h1'
   by_contra k
@@ -187,11 +191,11 @@ theorem le_unique {v x : W.C} {c c' : ℕ} (h : Le W v x c) (h' : Le W v x c') :
   · exact h3' (h2.le l)
 
 /-- The chain of `v` carries the word `w`. -/
-def Enc (v : W.C) {N : ℕ} (w : Fin N → ℕ) (f : Fin N → W.C) : Prop :=
-  (∀ i j, i < j ↔ W.lt (f i) (f j)) ∧ (∀ x, Ch W v x ↔ ∃ i, x = f i) ∧ ∀ i, Le W v (f i) (w i)
+def Enc (v : (upto Q κ).C) {N : ℕ} (w : Fin N → ℕ) (f : Fin N → (upto Q κ).C) : Prop :=
+  (∀ i j, i < j ↔ (upto Q κ).lt (f i) (f j)) ∧ (∀ x, Ch (upto Q κ) v x ↔ ∃ i, x = f i) ∧ ∀ i, Le (upto Q κ) v (f i) (w i)
 
 /-- **Every word is carried by some point.** -/
-theorem exists_enc {N : ℕ} (w : Fin N → ℕ) : ∃ v f, Enc v w f := by
+theorem exists_enc {N : ℕ} (w : Fin N → ℕ) : ∃ (v : W.C) (f : Fin N → W.C), Enc v w f := by
   classical
   let b : ℕ → ℕ := fun i => if h : i < N then w ⟨i, h⟩ else 0
   have Xε : ∀ i, X N b i < ε₀ := fun i => lt_of_le_of_lt le_self_add (en_lt N b i)
@@ -270,21 +274,21 @@ theorem finite_chain (v : W.C) : Finite {x // Ch W v x} := by
     have := g.injective (f.injective (Subtype.ext (Subtype.ext k))); omega
 
 /-- Every chain in which no point reaches more than `B` points further than the next one carries a word with letters `≤ B`. -/
-theorem word_of {v : W.C} {B : ℕ} (h : ∀ x, Ch W v x → ¬ ∃ y, Nx W v x y ∧ Al W x y (B + 1) y) : ∃ (N : ℕ) (w : Fin N → ℕ) (f : Fin N → W.C), Enc v w f ∧ ∀ i, w i ≤ B := by
+theorem word_of (rfl' : ∀ x, Q x x) (fin : ∀ v : (upto Q κ).C, Finite {x // Ch (upto Q κ) v x}) {v : (upto Q κ).C} {B : ℕ} (h : ∀ x, Ch (upto Q κ) v x → ¬ ∃ y, Nx (upto Q κ) v x y ∧ Al (upto Q κ) x y (B + 1) y) : ∃ (N : ℕ) (w : Fin N → ℕ) (f : Fin N → (upto Q κ).C), Enc v w f ∧ ∀ i, w i ≤ B := by
   classical
-  have lt : ∀ x, Ch W v x → ∃ c ≤ B, Le W v x c := fun x hx => by
-    obtain ⟨y, ⟨y1, y2⟩, hm⟩ := (InvImage.wf (fun y : W.C => y.1) (wellFounded_lt (α := O))).has_min {y | W.lt x y ∧ W.r y v} ⟨v, hx.1, .inl rfl⟩
-    have ny : Nx W v x y := ⟨y1, y2, fun ⟨z, z1, z2, z3⟩ => hm z ⟨z1, z3⟩ z2⟩
-    have k : ∃ n, ¬ Al W x y n y := ⟨B + 1, fun k => h x hx ⟨y, ny, k⟩⟩
+  have lt : ∀ x, Ch (upto Q κ) v x → ∃ c ≤ B, Le (upto Q κ) v x c := fun x hx => by
+    obtain ⟨y, ⟨y1, y2⟩, hm⟩ := (InvImage.wf (fun y : (upto Q κ).C => y.1) (wellFounded_lt (α := O))).has_min {y | (upto Q κ).lt x y ∧ (upto Q κ).r y v} ⟨v, hx.1, rfl' _⟩
+    have ny : Nx (upto Q κ) v x y := ⟨y1, y2, fun ⟨z, z1, z2, z3⟩ => hm z ⟨z1, z3⟩ z2⟩
+    have k : ∃ n, ¬ Al (upto Q κ) x y n y := ⟨B + 1, fun k => h x hx ⟨y, ny, k⟩⟩
     have k0 : Nat.find k ≠ 0 := fun e => Nat.find_spec k (by rw [e]; trivial)
     have kB : Nat.find k ≤ B + 1 := Nat.find_min' k fun k => h x hx ⟨y, ny, k⟩
     obtain ⟨c, hc⟩ := Nat.exists_eq_succ_of_ne_zero k0
     refine ⟨c, by omega, y, ny, not_not.1 (Nat.find_min k (by omega)), ?_⟩
     have := Nat.find_spec k; rwa [hc] at this
-  have := finite_chain v
-  have := Fintype.ofFinite {x // Ch W v x}
-  let lo : LinearOrder {x // Ch W v x} := LinearOrder.lift' (fun x => x.1.1) fun x y h => Subtype.ext (Subtype.ext h)
-  let g := Fintype.orderIsoFinOfCardEq {x // Ch W v x} rfl
+  have := fin v
+  have := Fintype.ofFinite {x // Ch (upto Q κ) v x}
+  let lo : LinearOrder {x // Ch (upto Q κ) v x} := LinearOrder.lift' (fun x => x.1.1) fun x y h => Subtype.ext (Subtype.ext h)
+  let g := Fintype.orderIsoFinOfCardEq {x // Ch (upto Q κ) v x} rfl
   refine ⟨_, fun i => (lt (g i).1 (g i).2).choose, fun i => (g i).1, ⟨fun i j => (g.lt_iff_lt (x := i) (y := j)).symm, fun x => ?_, fun i => (lt (g i).1 (g i).2).choose_spec.2⟩,
     fun i => (lt (g i).1 (g i).2).choose_spec.1⟩
   constructor
@@ -387,8 +391,8 @@ def good (B : ℕ) : G 1 := .neg (.ex (.and (.and (.lt 1 0) (.re 1 0)) (.ex (.an
 def star (B : ℕ) (φ : WF 0) : G 0 := .ex (.and (good B) (tr φ))
 end tr
 
-theorem real_tr {v : W.C} {N : ℕ} {w : Fin N → ℕ} {f : Fin N → W.C} (h : Enc v w f) :
-    ∀ {k : ℕ} (φ : WF k) (p : Fin k → Fin N), GR W (tr φ) (Fin.cons v (f ∘ p) : Fin (k + 1) → W.C) ↔ Sat w φ p
+theorem real_tr {v : (upto Q κ).C} {N : ℕ} {w : Fin N → ℕ} {f : Fin N → (upto Q κ).C} (h : Enc v w f) :
+    ∀ {k : ℕ} (φ : WF k) (p : Fin k → Fin N), GR (upto Q κ) (tr φ) (Fin.cons v (f ∘ p) : Fin (k + 1) → (upto Q κ).C) ↔ Sat w φ p
   | _, .lt i j, p => by simp only [tr, GR, Fin.cons_succ, Function.comp, Sat]; exact (h.1 _ _).symm
   | _, .eq i j, p => by
       simp only [tr, GR, Fin.cons_succ, Function.comp, Sat]
@@ -403,10 +407,10 @@ theorem real_tr {v : W.C} {N : ℕ} {w : Fin N → ℕ} {f : Fin N → W.C} (h :
   | _, .neg φ, p => not_congr (real_tr h φ p)
   | _, .and φ ψ, p => and_congr (real_tr h φ p) (real_tr h ψ p)
   | k, .ex φ, p => by
-      have e : ∀ a, (Fin.snoc (Fin.cons v (f ∘ p) : Fin (k + 1) → W.C) (f a) : Fin (k + 1 + 1) → W.C) = Fin.cons v (f ∘ (Fin.snoc p a : Fin (k + 1) → Fin N)) := fun a => by
+      have e : ∀ a, (Fin.snoc (Fin.cons v (f ∘ p) : Fin (k + 1) → (upto Q κ).C) (f a) : Fin (k + 1 + 1) → (upto Q κ).C) = Fin.cons v (f ∘ (Fin.snoc p a : Fin (k + 1) → Fin N)) := fun a => by
         rw [← Fin.cons_snoc_eq_snoc_cons, Fin.comp_snoc]
-      have e0 : ∀ a : W.C, (Fin.snoc (Fin.cons v (f ∘ p) : Fin (k + 1) → W.C) a : Fin (k + 1 + 1) → W.C) 0 = v := fun a =>
-        (Fin.snoc_castSucc (α := fun _ => W.C) a (Fin.cons v (f ∘ p) : Fin (k + 1) → W.C) 0)
+      have e0 : ∀ a : (upto Q κ).C, (Fin.snoc (Fin.cons v (f ∘ p) : Fin (k + 1) → (upto Q κ).C) a : Fin (k + 1 + 1) → (upto Q κ).C) 0 = v := fun a =>
+        (Fin.snoc_castSucc (α := fun _ => (upto Q κ).C) a (Fin.cons v (f ∘ p) : Fin (k + 1) → (upto Q κ).C) 0)
       simp only [tr, GR, Sat, Fin.snoc_last, e0]
       constructor
       · rintro ⟨x, hx, h2⟩
@@ -414,21 +418,25 @@ theorem real_tr {v : W.C} {N : ℕ} {w : Fin N → ℕ} {f : Fin N → W.C} (h :
         rw [e] at h2; exact ⟨a, (real_tr h φ _).1 h2⟩
       · rintro ⟨a, ha⟩; exact ⟨f a, (h.2.1 _).2 ⟨a, rfl⟩, by rw [e]; exact (real_tr h φ _).2 ha⟩
 
-theorem real_good (B : ℕ) (z : Fin 1 → W.C) : GR W (good B) z ↔ ∀ x, Ch W (z 0) x → ¬ ∃ y, Nx W (z 0) x y ∧ Al W x y (B + 1) y := by
-  have a1 : ∀ x : W.C, (Fin.snoc z x : Fin 2 → W.C) 0 = z 0 := fun _ => rfl
-  have a2 : ∀ x : W.C, (Fin.snoc z x : Fin 2 → W.C) 1 = x := fun _ => rfl
-  have b0 : ∀ x y : W.C, (Fin.snoc (Fin.snoc z x : Fin 2 → W.C) y : Fin 3 → W.C) 0 = z 0 := fun _ _ => rfl
-  have b1 : ∀ x y : W.C, (Fin.snoc (Fin.snoc z x : Fin 2 → W.C) y : Fin 3 → W.C) 1 = x := fun _ _ => rfl
-  have b2 : ∀ x y : W.C, (Fin.snoc (Fin.snoc z x : Fin 2 → W.C) y : Fin 3 → W.C) 2 = y := fun _ _ => rfl
+theorem real_good (B : ℕ) (z : Fin 1 → (upto Q κ).C) : GR (upto Q κ) (good B) z ↔ ∀ x, Ch (upto Q κ) (z 0) x → ¬ ∃ y, Nx (upto Q κ) (z 0) x y ∧ Al (upto Q κ) x y (B + 1) y := by
+  have a1 : ∀ x : (upto Q κ).C, (Fin.snoc z x : Fin 2 → (upto Q κ).C) 0 = z 0 := fun _ => rfl
+  have a2 : ∀ x : (upto Q κ).C, (Fin.snoc z x : Fin 2 → (upto Q κ).C) 1 = x := fun _ => rfl
+  have b0 : ∀ x y : (upto Q κ).C, (Fin.snoc (Fin.snoc z x : Fin 2 → (upto Q κ).C) y : Fin 3 → (upto Q κ).C) 0 = z 0 := fun _ _ => rfl
+  have b1 : ∀ x y : (upto Q κ).C, (Fin.snoc (Fin.snoc z x : Fin 2 → (upto Q κ).C) y : Fin 3 → (upto Q κ).C) 1 = x := fun _ _ => rfl
+  have b2 : ∀ x y : (upto Q κ).C, (Fin.snoc (Fin.snoc z x : Fin 2 → (upto Q κ).C) y : Fin 3 → (upto Q κ).C) 2 = y := fun _ _ => rfl
   simp only [good, GR, real_gNx, real_gAl, a1, a2, b0, b1, b2, Ch, not_exists, not_and]
 
-/-- The translation, for `(ε₀, <, Rel)`. -/
-theorem star_iff (B : ℕ) (φ : WF 0) : (∃ (N : ℕ) (w : Fin N → ℕ), (∀ i, w i ≤ B) ∧ Sat w φ default) ↔ GR W (star B φ) default := by
-  have e : ∀ {N : ℕ} (v : W.C) (f : Fin N → W.C), (Fin.snoc (default : Fin 0 → W.C) v : Fin 1 → W.C) = Fin.cons v (f ∘ (default : Fin 0 → Fin N)) := fun v f => by
+/-- **The translation works in every `(κ, <, Q)`** in which `Q` is reflexive, only finitely many points before `v` reach `v`, for each `v`, and every
+finite word is carried by some point. Nothing else is asked of `Q`. -/
+theorem star_iff' (rfl' : ∀ x, Q x x) (fin : ∀ v : (upto Q κ).C, Finite {x // Ch (upto Q κ) v x})
+    (all : ∀ (N : ℕ) (w : Fin N → ℕ), ∃ (v : (upto Q κ).C) (f : Fin N → (upto Q κ).C), Enc v w f) (B : ℕ) (φ : WF 0) :
+    (∃ (N : ℕ) (w : Fin N → ℕ), (∀ i, w i ≤ B) ∧ Sat w φ default) ↔ GR (upto Q κ) (star B φ) default := by
+  have e : ∀ {N : ℕ} (v : (upto Q κ).C) (f : Fin N → (upto Q κ).C),
+      (Fin.snoc (default : Fin 0 → (upto Q κ).C) v : Fin 1 → (upto Q κ).C) = Fin.cons v (f ∘ (default : Fin 0 → Fin N)) := fun v f => by
     funext i; obtain rfl : i = 0 := Fin.ext (by omega); rfl
   constructor
   · rintro ⟨N, w, hw, h⟩
-    obtain ⟨v, f, hf⟩ := exists_enc w
+    obtain ⟨v, f, hf⟩ := all N w
     refine ⟨v, (real_good B _).2 fun x hx => ?_, by rw [e v f]; exact (real_tr hf φ _).2 h⟩
     obtain ⟨i, rfl⟩ := (hf.2.1 x).1 hx
     rintro ⟨y, h1, h2⟩
@@ -436,9 +444,21 @@ theorem star_iff (B : ℕ) (φ : WF 0) : (∃ (N : ℕ) (w : Fin N → ℕ), (�
     obtain rfl := nx_unique h1 h1'
     exact h3 (h2.le (Nat.succ_le_succ (hw i)))
   · rintro ⟨v, h1, h2⟩
-    obtain ⟨N, w, f, hf, hw⟩ := word_of ((real_good B _).1 h1)
+    obtain ⟨N, w, f, hf, hw⟩ := word_of rfl' fin ((real_good B _).1 h1)
     rw [e v f] at h2
     exact ⟨N, w, hw, (real_tr hf φ _).1 h2⟩
+
+open FirstOrder in
+/-- The same with the formula in `L2`. -/
+theorem translation' (rfl' : ∀ x, Q x x) (fin : ∀ v : (upto Q κ).C, Finite {x // Ch (upto Q κ) v x})
+    (all : ∀ (N : ℕ) (w : Fin N → ℕ), ∃ (v : (upto Q κ).C) (f : Fin N → (upto Q κ).C), Enc v w f) (B : ℕ) (φ : WF 0) :
+    (∃ (N : ℕ) (w : Fin N → ℕ), (∀ i, w i ≤ B) ∧ Sat w φ default) ↔ (upto Q κ).C ⊨ toL2 (star B φ) := by
+  rw [star_iff' rfl' fin all, ← real_toL2]
+  exact iff_of_eq (congrArg _ (Subsingleton.elim _ _))
+
+/-- The translation, for `(ε₀, <, Rel)`. -/
+theorem star_iff (B : ℕ) (φ : WF 0) : (∃ (N : ℕ) (w : Fin N → ℕ), (∀ i, w i ≤ B) ∧ Sat w φ default) ↔ GR W (star B φ) default :=
+  star_iff' (fun _ => .inl rfl) finite_chain (fun _ w => exists_enc w) B φ
 
 open FirstOrder in
 /-- **Chains carry words.** Let `R` be `≤₁` over the order alone. A first-order sentence `φ` about words is true in some finite word with letters `≤ B`
@@ -453,4 +473,5 @@ theorem translation {R : O → O → Prop} (h : ResP (fun _ _ _ => False) R) (B 
 #print axioms only
 #print axioms reach
 #print axioms translation
+#print axioms translation'
 end LogicUnity.CrossRepo.RoadFoothillsWords
