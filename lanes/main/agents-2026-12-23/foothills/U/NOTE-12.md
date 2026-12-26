@@ -63,16 +63,27 @@ With 2h + O(log h) = n this is the lower bound of the table. Both bounds are tow
 | Conversely, for each v < ε₀ the points before v that reach v are finitely many, and they carry a word if no letter is above B | Lean (`finite_chain`, `word_of`) |
 | **A first-order sentence φ is true in some finite word with letters ≤ B iff `star B φ` is true in (ε₀, <, ≤₁)** | Lean (`translation`) |
 | `star B φ` can be written down quickly from φ: linear in the length of φ, up to the writing of variables, for fixed B and letters ≤ B; its depth is at most the depth of φ plus B + O(1) | hand, by reading off the recursion `tr`; Lean only has that it is a function defined by recursion |
-| Whether a first-order sentence is true in some finite word is not decidable in elementary time, for a fixed finite alphabet | literature: Stockmeyer 1974, **not seen first-hand**, only as quoted |
+| Whether a first-order sentence is true in some finite word is not decidable in elementary time, for a fixed finite alphabet | literature: Stockmeyer 1974, Fact 5.1, with one short step by hand; section 3b |
 | So the first-order theory of (ε₀, <, ≤₁) is not elementary | follows from the two lines above; no complexity theory in Lean |
 | The theory is decidable | the finite check is Lean (`RoadFoothillsMonadic.certificate`); that its data can be computed is hand (`NOTE-4.md`, section 3a) |
 | The sentence of depth 2h + O(log h) with shortest word ≥ T(h − 1), and with it the better lower bound of the table | hand; not used for the corollary |
 
 Details of the Lean statement. The word has the letters of the points *before* v, so v itself has no letter, and the empty word is allowed. The formulas on words have <, = and "the letter at x is c"; the signs of `WF` are `lt`, `eq`, `let'`, `neg`, `and`, `ex`. `star B φ` says: there is v such that no point of its chain reaches more than B points further than the next one, and φ holds with its quantifiers restricted to the chain. The letter c is said by counting, with c + 2 quantifiers; section 3 says how to do it with log₂ c + O(1), which is by hand and matters only for the constants. The Lean theorem is stated for every relation R that satisfies the definition of ≤₁ over the order alone (`ResP`).
 
+## 3b. The source for "not elementary"
+
+L. J. Stockmeyer, *The Complexity of Decision Problems in Automata Theory and Logic*, thesis, MIT 1974 (https://people.csail.mit.edu/meyer/Stockmeyer-thesis.pdf). Read: chapter 5 up to Theorem 5.7 without the proofs of Lemmas 5.4 and 5.5, and the statement of Theorem 4.27 with the beginning of its proof. Not read: the rest of that proof and Lemma 4.26, on which the lower bound rests. Page numbers are the printed ones. A star-free expression is built from 0 and 1 with union, product and complement; NE(star-free) is the set of those whose language is not empty.
+
+- *Fact 5.1, p. 162* (from Theorem 4.27, p. 108): "For all rational b > 3, NE(star-free) ∉ NSPACE(g(⌈log_b n⌉, 0)). In particular, NE(star-free) is not elementary-recursive."
+- *Theorem 5.2, p. 165*: "(1) NE(star-free) ≤ SAT(N, <). (2) Therefore SAT(N, <) is not elementary-recursive" (≤ is his reduction in polynomial time and linear space). SAT(N, <) is the set of the first-order sentences in < and *one* set P that are true in (N, <, P) for some P ⊆ N. He says that (2) was obtained independently by Robertson. *Theorem 5.6* has the same for every infinite linear order, *Theorem 5.7* for the first-order theory of linear order without P.
+
+**So the thesis speaks of infinite orders with one predicate, not of finite words.** The step to finite words is short [hand]. For each E he gives a formula F_E(x, y) with: F_E(i, j) is true iff i ≤ j and P(i)P(i + 1)…P(j − 1) is in L(E) (p. 165). By induction F_E(x, y) implies x ≤ y, so the points z that it asks for (in products, and in "y = x + 1") lie between x and y. So it means the same in a finite word that contains x and y. Hence L(E) is not empty iff ∃x ∃y F_E(x, y) is true in some finite word over {0, 1}: take a word of L(E) and one more letter behind it. So truth in some finite word is not elementary, **already for two letters, that is, B = 1 in `translation`**, and with three variables, as he remarks for F_E (p. 166).
+
+*Who states it for finite words.* For example Brihaye, Pinchinat and Terefenko, arXiv 2312.00458, in the part on FO[<] on finite words: "The satisfiability problem for FO[<] is non-elementary", called folklore, with reference to this thesis and to Meyer's paper on the weak monadic theory of successor.
+
 ## 4. What could be wrong
 
-Sections 1 and 2 are Lean, and in section 3 the lemma and the translation. In the theorem of section 3 the depth count and the letters in positions "just before m_j" and "just after m₁" should be read again; the constants do not matter. That satisfiability of first-order sentences on finite words is not elementary is Stockmeyer's (thesis, 1974); I saw this only as quoted in later papers found by a search (for example arXiv 2101.01968, on first-order logic on words), and did not read the thesis. By hand, too: that the bound for N passes to a bound in n.
+Sections 1 and 2 are Lean, and in section 3 the lemma and the translation. In the theorem of section 3 the depth count and the letters in positions "just before m_j" and "just after m₁" should be read again; the constants do not matter. That satisfiability of first-order sentences on finite words is not elementary follows from Stockmeyer's Fact 5.1 by a short step (section 3b); his proof of the lower bound was not read. By hand, too: that the bound for N passes to a bound in n.
 
 The statements are for M(a), the points > 0. With the point 0 nothing changes for n ≥ 2.
 
@@ -86,4 +97,4 @@ The statements are for M(a), the points > 0. With the point 0 nothing changes fo
 
 26 December 2026, foothills U, fifteenth climb (lane F). **For depth n the types of (ω^a, <, ≤₁) change at least up to step 2ⁿ − 2 of the tower and not after step N², N the number of types** [Lean, `RoadFoothillsSteps.lower`, `lower_monadic`, `upper`]. For n = 1, 2 the lower bound is the exact place. By hand: chains carry arbitrary finite words, so the number of steps is a tower of exponentials of height at least n/2 − O(log n); the theory of (ε₀, <, ≤₁) is decidable but not elementary. Orders 2 and 3, labelled patterns, E and I not treated.
 
-26 December 2026, foothills U, sixteenth climb (lane F). **A first-order sentence is true in some finite word with letters ≤ B iff its translation is true in (ε₀, <, ≤₁)** [Lean, `RoadFoothillsWords.translation`]. With Stockmeyer's theorem on words (1974, not seen first-hand) the theory of (ε₀, <, ≤₁) is not elementary.
+26 December 2026, foothills U, sixteenth climb (lane F). **A first-order sentence is true in some finite word with letters ≤ B iff its translation is true in (ε₀, <, ≤₁)** [Lean, `RoadFoothillsWords.translation`]. With Stockmeyer's Fact 5.1 (thesis, 1974, p. 162) and a short step to finite words the theory of (ε₀, <, ≤₁) is not elementary.
