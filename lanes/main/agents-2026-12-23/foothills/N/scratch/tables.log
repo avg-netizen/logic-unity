@@ -97,3 +97,31 @@ P1=6 P2=5 P3=3 size 2 max 11 copies<=1: starts 32 certificates 0 capped 0 forest
 P1=2 P2=4 P3=1 size 2 max 11 copies<=1: starts 32 certificates 0 capped 0 forests seen 156810
 P1=4 P2=1 P3=2 size 2 max 11 copies<=1: starts 32 certificates 0 capped 0 forests seen 161701
 P1=6 P2=5 P3=3 size 3 max 9 copies<=1: starts 320 certificates 0 capped 0 forests seen 699962
+# tables-best.cpp (longest chain, leaves may fall away freely, one raised copy a call)
+2 P=2 1 0, words up to 40 (never cut off): longest chain 1, reached at 1
+22 P=2 1 0, words up to 40 (never cut off): longest chain 3, reached at 21(0(1(0)))
+222 P=2 1 0, words up to 40 (never cut off): longest chain 5, reached at 221(20(21(0(1(0)))))
+2222 P=2 1 0, words up to 40: longest chain 7, reached at 2221(220(221(20(21(0(1(0)))))))
+2 P=6 5 0, words up to 40 (never cut off): longest chain 1, reached at 1
+22 P=6 5 0, words up to 40 (never cut off): longest chain 3, reached at 21(0(1(0)))
+222 P=6 5 0, words up to 40 (never cut off): longest chain 5, reached at 221(20(21(0(1(0)))))
+2(21) P=6 5 0, words up to 40 (never cut off): longest chain 5, reached at 2(20(2(1(2(0(1(0(1))))))))
+2(21) P=6 1 0, words up to 40 (never cut off): longest chain 3, reached at 2(20(1(0(1))))
+2(21) P=2 5 0, words up to 40 (never cut off): longest chain 3, reached at 2(20(1(0(1))))
+2(21) P=2 1 0, words up to 40 (never cut off): longest chain 3, reached at 2(20(1(0(1))))
+2(21)2(21) P=6 5 0, words up to 40: longest chain 9, reached at 2(21)2(20(2(21)2(1(2(21)0(2(21)1(2(20(2(1(2(0(1(0(1))))))))))))))
+2(21)2(21) P=6 1 0, words up to 40 (never cut off): longest chain 4, reached at 2(21)1(2(20(1(0(1)))))
+2(21)2(21) P=2 5 0, words up to 40 (never cut off): longest chain 3, reached at 2(21)1(0(2(1(0(2)))))
+2(21)2(21) P=2 1 0, words up to 40 (never cut off): longest chain 3, reached at 2(21)2(20(1(0(1))))
+# tables-plan.py
+0>1>2>0 K 0 start 3 2^m 3, m = 0..6: 3 7 7 7 7 7 7
+0>1>2>0 K 1 start 3 2^m 3, m = 0..6: 3 9 12 15 18 21 24
+0>1>2>0 K 2 start 3 2^m 3, m = 0..6: 3 24 51 102 201 396 783
+0>2>1>0 K 0 start 3 2^m 3, m = 0..6: 3 9 9 9 9 9 9
+0>2>1>0 K 1 start 3 2^m 3, m = 0..6: 3 12 15 18 21 24 27
+0>2>1>0 K 2 start 3 2^m 3, m = 0..6: 3 30 57 108 207 402 789
+# tables-siblings.py START 1 14 (323, 3223); 32223 1 18, 32223 1 22, 323 2 14, 323 2 20 with CAP 1500000: not carried out
+start 323 K 1 planned chain 9
+carried out: chain of 9 members, longest chain by the labels 9 , 28 calls, words up to 17 letters
+start 3223 K 1 planned chain 12
+carried out: chain of 12 members, longest chain by the labels 12 , 73 calls, words up to 30 letters

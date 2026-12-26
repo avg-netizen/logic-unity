@@ -310,7 +310,7 @@ where b is the letter of the new point and c₁, c₂, … is the way into the o
 
 **`cycle_wf`, `cycle_tab`.** Leaves of kind 1 do not pass kind 0; leaves of kind 2 pass kind 0 and stop at the first point of kind 1. Then all runs end, copies beside each other included, from every forest in which kind 2 occurs at leaves only (so from every row of leaves of kinds 0, 1, 2). For these starts all four open tables of section 17 are settled: they end.
 
-*Not covered:* starts in which a point of kind 2 has contents. Such a point can lose its contents and become a leaf of kind 2, and copies of it beside each other then raise the count below. Not covered either: cycles that need leaves of kind 3 (section 22).
+*Not covered here (for one of the four tables see section 25):* starts in which a point of kind 2 has contents. Such a point can lose its contents and become a leaf of kind 2, and copies of it beside each other then raise the count below. Not covered either: cycles that need leaves of kind 3 (section 22).
 
 **Proof: numbers read off when a point is made.** This is seed (b), and natural numbers are enough.
 - m(X) = greatest number of leaves of kind 2 that stand in X one before the other, where points of kind 0 are opened and points of kind 1 are not. So m does not grow by copies beside each other.
@@ -342,6 +342,65 @@ For the largest table the longest chain from 3 3 was 10 after 100,000 calls and 
 
 *Why the numbers of section 20 do not carry over.* A leaf that passes a point v of another kind below the top one makes a point whose contents contain v; so m(contents) can be larger than for v, and the new number is not smaller. And leaves of kind 2 now come back when a point of kind 2 loses its contents, so m would have to be an ordinal there.
 
-*A lead for cycles in which each kind of leaf passes exactly one kind [hand, followed along pure chains only, not a proof].* A new point stands behind a row S, and the outer row C of its contents is the row to the left of the outermost point that was passed. For the next member of the chain, S′ is a beginning of C, and C′ is a beginning of S. So the two rows change places in each round, whatever the length of the cycle. The sum m(S) + m(C) never grows, and it falls when the next member is made by a leaf of kind 3, because that leaf no longer stands in S′. So the number to read off would be 3 (m(S) + m(C)) + place in the cycle. This allows at most 6 members for each leaf of kind 3; the programs show 3 for one direction and 6 for the other. *What has to be watched:* a new point of kind 0 in the row C raises m(C) for the point that holds this row; so for each kind only the part of the row to the left of a possible next leaf may be counted. For leaves that pass two kinds (the largest table) this does not help yet.
+*The lead of the sixth climb for cycles in which each leaf passes one kind (sum of two counts m(S) + m(C)) fails for the whole rule:* section 26.
 
 **Conjecture, still open in general:** all runs end if and only if no leaf may pass what it becomes. Proved: without cycles (section 16), for raised copies only (19), for points of kinds 0 and 1 with leaves of kinds 0 to 2 (20).
+
+---
+
+*Seventh climb, 26 December 2026: can chains be infinite? General systems, one row, no tapes.*
+
+## 23. Chains in the whole rule are not chains with raised copies only
+
+Question: can an infinite chain of new points (each made by a leaf that passed the one before) in the whole rule be turned into an infinite run with raised copies only, by keeping one copy at each copy beside? Then section 19 would settle all tables without a loop.
+
+**No, not with one copy, and not with a number of copies fixed in advance.** Chains use several copies of the same row.
+
+1. *Smallest example, 0 → 1 → 0.* Start 2(0), a point of kind 2 with one leaf of kind 0. One call gives n leaves of kind 2 beside each other, n free. From a row of 1, 2, 3, 4 leaves of kind 2 the longest chains are 1, 3, 5, 7 (search, complete for 1 to 3). With one copy kept, the start gives only the leaf 2, and a chain of 1. So one start has chains without a common bound, and no natural number can serve as the count m of section 20.
+2. *The same for the cycle 0 → 1 → 2 → 0, from rows of leaves.* Section 26.
+
+What happens: when the chain leaves a copy, the next member can start from the next copy beside it, while the outer raised copies still hold the whole row. So the finite sets of choices have no bound; what falls is an ordinal.
+
+**Consequence for the strength.** That chains are finite need not have a weak proof. In section 25 a point of kind 2 may hold any forest X of the system, and the count that limits the chains is ω ^ (rank of X).
+
+## 24. Labels from any well-order [Lean, `FoothillLabels`]
+
+**`hydra_wf`.** Buchholz's hydra with labels from any well-order (with a least element): a leaf of label κ takes any smaller label i and copies with it any part of the path whose labels are all greater than i; or it falls away; or it copies beside. All runs end. **`lb_wf`:** if points carry a kind and a label, a leaf of kind k + 1 becomes a point of kind k with any label below N, and leaves pass only points with greater labels than the one they get, all runs end.
+
+So the reduction of section 18 is now a tool in Lean for ordinals: *to show that a rule ends, give a label to each new point, such that leaves pass only points with greater labels.* [Not in Lean: that "no infinite chain" always gives such labels.]
+
+## 25. The cycle 0 → 1 → 0 with contents at kind 2: the table P(1) = {1}, P(2) = {0} ends from every start [Lean, `FoothillWall`]
+
+**`wall_wf`, `wall_tab`.** Kinds 0, 1, 2 for leaves and points; leaves of kind 1 pass kind 1 only, leaves of kind 2 pass kind 0 only. All runs end, from every forest with kinds ≤ 2. This is one of the four tables left open in section 17, now without any condition on the start.
+
+*Proof.* As in section 20, but m is an ordinal. Nothing passes a point of kind 2, so what happens inside it stays inside, and by induction on the forest its contents X have a rank ρ(X). Put
+
+    m(S, 2(X)) = m(S) + ω ^ ρ(X),   m(S, 0(X)) = max(m(S), m(X)),   m(S, 1(X)) = m(S).
+
+A copy beside turns 2(X) into finitely many 2(X′) with ρ(X′) < ρ(X), so m falls. The labels are 2 m + 1 and 2 m as before, now ordinals.
+
+*Strength [hand, upper bound only].* With r points of kind 2 inside each other, the labels are below ordinals that belong to forests with r − 1. So the ranks stay below the limit of a, h(a), h(h(a)), …, where h(a) is the height of the hydra with labels below a. Whether the table gets there is open; if so, it is far above the hydra with finite labels, and it would be the first table here that is.
+
+**The other three tables, {1, 2} / {0}, {1} / {0, 2}, {1, 2} / {0, 2}, with contents at kind 2: open.** Where the proof breaks: leaves inside a point of kind 2 can now get out of it and copy what stands outside into it. So the contents have no rank of their own. In the last table both leaves pass kind 2, and points of kind 2 are a supply: from 2(2 1) the longest chain is 5, from two of them side by side at least 9 (search); in the other three tables it is 3, and 3 or 4.
+
+## 26. The smallest cycle of length three: a number from the leaves of kind 3 is not enough
+
+Each kind of leaf passes one kind: 1 passes 1, 2 passes 2, 3 passes 0 (0 → 1 → 2 → 0).
+
+*A game.* Follow a chain. A new member stands behind a row S, and the outer row of its contents is C. For the next member the two rows change places, and one of them is shortened to the part before the leaf that moves. With copies beside each other, that part may end with copies of the point in which the leaf stood, with smaller contents. The plans of this game are chains if they can be carried out (`scratch/tables-plan.py`; `scratch/tables-siblings.py` carries them out call by call).
+
+| Start 3 2ᵐ 3, m = | 0 | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|---|
+| plan, raised copies only | 3 | 7 | 7 | 7 | 7 | 7 | 7 |
+| plan, one further copy beside | 3 | 9 | 12 | 15 | 18 | 21 | 24 |
+| plan, two further copies | 3 | 24 | 51 | 102 | 201 | 396 | 783 |
+
+Carried out in the real system: 9 for m = 1 and 12 for m = 2 with one further copy. The rest of the last two lines are plans only; for m = 3 with one copy and m = 1 with two the search did not manage to carry them out (limit of 1.5 million words for each member), which decides nothing. (Plans are not always longest: a search finds 12 for m = 1 with one further copy.)
+
+- The number of leaves of kind 3 is 2 everywhere. With raised copies only the chains do not notice the leaves of kind 2; with copies beside they do. So **the sum m(S) + m(C) of counts of leaves of kind 3 cannot be the label**, and this lead is dead for the whole rule. In numbers: after the first call from 3 2 2 3 both counts are at most 1, so the labels 3 (m(S) + m(C)) + place are at most 8, nine values; but the chain that was carried out has eleven members after the first.
+- If the plans can be carried out for every number of copies, chains from 3 2 3 have no common bound, and the label must be an ordinal here too. The growth, about 2ᵐ for two copies and linear for one, points to ωᵐ for 3 2ᵐ 3.
+- No plan ran on without end, for both cycles of length three, m ≤ 6 and up to two further copies.
+
+*What a proof would need:* an ordinal for a position of the game (two rows, the kind to move) that falls with each move for every number of copies, and then the check that calls outside the chain do not raise it.
+
+**State of the conjecture.** "All runs end if and only if no leaf may pass what it becomes": still open. No endless run found. Proved: tables without a cycle; raised copies only; 0 → 1 → 0 from starts with kind 2 at leaves only; and for P(1) = {1}, P(2) = {0} from all starts.
