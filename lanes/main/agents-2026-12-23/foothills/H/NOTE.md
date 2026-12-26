@@ -1,4 +1,6 @@
-# Region H, first climb: sums, and what a small unit does
+# Region H: sums, exponentials and marks, and what a small unit does
+
+First climb: sections 1–8. Second climb: sections 9–13.
 
 Lean: `lean/LogicUnity/CrossRepo/RoadFoothillsSums.lean`. Scripts with logs: `scratch/border.py` (1,011 tests, 0 bad), `scratch/unit.py` (389,542 pairs, 0 bad). Hand proofs have no second reader. No claim of novelty; a short search did not turn up sections 1–3.
 
@@ -18,7 +20,7 @@ For D ⊆ ℕ let M_D consist of all ωs, all ω²n + ωa, and ω²n + ωa + 1 f
 
 So below ω² the picture sets form a chain of type ω + 2: {0}, then w = 1, 2, …, ω, then ω² itself.
 
-## 3. The unit theorem [hand, computed]
+## 3. The unit theorem [Lean for the two maps, see section 9; computed; hand proof read once by the main thread]
 
 **Let M be a set of ordinals closed under addition, with a nonzero finite member, and let k be the number of degrees of members (ω if infinite). Then M has exactly the pictures of ω^k.** So these picture sets form a chain, and each is decidable (Presburger arithmetic with k-tuples).
 
@@ -63,3 +65,58 @@ How this looks at the summit, in short: ONE MEASURE and RECOVER work with finite
 - Outpost 8 of F (one alternation): wild at once (section 6).
 - "The number of residue classes below ω² matters": false, a finite picture cannot say that two members are in different classes (section 2).
 - "Hidden exponents between two degrees matter": false for the same reason (section 3).
+
+# Second climb
+
+Lean: `RoadFoothillsTerms.lean`, `RoadFoothillsExp.lean`, `RoadFoothillsMarks.lean` in `lean/LogicUnity/CrossRepo/`. Script: `scratch/expo.py` (728,318 tests, 0 bad).
+
+## 9. The unit theorem in Lean
+
+`T A` writes A(e) for ω^e in every normal form. It keeps order if A(a)·(n+1) ≤ A(e) for a < e and all allowed coefficients n (`T_lt`), and sums if A of the degree of the second summand swallows the smaller A(a) (`T_add`). Both directions of section 3 are cases:
+
+- `unit_up`: nonzero members t_0, …, t_{k-1} of increasing degree give a copy of ω^k inside the set.
+- `unit_down`: every finite set F of ordinals has a map into ω^k that keeps order and the exact relation x + y = z; k is the number of degrees of nonzero members of F, with 0 always counted.
+
+With a nonzero finite member, 0 is a degree of the set, so the two fit together. The decidability of the pictures of ω^k stays by hand.
+
+## 10. Closed under sums and x ↦ ω^x
+
+Let M be nonempty and closed under both. Pictures now contain the exact graph of x ↦ ω^x. Let k be the number of epsilon numbers in M (ω if infinite).
+
+**M always contains a copy of all nonzero ordinals below ε₀** (`self_copy`, Lean). Choose g ∈ M with g < ω^g, and write g for the exponent 0 at every depth. So no unit is needed here: the operation makes its own.
+
+**Theorem [hand, the map tested].** If M has no epsilon number, or has a member below its first epsilon number, then M has the pictures of ε_k, or of ε_k without 0, according to whether 0 ∈ M. (Here ε_k is the k-th epsilon number, from ε₀ on, and the sup of all ε_n for k = ω.) So there are countably many picture sets, two chains.
+
+*From ε_k into M.* As in `self_copy`, with g below the first epsilon number v_0 of M: if g₀ < v_0 is a member, take ω^{g₀}·2, and if 0 ∈ M take g = 0, which keeps 0 and 1 in place. Send ε_i to the i-th epsilon number v_i of M. Terms over ε_0, …, ε_{i-1} and g stay below v_i.
+
+*From M into ε_k.* Let F ⊆ M be finite and W the set of F and all exponents in normal forms, at every depth, down to epsilon numbers. Define ν on W from below. An epsilon number in F goes to the next ε_j. An epsilon number that is not in F goes to 1 + the largest value so far (0 if there is none). All others go to Σ ω^{ν(e)} c_e. The value of a hidden epsilon number is no epsilon number, but this is not seen: it occurs only as an exponent, and ω^{ν} is above ν. ν is strictly increasing on W, by comparison of normal forms, and `T_lt`, `T_add` with A(e) = ω^{ν(e)} give order and sums; exactness of the graph follows since ν(ω^x) = ω^{ν(x)} for x ∈ W. ∎
+
+**What occurs is decidable [hand].** Let F be a finite set in ε_k, n = |F|. As in section 3, exponents that are no degree of a member can be merged: at most one between two consecutive degrees, with coefficients ≤ n. So at most 2n + 1 exponents are left. Guess the order of W = F ∪ {exponents}, which exponent is 0, which members are epsilon numbers (at most k), and the shape of each normal form. What remains to be chosen are the coefficients. Conditions: order, sums and non-sums in F, each a finite combination of linear conditions over ℕ; and room: if m exponents that are not members lie between consecutive members a < b, then b ≥ a + m + 1. If a and b differ first at an exponent > 0, there is always room; if they differ at 0, this is a linear condition. (Below the first member: the same with the condition b ≥ m.) Every solution is realised from below, with a+1, …, a+m for the hidden exponents. Presburger arithmetic decides whether there is one. ∎
+
+**The wild case is exactly the missing one: all members from an epsilon number on, that number included.** `wild` [Lean]: take all ε₀·q with q ≠ 0, and ε₀·(ωp + a) + 1 with p ≠ 0 and a ∈ D, below ε₁. This is closed under sums and under x ↦ ω^x. ε₀ is singled out by ω^s = s, it swallows the last 1, and no member is as small as 1. So "x and x + s·n are both double for s" says that n is a difference of two members of D. Every set of numbers can be written into such sets: continuum many, an antichain. `wild_range` [Lean]: the same for the range of any h, so with D decidable the pictures can be undecidable.
+
+So the counterpart of the unit is: *a member below the first fixed point.* 0 is enough. (Not every set in the missing case is wild; which ones are was not looked at.)
+
+## 11. Marks, that is, points that look the same from all smaller points, with sums
+
+A set I of members of M is a set of marks if for x < y in I and members a, b < x the sum a + b lies to x as it lies to y.
+
+- **In ω^ξ marks are harmless [hand].** If x ≠ 0 is a mark, not the last one, then x = ω^e: otherwise x = a + b with a, b < x, and the same sum would be y. Conversely any set {ω^e : e ∈ J} is a set of marks. The pictures of (ω^ξ, <, +, I) depend only on the finite words that occur in the line ξ coloured by J, since an increasing map of finitely many exponents that keeps the colour extends to their sums. So there are countably many picture sets, wqo (Higman, Nash-Williams). By section 4 the same holds for every set closed under left differences.
+- **With a unit only they are not** (`marks`, `below`, Lean). For q_1, q_2, … ≥ 2 let M_q contain 0 and all ordinals below ω^ω whose leading coefficient, at degree i ≥ 1, is a sum of copies of q_i and q_i + 1; finite ordinals are free. Mark the least member y_i = ω^i q_i of each degree. A mark swallows every smaller member, so all marks look the same from below. But "some z between a mark y and y + y has z·p = y·(p+1)" holds exactly if p ≥ 2 is one of the q_i. So there are continuum many picture sets with marks, an antichain, while without the marks all of these with infinitely many degrees have the pictures of ω^ω, by the unit theorem.
+- **One mark is enough to destroy wqo:** with one degree i = 1 and q_1 = 2, 3, 4, … this gives an infinite antichain. Whether one mark (or finitely many) can give uncountably many picture sets in a set with a unit is open here; a sketch for one mark points to "countably many", but it is not a proof.
+
+The reason: without marks the unit theorem may replace a member by a multiple. A mark is a second unit, fixed from above and not from below, and multiples of it are no longer free. What saves the case of ω^ξ is that the mark is the least ordinal of its degree and all others of that degree are measured by it.
+
+## 12. The idea for others, second version
+
+There are three levels for a set with operations.
+1. *It contains something as small as the smallest hidden piece* (for sums: a finite member; for x ↦ ω^x: a member below the first fixed point). Then finite pictures are few and decidable.
+2. *Something is singled out and not scalable* (a named point, a mark, a fixed point). Then level 1 is no longer enough: what is singled out needs its own small unit below it, and must itself measure what lies above it in the same degree.
+3. *Closed under left differences.* Then the structure is forced and marks do no harm.
+
+General languages only; nothing here was tried on the cores of the summits.
+
+## 13. Dead ends and what is left
+
+- "A set closed under sums and x ↦ ω^x needs 1 or some unit": false (`self_copy`).
+- Left: finitely many marks with a unit (countable or not); the missing case of section 10; several operations at once (x ↦ ε_x and so on), where one expects a member below the first fixed point of each operation, and nothing was checked.
