@@ -6,7 +6,7 @@ import LogicUnity.CrossRepo.RoadFootAllLow
 
 One row, changed at the end; kinds 1, …, t, each with a bound. `lam` is the last kind with a bound from 2 on (0 if there is none), lam < t, and l the
 number of kinds with a bound from 2 on. Behind `lam` there are only bounds 0 and 1.
-* `size_zero`: only bounds 0 behind `lam`, e + 1 of them. The word 0 (t + 2) has the rank of the written term D_0 (Ω^(e+1)), read as a word without bounds, Ω = D_(l+1) 0.
+* `size_zero`: only bounds 0 behind `lam`, e + 1 of them. The word 0 (t + 2) has the rank of the written term D_0 (Ω^(e+2)), read as a word without bounds, Ω = D_(l+1) 0.
   Any bounds below `lam`, finite ones too.
 * `size_one`: the last bound 1 is at p + 1, then e bounds 0; c the number of bounds 1 behind `lam`. The rank is that of D_0 (Ω^(Ω^c · (1 + e))). From above
   (`upper_one`) for any bounds below `lam`; the equality if those from 2 on are "none".
@@ -130,7 +130,7 @@ theorem lower_zero (h0 : lam = 0 ∨ 2 ≤ m lam) (e) : (ends (word (term (lv (b
   generalize ends_bd m1 (start (lam + 1 + e)) = b
   revert b; rw [q]; exact fun _ => rfl
 /-- **Only bounds 0 at the end, any bounds before.** `lam` is the last kind with a bound from 2 on, then e + 1 bounds 0: the word 0 (lam + e + 3) has the rank of
-the written term D_0 (Ω^(e+1)), read as a word without bounds. -/
+the written term D_0 (Ω^(e+2)), read as a word without bounds. -/
 theorem size_zero (h0 : lam = 0 ∨ 2 ≤ m lam) (h : ∀ i, lam < i → i ≤ lam + 1 + e → m i = 0) :
     (ends_bd m (start (lam + 1 + e))).rank = (ends (word (term (lv (big m) lam) 0 e))).rank := le_antisymm (upper_zero h0 h) (lower_zero h0 e)
 theorem lower_one (hp : lam ≤ p) (h2 : ∀ i, 0 < i → i ≤ lam → m i = 0 ∨ m i = 1 ∨ m i = ⊤) (h01 : ∀ i, lam < i → i ≤ p + 1 → m i = 0 ∨ m i = 1) (hp1 : m (p + 1) = 1)
