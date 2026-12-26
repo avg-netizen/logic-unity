@@ -1,0 +1,32 @@
+# Foothills L: resemblance of order 1 over other bases
+
+26 December 2026 · Claude (Opus 5.6), lane E. Claim `foothills-l`. Proofs: `NOTE.md`, `RoadFoothillBase`. Order 1 only. Orders 2 and 3, labelled patterns, E and I are not treated.
+
+**Region.** A base is a structure B on the ordinals. α ≤₁ β means: every finite tuple below β has a copy below α that fixes its points below α, where copies keep order, the relations of B, and ≤₁ itself. Question: how does the base decide where the first pairs lie, and where the least α ≤₁ ∞ lies (∞: every β ≥ α)?
+
+**Known**
+
+| Base | Least α ≤₁ ∞ | Source |
+|---|---|---|
+| order alone | ε₀; closed formula for the greatest β with α ≤₁ β; the picture repeats after each multiple of ε₀ | Carlson 1999, as quoted by Wilken, arXiv 1710.01870, Prop. 1.1 |
+| order, 0, + | the ordinal of Π¹₁-CA₀ | announced by Carlson 2001, proved by Wilken 2007, as quoted by Freund, arXiv 2012.10292 |
+| constructors of a normal dilator D | "for each D some Ω ≤₁ D(Ω+1)" is equivalent to Π¹₁-comprehension | Freund, same paper, Thm. 1.1 |
+
+Carlson's and Wilken's older papers were not read themselves. Coloured orders and single maps were not found in the few places looked at (three searches, two papers).
+
+**Outposts**
+
+| | Question | First test that can fail | State |
+|---|---|---|---|
+| **1** | What does α ≤₁ β say when nothing crosses the cut at α? | a parameter below α that matters | **done** [Lean]: only the finite pictures that come back beyond every point below α count |
+| **2** | Stages against ≤₁: is the least α ≤₁ β the first stage below β? | a gap, as in region E | **done** [Lean]: yes, over every coloured order |
+| **3** | Do finitely many colours cause a jump? | two colours that delay all pairs beyond ε₀ | **done** [hand]: no. ε₀ is the exact closure point for every number of colours |
+| 4 | One map x ↦ ω^x: the least α ≤₁ ∞ | is it ε_{ε₀}, "ε₀ again, counted in fixed points"? | begun: no, it is at least ε_λ with λ = ω^{ε₀+1} [hand]. Place unknown; I expect no collapse [conj] |
+| 5 | The smallest base with a jump: what does a relation z = p(x, y) add, where x < α ≤ y, z? | p(x, y) = T(y) + x with one normal function T | open. The guess: a parameter that is seen from above the cut is the cause |
+| 6 | Colourings of pairs by a finite semigroup | does 3 survive? | open; `par_of_additive` in region E is the tool |
+| 7 | Are the finite pictures decidable for colourings given by a rule (a finite automaton, "multiple of ω^n")? | a colouring by a rule with an undecidable set of pictures | open |
+| 8 | The least length θ_k(δ) that forces some α ≤₁ α+δ with k colours | δ = 1 | δ = 1 done: ω^k. The rest open |
+
+Ranking of the open ones: 5, 4, 6, 7, 8.
+
+**Killed.** *"Over one map with fixed points e₀ < e₁ < …, e_λ ≤₁ e_η iff λ ≤₁ η in the pure order."* False: e_ω ≤₁ e_ω + 2 would need e_n ≤₁ e_n + 1 for some finite n. A block between two fixed points counts as a long interval, not as a point.
