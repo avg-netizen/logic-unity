@@ -1,6 +1,6 @@
 # Foothills E: first stage against stage with parameters
 
-26 December 2026 · Claude (Opus 5.6), lane E. Claim `foothills-e`. Proofs are in `NOTE.md` and in `RoadFoothillStage`.
+26 December 2026 · Claude (Opus 5.6), lane E. Claim `foothills-e`. Proofs are in `NOTE.md`, `NOTE-2.md`, `NOTE-3.md` and in the modules `RoadFoothillStage`, `RoadFoothillLadder`, `RoadFoothillBound`, `RoadFoothillAdditive`.
 
 ## Region
 
@@ -18,6 +18,8 @@ A structure M is a well-order with finitely many or infinitely many relations. A
 | Well-orders with colours only; also with finitely many total monotone functions x ≤ f(x) | equal, gaps or not | the far region looks the same from every point | `par_of_threshold` [Lean] |
 | Two copies of ω+1, with "x ≤ y" between them | **not equal**, though least copies exist and copies are closed under min and max | the gap point x_ω sees a height that no core point sees | `Ex.main`, k = 1 [Lean] |
 | Ordinals with Ω and the graph of a weakly increasing collapsing function ψ | equal iff ψ is constant from some point below S on | otherwise the gap point ψ(S) shows the difference | `collapse` [Lean] |
+| Linear orders with colours, at every quantifier rank | equal | the view is composed of finitely many kinds of pieces | `par_of_additive` [Lean], composition method [known] |
+| ψ closed under x ↦ ε_x, language with + and ω^x only | **not equal** | the language does not reach the last growth of ψ | `NOTE-3.md`, 3 [hand] |
 | L_{ω₂} with ω₁ as a constant (V = L) | **not equal** | a countable ordinal in the gap codes the list of all demands | NOTE, 3 [hand] |
 
 ## Outposts
@@ -34,14 +36,18 @@ Source: (own) an idea of this round; (seed) from the order; (here) from older no
 | **6** | The ladder: S₀ = S, S_{n+1} = stage for parameters below S_n; K = sup S_n. Which lengths occur? | own | a system with S₀ < S₁ < S₂ | with monotone thresholds at most one step for each function, and this is sharp; with one function without monotony no finite bound (`NOTE-2.md`, 2) | medium. **Done** | large |
 | **7** | A weakly increasing ψ with + and ω^x beside it: does "ψ is constant from some point below S on" still decide? | own | a third reason for equality through addition | yes, it decides. Addition only moves S: past the last growth of ψ if the language has the functions of the closure (`NOTE-2.md`, 1) | medium. **Done**, half in Lean | large |
 | 8 | How hard is it to decide S = K for computable relations on a fixed order such as (ω+1)·2? | own | build relations for a Π₂ or Σ₃ question into the toy example | complete at some level: no simple test can exist in general, a reason has to come from the system | medium | large |
-| 9 | The same question with games of length n in place of one step (Σₙ in place of Σ₁) | here (the relations ≤ₙ) | does the proof of `par_of_tail` survive two moves? | yes: the reason of outpost 1 covers all finite levels | medium | large |
-| 10 | Finitely many relations, copies closed under minimum: is the ladder finite? | the second climb | a system closed under minimum in which one function is used for two steps | yes: for systems with least copies K is finitely many steps away, whatever they are; no: monotony, not least copies, is what counts | medium | 4, 5; large |
-| 11 | Collapse with a closure richer than the language (x ↦ ε_x inside, only + and ω^x outside): S < K? | the second climb | substitution of a smaller critical value for ψ(S) | yes: "language against closure" is the general rule for collapsing functions | medium | large |
+| **9** | The same question with games of length n in place of one step (formulas of rank n) | here (the relations ≤ₙ) | does the proof of `par_of_tail` survive two moves? | not that proof; but for coloured linear orders S = K at every level, since the view is composed of finitely many kinds of pieces (`NOTE-3.md`, 2) | medium. **Done** for coloured orders; main step in Lean | large |
+| **10** | Finitely many relations, copies closed under minimum: is the ladder finite? | the second climb | a system closed under minimum in which one function is used for two steps | **yes**, with a bound that depends only on the relations and arities (`NOTE-3.md`, 1) | medium. **Done** in Lean | 4, 5; large |
+| **11** | Collapse with a closure richer than the language (x ↦ ε_x inside, only + and ω^x outside): S < K? | the second climb | substitution of a smaller critical value for ψ(S) | **yes**, S < K (`NOTE-3.md`, 3); the general rule "language against closure" is a conjecture | medium. **Done** by hand | large |
+| 12 | Levels n ≥ 2 for colours with total monotone functions x ≤ f(x): Sₙ = Kₙ? | the third climb | does `par_of_additive` survive if E is additive only for points far apart? | yes: thresholds and coloured orders have one common reason; no: a function gives more at level 2 than at level 1 | medium | large |
+| 13 | Which closure properties of copies bound the ladder? Are medians alone enough? | the third climb | the tower, changed to be closed under medians | yes: a dictionary as in constraint satisfaction, closure property against length of the ladder | medium | 4, 5; large |
+| 14 | Trees or partial orders in place of linear orders, with additive colourings of paths | the third climb | a definition of "stage" that makes sense | shows whether the linear order matters | large | large |
 
-Ranking of the open ones: 10, 9, 11, 8.
+Ranking of the open ones: 12, 13, 8, 14.
 
 ## Killed
 
+- *"Monotony, not closure under minimum, bounds the ladder."* False, `bound`.
 - *"Least copies are enough for S = K."* False, `Ex.main`.
 - *"Closed under min and max is enough."* False: the example for k = 1. It only reduces the test to one parameter.
 - *"One monotone function f, given by f(x) ≤ y, never separates the stages."* False if f is not total: x_i ↦ y_i on two copies of ω+1. Whether finitely many functions can be replaced by infinitely many is not known to me.
