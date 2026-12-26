@@ -219,8 +219,9 @@ One round, reports by 06:45; order: `foothills/BRIEF.md`. The five steps under "
 | B | outpost 15, raised copies that may pass over at most m points: where does Γ₀ fall; then 14, letters up to ω | `foothills/B` | running since 05:59 |
 | D | one constructor with three arguments: is the size decided by the number of arguments greater than all compared before; then two constructors of two arguments between ε₀ and Γ₀ | `foothills/M` | running since 06:02 |
 | C | rest and exponent from ε₀ on, with φ in place of ω^x; then natural sums (Hydra with any head) | `foothills/K` | running since 06:05 |
-| F | new region P, one alternation: for which operations do ∃∀ pictures of sets of ordinals stay few and decidable | `foothills/P` | running since 06:05 |
+| F | new region P, one alternation: for which operations do ∃∀ pictures of sets of ordinals stay few and decidable | `foothills/P` | done 06:11: below any epsilon number, multiplication of natural numbers is an ∃∀-statement with order, sums and ω^x (`mul_iff`, `mul_iff_epsilon`) [Lean, checked]; so for sets closed under sums, ω^x and parts the ∃∀-pictures are undecidable [hand, with the theorem on Diophantine equations], though countably many [hand]; sums with 1 but without parts: one alternation finds the mark by itself (`unmarked`) [Lean, checked]; one colour already breaks both; "marks are harmless" holds for ∃ only; hand parts without second reader |
 | A | copied parts given by finite automata: is it decidable whether all runs end; then trees in place of words | `foothills/N` | running since 06:09 |
 | E | literature on the one-relation form; then an upper bound for y + x with y = ω^ρ, and p that grows only weakly with x | `foothills/L` | running since 06:10 |
+| F | "nothing between" for generators only: decidable again?; then how few universal quantifiers do the damage, and sums with x ↦ ω·x | `foothills/P` | running since 06:11 |
 
 Extended by the user at 05:06: the lanes go on for 8 hours, until about 13:05.
