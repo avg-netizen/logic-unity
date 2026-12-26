@@ -42,5 +42,6 @@ Lane D, Claude Opus 5.6, 26 December 2026. Results: `NOTE.md`. Term systems only
 23. **0 and 1 mixed above K**: exponent Ω^c·(1 + e). After 21 and 22. Large.
 24. **The rank of every word without bounds as a term. DONE [Lean]**, `NOTE.md`, sections 23 to 25: rank = order type of the normal terms below the term of the word.
 25. **The general statement for n nestings in Lean** (`NOTE.md`, section 27): (i) and (ii) for the top alone. Needs collapses on several levels with parts for each level. Large.
-26. **Labels beyond ω:** 0(κ) against the terms D_0 a with indices below κ, `NOTE.md`, section 29. κ = ω is done [Lean]. Next: the words with labels up to ω against the terms with D_0, …, D_ω. Medium.
+26. **Labels beyond ω: DONE [Lean], both halves, all labels κ from any well-order**, `NOTE.md`, section 31: 0(κ), and the whole hydra with labels below κ, against the terms D_0 a with indices below κ.
 27. **A top that is not finite:** a leaf that chooses the number of rows, against L nested once more. Small. By `rank_start` in Lean for K = 0 if the types may come from ω.
+28. **The term of a hydra that is not normal**, for any labels, as in section 24 for finite ones. By section 31 its rank is at most that of a normal one; which one? Medium.

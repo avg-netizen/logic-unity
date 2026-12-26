@@ -485,3 +485,44 @@ At most 8 points, less for some lists.
 ## 30. Checks of the eighth climb
 
 Lean: official build here of `RoadFootRowsTuple` (with `RoadFootDiag`) and `RoadFootLabel`, in no root file, no sorry. Axioms of the theorems named in sections 27 to 29 (printed on the T14): propext, Classical.choice, Quot.sound. Two conditions were changed while proving: for lim one needs p < f n, not p ≤ f n (otherwise only one copy of the last point below is reached); and the parts of an element may also be 0. The sizes in the table of section 28 rest on sections 2 and 3, which are by hand.
+
+## 31. Every label: 0(κ) has exactly the size of the terms D_0 a with indices below κ [Lean]
+
+This proves the statement expected at the end of section 29, both halves, for labels from **any** well-order with a least element ⊥, successors and limits alike. A *normal sum* is a falling sum of Buchholz's terms D_0 a in normal form, indices from the well-order.
+
+> - **`rank_eq`: read a normal sum as a hydra (lane N's `FoothillLabels.St`). Its rank is the order type of the normal sums below it.**
+> - **`rank_leaf`: for every label κ > ⊥, the point ⊥ with only the leaf κ in it has as rank the order type of all normal sums with all indices below κ.**
+> - **`height`: the hydra with all labels below κ has this same height**, taken over all its forests, normal or not, with any labels at the ground. `height_all`: so it is for all labels of a well-order without a greatest one.
+> - `sums_wf`: the normal sums over any well-order are well-ordered.
+> - `type_omega`: for κ = ω the order type is the one of section 29, which was reached there through lane C's values.
+
+[literature] The order types are ψ₀(Ω_κ), for κ ≥ 1 as an ordinal. The names are not in Lean.
+
+**The answer to the question of section 29: nothing is needed in place of the closing at a limit.** No collapsing function, no values and no fundamental sequences are used. There are three facts about terms as written:
+
+1. *Calls fall* (`call_lt`). Clear from the order: index first, then contents.
+2. *Calls with greatest reach keep normal sums normal* (`call_nrm`). Let U be the contents of a point of index k before the call and U' after it. One shows for every c with U' ≤ c ≤ U: each h in G_k(U') is below c, or at most some element of G_k(c). Suppose now that some g in G_k(U') has g ≥ U', and take the smallest one in size. Put c = g and h = g: then G_k(g) has an element ≥ g, which is in G_k(U') too and smaller in size. Contradiction.
+3. *Each smaller normal sum s is passed by one call* (`pass`). Follow s along the path to the last leaf. Where they part, s has a point of some index i < κ. **The call takes just this i.** That s is normal bounds the contents of this point, and by induction on their size a finite number of copies is enough. At a limit κ nothing changes: the term itself says which i to take.
+
+From 1 to 3 and `hydra_wf` one gets the well-order of the normal sums and the ranks at once.
+
+*Free reach.* `St` lets a leaf copy a shorter part of the path. Such calls can leave the normal sums, e.g. 0(2(1(0(2)) 1)) → 0(2(1(0(2)) 0(1(0(2))))). They do not raise the rank: `RoadFootIndexReach.sim`, the argument of `RoadFootReachMono` for any labels.
+
+*For finite labels* this is a second and shorter way to the ranks of the normal words without bounds (sections 23 to 25), without collapses. It does not give the term of a word that is not normal.
+
+*Program* (`scratch/labels.py`), labels 0, 1, 2, ω, ω + 1 in the terms, results also with 3: all normal terms D_0 a up to a size, calls with greatest reach, up to 6 or 7 copies.
+
+| points | terms | not falling | not normal | next smaller term not passed |
+|---|---|---|---|---|
+| ≤ 5 | 1,991 | 0 | 0 | 0 |
+| ≤ 6 | 16,839 | 0 | 0 | 0 |
+
+With shorter reach (terms with ≤ 6 points, one copy): 12,878 results, 1,168 of them not normal.
+
+*Not shown:* the rank of a single hydra that is not normal, as a term (for finite labels: section 24); κ = ⊥ (the leaf ⊥ in a point ⊥ has rank ω).
+
+**For another agent:** *to find the ranks of a rewriting system on terms with a normal form, no ordinals are needed: show that calls fall, that they keep the normal form, and that every smaller normal term is passed by one call. For the second, take the smallest counterexample in size and compare it with itself.*
+
+## 32. Checks of the ninth climb
+
+Lean: official build here of `RoadFootIndexHeight` (with `RoadFootIndex`, `RoadFootIndexReach`, `RoadFootIndexRank`), in no root file, no sorry. Axioms of the theorems named in section 31 (printed on the T14): propext, Classical.choice, Quot.sound.
