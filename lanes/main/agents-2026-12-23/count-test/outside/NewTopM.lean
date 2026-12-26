@@ -365,7 +365,7 @@ theorem ntop_mod : ModM (topS N (Tp N X) d) := by
       obtain ⟨p1, p2⟩ := ntop_star hp hh
       have ah := (hs.upR2 hN.laws k)
       have hb : (topS N (Tp N X) b).R2 h b := .inr ⟨rfl, .inr ⟨h, hh, .inl rfl⟩⟩
-      exact ⟨ref2_tr dR hR (ntop_fre hp) ah hb q1 p1, fun W hT hP hco => p2 W hT (fun x hx => hR.lin.tr _ _ _ (hP x hx) (hR.laws.s2 _ _ ah).2.2) (q2 W hT hP hco)⟩
+      exact ⟨ref2_trans_M dR hR.laws hR.lin ah hb q1 p1, fun W hT hP hco => p2 W hT (fun x hx => hR.lin.tr _ _ _ (hP x hx) (hR.laws.s2 _ _ ah).2.2) (q2 W hT hP hco)⟩
   exact ⟨dR, hR, g3, wf, ntop_fre hp, cert, good_ref dR hR wf (ntop_fre hp) (fun v hv => by obtain ⟨a, b, e, k⟩ := cert; exact k.cert hv) r1 r2, r2⟩
 end top
 

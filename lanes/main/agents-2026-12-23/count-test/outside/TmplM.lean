@@ -2,8 +2,8 @@ import LimM
 
 /-! Not part of our library: this file needs modules of outside projects, which are only in the sandbox on the T14.
 
-**Complete templates, in a model of ACA₀** (compare `tmpl`, `tmpl_rea`, `legal_of_real`, `ref2_trans`). A complete template of finitely many points G over F has all facts of S on G as its
-relations. Then: a template that is realized in a model is legal over the parts below it (`TkD.leg`), and relation 2 reflects along compositions (`ref2_tr`). -/
+**Complete templates, in a model of ACA₀** (compare `tmpl`, `tmpl_rea`, `legal_of_real`). A complete template of finitely many points G over F has all facts of S on G as its
+relations. Then: a template that is realized in a model is legal over the parts below it (`TkD.leg`). -/
 namespace QiOutside
 
 open Pat
@@ -163,93 +163,5 @@ theorem TkD.leg (k : TkD S d G w F U V₀) (hS : ModM S) (hN : GdM N) (hD : DnS 
       fun x y q => h.upR2 hN.laws q, hE, fl, fun a b _ _ q => hS.r1 _ _ q, fun a b _ q => hS.r2 _ _ q⟩
   · exact ⟨dt_rn k.w3, fun x hx => k.wx (h.sub _ hx), fun x hx => ⟨r.E x hx, GH _ (k.wG hx)⟩, r.lt, r.r1, r.r2, r.rx, fun _ _ => trivial, fun _ _ _ => trivial⟩
 
-/-- **Relation 2 reflects along compositions** (compare `ref2_trans`). -/
-theorem ref2_tr (hD : DnS S) (hS : GdM S) (Fr : Fre S) (hah : S.R2 a h) (hhb : S.R2 h b) (h1 : Ref2 S a h) (h2 : Ref2 S h b) : Ref2 S a b := by
-  have LS := hS.lin
-  have hW := hS.laws
-  obtain ⟨-, hE, ahl⟩ := hW.s2 _ _ hah
-  obtain ⟨-, bE, hbl⟩ := hW.s2 _ _ hhb
-  intro W f hT hP df r hb H hH
-  have s2 := hD.lt
-  obtain ⟨F₀, hF₀⟩ := pm_ex W
-  obtain ⟨U₀, hU₀⟩ := tg_ex W
-  obtain ⟨A₂, hA₂⟩ := sep_ex (R := fun y => f y = h ∨ S.lt h (f y)) (by dn) (Ops.cp 1 W)
-  obtain ⟨A₁, hA₁⟩ := sep_ex (R := fun y => S.lt (f y) h) (by dn) (Ops.cp 1 W)
-  obtain ⟨F, hF⟩ := uni_ex F₀ (mp f A₁)
-  have Fl : ∀ x, Ops.mem x F → S.lt x h := fun x hx => ((hF x).1 hx).elim (fun q => LS.tr _ _ _ (hP x ((hF₀ x).1 q)) ahl) fun q => by
-    obtain ⟨y, p, rfl⟩ := (im_iff df _ _).1 q; exact ((hA₁ y).1 p).2
-  have side : ∀ y, nw W y → Ops.mem y A₁ ∨ Ops.mem y A₂ := fun y hy => by
-    rcases LS.tot (f y) h (r.E y hy) hE with q | q | q
-    · exact .inr ((hA₂ y).2 ⟨hy, .inl q⟩)
-    · exact .inl ((hA₁ y).2 ⟨hy, q⟩)
-    · exact .inr ((hA₂ y).2 ⟨hy, .inr q⟩)
-  obtain ⟨d, G, w, V₀, k, hG⟩ := tkd_ex (A := A₂) hD LS Fr df F (mp (mp f) U₀) (fun x hx => r.E x ((hA₂ x).1 hx).1) (fun x hx => (LS.s _ _ (Fl x hx)).1) fun x y hx hy => lt_le' LS (Fl x hx) ((hA₂ y).1 hy).2
-  have Gh : ∀ x, Ops.mem x G → le' S h x := fun x hx => by obtain ⟨y, q, rfl⟩ := (hG x).1 hx; exact ((hA₂ y).1 q).2
-  have FG : ∀ y, nw W y → Ops.mem (f y) F ∨ Ops.mem (f y) G := fun y hy => (side y hy).imp (fun q => (hF _).2 (.inr (mem_im df _ _ q))) fun q => (hG _).2 ⟨y, q, rfl⟩
-  have FG' : ∀ x, Ops.mem x F₀ ∨ Ops.mem x (mp f (Ops.cp 1 W)) → Ops.mem x F ∨ Ops.mem x G := fun x hx => hx.elim (fun q => .inl ((hF x).2 (.inl q))) fun q => by
-    obtain ⟨y, p, rfl⟩ := (im_iff df _ _).1 q; exact FG y p
-  obtain ⟨B, hB⟩ := mem_ex.2 F a
-  obtain ⟨g, ⟨dg, rg, gb⟩, mk⟩ := h2 V₀ (rn w G) (k.tw LS) (fun x hx => Fl x (k.pm LS hx)) (dt_rn k.w3) (k.rl LS) (fun x hx => by
-    obtain ⟨y, q, e⟩ := (hG _).1 (k.wG hx)
-    rw [← e]; exact ⟨((hA₂ y).1 q).2, (hb y ((hA₂ y).1 q).1).2⟩) B fun x hx => ((hB x).1 hx).elim (Fl x) fun e => e ▸ ahl
-  obtain ⟨θ, dθ, θ2, θ1, K⟩ := k.kp LS dg rg fun x y hx hy => (gb y hy).2 x ((hB x).2 (.inl hx))
-  have θF : ∀ x, Ops.mem x F → θ x = x := K.fx
-  have low : ∀ {x y}, Ops.mem x F ∨ Ops.mem x G → Ops.mem y F → S.lt x y → Ops.mem x F := fun {x y} hx hy q => hx.resolve_right fun p => LS.irr _ (lt_le' LS (LS.tr _ _ _ q (Fl y hy)) (Gh x p))
-  have θlt : ∀ {x y}, Ops.mem x F ∨ Ops.mem x G → Ops.mem y F ∨ Ops.mem y G → S.lt x y → S.lt (θ x) (θ y) := fun {x y} hx hy q => hy.elim (fun hy => by rw [θF x (low hx hy q), θF y hy]; exact q) fun hy => K.lt _ _ hx hy q
-  have θh : ∀ x, Ops.mem x F ∨ Ops.mem x G → S.lt (θ x) h := fun x hx => hx.elim (fun hx => by rw [θF x hx]; exact Fl x hx) fun hx => by rw [θ1 x hx]; exact (gb _ (k.wm LS hx)).1
-  have θE : ∀ x, Ops.mem x F ∨ Ops.mem x G → S.E (θ x) := fun x hx => (LS.s _ _ (θh x hx)).1
-  have xE : ∀ x, Ops.mem x F ∨ Ops.mem x G → S.E x := fun x hx => hx.elim (k.FE x) (k.GE x)
-  have K' : Kp S S F₀ (mp f (Ops.cp 1 W)) (mp (mp f) U₀) θ := by
-    refine ⟨fun x hx => θF x ((hF x).2 (.inl hx)), fun x hx => θE x (FG' x (.inr hx)), fun x y hx hy q => θlt (FG' x hx) (FG' y (.inr hy)) q, fun x s hx hs hs' q => ?_, fun x y hx hy q => ?_⟩
-    · have hs' := fun i hi => FG' _ (hs' i hi)
-      obtain ⟨xE', p, ll⟩ := hW.s1 _ _ q
-      rcases FG' x (.inr hx) with hx | hx
-      · rw [θF x hx]
-        by_cases all : ∀ i, below i (Ops.ln s) → Ops.mem (Ops.gt s i) F
-        · rw [mp_id dθ fun i hi => θF _ (all i hi)]; exact q
-        · push Not at all
-          obtain ⟨i, hi, ni⟩ := all
-          obtain ⟨z₀, z1, z2, -⟩ := sg_pl (Ops.gt s i)
-          have z0l : below z₀ (Ops.ln s) := by
-            rcases num_tri z₀ i with q | q | q
-            · exact lt_tr _ _ _ q hi
-            · exact q ▸ hi
-            · exact absurd q (z1 _)
-          have le : LE S.lt (Ops.sg h) s := by
-            refine LE_sg z1 z0l ?_
-            have u := Gh _ ((hs' i hi).resolve_left ni)
-            rcases hd_max p ⟨z₀, z1, z0l, rfl⟩ hi with e | e
-            · rw [← e]; exact u
-            · exact .inr (u.elim (fun u => u ▸ e) fun u => LS.tr _ _ _ u e)
-          have xh := hW.cutR LS q (Fl x hx) le
-          refine hW.btw _ _ _ xh ⟨fun j hj => ?_, fun i j hj hij => ?_⟩ ?_ (.inr (LL_hd fun j hj => ?_))
-          · rw [mp_ln dθ] at hj; rw [mp_gt dθ _ hj]; exact θE _ (hs' j hj)
-          · rw [mp_ln dθ] at hj; rw [mp_gt dθ _ hj, mp_gt dθ _ (lt_tr _ _ _ hij hj)]
-            exact (p.2 i j hj hij).imp (congrArg θ) (θlt (hs' j hj) (hs' i (lt_tr _ _ _ hij hj)))
-          · have := mp_LL (r' := S.lt) dθ (fun i hi hi' q => θlt (by rw [gt_sg _ _ hi]; exact .inl hx) (hs' i hi') q) ll
-            rwa [mp_sg dθ, θF x hx] at this
-          · rw [mp_ln dθ] at hj; rw [mp_gt dθ _ hj]; exact θh _ (hs' j hj)
-      · refine K.r1 _ _ hx (hs.imp_right fun ⟨g', hg', e⟩ => ⟨g', ?_, e⟩) hs' q
-        refine (FG' g' (.inr hg')).resolve_left fun p => LS.irr _ (lt_le' LS (LS.tr _ _ _ (LL_sg.1 (e ▸ ll)) (Fl g' p)) (Gh x hx))
-    · have hx := FG' x hx
-      have lt := (hW.s2 _ _ q).2.2
-      rcases FG' y (.inr hy) with hy | hy
-      · rw [θF x (low hx hy lt), θF y hy]; exact q
-      · exact K.r2 _ _ hx hy q
-  have r' := full_copy hT r df dθ (fun x => (hF₀ x).2) (fun x hx => mem_im df _ _ hx) (fun x u q => (im_iff (dt_mp df) _ _).2 ⟨u, (hU₀ u).2 ⟨x, q⟩, rfl⟩) K'
-  have ge : ∀ x, nw W x → le' S a (θ (f x)) := fun x hx => by
-    rcases FG x hx with p | p
-    · rw [θF _ p]; exact (hb x hx).1
-    · rw [θ1 _ p]; exact .inr ((gb _ (k.wm LS p)).2 a ((hB a).2 (.inr rfl)))
-  obtain ⟨f', c, mk'⟩ := h1 W _ hT hP (dt_comp dθ df) r' (fun x hx => ⟨ge x hx, θh _ (FG x hx)⟩) H hH
-  refine ⟨f', c, fun x hx q => mk' x hx ?_⟩
-  show S.R1 (θ (f x)) (Ops.sg h)
-  rcases FG x hx with p | p
-  · rw [θF _ p]; exact hW.cutR LS q (Fl _ p) (.inr (LL_sg.2 hbl))
-  · rw [θ1 _ p]
-    have := mk _ (k.wm LS p)
-    rw [k.wg LS p] at this; exact this q
-
 #print axioms TkD.leg
-#print axioms ref2_tr
 end QiOutside
