@@ -1,0 +1,17 @@
+[0, None, None] -> 2 kinds without bound: 8964 ranks; not increasing 0
+[0, 0, None] -> 1 kinds without bound: 8404 ranks; not increasing 0
+[None, 0, None] -> 2 kinds without bound: 9541 ranks; not increasing 0
+[0, None, None, None] -> 3 kinds without bound: 23655 ranks; not increasing 0
+[0, 0, None, None] -> 2 kinds without bound: 21945 ranks; not increasing 0
+[0, None, 0, None] -> 2 kinds without bound: 22825 ranks; not increasing 0
+[None, 0, 0, None] -> 2 kinds without bound: 23937 ranks; not increasing 0
+[0, 0, 0, None] -> 1 kinds without bound: 21110 ranks; not increasing 0
+[None, 0, None, None] -> 3 kinds without bound: 24780 ranks; not increasing 0
+[0, None] 20000 random words, up to 13 letters; neighbours in the order that the map does not keep: 0
+[0, 0, None] 20000 random words, up to 13 letters; neighbours in the order that the map does not keep: 0
+[0, None, None] 20000 random words, up to 13 letters; neighbours in the order that the map does not keep: 0
+[None, 0, None] 20000 random words, up to 13 letters; neighbours in the order that the map does not keep: 0
+[0, None, 0, None] 20000 random words, up to 13 letters; neighbours in the order that the map does not keep: 0
+[0, 0, None, 0, None] 20000 random words, up to 13 letters; neighbours in the order that the map does not keep: 0
+(1, none) -> 18243 ranks; not increasing 0 ; images not values 0
+(1, none) -> 5620 ranks; not increasing 0 ; images not values 0

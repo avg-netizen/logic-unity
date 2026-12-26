@@ -1,0 +1,28 @@
+[1] 6000 random words up to 13 letters: not down 0 ; gap 0
+[2] 6000 random words up to 13 letters: not down 0 ; gap 0
+[3] 6000 random words up to 13 letters: not down 0 ; gap 0
+[None, 1] 6000 random words up to 12 letters: not down 0 ; gap 0
+[None, 2] 6000 random words up to 12 letters: not down 0 ; gap 0
+[0, None, 2] 6000 random words up to 12 letters: not down 0 ; gap 0
+[1, None] 6000 random words up to 12 letters: not down 0 ; gap 0
+[0] L=7 K=8: 9524 words, 2422 ranks; not down 0, left out 0
+[1] L=8 K=9: 52787 words, 11754 ranks; not down 0, left out 0
+[2] L=8 K=9: 52787 words, 11831 ranks; not down 0, left out 0
+[3] L=8 K=9: 52787 words, 11832 ranks; not down 0, left out 0
+[1, None] L=7 K=8: 62040 words, 18243 ranks; not down 0, left out 0
+[None, 2] L=6 K=7: 8220 words, 3087 ranks; not down 0, left out 0
+[0, None, 2] L=5 K=6: 2856 words, 1255 ranks; not down 0, left out 0
+[None, None, 2] L=5 K=6: 2856 words, 1346 ranks; not down 0, left out 0
+[1] 5000 random words up to 14 letters: not down 0 ; gap 0
+[2] 5000 random words up to 14 letters: not down 0 ; gap 0
+[3] 5000 random words up to 14 letters: not down 0 ; gap 0
+[4] 5000 random words up to 14 letters: not down 0 ; gap 0
+[None, 1] 5000 random words up to 14 letters: not down 0 ; gap 0
+[None, 2] 5000 random words up to 14 letters: not down 0 ; gap 0
+[None, 3] 5000 random words up to 14 letters: not down 0 ; gap 0
+[0, None, 1] 5000 random words up to 14 letters: not down 0 ; gap 0
+[0, None, 2] 5000 random words up to 14 letters: not down 0 ; gap 0
+[None, None, 2] 5000 random words up to 14 letters: not down 0 ; gap 0
+[1, None] 6000 random words up to 14 letters: not down 0 ; gap 0
+[1, None] 6000 random words up to 14 letters: not down 0 ; gap 0
+[1, None] 6000 random words up to 14 letters: not down 0 ; gap 0
