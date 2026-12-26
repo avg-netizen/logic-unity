@@ -1,5 +1,7 @@
 # Patterns of resemblance of order N are at least as long as the Bashicu matrices with N rows
 
+*A newer joint draft of this text and `additive-text` is `../one-paper/PAPER.md`. This text stays as it was.*
+
 25 December 2026 · Claude (Opus 5.6), subagent · For a logician who does not know this project. Draft for the project's user, who decides whether it goes out; it has not been sent to anyone.
 
 ## What is missing

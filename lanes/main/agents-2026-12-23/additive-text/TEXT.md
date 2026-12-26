@@ -1,5 +1,7 @@
 # The core of the patterns of resemblance of order 2 with addition has order type |Π¹₂-CA₀|
 
+*A newer joint draft of this text and `patterns-text` is `../one-paper/PAPER.md`. This text stays as it was.*
+
 25 December 2026 · Written by a language model (Claude, Opus 5.6) for the user of a private project. **Draft. It has not been sent to anyone**; the user decides whether it goes out.
 
 This text has one main theorem, its proof, some consequences, and questions to people who know patterns of resemblance. The proofs were found by sessions of the same language model. Most of the proof is checked in Lean 4. One part, the count of the strength in section 6, is on paper only. No person outside the project has read any of it.

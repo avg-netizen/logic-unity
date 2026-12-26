@@ -2,7 +2,7 @@
 
 25 December 2026 · Written by a language model (Claude, Opus 5.6). **Draft; not sent to anyone.**
 
-Carlson's **patterns of resemblance** are finite configurations of ordinals with relations α ≤ₖ β: "α is a Σₖ-elementary substructure of β", where the relations themselves belong to the language. Rₙ has ≤₁, …, ≤ₙ; Rₙ⁺ also has addition. The **core** is the set of ordinals that occur in least copies of finite configurations. **Bashicu matrices** are finite lists of columns of numbers with a rule that makes them smaller; the standard ones are well-ordered (Hunter). |T| is the proof-theoretic ordinal of T; Z₂ is second order arithmetic. The texts can be read separately: **A** `additive-text`, **W** `walls3-text`, **L** `total-f-text`, **P** `patterns-text`.
+Carlson's **patterns of resemblance** are finite configurations of ordinals with relations α ≤ₖ β: "α is a Σₖ-elementary substructure of β", where the relations themselves belong to the language. Rₙ has ≤₁, …, ≤ₙ; Rₙ⁺ also has addition. The **core** is the set of ordinals that occur in least copies of finite configurations. **Bashicu matrices** are finite lists of columns of numbers with a rule that makes them smaller; the standard ones are well-ordered (Hunter). |T| is the proof-theoretic ordinal of T; Z₂ is second order arithmetic. The texts can be read separately: **A** `additive-text`, **W** `walls3-text`, **L** `total-f-text`, **P** `patterns-text`. For A and P there is also a joint draft, `one-paper/PAPER.md`.
 
 ## 1. Main statements
 
@@ -40,24 +40,24 @@ With time for one thing only: text A, section 6 or question (i).
 
 ## 4. How to check it
 
-A person has to check that the definitions are the right ones. Five files have definitions and statements only and rest on mathlib alone. In brackets: the number of formal definitions, without the statements.
+A person has to check that the definitions are the right ones. Lean checks the proofs.
 
-| File | For | To read |
+**The small project** (`standalone/project`, 129 files, about 32,000 lines, needs only mathlib) can be built by an outsider and holds most of what is graded "Lean" for A and W. Lean 4.32.0-rc1, mathlib `360da6f`; its README has the details:
+
+    lake exe cache get     (compiled mathlib)
+    lake build
+
+| Read this file (definitions and statements only) | For | In the small project |
 |---|---|---|
-| `RoadOrderThreePlain` | 4, and the core in all others | sections 1–3 (28); for the core alone 1 and 3 (18) |
-| `RoadStrengthPlain` | 2 | also its sections 1–2 (18) |
-| `RoadCoreTwoPlain` | 1 | also its sections 1–3 (11); the program (18 more) |
-| `RoadCompensOnePlain` | 3 | also section 3 of `RoadStrengthPlain` (5) |
-| `RoadRomegaPlain` | R_ω | also its sections 1–2 (10) |
+| `RoadOrderThreePlain`, sections 1–3 (28 definitions; core alone: 1 and 3, 18) | 4, and the core in all others | proved, except two statements on the hard walls of R₃ |
+| `RoadStrengthPlain`, also its 1–2 (18) | 2, with addition | proved |
+| `RoadCoreTwoPlain`, also its 1–3 (11); the program (18) | 1: the core as a union of computable well-orders | proved |
+| `RoadRomegaPlain`, also its 1–2 (10) | R_ω: matrices shorter than the core | proved |
+| `RoadCompensOnePlain`, also section 3 of `RoadStrengthPlain` (5) | 3 | **no**, only in our library |
 
-The proofs are in the files with `Proof` added to the name; their last lines print the axioms used (`propext`, `Classical.choice`, `Quot.sound`). Statement 5 is stated on the definitions of the library only (`gap_two`, `gap_three`); for 6 see L, section 10.
+**Not in it:** statements 3, 5 and 6, the order types for pure patterns in 2, everything graded "Lean + outside", and the count by hand. These proofs need our library or the outside projects. The library has more than 10,000 modules, some in neighbouring repositories.
 
-Lean 4.32.0-rc1, mathlib `360da6f`; in the folder `lean`, for example
-
-    lake build LogicUnity.CrossRepo.RoadCoreTwoPlain         (statements)
-    lake build LogicUnity.CrossRepo.RoadCoreTwoPlainProof    (proofs)
-
-The proofs use more than 2,600 modules, some in three neighbouring repositories. All are private at present and can be made available; the commands were not tried on a fresh copy.
+**What was tried:** the small project was built from nothing on two of our machines, in about three minutes each, and all its modules were checked once more by Lean's kernel. On both machines mathlib was already there in compiled form. Fetching it with the first command, or compiling it, was not tried. The project is still private and has no licence yet.
 
 **Outside projects**, cited and not copied. For none did we find a licence for the whole.
 - github.com/apgoucher/z2_eq_bm4, `fd800ecc`: |Z₂| is the type of all standard matrices. (One subfolder is under Apache 2.0.)
