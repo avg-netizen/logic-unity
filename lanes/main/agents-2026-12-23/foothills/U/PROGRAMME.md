@@ -1,6 +1,6 @@
 # Region U: a list for order 1
 
-26 December 2026, lane F. Claim `foothills-u`. Order 1 only; orders 2 and 3, labelled patterns, E and I are not treated. Proofs in `NOTE.md`, `NOTE-2.md`, `NOTE-3.md`; Lean: `RoadFoothillsMinimal`, `-Powers`, `-Slots`, `-Sharp`, `-Height`, `-Heads`, `-Sums`, `-Few`.
+26 December 2026, lane F. Claim `foothills-u`. Order 1 only; orders 2 and 3, labelled patterns, E and I are not treated. Proofs in `NOTE.md`, `NOTE-2.md`, `NOTE-3.md`, `NOTE-4.md`; Lean: `RoadFoothillsMinimal`, `-Powers`, `-Slots`, `-Sharp`, `-Height`, `-Heads`, `-Sums`, `-Few`, `-Steady`.
 
 | Question | Answer | Grade |
 |---|---|---|
@@ -13,11 +13,15 @@
 | Copying of n powers of ω at a time over 0, + | n = 1: φ(ω, 0); all n together: ϑ(Ω^ω) | hand; upper bound Lean (`full`, `few`) up to the type of the pictures and the size of the classes |
 | Copying of sets with ≤₁-chains of at most h points, order alone and 0, + | no h is enough; the place is the first point of the first chain with h + 1 points | Lean |
 | Its value over 0, + | ω^ω, φ(ω^ω, 0) for h = 1, 2; h − 1 nested collapses, supremum κ* | hand for h ≤ 2 and the supremum, else sketch |
-| All quantifiers, order alone below ω^ω | decidable, even monadic second order | hand |
+| All quantifiers, even over sets, order alone: (ε₀, <, ≤₁) | decidable; types of ω^a are constant for large a ≤ ε₀; the same for ω₁ and each countable ordinal | hand; algebraic core Lean (`steady`); procedure run for first-order depth 1, 2 |
+| With + added, ≤₁ still over the order alone | undecidable already on ω^ω; on ε₀ it computes true arithmetic | hand, one step in print |
+| With only "x and y reach equally far" added, on ε₀, first-order | computes true arithmetic | hand |
 
 ## Outposts, ranked
 
-1. **The theory of (ε₀, <, ≤₁) with all quantifiers** (near). Decidable? The single steps ω^ω, ω^(ω^ω), … seem to be (the first by hand, the others as a sketch). First test: are the types of the steps periodic?
+1. **The theory of (ε₀, <, ≤₁) with all quantifiers.** *Climbed (`NOTE-4.md`):* decidable, even monadic. Left (near): Lemma 1 and 2 there in Lean; how long the procedure must run (how large c is for depth n).
+1a. **The same for ≤₁ over 0, +, with + forgotten:** is the theory of (κ*, <, ≤₁) decidable, where ≤₁ comes from sums? (middle to far). Tails are no longer copies of the whole, since a power z reaches terms *over z*. First test: below φ(ω, 0) no power reaches another one, so the reach of a power is a bare well-order; I expect decidability there. The question begins where a reach holds powers: can a formula compare the parameters in the reaches of two far points? If yes, the theory is undecidable as in `NOTE-4.md`, section 5.
+1b. **Which relation may be added to < and ≤₁?** *Answered in part (`NOTE-4.md`, section 5):* already "x and y reach equally far" gives arithmetic. Left (near): the theory with this relation restricted to points at a bounded distance, for example x and the next point with the same reach.
 2. **Copying of n points over 0, +** (middle). *Climbed (`NOTE-2.md`):* no finite n is enough; the supremum over n is the small Veblen ordinal ϑ(Ω^ω), far below full copying. Left: the exact place for n = 2 (φ(ω², 0, 0)?).
 2a. **Bounded length of ≤₁-chains** *Climbed (`NOTE-3.md`):* no length is enough; over 0, + each point more in the chain is one more collapse. Left (near): chains counted through the parameters too; the exact values for h ≥ 3.
 2b. **Which bounds on copying keep a fixed number of collapses?** (middle). The number of new powers cuts off nesting, the length of chains cuts off depth. Region T finds rules with exactly n collapses from the side of the base. Is there one measure of a picture that explains both? First test: the place of ≤ₕ for rule M of region T. By `chain_below` chains of every length lie below its place, the Bachmann–Howard ordinal, so there a longer chain is no new collapse.
