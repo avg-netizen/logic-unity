@@ -41,7 +41,7 @@ Let D(x) mean x ≤₁ x·2.
 
 *Run* (`scratch/double_run.py`) [computed]: with the colour, the certificate holds from class 1 on at depth 1, and at depth 2 from class 3 on, one class later than without it. The types of M are 13, 26, 62, 396, 390, 391 along the way, against three without D. Classes 4 and 5 confirm it.
 
-**D counts collapses** [sketch]. Take ≤₁-chains x₁ < … < x_h of points with D. For a fixed stretch there are none. For rule M, with place Bachmann–Howard, h = 1 occurs and h = 2 does not: behind x, within its reach, the recursion is one with a fixed stretch, and there (a) applies. For n levels one should get h = n, over sums every h.
+> **Correction** (ninth climb). Here stood a sketch: chains of D-points count the collapses. That is wrong. Over rule M, too, there are chains of D-points of every length. See `NOTE-8.md`, also for a relation that does count.
 
 ## 3. The meaning of the colour does the work
 
@@ -74,13 +74,13 @@ So quantifiers over points give quantifiers over finite sets of pairs a > b. Two
 
 ## 5. What could be wrong
 
-Theorems 1(b), 2, 3(b) stand or fall with Lemma 1′ and lane E's names. In 1(a) the case of bare σ ≥ ε₀ rests on the rule in `NOTE-6.md`. In Theorem 4 the point to check is that the first point holding a greater pair comes later; this uses that a limit of points with loss γ reaches further than γ. The remark "D counts collapses" is a sketch for all rows but the first.
+Theorems 1(b), 2, 3(b) stand or fall with Lemma 1′ and lane E's names. In 1(a) the case of bare σ ≥ ε₀ rests on the rule in `NOTE-6.md`. In Theorem 4 the point to check is that the first point holding a greater pair comes later; this uses that a limit of points with loss γ reaches further than γ.
 
 ## 6. Next
 
 1. **The exact line for one map** (near). In Theorem 3 Q is used at one point. If Q copies the past of *every* point with D into its reach, one compares many reaches. Is that arithmetic, and what about one x in each class K_m only?
 2. **Existential second-order logic as a scale** (middle). Theorems 2 and 3 say: guessed sets show nothing, one guessed map shows the first collapse. Can one guessed map show n collapses for every n at once, that is κ* itself, with a theory that is still decidable?
-3. **Theorem 1(b) for the colours of other bases** (near): run `double_run.py` with chains of points with D, to see the count for rule M.
+3. **Theorem 1(b) for the colours of other bases** (near): run `double_run.py` with chains of points with D for rule M. *Answered by hand in `NOTE-8.md`: every length occurs.*
 
 ## For the log
 

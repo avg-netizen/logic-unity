@@ -1,6 +1,6 @@
 # Region U: a list for order 1
 
-26 December 2026, lane F. Claim `foothills-u`. Order 1 only; orders 2 and 3, labelled patterns, E and I are not treated. Proofs in `NOTE.md`, `NOTE-2.md`, `NOTE-3.md`, `NOTE-4.md`, `NOTE-5.md`, `NOTE-6.md`, `NOTE-7.md`; Lemma 1′ in `LEMMA-1.md`; Lean: `RoadFoothillsMinimal`, `-Powers`, `-Slots`, `-Sharp`, `-Height`, `-Heads`, `-Sums`, `-Few`, `-Steady`, `-Rule`, `-Types`, `-Tower`, `-RuleMod`, `-TowerMod`, `-PlaceMod`, `-Double`.
+26 December 2026, lane F. Claim `foothills-u`. Order 1 only; orders 2 and 3, labelled patterns, E and I are not treated. Proofs in `NOTE.md`, `NOTE-2.md`, `NOTE-3.md`, `NOTE-4.md`, `NOTE-5.md`, `NOTE-6.md`, `NOTE-7.md`, `NOTE-8.md`; Lemma 1′ in `LEMMA-1.md`; Lean: `RoadFoothillsMinimal`, `-Powers`, `-Slots`, `-Sharp`, `-Height`, `-Heads`, `-Sums`, `-Few`, `-Steady`, `-Rule`, `-Types`, `-Tower`, `-RuleMod`, `-TowerMod`, `-PlaceMod`, `-Double`, `-Chains`.
 
 | Question | Answer | Grade |
 |---|---|---|
@@ -20,13 +20,15 @@
 | Do < and ≤₁ show the strength of the base? | no: (κ*, <, ≤₁ over sums) and a structure of type ε₀ (order with colours modulo ω^ω) have the same monadic theory | hand, on Lemma 1′ of `NOTE-5.md` |
 | The recursion with a fixed start S | ends at σ·ε⁺(τ), never at a collapse | hand; S = ∅ and bare S of length ω^s, s < ε₀, Lean (`RoadFoothillsPlaceMod.place`) |
 | Which addition to < and ≤₁ shows a collapse? | the colour "x reaches its double"; the monadic theory stays decidable. Arbitrary sets do not; one guessed binary relation does | false for bare ω^s: Lean (`RoadFoothillsDouble`); else hand, on Lemma 1′ |
+| Do chains of points that reach their double count collapses? | no: none for a fixed stretch, else every length | Lean for sums and bare ω^s (`RoadFoothillsChains`), hand for M and M_D |
+| Does anything count them? | chains of "x loses at a label that is a later power in its reach": 0 for M, 1 for two collapses, all for sums | hand, on the lowering of labels; n classes sketch |
 | Comparing finite losses of far points | true arithmetic | hand |
 
 ## Outposts, ranked
 
 1. **The theory of (ε₀, <, ≤₁) with all quantifiers.** *Climbed (`NOTE-4.md`):* decidable, even monadic. The first-order part is in Lean, with the rule for the reach. Left (near): the certificate in Lean, over `RoadFoothillsTypes.Cl`; how large c is for depth n.
 1a. **The same for ≤₁ over 0, +, with + forgotten.** *Climbed (`NOTE-5.md`):* decidable, as far as the hand proof goes. Lemma 1′ has a self-contained text, `LEMMA-1.md`; two gaps closed. Left (near): a second reader for it; the certificate in Lean.
-1c. **For which bases does the recursion of `NOTE-5.md` hold?** *Climbed (`NOTE-6.md`):* the base gives a law, a stretch S(x) for each point x; the law must be natural. Fixed: ε-numbers; outer: Bachmann–Howard; own: κ*. Fixed bare S is in Lean, and `NOTE-7.md` says which addition makes a collapse visible. Left (middle): marks at the end, for rule M; (near) Q that copies the past of many points at once; (middle) can one guessed map show all n collapses with a decidable theory?
+1c. **For which bases does the recursion of `NOTE-5.md` hold?** *Climbed (`NOTE-6.md`):* the base gives a law, a stretch S(x) for each point x; the law must be natural. Fixed: ε-numbers; outer: Bachmann–Howard; own: κ*. Fixed bare S is in Lean, and `NOTE-7.md` says which addition makes a collapse visible. Left (middle): marks at the end, for rule M; (near) Q that copies the past of many points at once; (middle) can one guessed map show all n collapses with a decidable theory? *Ninth climb (`NOTE-8.md`):* the colour does not count, the relation T does. Left (near): is the theory with T decidable; Lemma 1′ for bases with free points.
 1b. **Which relation may be added to < and ≤₁?** *Answered in part (`NOTE-4.md`, section 5):* already "x and y reach equally far" gives arithmetic. Left (near): the theory with this relation restricted to points at a bounded distance, for example x and the next point with the same reach.
 2. **Copying of n points over 0, +** (middle). *Climbed (`NOTE-2.md`):* no finite n is enough; the supremum over n is the small Veblen ordinal ϑ(Ω^ω), far below full copying. Left: the exact place for n = 2 (φ(ω², 0, 0)?).
 2a. **Bounded length of ≤₁-chains** *Climbed (`NOTE-3.md`):* no length is enough; over 0, + each point more in the chain is one more collapse. Left (near): chains counted through the parameters too; the exact values for h ≥ 3.
