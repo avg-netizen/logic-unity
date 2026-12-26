@@ -598,3 +598,36 @@ So the order is *not* "first difference, kind first": 0(1 0) is above 1, althoug
 | random starts that repeat parts of themselves, and runs from them: 1,007,632 | all | | 3,022,896 | 0 | not tested |
 
 With at most 6 points the order is the same as that of the values of section 32, for all 1,142 normal rows. The definition of "good" was changed four times after failures, with at most 7 points and three seeds as the test. The rows with 8 points and the last line (other seeds) come afterwards. A condition that proved superfluous was then dropped; the numbers did not change.
+
+## 35. The table 0 → 1 → 2 → 0 once more, without ordinals: normal rows from 3 3 … 3 [hand; computation]
+
+**Termination stays open.** Three versions of a condition "good" were tried, as agreed. None passes all tests. Nothing below is a termination proof.
+
+**Which part?** Points 3 without contents: no call makes a point 3, so this part P is closed. It contains the failing calls 1 and 2 of section 29. (Call 3 belongs to the table with four kinds.) A smaller closed part is St, the rows reached from 3 3 … 3; I call them *standard*. By the program below, the two failing starts are **not** in St. The assignment of section 29 fails in St all the same: 40 of 217,206 calls in runs from 3ᵐ, m ≤ 4. Smallest one found, with 17 points: 3 3 2(3 3 2(3 1(3 3 0(2(3 1(2(3) 1)))))), n = 1. So St is smaller, but the difficulty of section 29 is in it.
+
+**The order.** Rows as written: first difference, kind first, then contents; a beginning is smaller; a leaf i is i with empty contents.
+- *Every call falls in this order, from every forest* [hand]: a leaf i becomes a point i−1 or goes away; if a leaf 0 goes, the point around it gets smaller contents.
+- **So "calls fall" is no evidence with this order. All the difficulty is in "well-order".** On all forests it is not one: 1 > 0(1) > 0(0(1)) > …
+- What would be enough for termination from 3 3 … 3: St has no endless descent in this order.
+
+*Which rows are standard?* The program goes from t = 3 … 3 to the first call t[n] ≥ s, and so on, until it meets s or jumps over it. A "yes" is always right, as it follows real calls. A "no" assumes that nothing is lost by taking the first n; as a check, 508,057 rows reached by random runs were all found.
+
+**A condition that can be read off the row** (version 3; `scratch/cycle-normal.py`).
+- (a) In a row no point is greater than the one before it.
+- (b) For each point j(X), let R be the row, up to this point, in which a leaf j+1 would stop: go outwards through the points that leaf j+1 passes. Then X < R.
+- (c) X began as a copy of such an R. So inside X everything up to the first difference from R is free. If the first difference is j(Y) against j(Y′) with Y < Y′, only the inside of Y is judged, against Y′. What stands behind is judged by (b) in its own place.
+
+| test | version 1: (a), (b) | version 2: (b) in place, or with X in the place of R | version 3: (a), (b), (c) |
+|---|---|---|---|
+| all rows with at most 6 points (13,298 standard) | misses 7; first unstable call at 4 points | 140 too many | **good = standard** |
+| calls from good rows, at most 6 points, n ≤ 3 | not stable | stable | stable, 53,188 calls |
+| random rows that repeat parts, compared with standard | | 113,519 rows, 985 too many | 334,138 rows: 13 missed, 1 too many |
+| calls in random runs and from random good rows | | 42,201 calls in runs, 0 failures; 343,428 from random rows, some not stable | 3,196,581 calls in runs, 8,547 failures (calls to rows that are not good, or such rows met) |
+
+*Smallest failing call of version 3* (7 points; none with at most 6): 2(1(2 0(1(2 0)))) → 2(1(2 0(1(2) 1(2)))), n = 1. The first 1(2) is the first difference and is free by (c). The second 1(2) is its copy, stands behind the difference and is judged by (b), where it fails. There is a failure of the other kind, too: 3 3 0(2(3 1(2(3) 2(2(3))) 0(3))) is good and, by the program, not standard (13 points). So (c) is too strict in one place and too loose in another. For the first, "a point equal to the point before it is free" suggests itself; **not tried**, as it would be a fourth version.
+
+*One more observation.* On the 13,298 standard rows with at most 6 points, the ordinal value of section 29 is strictly increasing in the order as written. So the two orders agree there; as section 29 says, small lists are weak evidence.
+
+**What is needed for a proof.** (1) A condition that holds exactly on St, or on a closed part around it, and is stable under calls. (2) That the order as written has no endless descent there. For (2) an ordinal value must grow only between standard rows, which is less than section 29 asked, but its assignment fails that as well. (3) From 3 3 … 3 to all forests: open too; 3 2 3, for example, is not standard.
+
+*Programs:* `scratch/cycle-normal.py N VERSION`, `scratch/cycle-runs.py MODE SEED SECONDS VERSION`.
