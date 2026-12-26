@@ -78,7 +78,7 @@ Fix a quantifier depth n. Monadic types of depth n form a finite monoid S with o
 |---|---|---|---|
 | 1 | 1 | 1 | 2 |
 | 2 | ω + 1 | ω + 1 | 11 |
-| 3 (not finished, memory limit 9 GB) | last change seen at ω·3 + 1 | last change seen at ω·4 + 1 | more than 10,000 |
+| 3 (not finished, memory limit 9 GB; the true value is far higher, `NOTE-12.md`) | last change seen at ω·3 + 1 | last change seen at ω·4 + 1 | more than 10,000 |
 
 ## 3a. The certificate in Lean, and what stays by hand (twelfth climb)
 
@@ -96,7 +96,7 @@ Here Q is closed under s ↦ p·R(s)·u for u in N₀ or in Q, and N₀, Q₀ ar
 1. *The operations can be computed.* Types of depth n are written as finite nested sets (`Tp n k`, with k named points). For these there are explicit recursions on n for the product, for R and for the ω-power. That these operations are well defined on types is Lean (`same_add`, `same_rt`, `same_om`); that they are given by an algorithm is by hand, and well known for sums. The same holds for reading the truth of a sentence from its type.
 2. *The data (p, N₀, Q₀) at each step of the tower can be computed.* Let the state at a be (type of A(a), m(a)). The step a ↦ a + 1 acts on states: (t, m) ↦ (t·R(1), (m·R(t))^ω). The step a ↦ a + ω^(l+1), for a = 0 or with last exponent > l, repeats the step a ↦ a + ω^l infinitely often. There are finitely many states, so this becomes periodic. The new m is f^ω for an f = m·R(t) in the period (as in Theorem 1), and the new t is t·m(l + 1)·R(type of A(l + 1)), where (type of A(l + 1), m(l + 1)) is the state at l + 1. So from the action of a ↦ a + ω^l, as a finite table, one gets that of a ↦ a + ω^(l+1), together with the set of the states passed. The tables again form a finite set, and run through l they do the same one layer up. The step number k of the tower needs about k such layers. This is the argument of `NOTE-5.md`, section 4.
 
-With 1 and 2 the algorithm is: go through the steps of the tower until the check succeeds. That it stops, and that the answer is right, is what Lean gives. How many steps are needed for depth n is not bounded by the proof.
+With 1 and 2 the algorithm is: go through the steps of the tower until the check succeeds. That it stops, and that the answer is right, is what Lean gives. How many steps are needed for depth n: more than 2ⁿ − 2 and at most N², N the number of types (`NOTE-12.md`) [Lean].
 
 **Quantifiers over sets** [Lean, thirteenth climb].
 
