@@ -61,7 +61,7 @@ A combinatorial proof of termination gives an order on the states such that no r
 
 **23. Bounds 0 and 1 count for nothing below a bound ≥ 2. — climbed for one bound ≥ 2, all lists below it [Lean], `NOTE-12.md`.** *From NOTE-11, section 4; the rule is lane D's.* *Next case:* bounds (1, 1, none), start 0 5; from above only. *Obstacle:* a leaf behind a child of greater kind. *Effort* medium. *Nearest row* none.
 
-**24. The same with several bounds ≥ 2. — mostly climbed [Lean]: bounds 0 and 1 in any order directly below the last kind, any number of bounds ≥ 2 below them (`NOTE-14.md`); one bound 1 with no bounds below it and only bounds ≥ 2 above it (`NOTE-13.md`). Open: other bounds 0 or 1 with two or more bounds ≥ 2 above them, first (0, none, none), start 0 5.** *From NOTE-12.* Bounds 0 and 1 between and below kinds with bounds ≥ 2, from above. *Next case:* (none, 1, none), start 0 5, size ψ₀(Ω₃) by lane D's rule. *Way:* the relation of `RoadFootSwallow` with one level for each bound ≥ 2. *Effort* medium. *Nearest row* none.
+**24. The same with several bounds ≥ 2. — climbed [Lean], `NOTE-15.md`: for every list whose last bound is ≥ 2 or none, 0 N has the size of F nested K times more, K the number of bounds ≥ 2 or none.** *From NOTE-12.* Bounds 0 and 1 between and below kinds with bounds ≥ 2, from above. *Next case:* (none, 1, none), start 0 5, size ψ₀(Ω₃) by lane D's rule. *Way:* the relation of `RoadFootSwallow` with one level for each bound ≥ 2. *Effort* medium. *Nearest row* none.
 
 **25. Bounds 0 and 1 above the last bound ≥ 2.** *From NOTE-12.* There they count. *Next case:* (none, 0), start 0 4, size ψ₀(Ω₂²) by lane D's rule. *Effort* medium to high. *Nearest row* none.
 
