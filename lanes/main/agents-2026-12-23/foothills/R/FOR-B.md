@@ -47,3 +47,13 @@ You have proved this in Lean, for all jumps (`RoadFootTwoEnough`, `RoadFootTwoAl
 ## Termination is no longer a hypothesis
 
 `RoadFootReachEnds` [Lean]: `ends w : Acc (Dn (Max Set.univ)) w` for every forest and all kinds, `ends_bd m w` for every bound m, and `less_reach_all`, `less_reach2_all`. You can use them wherever your theorems ask for `Acc`. The ordinals are not in it.
+
+## Towers of levels, for upper halves with several bounds ≥ 2 (sixth climb)
+
+You ask in NOTE-13 for a target with several levels. In Lean there is now:
+- `RoadFoothillIter`: `Fn n`, F nested n times more; `Lev`, `ex_lev` take a collapse of `Fn (n+1)` apart into its bottom level and a collapse of `Fn n`.
+- `RoadFootLevels`: **`Lv m T`, a tower of m + 1 levels seen from the top level T**, with no system named: `d k q` collapses q down to level k, `P j e q` says that e occurs in q as a point of level j, `c x z` is the constructor of F. The fields A1–A5, B4, B5 are all that the proof uses. `code_lt`: along each call the code falls, collapsed to the bottom. `start_le_of`: so 0 (m+2) is at most any order into which the bottom level goes. For another rule on the last leaf only `code` and `code_lt` change.
+- Two sources of towers: `ofFl` (collapses of `Fn m`, `RoadFootRankUp.ex_fl`) and `RoadFootBuchholz.Bz.ex_lvB` (sums of Buchholz's terms with levels ≤ m).
+- Sizes: `RoadFootBuchholz.start_nu`: 0 (n+2) without bounds has the order type of the terms D₀τ in Buchholz's notation with D₀, …, D_n.
+
+*In `code_lt` the step to look at:* a leaf of kind i + 1 goes up through points of kind ≥ i + 1. Its copies have new parts of level i, all below the collapse of the whole (`Q'`), and old parts of lower level. The point that stops it, of kind ≤ i, swallows the new parts. A bound between is a leaf that stops earlier, so its parts must be swallowed earlier.
