@@ -2,7 +2,7 @@
 
 26 December 2026, Claude (Opus 5.6). Proofs and details: `NOTE.md`. Grades: [Lean], [hand], [computed], [known, source]. "Mine" marks ideas from general knowledge, "project" those that came up here.
 
-**State:** first round 1 to 3, second round 4 and 5.
+**State:** done are 1 to 6 and 5a.
 
 **The region.** Two questions about ordered sets, without tapes. (1) A system of conditions on finitely many ordinals has solutions; when is there a least one, coordinate by coordinate, and which ways of extending the system keep it? (2) Given one or more increasing maps of an ordinal into itself; which finite pictures (order of the points, and which map sends which point to which) occur, and when do two such structures show the same ones? Both are worth having alone: (1) is the ordered side of constraint satisfaction, (2) asks how much of a dynamical system on a well-order finite pieces can see.
 
@@ -21,14 +21,16 @@
 | 3 | **One increasing map on an ordinal: which pictures occur?** | project (one word is always the same) | compare a predicted list with small examples | yes, a full list: one-word results need nothing about the maps | small, **done**, [hand], [computed] | 24, middle |
 | 4 | Equal pictures *for all words* on n points but not on n+1: is there, for every n, a pair of structures with two increasing maps like this? | mine | n = 3 | see NOTE, section 3 | medium, **done: yes, for every n**, [Lean]; with infinite room for n = 3, 7, 11, … [hand] | 12, middle |
 | 5 | Which laws between two maps leave only countably many pictures? | mine | f² = g² with f ≠ g | see NOTE, section 4 | medium, **done for fᵃ = gᵇ**: only f² = g² does [hand] | 12, middle |
-| 5a | *New.* Conjecture: a law leaves countably many sets of pictures exactly if its group has finitely many one-sided orders (Tararin's groups) | 4.1, 4.2 | all laws u = v with words of length at most 4 that are not balanced (a balanced law, NOTE 4, leaves uncountably many) | yes: a purely algebraic test for laws, and by a theorem of Linnell no middle case between finite and uncountable on the side of the orders | medium | 12, middle |
+| 5a | Conjecture: a law leaves countably many sets of pictures exactly if its group has finitely many one-sided orders | 4.1, 4.2 | f∘g = g∘g | **decided**, NOTE 5: false as stated [Lean], true for weighted laws with nothing to cancel, with a full list [hand] | medium, **done** | 12, middle |
+| 5c | *New.* Laws without positive weights, such as g∘f = f²∘g: which have structures at all, and is there one with countably many sets of pictures? | NOTE 5 | the laws with words of length at most 4 | would complete the list for one law | medium | far |
+| 5d | *New.* Three maps, or several laws: which groups of Tararin's kind occur with x < f(x) for all maps? The recurrence of NOTE 5 becomes a module over a polynomial ring | NOTE 5 | the groups with a∘b = b∘a⁻ᵐ, m ≥ 2: no positive law with two maps was found by hand | a list of rigid systems of laws | large | middle |
 | 5b | *New.* Laws in infinitely many instances: maps closed under an operation a·b with a∘b = (a·b)∘a. Which weak forms of this fix the translation numbers of words against each other? General maps only | 4.2 and the brief | two generators, the law for words of length ≤ 2 | would show which instances carry the rigidity. **Close to the summit; only for the user to open** | large | 12, near |
-| 6 | Commuting maps with rational translation number n/m: which extra data determine the pictures besides n/m? Conjecture: countably many pictures for each n/m | mine | n/m = 1: pairs f ≤ g on ω² that stay within one step of each other | yes: with 2, a complete list for commuting pairs | medium | far |
+| 6 | Commuting maps with rational translation number: what determines the pictures besides it? | mine | 4.1 carried over | a closed set of finite words, countably many; so all commuting pairs are described, NOTE 6 | small, **done** [hand] | far |
 | 7 | Structures in which the least increasing endomorphism above given values exists although the relations are not closed under minima. Closure is sufficient (`least_endo` [Lean]); what is necessary? | mine | all structures with one binary relation on 5 points | a necessary and sufficient condition would say from the relations alone when "least copy" makes sense | medium | 11, far |
 | 8 | Same pictures with one alternation: "there are points such that no further point …". For one map, is this still a finite word of data? Full first-order theories are not: the block widths can code any nondecreasing sequence | mine | ω with x ↦ x+1 against ω+ω with the same map on both parts | yes: a second rung above pictures that is still tame | medium | far |
 | 9 | Rules of choice: a solver takes the first *map* of a list that fits, not the least *value*. For which lists of increasing maps is the first fitting map also the least at all points? | project | two maps that cross | general, but close to row 40; **not taken** | – | 40, near |
 
-**Order of work.** First round: 1, 2, 3. Second round: 4, 5. Next: 5a, then 6 (4.1 suggests how: the difference of the maps is infinitely small there, too), then 7.
+**Order of work.** First round: 1, 2, 3. Second: 4, 5. Third: 5a, 6. Next: 7, then 8, then 5c.
 
 **Dead ends**
 * *Fewness from other closure operations.* Sets closed under the median ("two of three") have no bound either: n independent conditions "xᵢ ≥ 1 or yᵢ ≥ 1" have 2ⁿ minimal solutions.

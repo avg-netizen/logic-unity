@@ -1,6 +1,6 @@
-# Foothills F: four climbs
+# Foothills F: six climbs
 
-26 December 2026, Claude (Opus 5.6). General facts on ordered sets; no tapes, no charts, no movers in the statements. Nothing is claimed to be new. Sections 3 and 4 were added in the second round of the same day. Lean: `RoadFoothillsFewMinimal`, `RoadFoothillsTwoMaps`, `RoadFoothillsLadder`, over mathlib only, axioms propext, Classical.choice, Quot.sound. The [hand] proofs have no second reader.
+26 December 2026, Claude (Opus 5.6). General facts on ordered sets; no tapes, no charts, no movers in the statements. Nothing is claimed to be new. Sections 3 and 4 were added in the second round of the same day, 5 and 6 in the third. Lean: `RoadFoothillsFewMinimal`, `RoadFoothillsTwoMaps`, `RoadFoothillsLadder`, `RoadFoothillsLaw`, over mathlib only, axioms propext, Classical.choice, Quot.sound. The [hand] proofs have no second reader.
 
 ## 1. A least solution can be carried along, few minimal ones cannot [Lean]
 
@@ -115,6 +115,54 @@ Take the points reached from one point; by the tool this is a well-order. With c
 
 *Test:* `scratch/rot.py` gives ρ = 0.833, 0.860, 1 for (2,3), 0.667, 0.679, 0.721, 0.809, 1 for (3,3), with d = 0, 0.3, 0.6, …, and always 1 for (2,2).
 
-**What this says.** A law can indeed make pictures almost unique, and in 4.1 one sees how: it forces the difference t of the two maps to turn round under f, so that it is infinitely small against f and no real number has room. The group with f² = g² has only four orders that are kept by multiplication from one side [known, Klein bottle group; from memory]; for fᵃ = gᵇ otherwise there are uncountably many. *Conjecture:* a law leaves countably many sets of pictures exactly if its group has finitely many such orders.
+**What this says.** A law can indeed make pictures almost unique, and in 4.1 one sees how: it forces the difference t of the two maps to turn round under f, so that it is infinitely small against f and no real number has room. The group with f² = g² is the group of the Klein bottle and has only four orders that are kept by multiplication from one side. This led to a conjecture; section 5 decides it.
 
 **Link (RECOVER).** For general maps the question "do all structures with these laws show the same pictures" has a first test: can the translation number of one word against another be varied continuously while the laws hold? If yes, the laws alone are not enough. Nothing is said here about the maps of the summit.
+
+## 5. One law: when are there only countably many sets of pictures?
+
+**Conjecture 5a** (second round): exactly if the group with this law has finitely many one-sided orders. Background [source, abstracts read]: a group has either finitely many or uncountably many such orders (Linnell, arXiv 0909.2497); the groups with finitely many were described by Tararin.
+
+**Answer.** As stated it is **false**: f∘g = g∘g has the group ℤ and leaves uncountably many (5.1). For laws in which nothing can be cancelled it is **true**, with an explicit list (5.2), as long as both maps can be given positive weights.
+
+*Words.* u = v is a law between two different words. A common last map can be cancelled, since maps are injective. A common *first* map s, as in f∘s = g∘s, cannot: the law then speaks only about the range of s. The law is *weighted* if there are p, q > 0 such that u and v have the same weight when f counts p and g counts q; take p, q without common divisor. Balanced laws are weighted.
+
+### 5.1 A common first map: always uncountably many
+
+**f∘g = g∘g [Lean, `RoadFoothillsLaw`].** The points are the pairs (a, k), k ≤ a, first by level a, then by k in an order that depends on a sequence s of signs: k+1 is put next to k, above it if s_k is +, else below it. g raises the level; f does this too, but takes (a, a) to (a+1, a+1). This is a well-order (`wellFounded`), f and g are increasing, and the law holds. A point x shows a finite sequence t of signs, by g(fⁱx) < fⁱ⁺¹(x) or the reverse, exactly if t is a part of s (`shows_iff`). For a set A of numbers take s = + −^{a₁} + −^{a₂} + …, where the aᵢ run through A; then "+ −ⁿ +" occurs exactly for n in A. So there are uncountably many sets of pictures.
+
+**In general [hand].** Let the law be u′∘s = v′∘s, s not empty, u′ ≠ v′, weighted. Let f raise the level by p and g by q, and let only one of them, on one chain of points, move the newest number on: f if s contains g, else g. Off the chain both only raise levels, so u′ = v′ there; and s always leads off the chain. The signs are read by comparing f^q and g^p. ∎
+
+### 5.2 No common first map: the list [hand; the algebra checked by computer]
+
+**Theorem.** Let u = v be weighted, with different first and different last maps. There are countably many sets of pictures if and only if one side is a single letter (so that g is a power of f, or f of g), or the law is f² = g².
+
+*Proof.* Balanced laws leave uncountably many (section 4). f² = g² is 4.1, and a power is one map (2.1). Let the law be another one, not balanced.
+
+(a) *Structures.* On the pairs (a, y), a a whole number, y real, levels first, let f(a, y) = (a+p, y+r_a) and g(a, y) = (a+q, y+s_a). Let T be the shift of sequences. The law says A(T)r + B(T)s = 0, where A counts the levels at which f is used in u, minus those in v, and B does the same for g. Both words lead from level 0 to N, the weight, so A·(T^p−1) + B·(T^q−1) = 0. Hence A = C·(T^q−1)/(T−1) and B = −C·(T^p−1)/(T−1) for a polynomial C with whole coefficients. The first and last maps differ, so the first and last coefficients of C are ±1, and **C has degree D = N − p − q + 1**. The law is satisfied exactly if C(T)d = 0 for d = ((T^q−1)r − (T^p−1)s)/(T−1), and every solution d occurs, as the two quotients have no common factor. The solutions form a space V of dimension D, on which T is invertible with determinant ±1. For D ≤ 1 the weight N is at most p + q, and then the law is f∘g = g∘f, f² = g², or a single letter against a power. So here D ≥ 2.
+
+(b) *What pictures see.* g∘f and f∘g differ at level a by e_a = (d_{a+1} − d_a), up to sign. As the law is not balanced, C(1) ≠ 0, so e runs through V as well. "x′ − x < e_{a+k}" for two points of level a is a comparison of one word at x′ with one at x, for every large k. A chain of points with steps smaller than given e's and a chain with steps larger than given e's, with the same ends, show an inequality between two sums. Such a picture forces all points of the chains onto one level. So with enough points (take all finite sets of rational y at level 0, reach the rest by f and g, and put the countably many well-orders so obtained one after the other) the pictures of the structure for e tell, for each finite list of inequalities between whole combinations of e₀, …, e_{D−1}, whether some Tᵃe, a ≥ 0, satisfies them.
+
+(c) *Counting.* So if e and e′ have the same pictures, then the half-line of e lies in the closure of the half-lines of the Tᵃe′, a ≥ 0. *If T has an eigenvalue not on the unit circle:* let V₁ belong to the eigenvalues of greatest absolute value and V₂ to the others; both are ≠ 0, as the determinant is ±1. Take e, e′ with components ≠ 0 in both. The half-lines of Tᵃe′ tend to V₁, so e can only be one of the Tᵃe′. *If all eigenvalues lie on the unit circle,* they are roots of unity (Kronecker). If some power of T is 1, orbits are finite. If not, some power Tᵏ is unipotent; take e, e′ whose half-lines Tᵏ does not fix. The orbit of e′ tends to half-lines that it fixes, and again e must be one of the Tᵃe′. In each case only countably many e have the pictures of e′, but there are uncountably many half-lines, as D ≥ 2. ∎
+
+*Test:* `scratch/laws.py`: for all 3,990 weighted laws with different ends and words up to lengths 6 and 7 the formula for D and the end coefficients hold; D = 1 only for f∘g = g∘f and f² = g²; for 76 laws of equal length structures were built from D free numbers and the law verified.
+
+**With orders.** For the laws of 5.2 the group has finitely many one-sided orders exactly in the listed cases: ℤ has two, the Klein bottle group four; for D ≥ 2 the signs of the whole combinations of the e's at one point give uncountably many [hand; uses that these groups, with one relation that is no proper power, have a one-sided order: Brodskii, Howie, from memory]. So here the conjecture is right.
+
+**A second reason for care.** If the maps are invertible and only one orbit is looked at, pictures correspond not to orders but to closures of classes of conjugate orders. For x+1 and 2x on the whole line all positions of the starting point then look alike, although the group has uncountably many orders. In 2.4 the well-order has a least point, and this makes the difference.
+
+**Not covered:** laws without positive weights. Some have no structures at all: from f³∘g³ = g∘f follows f(x) > g²(x) for all x and g(z) > f²(z) for z = f(x), a contradiction. g∘f = f²∘g has uncountably many sets (2.4). Several laws at once are not covered either.
+
+**What this says.** A law acts on the "commutator" sequence e, the difference between f∘g and g∘f seen from level to level, as a linear recurrence. Pictures can be almost unique only if this recurrence leaves one free number, whose size does not matter, and not two, whose ratio does. This is the exact place of the real number that hides.
+
+## 6. Commuting maps, all cases [hand]
+
+**Theorem.** Let f, g commute on a well-order α, with x < f(x), x < g(x). Cut α into blocks: x ≤ y belong together if some word takes x to y or above. In each block g has a translation number θ in [0, ∞] against f.
+* If θ is irrational, the pictures of the block are those of 2.2 for θ.
+* If θ = n/m (also 0 = 0/1 and ∞ = 1/0), they are determined by a set, closed downwards, of finite words over {0, ±1, ±2, …}. There are countably many such sets.
+
+The pictures of α are determined by the finite sequences of blocks, described in this way. **So only irrational θ give more than countably many.**
+
+*Proof.* Pass to the direct limit along f∘g, in which f and g are invertible; the pictures stay the same. The first case is 2.3. For θ = n/m let t = f⁻ⁿgᵐ and let h be a word in f, g and their inverses that generates the group together with t and moves up. All tᵏ(x) stay below f²(x), or below g²(x) if θ = ∞, but some hᵏ(x) does not. So h moves each block of t to another one: a block kept by h would give h(x) ≤ t^{±N}(x), hence hᵏ(x) ≤ t^{±Nk}(x) for all k. h commutes with t, so it keeps the label of a block: 0 or ±(width). The rest is as in 4.1, without the change of sign. ∎
+
+The examples of section 3 are the case θ = 1: L_k has the one-letter words up to k, and S_r* the alternating words of length r in 0 and ω. This also shows where the ladder comes from: there are infinite increasing chains of closed sets of words.
