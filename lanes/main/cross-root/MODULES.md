@@ -2786,5 +2786,7 @@ Author unknown, written on 24 December, filed unchanged; statements compared, pr
 
 In `lean/`, but in no root file:
 
+- **`RoadLabelledPatterns`** Patterns of order 2 with labels from any WQO, under coverings: WQO for each bounded rank (the depth of ≤₂ is free), and for one ≤₁-chain with no bound. `rank_wqo`, `code_chain_wqo`, `bad_unbounded` *(N:labelled-wqo)* Unbounded rank is open.
+
 - **`GeminiCrossRootOrdECallOut`** A call leads out of `OrdE`. `call_leads_out` *(row 1, N:integrate-gemini-7)* Lean needs up to 12.3 GB for this file and `tools/build.sh` stops at 6 GB, so it was checked alone (`tools/bigrun.sh`), with the three standard axioms, and has no compiled form in the build folder. Statement checked.
 - **`GeminiTrackAInvPullback`** Track A: more words that are not in `Inv i` (see the groups above). It needs 11 to 14 GB; built and replayed on the T14 (N:zfc-d-lower, section 6).
