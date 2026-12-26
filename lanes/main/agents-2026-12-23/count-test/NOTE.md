@@ -135,7 +135,7 @@ In (d) lay the point that needed care: an instruction of the program names its w
 ## 8. Weak points
 
 - [sandbox] only: the 53 files are not a part of our library. At the end all of them were compiled again in order, without error.
-- Kernel replay (`leanchecker`, without `--fresh`, so each file against its compiled imports) only for the last 11 files, ChainM to RunN: EXIT 0. The other 42 files, and the whole with `--fresh`, were not replayed.
+- Kernel replay (`leanchecker`, without `--fresh`, so each file against its compiled imports) only for the last 11 files, ChainM to RunN: EXIT 0. The other 42 files were replayed in the same way by the main thread afterwards, in six groups: EXIT 0 for each (26 December, 01:12). The whole with `--fresh` was not replayed.
 - The results use the outside project (`pto`, `theory`, `pto_eq_rowLimit`) and `BetaModels`. They can not be moved into our library as they are.
 
 ## 9. Files and checks

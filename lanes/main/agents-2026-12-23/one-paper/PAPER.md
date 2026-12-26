@@ -21,10 +21,10 @@ The proof goes once around a circle:
 | **A** | The matrices with n+1 rows are at most as long as the core of Rₙ⁺, n ≥ 1 | Lean | 3 |
 | **B1** | The core of R₂⁺ is the union of explicit computable orders C_k^∞, k = 1, 2, …, each an initial segment of it | Lean | 4 |
 | **B2** | Each C_k^∞ is well-ordered, by a construction that uses k times that certain existence statements reflect | Lean | 5 |
-| **B3** | For each single k this construction can be carried out in Π¹₂-CA₀. So the type of C_k^∞ is below \|Π¹₂-CA₀\| | **by hand**; it cites that Π¹₂-CA₀ puts every set into a coded β₂-model | 6 |
+| **B3** | For each single k this construction can be carried out in Π¹₂-CA₀. So the type of C_k^∞ is below \|Π¹₂-CA₀\| | Lean + outside (26 December); in words in section 6 | 6 |
 | **C** | \|Π¹₂-CA₀\| is at most the order type of the three-row matrices | Lean + outside: a theorem of hzyhhzy, on work of Goucher | 7 |
 
-So a reader who trusts Lean has one proof to check, section 6, and has to agree that the formal definitions are the usual ones. Without step C one still has: three-row matrices ≤ core of R₂⁺ ≤ |Π¹₂-CA₀|. Steps B1 to B3 do not mention matrices.
+So a reader who trusts Lean, and the outside projects as compiled by us, has to agree that the formal definitions are the usual ones; no step is left by hand only. In one statement: `QiOutside.core_two_pto`, the core of R₂⁺ has order type |Π¹₂-CA₀|. Without step C one still has: three-row matrices ≤ core of R₂⁺ ≤ |Π¹₂-CA₀|. Steps B1 to B3 do not mention matrices.
 
 > **Theorem 2 (all orders).** (a) [Lean] For n ≥ 1, the standard matrices with n+1 rows are at most as long as the core of Rₙ⁺. (b) [Lean] For N ≥ 1, the standard matrices with N rows are at most as long as the set of values of the pure patterns of order N; its order type is called κ_N. (c) [Lean + outside] So the core of Rₙ⁺ has type at least |Π¹ₙ-CA₀|, and κ_N ≥ |Π¹_{N−1}-CA₀|. The suprema over all orders are at least |Z₂|.
 
@@ -263,7 +263,7 @@ For fixed k the hypothesis is used exactly k times.
 
 ## 6. The count: Π¹₂-CA₀ is enough for each k
 
-**This section is by hand.** It says why the proof of section 5, for a fixed k, goes through in T₂ := Π¹₂-CA₀.
+**The result of this section is now checked by Lean** together with the outside project (`QiOutside.core_two_pto`, 26 December 2026). The Lean proof goes another way in details: it works in every model of Π¹₂-CA₀ with true arithmetic, with finite pieces of the structures in place of ordinals, and it proves the statement on coded models instead of citing it. The text below is the older proof by hand and *is still to be rewritten after the Lean proof*. It says why the proof of section 5, for a fixed k, goes through in T₂ := Π¹₂-CA₀.
 
 > **Theorem B3** [hand]. For each single k, T₂ proves that the order of L_k is well-ordered, and so is C_k^∞. Hence the order type of C_k^∞ is less than |Π¹₂-CA₀|.
 
@@ -394,7 +394,7 @@ By Kreisel's theorem the same holds with all true Σ¹₁ sentences added [hand]
 Wilken (2021, introduction) reports a conjecture of Carlson's: addition in order 1 is matched by pure patterns of order 2, and "this phenomenon of compensation holds generally for all orders". We read this as: the cores of Rₙ⁺ and of the pure R_{n+1} have the same length.
 
 - *n = 1.* This is Theorem 4 [Lean]. The proof for R₁⁺ bounds a chain of ≤₂ in pure order 2 by Wilken's ϑ-functions and cites nothing. In addition, 1^∞ is the least ordinal that is ≤₁ every later one in R₁⁺.
-- *n = 2.* One half holds: **the core of R₂⁺ is at most as long as the core of the pure R₃**. For by Theorem 1 it is as long as the three-row matrices; these are at most κ₃, by Theorem 2 (b); and the values of order 3 are points of the core of R₃ [Lean]. This rests on Theorem 1, so on the count by hand and on step C. The other half is open. We know it only for a first part of the values [Lean].
+- *n = 2.* One half holds: **the core of R₂⁺ is at most as long as the core of the pure R₃**. For by Theorem 1 it is as long as the three-row matrices; these are at most κ₃, by Theorem 2 (b); and the values of order 3 are points of the core of R₃ [Lean]. This rests on Theorem 1, so on steps B3 and C [Lean + outside]. The other half is open. We know it only for a first part of the values [Lean].
 - *n ≥ 3.* Nothing is proved here. Both sides have the same lower bound, the matrices with n+1 rows.
 
 ### 8.3 What the matrices miss
@@ -478,9 +478,9 @@ The text cited there (2020) has the same sentence (p. 421), also as a claim. Bot
 | κ₂ = 1^∞; the first part in 8.2 | – | `HeightChainUpper.answer`; `RoadPatMatAddTwo.below_H` | **no** |
 | No generation for n ≥ 3 (8.4) | `RoadRulesGap` | `RoadRulesGap.no_generation` | **no** |
 | Step C; section 7; 8.1 | outside projects | `QiOutside.pto_matrices`, `pto_le_core`, `pto_le_value`, `pto_two_le_sup`, `order_lt_pto`, `not_derivable`; `z2_le_orders`, `z2_le_values`, `z2_lt_romega`, `no_proof` | **no** |
-| Step B3 (section 6) | – | none: by hand | **no** |
+| Step B3 (section 6) | outside project | `QiOutside.core_two_pto`, `core_two_three_rows` | **no** |
 
-What is marked "no" is in our library, or, for the last line but one, in files that also need the outside projects. The library is private and has more than 10,000 modules; it can be made available. Lean 4.32.0-rc1, mathlib commit 360da6f. The outside projects are cited, not copied; we found no licence for them as a whole. They are made for a newer Lean; with ours they compile after small changes that we made in proofs, none in statements or definitions. The files that join them to our library were replayed by the kernel with everything they import.
+What is marked "no" is in our library, or, for the last two lines, in files that also need the outside projects. The library is private and has more than 10,000 modules; it can be made available. Lean 4.32.0-rc1, mathlib commit 360da6f. The outside projects are cited, not copied; we found no licence for them as a whole. They are made for a newer Lean; with ours they compile after small changes that we made in proofs, none in statements or definitions. The files for step C that join them to our library were replayed by the kernel with everything they import; for those of step B3 see `count-test/NOTE.md`.
 
 **Limits.** The proofs were found, written and checked by sessions of a language model, mainly Claude (Opus 5.6); some older modules of the library are by other models. Lean is the only independent check. For section 6 there is none. The count had a second reader, with the aim to refute it. This was a session of the same model, the one that had written the modules that are counted, so a common blind spot is possible. It read the notes on which section 6 rests, not this text. It found that the count holds, with one repair, in the proof of tool (a) in 6.3, and some additions; all are included here.
 

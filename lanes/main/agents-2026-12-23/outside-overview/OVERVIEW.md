@@ -10,7 +10,7 @@ Carlson's **patterns of resemblance** are finite configurations of ordinals with
 
 | | Statement | Grade | Text |
 |---|---|---|---|
-| 1 | The core of R₂⁺ has order type \|Π¹₂-CA₀\|, and so have the standard matrices with three rows | *Matrices ≤ core*, and the core as a union of explicit computable well-orders: Lean. *\|Π¹₂-CA₀\| ≤ matrices*: Lean + outside. ***Core ≤ \|Π¹₂-CA₀\|*: the count of the strength is by hand**, and cites a theorem on β₂-models | A |
+| 1 | The core of R₂⁺ has order type \|Π¹₂-CA₀\|, and so have the standard matrices with three rows | *Matrices ≤ core*, and the core as a union of explicit computable well-orders: Lean. *\|Π¹₂-CA₀\| ≤ matrices*: Lean + outside. *Core ≤ \|Π¹₂-CA₀\|*, the count of the strength: Lean + outside since 26 December (`core_two_pto`) | A |
 | 2 | For n ≥ 1 the matrices with n+1 rows are at most as long as the core of Rₙ⁺, those with n rows at most as long as the values of pure patterns of order n. So the core of Rₙ⁺ has length at least \|Π¹ₙ-CA₀\|, and all orders together reach at least \|Z₂\| | Matrices: Lean (the idea for pure patterns is koteitan's). Theories: Lean + outside | A, P |
 | 3 | The core of R₁⁺, the core of R₂ and the matrices with two rows have the same order type, Wilken's 1^∞ (values known before) | Lean | A |
 | 4 | In R₃ every pattern has exactly one minimal covering, and it is an exact copy. The core of R₃ is not an initial segment of the ordinals (this last part was known) | Lean; full proof also on paper | W |
@@ -21,7 +21,7 @@ Carlson's **patterns of resemblance** are finite configurations of ordinals with
 
 | Text | Right reader | Questions that matter |
 |---|---|---|
-| **A** | (i) Someone who has worked on R₂⁺: G. Wilken, T. Carlson. (ii) Someone who knows β-models and second order arithmetic | (i) Are our R₂⁺ and its core the usual ones, and how does the value fit Wilken's printed claim (section 3)? (ii) Is section 6 right, the count by hand? |
+| **A** | (i) Someone who has worked on R₂⁺: G. Wilken, T. Carlson. (ii) Someone who knows β-models and second order arithmetic | (i) Are our R₂⁺ and its core the usual ones, and how does the value fit Wilken's printed claim (section 3)? (ii) Are the formal definition of \|Π¹₂-CA₀\| and the idea of the count in section 6 the right ones? |
 | **W** | Someone who knows the papers on R₂ and R₃ | Is uniqueness for order 3 known? Does the proof extend to order 4? |
 | **L** | A proof theorist; for the credits R. Qi, hzyhhzy | Do the formal sentences of section 1 say what they should? Is anything credited wrongly (section 9)? |
 | **P** | Someone who knows matrices and patterns: koteitan, R. Hunter | Were the bounds on order types known? Is an upper bound for order 3 known? |
@@ -55,7 +55,7 @@ A person has to check that the definitions are the right ones. Lean checks the p
 | `RoadRomegaPlain`, also its 1–2 (10) | R_ω: matrices shorter than the core | proved |
 | `RoadCompensOnePlain`, also section 3 of `RoadStrengthPlain` (5) | 3 | **no**, only in our library |
 
-**Not in it:** statements 3, 5 and 6, the order types for pure patterns in 2, everything graded "Lean + outside", and the count by hand. These proofs need our library or the outside projects. The library has more than 10,000 modules, some in neighbouring repositories.
+**Not in it:** statements 3, 5 and 6, the order types for pure patterns in 2, and everything graded "Lean + outside", the count of the strength included. These proofs need our library or the outside projects. The library has more than 10,000 modules, some in neighbouring repositories.
 
 **What was tried:** the small project was built from nothing on two of our machines, in about three minutes each, and all its modules were checked once more by Lean's kernel. On both machines mathlib was already there in compiled form. Fetching it with the first command, or compiling it, was not tried. The project is still private and has no licence yet.
 
