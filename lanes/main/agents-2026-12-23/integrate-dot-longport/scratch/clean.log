@@ -1,0 +1,11 @@
+counterexample of zfc-total-f, 4 rows 7 valid True NOT right-clean, (row, v, Pa v, x): [(5, 3, 1, [2])]
+G rows 11 valid True NOT right-clean, (row, v, Pa v, x): [(9, 8, 3, [4, 5, 6])]
+F rows 5 valid True right-clean
+D rows 6 valid True right-clean
+p_BO rows 7 valid True right-clean
+random starts 97509 right-clean 50968 by number of rows (all, right-clean) [(5, [19464, 15962]), (6, [19453, 12726]), (7, [19336, 9736]), (8, [19659, 7243]), (9, [19597, 5301])]
+calls from right-clean starts 1295752 with a grown long row 272882 ; no longer right-clean 0 ; two tops at one V0 0
+rankWitness 1 rows 10 NOT right-clean, e.g. (6, 3, 0, [1, 2])
+rankWitness 2 rows 14 NOT right-clean, e.g. (7, 3, 0, [1, 2])
+rankWitness 3 rows 18 NOT right-clean, e.g. (8, 3, 0, [1, 2])
+rankWitness 4 rows 22 NOT right-clean, e.g. (9, 3, 0, [1, 2])

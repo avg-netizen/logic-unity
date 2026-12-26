@@ -1,0 +1,197 @@
+info: LogicUnity/CrossRepo/DotWalls3EpsilonRoofPostcapShift.lean:122:0: 'LogicUnity.CrossRepo.DotWalls3EpsilonRoof.postcap_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3995/4128] Replayed LogicUnity.CrossRepo.DotWalls3EpsilonRoofGlobalPostcap
+info: LogicUnity/CrossRepo/DotWalls3EpsilonRoofGlobalPostcap.lean:99:0: 'LogicUnity.CrossRepo.DotWalls3EpsilonRoof.no_universal_two_below' depends on axioms: [propext,
+info: LogicUnity/CrossRepo/DotWalls3EpsilonRoofSecondAfter.lean:140:0: 'LogicUnity.CrossRepo.DotWalls3EpsilonRoof.second_cap_no_successor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LogicUnity/CrossRepo/DotWalls3EpsilonRoofZSelfAbsorb.lean:62:0: 'LogicUnity.CrossRepo.DotWalls3EpsilonRoof.second_fork_period' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LogicUnity/CrossRepo/DotWalls3EpsilonRoofPostGeometry.lean:96:0: 'LogicUnity.CrossRepo.DotWalls3EpsilonRoof.PostGeometry.extend' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LogicUnity/CrossRepo/DotWalls3EpsilonRoofPostGeometry.lean:97:0: 'LogicUnity.CrossRepo.DotWalls3EpsilonRoof.PostGeometry.eq_on' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LogicUnity/CrossRepo/DotWalls3EpsilonRoofPostGeometry.lean:98:0: 'LogicUnity.CrossRepo.DotWalls3EpsilonRoof.PostGeometry.after_targets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LogicUnity/CrossRepo/DotWalls3EpsilonRoofPostPeriod.lean:140:0: 'LogicUnity.CrossRepo.DotWalls3EpsilonRoof.PostPeriod.geometry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LogicUnity/CrossRepo/DotWalls3EpsilonRoofPostPeriod.lean:141:0: 'LogicUnity.CrossRepo.DotWalls3EpsilonRoof.PostPeriod.no_extra' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LogicUnity/CrossRepo/DotWalls3EpsilonRoofPostPeriod.lean:142:0: 'LogicUnity.CrossRepo.DotWalls3EpsilonRoof.PostPeriod.next_period' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LogicUnity/CrossRepo/DotWalls3EpsilonRoofPostSites.lean:195:0: 'LogicUnity.CrossRepo.DotWalls3EpsilonRoof.PostSite.site_of_point' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LogicUnity/CrossRepo/DotWalls3EpsilonRoofPostSites.lean:196:0: 'LogicUnity.CrossRepo.DotWalls3EpsilonRoof.PostSite.post_target_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LogicUnity/CrossRepo/DotWalls3EpsilonRoofPostSites.lean:197:0: 'LogicUnity.CrossRepo.DotWalls3EpsilonRoof.PostSite.later_edge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LogicUnity/CrossRepo/DotWalls3EpsilonRoofPostCompare.lean:45:0: 'LogicUnity.CrossRepo.DotWalls3EpsilonRoof.PostSite.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [4095/4128] Replayed LogicUnity.CrossRepo.DotWalls3EpsilonRoofPostReflect
+info: LogicUnity/CrossRepo/DotWalls3EpsilonRoofPostReflect.lean:85:0: 'LogicUnity.CrossRepo.DotWalls3EpsilonRoof.PostPeriod.reflect_tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LogicUnity/CrossRepo/DotWalls3EpsilonRoofPostDepth.lean:118:0: 'LogicUnity.CrossRepo.DotWalls3EpsilonRoof.post_depth_tail_reach' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LogicUnity/CrossRepo/DotWalls3EpsilonRoofPostDepth.lean:119:0: 'LogicUnity.CrossRepo.DotWalls3EpsilonRoof.post_depth_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/DotWalls3EpsilonRoofPostDepth.lean:120:0: 'LogicUnity.CrossRepo.DotWalls3EpsilonRoof.post_self_absorb' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [4097/4128] Replayed LogicUnity.CrossRepo.DotWalls3EpsilonRoofPostVeblen
+info: LogicUnity/CrossRepo/DotWalls3EpsilonRoofPostVeblen.lean:69:0: 'LogicUnity.CrossRepo.DotWalls3EpsilonRoof.post_period_supply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LogicUnity/CrossRepo/DotWalls3EpsilonRoofPostVeblen.lean:70:0: 'LogicUnity.CrossRepo.DotWalls3EpsilonRoof.post_stage_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/DotWalls3EpsilonRoofPostVeblen.lean:71:0: 'LogicUnity.CrossRepo.DotWalls3EpsilonRoof.post_stage_depth_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LogicUnity/CrossRepo/DotWalls3EpsilonRoofPostDemand.lean:148:0: 'LogicUnity.CrossRepo.DotWalls3EpsilonRoof.post_glued_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/DotWalls3EpsilonRoofPostDemand.lean:149:0: 'LogicUnity.CrossRepo.DotWalls3EpsilonRoof.PostNested.postAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/DotWalls3EpsilonRoofPostDemand.lean:150:0: 'LogicUnity.CrossRepo.DotWalls3EpsilonRoof.PostNested.final_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LogicUnity/CrossRepo/DotWalls3EpsilonRoofPostDemand.lean:151:0: 'LogicUnity.CrossRepo.DotWalls3EpsilonRoof.postTuple_sat' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/DotWalls3EpsilonRoofPostDemand.lean:152:0: 'LogicUnity.CrossRepo.DotWalls3EpsilonRoof.postTuple_decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [4099/4128] Replayed LogicUnity.CrossRepo.DotWalls3EpsilonRoofPostDemandShift
+info: LogicUnity/CrossRepo/DotWalls3EpsilonRoofPostDemandShift.lean:63:0: 'LogicUnity.CrossRepo.DotWalls3EpsilonRoof.PostGlued.down' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/DotWalls3EpsilonRoofPostDemandShift.lean:64:0: 'LogicUnity.CrossRepo.DotWalls3EpsilonRoof.PostGlued.shift_wall' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LogicUnity/CrossRepo/DotWalls3EpsilonRoofPostDemandShift.lean:65:0: 'LogicUnity.CrossRepo.DotWalls3EpsilonRoof.PostGlued.shift_min' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LogicUnity/CrossRepo/DotWalls3EpsilonRoofPostDescent.lean:80:0: 'LogicUnity.CrossRepo.DotWalls3EpsilonRoof.post_period_inside' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LogicUnity/CrossRepo/DotWalls3EpsilonRoofPostDescent.lean:81:0: 'LogicUnity.CrossRepo.DotWalls3EpsilonRoof.post_next_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [4105/4128] Replayed LogicUnity.CrossRepo.DotWalls3EpsilonRoofNoPostGlued
+info: LogicUnity/CrossRepo/DotWalls3EpsilonRoofNoPostGlued.lean:179:0: 'LogicUnity.CrossRepo.DotWalls3EpsilonRoof.no_post_glued' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/DotWalls3EpsilonRoofPostExact.lean:101:0: 'LogicUnity.CrossRepo.DotWalls3EpsilonRoof.post_stage_depth_exact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LogicUnity/CrossRepo/DotWalls3EpsilonRoofPostMissing.lean:73:0: 'LogicUnity.CrossRepo.DotWalls3EpsilonRoof.secondCommonMarker_self' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LogicUnity/CrossRepo/DotLongPortExposure.lean:110:0: 'LogicUnity.CrossRepo.DotLongPortExposure.map_active_preimage' depends on axioms: [propext, Quot.sound]
+info: LogicUnity/CrossRepo/DotLongPortExposure.lean:111:0: 'LogicUnity.CrossRepo.DotLongPortExposure.entry_old_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/DotLongPortExposure.lean:112:0: 'LogicUnity.CrossRepo.DotLongPortExposure.old_exposure' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [4109/4128] Built LogicUnity.CrossRepo.DotWalls3EpsilonRoofSecondPeriods (2.4s)
+warning: LogicUnity/CrossRepo/DotWalls3EpsilonRoofSecondPeriods.lean:26:17: Variable name `B` is not explicitly referenced.
+info: LogicUnity/CrossRepo/DotWalls3EpsilonRoofSecondPeriods.lean:120:0: 'LogicUnity.CrossRepo.DotWalls3EpsilonRoof.SecondPeriods.incoming' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LogicUnity/CrossRepo/DotWalls3EpsilonRoofSecondPeriods.lean:121:0: 'LogicUnity.CrossRepo.DotWalls3EpsilonRoof.SecondPeriods.not_wall' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LogicUnity/CrossRepo/DotLongPortCopy.lean:103:0: 'LogicUnity.CrossRepo.DotLongPortExposure.old_seen_copy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/DotLongPortCopy.lean:104:0: 'LogicUnity.CrossRepo.DotLongPortExposure.old_gapClean_copy' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [4111/4128] Built LogicUnity.CrossRepo.DotLongPortClip (2.2s)
+info: LogicUnity/CrossRepo/DotLongPortClip.lean:162:0: 'LogicUnity.CrossRepo.DotLongPortExposure.chain_pair_parent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/DotLongPortClip.lean:163:0: 'LogicUnity.CrossRepo.DotLongPortExposure.block_exposure_clip' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LogicUnity/CrossRepo/DotWalls3EpsilonRoofSecondBuilder.lean:69:0: 'LogicUnity.CrossRepo.DotWalls3EpsilonRoof.SecondPeriods.builder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LogicUnity/CrossRepo/DotWalls3EpsilonRoofSecondBuilder.lean:70:0: 'LogicUnity.CrossRepo.DotWalls3EpsilonRoof.SecondPeriods.post_geometry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LogicUnity/CrossRepo/DotWalls3EpsilonRoofSecondBuilder.lean:85:0: 'LogicUnity.CrossRepo.DotWalls3EpsilonRoof.second_periods_of_common_fixed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LogicUnity/CrossRepo/DotLongPortFresh.lean:126:0: 'LogicUnity.CrossRepo.DotLongPortExposure.fresh_parent_copy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/DotLongPortFresh.lean:127:0: 'LogicUnity.CrossRepo.DotLongPortExposure.fresh_gapClean_copy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LogicUnity/CrossRepo/DotLongPortRightCopy.lean:185:0: 'LogicUnity.CrossRepo.DotLongPortExposure.map_right_preimage' depends on axioms: [propext, Quot.sound]
+info: LogicUnity/CrossRepo/DotLongPortRightCopy.lean:186:0: 'LogicUnity.CrossRepo.DotLongPortExposure.old_rightGapClean_copy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LogicUnity/CrossRepo/DotLongPortRightCopy.lean:187:0: 'LogicUnity.CrossRepo.DotLongPortExposure.fresh_rightGapClean_copy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LogicUnity/CrossRepo/DotWalls3EpsilonRoofPostInfinity.lean:143:0: 'LogicUnity.CrossRepo.DotWalls3EpsilonRoof.PostInfinity.N_rowTwo' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LogicUnity/CrossRepo/DotWalls3EpsilonRoofPostInfinity.lean:144:0: 'LogicUnity.CrossRepo.DotWalls3EpsilonRoof.PostInfinity.N_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LogicUnity/CrossRepo/DotWalls3EpsilonRoofPostInfinity.lean:145:0: 'LogicUnity.CrossRepo.DotWalls3EpsilonRoof.PostInfinity.N_sharp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LogicUnity/CrossRepo/DotLongPortRightClip.lean:79:0: 'LogicUnity.CrossRepo.DotLongPortExposure.right_block_old' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/DotLongPortRightClip.lean:80:0: 'LogicUnity.CrossRepo.DotLongPortExposure.block_right_exposure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LogicUnity/CrossRepo/DotWalls3EpsilonRoofDoubleP3.lean:69:0: 'LogicUnity.CrossRepo.DotWalls3EpsilonRoof.post_period_no_double' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LogicUnity/CrossRepo/DotWalls3EpsilonRoofDoubleP3.lean:70:0: 'LogicUnity.CrossRepo.DotWalls3EpsilonRoof.SecondPeriods.no_double_below' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LogicUnity/CrossRepo/DotLongPortBlockParent.lean:88:0: 'LogicUnity.CrossRepo.DotLongPortExposure.core_parent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/DotLongPortBlockParent.lean:89:0: 'LogicUnity.CrossRepo.DotLongPortExposure.block_parent' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [4119/4128] Built LogicUnity.CrossRepo.DotWalls3EpsilonRoofSecondGlobal (2.7s)
+warning: LogicUnity/CrossRepo/DotWalls3EpsilonRoofSecondGlobal.lean:33:43: Try `simp at lim` instead of `simpa using lim`
+info: LogicUnity/CrossRepo/DotWalls3EpsilonRoofSecondGlobal.lean:94:0: 'LogicUnity.CrossRepo.DotWalls3EpsilonRoof.SecondPeriods.no_extra_target' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LogicUnity/CrossRepo/DotWalls3EpsilonRoofSecondGlobal.lean:95:0: 'LogicUnity.CrossRepo.DotWalls3EpsilonRoof.SecondPeriods.global_shift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LogicUnity/CrossRepo/DotLongPortSplice.lean:157:0: 'LogicUnity.CrossRepo.DotLongPortExposure.splice_old_right_clean' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LogicUnity/CrossRepo/DotLongPortSplice.lean:158:0: 'LogicUnity.CrossRepo.DotLongPortExposure.splice_inserted_parent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LogicUnity/CrossRepo/DotLongPortSplice.lean:159:0: 'LogicUnity.CrossRepo.DotLongPortExposure.rightClean_fullcomp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LogicUnity/CrossRepo/DotWalls3EpsilonRoofPostLocal.lean:69:0: 'LogicUnity.CrossRepo.DotWalls3EpsilonRoof.PostSite.local_target_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LogicUnity/CrossRepo/DotWalls3EpsilonRoofPostLocal.lean:70:0: 'LogicUnity.CrossRepo.DotWalls3EpsilonRoof.PostSite.local_finite_post_edge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LogicUnity/CrossRepo/DotWalls3EpsilonRoofPostLocal.lean:71:0: 'LogicUnity.CrossRepo.DotWalls3EpsilonRoof.PostSite.local_later_edge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LogicUnity/CrossRepo/DotWalls3EpsilonRoofSecondArithmetic.lean:56:0: 'LogicUnity.CrossRepo.DotWalls3EpsilonRoof.secondRoot_formula' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LogicUnity/CrossRepo/DotLongPortInvariant.lean:161:0: 'LogicUnity.CrossRepo.DotLongPortExposure.rightClean_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/DotLongPortInvariant.lean:162:0: 'LogicUnity.CrossRepo.DotLongPortExposure.rightClean_reaches' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [4124/4128] Built LogicUnity.CrossRepo.DotWalls3EpsilonRoofPostLocalCompare (3.2s)
+info: LogicUnity/CrossRepo/DotWalls3EpsilonRoofPostLocalCompare.lean:55:0: 'LogicUnity.CrossRepo.DotWalls3EpsilonRoof.PostSite.local_compare' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LogicUnity/CrossRepo/DotLongPortPayoff.lean:150:0: 'LogicUnity.CrossRepo.DotLongPortExposure.stable_clean_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/DotLongPortPayoff.lean:151:0: 'LogicUnity.CrossRepo.DotLongPortExposure.grown_ports_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [4126/4128] Built LogicUnity.CrossRepo.DotWalls3EpsilonRoofSecondSites (2.6s)
+warning: LogicUnity/CrossRepo/DotWalls3EpsilonRoofSecondSites.lean:153:72: Try `simp at lim` instead of `simpa using lim`
+info: LogicUnity/CrossRepo/DotWalls3EpsilonRoofSecondSites.lean:187:0: 'LogicUnity.CrossRepo.DotWalls3EpsilonRoof.SecondSite.site_of_point' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LogicUnity/CrossRepo/DotWalls3EpsilonRoofSecondSites.lean:188:0: 'LogicUnity.CrossRepo.DotWalls3EpsilonRoof.SecondSite.compare' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LogicUnity/CrossRepo/DotWalls3EpsilonRoofSecondReflect.lean:88:0: 'LogicUnity.CrossRepo.DotWalls3EpsilonRoof.SecondPeriods.reflect_tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LogicUnity/CrossRepo/DotWalls3EpsilonRoofSecondDepth.lean:112:0: 'LogicUnity.CrossRepo.DotWalls3EpsilonRoof.second_depth_tail_reach' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LogicUnity/CrossRepo/DotWalls3EpsilonRoofSecondDepth.lean:113:0: 'LogicUnity.CrossRepo.DotWalls3EpsilonRoof.second_depth_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LogicUnity/CrossRepo/DotWalls3EpsilonRoofSecondDepth.lean:114:0: 'LogicUnity.CrossRepo.DotWalls3EpsilonRoof.second_self_absorb' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
