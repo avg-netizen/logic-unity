@@ -96,25 +96,72 @@ Compare infinite words lexicographically. Call x **top** if it is greater than e
 - `live_iff`: if everything may be copied, a word is live if and only if it has a top tail.
 - `two`: over two letters, if the beginnings of a top word that stand before a 0 lie in F(0), there is a run without end.
 
-**Theorem [hand].** Let finitely many letters be linearly ordered and let one regular set F, closed under parts, serve for all letters (over two letters this is no restriction, only F(0) counts). All runs end if and only if F does not contain all beginnings of a top word. This is decidable. If there is such a word, there is one of the form s v v v ….
+**Theorem [Lean since the third climb: `FoothillTop.one_iff`, `two_iff`; section 10].** Let finitely many letters be linearly ordered and let one set P, closed under parts, serve for all letters (over two letters only F(0) counts). All runs end if and only if no top word has all its beginnings in P.
 
-*Examples.* F = parts of 1 0 0 0 …: the word 1 0 0 0 … is top, so there is a run without end (1 0ⁿ 1 → 1 0ⁿ⁺¹ 1). F = parts of 1 0 1 0 …: no top word, all runs end, although F is not rare.
+**For automata [hand].** If P is regular, this is decidable, and if P contains a top word, it contains one of the form s v v v …. Take an automaton for P in which every state is initial and final. If two different loops u, v pass through one state, some u…u v v v … has a top tail. Otherwise every infinite word of P ends in v v v …, with v the greatest of its rotations. *To decide it:* look for a state with two loops; otherwise, for each loop v, look for a path that reads a beginning of v v v …, then a greater letter, and still reaches this loop.
 
-*Proof.* One direction is `two`. For the other let F contain no top word but let x be live. Take an automaton for F in which every state is initial and final.
+*Examples.* P = parts of 1 0 0 0 …: the word 1 0 0 0 … is top, so there is a run without end (1 0ⁿ 1 → 1 0ⁿ⁺¹ 1). P = parts of 1 0 1 0 …: no top word, all runs end, although P is not rare.
 
-1. *No branching.* If two different loops u, v pass through one state, some u…u v v v … has a top tail. So the loops are separate, every infinite word of F (all beginnings in F) ends in v v v … =: v^ω, and with v the greatest rotation all its tails are ≤ v^ω; otherwise the last one of the greatest tails would be top.
-2. If infinitely many copied parts begin at the same place r, the tail of x from r is live and in F, and `top_of_live` gives a top word in F. So the places r tend to infinity.
-3. Then the line of copies of copies (section 1) exists: tails R₀ > R₁ > … of x, where R_i and R_{i+1} first differ at l_i, with a limit y in F. By 1, y = s v^ω.
-4. *Crossing step.* Let a last visit j lie in a stretch of x that agrees with v^ω, after so many v that the automaton must have gone round its loop. Then the next last visit j′ does not pass the next start k of a v while the stretch agrees with v^ω up to j′ or up to a first difference that is greater. Reason: the copied part p = x[r, j] can be continued by v^ω inside F, so all tails of p v′…, the continuation of p along v^ω, are ≤ v^ω. If the stretch reached past k with a greater letter in p^ω, the same letters would already stand in the continuation of p, at the place of p that is copied to k. That would be a tail > v^ω.
-5. Let β_i be the least of l_i, l_{i+1}, …. For large i, R_{i+1} agrees with y beyond β_i, up to β_{i+1}, where it is greater. By 4, applied to the last visit at β_i, the place β_{i+1} lies before the next start of v after β_i. This start is then the same for all later i. So β_i is bounded, but it tends to infinity. Contradiction.
-
-*To decide it:* look for a state with two loops; otherwise, for each loop with greatest rotation v, look for a path that reads a beginning of v^ω, then a greater letter, and still reaches this loop.
-
-*Test.* Step 4 by brute force (`scratch/barrier.py`, two letters with |v| ≤ 7, three letters with |v| ≤ 5): 1,262,710 crossings, none against it; without the condition on tails it fails. Of the closed sets with at most two states 8 are rare, 10 have a top word, 5 have neither; with at most three states 32, 161 and 31 (`scratch/closed.py`; sets that agree on words up to length 9 are counted once). Longest chains of last visits for the last kind stay short, but this is weak evidence, since they may grow with the length in systems that end.
-
-*Not covered:* different closed sets for different letters, from three letters on; closed sets that are not regular (one direction holds).
+*Table* (`scratch/closed.py`, two letters; sets that agree on words up to length 9 are counted once). With at most two states 8 sets are rare, 10 have a top word, 5 have neither; with at most three states 32, 161 and 31. (`scratch/barrier.py` tested a step of the earlier proof by hand, which is no longer needed.)
 
 ## 8. What to take along for another system
 
 - The question "do all runs end" is hard as soon as a rule may judge the unread part as a whole. If every part of a permitted part is permitted, it becomes a question about one word that is greater than its tails, and such words are simple.
 - The live words of all these systems are of one kind. The rules decide only which of them can be reached.
+
+---
+
+*Third climb, 26 December 2026: trees; the exact condition in Lean; a direct bound for the ranks.*
+
+## 9. Trees with one kind of node [Lean, `FoothillTrees`]
+
+Write an ordered tree as the word of the heights of its nodes. The last leaf a falls away, or a part t that ends just before it is copied, each copy higher than the one before by δ:
+
+    h t a → h t (t+δ)(t+2δ) …,   first letter of t+δ below a.
+
+F(δ, t) says what may be copied; it is arbitrary. "The part up to an ancestor" means: the first letter of t is its only least one. δ = 0: the copies hang beside each other (hydra). δ > 0: each copy hangs on the one before.
+
+**The law.** For a place p of an infinite word x let S_p be the tail from p, *measured from its own first letter*: x_p − x_p, x_(p+1) − x_p, …. Order these lexicographically.
+- `wf_iff`: for every F, all runs end if and only if there is no live word.
+- `top_of_live`: every live word has a place s with S_s > S_p for **all** later p. This is "greater than its own tails" for trees.
+- `live_of_top`: the converse, if no late letter lies below x_s and the parts from s on may be copied. S_s > S_p for all late p is enough.
+
+**Test cases.**
+- *Copies beside each other, δ = 0, t up to an ancestor:* all runs end, whatever F permits, however far away the ancestor is [hand, from `Limit.count_wf`: the part contains the new letter only as its first one]. So for the usual hydra the condition "only the parent" is not what makes it end.
+- *One node further with a raise* (`one_over`): the part from the node below the parent is copied, the leaf falls by one level. 0 1 1 … 1 2 has a run without end, with the word 0 1 1 1 …. So with one kind of node everything beyond δ = 0 already fails in its simplest case.
+- *Lane B's systems* have jumps, that is, several kinds of nodes, and the leaf passes only nodes of its kind or higher. The law holds for them too, but it does not show that they end.
+
+**Where it stops, and what is missing.** The order is not the obstacle: the law holds. Two things are missing for a condition like that of section 10.
+1. *The greatest tail need not begin at an ancestor.* For words one may replace each copied part by its greatest rotation (section 10), because permitted parts are closed under parts. "Up to an ancestor" speaks about the place, not about the content, and is not closed. Example (`scratch/trees.py`): k, k+1, (k+3)^(k+1), k+5 for k = 0, 1, 2, … written one after the other is live with ancestors only, but no ancestor of late places has a tail above all late tails.
+2. *Tails measured from their first letter can fall without end at one place.* In 0 5 0 4 9 0 8 13 0 … the tails from 0, 4, 8, … begin with 0 5 0, 0 5 −4, 0 5 −8, …. So falling tails may have a finite word as limit. Inside the tree at an ancestor this cannot happen, but then see 1.
+
+*And for lane B's systems the method itself is too weak* [hand, with lane B's computed values]. For words, a given starting word has finitely many letters, their set falls, and finitely many arithmetical steps are enough; so ranks from one word stay below ε₀ if F is elementary. With raised copies the word 0 2 already has rank ε₀, and 0 2 2 more. No fixed number of such steps can be enough there. The missing property is a finite quantity that falls from a live word to its limit, in place of the set of letters.
+
+*Open:* is there, whenever a run without end exists for ancestors only, also one whose word has a top tail at an ancestor?
+
+## 10. Closed sets: the exact condition [Lean, `FoothillTop`]
+
+`top_in`: let every F(b) be closed under parts. A live word with finitely many letters yields a letter b and a top word all of whose beginnings lie in F(b). With one set P for all letters this is exact (`one_iff`).
+
+*Proof.* At each last visit take the greatest rotation of the copied part; let it begin at s_m. Its tail is greater than every later one as far as the copy goes.
+- If one place is s_m infinitely often, the tail from there is top, and its beginnings may be copied.
+- Otherwise s_m → ∞. Take the places v₀ < v₁ < … that are never undercut later. Their tails fall, and each difference shows before the next visit. So they have a limit y, and longer and longer beginnings of y are permitted. No tail of y is greater than y. If one were equal, y would be periodic; but the tails from v_i come down to y from above, and where such a tail is greater than y for the first time, its own shifted tail would be greater still. So y is top.
+
+This needs no line of copies of copies, and no automaton.
+
+## 11. A direct bound for the ranks [Lean, `FoothillBound`]
+
+**Theorem (`rank_lt`).** Let P be closed under parts, over finitely many letters, and let no top word have all its beginnings in P. Order the finite words that are nowhere smaller than one of their tails, and that are permitted up to the last letter, as follows: v is below u if it is smaller at the first difference, or if it is longer and has a top beginning longer than u. This order is well-founded (`wf_R`). If its ranks are below K, **all ranks of the copying system are below ω^(ω^K)**.
+
+*So the answer to the question about Lyndon words is yes, but not through the product.* The factors of a word do not see P, and taking off a letter can turn one factor into many (1 1 1 0 → 1, 1, 1). What works is to look at *every* place k from which the word up to its end is of this kind, not only at the beginnings of the factors. Give k the rank κ of the word from k on.
+- From one last visit to the next, the place where the greatest rotation begins gets a smaller κ, finitely many new places come with κ below its old one, and no other κ rises.
+- So Σ ω^κ falls (`mu_dec`).
+- One more letter at the end costs at most ω^(sum), finitely often (`rank_snoc`). This gives the second ω.
+
+No proof theory and no limit is used for the bound, only for the well-foundedness.
+
+*Sets that differ from letter to letter* (`rank_lt_union`): the bound holds if no top word has all its beginnings in the *union* of the F(b).
+
+**Not covered.** Rareness from three letters on. Example: F(b) = words with at most k letters b. The word 2 1 1 1 … is top and lies in F(0). There the order is not well-founded: 2 1 2 0, 2 1 1 2 0, 2 1 1 1 2 0, …. For these systems the letters have to be removed one after the other, and the bound "next ε-number" of section 4 stays the only one.
+
+*Not sharp:* for P = words without 0, over 0 < 1, K = ω+1, so the bound is ω^(ω^(ω+1)); the ranks reach ω^ω only [hand]. How large K can be was not looked into.
