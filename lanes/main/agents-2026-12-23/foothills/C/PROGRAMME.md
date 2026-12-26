@@ -50,3 +50,9 @@ Done, see `NOTE.md`: 1, 2, 3, 4 [Lean]; 5 as far as ω², 6 (one stack: yes; thr
 * 8: answered. Two plays suffice below ε₀ and in every normed well-order [Lean]; without a Bachmann-like property not even all plays do [by hand]. No further depth.
 * 7: answered. Standard words from one deterministic pushdown automaton, in lexicographic order: names at once, ranks below ω^ω^ω. Two automata: no program at order type ω² [both by hand, the first from cited theorems].
 * New: 12 (grammars with blocks of unknown type as letters), 13 (is the Bachmann-like property decidable for one stack). Ranking now: 12, 13, 11, completeness in 5; 10 waits for the user.
+
+## State after the third climb, `NOTE-3.md` [all by hand, program tested]
+
+* 12: answered, yes. Sum, product, ω-th power, comparison and the test "power of ω" are enough; closed are the ordinals below ω^ω^δ, δ a limit. No such step reaches a rank that is closed, in particular no ε-number.
+* 13: answered for strict systems with one stack: decidable, as is strictness. Without strictness comparison for all stacks is undecidable.
+* New: 14 (blocks whose choice influences the rest). Ranking now: 14, 11, completeness in 5; 10 waits for the user.
