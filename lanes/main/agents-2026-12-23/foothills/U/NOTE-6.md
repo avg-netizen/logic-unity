@@ -83,16 +83,19 @@ By induction (yₖ, xₖ) has the type M(γ_{aₖ}), whatever yₖ is. For the r
 
 For sums all three hold, and I found no gap in the step. This is a second look by the same person, not a second reader.
 
+> **Correction** (eighth climb). There was a gap: if aₖ > yₖ, the interval (yₖ, xₖ) is not of the form (y, ⟨γ, y⟩), and by induction one gets its type only after an absorption step. A second one: runs over two bases must be compared as runs, not only by their types. Both are closed in `LEMMA-1.md`, a complete text of statement and proof, which replaces this section for sums. The statement and the theorems stay.
+
 *If 3 fails*, for example S = one point: behind x the next candidate comes after one point, behind x + 1 at once. So Lemma 1′ is false as stated. The damage is harmless: M gets a different first piece, and all later pieces are as before.
 
 *If 1 fails, the recursion itself fails.* Example [hand]: colours show for each candidate one further point if the exponent i of its number θ + ω^i is even, and two if it is odd. Let i = 3. To reach the third closed point, x would have to copy {x, x + 1, x + 2} with x ≤₁ x + 2. The copy would be a candidate with two further points, so of odd exponent, below x, that reaches its own second point. Those of exponent 1 reach only the first. So x loses at x + 2, although it is a limit of candidates with exponent 2: "a limit of points with loss γ reaches one further" is false, because γ is not the same position for them.
 
 ## 6. What could be wrong
 
-Theorem 1 stands or falls with Lemma 1′ and lane E's names on the side of the sums. The side of the colours is close to what is in Lean for the order alone. Theorem 2 for S with own reaches and the step between the rows of section 3 are sketches. The table for rule M rests on its lowering of labels.
+Theorem 1 stands or falls with Lemma 1′ and lane E's names on the side of the sums. The side of the colours is in Lean for first-order sentences (eighth climb, `NOTE-7.md`, section 1). Theorem 2 for S with own reaches and the step between the rows of section 3 are sketches. The table for rule M rests on its lowering of labels.
 
 ## 7. Next
 
+0. *Done in the eighth climb:* point 1 for σ = ω^s, s < ε₀ (`RoadFoothillsRuleMod`, `-PlaceMod`, `-TowerMod`), and point 2; see `NOTE-7.md`.
 1. **Theorem 2 for bare additive σ in Lean** (near): `RoadFoothillsRule` with "multiple of σ" in place of "point"; then the colour side of Theorem 1 is as solid as the order alone.
 2. **What must be added to < and ≤₁ to see a collapse?** (middle). By Theorem 1 no sentence does. One candidate is to show a parameter: the relation "a names the position y behind x", that is y = x + a, for y in the reach of x only. This is close to the comparison that gives arithmetic.
 3. **Marks at the end** (middle): the recursion for rule M, and whether (BH, <, ≤₁ over M) is again equivalent to a structure of type ε₀ or ε₁.
