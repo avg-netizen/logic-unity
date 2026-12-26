@@ -41,9 +41,13 @@ A combinatorial proof of termination gives an order on the states such that no r
 
 **13. Raising the copies. — climbed, `NOTE-5.md`.** *From NOTE-4, section 4.* One letter at a time, copies raised by a fixed amount, letters from an ordinal. One letter without raising stays below Γ₀; pairs with raising reach ψ₀(Ω_ω). *Question:* which condition on the place keeps this terminating, and does raising alone pass Γ₀? *Effort* medium to large. *Nearest row* 32: only in abstract form.
 
-**14. Outpost 12 over infinitely many letters.** *From NOTE-5, section 1.* The limit argument lets the set of letters shrink; with infinitely many letters it may shrink for ever. *Test:* one letter ω above the natural numbers, k = 1. *Yes:* a value for words with copies that reach back. *Effort* medium. *Nearest row* none.
+**14. Outpost 12 over infinitely many letters. — tried, open; partial results and the obstacle in `NOTE-6.md`, section 3.** *From NOTE-5, section 1.* The limit argument lets the set of letters shrink; with infinitely many letters it may shrink for ever. *Test:* one letter ω above the natural numbers, k = 1. *Yes:* a value for words with copies that reach back. *Effort* medium. *Nearest row* none.
 
-**15. Between the parent and the first smaller jump.** *From NOTE-5, section 2.* Raised copies from the parent stay below Γ₀, back to the first smaller jump they reach ψ₀(Ω_ω). *Question:* what if at most m points may be passed over? *Yes:* one sees which step of reach passes Γ₀. *Effort* medium. *Nearest row* none, as long as there is one letter at a time.
+**15. Between the parent and the first smaller jump. — climbed (computed, reasons by hand), `NOTE-6.md`.** *From NOTE-5, section 2.* Raised copies from the parent stay below Γ₀, back to the first smaller jump they reach ψ₀(Ω_ω). *Question:* what if at most m points may be passed over? *Yes:* one sees which step of reach passes Γ₀. *Effort* medium. *Nearest row* none, as long as there is one letter at a time.
+
+**16. The value formula for bounded passing, complete and proved.** *From NOTE-6, section 2.* Open for jumps ≥ 3 with m ≥ 2; for m = 1 computed without error up to 0 4. *Yes:* ladder of ceilings as a theorem. *Effort* medium. *Nearest row* none.
+
+**17. Between Bachmann–Howard and ψ₀(Ω_ω).** *From NOTE-6.* All finite m stay below Bachmann–Howard, no bound gives ψ₀(Ω_ω). *Question:* let m depend on the jump: which ceilings occur between? *Effort* medium. *Nearest row* none, as long as there is one letter at a time.
 
 ## Dead ends
 
