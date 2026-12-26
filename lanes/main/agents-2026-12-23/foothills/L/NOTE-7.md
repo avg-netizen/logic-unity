@@ -89,6 +89,8 @@ With the lemma, section 4 of `NOTE-4.md` applies: the points in all K_m are ≤�
 
 **3.5 At least BH.** Let α ≤₁ ∞. Then α is an ε-number. For β < ε_{Ω+1} let γ_β be the name with o(γ_β) = β, by 3.3; its labels are the countable components of β, or are built from them. By recursion let v(ϑ(β)) be the least power z above all v(ξ), ξ a component of β, that reaches γ_β[z] with the labels v(ξ). It exists below α: α reaches γ_β[α] + 1, and a copy of the closure of γ_β[α] below α is, by (i), not lower than the value. If ϑ(β₁) < ϑ(β₂) because β₁ < β₂ and the components of β₁ are smaller than ϑ(β₂), rule (iv) gives v(ϑ(β₁)) < v(ϑ(β₂)). If ϑ(β₁) ≤ a component of β₂, it is clear. So v is increasing, and α ≥ BH. ∎
 
+**Added later.** The lowering of labels is in Lean for a variant of M, on named points and with marks at the ends of the free points (`../T/NOTE-2.md`; `lowering`, `lower_labels`). For M itself it remains by hand.
+
 **What could be wrong.** The whole weight lies on the lowering of labels, that is, on the statement that ≤₁ gives no tie in M. I looked for ties of the kinds that occur elsewhere: a free point that carries a new label (section 2), a point that reaches the end of its block, a power that loses at a given label (this ties a label from above only: it is < z). The lemma says that there are no others. It is the part to check first.
 
 ## 4. A free crossing alone decides nothing

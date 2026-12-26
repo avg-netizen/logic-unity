@@ -70,6 +70,8 @@ Let D be a closed unbounded class of powers of ω (for the lower bound closed is
 
 *Proof.* Let q ⊂ [c, γ] be finite, closed under parts of names. Send the sort-0 labels ≥ c, in order, to labels < c above those of the parameters, with the same remainder below ε₀. The codes stay codes of sort 0, since a point of D between label and code is still there. The names of all other points and of the sort-1 labels are evaluated again. Sort-0 labels are compared only with each other and lie below all sort-1 labels of the same block, so all comparisons are kept; and nothing moves up. If something moved in the name of γ, the result lies below γ, is copied below c, and c reaches γ + 1. ∎
 
+(Second climb: for M with marks the lowering is now in Lean, by another proof. That proof does not carry over to this case; see `NOTE-2.md`, section 4. The step to check here is "evaluated again".)
+
 A label r ≥ d of sort 1 in the block of d ≥ c is seen to be ≥ d. Between two powers g < g·ω of the block nothing compares it further, so it is lowered to g + (a small position); its name is that of g. The powers g in it have depth 1 by 3.1. **So the rule has depth 2.**
 
 ## 4. The count
