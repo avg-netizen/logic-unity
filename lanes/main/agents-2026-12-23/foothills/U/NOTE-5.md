@@ -26,7 +26,9 @@ Write T for the structure (x, γ[x]] and M for (y, ⟨γ, y⟩). R(X) is a new p
 
 *Proof of the recursion and of Lemma 1′*, by induction on x = ⟨γ, y⟩ and on the length of terms. *Next loss:* let δ be the last point of T. A limit of points that reach δ reaches one further, and a point that reaches one further is a limit of points that reach δ (`L/NOTE-4.md`, (ii) and (iii)). So x is the supremum of x₀ < x₁ < …, where xᵢ = ⟨δ, yᵢ⟩, y₀ = y, yᵢ₊₁ = δ[xᵢ]. The pieces (yᵢ, xᵢ) have the type of M, and (xᵢ, δ[xᵢ]] that of T, by induction. *Limit:* the same with losses δᵢ that grow to γ. If the limit has the cofinality of x, as in x·2 = sup of x + a for a < x, the δᵢ have parameters from yᵢ; here Lemma 1′ for smaller points is used. *Second part of Lemma 1′:* a power of the class K₀ in (x, γ[x]] that no point before it (after x) reaches is some ⟨η, b⟩ with b closed. The interval (b, ⟨η, b⟩) is M for the loss η, a shorter term. All else is bare: the stretches x′·ω^i, and summands a, which appear as a bare order of type a. ∎
 
-**It is the same recursion as for the order alone** (`NOTE-4.md`); only the start differs. There M starts empty, here with a bare stretch of type ω^ω. With the empty start the program below gives the types of `decide.py`. One start leads to ε₀, the other to κ*.
+**It is the same recursion as for the order alone** (`NOTE-4.md`); only the start differs. There M starts empty, here with a bare stretch of type ω^ω. With the empty start the program below gives the types of `decide.py`. 
+
+> **Correction** (seventh climb). Here stood: "One start leads to ε₀, the other to κ*". That is wrong. The recursion with a fixed bare stretch ω^ω ends at ε₀, too. κ* comes from the growth of the stretch with the point, which types do not show; see `NOTE-6.md`. The theorems of this note are not affected.
 
 ## 3. No comparison, so no coding with pairs
 

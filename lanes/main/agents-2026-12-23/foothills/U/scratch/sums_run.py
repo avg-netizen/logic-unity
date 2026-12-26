@@ -8,6 +8,7 @@ from functools import lru_cache
 from steptypes import tab, empty, add, root, om
 sys.setrecursionlimit(10**6)
 n = int(sys.argv[1]); H = int(sys.argv[2]); K = int(sys.argv[3]) if len(sys.argv) > 3 else 1
+start = sys.argv[4] if len(sys.argv) > 4 else 'sums'   # sums | alone | w1, w2, ... (bare stretch w^k) | eps (the structure (0, epsilon_0) of the order alone)
 nodes, ids = [], {}
 def node(k, *a):
     q = (k,) + a
@@ -53,7 +54,7 @@ W = node('w', P); w0 = P                 # bare w^w: a high enough power of w
 while ty(node('w', w0)) != ty(w0): w0 = node('w', w0)
 for _ in range(K): w0 = node('w', w0)
 init = w0                                # (y, next limit of powers) is bare
-alone = len(sys.argv) > 4                # the order alone, to compare with decide.py: same recursion, start with nothing
+alone = start == 'alone'                # the order alone, to compare with decide.py: same recursion, start with nothing
 if alone: init = E
 def inits(X, t):                         # types t.(closed initial segments of X), without t itself
     k, *a = nodes[X]
@@ -64,6 +65,14 @@ def inits(X, t):                         # types t.(closed initial segments of X
     while t not in seen: seen.add(t); out |= inits(a[0], t); t = add(t, ty(a[0]))
     return out
 X = P if alone else w0                   # class 0: bare reaches
+if start[0] == 'w':
+    init = P
+    for _ in range(int(start[1:])): init = node('w', init)
+    X = init
+if start == 'eps':                       # run the order alone first and take its interval as the start
+    init, X = E, P
+    for _ in range(4): _, X = run(X, E, init, [])
+    init = X
 for h in range(1, H+1):
     log = []; T, M = run(X, E, init, log)
     ch = [m for i, (m, _) in enumerate(log) if i == 0 or log[i-1][0] != m]
