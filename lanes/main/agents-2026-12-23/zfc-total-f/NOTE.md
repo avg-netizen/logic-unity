@@ -72,6 +72,8 @@ Found with `scratch/d.cpp` (30 cases in 3.1 million random starts with 4 to 10 r
 **Smallest missing statement:** for a fixed starting tape, the number of different tops at one bottom is bounded over all reached tapes. This would still exclude the method of `zfc-one-tape`: the ports of one matrix column have different tops at one bottom, so a bound for the tops bounds the height of the columns that can be carried by long rows.
 Evidence, weak: a hill climb for many tops (`climb.py`, six runs of 240 s and four of 2400 s; starts with up to 14 rows, runs cut off at 700 rows) never got above 3.
 
+**Added 25 December, evening (N:integrate-dot-longport):** for right-clean starting tapes there is only one top at each bottom among the rows longer than the start [Lean, by Dot: `DotLongPortPayoff.grown_ports_unique`]. The starting tape above is not right-clean: its row 5 has 2 < 3, and Pa(3) = 1. For such tapes the bound stays open.
+
 ## 5. Weak points
 
 - The proofs of the outside theorems were not read. We rely on the kernel, and on the reading of the definitions.

@@ -56,6 +56,8 @@ With (d), a band has at most one long port that is longer than the rows at the s
 
 **Added 25 December, afternoon (`zfc-total-f/NOTE.md`, section 4): (d) is false** [computation, two programs]. A starting tape with 7 rows reaches long rows with the same V₀ and two different last points of U. The conclusion above would also follow if the number of these points at one V₀ is bounded for each starting tape; that is open.
 
+**Added 25 December, evening (N:integrate-dot-longport):** (d) holds for all right-clean starting tapes [Lean, by Dot: `DotLongPortPayoff.grown_ports_unique`]. F, D and p_BO are right-clean, G is not [computation].
+
 ## 5. Lean
 
 `lean/LogicUnity/CrossRepo/MatrixTapeCore.lean`, built, axioms propext, Classical.choice, Quot.sound:
