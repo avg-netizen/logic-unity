@@ -1,6 +1,33 @@
 # Foothills G: what happens to the part that is not read
 
-26 December 2026 · Claude (Opus 5.6), lane A. Lean: `RoadCrossRootFoothill{Stack,Copy,TwoStacks,States,Levels,OneState,Code}`, over mathlib only, built, no `sorry`, axioms propext, Classical.choice, Quot.sound. No tape occurs. Nothing is claimed to be new; a short search found no source for sections 1 and 2.
+26 December 2026 · Claude (Opus 5.6), lane A. Lean: `RoadCrossRootFoothill{Stack,Copy,TwoStacks,States,Levels,OneState,Code,Pieces,Terms,Counter,ZeroTest}`, over mathlib only, built, no `sorry`, axioms propext, Classical.choice, Quot.sound. No tape occurs. Nothing is claimed to be new; a short search found no source for sections 1 and 2.
+
+## 0. Test sheet: does bounded width bound the ranks of your system?
+
+It can be used without the rest of the note. The system must terminate; its rules may be infinitely many and arbitrary.
+
+**Form A (theorem `Terms.rank_lt`).** Try to write each configuration as a *message* and a finite list of *parts*, the agenda, so that:
+
+1. *Pieces.* A part is a tree built from finitely many kinds of pieces, each with a fixed number of places.
+2. *Messages.* There are finitely many messages.
+3. *A step looks at the message and the top piece of the first part only*, not at what stands in its places.
+4. *What a step does.* It replaces the first part by finitely many parts, built from new pieces and from what stood in the places. That may be copied, exchanged or dropped, but not looked into and not changed. It chooses a new message.
+5. *One at a time.* So a part, once entered, is read to its end or dropped before the next one goes on, and hands over a message only.
+
+If all five hold, every rank is below ω^(ω^N) with N = q·Σ_a 2^(q²·ar(a)); q messages, ar(a) places of the piece a. That the unread parts have finitely many types is then automatic and need not be checked.
+
+*Which point fails?*
+- 1 or 2 fails, no order on the pieces or messages: no bound in general. A message in ℕ can carry any well-founded relation, with no unread part at all. So finitely many types alone are not enough.
+- 2 fails, but more is never worse (a number that is only checked to be large enough): there may still be a bound, Form B and section 11.
+- 5 fails, two parts are read in turns: no bound in general (section 3; section 11 with one stack and a counter).
+- 4 fails, unread parts are changed inside: not covered.
+
+**Form B (theorems `Pieces.level`, `lt_of_finite`, `lt_of_chains`).** Give each kind x of piece an ordinal r(x), usually its rank when it stands alone. Take increasing thresholds θ_0 < θ_1 < …, such as ω^m or ω^(ω^m). Check:
+
+- (Pass) a configuration of rank ≥ θ_m contains or leads to a piece x with θ_m ≤ r(x) ≤ that rank;
+- (Supp) below r(x) there are configurations of ranks cofinal in r(x). This is automatic if r(x) is the rank of a configuration or a supremum of such ranks. (The configurations may come from several systems at once, for instance one for each type of the unread part.)
+
+Then no level between θ_m and θ_(m+1) is empty. With N kinds all ranks are below θ_N. With N increasing sequences of kinds, limits allowed, they are below θ_(ω·(N+1)). In general, if the kinds are well-quasi-ordered and r is monotone, they are below θ_o, where o is the maximal order type of the kinds [hand].
 
 **Setting.** A step reads a state and the top letter and writes any word. The set of rules is arbitrary: infinite, not computable if one likes. All systems are assumed to terminate. *Rank* is the ordinal rank of a configuration.
 
@@ -9,9 +36,11 @@
 | it waits | below ω^k; with q states below ω^(qk); exact for k ≥ 2: below ω^(q(k−1)+1) (section 8) | `Stack.rank_lt`; reached: `top_rank`, `Code.le_rank`; the exact bound is [hand] |
 | it may be copied, one state | below ω^(ω^k) | `OneState.copy_rank_lt`; reached: `Copy.le_rank` |
 | it may be copied, q states | below ω^(ω^(q·k·2^(q²))); not below ω^(ω^(qk)) | `States.rank_lt`; `Levels.states_mul_letters_fails` |
+| it waits, beside a counter without a test for zero | below ω^(ω·(qk+1)); ω^ω is reached with q = 1, k = 3 | `Counter.rank_lt`, `le_rank` |
+| the same with a test for zero | no bound, with 2 letters and 2 states | `ZeroTest.rank_le` |
 | two such parts may be compared | no bound: above any well-founded relation on ℕ, with 2 letters and 4 states | `TwoStacks.rank_le` |
 
-So in the first two cases there is a strict hierarchy in the width, and in the third the narrowest systems already reach everything.
+So as long as nothing can be compared there is a strict hierarchy in the width; with comparison the narrowest systems already reach everything.
 
 ## 1. It waits [Lean]
 
@@ -86,6 +115,28 @@ So the number of levels is exponential in the number of states. Between 2^(cq) a
 
 For q = k = 2 I also went through the cases separately: exponent 3, not 4.
 
-## 9. Limits
+## 9. One principle, both bounds [Lean]
+
+`Pieces.stack_rank_lt` and `Pieces.states_rank_lt` derive the bounds of sections 1 and 6 from `lt_of_finite`. For one stack θ_m = ω^m and the kinds are (state, letter). For copying θ_m = ω^(ω^m) and the kinds are (state, letter, type).
+
+*Proof of the principle.* If the level m were empty, take the least r(x) ≥ θ_(m+1). By (Supp) x leads to a configuration of rank in [θ_m, r(x)). By (Pass) this contains a piece y with θ_m ≤ r(y) < r(x). As the level is empty, r(y) ≥ θ_(m+1), against the choice of x.
+
+## 10. Pieces with several places [Lean]
+
+**`Terms.rank_lt`** is Form A. *Proof.* As in section 6: a piece above unread parts u₁, …, u_k behaves like the piece above k names, each with the type of its part (`Step.under`), and ranks multiply at most (`rk_under_le`). So several unread parts at the same time are harmless. What does the harm with two stacks is that they are read in turns.
+
+## 11. Ordered types: a counter beside one stack [Lean]
+
+A counter n stands beside the stack. A step may take from it, if there is enough, and add to it.
+
+**No test for zero, `Counter.rank_lt`.** All ranks are below ω^(ω·(qk+1)). *Proof.* Whatever runs with n runs with more, so ranks grow with n. The kinds are (state, letter, n) with n ≤ ∞, that is qk increasing sequences with limits, and Form B applies with θ_m = ω^m. For (Pass) the point is that the exits of a letter in a given state have a largest counter, or else unbounded ones, and then n = ∞ takes their place.
+
+**`Counter.le_rank`.** One state, letters b, g, c. b is removed, or takes one from the counter and becomes b…b g; g gives the one back; c adds any number and becomes b. Then b has rank ≥ ω^n with n in the counter, and c has rank ≥ ω^ω. Without the counter three letters stay below ω³. So ordered types give strictly more than finitely many, and less than comparison.
+
+**With a test for zero, `ZeroTest.rank_le`.** Above any well-founded T on ℕ, with two states and two letters. *Proof.* Move x from the stack to the counter, write any pair x', y with T y x' on the stack, compare x' with the counter. Without the test only x' ≤ x can be checked.
+
+*Open:* the true bound without the test. I expect about ω^(ω+qk) and not ω·qk in the exponent: a letter that can add without bound and still be left can also be left with an unbounded counter, so its level cannot depend on the counter again.
+
+## 12. Limits
 
 The systems are toys: one place of reading, no order on the letters, no numbers in the entries. An infinite alphabet escapes all bounds, since a letter can name an ordinal.

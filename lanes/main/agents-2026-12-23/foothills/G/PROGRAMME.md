@@ -22,5 +22,11 @@
 **Thrown up by the second climb.**
 
 8. **How many levels do q states give with copying?** Between 2^(cq) and q·k·2^(q²). *Test:* can the copies compare blocks whose length is q², with the position written on the stack in place of the state? *Yes:* all types count. Medium; more a question of counting than of principle.
-9. **Finitely many types as a theorem.** *Conjecture:* let a terminating system have finitely many letters, and let the parts below a letter have finitely many types (what they can answer). If the rank of a whole is bounded by one operation on ordinals applied to its pieces, then the ranks stay below the closure point of this operation with number (letters × types). *Test:* derive sections 1, 2, 6 of the note from one statement. *No:* find a system with finitely many types and unbounded ranks. *Yes:* the guide becomes a theorem. Small to medium, best ratio.
-10. **Infinitely many types, but ordered.** One stack beside a counter that can only be tested for zero. *Question:* is there a bound between the two extremes? *Test:* one letter on the second stack. Medium.
+9. **Finitely many types as a theorem. DONE.** *Result:* a principle on ordinals (`Pieces`), from which the bounds for one stack and for copying follow, and a form with five points that can be read off the rules (`Terms`). Finitely many types alone are not enough: pieces and messages must be finitely many too, or ordered.
+10. **Infinitely many types, but ordered. DONE.** *Result:* one stack and a counter: without a test for zero a bound between the extremes, at least ω^ω and below ω^(ω·(qk+1)); with the test none.
+
+**Thrown up by the third climb.**
+
+11. **The true bound for stack and counter.** *Conjecture:* about ω^(ω+qk). *Test:* can the level of a letter depend on the counter a second time, above ω^ω? *Yes:* the exponent grows like ω·j. Small to medium.
+12. **d counters without a test, or copying beside a counter.** Kinds are ordered like ℕ^d. *Conjecture:* exponents below about ω^d·qk, and with copying a counter that is copied along may lift the double exponent in the same way. *Test:* (Pass) for exits in ℕ^d, where largest exits need not exist. Medium.
+13. **Which part of reading in turns does the harm?** Two stacks, but the turn may change only a bounded number c of times on a run of one part. *Question:* is there a bound for each c? *Test:* c = 1 and "guess and compare": the pair is guessed on one stack and compared in one pass. *No:* the border runs exactly at point 5 of the test sheet. Small, best ratio.
