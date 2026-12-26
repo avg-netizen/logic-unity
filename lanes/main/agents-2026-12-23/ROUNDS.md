@@ -180,7 +180,7 @@ One round, reports by 06:45; order: `foothills/BRIEF.md`. The five steps under "
 | Lane | Region | Folder | State |
 |---|---|---|---|
 | A | engines of termination (ranks) | `foothills/A` | running |
-| B | well-quasi-orders with moving parts (2c) | `foothills/B` | running |
+| B | well-quasi-orders with moving parts (2c) | `foothills/B` | done 05:07: a computable terminating system need not have a computable certificate, can have a computable WQO but no computable linear order (`wqo_not_linear`), each width counts (`width_hierarchy`); with decidable reachability a computable well-order exists (`linear_of_decidable_reach`) [Lean, checked]; coverings of forests with k labels have type φ_k(0): at least [Lean], at most [hand, no second reader] |
 | C | names from presentations (CROSS-ROOT) | `foothills/C` | running |
 | D | counts by reflection (orders 3 and more) | `foothills/D` | done: if Π¹ₙ-CA₀ proves "some R_e is well-founded" for a computable family, a true one has ranks below some β < |Π¹ₙ-CA₀| (`witness`, `witness_side`) [sandbox, checked]; four laws give the well-order of the part below a gap and its count by pieces, none can be left out (`Collapse.lean`) [Lean, checked, not in the library]; no bound for witnesses that are sets [hand] |
 | E | first stage against stage with parameters (CLOSURE) | `foothills/E` | done: two reasons for S = K (`par_of_tail`, `par_of_control`); least copies alone are not enough, for each k a system where fewer than k parameters can be fixed but not k (`Ex.main`); with medians one parameter is enough (`par_iff_one`); collapsing functions (`collapse`) [Lean, checked; not yet through `lake`]; under V = L a natural system with S < K [hand, read by the main thread] |
@@ -188,5 +188,6 @@ One round, reports by 06:45; order: `foothills/BRIEF.md`. The five steps under "
 | D | outpost 4, the laws of a saturation count as a checklist (orders 0 and 1), then 3 | `foothills/D` | running since 05:08 |
 | E | outpost 7, collapsing functions with addition and ω^x, then 6 | `foothills/E` | running since 05:08 |
 | F | outpost 4, equal pictures on n points but not on n + 1, then 5 | `foothills/F` | running since 05:08 |
+| B | outpost 3, decidable reachability for natural systems (Hydra, Worms, notation systems), then 4 for order 1 only | `foothills/B` | running since 05:10 |
 
 Extended by the user at 05:06: the lanes go on for 8 hours, until about 13:05.
