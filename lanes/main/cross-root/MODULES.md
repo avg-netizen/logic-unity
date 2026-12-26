@@ -2787,7 +2787,8 @@ Author unknown, written on 24 December, filed unchanged; statements compared, pr
 In `lean/`, but in no root file:
 
 - **`RoadLabelledPatterns`** Patterns of order 2 with labels from any WQO, under coverings: WQO for each bounded rank (the depth of ≤₂ is free), and for one ≤₁-chain with no bound. `rank_wqo`, `code_chain_wqo`, `bad_unbounded` *(N:labelled-wqo)* Unbounded rank is open.
-- **`RoadLabelledSpine`** One ≤₁-chain with ≤₁-maximal leaves of a second label: WQO under coverings with no bound, if all leaves lie on one side of the chain; for bounded alternation with labels from any WQO. `left_spine_wqo`, `right_spine_wqo`, `alt_wqo` *(N:labelled-wqo, NOTE-2)* Two kinds of leaves with no bound are open.
+- **`RoadLabelledSpine`** One ≤₁-chain with ≤₁-maximal leaves of a second label: WQO under coverings with no bound, if all leaves lie on one side of the chain; for bounded alternation with labels from any WQO. `left_spine_wqo`, `right_spine_wqo`, `alt_wqo` *(N:labelled-wqo, NOTE-2)*
+- **`RoadLabelledLeaves`** One ≤₁-chain without labels, with ≤₁-maximal leaves on both sides that have labels from any WQO: WQO under coverings with no bound on depth or rank. `spine_code_wqo`, `spine_finite_wqo`, `leaf_label_wqo` *(N:labelled-wqo, NOTE-3)* Open with no bound: labels on the chain, and patterns that are not on one ≤₁-chain.
 
 - **`GeminiCrossRootOrdECallOut`** A call leads out of `OrdE`. `call_leads_out` *(row 1, N:integrate-gemini-7)* Lean needs up to 12.3 GB for this file and `tools/build.sh` stops at 6 GB, so it was checked alone (`tools/bigrun.sh`), with the three standard axioms, and has no compiled form in the build folder. Statement checked.
 - **`GeminiTrackAInvPullback`** Track A: more words that are not in `Inv i` (see the groups above). It needs 11 to 14 GB; built and replayed on the T14 (N:zfc-d-lower, section 6).
