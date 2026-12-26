@@ -49,10 +49,15 @@ A combinatorial proof of termination gives an order on the states such that no r
 
 **17. Between Bachmann–Howard and ψ₀(Ω_ω). — climbed (computed, one half by hand), `NOTE-7.md`, section 3.** *From NOTE-6.* All finite m stay below Bachmann–Howard, no bound gives ψ₀(Ω_ω). *Question:* let m depend on the jump: which ceilings occur between? *Effort* medium. *Nearest row* none, as long as there is one letter at a time.
 
-**18. Less reach, less rank.** *From NOTE-7, section 3.* If a leaf may pass over fewer points, does every rank stay the same or fall? *Yes:* only the number of unlimited kinds decides between which ψ₀(Ω_k) the ceiling lies. *Test:* m = 0 against m = 1, jumps ≤ 2. *Effort* medium. *Nearest row* none.
+**18. Less reach, less rank. — climbed for greater bounds 0 or infinite, and "only the number of unlimited kinds counts" [Lean], `NOTE-8.md`.** *From NOTE-7, section 3.* If a leaf may pass over fewer points, does every rank stay the same or fall? *Yes:* only the number of unlimited kinds decides between which ψ₀(Ω_k) the ceiling lies. *Test:* m = 0 against m = 1, jumps ≤ 2. *Effort* medium. *Nearest row* none.
+
+**19. Lifting contents for finite reach.** *From NOTE-8, section 2.* Rule "at most m points", m finite: does the rank ever fall when all contents X of a point of kind q are replaced by T p(X), kind p ≥ q? *No:* outpost 18 holds for all bounds. *Test:* m = 1, jumps ≤ 2, in Lean below Γ₀; the values gave no counterexample. *Effort* medium. *Nearest row* none.
+
+**20. The number of unlimited kinds, others with a finite bound.** *From NOTE-8, section 4.* Is the ceiling still below ψ₀(Ω_(K+2))? *Effort* medium. *Nearest row* none.
 
 ## Dead ends
 
+- **"More reach, more rank" without a condition on the points passed** is false: `NOTE-8.md`, section 3.
 - **"Every terminating system has a WQO certificate"** says nothing without a condition of computability: compare by rank.
 - **Monotone steps** (as in well-structured transition systems) do not turn a WQO into a computable linear order: refuted in Lean, part 1.
 - **Comparing two states by the lists of what lies above them**, digit by digit, extends a well-founded order to a linear one, but not to a well-order: if z₀, z₁, … are pairwise incomparable, x_i is below exactly z₀, …, z_i, and z_{i+1} is listed before x_i, then x₀ > x₁ > … . One has to insert each new state as high as possible.

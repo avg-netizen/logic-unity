@@ -16,21 +16,22 @@ def build(pa,k):
     for p,x in zip(pa,k): w.append((w[p] if p is not None else -1)+x+1)
     return tuple(w)
 def fits(w,b,I): return shape(w)==shape(b) and all(sum(i<=x for i in I)==y for x,y in zip(ks(w),ks(b)))
-random.seed(1); N=0
-while N<200000:
-    K=random.choice((1,2,3)); I=sorted(random.sample(range(1,8),K)); m=random.choice((0,1,2)); L=random.randint(2,8)
-    b=(0,)
-    for _ in range(L-1):
-        a=random.randint(0,b[-1]+K+1); c=b+(a,)
-        if jump(c,len(c)-1)>K+1: continue
-        b=c
-    if b[-1]==0: continue
-    lo=[0]+I; hi=I+[10]
-    w=build(shape(b),[0 if q is None else random.randint(lo[y],hi[y]-1) for q,y in zip(shape(b),ks(b))])
-    if shape(w)!=shape(b): continue
-    n=random.randint(1,3); b2=call(b,n,lambda j:True,0); free=lambda j:j in I
-    y=ks(b)[-1]; goal=lo[y]
-    while ks(w)[-1]>goal: w=call(w,2,free,m)[:len(w)]      # one step down; the letters after it are taken away one by one
-    w2=call(w,n,free,m)
-    assert fits(w2,b2,I),(w,b,I,m,w2,b2); N+=1
-print("calls imitated",N)
+if __name__=="__main__":
+    random.seed(1); N=0
+    while N<200000:
+        K=random.choice((1,2,3)); I=sorted(random.sample(range(1,8),K)); m=random.choice((0,1,2)); L=random.randint(2,8)
+        b=(0,)
+        for _ in range(L-1):
+            a=random.randint(0,b[-1]+K+1); c=b+(a,)
+            if jump(c,len(c)-1)>K+1: continue
+            b=c
+        if b[-1]==0: continue
+        lo=[0]+I; hi=I+[10]
+        w=build(shape(b),[0 if q is None else random.randint(lo[y],hi[y]-1) for q,y in zip(shape(b),ks(b))])
+        if shape(w)!=shape(b): continue
+        n=random.randint(1,3); b2=call(b,n,lambda j:True,0); free=lambda j:j in I
+        y=ks(b)[-1]; goal=lo[y]
+        while ks(w)[-1]>goal: w=call(w,2,free,m)[:len(w)]      # one step down; the letters after it are taken away one by one
+        w2=call(w,n,free,m)
+        assert fits(w2,b2,I),(w,b,I,m,w2,b2); N+=1
+    print("calls imitated",N)
