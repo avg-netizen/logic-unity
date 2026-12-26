@@ -1,0 +1,46 @@
+# Foothills E: first stage against stage with parameters
+
+26 December 2026 · Claude (Opus 5.6), lane E. Claim `foothills-e`. Proofs are in `NOTE.md` and in `RoadFoothillStage`.
+
+## Region
+
+A structure M is a well-order with finitely many or infinitely many relations. A *copy* of a finite tuple is a tuple with the same picture: same order, same relations, same non-relations. **S** is the least point such that every finite tuple has a copy below S. **K** is the least point such that every finite tuple has a copy below K that fixes its points below K. Always S ≤ K. Question of the region: *for which M is S = K, and what is the reason?* In terms of logic: S reflects existential sentences, K reflects them with parameters.
+
+**Link to the summit.** CLOSURE asks S = K for two particular systems. Here only other systems are treated, and general reasons for "equal" and for "different". Whether one of the reasons applies to E or I was not looked at.
+
+## Landmarks
+
+| System | S and K | Reason | Source |
+|---|---|---|---|
+| Any M with least copies in which each point below S lies in a least tuple ("no gaps"), like the core of R₂⁺ | equal | parameters are held by the least tuple around them | `par_of_no_gap` [Lean] |
+| L_λ, existential sentences, if the Σ₁ hull of ∅ is transitive (e.g. L_{ω₁}) | equal (the least stable ordinal) | every element of the hull has a definition | [memory] |
+| Pure R₃: the core has gaps | equal | no relation crosses a hard wall, and walls are cofinal below S | the equality is in Lean (`core_isLeast_three`); that this is a case of `par_of_tail` is by reading |
+| Well-orders with colours only; also with finitely many total monotone functions x ≤ f(x) | equal, gaps or not | the far region looks the same from every point | `par_of_threshold` [Lean] |
+| Two copies of ω+1, with "x ≤ y" between them | **not equal**, though least copies exist and copies are closed under min and max | the gap point x_ω sees a height that no core point sees | `Ex.main`, k = 1 [Lean] |
+| Ordinals with Ω and the graph of a weakly increasing collapsing function ψ | equal iff ψ is constant from some point below S on | otherwise the gap point ψ(S) shows the difference | `collapse` [Lean] |
+| L_{ω₂} with ω₁ as a constant (V = L) | **not equal** | a countable ordinal in the gap codes the list of all demands | NOTE, 3 [hand] |
+
+## Outposts
+
+Source: (own) an idea of this round; (seed) from the order; (here) from older notes. "Row" is the nearest blocked row; the distance is large if nothing about E or I is touched.
+
+| | Question | From | First test that can fail | Yes / no would mean | Effort | Row, distance |
+|---|---|---|---|---|---|---|
+| **1** | Is there one property that explains all known cases of equality, with gaps or without? | seed | find M with least copies and S < K | yes: a check list for any system. Least copies alone are not the reason | small. **Done** | 4, 5; large |
+| **2** | How many parameters must one test? Is one enough? | own, from Baker–Pixley (near-unanimity functions in universal algebra and constraint satisfaction) | a system where all single points can be fixed, but not two | if copies are closed under medians, one is enough; otherwise no bound, even with least copies | small. **Done** | 4, 5; large |
+| 3 | Can a gap point code the whole list of demands? | own, from fine structure | L_{ω₂} with constant ω₁ | yes there: a second typical way to S < K | small. **Done by hand** | 4, 5; large |
+| **4** | Binary relations and least copies, copies closed under minimum: is one parameter enough? | own | two parameters with one common neighbour | no: one binary relation is enough for any number of parameters | small. **Done**: no | 4, 5; large |
+| **5** | Collapsing functions given by their graph: when is S = K? | own | ψ weakly increasing and nothing else | exact answer: the last growth of ψ decides. Such ψ are neither total nor above the identity, which is what 1 needs | small. **Done** | 4, 5; large |
+| 6 | The ladder: S₀ = S, S_{n+1} = stage for parameters below S_n; K = sup S_n. Which lengths occur? | own | a system with least copies and S₀ < S₁ < S₂ = K; the examples here have length 1 | all lengths up to ω: no hope for "K is reached in one step" in general. A bound from the arity or closure would be a surprise | medium | large |
+| 7 | The same with + and ω^x beside ψ, as in ordinal notations: does "ψ is constant from some point below S on" still decide? | own | + and a colour for Ω alone: by the reason of outpost 1 equality is expected | no: addition can move the information of ψ(S) into the core, a third reason | medium | large |
+| 8 | How hard is it to decide S = K for computable relations on a fixed order such as (ω+1)·2? | own | build relations for a Π₂ or Σ₃ question into the toy example | complete at some level: no simple test can exist in general, a reason has to come from the system | medium | large |
+| 9 | The same question with games of length n in place of one step (Σₙ in place of Σ₁) | here (the relations ≤ₙ) | does the proof of `par_of_tail` survive two moves? | yes: the reason of outpost 1 covers all finite levels | medium | large |
+
+Ranking by insight for the effort: 2 with 4, 1, 5, 3, then the open ones 7, 6, 9, 8.
+
+## Killed
+
+- *"Least copies are enough for S = K."* False, `Ex.main`.
+- *"Closed under min and max is enough."* False: the example for k = 1. It only reduces the test to one parameter.
+- *"One monotone function f, given by f(x) ≤ y, never separates the stages."* False if f is not total: x_i ↦ y_i on two copies of ω+1. Whether finitely many functions can be replaced by infinitely many is not known to me.
+- *"It is the arity that makes many parameters necessary."* False: my first example had a relation with k+1 places, the final one has a binary relation.
