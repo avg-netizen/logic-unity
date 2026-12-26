@@ -48,6 +48,19 @@ theorem un_abs {R : ∀ P : Pt, Num P.M → Prop} (r : Un₁ R) (Z : Real (model
   refine (holds_sub A (member · Z.1) p _).trans (Iff.trans (Iff.of_eq ?_) (holds_sub U (member · Z'.1) p _).symm)
   rw [h]; congr 1
 
+theorem un_abs₂ {R : ∀ P : Pt, Num P.M → Num P.M → Prop} (r : Un₂ R) (Z : Real (model A)) (Z' : Real (model U)) (h : Z.1 = Z'.1) (x y : Num M) :
+    R ⟨model A, ‹_›, ‹_›, Z⟩ x y ↔ R ⟨model U, ‹_›, ‹_›, Z'⟩ x y := by
+  obtain ⟨p, hp⟩ := r
+  refine (hp ⟨⟨⟨model A, ‹_›, ‹_›, Z⟩, x⟩, y⟩).symm.trans (Iff.trans ?_ (hp ⟨⟨⟨model U, ‹_›, ‹_›, Z'⟩, x⟩, y⟩))
+  refine (holds_sub A (member · Z.1) p _).trans (Iff.trans (Iff.of_eq ?_) (holds_sub U (member · Z'.1) p _).symm)
+  rw [h]; congr 1
+theorem un_abs₃ {R : ∀ P : Pt, Num P.M → Num P.M → Num P.M → Prop} (r : Un₃ R) (Z : Real (model A)) (Z' : Real (model U)) (h : Z.1 = Z'.1) (x y z : Num M) :
+    R ⟨model A, ‹_›, ‹_›, Z⟩ x y z ↔ R ⟨model U, ‹_›, ‹_›, Z'⟩ x y z := by
+  obtain ⟨p, hp⟩ := r
+  refine (hp ⟨⟨⟨⟨model A, ‹_›, ‹_›, Z⟩, x⟩, y⟩, z⟩).symm.trans (Iff.trans ?_ (hp ⟨⟨⟨⟨model U, ‹_›, ‹_›, Z'⟩, x⟩, y⟩, z⟩))
+  refine (holds_sub A (member · Z.1) p _).trans (Iff.trans (Iff.of_eq ?_) (holds_sub U (member · Z'.1) p _).symm)
+  rw [h]; congr 1
+
 theorem write_ar (p : Fm n) : ∀ {B F : SortContext sig} (X : ST B F) (e : Fin n → NT B F), ArithMatrix (p.write (some X) e) := by
   induction p with
   | eq a b => intro _ _ _ _; exact rfl
