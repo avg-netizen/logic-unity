@@ -2,7 +2,7 @@
 
 26 December 2026, Claude (Opus 5.6). Proofs and details: `NOTE.md`. Grades: [Lean], [hand], [computed], [known, source]. "Mine" marks ideas from general knowledge, "project" those that came up here.
 
-**State:** done are 1 to 6 and 5a.
+**State:** done are 1 to 7 and 5a.
 
 **The region.** Two questions about ordered sets, without tapes. (1) A system of conditions on finitely many ordinals has solutions; when is there a least one, coordinate by coordinate, and which ways of extending the system keep it? (2) Given one or more increasing maps of an ordinal into itself; which finite pictures (order of the points, and which map sends which point to which) occur, and when do two such structures show the same ones? Both are worth having alone: (1) is the ordered side of constraint satisfaction, (2) asks how much of a dynamical system on a well-order finite pieces can see.
 
@@ -26,11 +26,13 @@
 | 5d | *New.* Three maps, or several laws: which groups of Tararin's kind occur with x < f(x) for all maps? The recurrence of NOTE 5 becomes a module over a polynomial ring | NOTE 5 | the groups with a∘b = b∘a⁻ᵐ, m ≥ 2: no positive law with two maps was found by hand | a list of rigid systems of laws | large | middle |
 | 5b | *New.* Laws in infinitely many instances: maps closed under an operation a·b with a∘b = (a·b)∘a. Which weak forms of this fix the translation numbers of words against each other? General maps only | 4.2 and the brief | two generators, the law for words of length ≤ 2 | would show which instances carry the rigidity. **Close to the summit; only for the user to open** | large | 12, near |
 | 6 | Commuting maps with rational translation number: what determines the pictures besides it? | mine | 4.1 carried over | a closed set of finite words, countably many; so all commuting pairs are described, NOTE 6 | small, **done** [hand] | far |
-| 7 | Structures in which the least increasing endomorphism above given values exists although the relations are not closed under minima. Closure is sufficient (`least_endo` [Lean]); what is necessary? | mine | all structures with one binary relation on 5 points | a necessary and sufficient condition would say from the relations alone when "least copy" makes sense | medium | 11, far |
+| 7 | Structures in which a least increasing endomorphism above given values exists although the relations are not closed under minima: an exact condition? | mine | trees coded into a structure | for finite copies yes, on single tuples of single relations [Lean]; for whole maps none that is arithmetical [hand]; medians are enough [Lean]. NOTE 7 | medium, **done** | 11, far |
+| 7a | *New.* The same with finitely many relations, or with order type ω | NOTE 7.3 | code the labels by finite patterns between the points | only sharpens 7 | medium | far |
+| 7b | *New.* Only relations with two places: is there a k such that bounds at k places decide for whole maps? | NOTE 7.4 | k = 2, structures of type ω | yes: a test on few places. No: the number of places of the relations does not matter for whole maps | medium | far |
 | 8 | Same pictures with one alternation: "there are points such that no further point …". For one map, is this still a finite word of data? Full first-order theories are not: the block widths can code any nondecreasing sequence | mine | ω with x ↦ x+1 against ω+ω with the same map on both parts | yes: a second rung above pictures that is still tame | medium | far |
 | 9 | Rules of choice: a solver takes the first *map* of a list that fits, not the least *value*. For which lists of increasing maps is the first fitting map also the least at all points? | project | two maps that cross | general, but close to row 40; **not taken** | – | 40, near |
 
-**Order of work.** First round: 1, 2, 3. Second: 4, 5. Third: 5a, 6. Next: 7, then 8, then 5c.
+**Order of work.** First round: 1, 2, 3. Second: 4, 5. Third: 5a, 6. Fourth: 7. Next: 8, then 7b, then 5c.
 
 **Dead ends**
 * *Fewness from other closure operations.* Sets closed under the median ("two of three") have no bound either: n independent conditions "xᵢ ≥ 1 or yᵢ ≥ 1" have 2ⁿ minimal solutions.

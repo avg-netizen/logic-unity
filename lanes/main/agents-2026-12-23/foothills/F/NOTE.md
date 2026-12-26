@@ -1,6 +1,6 @@
-# Foothills F: six climbs
+# Foothills F: seven climbs
 
-26 December 2026, Claude (Opus 5.6). General facts on ordered sets; no tapes, no charts, no movers in the statements. Nothing is claimed to be new. Sections 3 and 4 were added in the second round of the same day, 5 and 6 in the third. Lean: `RoadFoothillsFewMinimal`, `RoadFoothillsTwoMaps`, `RoadFoothillsLadder`, `RoadFoothillsLaw`, over mathlib only, axioms propext, Classical.choice, Quot.sound. The [hand] proofs have no second reader.
+26 December 2026, Claude (Opus 5.6). General facts on ordered sets; no tapes, no charts, no movers in the statements. Nothing is claimed to be new. Sections 3 and 4 were added in the second round of the same day, 5 and 6 in the third, 7 in the fourth. Lean: `RoadFoothillsFewMinimal`, `RoadFoothillsTwoMaps`, `RoadFoothillsLadder`, `RoadFoothillsLaw`, `RoadFoothillsLeast`, over mathlib only, axioms propext, Classical.choice, Quot.sound. The [hand] proofs have no second reader.
 
 ## 1. A least solution can be carried along, few minimal ones cannot [Lean]
 
@@ -166,3 +166,44 @@ The pictures of α are determined by the finite sequences of blocks, described i
 *Proof.* Pass to the direct limit along f∘g, in which f and g are invertible; the pictures stay the same. The first case is 2.3. For θ = n/m let t = f⁻ⁿgᵐ and let h be a word in f, g and their inverses that generates the group together with t and moves up. All tᵏ(x) stay below f²(x), or below g²(x) if θ = ∞, but some hᵏ(x) does not. So h moves each block of t to another one: a block kept by h would give h(x) ≤ t^{±N}(x), hence hᵏ(x) ≤ t^{±Nk}(x) for all k. h commutes with t, so it keeps the label of a block: 0 or ±(width). The rest is as in 4.1, without the change of sign. ∎
 
 The examples of section 3 are the case θ = 1: L_k has the one-letter words up to k, and S_r* the alternating words of length r in 0 and ω. This also shows where the ladder comes from: there are infinite increasing chains of closed sets of words.
+
+## 7. Least endomorphisms and least copies
+
+M is a well-order X with relations, each with finitely many places. An *endomorphism* is a strictly increasing map X → X that keeps all relations; non-relations can be kept, too, if they are added as relations. The question: when is there, above every list of lower bounds that some endomorphism satisfies, a least one? Section 1 gave a sufficient condition: all relations are closed under minima.
+
+**Answer in one line.** For copies of finite tuples there is an exact condition on single tuples of single relations. For whole maps there is a better sufficient condition than before, but no exact one that can be read from finite parts.
+
+### 7.1 Whole maps: what is enough [Lean, `RoadFoothillsLeast`]
+
+* **`least_iff_inf`.** Least endomorphisms exist above all bounds if and only if the minimum of two endomorphisms is one. It is enough to know this for bounds at finitely many places (`finite_bounds`).
+* **`inf_of_up`.** It is enough that every relation R satisfies: *if x, y, z ∈ R and x ≤ y, x ≤ z, then min(y, z) ∈ R.* Nothing is asked of y, z without a common lower member. The reason: an increasing map f of a well-order has x ≤ f(x), so the identity lies below all endomorphisms.
+* **`up_of_median`.** So closure of the relations under *medians* is enough as well. For maps of a well-order, medians give minima, since the median of f, g and the identity is min(f, g).
+* **`inf_of_copiesUp`.** Still weaker, and also enough: for x ∈ R and two *copies* y, z ≥ x of x, min(y, z) ∈ R. A copy of x keeps the order and all relations among the places of x.
+
+### 7.2 Finite tuples: the exact condition [Lean]
+
+**`least_copies_iff`.** Every finite tuple has a least copy above any bounds that some copy satisfies, if and only if for each relation R, each x ∈ R and any two copies y, z of x the tuple min(y, z) is in R. For copies above the tuple the same holds with y, z ≥ x (`copiesUp_iff`).
+
+So one has to look only at tuples with as many places as one relation has. Different relations matter only as far as they hold among the places of one such tuple. For the same reason, if all relations have at most k places, bounds at k places decide [hand].
+
+### 7.3 Whole maps: no condition on finite parts is exact [hand]
+
+**Theorem.** For computable structures of order type ω³ (countably many relations with one or two places, given by one program) the statement "least endomorphisms exist above all bounds" is Π¹₁-complete. In particular no arithmetical condition is equivalent to it.
+
+*Proof.* By 7.1 it is Π¹₁. Let S be a computable tree of finite sequences of numbers. The structure M_S consists of blocks −1, 0, 1, 2, …:
+* block −1: points p < q < d₀ < d₁ < …
+* block i ≥ 0: points aᵢ < a′ᵢ < bᵢ < b′ᵢ, then the points eᵢ(σ), σ ∈ S, shorter σ first, those of one length in type ω or finite. The *root* of block i is eᵢ(∅), that of block −1 is d₀.
+
+Relations: "is a root"; one label for each kind of point in the blocks i ≥ 0, that is, for a, a′, b, b′ and each σ; "is p, some aᵢ or a′ᵢ"; "is q, some bᵢ or b′ᵢ"; Q for the pairs (dₙ, dₙ₊₁) and (eᵢ(σ), eᵢ(τ)), τ a child of σ; for each m ≥ 0 the relation B_m between the root of a block i and each point of block i+m; Z for (p, q), (aᵢ, b′ᵢ), (a′ᵢ, bᵢ).
+*S has no infinite path.* Let f be an endomorphism. If f(d₀) were the root of a block i ≥ 0, then by Q the f(dₙ) would run along an infinite path. So f(d₀) = d₀, and B_m, the labels and Q fix all other points. The identity is the only endomorphism, and the statement holds.
+*S has an infinite path.* Send dₙ to its point number n in block 0, and each point of a block i ≥ 0 to the point with the same label in block i+1. For p, q there are two choices, (a₀, b′₀) and (a′₀, b₀). Both give endomorphisms. Their minimum has (a₀, b₀), which is not in Z. So the statement fails. ∎
+
+All M_S fail the condition of 7.2 in the same way, at the pair (p, q). Whether this does harm depends on whether the two copies of (p, q) extend to maps of the whole structure, and that is a question about infinite paths. If each copy y ≥ x of a finite tuple x extends to an endomorphism, the condition for copies above the tuple in 7.2 is exact for whole maps, too.
+
+### 7.4 No fixed number of bounds [hand]
+
+For each n ≥ 2 there is a structure of type ω in which a least endomorphism exists above any bounds at fewer than n places, but not above all bounds at n places. Take points p₁ < … < pₙ < d in block −1, and in each later block three candidates 0, 1, 2 for every p_j and a root. Relations as in 7.3, without Q; Z contains (p₁, …, pₙ) and in every later block the tuples of candidates in F = {0,1}ⁿ without (1, …, 1), together with (1, …, 1, 2) and (2, 1, …, 1). Endomorphisms are the identity and the shifts by k ≥ 1 blocks with a choice from F. Bounds at fewer than n places leave a least choice; the bound 1 at all n places leaves two that are not comparable. This uses a relation with n places.
+
+**What this says.** For a *finite* solution one can check "minimum of two solutions is a solution" on small tuples. For a solution that is a whole map the same check is only sufficient. If it fails on a small tuple, nothing follows until one knows that both small solutions extend.
+
+**Link to the summit (MIXED-MINIMA).** There least solutions of finite lists are asked for, so 7.2 is the case that is like it, not 7.3. Lane E uses medians for another purpose (`par_iff_one`); by 7.1, medians of *maps* already give minima, while for finite copies this needs copies above the tuple.
