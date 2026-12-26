@@ -1,0 +1,21 @@
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/foothills/Q/loops/sys/Loop_BenAmramGenaim14_Case2.py: automaton of the steps has 17 states, 2 letters
+  table: 256 elements of length <= 8, 256 ranks guessed, e.g. 255: 7, 153: 6, 204: 7, 89: 6, 57: 5
+  not yet: a check becomes too large (automaton too large)
+  table: 512 elements of length <= 9, 512 ranks guessed, e.g. 511: 8, 409: 7, 460: 7, 217: 7, 121: 6, 1: 1
+  not yet: a step x -> y does not go down: 1180, 472
+  table: 1024 elements of length <= 10, 1024 ranks guessed, e.g. 1023: 8, 921: 8, 972: 8, 473: 8, 249: 7, 3: 2
+  not yet: a step x -> y does not go down: 1180, 472
+  table: 2048 elements of length <= 11, 2048 ranks guessed, e.g. 2047: 9, 1433: 9, 1740: 9, 601: 8, 473: 8, 2: 2
+  not yet: a step x -> y does not go down: 2920, 1168
+  table: 4096 elements of length <= 12, 4096 ranks guessed, e.g. 4095: 10, 2457: 9, 3276: 10, 1433: 9, 921: 8
+  not yet: more than 150 states
+  table: 8192 elements of length <= 13, 8192 ranks guessed, e.g. 8191: 11, 6553: 10, 7372: 11, 3481: 10, 1945: 9, 1: 1
+  not yet: more than 150 states
+  table: 16384 elements of length <= 14, 16384 ranks guessed, e.g. 16383: 11, 14745: 11, 15564: 11, 7577: 11, 3993: 10, 3: 2
+  not yet: more than 150 states
+  table: 32768 elements of length <= 15, 32768 ranks guessed, e.g. 32767: 12, 22937: 12, 27852: 12, 9625: 11, 7577: 11, 2: 2
+  not yet: more than 150 states
+  table: 65536 elements of length <= 16, 65536 ranks guessed, e.g. 65535: 13, 39321: 12, 52428: 13, 22937: 12, 14745: 11
+  not yet: more than 150 states
+  NOT PROVED. Either the order of the ranks is not read by any automaton, or the table (--bound 70000) is too small, or a guess is wrong.
+  15 s

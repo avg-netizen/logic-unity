@@ -1,0 +1,13 @@
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/foothills/Q/loops/sys/Loop_BradleyMannaSipma05_Fig1.py: automaton of the steps has 10 states, 4 letters
+  table: 256 elements of length <= 4, 256 ranks guessed, e.g. (15,15): 0, (15,10): 2, (10,15): 2, (10,10): 0, (7,6): 6
+  not yet: more than 150 states
+  table: 1024 elements of length <= 5, 1024 ranks guessed, e.g. (31,31): 0, (31,26): 10, (26,31): 10, (26,26): 0, (15,14): 14, (1,1): 0
+  not yet: more than 150 states
+  table: 4096 elements of length <= 6, 4096 ranks guessed, e.g. (63,63): 0, (63,42): 2, (42,63): 2, (42,42): 0, (31,26): 10
+  not yet: more than 150 states
+  table: 16384 elements of length <= 7, 16384 ranks guessed, e.g. (127,127): 0, (127,106): 26, (106,127): 26, (106,106): 0, (63,58): 15, (1,1): 0
+  not yet: more than 150 states
+  table: 65536 elements of length <= 8, 65536 ranks guessed, e.g. (255,255): 0, (255,170): 2, (170,255): 2, (170,170): 0, (127,106): 26
+  not yet: more than 150 states
+  NOT PROVED. Either the order of the ranks is not read by any automaton, or the table (--bound 70000) is too small, or a guess is wrong.
+  4 s

@@ -1,0 +1,11 @@
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/foothills/Q/loops/sys/Loop_BenAmram10_Ex2_3.py: automaton of the steps has 46 states, 8 letters
+  table: 64 elements of length <= 2, 52 ranks guessed, e.g. (1,3,0): 0, (3,0,0): 0, (2,3,0): 0, (0,0,3): 0, (0,1,1): 0
+  not yet: table not explained
+  table: 512 elements of length <= 3, 491 ranks guessed, e.g. (7,7,7): 7, (1,5,6): w+2, (5,6,0): 0, (2,5,0): 0, (6,0,6): 0, (0,0,1): 0
+  not yet: not total: (8,8,8), (8,12,2)
+  table: 4096 elements of length <= 4, 3991 ranks guessed, e.g. (15,15,15): 15, (9,13,10): w+4, (13,10,12): 12, (10,9,8): 8, (10,12,14): w+6
+  not yet: more than 150 states
+  table: 32768 elements of length <= 5, 32303 ranks guessed, e.g. (31,31,31): 31, (25,29,10): w+4, (29,10,28): 28, (26,9,8): 8, (10,28,30): w+14, (0,1,0): 0
+  not yet: more than 150 states
+  NOT PROVED. Either the order of the ranks is not read by any automaton, or the table (--bound 70000) is too small, or a guess is wrong.
+  32 s

@@ -1,0 +1,13 @@
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/foothills/Q/loops/sys/Loop_ChenFlurMukhopadhyay12_Ex2_01.py: automaton of the steps has 18 states, 8 letters
+  table: 120 elements of length <= 3, 74 ranks guessed, e.g. (3,0,1): 2
+  not yet: table not explained
+  table: 496 elements of length <= 4, 295 ranks guessed, e.g. (14,0,6): 3, (1,0,7): 1
+  not yet: table not explained
+  table: 2016 elements of length <= 5, 1156 ranks guessed, e.g. (18,3,0): 11, (14,0,18): 1, (1,0,13): 1
+  not yet: table not explained
+  table: 8128 elements of length <= 6, 4505 ranks guessed, e.g. (38,0,18): 3, (31,6,0): 17, (0,1,0): 0
+  not yet: more than 150 states
+  table: 32640 elements of length <= 7, 17608 ranks guessed, e.g. (10,0,126): 1, (63,2,0): 14
+  not yet: more than 150 states
+  NOT PROVED. Either the order of the ranks is not read by any automaton, or the table (--bound 70000) is too small, or a guess is wrong.
+  36 s

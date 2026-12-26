@@ -1,0 +1,6 @@
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/foothills/Q/loops/sys/Loop_LeikeHeizmannWST14_Ex9.py: automaton of the steps has 5 states, 2 letters
+  table: 256 elements of length <= 8, 256 ranks guessed, e.g. 255: 8, 153: 8, 204: 8, 89: 7, 57: 6
+  PROVED. "rank x <= rank y" is read by an automaton with 2 states (1 rounds). Checked exactly: total, transitive,
+  every step goes down, nothing left out, no infinite descent. So all runs end, and this is the order of the ranks.
+  Lean file /home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/foothills/Q/loops/lean/Loop_LeikeHeizmannWST14_Ex9.lean: 3 KB; checks: total 3, transitive 6, down 6, nothing left out 5 (sets up to 2, K = 0), descent 5 (counter up to 2), link 10
+  0 s

@@ -1,0 +1,59 @@
+[0, None] L=7 K=8: 62040 words, 15532 ranks; not down 0, left out 0
+[None, 0] L=7 K=8: 62040 words, 17567 ranks; not down 0, left out 0
+[0, 0] L=7 K=8: 62040 words, 14651 ranks; not down 0, left out 0
+[0, 0, None] L=6 K=7: 26607 words, 8404 ranks; not down 0, left out 0
+[0, None, 0] L=6 K=7: 26607 words, 8795 ranks; not down 0, left out 0
+[None, 0, None] L=6 K=7: 26607 words, 9541 ranks; not down 0, left out 0
+[0, None, None] L=6 K=7: 26607 words, 8964 ranks; not down 0, left out 0
+[None, None, 0] L=6 K=7: 26607 words, 9934 ranks; not down 0, left out 0
+[None, 0, 0] L=6 K=7: 26607 words, 9369 ranks; not down 0, left out 0
+[0, 0, 0] L=5 K=6: 2856 words, 1196 ranks; not down 0, left out 0
+[None, None, None] L=5 K=6: 2856 words, 1346 ranks; not down 0, left out 0
+[0, None, 0, None] L=5 K=6: 6045 words, 2604 ranks; not down 0, left out 0
+[None, 0, 0, None] L=5 K=6: 6045 words, 2678 ranks; not down 0, left out 0
+[0, 0, None, 0] L=5 K=6: 6045 words, 2530 ranks; not down 0, left out 0
+[0, None, None, 0] L=5 K=6: 6045 words, 2642 ranks; not down 0, left out 0
+[None, 0, None, 0] L=5 K=6: 6045 words, 2716 ranks; not down 0, left out 0
+[0, None, 0, 0] L=5 K=6: 6045 words, 2587 ranks; not down 0, left out 0
+[0] L=8 K=9: 52787 words, 9868 ranks; not down 0, left out 0
+[1] L=8 K=9: 52787 words, 11754 ranks; not down 0, left out 0
+[2] L=8 K=9: 52787 words, 11831 ranks; not down 0, left out 0
+[3] L=8 K=9: 52787 words, 11832 ranks; not down 0, left out 0
+[None, 1] L=7 K=8: 62040 words, 18465 ranks; not down 0, left out 0
+[None, 2] L=7 K=8: 62040 words, 18479 ranks; not down 0, left out 0
+[0, None, 1] L=6 K=7: 26607 words, 8963 ranks; not down 0, left out 0
+[None, None, 1] L=6 K=7: 26607 words, 10105 ranks; not down 0, left out 0
+[0, None, 2] L=6 K=7: 26607 words, 8964 ranks; not down 0, left out 0
+[None, None, 2] L=6 K=7: 26607 words, 10106 ranks; not down 0, left out 0
+[None, 0, None, 1] L=5 K=6: 6045 words, 2733 ranks; not down 0, left out 0
+[1, None] L=7 K=8: 62040 words, 18243 ranks; not down 0, left out 0
+[1] beginning (0, 2, 4, 6, 8) + 5 : 25173 words, 17622 ranks; not down 0 , left out 0
+[2] beginning (0, 2, 4, 6, 8) + 5 : 25173 words, 17792 ranks; not down 0 , left out 0
+[3] beginning (0, 2, 4, 6, 8) + 5 : 25173 words, 17801 ranks; not down 0 , left out 0
+[2] beginning (0, 2, 4, 6, 8, 10, 12) + 4 : 9276 words, 8068 ranks; not down 0 , left out 0
+[3] beginning (0, 2, 4, 6, 8, 10, 12) + 4 : 9276 words, 8069 ranks; not down 0 , left out 0
+[None, 1] beginning (0, 3, 6, 9) + 4 : 9914 words, 8065 ranks; not down 0 , left out 0
+[None, 2] beginning (0, 3, 6, 9, 12) + 4 : 17031 words, 14505 ranks; not down 0 , left out 0
+[1, None] beginning (0, 3, 5, 8) + 4 : 8108 words, 6004 ranks; not down 0 , left out 0
+[1, None] beginning (0, 3, 5, 7, 10) + 4 : 11987 words, 9185 ranks; not down 0 , left out 0
+[0, None] 5000 random words up to 14 letters: not down 0 ; gap 0
+[0, 0, None] 5000 random words up to 14 letters: not down 0 ; gap 0
+[0, None, 0] 5000 random words up to 14 letters: not down 0 ; gap 0
+[None, 0, None] 5000 random words up to 14 letters: not down 0 ; gap 0
+[0, None, None] 5000 random words up to 14 letters: not down 0 ; gap 0
+[1] 5000 random words up to 14 letters: not down 0 ; gap 0
+[2] 5000 random words up to 14 letters: not down 0 ; gap 0
+[3] 5000 random words up to 14 letters: not down 0 ; gap 0
+[4] 5000 random words up to 14 letters: not down 0 ; gap 0
+[None, 1] 5000 random words up to 14 letters: not down 0 ; gap 0
+[None, 2] 5000 random words up to 14 letters: not down 0 ; gap 0
+[0, None, 1] 5000 random words up to 14 letters: not down 0 ; gap 0
+[0, None, 2] 5000 random words up to 14 letters: not down 0 ; gap 0
+[1, None] 20000 random words up to 14 letters: not down 0 ; gap 0
+unfinished:
+[1, None] L=6 K=7: 8220 words, 3067 ranks; not down 0, left out 0
+  left out (0, 0, 3, 6, 8, 3) below: (0, 2, 5, 8, 10, 5)
+  left out (0, 1, 4, 6, 8, 4) below: (0, 2, 5, 7, 9, 5)
+  left out (0, 1, 4, 7, 9, 4) below: (0, 2, 5, 8, 10, 5)
+[2, None] L=6 K=7: 8220 words, 3100 ranks; not down 0, left out 21
+[3, None] L=6 K=7: 8220 words, 3088 ranks; not down 0, left out 0

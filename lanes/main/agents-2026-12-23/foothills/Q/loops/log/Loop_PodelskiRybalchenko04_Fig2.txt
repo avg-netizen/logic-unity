@@ -1,0 +1,9 @@
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/foothills/Q/loops/sys/Loop_PodelskiRybalchenko04_Fig2.py: automaton of the steps has 15 states, 4 letters
+  table: 256 elements of length <= 4, 241 ranks guessed, e.g. (10,15): 25, (10,10): 18, (7,6): 12
+  not yet: not total: (8,12), (15,8)
+  table: 1024 elements of length <= 5, 993 ranks guessed, e.g. (26,31): 57, (26,26): 50, (15,14): 28, (1,1): 1
+  not yet: not total: (12,36), (32,6)
+  table: 4096 elements of length <= 6, 4033 ranks guessed, e.g. (42,63): 121, (42,42): 82, (31,26): 60
+  PROVED. "rank x <= rank y" is read by an automaton with 123 states (37 rounds). Checked exactly: total, transitive,
+  every step goes down, nothing left out, no infinite descent. So all runs end, and this is the order of the ranks.
+  4 s

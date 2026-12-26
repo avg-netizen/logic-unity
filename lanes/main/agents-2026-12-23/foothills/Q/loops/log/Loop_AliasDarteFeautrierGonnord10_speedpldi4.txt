@@ -1,0 +1,13 @@
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/foothills/Q/loops/sys/Loop_AliasDarteFeautrierGonnord10_speedpldi4.py: automaton of the steps has 11 states, 4 letters
+  table: 256 elements of length <= 4, 256 ranks guessed, e.g. (15,15): 1, (15,10): 6, (10,15): 10, (10,10): 1, (7,6): 2
+  not yet: more than 150 states
+  table: 1024 elements of length <= 5, 1024 ranks guessed, e.g. (31,31): 1, (31,26): 6, (26,31): 26, (26,26): 1, (15,14): 2, (1,1): 1
+  not yet: more than 150 states
+  table: 4096 elements of length <= 6, 4096 ranks guessed, e.g. (63,63): 1, (63,42): 22, (42,63): 42, (42,42): 1, (31,26): 6
+  not yet: more than 150 states
+  table: 16384 elements of length <= 7, 16384 ranks guessed, e.g. (127,127): 1, (127,106): 22, (106,127): 106, (106,106): 1, (63,58): 6, (1,1): 1
+  not yet: more than 150 states
+  table: 65536 elements of length <= 8, 65536 ranks guessed, e.g. (255,255): 1, (255,170): 86, (170,255): 170, (170,170): 1, (127,106): 22
+  not yet: more than 150 states
+  NOT PROVED. Either the order of the ranks is not read by any automaton, or the table (--bound 70000) is too small, or a guess is wrong.
+  4 s

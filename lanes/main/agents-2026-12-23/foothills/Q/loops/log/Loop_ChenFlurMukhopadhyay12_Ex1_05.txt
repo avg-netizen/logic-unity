@@ -1,0 +1,10 @@
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/foothills/Q/loops/sys/Loop_ChenFlurMukhopadhyay12_Ex1_05.py: automaton of the steps has 5 states, 4 letters
+  table: 256 elements of length <= 4, 256 ranks guessed, e.g. (15,15): 0, (15,10): 0, (10,15): 0, (10,10): 0, (7,6): 0
+  not yet: not total: (2,16), (5,16)
+  table: 1024 elements of length <= 5, 1024 ranks guessed, e.g. (31,31): 0, (31,26): 0, (26,31): 0, (26,26): 0, (15,14): 0, (1,1): 0
+  not yet: not total: (2,4), (9,32)
+  table: 4096 elements of length <= 6, 4096 ranks guessed, e.g. (63,63): 0, (63,42): 0, (42,63): 0, (42,42): 0, (31,26): 0
+  PROVED. "rank x <= rank y" is read by an automaton with 17 states (18 rounds). Checked exactly: total, transitive,
+  every step goes down, nothing left out, no infinite descent. So all runs end, and this is the order of the ranks.
+  Lean file /home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/foothills/Q/loops/lean/Loop_ChenFlurMukhopadhyay12_Ex1_05.lean: 8 KB; checks: total 26, transitive 119, down 32, nothing left out 21 (sets up to 2, K = 0), descent 101 (counter up to 3), link 8
+  1 s

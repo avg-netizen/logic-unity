@@ -1,0 +1,2 @@
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/foothills/Q/loops/sys/Loop_UrbanWST13_Fig1.py: automaton of the steps has 11 states, 2 letters
+  A run comes back to 0: not all runs end.

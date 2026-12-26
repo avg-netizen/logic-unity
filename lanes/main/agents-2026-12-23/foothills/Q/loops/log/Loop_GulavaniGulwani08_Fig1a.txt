@@ -1,0 +1,11 @@
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/foothills/Q/loops/sys/Loop_GulavaniGulwani08_Fig1a.py: automaton of the steps has 14 states, 8 letters
+  table: 64 elements of length <= 2, 64 ranks guessed, e.g. (3,3,3): 0, (1,3,0): 5, (3,0,0): 0, (2,3,0): 4, (0,0,3): 0, (0,1,1): 1
+  not yet: not total: (0,4,4), (4,6,1)
+  table: 512 elements of length <= 3, 512 ranks guessed, e.g. (7,7,7): 0, (1,5,6): 4, (5,6,0): 7, (2,5,0): 8, (6,0,6): 0, (0,0,1): 0
+  not yet: not total: (0,8,10), (8,10,3)
+  table: 4096 elements of length <= 4, 4096 ranks guessed, e.g. (15,15,15): 0, (9,13,10): 7, (13,10,12): 0, (10,9,8): 0, (10,12,14): 2
+  not yet: not total: (0,16,16), (26,28,7)
+  table: 32768 elements of length <= 5, 32768 ranks guessed, e.g. (31,31,31): 0, (25,29,10): 23, (29,10,28): 0, (26,9,8): 0, (10,28,30): 18, (0,1,0): 2
+  not yet: not total: (0,4,6), (14,32,47)
+  NOT PROVED. Either the order of the ranks is not read by any automaton, or the table (--bound 70000) is too small, or a guess is wrong.
+  52 s

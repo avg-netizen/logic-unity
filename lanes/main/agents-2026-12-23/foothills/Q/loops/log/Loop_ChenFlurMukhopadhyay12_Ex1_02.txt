@@ -1,0 +1,3 @@
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/foothills/Q/loops/sys/Loop_ChenFlurMukhopadhyay12_Ex1_02.py: automaton of the steps has 68 states, 8 letters
+  PROVED from the given formula. "rank x <= rank y" is read by an automaton with 1931 states. Checked exactly: total, transitive, every step goes down, nothing left out, no infinite descent.
+  19 s

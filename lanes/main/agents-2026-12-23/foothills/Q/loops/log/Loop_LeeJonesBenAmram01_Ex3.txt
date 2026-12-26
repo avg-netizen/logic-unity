@@ -1,0 +1,4 @@
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/foothills/Q/loops/sys/Loop_LeeJonesBenAmram01_Ex3.py: automaton of the steps has 12 states, 4 letters
+  PROVED from the given formula. "rank x <= rank y" is read by an automaton with 21 states. Checked exactly: every step goes down, nothing left out. (An order given by values is total, transitive and without infinite descent.)
+  Lean file /home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/foothills/Q/loops/lean/Loop_LeeJonesBenAmram01_Ex3.lean: 49 KB; checks: total 29, transitive 262, down 32, nothing left out 43 (sets up to 2, K = 0), descent 94 (counter up to 3), link 85
+  1 s
