@@ -1,6 +1,6 @@
 # foothills: exploration around the stalled summits, 26 December 2026
 
-**The user's request (26 December, about 04:10):** let the lanes explore "foothills", as other projects of the vault call them: promising ideas that came up while this project was developed, or distant outposts suggested by our own understanding, which might let us or other agents circle in on methods for the toughest problems that remain.
+**The user's request (26 December, early morning):** let the lanes explore "foothills", as other projects of the vault call them: promising ideas that came up while this project was developed, or distant outposts suggested by our own understanding, which might let us or other agents circle in on methods for the toughest problems that remain.
 
 **Meaning** (charter of `logic-lineages`, addendum 1): the region of tractable neighbouring problems between present knowledge and a stalled summit: restricted versions, finite or bounded analogues, toy models, special cases, related problems from other fields, and questions whose answers would change how the summit looks. A region should be worth studying for its own sake. A limitation proved, or a counterexample to a hoped-for principle, is a success. It has become a rabbit hole when it stops producing questions, conjectures or tests, or when its link to the summit cannot be stated.
 

@@ -173,7 +173,7 @@ When resumed, by the user only:
 4. Count-test: one replay with `--fresh` of the whole; introductions of `RoadStrengthPlain` and `RoadOrderThreePlain` in the small project.
 5. New mathematics that the lanes may take: labelled patterns not on one ≤₁-chain (without row 41); the count for order 1 by the same method.
 
-## Resumed 26 December, about 04:15: foothills (user: "have the lanes explore foothills")
+## Resumed 26 December, 04:51: foothills (user: "have the lanes explore foothills")
 
 One round, reports by 06:45; order: `foothills/BRIEF.md`. The five steps under "When resumed" above wait.
 
