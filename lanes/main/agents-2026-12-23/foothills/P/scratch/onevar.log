@@ -1,0 +1,15 @@
+seed 1 size 2 points w tried per draw 63 | most changes 5 | sum 155
+seed 1 size 4 points w tried per draw 91 | most changes 5 | sum 145
+seed 1 size 8 points w tried per draw 128 | most changes 5 | sum 147
+seed 1 size 16 points w tried per draw 191 | most changes 5 | sum 150
+   most at size 16: (('f', 1, ('+', 'y', 'w')), ('+', ('+', ('+', 'w', 'y'), ('+', 'y', 'x')), ('f', 1, ('+', 'w', 'y')))) [5, 5, 5, 5]
+seed 2 size 2 points w tried per draw 68 | most changes 3 | sum 125
+seed 2 size 4 points w tried per draw 88 | most changes 2 | sum 123
+seed 2 size 8 points w tried per draw 133 | most changes 2 | sum 120
+seed 2 size 16 points w tried per draw 225 | most changes 2 | sum 113
+   most at size 16: (('f', 0, 'w'), ('+', ('f', 0, 'x'), ('+', 'x', 'y'))) [2, 2, 2, 2]
+seed 3 size 2 points w tried per draw 71 | most changes 5 | sum 155
+seed 3 size 4 points w tried per draw 85 | most changes 5 | sum 150
+seed 3 size 8 points w tried per draw 150 | most changes 4 | sum 147
+seed 3 size 16 points w tried per draw 227 | most changes 4 | sum 146
+   most at size 16: (('f', 0, ('+', 'x', 'w')), ('f', 0, ('+', ('+', 'w', 'x'), ('f', 0, 'y')))) [5, 5, 4, 4]

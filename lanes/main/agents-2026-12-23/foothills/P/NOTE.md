@@ -114,7 +114,7 @@ Not allowed:
 6. a new point after a generator: "for every w there is a point y …", even if y is a part of x (the same example);
 7. quantifiers over points in the place of quantifiers over generators (section 3).
 
-Not decided here: "w is a summand of x" alone, and "the part of x below w" used only in comparisons of plain terms. Both break the bound of section 8, so the proof does not reach them.
+"w is a summand of x" is safe, although it breaks the bound of section 8; so are all statements about the entries at one place w (section 15). Not decided: "the part of x below w" used only in comparisons of plain terms.
 
 ## 11. The smallest step beyond: one generator with remainders [Lean]
 
@@ -163,3 +163,87 @@ If a notion of order 2 behaves well although it says "nothing between", a first 
 - "Every universal quantifier costs something": false, see section 9.
 - First try at section 12 without separators failed: one cannot see from below whether a block is cut in the middle. "V < ω·r" is not the comparison of degrees either (found by the computer test); x + ωy = ωy is.
 - Left: "w is a summand of x" as the only addition to plain terms; one, two or three universal quantifiers over points; ∃-statements for ω·x; ω^x without sums; the two-place function (a, x) ↦ φ_a(x) in section 8, where the index a may contain generators.
+
+---
+
+*Third climb. The **entry** of x at a generator w is the number of times w occurs as a summand in the normal form of x; it is 0 if w does not occur. A **place** is a generator. A place is fixed if it is one of the boundedly many critical places of section 8, and moving if it is given by a quantifier.*
+
+## 15. "w occurs in x": one moving place is safe [hand]
+
+**Theorem.** In the statements of section 9 one may add, for quantified generators w,
+
+- "w occurs in x", "w occurs exactly k times", "at least k times",
+- "the entries of x and y at w are equal", and every other statement of linear arithmetic about the entries of the points x̄ *at the same place w*, also together with entries at fixed places,
+- quantifiers over finite sets of generators.
+
+Truth is decidable whenever the weak monadic theory of (A, <) is, and depends only on it. For well-orders it is (Büchi).
+
+*Lower bound.* A finite set X of generators is the point ΣX, and "w ∈ X" is "w occurs in x". So "there are points x̄, then quantifiers over generators" with this one addition already says everything that begins with existential set quantifiers in weak monadic logic.
+
+*Proof.* Steps (1) and (2) of section 9 are unchanged; the entries of a plain term at w are sums of entries of x̄, chosen by plain comparisons. Take a solution of the ∃-picture Π_j, with c̄ among its points. Call a summand value visible if it is a point of the picture, the first summand of one, or the place where two points first differ. There are boundedly many visible values. Between two neighbouring visible values p > p' the picture demands only this of the entries: some points have entry 0 there (those with first summand below p), some have equal entries (those that differ first below), and in u + v = z the entries of z are those of u or of v. So in each such interval the points fall into finitely many classes, the class 0 and free ones. Conversely any finite content may be put into each free class of each interval: the first differences do not move, so the order of all points stays, and with it all values φ_a and the room for hidden arguments (region H, section 14; room is decided at the visible places).
+
+So give every generator w the colour that says which of the finitely many arithmetical statements in Ψ hold for the entries at w. In each interval a fixed, computable set of colours is possible, by Presburger's theorem; entries at fixed places enter as parameters, and "all colours in this set are possible" is again linear arithmetic about them. All finite colourings with these colours occur. "There are x̄" thus becomes "there are places ē and a finite colouring", which is weak monadic logic over (A, <). ∎
+
+## 16. Two moving places: not safe [Lean]
+
+`mul_iff_places` (`RoadFoothillsTwoPlaces`), for every list φ_a, a < m, m > 0. Consider points x, y, N and, for all neighbouring generators v < w up to a:
+
+> entry of y at w = entry of x at w + entry of N at w; entry of N at w = entry of N at v; entry of x at w = entry of y at v.
+
+If x has entry 0 and N has entry n at the first generator, then x has entry i·n at the i-th. The row is finite as soon as every generator up to a, except the first, has a neighbour below. So multiplication is defined, and the pictures are undecidable if there are infinitely many generators.
+
+Only the *equality* of entries at two places was added to section 15. Even the addition at one place can probably be dropped: points with entries are finite words with a number at each position, and first-order logic with order and "same number" is undecidable on such words, already with three variables (Bojańczyk, David, Muscholl, Schwentick, Segoufin, "Two-variable logic on data words"; as quoted in search results, the paper itself was not read).
+
+**The completed list**
+
+| Statement, w and w' quantified generators | |
+|---|---|
+| comparisons of plain terms | safe (sections 8, 9) |
+| w occurs in x; exactly k times; entries at w satisfy a linear condition | safe |
+| entry of x at w compared with an entry at a fixed place, or with a finite point | safe |
+| quantifiers over finite sets of generators | safe |
+| entry of x at w = entry of y at w' | not safe |
+| part of x below w, with leading exponents | not safe with one w (section 11) |
+| "there is a point y" after a quantifier over generators | not safe |
+| part of x below w, in plain terms only | not decided |
+| "w is hidden somewhere in x" (at any depth) | not decided; I expect it to be safe by the same colouring |
+
+## 17. One universal quantifier over all points: safe [hand; tested]
+
+Let y be a variable for all points and t, t' plain terms in x̄ and y. **Only the following can be seen of y**, for a set C of ordinals whose size is bounded by the length of the terms:
+
+- the order of y and the members of C, and which φ_a fix y;
+- if the first summand γ of y is in C, so y = γ·j + r with r < γ: the comparison of j with boundedly many numbers, and the order of r and the members of C.
+
+*Why.* Work as in section 8, with y as a further kind of item. It is new only when y meets a point x with the same first summand γ. Then both sides become γ·(number) + rest. An item that contains y is at least γ, so after the last item with first summand γ no item contains y any more. What is compared are numbers j + k and then two rests, each of the form r + d or x⁻ + d with constant d < γ, and r + d against a constant is one cut in r. So the case does not repeat itself. A value φ_a(s) with y in s is at least the first summand of y, with equality only for s = y fixed by φ_a.
+
+The case with γ is real: x + y = y + x is of this kind (section 11).
+
+So "for all y" says that certain of these boundedly many classes are empty. Whether there is a point fixed by given φ_a between c and c' is a statement about points of M, or for generators one of section 9. **So ∃∀-pictures with one universal quantifier over points and plain terms are decidable.**
+
+Test (`scratch/onevar.py`): 450 pairs of terms, about 60 to 230 points y for each draw near all places of x̄, with j ≤ 2 and divided by which φ_a fix y: at most 5 changes of sign, and no growth from points with 5 generators to points with 33. Without the division by fixed points the number grows; that was my first, wrong, version of the claim.
+
+## 18. Three are too many [Lean]; two open
+
+`mul_iff_three` (`RoadFoothillsThree`). In section 3 the rest v is not needed: "after u + ω^p comes the exponent q" is u + ω^p + ω^q ≤ z < u + ω^p + ω^(q+1). So **three universal quantifiers over points, with order, sums and ω^x, define multiplication** below every epsilon number.
+
+*Two:* not settled. I expect them to be safe, for this reason, which is a sketch and not a proof. If y follows a point x up to an entry e, the terms in y and z can compare z with e, with the parts of e, and with the tail of x that begins at e. They cannot reach the entry before e: it is the end of y, and no plain term returns the end of a point. They cannot reach the next one except as part of the whole tail, since every term in z that is not constant is at least the first summand of z. So two quantifiers seem to say only "each entry, and each tail, has a property by itself", and rules of this kind survive when entries are left out. A rule between neighbours needs three: the head, one entry, the next. A proof would have to do section 17 with the entry as a parameter.
+
+## 19. ω^x and order, without sums: decidable even in full [hand, sketch]
+
+**The first-order theory of (ε₀, <, x ↦ ω^x) is decidable.** Let t_0 = 0, t_{k+1} = ω^(t_k) and I_k = [t_k, t_{k+1}). For x in I_k the block B(x) = [ω^x, ω^(x+1)) has order type ω^(x+1), its first element is ω^x, and the blocks of x ∈ I_k in their order make up I_{k+1}. So from I_2 = [ω, ω^ω) on, a point is a finite word: an element of I_2, then a position in its block, then a position in the block of that, and so on. Longer words are greater, words of the same length are ordered by the first difference, and x ↦ ω^x adds the letter 0.
+
+For x ≥ ω each block has type ω^(x+1) with x + 1 ≥ ω, and all such orders have the same first-order theory as ω^ω (Mostowski and Tarski). In an Ehrenfeucht–Fraïssé game one answers in each block separately; so all blocks may be replaced by ω^ω without changing the theory. What is left is a structure of finite words over the alphabet (ω^ω, <), in which order and "add 0" are read by finite automata whose steps are first-order statements about the letters. Such relations are closed under "and", "not" and "there is", and emptiness is decidable because the theory of (ω^ω, <) is. The beginning, I_0 to I_2 with n ↦ ω^n, is the sum of blocks of types ω^(n+1), whose types of a given depth are computable and constant from some n on. ∎
+
+So ω^x alone holds no computation, sums alone hold none, and both together do so with one alternation.
+
+## 20. The idea for others, sharper
+
+**Count the moving places.** A rule may look at one quantified place in the given points, and at all fixed places, with full linear arithmetic. As soon as it compares what stands at two moving places, it can hold a computation. The three-quantifier example is the same thing for quantifiers over points: head, entry, next entry.
+
+## 21. Dead ends and what is left
+
+- One universal quantifier over points does *not* leave a bounded number of intervals for y: φ_0(y) < y + y changes at every fixed point, and x + y = y + x at every multiple. The right statement is the one of section 17.
+- Attempts to forbid a wrong neighbour with two universal quantifiers failed: "s(q) is an entry of z" is existential, "it is not" is universal, and one needs "if q is an entry, then s(q) is one".
+- Left: a proof for two quantifiers over points; the part of x below w in plain terms; generators hidden at any depth; sections 15 and 17 with the two-place function.
+
