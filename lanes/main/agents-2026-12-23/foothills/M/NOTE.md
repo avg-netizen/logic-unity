@@ -60,16 +60,70 @@ Over finitely many points, at least as many as the greatest arity. "Stacked": ev
 
 **Answers.** (a) Both arity and order of comparison count; arity alone gives only the ceiling for that arity. (b) Smallest system that reaches ε₀: one constructor of two arguments. To pass ε₀ a second constructor or a third argument is needed. Γ₀ is reached by two constructors of two arguments and passed by one of three. (c) Yes: monotonicity.
 
-## 6. A guess about the finite datum [conjecture]
+## 6. One constructor with three arguments [Lean; one value by hand]
 
-A constructor of k arguments that grows in each argument compares them in a fixed order of priority (known in substance for orders on k-element sets; for k = 2 it is `two_systems`). Let m be the number of arguments that are greater than all arguments compared before them. For "smallest first" m = k, for "greatest first" m = 1. Over uncountable Ω the system has type Ω^m. *Guess:* for one constructor the size of the collapse depends on m only: ω for m = 1, ε₀ for m = 2, φ with a 1 and m zeros for m ≥ 3. First test: three arguments x < y < z, compared as y, x, z (m = 2). There ω^(ω^(ω^(y+1)+x))·(z + 1) is an upper bound of the kind of section 4, so the collapse is at most ε₀ [hand].
+`LogicUnity/CrossRepo/RoadFoothillThree.lean`. Terms (x, y, z), x < y < z. The program `scratch/tables.py` lists all natural total orders that grow in each argument: there are exactly six, one for each order of priority, and no others. (A proof for all k is in section 8.) Collapses over three points:
 
-## 7. Dead ends
+| compared in the order | type | Lean |
+|---|---|---|
+| z first (two systems) | ω | `type_last` |
+| y, x, z and y, z, x | **ε₀** | `type_mid1`, `type_mid2` |
+| **x, z, y** | **Γ₀** | `type_gamma` |
+| x, y, z | more than Γ₀; φ(1, 0, 0, 0) | `Smallest.gamma_lt_type`; [hand sketch] |
+
+**So the guess of the first climb is false.** Let m be the number of arguments that are greater than all arguments compared before them. The systems y, x, z and x, z, y both have m = 2, and both have type Ω² over uncountable Ω. The collapses are ε₀ and Γ₀. **First exception: x, z, y.** The type over Ω does not decide the size of the collapse.
+
+*Why.* In x, z, y the last comparison is between arguments y that range over everything below z. So already with the least x the terms reach from s to s + s, not only to s + 1. Closing under that gives powers of ω instead of multiples, and the next x lists fixed points: with x the point number 1 + a, the values are values of φ_a. In y, x, z and y, z, x the third argument stays below the first one compared, and this makes no difference.
+
+*Proof of Γ₀.* Upper bound: rank t(x, y, z) ≤ φ_a(c·c + b), with a, b, c the ranks of x, y, z. Lower bound: the rank R of t(x, y, z) is closed under addition and under φ_b for all b < a; so it is itself a value of φ_a, and by induction on z a late one.
+
+## 7. The corrected rule for k arguments [hand; k = 2 and the cases of section 6 in Lean, φ(1, 0, 0, 0) as sketch]
+
+One constructor with k arguments, over at least k points. Let m be as above.
+
+> * m = 1 (the greatest is compared first): ω.
+> * m = 2: **ε₀ if the first argument compared is the second greatest one, Γ₀ otherwise.**
+> * m ≥ 3: φ with a 1 and m zeros, that is ϑ(Ω^m).
+
+*Sketch.* Let a be the first argument compared. m = 2: every argument between a and the greatest one z is compared after z. If there is none, all others are below a. Then ω^(ω^c)·(polynomial in the rank of z) with a code c for a and what stands before z bounds the rank, and with the other arguments fixed one finds a copy of the ε₀ system. If there is one, the proof of Γ₀ in section 6 goes through with the others fixed. m ≥ 3: the Veblen function of m places, with codes for each new greatest argument together with those compared before the next one, bounds the rank; the lower bound is the same argument about closed points. From m = 3 on the difference between s + 1 and s + s is swallowed.
+
+## 8. Why there are only orders of priority [hand]
+
+*Statement.* A natural total order on increasing k-tuples that grows in each argument compares the arguments in a fixed order of priority.
+
+*Proof.* Work over the rationals. For small changes of a tuple only the signs of the changes count, since the order is natural. Suppose for no i a small raise of argument i wins against lowering all others. Then, for each i in turn, raise argument i by K and lower the others by 1, with K ≥ k. Each step makes the tuple smaller. But in the end every argument has grown, a contradiction. So there is an argument i whose raise always wins, for small changes. From a tuple to one with greater i-th argument one can go on a straight line in small steps, so it wins always. Now keep argument i fixed and repeat with the rest. ∎ (Known in substance, as part of the canonical orders on k-element sets.)
+
+## 9. Two constructors [tables computed; sizes by hand]
+
+F: two arguments, smaller one first. L: greater one first. f: one argument. "Below" and "above" are meant in the order of D for all terms. `scratch/tables.py` lists all systems, `scratch/keys.py` checks that the descriptions here cover them all.
+
+**Two constructors of two arguments: 20 tables, 10 up to exchange.**
+
+| system | type | bounds: first and second constructor, x, y as ranks |
+|---|---|---|
+| F below F | **Γ₀** | ω^(ω^x)·(y+1), φ_(1+x)(y+1) |
+| L below F | **Γ₀** | y²+x+1, φ_(1+x)(y+1) |
+| F below L | **φ₂(0)** | ω^(ω^x)·(y+1), ε_(y²+x+1) |
+| L below L | ε₀ | y²+x+1, ω^(ω^(y²+x+1)) |
+| F, F mixed: x, constructor, y or x, y, constructor | ε₀ | as F, with a finite code |
+| F, L mixed, x of F against y′ of L (two tables, by what happens at x = y′) | ε₀ | ω^(ω^(2x))·(y+1), ω^(ω^(2y′+1))·(x′+1), or with 2x+1 and 2y′ |
+| L, L mixed (two tables) | ω | finitely many terms below each term |
+
+**One of two arguments and one of one argument: 8 tables.** F below f: φ₂(0). F above f, and F mixed with f (two tables): ε₀. L below f: ε₀. L above f: **ω^ω**, with bounds z+1 and ω·(y²+x+1). L mixed with f (two tables): ω.
+
+So up to this size there are only the jumps **ω, ω^ω, ε₀, φ₂(0), Γ₀**. Between ε₀ and Γ₀ two constructors of two arguments give φ₂(0) and nothing else. Mixed constructors never win anything.
+
+*One reason for all jumps.* A constructor that lies above others lists the points that are closed under them. What counts is what the list is made from (successors, sums, ε-numbers), and whether the number of the list is itself a term. If it is a fixed number j, one reaches φ_j; if it is an argument that is compared first, one reaches Γ₀. The ceilings φ_ω(0) and Γ₀ of `../B/NOTE-5.md` (labels n < ω, labels from an ordinal supply) follow the same pattern.
+
+*For region L.* A map of one argument against addition looks like the step from one constructor of one argument (ω) to F (exactly ε₀): the natural candidate is F, a two-place term whose smaller argument, the parameter below the cut, is compared first. This is a guess by analogy; no translation was tried.
+
+## 10. Dead ends
 
 - *A finite system beyond the small Veblen ordinal*: impossible (section 3).
 - *A separate finite test for the collapse, next to `Up`*: not needed; the collapse asks for nothing more.
 - *Sizes between ω and ε₀ from one constructor of two arguments*: none.
+- *The number m, or the type over Ω, decides the size*: false (section 6).
 
-## 8. Checks
+## 11. Checks
 
-RoadFoothillPath, RoadFoothillEpsilon: official builds here, in no root file. Axioms propext, Classical.choice, Quot.sound; no sorry. Section 5: the rows marked as sketch were not computed by program.
+RoadFoothillPath, RoadFoothillEpsilon, RoadFoothillThree: official builds here, in no root file. Axioms propext, Classical.choice, Quot.sound; no sorry. Sections 5, 7 and 9: rows by hand were not computed by program; only the lists of systems were. Small terms of the collapses were not listed, since the proofs in Lean came first.

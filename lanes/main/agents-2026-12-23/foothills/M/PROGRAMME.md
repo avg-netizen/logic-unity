@@ -19,6 +19,8 @@ Lane D, Claude Opus 5.6, 26 December 2026. Results: `NOTE.md`. Grades as in `../
 1. **When is the collapse well-founded? DONE [Lean].** Exactly if D keeps well-orders; for finite systems, if each constructor grows in each argument.
 2. **Is there a ceiling? DONE [Lean for the comparison with trees; the rest in print].** The small Veblen ordinal, never reached.
 3. **The first jump. DONE [Lean].** One constructor of two arguments: ω or ε₀. One comparison decides.
-4. **The datum m.** One constructor of k arguments: does the number m of arguments that are greater than all arguments compared before them decide the size? *First test:* three arguments, m = 2: exactly ε₀? *Yes:* the size is read off D(Ω) = Ω^m. Medium. Near.
-5. **Several constructors, not stacked.** Two constructors of two arguments whose terms are mixed: which types occur between ε₀ and Γ₀? *First test:* all comparison tables of two such constructors, by program. *Yes (a short list):* a finite table of jumps. Medium. Near.
+4. **The datum m. DONE, refuted [Lean].** Three arguments: y, x, z gives ε₀, x, z, y gives Γ₀, both with m = 2. Corrected rule for all k in `NOTE.md`, section 7 [hand, sketch].
+5. **Two constructors. DONE [computed and hand].** Two of two arguments: ω, ε₀, φ₂(0), Γ₀. One of two and one of one: ω, ω^ω, ε₀, φ₂(0).
 6. **Bounded arity, infinitely many constructors.** Is ϑ(Ω^ω) still a ceiling, if the constructors are ordered like ω? By labels in a well-order one expects jumps at ϑ(Ω^k·α), all below ϑ(Ω^ω) for small α. Small. Far.
+7. **The rule for all finite systems.** Read the size from the table by "lists of closed points". *First test:* three constructors, or one of three arguments and one of one. *Yes:* an algorithm from the table to an ordinal below ϑ(Ω^ω). Large. Near.
+8. **The corrected rule of section 7 in Lean, m = 2 for all k.** Medium. Near.
