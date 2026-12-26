@@ -1,0 +1,10 @@
+LeeJonesBenAmram01-Ex6                     not yet: not total: (0,6,7), (1,28,4) 64 s  
+min_rf                                     PROVED 14 states 1 s  
+Velroyen                                   A run comes back to (0,5): not all runs end. 0 s  
+AliasDarteFeautrierGonnord10-wise          PROVED 55 states 2 s  
+AliasDarteFeautrierGonnord10-cousot9       not yet: more than 150 states 11 s  
+AliasDarteFeautrierGonnord10-speedpldi4    not yet: more than 150 states 4 s  
+GulavaniGulwani08-Fig1a                    not yet: not total: (0,4,6), (14,32,47) 53 s  
+KroeningEtAl10-Fig1                        NOTHING LEARNED: too few ranks could be guessed 0 s  
+BradleyMannaSipma05-Fig1                   not yet: more than 150 states 4 s  
+UrbanWST13-Fig1                            A run comes back to 0: not all runs end. 0 s  

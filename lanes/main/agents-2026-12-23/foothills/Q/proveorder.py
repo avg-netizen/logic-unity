@@ -198,10 +198,10 @@ def rules(R,q):
 # ------------------------------------------------ the system
 class System:
     def __init__(S,M):
-        S.M=M
+        S.M=M; S.o=None
         if hasattr(M,'VARS'):
             n=M.VARS; S.s=2**n; S.n=n; x=[Lin([int(i==j) for j in range(2*n)],0) for i in range(2*n)]
-            f=M.step(*x); S.R=f.A; S.e=f.e; S.o=M.order(*x) if hasattr(M,'order') else None; S.V=D([[0]*S.s],[1])
+            f=M.step(*x); S.R=f.A; S.e=f.e; S.o=M.order(*x) if getattr(M,'order',None) else None; S.V=D([[0]*S.s],[1])
             if hasattr(M,'elements'):
                 e=[Lin([int(i==j) for j in range(n)],0) for i in range(n)]; S.V=M.elements(*e).A
         else:
@@ -410,10 +410,10 @@ def descent(S,H):
     E=np.array(edges); _,comp=connected_components(csr_matrix((np.ones(len(E)),(E[:,0],E[:,1])),shape=(len(L),)*2),directed=True,connection='strong')
     # a boundary inside a component; two boundaries without a letter between them would repeat one element, which is not strictly above itself
     return any(b and comp[i]==comp[j] and i!=j for i,j,b in edges),len(L)
-def exact(S,H):
+def exact(S,H,values=False):
     """None if all conditions hold, otherwise the name of the failing one and elements"""
     s=S.s; V=S.V; v2=[lift(V,s,2,[t]) for t in (0,1)]; v3=[lift(V,s,3,[t]) for t in (0,1,2)]; N=neg(H)
-    w=witness([lift(N,s,2,[0,1]),lift(N,s,2,[1,0])]+v2,s,2)
+    w=None if values else witness([lift(N,s,2,[0,1]),lift(N,s,2,[1,0])]+v2,s,2)
     if w: return 'not total',w
     w=witness([S.R,H],s,2)
     if w: return 'a step x -> y does not go down',w
@@ -421,6 +421,7 @@ def exact(S,H):
     ex=project_last(low,s,3)
     w=witness([neg(ex),lift(N,s,2,[1,0])]+v2,s,2)
     if w: return 'z is below x, but no step of x is at or above z (z, x)',w
+    if values: return None                                 # H compares values in a well-order
     w=witness([lift(H,s,3,[0,1]),lift(H,s,3,[1,2]),lift(N,s,3,[0,2])]+v3,s,3)
     if w: return 'not transitive',w
     bad,n=descent(S,H)
@@ -428,10 +429,23 @@ def exact(S,H):
     return None
 
 def main():
-    ap=argparse.ArgumentParser(); ap.add_argument('system'); ap.add_argument('--seconds',type=float,default=60); ap.add_argument('--bound',type=int,default=4200); ap.add_argument('--show',action='store_true'); ap.add_argument('--lean',metavar='FILE.lean',help='write a proof for Lean (numbers only)'); a=ap.parse_args()
+    ap=argparse.ArgumentParser(); ap.add_argument('system'); ap.add_argument('--seconds',type=float,default=120); ap.add_argument('--bound',type=int,default=70000,help='largest number of elements in the table; it grows until this or the time is reached'); ap.add_argument('--show',action='store_true'); ap.add_argument('--lean',metavar='FILE.lean',help='write a proof for Lean (numbers only)'); a=ap.parse_args()
     sp=importlib.util.spec_from_file_location('system',a.system); M=importlib.util.module_from_spec(sp); sys.modules.setdefault('proveorder',sys.modules['__main__']); sp.loader.exec_module(M)
     t0=time.time(); S=System(M); say=lambda *x:print(*x,flush=True)
     say(f'{a.system}: automaton of the steps has {len(S.R)} states, {S.s} letters')
+    if S.o is not None:                                    # a candidate of the user is checked first
+        H=S.o.A
+        for t in (0,1): H=combine(H,lift(S.V,S.s,2,[t]),AND)
+        H=minimize(H)
+        vals=getattr(M.order,'values',False)
+        try: r=exact(S,H,vals)
+        except MemoryError as e: r=(f'a check becomes too large ({e})',[])
+        if r is None:
+            say(f'  PROVED from the given formula. "rank x <= rank y" is read by an automaton with {len(H)} states. Checked exactly: '+('' if vals else 'total, transitive, no infinite descent, ')+'every step goes down, nothing left out.'+(' (An order given by values is total, transitive and without infinite descent.)' if vals else ''))
+            if a.lean:
+                import leancert; say(leancert.write(a.lean,S,H,a.system))
+            say(f'  {time.time()-t0:.0f} s'); return H
+        say('  the given formula is not the order of the ranks: '+r[0]+' '+', '.join(S.show(w) for w in r[1]))
     n=2; 
     while len(S.words(n+1))<=min(a.bound,300) and n<9: n+=1
     L=None; rounds=0
@@ -440,7 +454,9 @@ def main():
         except Loop as l: say(f'  A run comes back to {S.show(l.args[0])}: not all runs end.'); return
         known=sum(r is not None for r in T.rank.values())
         say(f'  table: {len(T.W)} elements of length <= {n}, {known} ranks guessed, e.g. '+', '.join(f'{S.show(x)}: {showrank(T.rank[x])}' for x in T.W[-1:0:-max(1,len(T.W)//5)] if T.rank[x] is not None))
-        if known<3: say('  NOTHING LEARNED: too few ranks could be guessed'); return
+        if known<3:
+            if len(S.words(n+1))<=a.bound: n+=1; continue
+            say('  NOTHING LEARNED: too few ranks could be guessed'); return
         if L is None: L=Learner(T)
         else: L.set(T)
         why=''
@@ -452,7 +468,9 @@ def main():
             if w is not None:
                 if not L.learn(w,H): why='table not explained'; break
                 continue
-            H=minimize(H); r=exact(S,H)
+            H=minimize(H)
+            try: r=exact(S,H)
+            except MemoryError as e: why=f'a check becomes too large ({e})'; break
             if r is None:
                 say(f'  PROVED. "rank x <= rank y" is read by an automaton with {len(H)} states ({rounds} rounds). Checked exactly: total, transitive,\n  every step goes down, nothing left out, no infinite descent. So all runs end, and this is the order of the ranks.')
                 if a.show: say('  accepting:',np.nonzero(H.acc)[0].tolist(),'\n  table (letter of x times',S.s,'+ letter of y):\n',H.T)

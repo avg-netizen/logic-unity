@@ -1,0 +1,12 @@
+ChenFlurMukhopadhyay12-Ex2.15              A run comes back to (1,0,0): not all runs end. 0 s  
+ChenFlurMukhopadhyay12-Ex2.16              PROVED 8 states 0 s  
+ChenFlurMukhopadhyay12-Ex2.18              not yet: more than 150 states 33 s  
+ChenFlurMukhopadhyay12-Ex2.20              PROVED 17 states 0 s  
+ChenFlurMukhopadhyay12-Ex2.21              PROVED 44 states 2 s  
+ChenFlurMukhopadhyay12-Ex3.01              PROVED 28 states 34 s  
+PodelskiRybalchenko04-Fig2                 PROVED 123 states 4 s  
+PodelskiRybalchenko11-Fig4                 PROVED 20 states 1 s  
+PodelskiRybalchenkoVMCAI04-Ex2             PROVED 18 states 0 s  
+LeeJonesBenAmram01-Ex3                     PROVED 21 states 1 s  
+LeeJonesBenAmram01-Ex4                     not yet: not total: (32,0,2), (6,14,15) 66 s  
+LeeJonesBenAmram01-Ex5                     PROVED 32 states 0 s  

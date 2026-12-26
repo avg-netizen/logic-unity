@@ -1,0 +1,25 @@
+CookSeeZuleger13-Fig1                      PROVED 20 states 1 s | 
+CookSeeZuleger13-Fig7a                     PROVED 147 states 51 s | 
+CookSeeZuleger13-Fig7b                     PROVED 96 states 43 s | 
+CookSeeZuleger13-Fig8a                     PROVED 12 states 0 s | 
+CookSeeZuleger13-Fig8b                     PROVED 141 states 23 s | 
+LeikeHeizmann14-Ex1                        not yet: more than 150 states 33 s | 
+LeikeHeizmann14-Ex7                        PROVED 82 states 7 s | 
+LeikeHeizmann14-Ex8                        PROVED 12 states 0 s | 
+LeikeHeizmann14-Ex9                        PROVED 29 states 0 s | 
+LeikeHeizmann14-Fig1                       not yet: more than 150 states 33 s | 
+LeikeHeizmann15-Ex4.18                     PROVED 37 states 2 s | 
+LeikeHeizmann15-Ex4.21                     PROVED 4 states 0 s | 
+LeikeHeizmannWST14-Ex9                     PROVED 2 states 0 s | 
+BenAmramGenaim17-Ex4                       not yet: table not explained 4 s | 
+BenAmramGenaim14-Case2                     MemoryError: automaton too large 1 s | 
+BenAmramGenaim14-Loop1                     PROVED 42 states 1 s | 
+BenAmramGenaim15-4paths                    PROVED 4 states 2 s | 
+UrbanGurfinkelKahsai16-Fig3                PROVED 84 states 1 s | 
+UrbanMine14-Fig3                           PROVED 73 states 6 s | 
+ChenFlurMukhopadhyay12-Ex1.01              PROVED 15 states 0 s | 
+ChenFlurMukhopadhyay12-Ex1.02              not yet: more than 150 states 43 s | 
+ChenFlurMukhopadhyay12-Ex1.05              PROVED 17 states 1 s | 
+ChenFlurMukhopadhyay12-Ex2.01              not yet: more than 150 states 36 s | 
+ChenFlurMukhopadhyay12-Ex2.03              A run comes back to (1,0,0): not all runs end. 0 s | 
+ChenFlurMukhopadhyay12-Ex2.07              not yet: more than 150 states 4 s | 

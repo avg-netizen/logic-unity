@@ -70,10 +70,28 @@ def link(f,T,n,nm):
     F=list(dict.fromkeys(g for g,q in L)); w=width(len(L)); ix=lambda v:hex(sum(x<<(16*i) for i,x in enumerate(v)))
     return (f"def {nm}F : List Fm := [{', '.join(map(lean,F))}]\n"
       f"def {nm} : Link := ⟨{len(L)}, look {hex(table(D,w))} {w} {s*s}, fun i => {nm}F.getD (look {ix([F.index(g) for g,q in L])} 16 1 i 0) .ff, fun i => look {ix([q for g,q in L])} 16 1 i 0⟩"),len(L)
+def M_elements(M,n):
+    """the condition on x as a formula about x and y"""
+    import proveorder as P
+    e=M.elements(*[P.Lin([int(i==j) for j in range(n)],0) for i in range(n)]).e
+    def go(f): return tuple(go(g) if isinstance(g,tuple) and g and isinstance(g[0],str) else g for g in f)
+    ex=go(e); swap=lambda f:(f[0],(0,)*n+f[1])+f[2:] if f[0] in('le','eq','md') else (f[0],)+tuple(map(swap,f[1:])) if f[0]!='ff' else f
+    return ('and',ex,swap(ex))
 def write(path,S,H,source):
     n=S.n; s=S.s
+    if getattr(getattr(S.M,'order',None),'values',False): S.o=None      # long formulas from loopdsl are not repeated in Lean
+    if len(H)>255: return f'  --lean: {len(H)} states, at most 255 are possible'
     if not n: return '  --lean works for systems on numbers only'
-    if not (len(S.V)==1 and S.V.acc[0]): return '  --lean: no condition on the elements allowed yet'
+    if not (len(S.V)==1 and S.V.acc[0]):
+        # elements with a condition: all other tuples become end points (rank 0). The new order is checked exactly like the old one.
+        import copy,proveorder as P
+        V,s_=S.V,S.s; x,y=P.lift(V,s_,2,[0]),P.lift(V,s_,2,[1]); O=lambda a,b:a or b; A=P.AND
+        zero=P.neg(P.project_last(S.R,s_,2))                 # no step from x
+        both=P.combine(P.combine(x,y,A),H,A); H=P.combine(P.combine(P.neg(x),both,O),P.combine(P.combine(P.neg(y),x,A),P.lift(zero,s_,2,[0]),A),O)
+        H=P.minimize(H); S=copy.copy(S); S.o=None; S.V=P.D([[0]*s_],[1]); r=P.exact(S,H)
+        if r: return f'  --lean: the order on all tuples fails: {r[0]}'
+        S.e=('and',S.e,M_elements(S.M,n))
+        if len(H)>255: return f'  --lean: {len(H)} states on all tuples, at most 255 are possible'
     L,al=order_letters(H,n,2); R,ar=order_letters(S.R,n,2); m=len(L); rs=range(s)
     def closure(start,step,good):
         seen={start:0}; Q=[start]
@@ -94,13 +112,8 @@ def write(path,S,H,source):
         if not new: break
         live|=new
     # c is dominated by d if d can do whatever c can do; of several members only undominated ones are kept
-    LV=sorted(live); zer={}                                # accepted after enough zeros
-    acc0={c for c in LV if good(c)}
-    while 1:
-        new={c for c in LV if c not in acc0 and any(d in acc0 for d in suc[c][0][0])}
-        if not new: break
-        acc0|=new
-    sim={c:{d for d in LV if c not in acc0 or d in acc0} for c in LV}
+    LV=sorted(live)
+    sim={c:{d for d in LV if not good(c) or good(d)} for c in LV}
     while 1:
         ch=False
         for c in LV:
@@ -153,7 +166,7 @@ def write(path,S,H,source):
     unf='Step, phi, Fm.eval, dot, jn'
     o=[f'import LogicUnity.CrossRepo.RoadFootCert',f'/-!\n# The order of the ranks for `{os.path.basename(source)}`\n\nWritten by `foothills/Q/proveorder.py --lean`. Elements: {n} natural number(s). `step_iff` says what the steps are, `main` that all runs end and that',
        f'the automaton `L` ({m} states) reads "rank x ≤ rank y"'+('; `order_iff\'` gives this order as a formula.' if S.o is not None else '.')+'\nThe data below need not be trusted or read: `RoadFootCert.cert` turns finite checks, evaluated by the kernel, into the proof.\n-/',
-       f'namespace LogicUnity.CrossRepo.{name}\nopen Ordinal LogicUnity.CrossRepo.RoadFootCert\nset_option maxRecDepth 100000\n',
+       f'namespace LogicUnity.CrossRepo.{name}\nopen Ordinal LogicUnity.CrossRepo.RoadFootCert\nset_option maxRecDepth 100000\nset_option maxHeartbeats 4000000\n',
        f'def phi : Fm := {lean(S.e)}',
        f'def LD : ℕ := {hex(table(L,wl))}\ndef RD : ℕ := {hex(table(R,wr))}\ndef SD : ℕ := {hex(table(DT,wd))}\ndef WD : ℕ := {hex(table([[L[q][a] for a in rs] for q in range(m)]+[[m]*s],width(m+1)))}',
        f'def L : Aut := ⟨{m}, look LD {wl} {s*s}, Nat.testBit {hex(bits(al))}⟩\ndef A : Aut := ⟨{len(R)}, look RD {wr} {s*s}, Nat.testBit {bits(ar)}⟩',

@@ -68,10 +68,21 @@ The file imports `LogicUnity.CrossRepo.RoadFootCert` and contains, checked by th
 * `order_iff'`: the order as a formula, if FILE also has `def order(a,b,a2,b2)` (see `automatic/lex2.py`).
 * A formula for the rank itself: `RoadFootCert.rank_eq_of`; examples `rank_lex2`, `rank_hydra` in `RoadFootAutoRank`.
 
-Limits: at most 256 states; no `elements` condition and no words yet. 123 states take 100 s.
+Limits: at most 255 states; no words yet. With an `elements` condition all other tuples count as end points. 123 states take 100 s.
 
 **9. Trees: `provetree.py`**
 
     python3 provetree.py trees/hydra2.py
 
 For elements of unbounded width, where words no longer suffice (ranks unbounded in ω^ω and beyond). The automata read binary trees from the leaves up; the head of the program says how to write a file, `trees/hydra2.py` is the pattern: a list of numbers c₀, c₁, … is a spine with chains. If the guesses take too long (new copies of new copies), give a candidate `order`, as in `trees/multiset_pairs.py`; it is checked exactly. No Lean proof yet for trees.
+
+**10. Loops with integer variables: `loopdsl.py`**
+
+    from loopdsl import loop
+    VARS,step,elements,order = loop('q:N z:Z', ['q>0: q=q+z-1,z=-z'])
+
+One entry for each possible step: conditions, colon, simultaneous assignments; `x=?` is an arbitrary value, `x_` the new value. `Z` is an integer. `N` is a natural number, and a negative result becomes 0: **use it only if all negative values behave like 0** (after `while x > 0` they do, after `while x >= 0` shift x by 1).
+
+*From the table to a formula:* `python3 loops/ranks.py NAME` prints the ranks of small states; formulas are often visible at once. Give yours as a third argument, `['conditions: b, c', …]` for ω·b + c, and it is checked exactly. This also works where the search finds nothing.
+*From the formula to Lean:* `rank_of_nat` and `rank_of_abc` in `RoadFootLoops`: two conditions for `omega`, no automaton. Nine examples stand there.
+*When it cannot work:* the rank contains a product or quotient of variables, a square or a square root (`NOTE-5.md`, section 3).
