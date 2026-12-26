@@ -17,7 +17,9 @@ This corrects `NOTE.md`, section 5: there I said that "the greatest length of a 
 > | types of depth n: finitely many; sums, ω copies and R respect them; (xy)^ω = x(yx)^ω | `RoadFoothillsTypes` (`Cl n`, `eqv_gsum`, `same_rt`, `w_mul`) |
 > | Theorem 1 for first-order types | `RoadFoothillsTower.constant` |
 >
-> By hand only: quantifiers over sets, the procedure (section 3), and sections 4 and 5.
+> | the certificate of section 3, both directions, for first-order types | `RoadFoothillsCertificate` (`cert_iff`, `Q_eq`, `certificate`) |
+>
+> By hand only: quantifiers over sets, that the data of the procedure can be computed (section 3a), and sections 4 and 5.
 
 ## 1. Every tail looks like the whole
 
@@ -75,6 +77,26 @@ Fix a quantifier depth n. Monadic types of depth n form a finite monoid S with o
 | 1 | 1 | 1 | 2 |
 | 2 | ω + 1 | ω + 1 | 11 |
 | 3 (not finished, memory limit 9 GB) | last change seen at ω·3 + 1 | last change seen at ω·4 + 1 | more than 10,000 |
+
+## 3a. The certificate in Lean, and what stays by hand (twelfth climb)
+
+> **`RoadFoothillsCertificate.certificate`** [Lean]. Let ≤₁ have the defining property `ResP` over the order alone, and let n be a quantifier depth.
+> 1. The check of section 3 succeeds at some step c of the tower 0, 1, ω, ω^ω, … (from some step on it succeeds always: `exists_cert`).
+> 2. Wherever it succeeds, each first-order sentence of depth ≤ n in < and ≤₁ is true in (ε₀, <, ≤₁) iff it is true in (ω^c, <, ≤₁), the next step of the tower, and iff it is true in (ω^a, <, ≤₁) for any a with c ≤ a ≤ ε₀.
+
+- `cert_iff` [Lean]: for every c < ε₀, not only on the tower, the check succeeds at c *exactly if* m(a) = m(c) for all a with c ≤ a ≤ ε₀. So the check never misses a place from which m is constant.
+- `Q_eq` [Lean]: after a successful check Q is exactly the set of the types of A(x), c ≤ x < ε₀.
+- `not_cert_zero` [Lean]: at c = 0 the check fails for every depth ≥ 1. So it is no empty condition.
+
+Here Q is closed under s ↦ p·R(s)·u for u in N₀ or in Q, and N₀, Q₀ are the sets of the types of A(x) for x < ω^c and for c ≤ x < ω^c, as in section 3. All this lives in the finite monoid `Cl n`. The check itself is therefore a finite one, *once the data are given as a finite table*.
+
+**What of "decidable" stays by hand.** Nothing about computability is in Lean. Two things are needed:
+1. *The operations can be computed.* Types of depth n are written as finite nested sets (`Tp n k`, with k named points). For these there are explicit recursions on n for the product, for R and for the ω-power. That these operations are well defined on types is Lean (`same_add`, `same_rt`, `same_om`); that they are given by an algorithm is by hand, and well known for sums. The same holds for reading the truth of a sentence from its type.
+2. *The data (p, N₀, Q₀) at each step of the tower can be computed.* Let the state at a be (type of A(a), m(a)). The step a ↦ a + 1 acts on states: (t, m) ↦ (t·R(1), (m·R(t))^ω). The step a ↦ a + ω^(l+1), for a = 0 or with last exponent > l, repeats the step a ↦ a + ω^l infinitely often. There are finitely many states, so this becomes periodic. The new m is f^ω for an f = m·R(t) in the period (as in Theorem 1), and the new t is t·m(l + 1)·R(type of A(l + 1)), where (type of A(l + 1), m(l + 1)) is the state at l + 1. So from the action of a ↦ a + ω^l, as a finite table, one gets that of a ↦ a + ω^(l+1), together with the set of the states passed. The tables again form a finite set, and run through l they do the same one layer up. The step number k of the tower needs about k such layers. This is the argument of `NOTE-5.md`, section 4.
+
+With 1 and 2 the algorithm is: go through the steps of the tower until the check succeeds. That it stops, and that the answer is right, is what Lean gives. How many steps are needed for depth n is not bounded by the proof.
+
+*Quantifiers over sets* are not covered by the Lean text. The two directions use only the finite monoid, R, (xy)^ω = x(yx)^ω and the isomorphisms of Lemma 2; missing in Lean is that sums, ω-sums and R respect the monadic types.
 
 ## 4. Beyond ε₀
 
