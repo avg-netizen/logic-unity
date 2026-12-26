@@ -75,6 +75,8 @@ Waiting for the user: building systems with few points at width 4 (`HasWeak 4`),
 
 ## Resumed 25 December, 13:36 (user: "continue for 8 hrs", so until about 21:35)
 
+**Extended at 20:13 by the user by four hours, so until about 01:35 on 26 December.** Codex works again and has claimed: forward selection (WITNESSES), RECOVER (ordinals), width (RANK), CROSS-ROOT, the three points of row 36. Our lanes stay away from these; F checks and files what gets finished.
+
 Common rules for this stretch: work on `main`; read `lanes/main/BLOCKED-OPUS56.md` before starting and take up nothing listed there (rows 33 to 36 are new); filing a finished result of Gemini or Dot on such a row is allowed, going on with the row is not; at a safeguard stop: write nothing of it again, report at once. Lean through `tools/guard.sh`, one run at a time on this machine. No Astra. Inbox files are read, never changed. Nothing is deleted. Not to be started, waiting for the user: `HasWeak 4`/`HasLong 4`, `CertConverse`, route 2 of `zfc-review`.
 
 | Lane | Task | Folder | State |
@@ -138,6 +140,7 @@ Common rules for this stretch: work on `main`; read `lanes/main/BLOCKED-OPUS56.m
 | F | new inbox files since 17:56: `DotLongPort*` | `integrate-dot-longport` | done 20:08: 21 modules by Dot filed; row 39: long rows are unique for right-clean starts (`grown_ports_unique`), open for others; F rests |
 | D | can the last step by hand of the main result (Π¹₂-CA₀ proves each C_k^∞ well-ordered) be done in Lean in the sandbox? plan and first piece | `count-lean` | running |
 | E | one paper from additive-text and patterns-text, as a new draft | `one-paper` | running |
+| A | the small project with all five theorems complete | `standalone-3` | running |
 | F | new Gemini files since 16:49: order of patterns (row 35) and RECOVER | `integrate-gemini-11` | done 17:27: eleven RECOVER modules filed, the question stays open; PatOrdLSRIncomplete (row 35) had no memo yet |
 | E | `additive-text/TEXT.md` as one text on the exact strength of order 2 with addition | `additive-text-3` | done 16:56: one text, main theorem on order 2 with addition; E rests |
 | D | the core of R_ω and the ordinal of Z₂, from end to end in the sandbox (so far by citation) | `romega-z2` | done 17:37: the type of all matrices is below that of the core of R_ω, strictly (`romega`, library); with Goucher's theorem |Z₂| < core of R_ω (`z2_lt_romega`, sandbox, replayed); D rests |
