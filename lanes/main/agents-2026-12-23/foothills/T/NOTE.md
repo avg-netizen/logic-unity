@@ -8,7 +8,8 @@
 
 | Rule | Place | Lower bound | Upper bound |
 |---|---|---|---|
-| y + lab(x), codes for larger and larger labels | ≥ BH | **[Lean]** `label_rule`, last step by hand | – |
+| y + t(x), all t(x) < ε₀ | ≤ ε₁ | – | [hand, sketch] |
+| y + t(x), some t(x) ≥ ε₀ (least α > ε₀); more generally codes for larger and larger labels, cd(0) < α | ≥ BH | **[Lean]** `label_rule`, last step by hand | – |
 | M | BH | **[Lean]** `rule_M`, last step by hand | [hand], `../L/NOTE-7.md` |
 | M_D, D the ε-numbers | ϑ(ε_{Ω+2}) | [hand] | [hand] |
 | M_D, D with long blocks (section 3) | ϑ₀(ε⁺(ϑ₁(ε_{Ω₂+1}))) | terms ϑ₀ϑ₁(…) **[Lean]** `two`, `rule_two`; the rest [hand] | [hand] |
@@ -18,7 +19,7 @@ So it is not true that one tie gives all collapses, and "0, 1 or all" is false f
 
 ## 1. Every rule with unboundedly many labels has one collapse [Lean]
 
-`RoadFoothillBaseLabel`, `RoadFoothillBaseOne`. Let p(x, y) = y + lab(x), y a power of ω, lab(x) ≤ x. Nothing else is asked of lab, except *codes*: for v = 0 and for the limits v of powers there is a point cd(v) ≥ v, below the next limit of powers, whose label grows strictly with v.
+`RoadFoothillBaseLabel`, `RoadFoothillBaseOne`. Let p(x, y) = y + lab(x), y a power of ω, lab(x) ≤ x. Nothing else is asked of lab, except *codes*: a point cd(0) < α, and for each limit v of powers with v > cd(0) a point cd(v) ≥ v, below the next limit of powers; and lab(cd(v)) grows strictly with v. Small labels are not needed.
 
 > **`label_rule`.** Let ≤₁ be built over such a rule, let points ≤₁ ∞ exist beyond every point, and α ≤₁ ∞. Then the closed terms 0 and ϑ(Ω·e + s), e a sum of terms ω^{Ω·e′+s′}, have values below α, strictly increasing in the order of the terms (`CLt`).
 
@@ -26,7 +27,16 @@ So it is not true that one tie gives all collapses, and "0, 1 or all" is false f
 
 *The proof.* A summand ω^{Ω·e+a} is a point μ that reaches p(a, g), where g lies beyond a point for e **counted from μ itself**. In `Jump.collapse` the exponent was a point counted from κ and used as argument x, and p had to grow with x. Here only the codes are arguments, and they lie below μ, so copies fix them. This is why no growth and no tie is needed.
 
-**Consequence (class of `../L/NOTE-7.md`).** If all labels are finite, the place is at most ε₁ [hand]; if there are codes for larger and larger labels, it is at least BH. Between the two only rules with infinite but bounded labels are left; there are countably many labels then, and I expect the block lemma to give a small place [not worked out]. In that case BH is the least place above the small ones, and M has it.
+**A gap (class of `../L/NOTE-7.md`).** Let p(x, y) = y + t(x), where t(x) is a sum of summands of x. The choice of the summands depends on the coefficients, on the exponents below ε₀, and on the *order* of the exponents ≥ ε₀, but not on their size.
+
+> **Theorem.** Let α₁ be the least α > ε₀ with α ≤₁ ∞. Then α₁ ≤ ε₁ or α₁ ≥ BH. The second holds if and only if some t(x) is ≥ ε₀.
+
+*Proof.* Let t(x₀) ≥ ε₀, and let ξ₁ > … > ξ_k be the exponents ≥ ε₀ of x₀. Put cd(0) = x₀ with ε₀ + k − i in place of ξᵢ, and for a limit v = ω^ζ > cd(0) of powers cd(v) = x₀ with ζ + k − i in place of ξᵢ. The same summands are chosen, and one of them is ≥ v, so the labels grow. For α > ε₀ we have cd(0) < α, as α is a limit of powers. `label_rule` applies [Lean, with these remarks by hand].
+If all t(x) are below ε₀, there are countably many labels. From λ₀ = ε₀ + ω on, the blocks [ω^λ, ω^{λ+1}) all have the same codes and so the same relation ≤₁ inside. The proof of `../L/NOTE-7.md`, Theorem 1, goes through with one change: lowering keeps the exponents ≤ ε₀ and sends the greater ones to ε₀ + 1, ε₀ + 2, … . The type of the tame points is below ε₁, so α₁ ≤ ε₁ [hand, sketch for infinite labels]. ∎
+
+*Why α > ε₀.* The rule may behave differently for exponents below ε₀, and I have not excluded that then ε₀ ≤₁ ∞ although labels ≥ ε₀ exist. For M this does not happen: there codes for all labels exist from ω on, and `rule_M` holds for every α.
+
+So in this class no α₁ lies between ε₁ and BH, and M has the value BH.
 
 ## 2. Depth of a tie
 
@@ -100,4 +110,4 @@ Over c, with sort-0 labels < c read as ordinals < Ω:
 
 ## For the log
 
-26 December 2026, foothills T, first climb (lane E). **How many collapses: every n occurs, for rules that may use classes of powers.** (1) [Lean, `label_rule`, `rule_M`] Every rule p(x, y) = y + lab(x), y a power of ω, with codes for larger and larger labels has the closed terms of one collapse below each α ≤₁ ∞; the order type (Bachmann–Howard) is the last step, by hand. With the upper bound by hand, rule M has exactly this place, and in the class of rules y + t(x) this is the first value after the small ones, except perhaps for infinite but bounded labels. (2) [Lean, `two`, `rule_two`, `base2`] With a class D of powers with long blocks, and a second sort of labels that is tied only at the next point of D, the terms ϑ₀(ϑ₁(Ω₂·E + s)) lie below α. By hand, without a second reader: the place is ϑ₀ of the next ε-number after ϑ₁(ε_{Ω₂+1}) for the canonical class D, so two nested collapses and not three; it is ϑ(ε_{Ω+2}) if D is the class of ε-numbers, between one and two; n classes nested in one another give n + 1 collapses [sketch]. So "one tie gives all" is false. Open: a rule read off normal forms only, with two full collapses. Orders 2 and 3, labelled patterns, E and I not treated.
+26 December 2026, foothills T, first climb (lane E). **How many collapses: every n occurs, for rules that may use classes of powers.** (1) [Lean, `label_rule`, `rule_M`] Every rule p(x, y) = y + lab(x), y a power of ω, with codes for larger and larger labels has the closed terms of one collapse below each α ≤₁ ∞; the order type (Bachmann–Howard) is the last step, by hand. With the upper bound by hand, rule M has exactly this place, and in the class of rules y + t(x), t read off normal forms, there is a gap: the least α > ε₀ with α ≤₁ ∞ is at most ε₁ (all labels below ε₀; sketch) or at least the Bachmann–Howard ordinal. (2) [Lean, `two`, `rule_two`, `base2`] With a class D of powers with long blocks, and a second sort of labels that is tied only at the next point of D, the terms ϑ₀(ϑ₁(Ω₂·E + s)) lie below α. By hand, without a second reader: the place is ϑ₀ of the next ε-number after ϑ₁(ε_{Ω₂+1}) for the canonical class D, so two nested collapses and not three; it is ϑ(ε_{Ω+2}) if D is the class of ε-numbers, between one and two; n classes nested in one another give n + 1 collapses [sketch]. So "one tie gives all" is false. Open: a rule read off normal forms only, with two full collapses. Orders 2 and 3, labelled patterns, E and I not treated.

@@ -95,48 +95,59 @@ variable {P : M → M → M → Prop} {R : M → M → Prop} {lt : M → M → P
 /-- `κ` is one of the points `y`, and a limit of them. -/
 def Lim (P : M → M → M → Prop) (κ : M) : Prop := (∃ x z, P x κ z) ∧ ∀ v < κ, ∃ g x z, v < g ∧ g < κ ∧ P x g z
 
+/-- A point `α ≤₁ ∞` that is one of the points `y` is a limit of them. -/
+theorem lim_top (H : Rule P lt) (h : ResP P R) (big : ∀ m : M, ∃ μ > m, (∃ x z, P x μ z) ∧ ∀ β, μ ≤ β → R μ β)
+    {α : M} (hα : ∀ β, α ≤ β → R α β) (hP : ∃ x z, P x α z) : Lim P α := by
+  refine ⟨hP, fun v hv => ?_⟩
+  obtain ⟨x, z, hx⟩ := hP
+  have xα := H.low _ _ _ hx
+  obtain ⟨β, hβ, -⟩ := big z
+  have αz := H.up _ _ _ hx
+  obtain ⟨w, w1, w2, w3⟩ := ((h α β).1 (hα β (αz.trans hβ.le))).2 (Fin 4) ![v, x, α, z] (by
+    intro i
+    fin_cases i
+    · exact hv.trans_le (αz.trans hβ.le)
+    · exact xα.trans_le (αz.trans hβ.le)
+    · exact αz.trans_lt hβ
+    · exact hβ)
+  have e0 : w 0 = v := w3 0 hv
+  have := (w1.1 0 2).1 hv
+  rw [e0] at this
+  exact ⟨_, _, _, this, w2 2, (w1.2.1 1 2 3).1 hx⟩
+
 /-- **One collapse, closed terms.** `cd v` is a code for a label that belongs to `v`, needed only for `v = m₀` and for
-limits `v` of points `y`. -/
+limits `v` of points `y` above `cd m₀`. -/
 theorem closed [WellFoundedLT M] (H : Rule P lt) (h : ResP P R)
     (big : ∀ m : M, ∃ μ > m, (∃ x z, P x μ z) ∧ ∀ β, μ ≤ β → R μ β)
-    (h0 : ∀ m, m₀ ≤ m) (cd1 : ∀ v w, v = m₀ ∨ Lim P v → Lim P w → v < w → lt (cd v) (cd w))
-    (cd2 : ∀ v, v = m₀ ∨ Lim P v → v ≤ cd v) (cd3 : ∀ v κ, v = m₀ ∨ Lim P v → Lim P κ → v < κ → cd v < κ)
-    {α : M} (hα : ∀ β, α ≤ β → R α β) (hP : ∃ x z, P x α z) :
+    (h0 : ∀ m, m₀ ≤ m) (cd1 : ∀ v w, v = m₀ ∨ (Lim P v ∧ cd m₀ < v) → Lim P w → cd m₀ < w → v < w → lt (cd v) (cd w))
+    (cd2 : ∀ v, v = m₀ ∨ (Lim P v ∧ cd m₀ < v) → v ≤ cd v)
+    (cd3 : ∀ v κ, v = m₀ ∨ (Lim P v ∧ cd m₀ < v) → Lim P κ → cd m₀ < κ → v < κ → cd v < κ)
+    {α : M} (hα : ∀ β, α ≤ β → R α β) (hP : ∃ x z, P x α z) (hc : cd m₀ < α) :
     ∃ v : C true → M, (∀ t, v t < α) ∧ ∀ s t, CLt s t → v s < v t := by
   obtain ⟨ϑ, h1, h2⟩ := collapse H h big hα hP
-  have αl : Lim P α := by
-    refine ⟨hP, fun v hv => ?_⟩
-    obtain ⟨x, z, hx⟩ := hP
-    have xα := H.low _ _ _ hx
-    obtain ⟨β, hβ, -⟩ := big z
-    have αz := H.up _ _ _ hx
-    obtain ⟨w, w1, w2, w3⟩ := ((h α β).1 (hα β (αz.trans hβ.le))).2 (Fin 4) ![v, x, α, z] (by
-      intro i
-      fin_cases i
-      · exact hv.trans_le (αz.trans hβ.le)
-      · exact xα.trans_le (αz.trans hβ.le)
-      · exact αz.trans_lt hβ
-      · exact hβ)
-    have e0 : w 0 = v := w3 0 hv
-    have := (w1.1 0 2).1 hv
-    rw [e0] at this
-    exact ⟨_, _, _, this, w2 2, (w1.2.1 1 2 3).1 hx⟩
+  have αl := lim_top H h big hα hP
   have m0 : m₀ < α := by obtain ⟨x, z, hx⟩ := hP; exact (h0 x).trans_lt (H.low _ _ _ hx)
   have A : ∀ {b} (t : C b), Good α (val m₀ cd ϑ t).1 ∧ (val m₀ cd ϑ t).2 < α ∧
-      ((val m₀ cd ϑ t).2 = m₀ ∨ Lim P (val m₀ cd ϑ t).2) := by
+      ((val m₀ cd ϑ t).2 = m₀ ∨ (Lim P (val m₀ cd ϑ t).2 ∧ cd m₀ < (val m₀ cd ϑ t).2)) := by
     intro b t
     induction t with
     | nil => exact ⟨trivial, m0, .inl rfl⟩
     | zero => exact ⟨trivial, m0, .inl rfl⟩
-    | cons e s l ie is il => exact ⟨⟨ie.1, cd3 _ α is.2.2 αl is.2.1, il.1⟩, m0, .inl rfl⟩
+    | cons e s l ie is il => exact ⟨⟨ie.1, cd3 _ α is.2.2 αl hc is.2.1, il.1⟩, m0, .inl rfl⟩
     | th e s ie is =>
-      have k := h1 _ _ ie.1 (cd3 _ α is.2.2 αl is.2.1)
-      exact ⟨trivial, k.1, .inr k.2.2.2⟩
-  have αc : ∀ (s : C true), cd (val m₀ cd ϑ s).2 < α := fun s => cd3 _ α (A s).2.2 αl (A s).2.1
+      have k := h1 _ _ ie.1 (cd3 _ α is.2.2 αl hc is.2.1)
+      refine ⟨trivial, k.1, .inr ⟨k.2.2.2, lt_of_le_of_lt ?_ k.2.2.1⟩⟩
+      rcases is.2.2 with e0 | e0
+      · rw [e0]
+      · exact e0.2.le.trans (cd2 _ is.2.2)
+  have αc : ∀ (s : C true), cd (val m₀ cd ϑ s).2 < α := fun s => cd3 _ α (A s).2.2 αl hc (A s).2.1
   have lim : ∀ (e : C false) (s : C true), Lim P (val m₀ cd ϑ (.th e s)).2 := fun e s => (h1 _ _ (A e).1 (αc s)).2.2.2
   -- the value of `ϑ` is closed under codes
   have K : ∀ (e : C false) (s c : C true), (val m₀ cd ϑ c).2 < (val m₀ cd ϑ (.th e s)).2 →
-      cd (val m₀ cd ϑ c).2 < (val m₀ cd ϑ (.th e s)).2 := fun e s c => cd3 _ _ (A c).2.2 (lim e s)
+      cd (val m₀ cd ϑ c).2 < (val m₀ cd ϑ (.th e s)).2 := fun e s c =>
+    cd3 _ _ (A c).2.2 (lim e s) ((A (.th e s)).2.2.resolve_left fun e0 => by
+      have := (h1 _ _ (A e).1 (αc s)).2.2.1
+      exact ((h0 _).trans_lt this).ne' e0).2
   have par : ∀ (e : C false) (s c : C true), Pr c e ∨ c = s → (val m₀ cd ϑ c).2 < (val m₀ cd ϑ (.th e s)).2 := by
     intro e s c hc
     have k := h1 _ _ (A e).1 (αc s)
@@ -145,7 +156,8 @@ theorem closed [WellFoundedLT M] (H : Rule P lt) (h : ResP P R)
     · exact (cd2 _ (A _).2.2).trans_lt k.2.2.1
   have cd1' : ∀ (s t : C true), (val m₀ cd ϑ s).2 < (val m₀ cd ϑ t).2 →
       lt (cd (val m₀ cd ϑ s).2) (cd (val m₀ cd ϑ t).2) := fun s t l =>
-    cd1 _ _ (A s).2.2 ((A t).2.2.resolve_left fun e => ((h0 _).trans_lt l).ne' e) l
+    cd1 _ _ (A s).2.2 ((A t).2.2.resolve_left fun e => ((h0 _).trans_lt l).ne' e).1
+      ((A t).2.2.resolve_left fun e => ((h0 _).trans_lt l).ne' e).2 l
   have key : ∀ {b} (s t : C b), CLt s t → (b = false → Lt lt (val m₀ cd ϑ s).1 (val m₀ cd ϑ t).1) ∧
       (b = true → (val m₀ cd ϑ s).2 < (val m₀ cd ϑ t).2) := by
     intro b s t l
@@ -226,20 +238,22 @@ theorem top_pow {lab : Ordinal.{0} → Ordinal.{0}} {R : Ordinal.{0} → Ordinal
 def LimP (v : Ordinal.{0}) : Prop := v ∈ Pow ∧ ∀ u < v, ∃ g ∈ Pow, u < g ∧ g < v
 
 /-- **Every rule `y + lab x`, `y` a power of `ω`, with codes for larger and larger labels**, whatever it does at other `x`,
-has the closed terms of one collapse below each `α ≤₁ ∞`. -/
-theorem label_rule (lab cd : Ordinal.{0} → Ordinal.{0}) (hl : ∀ x, lab x ≤ x) (cd1 : ∀ v w, v = 0 ∨ LimP v → LimP w → v < w → lab (cd v) < lab (cd w))
-    (cd2 : ∀ v, v = 0 ∨ LimP v → v ≤ cd v) (cd3 : ∀ v κ, v = 0 ∨ LimP v → LimP κ → v < κ → cd v < κ)
+has the closed terms of one collapse below each `α ≤₁ ∞`. Codes are needed only for `0` and beyond the code of `0`. -/
+theorem label_rule (lab cd : Ordinal.{0} → Ordinal.{0}) (hl : ∀ x, lab x ≤ x)
+    (cd1 : ∀ v w, v = 0 ∨ (LimP v ∧ cd 0 < v) → LimP w → cd 0 < w → v < w → lab (cd v) < lab (cd w))
+    (cd2 : ∀ v, v = 0 ∨ (LimP v ∧ cd 0 < v) → v ≤ cd v)
+    (cd3 : ∀ v κ, v = 0 ∨ (LimP v ∧ cd 0 < v) → LimP κ → cd 0 < κ → v < κ → cd v < κ)
     {R : Ordinal.{0} → Ordinal.{0} → Prop} (h : ResP (Gr Pow fun x y => y + lab x) R)
-    (big : ∀ m, ∃ μ > m, μ ∈ Pow ∧ ∀ β, μ ≤ β → R μ β) {α : Ordinal.{0}} (hα : ∀ β, α ≤ β → R α β) :
+    (big : ∀ m, ∃ μ > m, μ ∈ Pow ∧ ∀ β, μ ≤ β → R μ β) {α : Ordinal.{0}} (hα : ∀ β, α ≤ β → R α β) (hc : cd 0 < α) :
     ∃ v : C true → Ordinal.{0}, (∀ t, v t < α) ∧ ∀ s t, CLt s t → v s < v t := by
   have pos : ∀ μ ∈ Pow, (0 : Ordinal) < μ := by rintro μ ⟨a, -, rfl⟩; exact opow_pos _ omega0_pos
   have L : ∀ v, Lim (Gr Pow fun x y => y + lab x) v → LimP v := fun v ⟨⟨x, z, h1⟩, h2⟩ => ⟨h1.2.1, fun u hu => by
     obtain ⟨g, x', z', k1, k2, k3⟩ := h2 u hu
     exact ⟨g, k3.2.1, k1, k2⟩⟩
   refine closed (m₀ := 0) (cd := cd) (rule lab hl) h (fun m => ?_) (fun m => zero_le)
-    (fun v w h1 h2 => cd1 v w (h1.imp_right (L v)) (L w h2)) (fun v h1 => cd2 v (h1.imp_right (L v)))
-    (fun v κ h1 h2 => cd3 v κ (h1.imp_right (L v)) (L κ h2)) hα
-    ⟨0, _, pos α (top_pow h hα), top_pow h hα, rfl⟩
+    (fun v w h1 h2 => cd1 v w (h1.imp_right (.imp_left (L v))) (L w h2)) (fun v h1 => cd2 v (h1.imp_right (.imp_left (L v))))
+    (fun v κ h1 h2 => cd3 v κ (h1.imp_right (.imp_left (L v))) (L κ h2)) hα
+    ⟨0, _, pos α (top_pow h hα), top_pow h hα, rfl⟩ hc
   obtain ⟨μ, h1, h2, h3⟩ := big m
   exact ⟨μ, h1, ⟨0, _, pos μ h2, h2, rfl⟩, h3⟩
 
@@ -263,16 +277,18 @@ theorem lt_pow (v : Ordinal.{0}) : v < ω ^ (log ω v + 1) := by
   have := lt_opow_succ_log_self one_lt_omega0 v
   rwa [Order.succ_eq_add_one] at this
 
+theorem labM_le (x : Ordinal.{0}) : labM x ≤ x := by
+  unfold labM
+  split_ifs
+  · exact Ordinal.sub_le_self _ _
+  · exact zero_le
+
 theorem rule_M {R : Ordinal.{0} → Ordinal.{0} → Prop} (h : ResP (Gr Pow fun x y => y + labM x) R)
     (big : ∀ m, ∃ μ > m, μ ∈ Pow ∧ ∀ β, μ ≤ β → R μ β) {α : Ordinal.{0}} (hα : ∀ β, α ≤ β → R α β) :
     ∃ v : C true → Ordinal.{0}, (∀ t, v t < α) ∧ ∀ s t, CLt s t → v s < v t := by
-  refine label_rule labM cdM (fun x => ?_) (fun v w _ _ l => ?_) (fun v _ => le_add_self) (fun v κ _ hκ h0 => ?_) h big hα
-  · unfold labM
-    split_ifs
-    · exact Ordinal.sub_le_self _ _
-    · exact zero_le
-  · rw [cdM, cdM, labM_code (lt_pow v), labM_code (lt_pow w)]; exact l
-  · obtain ⟨g, hg, h1, h2⟩ := hκ.2 v h0
+  have cl : ∀ v κ, LimP κ → v < κ → cdM v < κ := by
+    intro v κ hκ h0
+    obtain ⟨g, hg, h1, h2⟩ := hκ.2 v h0
     have k : ω ^ (log ω v + 1) < κ := by
       obtain ⟨a, a1, rfl⟩ := hg
       refine lt_of_le_of_lt ((opow_le_opow_iff_right one_lt_omega0).2 ?_) h2
@@ -286,6 +302,18 @@ theorem rule_M {R : Ordinal.{0} → Ordinal.{0} → Prop} (h : ResP (Gr Pow fun 
       rw [cdM, ← one_add_one_eq_two, mul_add, mul_one]
     rw [this]
     exact pow_add hκ.1 (pow_add hκ.1 k k) ((lt_pow v).trans k)
+  have hα' := top_pow h hα
+  have α0 : (0 : Ordinal) < α := by obtain ⟨a, -, rfl⟩ := hα'; exact opow_pos _ omega0_pos
+  have big' : ∀ m, ∃ μ > m, (∃ x z, Gr Pow (fun x y => y + labM x) x μ z) ∧ ∀ β, μ ≤ β → R μ β := fun m => by
+    obtain ⟨μ, h1, h2, h3⟩ := big m
+    refine ⟨μ, h1, ⟨0, _, ?_, h2, rfl⟩, h3⟩
+    obtain ⟨a, -, rfl⟩ := h2; exact opow_pos _ omega0_pos
+  have la : LimP α := by
+    obtain ⟨-, k⟩ := lim_top (rule labM labM_le) h big' hα ⟨0, _, α0, hα', rfl⟩
+    exact ⟨hα', fun u hu => by obtain ⟨g, x', z', k1, k2, k3⟩ := k u hu; exact ⟨g, k3.2.1, k1, k2⟩⟩
+  refine label_rule labM cdM labM_le (fun v w _ _ _ l => ?_) (fun v _ => le_add_self) (fun v κ _ hκ _ h0 => cl v κ hκ h0)
+    h big hα (cl 0 α la α0)
+  rw [cdM, cdM, labM_code (lt_pow v), labM_code (lt_pow w)]; exact l
 
 end LogicUnity.CrossRepo.RoadFoothillBase.Label
 #print axioms LogicUnity.CrossRepo.RoadFoothillBase.Label.closed
