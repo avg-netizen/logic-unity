@@ -32,5 +32,8 @@ Lane D, Claude Opus 5.6, 26 December 2026. Results: `NOTE.md`. Term systems only
 13. **Mixed lists with 0 or 1 in several places among bounds ≥ 2**, as (1, u, 1, u): not tested. Small.
 14. **Which exponents b come from words at all?** Only Ω^c·(1 + e). Is there a natural rule for the last leaf that gives sums such as Ω + 1? Small.
 15. **The ordinals in Lean. DONE for all bounds 0 (every N) and for 0 3 with a bound ≥ 2 or none**, `NOTE.md`, section 15.
-16. **0 N without bounds in Lean: equal to the size of F nested N − 1 times.** `nest` can be repeated as it is. *At most:* the map of section 9 with N − 1 levels. *At least:* realizers with one Λ for each level; the collapse lemma for each kind in turn. Medium. Near.
+16. **0 N without bounds in Lean: equal to the size of F nested N − 1 times. DONE, all N ≥ 2.** `NOTE.md`, section 17.
 17. **Γ₀ for 0 3 with bound 1 as the size of a nested system** (L below F), by realizers and not by a map: it would replace outpost 11. Medium.
+18. **Bounds 0 above the last bound ≥ 2** (≥ 2, …, ≥ 2, 0, …, 0): F with levels of L above it as the top system. Only the top level of `RoadFootRankAll` changes; the recursion and `coll` stay. Medium. Near.
+19. **The size of F nested n times as an ordinal of a notation with Ω₁, …, Ω_n in Lean.** This would remove the last step that rests on the literature. Large.
+20. **Other systems on top**: for which D is the size of D nested n times the rank of a natural word? The recursion asks only for values as sums and for a point that adds them. Medium.

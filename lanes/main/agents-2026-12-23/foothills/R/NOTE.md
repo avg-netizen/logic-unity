@@ -102,7 +102,10 @@ In the first run of the lower bound the map had wrong pairs (its codes for pairs
 | Statement | Grade |
 |---|---|
 | **all bounds 0: 0 N has rank φ_{N−1}(0), every N ≥ 2** | [Lean] `RoadFootRankZero.rank_start` |
-| **0 3, no bound or any bound ≥ 2 on kind 1: exactly the size of F nested twice** | [Lean] `RoadFootRankLow.start_eq`, `start_bd`; that this size is ψ₀(Ω₂), Bachmann–Howard: section 3 and the literature, not Lean |
+| **0 N, no bound, or bounds ≥ 2 on the kinds 1, …, N−2: exactly the size of F nested N − 1 times, every N ≥ 2** | [Lean] `RoadFootRankAll.start_eq`, `start_bd`; for plain words `RoadFootRankTable.words_eq`. That this size is ψ₀(Ω_{N−1}): section 3 and the literature, not Lean |
+| one bound ≥ 2 on the top kind, bounds 0 and 1 below it: the size of F nested twice | [Lean] `RoadFootRankSwallow.swallow_eq`, with lane B's `swallow_all` |
+| one bound 1 between kinds without a bound does not count: F nested once less | [Lean] `RoadFootRankTable.between_eq`, with lane B's `between` |
+| from below, all lists: K bounds ≥ 2 give at least F nested K + 1 times | [Lean] `RoadFootRankTable.below`, with lane B's `lower` |
 | all bounds ≥ 2 are equal, if the others are 0 | [Lean] `RoadFootTwoAll.start_rank'` (lane B) |
 | from below: only the kinds with bound ≥ 2 count, whatever the others do, also bounds 1 | [Lean] `RoadFootTwoAll.start_ge` (lane B) |
 | only bounds 0 and 1, 14 lists, N ≤ 6 | [computed] `scratch/bounds.py`: up to 81,905 words each, 0 wrong pairs, values in normal form; small terms all hit, except two each for (0,1,0), (0,1,1), (0,0,1) |
@@ -275,3 +278,31 @@ Step 3 is the counterpart of step 3 in section 9: the condition on the parameter
 ## 16. Checks of the fourth climb
 
 All four modules: official build here, in no root file; no sorry. Axioms of `rank_start`, `start_eq`, `exists_size` (printed on the T14): propext, Classical.choice, Quot.sound. No programs were needed. Dead end: a direct map from terms to words in Lean; it needs normal forms, the realizers do not.
+
+# Fifth climb: all N
+
+## 17. 0 N without bounds is F nested N − 1 times [Lean]
+
+`Fn 0` is F, `Fn (n+1)` the collapse of `Fn n` read as a system (`RoadFoothillIter`). A collapse of `Fn n` has n + 1 levels. `start_eq n`: the rank of 0 (n+2) is the order type of the collapse of `Fn n` over two points.
+
+| Module | Content |
+|---|---|
+| `RoadFoothillIter` | `Fn`; `Lev`, `ex_lev`: a collapse of `Fn (n+1)` taken apart into its bottom level and a collapse of `Fn n` |
+| `RoadFootRankUp` | at most, all n: `start_le` |
+| `RoadFootRankGame` | contents of a point of kind k as a game; `coll`, the collapse from level k + 1 to level k, for any system above |
+| `RoadFootRankAll` | at least; `start_eq`, `start_bd`, `exists_size` |
+| `RoadFootRankSwallow`, `RoadFootRankTable` | the lists of bounds, with the theorems of lane B |
+
+**At most.** The map of section 9: a point of kind k enters with the code of its contents, collapsed down to level k. All levels are seen from the top one (`Fl`), so there is one order and one induction.
+
+**At least.** What changed against section 15:
+1. *A game for each level.* Contents of a point of kind k. A free leaf of kind ≤ k is replaced by a point with contents given from outside, one V i for each kind i < k; a leaf of greater kind stops at the bottom. That this ends is `RoadFootReachEnds.all`.
+2. *What may be asked.* "X realizes e" asks only for elements e′ < e, and for each e′ only with V i above all points of level i in e′. What is allowed for a point x is itself said by the realizers one level lower. So one predicate on the level below carries all lower levels, and the proof is a recursion on the number of levels above, over any well-order of points.
+3. *The collapse without ordinals.* `coll` goes by induction on the game, not on ranks: if X realizes more than q, and P (k+1)(X) all points in q, then P (k+1)(X) realizes ϑ(q). By the last leaf of X: it stops inside; it goes to a kind below k (then the same V serves both levels); it has kind k + 1 (then the contents given from outside are the word's own earlier copies); it has kind 0.
+4. *One Λ is enough*, not one for each level. Only the top level needs sums. There the points of the level below are ε-numbers. So each part of a sum can be read off, and no small ordinal hides a part.
+
+**What the step from N to N + 1 needs:** nothing but the recursion of 2. In the half "at least" only the top level knows F. For another system on top, that level has to be done again (`rec`, case 0): values of its terms as sums, and what a point adds.
+
+## 18. Checks of the fifth climb
+
+All six modules: official build here, in no root file. No sorry. Axioms of `start_eq`, `start_bd`, `exists_size`, `words_eq`, `below`, `between_eq` (printed on the T14): propext, Classical.choice, Quot.sound. No programs. `RoadFootRankNest` and `RoadFootRankLow` are now the case n = 1; `RoadFootRankLow` still serves for ranks and small lemmas.
