@@ -1,9 +1,10 @@
 # A project of its own with four of the five plain theorems: a trial
 
-25 December 2026, Claude Opus 5.6 (subagent, lane A), claims `standalone`, `standalone-2`. Local only; nothing is published. Follows `../slim-closure/NOTE.md`.
+25 December 2026, Claude Opus 5.6 (subagent, lane A), claims `standalone`, `standalone-2`, `standalone-3`. Local only; nothing is published. Follows `../slim-closure/NOTE.md`.
 
 ## Not covered
 
+In the small project (for the complete one see section 7):
 - `compensOne` is not in it. `strength` is there without `twoRows`, `orderThree` without `wallsEnumerated` and `wallLaw`. The two statement files still state these three and say in their introductions that everything is proved; a remark at the head of each file and the README correct this.
 - "By itself" means: without our four repositories. Mathlib came as compiled files in all builds, on both machines (section 6); neither `lake exe cache get` nor a compilation of mathlib was tried.
 - One file, `RnFiniteDiagramCap`, has no record of the author (section 4). No licence is chosen. Nobody outside has read it.
@@ -76,7 +77,7 @@ Three of the four files that had no record are settled (`authors.txt`, read by `
 
 ## 5. If more is wanted
 
-- The three missing statements and `compensOne` need only more lines in `targets.txt`: 785 files instead of 129. Not tried. There the files have `open private` and `run_cmd`, which the script does not know yet.
+- The three missing statements and `compensOne`: done as a second project, section 7.
 - Before anyone outside reads it: a licence, which is for the user to choose.
 
 ## 6. Second step (claim `standalone-2`): T14, README, headers
@@ -92,3 +93,42 @@ Three of the four files that had no record are settled (`authors.txt`, read by `
 **After the change**, new build and `check.sh` without replay: numbers as in section 2. All 5,902 compiled constants, compared file by file with the copy that passed the kernel replay, have the same types and terms, so the replay was not repeated.
 
 `files.txt` and `cut.log` now lie beside the project, not in it.
+
+## 7. The complete version, `full/project` (claim `standalone-3`)
+
+All five theorems with every part, and `points_wf`. The small project stays as it was (only a line in its README) and is the one to show first.
+
+| | |
+|---|---|
+| files | 793: 788 cut, 5 statement files whole, none new; 165,000 lines, 7.8 MB |
+| build from nothing on the T14, in the sandbox of section 6 | 664 seconds with 5 threads, without mathlib |
+| hand work on the cut files | none |
+
+**Checks.** The main machine was busy (the guard stopped a build there), so the final version was built on the T14 and its compiled files were compared with the library here. The version before it (without rule 4 below) was built here in 659 seconds with 4 threads.
+- **Axioms** of the five theorems and `points_wf`: propext, Classical.choice, Quot.sound. No `sorry`, `native_decide` or declared axiom in the sources.
+- **Printed types** of the six and the five `Results`: the same as in the library.
+- **All constants:** 22,892 in the project; 22,726 have the same type, and definitions the same value. The others: 35 parts of proofs, in 11 theorems, that the elaborator numbers differently, 131 made by the elaborator. No definition differs.
+- **Replay by the kernel**, one module at a time, on the T14: still running when this was committed.
+
+**Rules added to `cut.py`** (the small project comes out the same with them):
+1. `open private … from` a module of mathlib is kept as it stands; `run_cmd` needed nothing.
+2. A file may end without `end`; the script then writes the missing name.
+3. `rule simp-rfl` in `extra.txt`, for this project only: `@[simp]` lemmas proved by `rfl` leave no trace in the terms, so they are kept if they speak only of kept things (22 lemmas; two were needed).
+4. In a `variable` line the universe in `Type u` was taken for a name that is gone, and the line was dropped. The project still compiled, but six definitions of `HeightWilkenTrace` had other universes than in the library. The comparison of the constants showed it; now they are the same.
+
+No file was edited by hand. The first build stopped at three files (rules 2 and 3), the second went through.
+
+**Authors.** For a file without a producer line or co-author line the script now takes the first note that presents the file, if it names an author below its title and is dated within a day of the commit. 118 files stay without a record: 103 of this repository, 15 of `logic-lineages-papers`.
+
+**Can the cost be lowered cheaply? No; left as it is.** Counted by the terms (all five: 790 modules, 130,322 lines):
+
+| without the proof of | modules | lines |
+|---|---|---|
+| Γ₀ < Θ (`gamma_below`) | 790 | 130,322 |
+| Γ₀ < `nativeChainIndex 1`, from which κ(Γ₀) = Γ₀ and the explicit law below Γ₀ follow | 717 | 117,373 |
+| `test_computable` | 757 | 124,324 |
+| all three | 684 | 110,341 |
+
+- Γ₀ < Θ alone saves nothing: the other parts need the same modules anyway. It is what makes `wallsEnumerated` by itself expensive, as `slim-closure` says, but not the whole.
+- κ(i) = i for epsilon numbers i ≤ Γ₀ could perhaps be derived from the law itself by induction on i. I did not try it. It would save 73 modules, but it needs a second proof of `wallLaw`, since existing modules are not changed.
+- `test_computable` enters through three theorems whose statements say `Computable`, and 486 constants in 112 modules lie above it. A classical version would have to go through that chain.

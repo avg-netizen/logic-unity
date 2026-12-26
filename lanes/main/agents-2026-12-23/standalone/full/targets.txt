@@ -1,0 +1,12 @@
+# theorems to keep, by full name; `file M`: module M is copied whole (the statement files)
+file LogicUnity.CrossRepo.RoadOrderThreePlain
+LogicUnity.OrderThree.orderThree
+file LogicUnity.CrossRepo.RoadStrengthPlain
+LogicUnity.Strength.strength
+file LogicUnity.CrossRepo.RoadRomegaPlain
+LogicUnity.Romega.romega
+file LogicUnity.CrossRepo.RoadCoreTwoPlain
+LogicUnity.CoreTwo.coreTwo
+LogicUnity.CoreTwo.points_wf
+file LogicUnity.CrossRepo.RoadCompensOnePlain
+LogicUnity.CompensOne.compensOne

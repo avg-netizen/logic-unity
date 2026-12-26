@@ -2,20 +2,23 @@
 """Makes a project of its own from the library: files cut down to the declarations that the given theorems use, names and module names unchanged.
 cut.py <tables> <mathlib names> <target directory>
 <tables>: output of ../slim-closure/scratch/graph.py and deps.lean; <mathlib names>: output of names.lean.
-Read by it: targets.txt (theorems, one per line; `file M` keeps module M whole), extra.txt (declarations to keep that neither the terms nor the text show),
+Read by it, from the directory in which the target directory lies: targets.txt (theorems, one per line; `file M` keeps module M whole), extra.txt (declarations to keep that neither the terms nor the text show;
+the line `rule simp-rfl` keeps the `@[simp]` lemmas proved by `rfl` that speak only of kept things: simp uses them without a trace in the terms),
 drop.txt (`module: text` of a line to leave out), remarks.txt, authors.txt, new/ (files written by hand, copied).
 The old text at the head of a cut file is replaced by a list of the declarations that other files use; of the texts between declarations only headings stay, and only if everything below them is kept.
 A unit is a declaration of the source (with its docstring, attributes and `… in` lines). A unit is kept if a target needs it through terms (types and
 values in the compiled files) or through the text of a kept unit (names given to simp, unfold and so on)."""
-import sys, re, pathlib, collections, subprocess, shutil
+import sys, re, pathlib, collections, subprocess, shutil, datetime
 H = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(H.parent/'slim-closure/scratch')); sys.dont_write_bytecode = True
 from load import load, reach
 tab, mlf, out = sys.argv[1], sys.argv[2], pathlib.Path(sys.argv[3])
 d = load(tab); ML = set(open(mlf).read().split('\n'))
 def words(f): return [l.split('#')[0].strip() for l in open(H/f) if l.split('#')[0].strip()] if (H/f).exists() else []
+H = out.resolve().parent     # where targets.txt and the other lists are, beside the project
 REM = [tuple(x.split(': ', 1)) for x in words('remarks.txt')]
 AUTH = dict(x.split(': ', 1) for x in words('authors.txt'))
-TARGET, EXTRA, DROP = words('targets.txt'), words('extra.txt'), [tuple(x.split(': ', 1)) for x in words('drop.txt')]
+RULES = [x for x in words('extra.txt') if x.startswith('rule ')]
+TARGET, EXTRA, DROP = words('targets.txt'), [x for x in words('extra.txt') if x not in RULES], [tuple(x.split(': ', 1)) for x in words('drop.txt')]
 ID = r"[^\W\d][\w'!?₀-₉ᵢ-ᵪ]*(?:\.[^\W\d][\w'!?₀-₉ᵢ-ᵪ]*|\.\d+)*"
 CMD = re.compile(r"(import|open|end|variable|section|namespace|noncomputable section|public section|include|omit|set_option|mutual|universe|attribute|example|#\w+|local|scoped|notation|infix\w*|prefix|postfix|macro\w*|syntax|elab\w*|run_cmd|export|deriving|initialize|suppress_compilation|/-!|/-|--)")
 NOTA = re.compile(r'(@\[[^\]]*\]\s*)?((local|scoped)\s+)?(notation|infix|prefix|postfix|macro|syntax|elab)')
@@ -160,8 +163,16 @@ def pump(textual):
                 if unitof(j): needs[m].add(unitof(j)[0])
         # names in the text are looked at after the terms are closed
 pump(True); seen, bytext = set(), []
+def simprfl():
+    for m in sorted({u[0] for u in kept}):
+        allunits(m)
+        for s in file(m)[1]:
+            u = (m, getattr(s, 'a', 0)); t = strip('\n'.join(s.lines))
+            if s.kind == 'decl' and u not in kept and re.search(r'@\[[^\]]*\bsimp\b', t) and re.search(r':=\s*(by\s+)?(Iff\.)?rfl\s*$', t):
+                if all(unitof(j) in kept or j in free or unitof(j) == u for i in inunit[u] for j in d.use[i]): [add(i, 'simp') for i in inunit[u]]
 while True:
     new = [u for u in kept if u not in seen]
+    if not new and 'rule simp-rfl' in RULES: simprfl(); pump(True); new = [u for u in kept if u not in seen]
     if not new: break
     for u in sorted(new):
         seen.add(u); s = segof(u)
@@ -203,6 +214,11 @@ def authors():
         t = p.read_text(errors='ignore'); a = re.search(r'\*\*Producer:?\*\*:?\s*([^\n(]+)', t); q = re.search(r'\*\*Module:?\*\*:?([^\n]*)', t)
         if a and q:
             for x in re.findall(r'(\w+)(?:\.lean)?`', q[1]): notes[x].add(a[1].strip().rstrip('.'))
+    pres, day = collections.defaultdict(list), lambda x: datetime.datetime.strptime(x, '%Y-%m-%d' if x[4] == '-' else '%d %B %Y')
+    for p in sorted((root/'tracks').glob('*/notes/A-R*.md'), key=lambda p: int(re.sub(r'\D', '', p.stem) or 0)):   # notes with `date · author · …` below the title that present a file
+        t = p.read_text(errors='ignore'); q = re.match(r'(\d{4}-\d\d-\d\d|\d{1,2} [A-Z][a-z]+ \d{4}) · ([^·\n(,]+)', (t.split('\n')+['']*3)[2])
+        if q and not re.match(r'Filed|Antigravity|main|X\d', q[2]):
+            for x in set(re.findall(r'\[(\w+)(?:\.lean)?\]\([^)]*\.lean\)|\*\*`(\w+)`', t)): pres[x[0] or x[1]].append((p.stem, day(q[1]), re.sub(r'^Opus 5.5.*', 'Claude Opus 5.5', q[2].strip())))
     def who(m):
         s = m.split('.')[-1]
         if d.repo[m] == 'lineages': return 'logic-lineages', 'Claude and GPT Sol, by the README of that repository'
@@ -212,6 +228,9 @@ def authors():
         c = first.get(d.file[m], ['?', '']); by = re.sub(r'\s*<.*?>', '', c[1])
         if notes[s]: return 'logic-unity', ' / '.join(sorted(notes[s]))+' (producer in our notes)'
         if s.startswith('Dot'): return 'logic-unity', 'Dot (by the name of the module)'+(f', filed by {by}' if by else '')
+        if not by and c[0] != '?':     # the first note that presents the file, not more than a day from the commit that added it
+            q = [x for x in pres[s] if abs((x[1]-day(c[0])).days) <= 1]
+            if q: return 'logic-unity', f'{q[0][2]} (note {q[0][0]}, which presents the file)'
         return 'logic-unity', by+' (co-author line of the commit)' if by else f'no record of the author, added {c[0]}'
     return who
 TOP = next(d.mod[byname(t)[0]] for t in TARGET if not t.startswith('file '))
@@ -322,13 +341,15 @@ def write(m):
             continue
         if s.kind in ('example',) or s.kind.startswith('#'): 
             continue
+        if s.kind == 'open' and re.match(r'open\s+private\b', t):     # private names of mathlib
+            top.append(('c', t)); continue
         if s.kind == 'open':
             for l in openline(s, m, here): top.append(('c', l))
             continue
         if s.kind == 'variable':
             bs = binders(strip(t).strip()[8:]); y = []
             for b in bs:
-                toks = set(re.findall(rf'(?<![\w.\'])({ID})', b)); bad = {w for w in toks if w.split('.')[0] in gone[-1]}
+                toks = set(re.findall(rf'(?<![\w.\'])({ID})', re.sub(r'\b(Type|Sort) \w+', r'\1', b))); bad = {w for w in toks if w.split('.')[0] in gone[-1]}
                 for w in toks - bnames(b):
                     r_ = resolve(w, s, m, None)
                     if r_ and not any(unitof(i) in kept and unitof(i)[0] in clo[m] for i in r_) and not known(w, m): bad.add(w)
@@ -359,7 +380,7 @@ def write(m):
             if isinstance(x, list):
                 if not has(x): continue
                 if doc: o.append(doc); doc = None
-                o.append(x[0]); o += emit(x, ind); o.append(x[2] or 'end')
+                o.append(x[0]); o += emit(x, ind); o.append(x[2] or ' '.join(['end']+strip(x[0]).split()[1+('section' in x[0].split()[1:2]):]))     # a file may end without `end`
             elif x[0] == 'doc': doc = x[1]
             elif x[0] == 'decl':
                 if doc: o.append(doc); doc = None
@@ -393,9 +414,10 @@ new = [p for p in (H/'new').rglob('*') if p.is_file()] if (H/'new').exists() els
 for p in new: q = out/p.relative_to(H/'new'); q.parent.mkdir(parents=True, exist_ok=True); shutil.copyfile(p, q)
 if (out/'README.md').exists():     # the table of authors
     c = {}
-    for m in mods: r_, a = who(m); a = {'Claude and GPT Sol, by the README of that repository': 'Claude and GPT Sol (`logic-lineages`)'}.get(a, a.split(' (')[0]); c.setdefault(a, []).append(m)
-    t = [f'| {"no record" if a.startswith("no record") else a} | {len(x)}{": `"+"`, `".join(y.split(".")[-1] for y in x)+"`" if len(x) < 3 else ""} |' for a, x in sorted(c.items(), key=lambda z: (z[0].startswith('no record'), -len(z[1])))]
-    t.append(f'| Claude Opus 5.6, new files | {sum(p.suffix == ".lean" for p in new)} |')
-    q = out/'README.md'; q.write_text(q.read_text().replace('@TABLE@', '\n'.join(t)))
+    for m in mods: r_, a = who(m); a = {'Claude and GPT Sol, by the README of that repository': 'Claude and GPT Sol (`logic-lineages`)', 'AI systems at the direction of the repository owner, by its README': 'AI systems, by the README of `alexander-open-problems-results`',
+        'no record of the author': 'no record (`logic-lineages-papers`)'}.get(a, a.split(' (')[0]); a = 'no record of' if a.startswith('no record of') else a; c.setdefault(a, []).append(m)
+    t = [f'| {"no record (`logic-unity`)" if a.startswith("no record of") and len(set(c)) > 12 else "no record" if a.startswith("no record of") else a} | {len(x)}{": `"+"`, `".join(y.split(".")[-1] for y in x)+"`" if len(x) < 3 else ""} |' for a, x in sorted(c.items(), key=lambda z: (z[0].startswith('no record'), -len(z[1]), z[0]))]
+    if any(p.suffix == '.lean' for p in new): t.append(f'| Claude Opus 5.6, new files | {sum(p.suffix == ".lean" for p in new)} |')
+    q = out/'README.md'; q.write_text(q.read_text().replace('@TABLE@', '\n'.join(t)).replace('@FILES@', str(len(mods)+sum(p.suffix == '.lean' for p in new))).replace('@LINES@', f'{round(sum(sum(1 for _ in open(p)) for p in out.rglob("*.lean") if ".lake" not in p.parts), -3):,}'))
 (H/'cut.log').write_text('\n'.join([f'by text: {u[0]}:{u[1]}: {t} = {n}' for u, t, n in bytext]+log)+'\n')
 print(len(mods), 'files', tot, 'lines of declarations,', sum(sum(1 for _ in open(out/(m.replace('.', '/')+'.lean'))) for m in mods), 'lines in all; units', len(kept), dict(why), '; notes', len(log))

@@ -1,0 +1,616 @@
+by text: Alexander313.Carlson.AmalgamationCertificates:75: RationalPresentation.toStr_restrict = Alexander313.Carlson.Finite.RationalPresentation.toStr_restrict
+by text: Alexander313.Carlson.FiniteCertificates:167: PatternCode.encode_U = Alexander313.Carlson.Finite.PatternCode.encode_U
+by text: Alexander313.Carlson.PrimitiveContinuousEmbeddingChecks:74: imageCode_toStr = Alexander313.Carlson.PrimitiveContinuousEmbeddingChecks.imageCode_toStr
+by text: Alexander313.Carlson.PrimitiveEndpointIso:164: PatternCode.toStr_U = Alexander313.Carlson.Finite.PatternCode.toStr_U
+by text: Alexander313.Carlson.PrimitiveFiniteData:68: multisetView_coe = Alexander313.Carlson.PrimitiveFiniteData.multisetView_coe
+by text: Alexander313.Carlson.PrimitiveRecursiveCertificates:541: field_chain = _private.Alexander313.Carlson.PrimitiveRecursiveCertificates.0.Alexander313.Carlson.PrimitiveRecursiveCertificates.field_chain
+by text: Alexander313.Carlson.PrimitiveRecursiveCertificates:541: field_rule = _private.Alexander313.Carlson.PrimitiveRecursiveCertificates.0.Alexander313.Carlson.PrimitiveRecursiveCertificates.field_rule
+by text: LogicUnity.CrossRepo.ConeUpBuchholzBound:203: push = LogicUnity.Lanes.AstraA.push
+by text: LogicUnity.CrossRepo.DotWilkenHeightChainGrid:216: dom = LogicUnity.CrossRepo.RnChainVeblenCube.dom
+by text: LogicUnity.CrossRepo.DotWilkenHeightChainGrid:216: B = LogicUnity.CrossRepo.RnCanonicalValueLimit.B
+by text: LogicUnity.CrossRepo.DoubleTreeQiDerivedWQO:241: sub = LogicUnity.TrackA.Raw.sub
+by text: LogicUnity.CrossRepo.DoubleTreeQiDerivedWQO:779: M = LogicUnity.TrackA.Raw.M
+by text: LogicUnity.CrossRepo.HeightWilkenTraceComponents:49: powers_nil = LogicUnity.CrossRepo.HeightWilkenTrace.powers_nil
+by text: LogicUnity.CrossRepo.LineagesBaseCore:87: L = LogicUnity.CrossRepo.RnBeyondCoreOmegaPowOmega.L
+by text: LogicUnity.CrossRepo.RnExtentContinuity:47: H = LogicUnity.TrackA.H
+by text: LogicUnity.CrossRepo.RnTopPoint:268: e_pos = LogicUnity.CrossRepo.RnTopPoint.e_pos
+by text: LogicUnity.CrossRepo.RoadFreeExtTop:13: ev_ir = LogicUnity.CrossRepo.RoadFree.ev_ir
+by text: R1Calculator.Carlson:90: Forest.width_nil = R1Calculator.OrderedForest.Forest.width_nil
+by text: R1Calculator.Carlson:150: Forest.size_nil = R1Calculator.OrderedForest.Forest.size_nil
+by text: R1Calculator.Carlson:253: principalSum_zero = R1Calculator.principalSum_zero
+LogicUnity.CrossRepo.ConeBuchholzExactLevels:40: open LogicUnity.CrossRepo.ConeBuchholzLevels: 2 names left out
+LogicUnity.CrossRepo.ConeBuchholzExactLevels:42: open LogicUnity.CrossRepo.ConeBuchholzLower: 3 names left out
+LogicUnity.CrossRepo.ConeBuchholzExactLevels:45: open LogicUnity.CrossRepo.ConeBuchholzNCardinal: 1 names left out
+LogicUnity.CrossRepo.ConeBuchholzExactLevels:48: open LogicUnity.CrossRepo: 1 names left out
+LogicUnity.CrossRepo.ConeBuchholzLevels:33: open LogicUnity.CrossRepo.BOCalibrationEndpoint left out
+LogicUnity.CrossRepo.ConeBuchholzLevels:34: open LogicUnity.CrossRepo.ConePsiTranslation left out
+LogicUnity.CrossRepo.ConeBuchholzLevels:36: open LogicUnity.CrossRepo.Gain2SvoCollapse left out
+LogicUnity.CrossRepo.ConeBuchholzLevels:37: open LogicUnity.CrossRepo.Gain2SvoExact left out
+LogicUnity.CrossRepo.ConeBuchholzLevels:38: open LogicUnity.CrossRepo.Gain2Omega2Upper left out
+LogicUnity.CrossRepo.ConeBuchholzLevels:39: open LogicUnity.CrossRepo.O6Gain2 left out
+LogicUnity.CrossRepo.ConeBuchholzLevels:40: open LogicUnity.CrossRepo.O13Gain2 left out
+LogicUnity.CrossRepo.ConeBuchholzLevels:41: open LogicUnity.CrossRepo.O14Gain2 left out
+LogicUnity.CrossRepo.ConeBuchholzLevels:42: open LogicUnity.CrossRepo: 1 names left out
+LogicUnity.CrossRepo.ConeBuchholzLevels:43: open LogicUnity.Lanes.AstraA left out
+LogicUnity.CrossRepo.ConeBuchholzLevels:44: open LogicUnity.CrossRepo.BOCalibrationEndpoint left out
+LogicUnity.CrossRepo.ConeBuchholzLower:39: open LogicUnity.CrossRepo.O13Gain2 left out
+LogicUnity.CrossRepo.ConeBuchholzLower:40: open LogicUnity.CrossRepo.O14Gain2 left out
+LogicUnity.CrossRepo.ConeBuchholzNCardinal:29: open O13Gain2 left out
+LogicUnity.CrossRepo.ConeBuchholzNCardinal:32: open LogicUnity.CrossRepo.Gain2Omega2Upper left out
+LogicUnity.CrossRepo.ConeBuchholzNCardinal:35: open LogicUnity.CrossRepo.BOCalibrationEndpoint left out
+LogicUnity.CrossRepo.ConeBuchholzNCardinal:36: open LogicUnity.Lanes.AstraA left out
+LogicUnity.CrossRepo.ConeDownCrossLevelBridge:43: open O13Gain2 left out
+LogicUnity.CrossRepo.ConeDownCrossLevelBridge:47: open LogicUnity.CrossRepo.BOCalibrationEndpoint left out
+LogicUnity.CrossRepo.ConeDownCrossLevelBridge:48: open LogicUnity.CrossRepo.DotConeCompactRank: 4 names left out
+LogicUnity.CrossRepo.ConeDownGlobalDescent:22: open LogicUnity.CrossRepo.ConeDownGlobal: 1 names left out
+LogicUnity.CrossRepo.ConeDownGlobalLocalTest:26: open LogicUnity.CrossRepo.ConeDownGlobal: 2 names left out
+LogicUnity.CrossRepo.ConeDownGlobalPaths:16: open O13Gain2 left out
+LogicUnity.CrossRepo.ConeDownGlobalPaths:20: open LogicUnity.CrossRepo.ConeDownQIndexedStrength left out
+LogicUnity.CrossRepo.ConeDownGlobalPaths:21: open LogicUnity.CrossRepo.ConeDownUnrestrictedRefFloorJoin left out
+LogicUnity.CrossRepo.ConeDownGlobalRank:18: open O13Gain2 left out
+LogicUnity.CrossRepo.ConeDownGlobalRank:22: open LogicUnity.CrossRepo.ConeDownQIndexedStrength left out
+LogicUnity.CrossRepo.ConeDownGlobalRank:23: open LogicUnity.CrossRepo.ConeDownUnrestrictedRefFloorJoin left out
+LogicUnity.CrossRepo.ConeDownGlobalUniformNodes:21: open LogicUnity.CrossRepo.ConeDownGlobal: 1 names left out
+LogicUnity.CrossRepo.ConeDownGlobalUniformOrbit:19: open LogicUnity.CrossRepo.ConeDownGlobal: 2 names left out
+LogicUnity.CrossRepo.ConeDownGlobalUniformRead:21: open LogicUnity.CrossRepo.ConeDownGlobal: 1 names left out
+LogicUnity.CrossRepo.ConeDownGlobalVisible:21: open LogicUnity.CrossRepo.ConeDownGlobal: 2 names left out
+LogicUnity.CrossRepo.ConeDownJointHullClosure:17: open ConeDownUniformLower left out
+LogicUnity.CrossRepo.ConeDownJointHullCuts:16: open ConeDownUniformLower left out
+LogicUnity.CrossRepo.ConeDownJointStack:14: open ConeDownUniformLower left out
+LogicUnity.CrossRepo.ConeDownJointStackBound:15: open ConeDownUniformLower left out
+LogicUnity.CrossRepo.ConeDownJointStackCompare:16: open ConeDownUniformLower left out
+LogicUnity.CrossRepo.ConeDownJointStackExact:19: open LogicUnity.Lanes.AstraA2 left out
+LogicUnity.CrossRepo.ConeDownJointStackExact:25: open BOCalibrationEndpoint left out
+LogicUnity.CrossRepo.ConeDownJointStackExact:26: open RawRankCutCertificates left out
+LogicUnity.CrossRepo.ConeDownJointStackHeight:16: open ConeDownUniformLower left out
+LogicUnity.CrossRepo.ConeDownJointStackHeight:20: open LogicUnity.Lanes.AstraA2 left out
+LogicUnity.CrossRepo.ConeDownJointStackHeight:26: open BOCalibrationEndpoint left out
+LogicUnity.CrossRepo.ConeDownJointStackTerms:16: open ConeDownUniformLower left out
+LogicUnity.CrossRepo.ConeDownJointStackWindow:16: open ConeDownUniformLower left out
+LogicUnity.CrossRepo.ConeDownLaneSTower:32: open O10Gain2 left out
+LogicUnity.CrossRepo.ConeDownLaneSTower:34: open LogicUnity.CrossRepo.DotConeOwnerComposition left out
+LogicUnity.CrossRepo.ConeDownLaneSTower:36: open LogicUnity.CrossRepo.ConeDownCrossLevelBridge left out
+LogicUnity.CrossRepo.ConeDownLaneSTower:37: open LogicUnity.CrossRepo.ConeDownStrMVeblen left out
+LogicUnity.CrossRepo.ConeDownLaneSTower:38: open LogicUnity.CrossRepo.ConeDownOpusObstruction left out
+LogicUnity.CrossRepo.ConeDownLaneSTower:39: open LogicUnity.CrossRepo.ConeDownStrMTest left out
+LogicUnity.CrossRepo.ConeDownOpusObstruction:29: open LogicUnity.Lanes.AstraA2 left out
+LogicUnity.CrossRepo.ConeDownOpusObstruction:29: open LogicUnity.Lanes.AstraA left out
+LogicUnity.CrossRepo.ConeDownOpusObstruction:33: open LogicUnity.CrossRepo.ConeDownCrossLevelBridge left out
+LogicUnity.CrossRepo.ConeDownOpusObstruction:34: open LogicUnity.CrossRepo.BOCalibrationEndpoint left out
+LogicUnity.CrossRepo.ConeDownStrMVeblen:44: open O10Gain2 left out
+LogicUnity.CrossRepo.ConeDownStrMVeblen:46: open LogicUnity.CrossRepo.DotConeOwnerComposition left out
+LogicUnity.CrossRepo.ConeDownStrMVeblen:48: open LogicUnity.CrossRepo.ConeDownCrossLevelBridge left out
+LogicUnity.CrossRepo.ConeDownUniformLower:35: open LogicUnity.CrossRepo.BOCalibrationEndpoint left out
+LogicUnity.CrossRepo.ConeDownUniformLower:36: open LogicUnity.CrossRepo.DotConeCompactRank left out
+LogicUnity.CrossRepo.ConeDownUniformLower:37: open LogicUnity.CrossRepo.DotConeOwnerComposition left out
+LogicUnity.CrossRepo.ConeDownUnrestrictedRefFloorJoin:47: open O10Gain2 left out
+LogicUnity.CrossRepo.ConeDownUnrestrictedRefFloorJoin:48: open O13Gain2 left out
+LogicUnity.CrossRepo.ConeDownUnrestrictedRefFloorJoin:49: open LogicUnity.CrossRepo.DotConeOwnerComposition left out
+LogicUnity.CrossRepo.ConeDownUnrestrictedRefFloorJoin:51: open LogicUnity.CrossRepo.ConeDownCrossLevelBridge left out
+LogicUnity.CrossRepo.ConeDownUnrestrictedRefFloorJoin:52: open LogicUnity.CrossRepo.ConeDownStrMVeblen left out
+LogicUnity.CrossRepo.ConeDownUnrestrictedRefFloorJoin:53: open LogicUnity.CrossRepo.ConeDownQIndexedStrength left out
+LogicUnity.CrossRepo.ConeDownUnrestrictedRefFloorJoin:794: open R1Calculator left out
+LogicUnity.CrossRepo.ConeUpBuchholzBound:37: open LogicUnity.CrossRepo.ConeBuchholzNCardinal: 1 names left out
+LogicUnity.CrossRepo.ConeUpBuchholzBound:42: open LogicUnity.CrossRepo.ConeBuchholzExactLevels: 2 names left out
+LogicUnity.CrossRepo.ConeWilkenCompareNormal:7: open ConeDownJointStack left out
+LogicUnity.CrossRepo.ConeWilkenCompareParameter:7: open ConeDownJointStack left out
+LogicUnity.CrossRepo.ConeWilkenCompareReading:20: open ConeDownUniformLower left out
+LogicUnity.CrossRepo.ConeWilkenCompareReading:21: open ConeDownJointStack left out
+LogicUnity.CrossRepo.ConeWilkenCompareStrict:7: open ConeDownJointStack left out
+LogicUnity.CrossRepo.ConeWilkenCompareSums:7: open ConeDownJointStack left out
+LogicUnity.CrossRepo.ConeWilkenCompareWords:6: open ConeDownUniformLower left out
+LogicUnity.CrossRepo.ConeWilkenCompareWords:7: open ConeDownJointStack left out
+LogicUnity.CrossRepo.ConeWilkenUpperCompare:19: open DotBuchholzReference left out
+LogicUnity.CrossRepo.ConeWilkenUpperExact:19: open ConeDownJointStack: 3 names left out
+LogicUnity.CrossRepo.ConeWilkenUpperExact:22: open BOCalibrationEndpoint left out
+LogicUnity.CrossRepo.ConeWilkenUpperTerms:21: open DotBuchholzReference left out
+LogicUnity.CrossRepo.DotAnswerCoreWallChart:16: open RnCarlsonRow2Recurrence left out
+LogicUnity.CrossRepo.DotAnswerCoreWallEnvelope:9: open OriginalProblems.Patterns left out
+LogicUnity.CrossRepo.DotAnswerCoreWallEnvelope:11: open Proofs.N61 left out
+LogicUnity.CrossRepo.DotAnswerCoreWallEnvelope:12: open Alexander313.Carlson left out
+LogicUnity.CrossRepo.DotAnswerCoreWallEnvelope:13: open RnKappaRecursion left out
+LogicUnity.CrossRepo.DotAnswerCoreWallEnvelope:14: open RnCarlsonRow2Recurrence left out
+LogicUnity.CrossRepo.DotAnswerCoreWallEnvelope:15: open RnCarlsonRecurrence left out
+LogicUnity.CrossRepo.DotAnswerCoreWallLimitTag:12: open RnCarlsonRow2Recurrence left out
+LogicUnity.CrossRepo.DotAnswerCoreWallLimitTag:12: open RnRowKComponents left out
+LogicUnity.CrossRepo.DotAnswerCoreWallLimitTag:13: open RnCarlsonWilkenTracking: 2 names left out
+LogicUnity.CrossRepo.DotAnswerCoreWallLimitTag:15: open RnGeneralCoreHierarchy left out
+LogicUnity.CrossRepo.DotBuchholzReferenceCodes:7: open Proofs.N27 left out
+LogicUnity.CrossRepo.DotBuchholzReferenceSource:17: open OriginalProblems.Patterns left out
+LogicUnity.CrossRepo.DotBuchholzReferenceSource:18: open LogicUnity.CrossRepo.RnKruskalCover left out
+LogicUnity.CrossRepo.DotBuchholzReferenceSource:19: open LogicUnity.CrossRepo.RnRespectingForestWQO left out
+LogicUnity.CrossRepo.DotBuchholzReferenceSource:20: open LogicUnity.CrossRepo.RnPatternWQODichotomy left out
+LogicUnity.CrossRepo.DotBuchholzWilken:6: open Wilken2021 left out
+LogicUnity.CrossRepo.DotBuchholzWilken:192: open DotBuchholzReferenceSource left out
+LogicUnity.CrossRepo.DotBuchholzWilken:434: open DotBuchholzReference left out
+LogicUnity.CrossRepo.DotConeCompactRankEndpoint:6: open LogicUnity.TrackA left out
+LogicUnity.CrossRepo.DotConeCompactRankEndpoint:6: open LogicUnity.TrackA.Raw left out
+LogicUnity.CrossRepo.DotConeCompactRankEndpoint:6: open LogicUnity.Lanes.AstraA2 left out
+LogicUnity.CrossRepo.DotConeCompactRankEndpoint:7: open LogicUnity.Lanes.AstraA left out
+LogicUnity.CrossRepo.DotConeCompactRankGain:5: open LogicUnity.TrackA left out
+LogicUnity.CrossRepo.DotConeCompactRankGain:5: open LogicUnity.TrackA.Raw left out
+LogicUnity.CrossRepo.DotConeCompactRankGain:5: open LogicUnity.Lanes.AstraA2 left out
+LogicUnity.CrossRepo.DotConeCompactRankGain:6: open DotConeForest: 3 names left out
+LogicUnity.CrossRepo.DotConeCompactRankGain:7: open DotConeOwnerComposition: 1 names left out
+LogicUnity.CrossRepo.DotConeCompactRankMass:6: open DotConeForest left out
+LogicUnity.CrossRepo.DotConeCompactRankMass:7: open DotConeOwnerComposition: 4 names left out
+LogicUnity.CrossRepo.DotConeForestSyntax:19: open LogicUnity.TrackA left out
+LogicUnity.CrossRepo.DotConeForestSyntax:19: open LogicUnity.TrackA.Raw left out
+LogicUnity.CrossRepo.DotConeForestSyntax:263: open LogicUnity.TrackA left out
+LogicUnity.CrossRepo.DotConeForestSyntax:263: open LogicUnity.TrackA.Raw left out
+LogicUnity.CrossRepo.DotConeForestSyntax:263: open LogicUnity.Lanes.AstraA2 left out
+LogicUnity.CrossRepo.DotConeForestSyntax:264: open LogicUnity.Lanes.AstraA3: 3 names left out
+LogicUnity.CrossRepo.DotConeOwnerCompositionNode:4: open DotConeForest left out
+LogicUnity.CrossRepo.DotConeOwnerCompositionNode:5: open O10Gain2: 1 names left out
+LogicUnity.CrossRepo.DotConeOwnerCompositionRequest:5: open O10Gain2: 1 names left out
+LogicUnity.CrossRepo.DotConeOwnerCompositionScope:8: open O10Gain2: 1 names left out
+LogicUnity.CrossRepo.DotDoubleTreeLiveParentSync:5: open RankLowerBounds left out
+LogicUnity.CrossRepo.DotRelativeCellExpand:20: open DotRelativeFirstProject left out
+LogicUnity.CrossRepo.DotRelativeCellExpand:20: open DotRelativeLocalCompletion left out
+LogicUnity.CrossRepo.DotRelativeCofinalPaste:7: open RelativeRowTwoReach left out
+LogicUnity.CrossRepo.DotRelativeFiniteEnvelope:7: open DotAnswerCoreWall: 2 names left out
+LogicUnity.CrossRepo.DotRelativeFirstPair:10: open DotWilkenHeight left out
+LogicUnity.CrossRepo.DotRelativeFirstPair:11: open RelativeMinShift left out
+LogicUnity.CrossRepo.DotRelativeFirstPair:12: open RnKappaIndex left out
+LogicUnity.CrossRepo.DotRelativeFirstPairResolved:12: open RelativeBelowEpsilon: 1 names left out
+LogicUnity.CrossRepo.DotRelativeFirstPairUp:9: open DotRelativeFirstPair left out
+LogicUnity.CrossRepo.DotRelativeOrderReduction:9: open RelativeBelowEpsilon left out
+LogicUnity.CrossRepo.DotRelativeResidueRigidity:9: open RelativeOrderReductionChart left out
+LogicUnity.CrossRepo.DotRelativeResidueRigidity:9: open RelativeOrderReductionExpand left out
+LogicUnity.CrossRepo.DotRelativeWitnessedRecurrence:15: open RnKappaIndex: 1 names left out
+LogicUnity.CrossRepo.DotRelativeWitnessedRecurrence:17: open RnKappaRecursion: 3 names left out
+LogicUnity.CrossRepo.DotWalls3EpsilonRoofMultiBuilder:5: open Walls3LocalizedIsoReflection left out
+LogicUnity.CrossRepo.DotWalls3EpsilonRoofMultiShort:5: open Walls3LocalizedIsoReflection left out
+LogicUnity.CrossRepo.DotWalls3EpsilonRoofSection:5: open Walls3LocalizedIsoReflection left out
+LogicUnity.CrossRepo.DotWalls3EpsilonRoofSectionBuilder:5: open Walls3LocalizedIsoReflection left out
+LogicUnity.CrossRepo.DotWalls3EpsilonRoofTwoBandCompress:5: open Walls3LocalizedIsoReflection left out
+LogicUnity.CrossRepo.DotWalls3TransfiniteSuccessor:15: open LogicUnity.CrossRepo.Walls3MaxIsoCoreLift left out
+LogicUnity.CrossRepo.DotWalls3TransfiniteSuccessor:71: open Walls3OmegaPowOmegaClosure left out
+LogicUnity.CrossRepo.DotWallsPositiveCode:132: open R3FirstBound left out
+LogicUnity.CrossRepo.DotWallsPositiveCode:133: open R3FirstReduct left out
+LogicUnity.CrossRepo.DotWilkenBridgeFirstBandTails:8: open Alexander313.Carlson left out
+LogicUnity.CrossRepo.DotWilkenBridgeFirstBandTails:9: open DotAnswerCoreWall: 2 names left out
+LogicUnity.CrossRepo.DotWilkenBridgeFirstBandTails:10: open RnKappaRecursion left out
+LogicUnity.CrossRepo.DotWilkenBridgeFirstBandTails:10: open RnCarlsonRow2Recurrence left out
+LogicUnity.CrossRepo.DotWilkenBridgeFirstBandTails:10: open DotWilkenHeight left out
+LogicUnity.CrossRepo.DotWilkenBridgeFirstBandTails:11: open RnQ2DirectUpper left out
+LogicUnity.CrossRepo.DotWilkenBridgeFirstBandTails:12: open HeightThetaGammaZero left out
+LogicUnity.CrossRepo.DotWilkenBridgeFirstBandTails:13: open DotWilkenBridgeFirstVeblenBand left out
+LogicUnity.CrossRepo.DotWilkenBridgeFirstBandTails:13: open DotWilkenBridgeOmegaTerminal left out
+LogicUnity.CrossRepo.DotWilkenBridgeFirstBandTails:13: open DotWilkenBridgeOmegaCopy left out
+LogicUnity.CrossRepo.DotWilkenBridgeFirstBandTails:15: open HeightCoreThetaDichotomy left out
+LogicUnity.CrossRepo.DotWilkenBridgeNativeCellFold:14: open DotWilkenBridgeCellFold left out
+LogicUnity.CrossRepo.DotWilkenBridgePowerTerminal:10: open DotWilkenBridgeNativeCellFold left out
+LogicUnity.CrossRepo.DotWilkenHeightAtBase:6: open DotAnswerCoreWall: 1 names left out
+LogicUnity.CrossRepo.DotWilkenHeightBarGeometry:5: open DotAnswerCoreWall: 3 names left out
+LogicUnity.CrossRepo.DotWilkenHeightCapCriterion:7: open DotAnswerCoreWall: 1 names left out
+LogicUnity.CrossRepo.DotWilkenHeightChartRows:9: open DotAnswerCoreWall: 3 names left out
+LogicUnity.CrossRepo.DotWilkenHeightChartRows:10: open RnCarlsonRow2Recurrence left out
+LogicUnity.CrossRepo.DotWilkenHeightExpandAux:6: open DotAnswerCoreWall: 1 names left out
+LogicUnity.CrossRepo.DotWilkenHeightExpandGeometry:6: open DotAnswerCoreWall: 1 names left out
+LogicUnity.CrossRepo.DotWilkenHeightNativeGeometry:11: open RnCarlson2016BasicLemmasDeferred left out
+LogicUnity.CrossRepo.DotWilkenHeightNativeNormalize:9: open RnCarlson2016BasicLemmas left out
+LogicUnity.CrossRepo.DotWilkenHeightPalette:7: open Alexander313.Carlson: 1 names left out
+LogicUnity.CrossRepo.DotWilkenHeightProject:6: open DotAnswerCoreWall: 4 names left out
+LogicUnity.CrossRepo.DotWilkenHeightPullForward:10: open RnCarlson2016BasicLemmasDeferred left out
+LogicUnity.CrossRepo.DotWilkenHeightRelativeIndex:7: open DotAnswerCoreWall: 2 names left out
+LogicUnity.CrossRepo.DotWilkenHeightRelativePeriod:4: open OriginalProblems.Patterns left out
+LogicUnity.CrossRepo.DotWilkenHeightRelativePeriod:6: open DotAnswerCoreWall: 1 names left out
+LogicUnity.CrossRepo.DotWilkenHeightRelativePeriod:7: open RnKappaIndex left out
+LogicUnity.CrossRepo.DotWilkenHeightRhoGeometry:4: open OriginalProblems.Patterns left out
+LogicUnity.CrossRepo.DotWilkenHeightSelfExceedingAnchor:6: open DotAnswerCoreWall: 1 names left out
+LogicUnity.CrossRepo.DotWilkenHeightSparseBarrier:7: open DotAnswerCoreWall: 1 names left out
+LogicUnity.CrossRepo.DotWilkenHeightTrailingPower:4: open OriginalProblems.Patterns left out
+LogicUnity.CrossRepo.DotWilkenHeightTrailingPower:6: open DotAnswerCoreWall: 1 names left out
+LogicUnity.CrossRepo.DoubleTreeQiDerivedWQO:66: open LogicUnity.CrossRepo.RnRespectingForestWQO left out
+LogicUnity.CrossRepo.DoubleTreeQiDerivedWQO:67: open LogicUnity.CrossRepo.RnKruskalCover left out
+LogicUnity.CrossRepo.DoubleTreeQiDiagrams:56: open LogicUnity.CrossRepo.RawBLPWellFormed left out
+LogicUnity.CrossRepo.DoubleTreeQiDiagrams:57: open LogicUnity.CrossRepo.RnRespectingForestWQO left out
+LogicUnity.CrossRepo.DoubleTreeQiDiagrams:58: open OriginalProblems.Patterns left out
+LogicUnity.CrossRepo.DoubleTreeQiDiagrams:59: open Proofs.N61 left out
+LogicUnity.CrossRepo.HeightChainIndexMuDichotomy:71: open LogicUnity.CrossRepo.HeightTowerLocChains left out
+LogicUnity.CrossRepo.HeightChainIndexMuDichotomy:72: open LogicUnity.CrossRepo.HeightThetaSvo left out
+LogicUnity.CrossRepo.HeightChainIndexMuDichotomy:74: open LogicUnity.CrossRepo.Wilken2021W84CorrectedGlobalKappaDepth left out
+LogicUnity.CrossRepo.HeightChainIndexMuDichotomy:82: open LogicUnity.Lanes.AstraA6 left out
+LogicUnity.CrossRepo.HeightChainIndexMuDichotomy:83: open LogicUnity.CrossRepo.FiniteArityVeblen left out
+LogicUnity.CrossRepo.HeightChainReachUpsilon:68: open LogicUnity.CrossRepo.RoadmapHeight: 1 names left out
+LogicUnity.CrossRepo.HeightChainReachUpsilon:69: open LogicUnity.CrossRepo.HeightWitnessSplit left out
+LogicUnity.CrossRepo.HeightChainReachUpsilon:71: open LogicUnity.CrossRepo.HeightThetaSvo left out
+LogicUnity.CrossRepo.HeightChainReachUpsilon:72: open LogicUnity.CrossRepo.RnKappaIndex: 1 names left out
+LogicUnity.CrossRepo.HeightChainReachUpsilon:77: open LogicUnity.CrossRepo.RnBeyondCore: 1 names left out
+LogicUnity.CrossRepo.HeightChainReachUpsilon:83: open LogicUnity.CrossRepo.RnCarlsonRecurrence left out
+LogicUnity.CrossRepo.HeightChainReachUpsilon:84: open LogicUnity.CrossRepo.RnSmallVeblenOrdinal left out
+LogicUnity.CrossRepo.HeightChainReachUpsilon:85: open LogicUnity.CrossRepo.Wilken2021 left out
+LogicUnity.CrossRepo.HeightChainUpperExact:23: open DotWilkenHeight: 1 names left out
+LogicUnity.CrossRepo.HeightChainUpperPieces:10: open HeightWilkenTrace left out
+LogicUnity.CrossRepo.HeightChainUpperPieces:11: open RnChainVeblenCube left out
+LogicUnity.CrossRepo.HeightChainUpperPieces:12: open DotWilkenHeight left out
+LogicUnity.CrossRepo.HeightChainUpperPieces:20: open RnBeyondCore left out
+LogicUnity.CrossRepo.HeightChainUpperReplay:13: open HeightWilkenTrace left out
+LogicUnity.CrossRepo.HeightChainUpperReplay:14: open RnChainVeblenCube left out
+LogicUnity.CrossRepo.HeightChainUpperReplay:15: open DotWilkenHeight left out
+LogicUnity.CrossRepo.HeightChainUpperReplay:21: open RnKappaIndex left out
+LogicUnity.CrossRepo.HeightChainUpperReplay:23: open RnBeyondCore left out
+LogicUnity.CrossRepo.HeightChainUpperStack:14: open HeightWilkenTrace left out
+LogicUnity.CrossRepo.HeightCoreThetaDichotomy:60: open Alexander313.Carlson: 1 names left out
+LogicUnity.CrossRepo.HeightCoreThetaDichotomy:61: open LogicUnity.CrossRepo.RoadmapHeight: 1 names left out
+LogicUnity.CrossRepo.HeightCoreThetaDichotomy:66: open LogicUnity.CrossRepo.RnCarlsonWilkenTracking left out
+LogicUnity.CrossRepo.HeightStopsExactKappaAlpha1Plus:61: open LogicUnity.CrossRepo.NativeMuFirstLevel left out
+LogicUnity.CrossRepo.HeightStopsExactKappaAlpha1Plus:71: open LogicUnity.CrossRepo.RnAnswerCoreReduction: 1 names left out
+LogicUnity.CrossRepo.HeightStopsExactKappaAlpha1Plus:72: open LogicUnity.CrossRepo.RnCoreBoundEpsilonClosure: 1 names left out
+LogicUnity.CrossRepo.HeightStopsExactKappaAlpha1Plus:73: open LogicUnity.CrossRepo.RelativeBelowEpsilonCaps left out
+LogicUnity.CrossRepo.HeightStopsKappaOrbits:56: open Wilken2021 left out
+LogicUnity.CrossRepo.HeightStopsKappaOrbits:61: open LogicUnity.CrossRepo.DotWilkenHeight left out
+LogicUnity.CrossRepo.HeightStopsKappaOrbits:65: open LogicUnity.CrossRepo.HeightCoreThetaDichotomy left out
+LogicUnity.CrossRepo.HeightStopsKappaOrbits:68: open LogicUnity.CrossRepo.HeightStopsTerminalCaps left out
+LogicUnity.CrossRepo.HeightStopsKappaOrbits:73: open LogicUnity.CrossRepo.HeightWitnessSplit left out
+LogicUnity.CrossRepo.HeightStopsKappaOrbits:74: open LogicUnity.CrossRepo.NativeMuFirstLevel left out
+LogicUnity.CrossRepo.HeightStopsKappaOrbits:76: open LogicUnity.CrossRepo.RnAnswerCoreReduction left out
+LogicUnity.CrossRepo.HeightStopsKappaOrbits:82: open LogicUnity.CrossRepo.RnChainVeblenCube left out
+LogicUnity.CrossRepo.HeightStopsKappaOrbits:83: open LogicUnity.CrossRepo.RnCoreBoundEpsilonClosure left out
+LogicUnity.CrossRepo.HeightStopsKappaOrbits:85: open LogicUnity.CrossRepo.RnKappaRecursion: 1 names left out
+LogicUnity.CrossRepo.HeightStopsKappaOrbits:91: open LogicUnity.CrossRepo.RoadmapHeight left out
+LogicUnity.CrossRepo.HeightStopsSmallMuClosure:66: open LogicUnity.CrossRepo.DotWilkenHeight: 1 names left out
+LogicUnity.CrossRepo.HeightStopsSmallMuClosure:74: open LogicUnity.CrossRepo.HeightCoreThetaDichotomy: 1 names left out
+LogicUnity.CrossRepo.HeightStopsSmallMuClosure:79: open LogicUnity.CrossRepo.HeightChainIndexMuDichotomy left out
+LogicUnity.CrossRepo.HeightStopsSmallMuClosure:81: open LogicUnity.CrossRepo.HeightStopsBandPowerLaw left out
+LogicUnity.CrossRepo.HeightStopsSmallMuClosure:82: open LogicUnity.CrossRepo.HeightStopsUniformNextEpsLaw left out
+LogicUnity.CrossRepo.HeightStopsSmallMuClosure:84: open LogicUnity.CrossRepo.HeightWilkenRelativeTowerBridge left out
+LogicUnity.CrossRepo.HeightStopsSmallMuClosure:86: open LogicUnity.CrossRepo.HeightStopsChainTower left out
+LogicUnity.CrossRepo.HeightStopsSmallMuClosure:88: open LogicUnity.CrossRepo.DotWilkenBridgeSquareThreshold left out
+LogicUnity.CrossRepo.HeightStopsSmallMuClosure:94: open LogicUnity.CrossRepo.NativeMuFirstLevel: 2 names left out
+LogicUnity.CrossRepo.HeightStopsSmallMuClosure:97: open LogicUnity.CrossRepo.AnswerCoreChainFixed: 1 names left out
+LogicUnity.CrossRepo.HeightStopsSmallMuClosure:98: open LogicUnity.CrossRepo.RelativeEdgeStops: 1 names left out
+LogicUnity.CrossRepo.HeightStopsTerminalCaps:61: open LogicUnity.CrossRepo.DotWilkenHeightWilkenFixed left out
+LogicUnity.CrossRepo.HeightStopsTerminalCaps:63: open LogicUnity.CrossRepo.Wilken2021W84CorrectedGlobalKappaDepth left out
+LogicUnity.CrossRepo.HeightStopsTerminalCaps:64: open LogicUnity.CrossRepo.HeightCoreThetaDichotomy: 1 names left out
+LogicUnity.CrossRepo.HeightStopsTerminalCaps:67: open LogicUnity.CrossRepo.HeightTowerLocChains left out
+LogicUnity.CrossRepo.HeightThetaGammaZero:40: open LogicUnity.CrossRepo.RnGammaZero: 1 names left out
+LogicUnity.CrossRepo.HeightThetaGammaZero:42: open LogicUnity.CrossRepo.RnUnmarkedCore313: 1 names left out
+LogicUnity.CrossRepo.HeightWilkenPatternPlay:14: open RnSigmaBackAndForth left out
+LogicUnity.CrossRepo.HeightWilkenTraceBlocks:7: open HeightWilkenPattern: 5 names left out
+LogicUnity.CrossRepo.HeightWilkenTraceBound:19: open ConeWilkenCompare: 3 names left out
+LogicUnity.CrossRepo.HeightWilkenTraceBound:20: open ConeDownJointStack left out
+LogicUnity.CrossRepo.HeightWilkenTraceBound:70: open Proofs.N61: 1 names left out
+LogicUnity.CrossRepo.HeightWilkenTraceBound:71: open RnIndexOmegaOmega left out
+LogicUnity.CrossRepo.HeightWilkenTraceCompose:11: open HeightChainUpper: 2 names left out
+LogicUnity.CrossRepo.HeightWilkenTraceCompose:12: open RnChainVeblenCube left out
+LogicUnity.CrossRepo.HeightWilkenTraceDescriptor:5: open OriginalProblems.Patterns left out
+LogicUnity.CrossRepo.HeightWilkenTraceDescriptor:6: open HeightWilkenPattern left out
+LogicUnity.CrossRepo.HeightWilkenTraceDescriptor:10: variable {x y u v b c d e : O} left out (O)
+LogicUnity.CrossRepo.HeightWilkenTraceDescriptor:11: variable {t s r a z : Trace} left out (Trace)
+LogicUnity.CrossRepo.HeightWilkenTraceDescriptor:12: variable {R : Rows} left out (Rows)
+LogicUnity.CrossRepo.HeightWilkenTraceDescriptor:12: variable {A B : ℕ → O} left out (O)
+LogicUnity.CrossRepo.HeightWilkenTraceHeight:18: open HeightWilkenPattern: 1 names left out
+LogicUnity.CrossRepo.HeightWilkenTraceMinimal:12: open HeightChainUpper: 4 names left out
+LogicUnity.CrossRepo.HeightWilkenTraceMinimal:13: open RnChainVeblenCube left out
+LogicUnity.CrossRepo.HeightWilkenTraceMinimal:28: open RnUnmarkedCore313 left out
+LogicUnity.CrossRepo.HeightWilkenTraceMinimal:29: open HeightChainReachUpsilon left out
+LogicUnity.CrossRepo.HeightWitnessSplit:57: open LogicUnity.CrossRepo.RoadmapHeight: 1 names left out
+LogicUnity.CrossRepo.HeightWitnessSplit:61: open LogicUnity.CrossRepo.Wilken2021 left out
+LogicUnity.CrossRepo.LevelCore:8: open Proofs.Dec8 left out
+LogicUnity.CrossRepo.LineagesAnchor:12: open Proofs.N61 left out
+LogicUnity.CrossRepo.LineagesAnchor:13: open Alexander313.Carlson left out
+LogicUnity.CrossRepo.LineagesAnchor:14: open RnSerialCalibration left out
+LogicUnity.CrossRepo.LineagesAnchor:15: open RnAnFamily left out
+LogicUnity.CrossRepo.LineagesAnchor:16: open RnBeyondCore left out
+LogicUnity.CrossRepo.LineagesAnchor:16: open RnBeyondCoreOmegaPowOmega left out
+LogicUnity.CrossRepo.LineagesComparison:23: open RnBeyondCoreOmegaPowOmegaSq left out
+LogicUnity.CrossRepo.LineagesComparison:26: open Proofs.Dec5.F left out
+LogicUnity.CrossRepo.LineagesImage:11: open Proofs.N27 left out
+LogicUnity.CrossRepo.LineagesImage:12: open Alexander313.Carlson left out
+LogicUnity.CrossRepo.LineagesImage:13: open RnSerialCalibration left out
+LogicUnity.CrossRepo.LineagesImage:14: open RnAnFamily left out
+LogicUnity.CrossRepo.LineagesImage:15: open RnBeyondCore left out
+LogicUnity.CrossRepo.LineagesImage:15: open RnBeyondCoreOmegaPowOmega left out
+LogicUnity.CrossRepo.LineagesImage:21: open RnBeyondCoreOmegaPowOmegaSq left out
+LogicUnity.CrossRepo.LineagesImage:23: open RnII3Canonical313 left out
+LogicUnity.CrossRepo.LineagesImage:23: open RnGeneralCoreHierarchy left out
+LogicUnity.CrossRepo.LineagesImage:23: open HeightWilkenTrace left out
+LogicUnity.CrossRepo.LineagesImage:24: open Proofs.Dec5.F left out
+LogicUnity.CrossRepo.LineagesImage:25: open RnGeneralKappaRecursion left out
+LogicUnity.CrossRepo.NativeMuFirstLevel:322: open in left out
+LogicUnity.CrossRepo.NativeMuFirstLevel:324: open in left out
+LogicUnity.CrossRepo.NativeMuFirstLevel:326: open in left out
+LogicUnity.CrossRepo.NativeMuFirstLevel:328: open in left out
+LogicUnity.CrossRepo.NativeMuFirstLevel:330: open in left out
+LogicUnity.CrossRepo.NativeMuFirstLevel:332: open in left out
+LogicUnity.CrossRepo.NativeMuFirstLevelDischarge:171: open in left out
+LogicUnity.CrossRepo.NativeMuFirstLevelDischarge:173: open in left out
+LogicUnity.CrossRepo.NativeMuFirstLevelDischarge:175: open in left out
+LogicUnity.CrossRepo.NativeMuFirstLevelDischarge:177: open in left out
+LogicUnity.CrossRepo.NativeMuFirstLevelDischarge:179: open in left out
+LogicUnity.CrossRepo.NativeMuFirstLevelDischarge:181: open in left out
+LogicUnity.CrossRepo.NativeMuFirstLevelDischarge:183: open in left out
+LogicUnity.CrossRepo.NativeMuFirstLevelDischarge:185: open in left out
+LogicUnity.CrossRepo.NativeMuFirstLevelDischarge:187: open in left out
+LogicUnity.CrossRepo.NativeMuFirstLevelDischarge:189: open in left out
+LogicUnity.CrossRepo.O10Gain2Dialogue:7: open LogicUnity.CrossRepo.DeepRequests left out
+LogicUnity.CrossRepo.O10Gain2Dialogue:8: open LogicUnity.CrossRepo.O9Gain2 left out
+LogicUnity.CrossRepo.O11Gain2Iteration:5: open O10Gain2 left out
+LogicUnity.CrossRepo.O11Gain2Iteration:7: variable {T U : Cost} left out (Cost)
+LogicUnity.CrossRepo.O11Gain2Iteration:7: variable {P : Fam α} left out (Fam)
+LogicUnity.CrossRepo.O11Gain2Iteration:7: variable {L : Fam β} left out (Fam)
+LogicUnity.CrossRepo.O11Gain2Rules:6: open O10Gain2 left out
+LogicUnity.CrossRepo.O11Gain2Rules:11: variable {T U : Cost} left out (Cost)
+LogicUnity.CrossRepo.O11Gain2Rules:11: variable {P L : Fam α} left out (Fam)
+LogicUnity.CrossRepo.O13Gain2Caps:6: open O10Gain2 left out
+LogicUnity.CrossRepo.O13Gain2Caps:7: open O12Gain2 left out
+LogicUnity.CrossRepo.O6Gain2Trace:9: open LogicUnity.Lanes.OpusA left out
+LogicUnity.CrossRepo.OneRowCore:12: variable {a b : O} left out (O)
+LogicUnity.CrossRepo.R3CoreAgreement:56: open LogicUnity.CrossRepo.RnUnmarkedCore313: 1 names left out
+LogicUnity.CrossRepo.R3FirstBound:30: open LogicUnity.CrossRepo.RnFirstPairMinima left out
+LogicUnity.CrossRepo.RelativeBelowEpsilonCaps:24: open DotAnswerCoreWall: 1 names left out
+LogicUnity.CrossRepo.RelativeBelowEpsilonCaps:28: open LogicUnity.CrossRepo.DotWilkenHeight: 4 names left out
+LogicUnity.CrossRepo.RelativeChartHypBounded:42: open RelativeBelowEpsilon left out
+LogicUnity.CrossRepo.RelativeChartHypBounded:45: open RelativeRowTwoSmallIntervals: 1 names left out
+LogicUnity.CrossRepo.RelativeChartHypBounded:46: open RelativeOrderReductionChart left out
+LogicUnity.CrossRepo.RelativeChartHypBounded:47: open RelativeOrderReductionExpand left out
+LogicUnity.CrossRepo.RelativeChartHypBounded:49: open DotRelativeLocalCompletion left out
+LogicUnity.CrossRepo.RelativeChartHypBounded:50: open DotRelativeOrderReduction left out
+LogicUnity.CrossRepo.RelativeChartHypBounded:51: open RelativeWallWitness: 2 names left out
+LogicUnity.CrossRepo.RelativeEdgeStops:45: open RelativeBelowEpsilon left out
+LogicUnity.CrossRepo.RelativeEdgeStops:47: open RelativeWallWitness: 1 names left out
+LogicUnity.CrossRepo.RelativeEdgeStopsMu:30: open RelativeMuFirstLevel: 1 names left out
+LogicUnity.CrossRepo.RelativeEdgeStopsPure:35: open LogicUnity.CrossRepo.HeightStopsTerminalCaps left out
+LogicUnity.CrossRepo.RelativeEdgeStopsPure:37: open LogicUnity.CrossRepo.NativeMuFirstLevel left out
+LogicUnity.CrossRepo.RelativeEdgeStopsPure:38: open LogicUnity.CrossRepo.RnChainVeblenCube left out
+LogicUnity.CrossRepo.RelativeEdgeStopsPure:39: open LogicUnity.CrossRepo.AnswerCoreChainFixed left out
+LogicUnity.CrossRepo.RelativeKappaWallRecurrence:50: open RnKappaIndex: 1 names left out
+LogicUnity.CrossRepo.RelativeKappaWallRecurrence:52: open RnKappaRecursion: 3 names left out
+LogicUnity.CrossRepo.RelativeMuFirstLevel:74: open LogicUnity.CrossRepo.NativeMuFirstLevel: 3 names left out
+LogicUnity.CrossRepo.RelativeMuFirstLevel:77: open LogicUnity.CrossRepo.RelativeBelowEpsilonCaps left out
+LogicUnity.CrossRepo.RelativeRowTwoLaws:28: open LogicUnity.CrossRepo.RelativeMinShift left out
+LogicUnity.CrossRepo.RelativeWallWitnessWindow:27: open RelativeBelowEpsilon left out
+LogicUnity.CrossRepo.RnAdditiveComponents:82: open Proofs.Dec8 left out
+LogicUnity.CrossRepo.RnAdditiveComponents:83: open LogicUnity.CrossRepo.RnKappaIndex: 1 names left out
+LogicUnity.CrossRepo.RnAdditiveComponents:87: open LogicUnity.CrossRepo.RnKappaRecursion left out
+LogicUnity.CrossRepo.RnAdditiveComponents:90: open LogicUnity.CrossRepo.RnRowKComponents: 5 names left out
+LogicUnity.CrossRepo.RnAdditiveComponents:94: open LogicUnity.CrossRepo.R3FirstReduct left out
+LogicUnity.CrossRepo.RnAnFamilyLaws:28: open LogicUnity.CrossRepo.RnSerialCalibration left out
+LogicUnity.CrossRepo.RnAnFamilyLaws:29: open LogicUnity.CrossRepo.RnTopPointUnconditional left out
+LogicUnity.CrossRepo.RnAncestorSupply:20: open LogicUnity.TrackA left out
+LogicUnity.CrossRepo.RnAnswerCoreReduction:36: open LogicUnity.CrossRepo.RnUnmarkedCore313: 1 names left out
+LogicUnity.CrossRepo.RnAnswerCoreReduction:44: open LogicUnity.CrossRepo.DotCompilerSerialAll left out
+LogicUnity.CrossRepo.RnBeyondCoreOmegaPowOmega:47: open Proofs.N27 left out
+LogicUnity.CrossRepo.RnBeyondCoreOmegaPowOmega:47: open Proofs.N61 left out
+LogicUnity.CrossRepo.RnBeyondCoreOmegaPowOmega:49: open Alexander313.Wilken.PureRelations left out
+LogicUnity.CrossRepo.RnBeyondCoreOmegaPowOmega:51: open LogicUnity.CrossRepo.R3FirstReduct left out
+LogicUnity.CrossRepo.RnBeyondCoreOmegaPowOmega:52: open LogicUnity.CrossRepo.R3FirstBound left out
+LogicUnity.CrossRepo.RnBeyondCoreOmegaPowOmega:53: open LogicUnity.CrossRepo.R3CoreAgreement left out
+LogicUnity.CrossRepo.RnBeyondCoreOmegaPowOmega:54: open LogicUnity.CrossRepo.RnKappaIndex left out
+LogicUnity.CrossRepo.RnBeyondCoreOmegaPowOmega:56: open LogicUnity.CrossRepo.RnSerialCalibration left out
+LogicUnity.CrossRepo.RnBeyondCoreOmegaPowOmega:58: open LogicUnity.CrossRepo.RnAnFamily left out
+LogicUnity.CrossRepo.RnBeyondCoreOmegaPowOmega:59: open LogicUnity.CrossRepo.RnUnmarkedCore313 left out
+LogicUnity.CrossRepo.RnBeyondCoreOmegaPowOmega:61: open LogicUnity.CrossRepo.RnNu left out
+LogicUnity.CrossRepo.RnBeyondCoreOmegaPowOmega:62: open LogicUnity.CrossRepo.RnTopPointUnconditional left out
+LogicUnity.CrossRepo.RnBeyondCoreOmegaPowOmega:63: open LogicUnity.CrossRepo.RnSharedExact left out
+LogicUnity.CrossRepo.RnBeyondCoreOmegaPowOmega:76: open LogicUnity.CrossRepo.RnBeyondCore left out
+LogicUnity.CrossRepo.RnCanonicalOrderTypeLaws:41: open LogicUnity.CrossRepo.RnAnFamily left out
+LogicUnity.CrossRepo.RnCarlson2016BasicLemmasDeferred:39: open LogicUnity.CrossRepo.RnRowKComponents left out
+LogicUnity.CrossRepo.RnCarlson2016Part1Sec2:1070: open R1Calculator left out
+LogicUnity.CrossRepo.RnCarlsonWilkenTracking:60: open Alexander313.Carlson left out
+LogicUnity.CrossRepo.RnCarlsonWilkenTracking:61: open Alexander313.Wilken.PureRelations left out
+LogicUnity.CrossRepo.RnCarlsonWilkenTracking:62: open Alexander313.Wilken.PureRelations.SuccessorCriterion left out
+LogicUnity.CrossRepo.RnCarlsonWilkenTracking:64: open LogicUnity.CrossRepo.R3FirstLaws left out
+LogicUnity.CrossRepo.RnCarlsonWilkenTracking:65: open LogicUnity.CrossRepo.R3FirstBound left out
+LogicUnity.CrossRepo.RnCarlsonWilkenTracking:69: open LogicUnity.CrossRepo.RnAnFamily left out
+LogicUnity.CrossRepo.RnCarlsonWilkenTracking:70: open LogicUnity.CrossRepo.RnBeyondCoreOmegaPowOmega left out
+LogicUnity.CrossRepo.RnCategoricity:45: open OriginalProblems.Patterns left out
+LogicUnity.CrossRepo.RnCategoricity:2406: open R1Calculator left out
+LogicUnity.CrossRepo.RnChainVeblenCube:44: open Alexander313.Carlson left out
+LogicUnity.CrossRepo.RnChainVeblenCube:50: open LogicUnity.CrossRepo.RnCanonicalValueLimit left out
+LogicUnity.CrossRepo.RnChainVeblenCube:52: open LogicUnity.CrossRepo.RnEncoderCore left out
+LogicUnity.CrossRepo.RnChainVeblenCube:53: open LogicUnity.CrossRepo.RnIndexOmegaOmega left out
+LogicUnity.CrossRepo.RnChainVeblenCube:56: open LogicUnity.CrossRepo.RnUnmarkedCore313 left out
+LogicUnity.CrossRepo.RnCodedMinima:24: open LogicUnity.CrossRepo.RnTopTargetMinima left out
+LogicUnity.CrossRepo.RnCodedMinima:26: open Proofs.N56 left out
+LogicUnity.CrossRepo.RnCompositionalComparison:17: open LogicUnity.CrossRepo.RnCompositionalSource left out
+LogicUnity.CrossRepo.RnCompositionalComparison:18: open LogicUnity.CrossRepo.RnExtentGap left out
+LogicUnity.CrossRepo.RnCompositionalComparison:331: open LogicUnity.CrossRepo.RnFirstPairMinima left out
+LogicUnity.CrossRepo.RnCompositionalComparison:333: open LogicUnity.CrossRepo.RnUnitWrapping left out
+LogicUnity.CrossRepo.RnCoreBoundEpsilonClosure:54: open LogicUnity.CrossRepo.RnVeblenOmega left out
+LogicUnity.CrossRepo.RnCoreBoundEpsilonClosure:55: open LogicUnity.CrossRepo.RnGammaZero left out
+LogicUnity.CrossRepo.RnCoreBoundEpsilonClosure:56: open LogicUnity.CrossRepo.RnSmallVeblenOrdinal left out
+LogicUnity.CrossRepo.RnDepthTwoBound:24: open LogicUnity.CrossRepo.RnWilkenLandmarksSibling left out
+LogicUnity.CrossRepo.RnDepthTwoBound:25: open LogicUnity.CrossRepo.RnNest left out
+LogicUnity.CrossRepo.RnDepthTwoPatterns:23: open LogicUnity.CrossRepo.RnWilkenLandmarksSibling left out
+LogicUnity.CrossRepo.RnEpsilonLowerBound:19: open LogicUnity.CrossRepo.RnCorrespondenceCap left out
+LogicUnity.CrossRepo.RnEpsilonLowerBound:19: open LogicUnity.CrossRepo.RnExtentGap left out
+LogicUnity.CrossRepo.RnExtentContinuity:23: open OriginalProblems.Patterns left out
+LogicUnity.CrossRepo.RnExtentContinuity:26: open LogicUnity.CrossRepo.RnCorrespondenceCap left out
+LogicUnity.CrossRepo.RnExtentContinuity:27: open LogicUnity.CrossRepo.RnExtentGap left out
+LogicUnity.CrossRepo.RnExtentGap:23: open LogicUnity.CrossRepo.RnCorrespondenceCap left out
+LogicUnity.CrossRepo.RnExtentSuccessor:139: open LogicUnity.TrackA.Raw left out
+LogicUnity.CrossRepo.RnFirstPairMinima:19: open LogicUnity.TrackA left out
+LogicUnity.CrossRepo.RnFirstPairMinima:23: open LogicUnity.CrossRepo.RnAncestorSupply left out
+LogicUnity.CrossRepo.RnGapReduction:25: open LogicUnity.CrossRepo.RnLowChains left out
+LogicUnity.CrossRepo.RnGapReduction:26: open LogicUnity.CrossRepo.RnExtentContinuity left out
+LogicUnity.CrossRepo.RnGeneralCarlsonRecurrence:66: open LogicUnity.CrossRepo.RnKappaIndex: 1 names left out
+LogicUnity.CrossRepo.RnGeneralCarlsonRecurrence:77: open LogicUnity.CrossRepo.RnGeneralCoreHierarchy: 1 names left out
+LogicUnity.CrossRepo.RnGeneralCoreHierarchy:52: open LogicUnity.CrossRepo.RnEncoderRawBLP left out
+LogicUnity.CrossRepo.RnGeneralCoreHierarchy:53: open LogicUnity.CrossRepo.RnKappaRecursion: 1 names left out
+LogicUnity.CrossRepo.RnGeneralKappaRecursion:44: open LogicUnity.CrossRepo.RnKappaRecursion: 4 names left out
+LogicUnity.CrossRepo.RnGeneralWallShiftKappa:35: open LogicUnity.CrossRepo.RnRowKComponents left out
+LogicUnity.CrossRepo.RnIndexCalibrationEpsilon:33: open LogicUnity.CrossRepo.RnEncoderCore left out
+LogicUnity.CrossRepo.RnIndexOmegaOmega:52: open LogicUnity.CrossRepo.RnEncoderUnitForest left out
+LogicUnity.CrossRepo.RnIndexOmegaOmega:53: open LogicUnity.CrossRepo.RnEncoderFamilies left out
+LogicUnity.CrossRepo.RnIndexOmegaOmega:55: open LogicUnity.CrossRepo.RnDepthTwo left out
+LogicUnity.CrossRepo.RnIndexOmegaOmega:57: open LogicUnity.CrossRepo.RnSigmaOmegaOmega left out
+LogicUnity.CrossRepo.RnKappaIndexValue:34: open LogicUnity.CrossRepo.RnEncoderUnitForest left out
+LogicUnity.CrossRepo.RnKappaRecursion:58: open LogicUnity.CrossRepo.RnUnmarkedCore313: 1 names left out
+LogicUnity.CrossRepo.RnKappaRecursion:63: open LogicUnity.CrossRepo.RnIndexOmegaOmega left out
+LogicUnity.CrossRepo.RnKappaRecursion:65: open LogicUnity.CrossRepo.RnBeyondCore left out
+LogicUnity.CrossRepo.RnKruskalCover:38: open LogicUnity.TrackA left out
+LogicUnity.CrossRepo.RnKruskalCover:39: open LogicUnity.CrossRepo.RnUnitWrapping left out
+LogicUnity.CrossRepo.RnKruskalCover:40: open LogicUnity.CrossRepo.RnCompositionalSource left out
+LogicUnity.CrossRepo.RnKruskalCover:41: open LogicUnity.CrossRepo.RnCompositionalCode left out
+LogicUnity.CrossRepo.RnKruskalCover:43: open LogicUnity.CrossRepo.RnSharedRootCode left out
+LogicUnity.CrossRepo.RnKruskalCover:45: open LogicUnity.CrossRepo.RnCrossBlockSource left out
+LogicUnity.CrossRepo.RnLimitIterationCode:19: open LogicUnity.TrackA left out
+LogicUnity.CrossRepo.RnLimitIterationCode:26: open LogicUnity.CrossRepo.RnLimitIterationSource left out
+LogicUnity.CrossRepo.RnLimitRowCode:25: open LogicUnity.TrackA left out
+LogicUnity.CrossRepo.RnLimitRowCode:30: open LogicUnity.CrossRepo.RnFirstPairMinima left out
+LogicUnity.CrossRepo.RnLimitRowMinima:24: open LogicUnity.CrossRepo.RnSerialMinima left out
+LogicUnity.CrossRepo.RnLowChains:18: open R1Calculator.PureR1 left out
+LogicUnity.CrossRepo.RnLowChains:18: open LogicUnity.TrackA left out
+LogicUnity.CrossRepo.RnLowChains:19: open LogicUnity.CrossRepo.RnExtentGap left out
+LogicUnity.CrossRepo.RnLowChains:19: open LogicUnity.CrossRepo.RnCorrespondenceCap left out
+LogicUnity.CrossRepo.RnNestLemma:41: open LogicUnity.CrossRepo.RnWilkenLandmarksSibling left out
+LogicUnity.CrossRepo.RnNuCopies:8: open LogicUnity.CrossRepo.RnTopPointUnconditional left out
+LogicUnity.CrossRepo.RnNuCopies:9: open LogicUnity.CrossRepo.RnSharedExact left out
+LogicUnity.CrossRepo.RnNuCopies:10: open LogicUnity.CrossRepo.RnKappaIndex left out
+LogicUnity.CrossRepo.RnNuCopies:11: open LogicUnity.CrossRepo.RnAnFamily left out
+LogicUnity.CrossRepo.RnNuCopies:13: open LogicUnity.CrossRepo.RnSigmaOmegaBound left out
+LogicUnity.CrossRepo.RnNuCopies:14: open LogicUnity.CrossRepo.RnWilkenLandmarksSibling left out
+LogicUnity.CrossRepo.RnNuCopies:24: open Alexander313.Wilken.PureRelations: 2 names left out
+LogicUnity.CrossRepo.RnNuShift:10: open LogicUnity.CrossRepo.RnKappaIndex left out
+LogicUnity.CrossRepo.RnNuShift:11: open LogicUnity.CrossRepo.RnAnFamily left out
+LogicUnity.CrossRepo.RnNuShift:13: open LogicUnity.CrossRepo.RnSigmaOmegaBound left out
+LogicUnity.CrossRepo.RnNuShift:14: open LogicUnity.CrossRepo.RnWilkenLandmarksSibling left out
+LogicUnity.CrossRepo.RnPatternWQODichotomy:49: open LogicUnity.CrossRepo.RnKappaIndex left out
+LogicUnity.CrossRepo.RnRespectingForestWQO:49: open LogicUnity.CrossRepo.RnKappaIndex left out
+LogicUnity.CrossRepo.RnRow1Exactness:35: open LogicUnity.CrossRepo.RnFiniteDiagramCap left out
+LogicUnity.CrossRepo.RnRow1Exactness:36: open Proofs.N61 left out
+LogicUnity.CrossRepo.RnRowKComponents:52: open Alexander313.Carlson left out
+LogicUnity.CrossRepo.RnRowKComponents:54: open LogicUnity.CrossRepo.R3FirstBound left out
+LogicUnity.CrossRepo.RnRowKComponents:56: open LogicUnity.CrossRepo.RnCarlsonWilkenTracking: 5 names left out
+LogicUnity.CrossRepo.RnRowKComponents:60: open LogicUnity.CrossRepo.RnBeyondCoreOmegaFork left out
+LogicUnity.CrossRepo.RnRowKComponents:61: open LogicUnity.CrossRepo.RnBeyondCoreOmegaMulTwo left out
+LogicUnity.CrossRepo.RnSharedExactShift:34: open LogicUnity.CrossRepo.RnAnFamily left out
+LogicUnity.CrossRepo.RnSharpGammaZero:53: open LogicUnity.CrossRepo.RnGammaZero: 2 names left out
+LogicUnity.CrossRepo.RnSharpGammaZero:61: open LogicUnity.CrossRepo.RnSharpWilkenLandmarks: 3 names left out
+LogicUnity.CrossRepo.RnSharpWilkenLandmarks:52: open LogicUnity.CrossRepo.RnSigmaRefutation left out
+LogicUnity.CrossRepo.RnSigmaBackAndForth:56: open LogicUnity.CrossRepo.R3FirstLaws left out
+LogicUnity.CrossRepo.RnSigmaBackAndForth:58: open LogicUnity.CrossRepo.RnGeneralCoreHierarchy left out
+LogicUnity.CrossRepo.RnSigmaBackAndForth:1697: open LogicUnity.CrossRepo.RnFirstPairWitness left out
+LogicUnity.CrossRepo.RnSigmaBackAndForth:1698: open LogicUnity.CrossRepo.RnFirstPairMinima left out
+LogicUnity.CrossRepo.RnSigmaBackAndForth:1699: open LogicUnity.CrossRepo.RnGeneralCoreHierarchy left out
+LogicUnity.CrossRepo.RnSigmaBackAndForth:1700: open R1Calculator left out
+LogicUnity.CrossRepo.RnSigmaBackAndForth:2020: open LogicUnity.CrossRepo.R3FirstLaws left out
+LogicUnity.CrossRepo.RnSigmaBackAndForth:2250: open R1Calculator left out
+LogicUnity.CrossRepo.RnSigmaExactUnconditional:30: open LogicUnity.CrossRepo.RnSerialCalibration left out
+LogicUnity.CrossRepo.RnSigmaExactUnconditional:31: open LogicUnity.CrossRepo.RnTopPointUnconditional left out
+LogicUnity.CrossRepo.RnSigmaExactUnconditional:32: open LogicUnity.CrossRepo.RnSharedExact left out
+LogicUnity.CrossRepo.RnSigmaExactUnconditional:33: open LogicUnity.CrossRepo.RnRootsEps left out
+LogicUnity.CrossRepo.RnSigmaExactUnconditional:34: open LogicUnity.CrossRepo.RnFirstPairWitness left out
+LogicUnity.CrossRepo.RnSigmaExactUnconditional:2147: open LogicUnity.CrossRepo.RnCanonicalValueLimit left out
+LogicUnity.CrossRepo.RnSigmaExactUnconditional:2148: open LogicUnity.CrossRepo.RnEncoderCore left out
+LogicUnity.CrossRepo.RnSigmaExactUnconditional:2149: open LogicUnity.CrossRepo.RnEncoderUnitForest left out
+LogicUnity.CrossRepo.RnSigmaExactUnconditional:2150: open LogicUnity.CrossRepo.RnEncoderFamilies left out
+LogicUnity.CrossRepo.RnSigmaExactUnconditional:2151: open LogicUnity.CrossRepo.RnKappaIndex left out
+LogicUnity.CrossRepo.RnSigmaOmegaBound:48: open LogicUnity.CrossRepo.RnSigmaIntervening left out
+LogicUnity.CrossRepo.RnSigmaOmegaBound:49: open LogicUnity.CrossRepo.RnCanonicalValueLimit left out
+LogicUnity.CrossRepo.RnSigmaOmegaBound:50: open LogicUnity.CrossRepo.RnAllRowCore313 left out
+LogicUnity.CrossRepo.RnSigmaOmegaBound:52: open LogicUnity.CrossRepo.RnSigmaRefutation left out
+LogicUnity.CrossRepo.RnSigmaOmegaBound:53: open LogicUnity.CrossRepo.RnSerialCalibration left out
+LogicUnity.CrossRepo.RnSigmaOmegaBound:54: open LogicUnity.CrossRepo.RnHardWall left out
+LogicUnity.CrossRepo.RnSignedWallLemma:58: open LogicUnity.CrossRepo.RnGeneralKappaRecursion: 1 names left out
+LogicUnity.CrossRepo.RnTopPoint:36: open LogicUnity.CrossRepo.RnCorrespondenceCap left out
+LogicUnity.CrossRepo.RnTopTargetMinima:23: open LogicUnity.CrossRepo.RnExtentGap left out
+LogicUnity.CrossRepo.RnTopTargetMinima:24: open LogicUnity.CrossRepo.RnUnitWrapping left out
+LogicUnity.CrossRepo.RnUnitWrapping:23: open LogicUnity.TrackA left out
+LogicUnity.CrossRepo.RnUnitWrapping:26: open LogicUnity.CrossRepo.RnExtentGap left out
+LogicUnity.CrossRepo.RnUnmarkedCore313:33: open LogicUnity.CrossRepo.RnHardWall: 1 names left out
+LogicUnity.CrossRepo.RnVeblenOmega:35: open Proofs.N61 left out
+LogicUnity.CrossRepo.RnVeblenOmega:36: open Alexander313.Carlson left out
+LogicUnity.CrossRepo.RnVeblenOmega:37: open LogicUnity.CrossRepo.RnDepthTwo left out
+LogicUnity.CrossRepo.RnVeblenOmega:39: open LogicUnity.CrossRepo.RnKappaIndex left out
+LogicUnity.CrossRepo.RnVeblenOmega:40: open LogicUnity.CrossRepo.RnCanonicalValueLimit left out
+LogicUnity.CrossRepo.RnVeblenOmega:41: open LogicUnity.CrossRepo.RnEncoderCore left out
+LogicUnity.CrossRepo.RnVeblenOmega:42: open LogicUnity.CrossRepo.RnAllRowCore313 left out
+LogicUnity.CrossRepo.RnVeblenOmega:43: open LogicUnity.CrossRepo.RnCodedMinima left out
+LogicUnity.CrossRepo.RnVeblenOmega:44: open LogicUnity.CrossRepo.RnSigmaRefutation left out
+LogicUnity.CrossRepo.RnWilken2007SkolemHull:38: open Proofs.Dec8 left out
+LogicUnity.CrossRepo.RnWilken2007SkolemHull:41: open LogicUnity.CrossRepo.RnAdditiveComponents: 2 names left out
+LogicUnity.CrossRepo.RnWilken2007SkolemHull:44: open LogicUnity.CrossRepo.Wilken2021 left out
+LogicUnity.CrossRepo.RnWilken2018Independence:61: open Proofs.N27 left out
+LogicUnity.CrossRepo.RnWilken2018Independence:63: open LogicUnity.CrossRepo.RnKruskalCover left out
+LogicUnity.CrossRepo.RnWilken2018Independence:64: open LogicUnity.CrossRepo.RnUnmarkedCore313 left out
+LogicUnity.CrossRepo.RnWilken2018Independence:66: open LogicUnity.CrossRepo.RnCanonicalOrderTypeLaws left out
+LogicUnity.CrossRepo.RnWilken2018Independence:68: open LogicUnity.CrossRepo.RnCanonicalValueLimit left out
+LogicUnity.CrossRepo.RnWilken2018Independence:69: open LogicUnity.CrossRepo.RnKappaIndex left out
+LogicUnity.CrossRepo.RnWilken2018Independence:70: open LogicUnity.CrossRepo.RnKappaRecursion left out
+LogicUnity.CrossRepo.RnWilken2018Independence:73: open LogicUnity.CrossRepo.RnSerialCalibration left out
+LogicUnity.CrossRepo.RnWilken2018Independence:74: open LogicUnity.CrossRepo.RnSmallVeblenOrdinal left out
+LogicUnity.CrossRepo.RnWilken2018Independence:75: open LogicUnity.Lanes.AstraA6 left out
+LogicUnity.CrossRepo.RnWilken2018Independence:874: open R1Calculator left out
+LogicUnity.CrossRepo.RnWilkenLandmarksSibling:38: open LogicUnity.CrossRepo.RnLimitIterationCode left out
+LogicUnity.CrossRepo.RnWilkenLandmarksSibling:39: open LogicUnity.CrossRepo.RnSerialCalibration left out
+LogicUnity.CrossRepo.RnWilkenLandmarksSibling:40: open LogicUnity.CrossRepo.RnKappaIndex left out
+LogicUnity.CrossRepo.RnWrappingMinima:22: open LogicUnity.CrossRepo.RnUnitWrapping left out
+LogicUnity.CrossRepo.RnWrappingMinima:23: open LogicUnity.CrossRepo.RnAncestorSupply left out
+LogicUnity.CrossRepo.RnWrappingMinima:24: open LogicUnity.CrossRepo.RnFirstPairMinima left out
+LogicUnity.CrossRepo.RoadCompensOneMin:24: open RnWilken2007SkolemHull: 1 names left out
+LogicUnity.CrossRepo.RoadCompensOneWorld:22: open RnWilken2007SkolemHull: 1 names left out
+LogicUnity.CrossRepo.RoadCoreGenBack:15: open RoadFree: 2 names left out
+LogicUnity.CrossRepo.RoadCoreGenList:15: open RoadFree: 5 names left out
+LogicUnity.CrossRepo.RoadPatMatCovFin:16: open Two left out
+LogicUnity.CrossRepo.RoadPatMatCovFin:185: variable (hM : H (Anc a 1) (Anc a 2) [] (List.range (L + 1))) left out (H)
+LogicUnity.CrossRepo.RoadPatOrdTrans:17: open Proofs.N27 left out
+LogicUnity.CrossRepo.RoadPatOrdTrans:18: open Proofs.N61 left out
+LogicUnity.CrossRepo.RoadPatOrdTrans:19: open LogicUnity.CrossRepo.RnSerialCalibration left out
+LogicUnity.CrossRepo.RoadPatOrdTrans:20: open LogicUnity.CrossRepo.RnFirstPairWitness left out
+LogicUnity.CrossRepo.RoadPatOrdTrans:21: open LogicUnity.CrossRepo.RnAllRowCore313 left out
+LogicUnity.CrossRepo.RoadStrength:20: open Proofs.N27 left out
+LogicUnity.CrossRepo.RoadStrength:20: open PatMat left out
+LogicUnity.CrossRepo.RoadStrength:193: open RoadWalls3Patterns left out
+LogicUnity.CrossRepo.RoadStrength:195: variable {A B : Mx 3} left out (Mx)
+LogicUnity.CrossRepo.RoadWalls3CoreGap:63: variable (g : Gap R n a b) left out (Gap)
+LogicUnity.CrossRepo.RoadWalls3CoreGap:63: variable (hC : EveryFinsetHasIsoCopyN R n) left out (EveryFinsetHasIsoCopyN)
+LogicUnity.CrossRepo.RoadWalls3EpsLaw:23: open Walls3LocalizedIsoReflection left out
+LogicUnity.CrossRepo.RoadWalls3EpsLaw:24: open Walls3LaneMin1Source left out
+LogicUnity.CrossRepo.RoadWalls3FirstRoof:15: open Proofs.N27 left out
+LogicUnity.CrossRepo.RoadWalls3FirstRoof:16: open RnSignedWallLemma left out
+LogicUnity.CrossRepo.RoadWalls3FirstRoof:16: open RnGeneralCoreHierarchy left out
+LogicUnity.CrossRepo.RoadWalls3FirstRoof:16: open RnGeneralKappaRecursion left out
+LogicUnity.CrossRepo.RoadWalls3FirstRoof:17: open RnGeneralWallShiftKappa left out
+LogicUnity.CrossRepo.RoadWalls3FirstRoof:17: open DotWallsPositiveCode left out
+LogicUnity.CrossRepo.RoadWalls3FirstRoof:17: open RnGeneralCarlsonRecurrence left out
+LogicUnity.CrossRepo.RoadWalls3FirstRoof:18: open LogicUnity.CrossRepo.RnSerialCalibration left out
+LogicUnity.CrossRepo.RoadWalls3FirstRoof:19: open LogicUnity.CrossRepo.RnKappaIndex left out
+LogicUnity.CrossRepo.RoadWalls3FirstRoof:20: open LogicUnity.CrossRepo.R3FirstReduct left out
+LogicUnity.CrossRepo.RoadWalls3FirstRoof:21: open LogicUnity.CrossRepo.R3CoreAgreement left out
+LogicUnity.CrossRepo.RoadWalls3FirstRoof:22: open Walls3GlobalBoundBarrier left out
+LogicUnity.CrossRepo.RoadWalls3FirstRoof:22: open Walls3MulOmegaPowOmega left out
+LogicUnity.CrossRepo.RoadWalls3FirstRoof:22: open Walls3CaseBElimination left out
+LogicUnity.CrossRepo.RoadWalls3FirstRoof:22: open Walls3OmegaPowOmegaClosure left out
+LogicUnity.CrossRepo.RoadWalls3FirstRoof:23: open Walls3Complete3pt4ptElimination left out
+LogicUnity.CrossRepo.RoadWalls3FirstRoof:24: open DotWalls3Transfinite left out
+LogicUnity.CrossRepo.RoadWalls3LawBelow:21: open DotWalls3Transfinite: 1 names left out
+LogicUnity.CrossRepo.Walls3AbsorptionIsoReflection:71: open LogicUnity.CrossRepo.Walls3MinCardAnatomy: 1 names left out
+LogicUnity.CrossRepo.Walls3GeneralCofinalReflection:62: open Walls3OpusCoveringReflection left out
+LogicUnity.CrossRepo.Walls3GlobalBoundBarrier:52: open R3FirstReduct left out
+LogicUnity.CrossRepo.Walls3IsominimalCore:52: open R3FirstReduct left out
+LogicUnity.CrossRepo.Walls3LaneMin1Source:29: open LogicUnity.CrossRepo.Walls3CaseBElimination left out
+LogicUnity.CrossRepo.Walls3LeastMin1Reach:85: open LogicUnity.CrossRepo.Walls3MaxIsoCoreLift left out
+LogicUnity.CrossRepo.Walls3LocalizedIsoReflection:66: open LogicUnity.CrossRepo.Walls3OpusCoveringReflection left out
+LogicUnity.CrossRepo.Walls3Min1ShiftBarrier:59: open LogicUnity.CrossRepo.R3FirstReduct left out
+LogicUnity.CrossRepo.Walls3Min1ShiftBarrier:63: open LogicUnity.CrossRepo.RnBeyondCore left out
+LogicUnity.CrossRepo.Walls3OmegaPowOmegaClosure:76: open LogicUnity.CrossRepo.Walls3MaxIsoCoreLift left out
+LogicUnity.CrossRepo.Walls3PointwiseLeastIso:67: open LogicUnity.CrossRepo.Walls3MaxIsoCoreLift left out
+LogicUnity.CrossRepo.Walls3PointwiseLeastIso:72: open LogicUnity.CrossRepo.Walls3SignedMinTopAnatomy left out
+LogicUnity.CrossRepo.Walls3PureBlockReduction:52: open R3FirstReduct left out
+LogicUnity.CrossRepo.Wilken2021R2Bridge:30: open Alexander313.Carlson left out
+LogicUnity.Lanes.AstraA.Pending:5: open LogicUnity.TrackA.Raw left out
+LogicUnity.Lanes.AstraA.Pending:5: open U5 left out
+LogicUnity.Lanes.AstraA3.Syntax:5: open LogicUnity.TrackA left out
+LogicUnity.Lanes.AstraA3.Syntax:5: open LogicUnity.TrackA.Raw left out
+LogicUnity.TrackA.MarkerHier:107: variable (hg : ∀ t, IsLeast (FPc o t) (g t)) left out (FPc)
+LogicUnity.TrackA.RawTransfer:29: open U3 left out
+Proofs.Dec8.IV6BandTerms:6: open Proofs.N61 left out
+Proofs.Dec8.IV6BandTerms:6: open Proofs.N27 left out
+Proofs.Dec8.IV6PolynomialMultiplier:7: open Proofs.N27 left out
+Proofs.Dec8.IV6ScaleShortening:6: open Proofs.N61 left out
+Proofs.Dec8.IV6ScaleShortening:6: open Proofs.N27 left out
+Proofs.N61.DiagramRecursion:17: open Proofs.N27 left out
+Proofs.N61.FiniteCodeExtensions:7: open Proofs.N27 left out
+Proofs.N61.InitialConservativity:6: open Proofs.N27 left out
+Proofs.N61.MixedAdmission:5: open OriginalProblems.Patterns left out
+Proofs.N61.MixedAdmission:6: open Proofs.N56 left out
+Proofs.N61.MixedEncode:7: open OriginalProblems.Patterns left out
+Proofs.N61.MixedEncode:7: open Proofs.N27 left out
+Proofs.N61.PureInitial:6: open Proofs.N27 left out
+Proofs.N61.StarDecoder:6: open OriginalProblems.Patterns left out
+Proofs.N61.StarDecoder:7: open Proofs.N33 left out
+Proofs.N61.UniformPureGames:6: open Proofs.N27 left out

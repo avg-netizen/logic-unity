@@ -23,7 +23,7 @@ The first two theorems are in `Selected/OrderThree.lean` and `Selected/Strength.
 - `TwoRows` in `RoadStrengthPlain`: the standard matrices with at most two rows have order type 1^∞ (Wilken's ordinal).
 - `WallsEnumerated` and `WallLaw` in `RoadOrderThreePlain`: the enumeration of the hard walls of R₃, longer than Γ₀, and a law for it.
 
-They were proved in the larger development and left out here because of their length. The introductions of these two files still say that everything is proved; that refers to the larger development. `results_iff_twoRows` and `results_iff_wallsEnumerated_wallLaw` show that nothing else is missing.
+They were proved in the larger development and left out here because of their length. A complete version, with these three and a fifth theorem (793 files), is in `full/project` beside this directory. The introductions of these two files still say that everything is proved; that refers to the larger development. `results_iff_twoRows` and `results_iff_wallsEnumerated_wallLaw` show that nothing else is missing.
 
 ## Build and check
 
@@ -61,8 +61,8 @@ All files were written by language models:
 | Claude Opus 5.5 | 7 |
 | Claude Fable 5.2 | 5 |
 | Codex | 1: `Walls3CoverRepair` |
-| GPT-6.3 Astra in Codex | 1: `LevelCore` |
 | Dot | 1: `DotWallsPositiveCode` |
+| GPT-6.3 Astra in Codex | 1: `LevelCore` |
 | no record | 1: `RnFiniteDiagramCap` |
 | Claude Opus 5.6, new files | 2 |
 
