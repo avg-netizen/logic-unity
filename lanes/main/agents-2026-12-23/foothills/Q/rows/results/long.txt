@@ -1,0 +1,12 @@
+L=9 J=2 K=10: 299462 words, 51966 ranks; not down 0, left out 0, unstable 0
+L=6 J=6 K=6: 153147 words, 59628 ranks; not down 0, left out 0, unstable 0
+L=7 J=4 K=7: 258487 words, 79665 ranks; not down 0, left out 0, unstable 0
+Traceback (most recent call last):
+  File "/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/foothills/Q/rows/rowrank.py", line 82, in nf
+  File "/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/foothills/Q/rows/rowrank.py", line 82, in <genexpr>
+object address  : 0x7f13f7b2dea0
+object refcount : 3
+object type     : 0x7f13f858f9e0
+object type name: MemoryError
+object repr     : MemoryError()
+lost sys.stderr
