@@ -1,0 +1,12 @@
+[None, 1] 62040 words; differ: 0
+[None, 0] 62040 words; differ: 0
+[None, 1, 1] 26607 words; differ: 0
+[None, 0, 1] 26607 words; differ: 0
+[None, None, 1] 26607 words; differ: 0
+[None, None, 0] 26607 words; differ: 0
+[None, None, 1, 1] 6045 words; differ: 0
+[None, None, 0, 1] 6045 words; differ: 0
+[None, None, 1, 0] 6045 words; differ: 0
+[None, None, None, 1] 6045 words; differ: 0
+[None, 1, 0, 1] 6045 words; differ: 0
+[None, 0, 1, 1] 6045 words; differ: 0
