@@ -12,7 +12,10 @@ Setting: a set `A` with an operation, acting on a linear order `K` by monotone m
 
 `no_bounded_chain_iff`: if `K` is well-ordered, then there are no bounded chains if and only if
 `Bounded` is reflected by the operation: a bound `δ` for `a * b` gives a bound `ε` for `b` with
-`act a ε ≤ δ`. For elementary embeddings this is one instance of elementarity.
+`act a ε ≤ δ`. For embeddings of a limit rank `V_λ` a chain is no element of `V_λ`, so the condition
+is not an instance of elementarity on `V_λ`; it is one for embeddings that also respect `Σ¹₁`
+statements over `V_λ`. The known proof from the weaker hypothesis (R. Dougherty, in P. Dehornoy's
+chapter of the Handbook of Set Theory, Lemma 1.30) uses a local measure instead.
 -/
 
 namespace LogicUnity.FoothillOneFunction

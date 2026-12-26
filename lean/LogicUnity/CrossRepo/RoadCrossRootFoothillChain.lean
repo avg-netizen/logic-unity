@@ -11,6 +11,9 @@ A toy setting of its own: a set `A` with one operation, an action on a linear or
 greatest element (`⊤` = "no critical point"), a critical point for each element, and an agreement
 relation `agree γ x y` ("`x` and `y` agree below `γ`"). The laws are those that elementary
 embeddings of a limit rank satisfy; here they are assumptions, and no embedding is used.
+Close to known results: for Laver tables the bound is the classical one, and J. Van Name,
+*Generalizations of Laver tables* (arXiv 1812.02761), Proposition 3.19, has the termination for
+permutative left distributive systems with finitely many critical points.
 
 * `crit_ne_of_le`: in a chain `a (n+1) = a n * b n` a critical point `κ < ⊤` that is a maximum of
   the stretch from `m` to `n` does not occur at both ends.
