@@ -233,8 +233,9 @@ One round, reports by 06:45; order: `foothills/BRIEF.md`. The five steps under "
 | B | outpost 18: does less reach never give more rank; with it the upper half of "only the number of unlimited jumps counts" | `foothills/B` | running since 06:36 |
 | A | trees in place of words, one kind of node, copy up to an ancestor: what does an endless run leave behind; then rank bounds from factorisations into Lyndon words | `foothills/N` | running since 06:41 |
 | D | new region R, nested collapses with a finite system on top: the size from n and the table; link to lanes B and E | `foothills/R` | running since 06:41 |
-| F | two universal quantifiers over points: safe or not; then the two undecided lines of the list | `foothills/P` | running since 06:43 |
+| F | two universal quantifiers over points: safe or not; then the two undecided lines of the list | `foothills/P` | done 06:51: **two universal quantifiers over points are too many** (`RoadFoothillsTwo.mul_iff_two`) [Lean, checked]; the sketch that expected the opposite is marked as wrong; one is safe [hand, `foothills/P/NOTE.md`, sections 17 and 22; read by the main thread, no gap found, no independent second reader]; "the part of x below w" in plain terms is not safe (`RoadFoothillsTails.mul_iff_tails`) [Lean, checked]; "w hidden at any depth": for a given point only a finite set of generators, decision procedure not finished; for terms x + w not safe [hand]; idea corrected: a set of generators is harmless, a map between generators is not; region P closed |
 | C | from table to proof without a human: learn an automaton for "rank x ≤ rank y", then check the two conditions exactly | `foothills/Q` | running since 06:45 |
 | E | outpost 14: for which relations p is the place exactly this ordinal; a classification for uniform p; then outpost 13 in Lean (`tower` with the weaker hypothesis) | `foothills/L` | running since 06:50 |
+| F | new region S: a calculus for the safe side, exactly how hard one alternation is, and the same border in other notation systems | `foothills/S` | running since 06:51 |
 
 Extended by the user at 05:06: the lanes go on for 8 hours, until about 13:05.
