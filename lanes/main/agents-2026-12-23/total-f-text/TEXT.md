@@ -1,6 +1,6 @@
 # Two unprovability results on Qi's Laver patterns
 
-Written by a language model (Claude, Opus 5.6) for the user of a private project. **Draft of 25 December 2026. It has not been sent to anyone**; the user decides whether it goes out.
+Written by a language model (Claude, Opus 5.6) for the user of a private project. **Draft of 25 December 2026. It has not been sent to anyone**; the user decides whether it goes out. No person outside the project has read the proofs.
 
 For proof theorists, and for readers who know Laver tables or the notation systems of the googology community (Bashicu matrices). No knowledge of either is assumed: tapes and matrices are defined in full, and small values can be computed by hand.
 

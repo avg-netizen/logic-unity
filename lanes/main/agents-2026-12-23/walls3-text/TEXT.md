@@ -239,7 +239,7 @@ So there is a covering G of E with G = f before s and G(d) ≤ g(d) < f(d). Put 
 
 ## 10. Proof of Theorem 5: the core has gaps
 
-A finite set U is called isominimal here if g(x) ≥ x for every covering g of U and every x ∈ U. For order 3 this is the same as in section 1, by Theorems 1 and 4. For n ≥ 4 it is the definition we use.
+A finite set U is called isominimal here if g(x) ≥ x for every covering g of U and every x ∈ U. For order 3 this is the same as in section 1, by Theorems 1 and 4. For n ≥ 4 it is the definition used in this proof. That the core has a gap for every n ≥ 3 also with the definition of section 1, by isomorphic copies, is in Lean (`OrderThree.gap`).
 
 > **Lemma F.** Let k ≥ 1, and let a be a limit of ordinals x < a with x ≤ₖ a. Suppose there is no s > a with a ≤ₗ s for an l > k, and no x < a with x ≤ₗ a for an l > k + 1. Then a does not lie in the core.
 
@@ -268,7 +268,7 @@ Let now + belong to the language, and call a finite set of ordinals *closed* if 
 
 ## 12. The steps and their Lean names
 
-All theorems of this text are stated from plain definitions, with mathlib only, in `RoadOrderThreePlain` and proved in `RoadOrderThreePlainProof` (`orderThree`). In the table `P` stands for `RoadWalls3Patterns` (abstract patterns), `E` for `RoadWalls3CoverExact` (the first version, for finite sets of ordinals), `V` for `RoadWalls3Values`, `Q` for `RoadWalls3Unique` (the files `RoadWalls3Unique` and `RoadWalls3UniqueCore`), `Gap` for `RoadWalls3CoreGap`; with addition `A3`, `AC`, `AQ`, `AG` for `RoadWallsAdd` followed by `Three`, `Core`, `Unique`, `Gap`, and for abstract patterns `RoadWallsAddPat.min_exact`, `occurs`, `occurs_iff`. All use the axioms propext, Classical.choice, Quot.sound only.
+The numbered theorems, Corollary 2, and the main statements of section 11 are stated from plain definitions, with mathlib only, in `RoadOrderThreePlain` and proved in `RoadOrderThreePlainProof` (`orderThree`). With addition the gap is stated there for n = 3 by isomorphic copies, and for n ≥ 3 by coverings. In the table `P` stands for `RoadWalls3Patterns` (abstract patterns), `E` for `RoadWalls3CoverExact` (the first version, for finite sets of ordinals), `V` for `RoadWalls3Values`, `Q` for `RoadWalls3Unique` (the files `RoadWalls3Unique` and `RoadWalls3UniqueCore`), `Gap` for `RoadWalls3CoreGap`; with addition `A3`, `AC`, `AQ`, `AG` for `RoadWallsAdd` followed by `Three`, `Core`, `Unique`, `Gap`, and for abstract patterns `RoadWallsAddPat.min_exact`, `occurs`, `occurs_iff`. All use the axioms propext, Classical.choice, Quot.sound only.
 
 | Step | Lean |
 |---|---|
