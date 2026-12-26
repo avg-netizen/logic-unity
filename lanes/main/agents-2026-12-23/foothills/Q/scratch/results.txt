@@ -1,0 +1,311 @@
+=== findmaps.py systems/worms.py 
+systems/worms.py: 331 elements up to size 4, 247 with calls that depend on n; 2272 more met on runs
+  powers of w: 46 rests, 250 parts, 21 labels that differ on the table
+  47932 proposals tried; rejected: taking apart does not end 26700, a step does not lower the value 18789, a map is not defined 1262, the steps stay too low 1175
+  size at which wrong proposals fail (runs = only on elements met on runs): 1: 44188, 2: 3644, 3: 59, runs: 35
+    late failure, size (runs): P + w^S, P = nothing, S = the word after the first 0, lowered by 1: a map is not defined at (1, 0, 1, 0, 1)
+    late failure, size (runs): P + w^S, P = the word before the last 0, S = the word after the first 0, lowered by 1: a map is not defined at (1, 0, 1, 0, 1)
+  FOUND 6 proposals that pass on the table; 219 larger elements tried; 1 different rank function(s)
+    rank = P + w^S
+      P: the word up to the last 0
+      S: the word after the last 0, lowered by 1
+      passes (2272 elements on runs, 219 larger ones)
+      each call is the rest followed by smaller blocks (condition 1 of log_rank): yes, on the table
+    rank = P + w^S
+      P: the word before the last 0
+      S: the word after the last 0, lowered by 1
+      passes (2272 elements on runs, 219 larger ones)
+      each call is the rest followed by smaller blocks (condition 1 of log_rank): yes, on the table
+    rank = P + w^S
+      P: the word before the last letter
+      S: the word after the last 0, lowered by 1
+      passes (2272 elements on runs, 219 larger ones); the same on the table: 1 other rests, 0 other parts
+      each call is the rest followed by smaller blocks (condition 1 of log_rank): yes, on the table
+    rank = P + w^S
+      P: the word before the last least letter
+      S: the word after the last 0, lowered by 1
+      passes (2272 elements on runs, 219 larger ones)
+      each call is the rest followed by smaller blocks (condition 1 of log_rank): yes, on the table
+    rank = P + w^S
+      P: the word up to the last letter below the last one
+      S: the word after the last 0, lowered by 1
+      passes (2272 elements on runs, 219 larger ones)
+      each call is the rest followed by smaller blocks (condition 1 of log_rank): no
+    rank = P + w^S
+      P: the word before the last letter below the last one
+      S: the word after the last 0, lowered by 1
+      passes (2272 elements on runs, 219 larger ones)
+      each call is the rest followed by smaller blocks (condition 1 of log_rank): no
+    values: (1,) -> w; (0, 1) -> w; (0, 2) -> w^w; (1, 1) -> w^2; (1, 2) -> w^w; (2, 1) -> w^(w+1); (2, 2) -> w^(w^2); (0, 0, 1) -> w
+  2 s
+=== findmaps.py systems/worms_mirror.py 
+systems/worms_mirror.py: 331 elements up to size 4, 247 with calls that depend on n; 2298 more met on runs
+  powers of w: 46 rests, 250 parts, 21 labels that differ on the table
+  47932 proposals tried; rejected: taking apart does not end 26846, a step does not lower the value 18797, a map is not defined 1465, the steps stay too low 823
+  size at which wrong proposals fail (runs = only on elements met on runs): 1: 44188, 2: 3552, 3: 186, runs: 5
+    late failure, size (runs): w^S + P, P = the word before the last 0, S = the word after the first 0, lowered by 1: a map is not defined at (1, 0, 1, 0, 1)
+    late failure, size (runs): w^S + P, P = the word before the last least letter, S = the word after the first 0, lowered by 1: a map is not defined at (1, 0, 1, 0, 1)
+  FOUND 1 proposals that pass on the table; 234 larger elements tried; 1 different rank function(s)
+    rank = w^S + P
+      P: the word before the last 0
+      S: the word after the last 0, lowered by 1
+      passes (2298 elements on runs, 234 larger ones)
+    values: (1,) -> w; (1, 0) -> w; (1, 1) -> w^2; (1, 2) -> w^(w+1); (2, 0) -> w^w; (2, 1) -> w^w; (2, 2) -> w^(w^2); (1, 0, 0) -> w
+  1 s
+=== findmaps.py systems/hydra_right.py 
+systems/hydra_right.py: 625 elements up to size 7, 428 with calls that depend on n; 2822 more met on runs
+  powers of w: 9 rests, 29 parts, 19 labels that differ on the table
+  1386 proposals tried; rejected: a step does not lower the value 1088, the steps stay too low 296
+  size at which wrong proposals fail (runs = only on elements met on runs): 2: 1044, 3: 326, 5: 12, 6: 2
+    late failure, size 6: P (+) w^S  (natural sum), P = what stands after the largest subtree, S = the largest subtree: the steps stay too low at (((), ()), (((),),))
+    late failure, size 6: w^S + P, P = what stands after the largest subtree, S = the largest subtree: the steps stay too low at ((((),),), (((),),))
+  FOUND 2 proposals that pass on the table; 268 larger elements tried; 1 different rank function(s)
+    rank = P + w^S
+      P: the tree without the last subtree
+      S: the last subtree
+      passes (2822 elements on runs, 268 larger ones); the same on the table: 1 other rests, 0 other parts
+      each call is the rest followed by smaller blocks (condition 1 of log_rank): yes, on the table
+    rank = w^S + P
+      P: the tree without the first subtree
+      S: the first subtree
+      passes (2822 elements on runs, 268 larger ones); the same on the table: 1 other rests, 0 other parts
+    values: (((),),) -> w; ((), ((),)) -> w; (((), ()),) -> w^2; ((((),),),) -> w^w; ((), (), ((),)) -> w; (((),), ((),)) -> w.2; ((), ((), ())) -> w^2; ((), (((),),)) -> w^w
+  0 s
+=== findmaps.py systems/hydra_any.py 
+systems/hydra_any.py: 625 elements up to size 7, 618 with calls that depend on n; 3054 more met on runs
+  powers of w: 9 rests, 29 parts, 19 labels that differ on the table
+  1386 proposals tried; rejected: a step does not lower the value 1189, the steps stay too low 193
+  size at which wrong proposals fail (runs = only on elements met on runs): 2: 1044, 3: 336, 6: 2
+    late failure, size 6: P + w^S, P = the tree without the smallest subtree, S = the smallest subtree: a step does not lower the value at ((((),),), ((), ()))
+    late failure, size 6: w^S + P, P = the tree without the largest subtree, S = the largest subtree: a step does not lower the value at (((), ()), (((),),))
+  FOUND 4 proposals that pass on the table; 300 larger elements tried; 1 different rank function(s)
+    rank = P (+) w^S  (natural sum)
+      P: the tree without the last subtree
+      S: the last subtree
+      passes (1466 elements on runs, 300 larger ones); the same on the table: 1 other rests, 0 other parts
+    rank = P (+) w^S  (natural sum)
+      P: the tree without the first subtree
+      S: the first subtree
+      passes (1801 elements on runs, 300 larger ones); the same on the table: 1 other rests, 0 other parts
+    rank = P (+) w^S  (natural sum)
+      P: the tree without the largest subtree
+      S: the largest subtree
+      passes (2030 elements on runs, 300 larger ones)
+    rank = P (+) w^S  (natural sum)
+      P: the tree without the smallest subtree
+      S: the smallest subtree
+      passes (1904 elements on runs, 300 larger ones)
+    values: (((),),) -> w; (((),), ()) -> w+1; ((), ((),)) -> w+1; (((), ()),) -> w^2; ((((),),),) -> w^w; (((),), (), ()) -> w+2; ((), ((),), ()) -> w+2; (((), ()), ()) -> w^2+1
+  6 s
+=== findmaps.py systems/goodstein.py 
+systems/goodstein.py: 50 elements up to size 50, 50 with calls that depend on n; 2503 more met on runs
+  powers of w: 8 rests, 12 parts, 5 labels that differ on the table
+  464 proposals tried; rejected: a step does not lower the value 268, the steps stay too low 127, taking apart does not end 64
+  size at which wrong proposals fail (runs = only on elements met on runs): 1: 192, 4: 227, 5: 9, 7: 25, 10: 6
+    late failure, size 10: P (+) w^S  (natural sum), P = the number less its highest power, S = the number divided by the base: a step does not lower the value at (2, 4)
+    late failure, size 10: w^S + P, P = the number less its highest power, S = the number divided by the base: a step does not lower the value at (2, 4)
+  FOUND 5 proposals that pass on the table; 0 larger elements tried; 1 different rank function(s)
+    rank = P + w^S
+      P: one less
+      S: the lowest exponent
+      passes (1642 elements on runs, 0 larger ones)
+      each call is the rest followed by smaller blocks (condition 1 of log_rank): not decided
+    rank = P + w^S
+      P: the number less its lowest power
+      S: the lowest exponent
+      passes (2125 elements on runs, 0 larger ones)
+      each call is the rest followed by smaller blocks (condition 1 of log_rank): yes, on the table
+    rank = P (+) w^S  (natural sum)
+      P: the number less its lowest power
+      S: the lowest exponent
+      passes (2219 elements on runs, 0 larger ones)
+    rank = P (+) w^S  (natural sum)
+      P: the number less its highest power
+      S: the highest exponent
+      passes (2181 elements on runs, 0 larger ones)
+    rank = w^S + P
+      P: the number less its highest power
+      S: the highest exponent
+      passes (2308 elements on runs, 0 larger ones)
+    values: (2, 1) -> 1; (3, 1) -> 1; (4, 1) -> 1; (2, 2) -> w; (3, 2) -> 2; (4, 2) -> 2; (2, 3) -> w+1; (3, 3) -> w
+  8 s
+=== findmaps.py systems/raised2.py 
+systems/raised2.py: 209 elements up to size 5, 152 with calls that depend on n; 2842 more met on runs
+  powers of w: 46 rests, 250 parts, 21 labels that differ on the table
+  47932 proposals tried; rejected: taking apart does not end 20867, a step does not lower the value 17277, a map is not defined 5923, the steps stay too low 3865
+  size at which wrong proposals fail (runs = only on elements met on runs): 2: 38308, 3: 91
+    late failure, size 3: P + w^S, P = nothing, S = the word all but the last letter below the last one, lowered by 1: a map is not defined at (0, 1, 2)
+    late failure, size 3: P + w^S, P = the word before the last 0, S = the word all but the last letter below the last one, lowered by 1: a map is not defined at (0, 1, 2)
+  phi: 46 rests, 250 parts, 21 labels that differ on the table
+  724500 proposals tried; rejected: taking apart does not end 316316, the steps stay too low 225094, a map is not defined 94097, a step does not lower the value 88988
+  size at which wrong proposals fail (runs = only on elements met on runs): 2: 579072, 3: 1544
+    late failure, size 3: P + phi_k(S), P = nothing, S = the word all but the last letter below the last one, lowered by 1, k = last 0: a map is not defined at (0, 1, 2)
+    late failure, size 3: P + phi_k(S), P = the word before the last 0, S = the word all but the last letter below the last one, lowered by 1, k = last 0: a map is not defined at (0, 1, 2)
+  FOUND 5 proposals that pass on the table; 217 larger elements tried; 1 different rank function(s)
+    rank = P + w^S if k = 0, P + phi_k(-1+S) if k > 0
+      P: the word before the last 0
+      S: the word after the last 0, lowered by 1
+      k: last least letter
+      passes (2842 elements on runs, 217 larger ones)
+    rank = P + w^S if k = 0, P + phi_k(-1+S) if k > 0
+      P: the word before the last letter
+      S: the word after the last 0, lowered by 1
+      k: last least letter
+      passes (2639 elements on runs, 217 larger ones); the same on the table: 1 other rests, 0 other parts
+    rank = P + w^S if k = 0, P + phi_k(-1+S) if k > 0
+      P: the word before the last least letter
+      S: the word after the last 0, lowered by 1
+      k: last least letter
+      passes (2842 elements on runs, 217 larger ones)
+    rank = P + w^S if k = 0; phi_k(g + w^S) if k > 0, phi_k(g) the greatest value of phi_k up to P (no such g: phi_k(-1+w^S))
+      P: the word before the last letter
+      S: the word after the last least letter, lowered by the pivot+1
+      k: last least letter
+      passes (2488 elements on runs, 217 larger ones); the same on the table: 1 other rests, 0 other parts
+    rank = P + w^S if k = 0; phi_k(g + w^S) if k > 0, phi_k(g) the greatest value of phi_k up to P (no such g: phi_k(-1+w^S))
+      P: the word before the last least letter
+      S: the word after the last least letter, lowered by the pivot+1
+      k: last least letter
+      passes (2842 elements on runs, 217 larger ones)
+    values: (0, 1) -> w; (0, 2) -> phi_1(0); (0, 0, 1) -> w; (0, 0, 2) -> phi_1(0); (0, 1, 1) -> w^2; (0, 1, 2) -> w^w; (0, 1, 3) -> phi_1(0); (0, 2, 1) -> w^(phi_1(0)+1)
+  26 s
+=== findmaps.py systems/raised.py 
+systems/raised.py: 341 elements up to size 5, 255 with calls that depend on n; 3258 more met on runs
+  powers of w: 46 rests, 250 parts, 21 labels that differ on the table
+  47932 proposals tried; rejected: taking apart does not end 20867, a step does not lower the value 17277, a map is not defined 5923, the steps stay too low 3865
+  size at which wrong proposals fail (runs = only on elements met on runs): 2: 38308, 3: 91
+    late failure, size 3: P + w^S, P = nothing, S = the word all but the last letter below the last one, lowered by 1: a map is not defined at (0, 1, 2)
+    late failure, size 3: P + w^S, P = the word before the last 0, S = the word all but the last letter below the last one, lowered by 1: a map is not defined at (0, 1, 2)
+  phi: 46 rests, 250 parts, 21 labels that differ on the table
+  724500 proposals tried; rejected: taking apart does not end 316308, the steps stay too low 225084, a map is not defined 93459, a step does not lower the value 89647
+  size at which wrong proposals fail (runs = only on elements met on runs): 2: 579888, 3: 799
+    late failure, size 3: P + phi_k(S), P = nothing, S = the word all but the last letter below the last one, lowered by 1, k = last 0: a map is not defined at (0, 1, 2)
+    late failure, size 3: P + phi_k(S), P = the word before the last 0, S = the word all but the last letter below the last one, lowered by 1, k = last 0: a map is not defined at (0, 1, 2)
+  FOUND 2 proposals that pass on the table; 219 larger elements tried; 1 different rank function(s)
+    rank = P + w^S if k = 0; phi_k(g + w^S) if k > 0, phi_k(g) the greatest value of phi_k up to P (no such g: phi_k(-1+w^S))
+      P: the word before the last letter
+      S: the word after the last least letter, lowered by the pivot+1
+      k: last least letter
+      passes (2777 elements on runs, 219 larger ones); the same on the table: 1 other rests, 0 other parts
+    rank = P + w^S if k = 0; phi_k(g + w^S) if k > 0, phi_k(g) the greatest value of phi_k up to P (no such g: phi_k(-1+w^S))
+      P: the word before the last least letter
+      S: the word after the last least letter, lowered by the pivot+1
+      k: last least letter
+      passes (3258 elements on runs, 219 larger ones)
+    values: (0, 1) -> w; (0, 2) -> phi_1(0); (0, 3) -> phi_2(0); (0, 0, 1) -> w; (0, 0, 2) -> phi_1(0); (0, 0, 3) -> phi_2(0); (0, 1, 1) -> w^2; (0, 1, 2) -> w^w
+  25 s
+=== findmaps.py systems/raised_m1.py 
+systems/raised_m1.py: 341 elements up to size 5, 255 with calls that depend on n; 3208 more met on runs
+  powers of w: 46 rests, 250 parts, 21 labels that differ on the table
+  47932 proposals tried; rejected: taking apart does not end 20867, a step does not lower the value 17277, a map is not defined 5923, the steps stay too low 3865
+  size at which wrong proposals fail (runs = only on elements met on runs): 2: 38308, 3: 91
+    late failure, size 3: P + w^S, P = nothing, S = the word all but the last letter below the last one, lowered by 1: a map is not defined at (0, 1, 2)
+    late failure, size 3: P + w^S, P = the word before the last 0, S = the word all but the last letter below the last one, lowered by 1: a map is not defined at (0, 1, 2)
+  phi: 46 rests, 250 parts, 21 labels that differ on the table
+  724500 proposals tried; rejected: taking apart does not end 316308, the steps stay too low 225084, a map is not defined 93459, a step does not lower the value 89649
+  size at which wrong proposals fail (runs = only on elements met on runs): 2: 579888, 3: 799, runs: 2
+    late failure, size (runs): P + w^S if k = 0; phi_k(g + w^S) if k > 0, phi_k(g) the greatest value of phi_k up to P (no such g: phi_k(-1+w^S)), P = the word before the last least letter, S = the word after the last least letter, lowered by the pivot+1, k = last least letter: a step does not lower the value at (0, 2, 4)
+    late failure, size (runs): P + w^S if k = 0; phi_k(g + w^S) if k > 0, phi_k(g) the greatest value of phi_k up to P (no such g: phi_k(-1+w^S)), P = the word before the last letter, S = the word after the last least letter, lowered by the pivot+1, k = last least letter: a step does not lower the value at (0, 2, 4)
+  NOTHING FOUND. This says only that the maps are not in the list; see HOWTO.md.
+  21 s
+=== findmaps.py systems/one_exception.py 
+systems/one_exception.py: 510 elements up to size 8, 255 with calls that depend on n; 420 more met on runs
+  powers of w: 34 rests, 143 parts, 12 labels that differ on the table
+  20264 proposals tried; rejected: taking apart does not end 11336, a step does not lower the value 8057, the steps stay too low 504, a map is not defined 367
+  size at which wrong proposals fail (runs = only on elements met on runs): 1: 18878, 2: 1262, 3: 94, 4: 2, 5: 23, 6: 5
+    late failure, size 6: P + w^S, P = the word before the last 0, S = the word after the last 0, lowered by 1: a step does not lower the value at (0, 0, 0, 1, 0, 1)
+    late failure, size 6: P + w^S, P = the word up to the last 0, S = the word after the last 0, lowered by 1: a step does not lower the value at (0, 0, 0, 1, 0, 1)
+  phi: 34 rests, 143 parts, 12 labels that differ on the table
+  175032 proposals tried; rejected: taking apart does not end 97908, a step does not lower the value 43053, the steps stay too low 31320, a map is not defined 2751
+  size at which wrong proposals fail (runs = only on elements met on runs): 1: 165096, 2: 9541, 3: 275, 4: 6, 5: 99, 6: 15
+    late failure, size 6: P + phi_k(S), P = the word before the last 0, S = the word after the last 0, lowered by 1, k = last 0: a step does not lower the value at (0, 0, 0, 1, 0, 1)
+    late failure, size 6: P + phi_k(S), P = the word up to the last 0, S = the word after the last 0, lowered by 1, k = last 0: a step does not lower the value at (0, 0, 0, 1, 0, 1)
+  NOTHING FOUND. This says only that the maps are not in the list; see HOWTO.md.
+  3 s
+=== findmaps.py systems/square.py 
+systems/square.py: 679 elements up to size 14, 119 with calls that depend on n; 0 more met on runs
+  powers of w: 23 rests, 102 parts, 13 labels that differ on the table
+  9982 proposals tried; rejected: taking apart does not end 6084, a step does not lower the value 3377, the steps stay too low 429, a map is not defined 92
+  size at which wrong proposals fail (runs = only on elements met on runs): 1: 9982
+    late failure, size 1: P + w^S, P = nothing, S = nothing: a step does not lower the value at (2,)
+    late failure, size 1: P + w^S, P = nothing, S = the word before the last 0: a step does not lower the value at (2,)
+  phi: 23 rests, 102 parts, 13 labels that differ on the table
+  91494 proposals tried; rejected: taking apart does not end 56277, a step does not lower the value 20493, the steps stay too low 13827, a map is not defined 897
+  size at which wrong proposals fail (runs = only on elements met on runs): 1: 91494
+    late failure, size 1: P + phi_k(S), P = nothing, S = nothing, k = last 0: a step does not lower the value at (2,)
+    late failure, size 1: P + phi_k(S), P = nothing, S = the word before the last 0, k = last 0: a step does not lower the value at (2,)
+  NOTHING FOUND. This says only that the maps are not in the list; see HOWTO.md.
+  2 s
+=== findmaps.py systems/square_maps.py 
+systems/square_maps.py: 679 elements up to size 14, 119 with calls that depend on n; 0 more met on runs
+  powers of w: 2 rests, 2 parts, 2 labels that differ on the table
+  24 proposals tried; rejected: a step does not lower the value 20, the steps stay too low 3
+  size at which wrong proposals fail (runs = only on elements met on runs): 1: 22, 4: 1
+    late failure, size 4: P (+) w^k  (natural sum), P = the word without its last letter, S = -, k = 2 if the last letter is a 1 in a square place, else 1: the steps stay too low at (1, 1, 1, 1)
+  FOUND 1 proposals that pass on the table; 300 larger elements tried; 1 different rank function(s)
+    rank = P + w^k
+      P: the word without its last letter
+      k: 2 if the last letter is a 1 in a square place, else 1
+      passes (0 elements on runs, 300 larger ones)
+    values: (2,) -> w; (1,) -> w^2; (2, 2) -> w.2; (1, 2) -> w^2+w; (1, 1) -> w^2+w; (2, 2, 2) -> w.3; (1, 2, 2) -> w^2+w.2; (1, 1, 2) -> w^2+w.2
+  0 s
+=== findmaps.py systems/worms_unary.py 
+systems/worms_unary.py: 511 elements up to size 9, 255 with calls that depend on n; 1126 more met on runs
+  powers of w: 44 rests, 195 parts, 15 labels that differ on the table
+  35640 proposals tried; rejected: taking apart does not end 16390, a step does not lower the value 10794, a map is not defined 4716, the steps stay too low 3740
+  size at which wrong proposals fail (runs = only on elements met on runs): 2: 27733, 3: 2738, 4: 10
+    late failure, size 4: P + w^S, P = the word before the last 0, S = the word after the last letter below the last one, without its last letter: the steps stay too low at (0, 0, 1, 0)
+    late failure, size 4: P + w^S, P = the word before the last least letter, S = the word after the last letter below the last one, without its last letter: the steps stay too low at (0, 0, 1, 0)
+  phi: 44 rests, 195 parts, 15 labels that differ on the table
+  386100 proposals tried; rejected: taking apart does not end 173142, a map is not defined 82404, the steps stay too low 74768, a step does not lower the value 55786
+  size at which wrong proposals fail (runs = only on elements met on runs): 2: 299862, 3: 36628, 4: 20
+    late failure, size 4: P + phi_k(S), P = the word before the last 0, S = the word after the last letter below the last one, without its last letter, k = last 0: the steps stay too low at (0, 0, 1, 0)
+    late failure, size 4: P + phi_k(S), P = the word before the last least letter, S = the word after the last letter below the last one, without its last letter, k = last 0: the steps stay too low at (0, 0, 1, 0)
+  NOTHING FOUND. This says only that the maps are not in the list; see HOWTO.md.
+  8 s
+=== findmaps.py systems/worms_unary.py --automata 2
+systems/worms_unary.py: 511 elements up to size 9, 255 with calls that depend on n; 1126 more met on runs
+  automata with 2 states and a stop over 2 letters: 1250 (two directions)
+  3172 proposals tried; rejected: taking apart does not end 1602, a step does not lower the value 1326, the steps stay too low 243
+  size at which wrong proposals fail (runs = only on elements met on runs): 2: 1939, 3: 492, 4: 8
+    late failure, size 4: P + w^S, P = unread, S = ((0, 0), (0, 1), (1, 0), (1, 1)): a step does not lower the value at (1, 0, 1, 0)
+    late failure, size 4: P (+) w^S  (natural sum), P = unread, S = ((0, 0), (0, 1), (1, 0), (1, 1)): a step does not lower the value at (1, 0, 1, 0)
+  FOUND 1 proposals that pass on the table; 224 larger elements tried; 1 different rank function(s)
+    rank = w^S + P
+      P: what is left unread without the letter at the stop
+      S: what the automaton writes, read from the left [state 0, letter 0: stop; state 0, letter 1: drop, to 1; state 1, letter 0: write, to 0; state 1, letter 1: write, to 1]
+      passes (1126 elements on runs, 224 larger ones)
+    values: (1, 0) -> w; (0, 1, 0) -> w; (1, 1, 0) -> w^w; (0, 0, 1, 0) -> w; (0, 1, 1, 0) -> w^w; (1, 0, 1, 0) -> w^2; (1, 1, 1, 0) -> w^(w^w); (0, 0, 0, 1, 0) -> w
+  1 s
+=== findmaps.py systems/hydra_up2_low.py 
+systems/hydra_up2_low.py: 377 elements up to size 7, 232 with calls that depend on n; 1075 more met on runs
+  powers of w: 9 rests, 29 parts, 19 labels that differ on the table
+  1386 proposals tried; rejected: a step does not lower the value 1075, the steps stay too low 309
+  size at which wrong proposals fail (runs = only on elements met on runs): 2: 1044, 3: 334, 5: 6
+    late failure, size 5: P + w^k, P = the tree without the largest subtree, S = -, k = number of points of the last subtree above its lowest: a step does not lower the value at (((), ()), ((),))
+    late failure, size 5: P + w^k, P = what stands after the largest subtree, S = -, k = number of points of the last subtree above its lowest: a step does not lower the value at (((), ()), ((),))
+  FOUND 2 proposals that pass on the table; 264 larger elements tried; 1 different rank function(s)
+    rank = P + w^k
+      P: the tree without the last subtree
+      k: number of points of the last subtree above its lowest
+      passes (1075 elements on runs, 264 larger ones); the same on the table: 1 other rests, 0 other parts
+    rank = P (+) w^k  (natural sum)
+      P: what stands after the largest subtree
+      k: number of points of the largest subtree above its lowest
+      passes (1075 elements on runs, 264 larger ones)
+    values: (((),),) -> w; ((), ((),)) -> w; (((), ()),) -> w^2; ((((),),),) -> w^2; ((), (), ((),)) -> w; (((),), ((),)) -> w.2; ((), ((), ())) -> w^2; ((), (((),),)) -> w^2
+  0 s
+=== findmaps.py systems/hydra_up2.py 
+systems/hydra_up2.py: 625 elements up to size 7, 428 with calls that depend on n; 1934 more met on runs
+  powers of w: 9 rests, 29 parts, 19 labels that differ on the table
+  1386 proposals tried; rejected: a step does not lower the value 1078, the steps stay too low 308
+  size at which wrong proposals fail (runs = only on elements met on runs): 2: 1044, 3: 334, 4: 8
+    late failure, size 4: P + w^k, P = the tree without the last subtree, S = -, k = number of points of the last subtree above its lowest: a step does not lower the value at (((((),),),),)
+    late failure, size 4: P + w^k, P = the tree without the largest subtree, S = -, k = number of points of the last subtree above its lowest: a step does not lower the value at (((((),),),),)
+  phi: 9 rests, 29 parts, 19 labels that differ on the table
+  14877 proposals tried; rejected: the steps stay too low 14877
+  size at which wrong proposals fail (runs = only on elements met on runs): 2: 14877
+    late failure, size 2: P + phi_k(S), P = nothing, S = nothing, k = number of subtrees: the steps stay too low at (((),),)
+    late failure, size 2: P + phi_k(S), P = nothing, S = the tree without the last subtree, k = number of subtrees: the steps stay too low at (((),),)
+  NOTHING FOUND. This says only that the maps are not in the list; see HOWTO.md.
+  1 s
