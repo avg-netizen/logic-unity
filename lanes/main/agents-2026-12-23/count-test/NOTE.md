@@ -89,7 +89,7 @@ Three points of the construction differ from the library and from C's plan:
 | | What | Files | Lines |
 |---|---|---|---|
 | names | a model that answers a question may use numbers that are needed later. An involution of the numbers moves its new points out of a finite set; models, runs and witnesses go along with it | `RenM`, `RenR`, `RenT`, `AvoidM` | 778 |
-| formulas | `Un`: a relation is given by one formula for all models at once; the tactic `un` proves this by the form of the definition. So the class of models and the questions of a step are Σ¹₂ with one formula, and two models that agree on Σ¹₂ (`Chains.Same 2`) give the same answers (`ask_same`) | `UnifM` to `AskM` | 1,295 |
+| formulas | `Un`: a relation is given by one formula for all models at once; the tactic `un` proves this by the form of the definition. So the class of models and the questions of a step are Σ¹₂ with one formula, and two models that agree on Σ¹₂ (`Chains.Same 2`) give the same answers (`ask_same`) | `UnifM` to `AskM` | 1,365 |
 | chain | A ⊂ A′ ⊂ U on the same numbers, A coded in A′, A and U agree on Σ¹₂. The next stage is the least number of an answer in A; the whole chain is a set of A′ (`Cod.seq`); it is a chain in the sense of U (`chm_ex`) | `ChainM`, `StepsM` | 329 |
 | k steps | with `BetaModels.chains` for n = 2 and k + 2 models: `steps_chain`, `ck_wf` | `ClosedM` | 116 |
 
