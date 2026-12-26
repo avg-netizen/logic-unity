@@ -1,6 +1,6 @@
 # Foothills L: resemblance of order 1 over other bases
 
-26 December 2026 · Claude (Opus 5.6), lane E. Claim `foothills-l`. Proofs: `NOTE.md`, `NOTE-2.md`, `RoadFoothillBase`, `RoadFoothillBaseJump`, `RoadFoothillBasePair`. Order 1 only. Orders 2 and 3, labelled patterns, E and I are not treated.
+26 December 2026 · Claude (Opus 5.6), lane E. Claim `foothills-l`. Proofs: `NOTE.md`, `NOTE-2.md`, `NOTE-3.md`, `RoadFoothillBase`, `RoadFoothillBaseJump`, `RoadFoothillBasePair`, `RoadFoothillBaseTower`. Order 1 only. Orders 2 and 3, labelled patterns, E and I are not treated.
 
 **Region.** A base is a structure B on the ordinals. α ≤₁ β means: every finite tuple below β has a copy below α that fixes its points below α, where copies keep order, the relations of B, and ≤₁ itself. Question: how does the base decide where the first pairs lie, and where the least α ≤₁ ∞ lies (∞: every β ≥ α)?
 
@@ -26,11 +26,13 @@ Carlson's and Wilken's older papers were not read themselves. Coloured orders an
 | 6 | Colourings of pairs by a finite semigroup | does 3 survive? | open; `par_of_additive` in region E is the tool |
 | 7 | Are the finite pictures decidable for colourings given by a rule (a finite automaton, "multiple of ω^n")? | a colouring by a rule with an undecidable set of pictures | open |
 | 8 | The least length θ_k(δ) that forces some α ≤₁ α+δ with k colours | δ = 1 | δ = 1 done: ω^k. The rest open |
-| 9 | p that grows only weakly with x, e.g. y + h(x) | h bounded: is there still no jump? h unbounded: a collapse with fewer parameters? | open |
-| 10 | Upper bound for y + x with y = ω^ρ only: is it the ordinal of Π¹₁-CA₀, as for full addition? | does ≤₁ over the restriction give more than one collapse? | open |
+| 9 | p that grows only weakly with x, e.g. y + h(x) | h bounded: is there still no jump? h unbounded: a collapse with fewer parameters? | **done**: h unbounded: at least the ordinal of Π¹₁-CA₀ [Lean + hand]; h bounded: no jump [hand] (`NOTE-3.md`) |
+| 10 | Upper bound for y + x with y = ω^ρ only: is it the ordinal of Π¹₁-CA₀, as for full addition? | does ≤₁ over the restriction give more than one collapse? | half done: it gives all n collapses (`tower`) [Lean], so the place is not lower [hand]. Not higher: open |
 | 11 | Other normal functions g for ω^x, or two maps: is the place always "the next ε-number after the type of the box, counted in fixed points"? | g enumerating the ε-numbers | open |
+| 12 | y + x with x < y·ω: does the predicate "power of ω" change ≤₁ over (0, +)? | a power of ω that is copied to a sum | open; over this relation ≤₁ is that of (0, +, powers of ω) [hand] |
+| 13 | p for which *cls* fails: new values at x for some y only | p(x, y) = y + min(x, k(y)) with k growing slowly | open |
 
-Ranking of the open ones: 9, 10, 11, 6, 7, 8.
+Ranking of the open ones: 13, 10 (upper half), 11, 12, 6, 7, 8.
 
 **Killed.** *"Over one map with fixed points e₀ < e₁ < …, e_λ ≤₁ e_η iff λ ≤₁ η in the pure order."* False: e_ω ≤₁ e_ω + 2 would need e_n ≤₁ e_n + 1 for some finite n. A block between two fixed points counts as a long interval, not as a point.
 

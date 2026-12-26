@@ -39,7 +39,7 @@ This is Freund's idea (arXiv 2012.10292), with one relation of two arguments in 
 
 **An example weaker than addition.** p(x, y) = y + x, only for y = ω^ρ and x < y. The graph is definable from order and addition without quantifiers. `add_ok` gives *up* and *mono*. *Big* and the existence of α: on ω₁ the points ≤₁ ω₁ contain a closed unbounded set (closure under copies), which meets the powers of ω. The candidate T(y) + x of the first climb works, too, for every normal function T.
 
-An upper bound is not proved. For full addition the place is the ordinal of Π¹₁-CA₀ [literature]; whether the restriction lowers it is open.
+An upper bound is not proved. For full addition the place is the ordinal of Π¹₁-CA₀ [literature]; whether the restriction lowers it is open. (Third climb, `NOTE-3.md`: it does not.)
 
 ## 3. Which functions of two arguments do it
 
