@@ -27,7 +27,7 @@ This is Freund's Bachmann–Howard fixed point of X + D. **Read as a rule it is 
 - So the collapse of a finite system, over finitely many points, is at most the maximal order type of trees with these finitely many constructors. By Schmidt (1979) these lie below the small Veblen ordinal ϑ(Ω^ω), and a constructor with two arguments alone gives at most ε₀ [literature, quoted in arXiv 1411.4481].
 - **Hence there is a ceiling for all finite systems: ϑ(Ω^ω), approached and never reached.** The supremum is known for path orders [literature: Schmidt; arXiv 0907.5527, Prop. 3.3.2]. ε₀ and Γ₀ are passed, the Bachmann–Howard ordinal is not.
 
-To pass this ceiling one needs infinitely many constructors, and arities without a bound.
+To pass this ceiling one needs infinitely many constructors, and either arities without a bound or at least ϑ(Ω^ω) constructors (section 11).
 
 ## 4. The first jump [Lean]
 
@@ -103,7 +103,7 @@ F: two arguments, smaller one first. L: greater one first. f: one argument. "Bel
 |---|---|---|
 | F below F | **Γ₀** | ω^(ω^x)·(y+1), φ_(1+x)(y+1) |
 | L below F | **Γ₀** | y²+x+1, φ_(1+x)(y+1) |
-| F below L | **φ₂(0)** | ω^(ω^x)·(y+1), ε_(y²+x+1) |
+| F below L | **φ₂(0)** [Lean, exact: `RoadFoothillTwo`, `Two.type_eq`] | ω^(ω^x)·(y+1), ε_(y²+x+1) |
 | L below L | ε₀ | y²+x+1, ω^(ω^(y²+x+1)) |
 | F, F mixed: x, constructor, y or x, y, constructor | ε₀ | as F, with a finite code |
 | F, L mixed, x of F against y′ of L (two tables, by what happens at x = y′) | ε₀ | ω^(ω^(2x))·(y+1), ω^(ω^(2y′+1))·(x′+1), or with 2x+1 and 2y′ |
@@ -161,7 +161,10 @@ By (i), (ii) and `Col.lt_iff` the value is strictly increasing on the collapse. 
 - Values rise on all neighbouring pairs of the small terms (50 to 340 per system) for arities (2,2), (2,1), (1,1), 3, (2,2,1).
 - Conditions (i), (ii) with arbitrary ordinals as arguments (sums, ε-numbers, Γ-numbers and beyond, as far as they are below the claimed size): no failure in all systems of arities (1,1), (2,1), (2,2), 3, 4, (2,2,1), (2,2,2), (3,2), (3,3), (3,2,1), (2,2,1,1): 1926 systems, about 770 000 pairs that meet the hypothesis.
 - Control: with the clause on products left out, or a level counted with too few records, the sizes of 113 systems get too small, and the test finds a failure in every one.
-- These tests concern the upper bound only. Lower bound: hand proof; in Lean only for one constructor of arity 2 and the orders ω, ε₀ and Γ₀ of section 6.
+- *Lower bound* (`scratch/embed.py`). If a size is right, there is an increasing map from all ordinal notations below it into the collapse; if it is too large, there is none. The program builds the map of step 4 from the key tree and the claimed states alone, on **all** notations with at most K signs, and compares neighbours in the collapse. 1948 systems (arities 2, 3, 4, (1,1,1), (2,1), (2,2), (2,2,1), (2,2,2), (3,2), (3,3), (3,2,1), (2,2,1,1)), K from 4 to 7, about 177 000 notations: no failure in the final version. In the first versions a few systems failed; the faults were in the coding of sums X^n·c + r (too little room between n and n + 1) and, for arity 4, in the choice of the places for pairs, not in a size.
+- *Control:* one level at a time is claimed to have a record more than it has, or products too early. All 515 claims that are too large fail: 377 by a wrong order, the others only because no term is at hand for some notation, which is weaker.
+- *Limits of this test:* small notations only, and the map is the one of the proof. It checks step 4 as a construction; it is not a search over all maps. Exact ranks of terms were not computed.
+- In Lean, both bounds: one constructor of arity 2; the orders of size ω, ε₀ and Γ₀ of section 6; **F below L, exactly φ₂(0)**.
 
 **Three constructors.** (2,2,1), 112 tables: ω 10, ω^ω 4, ε₀ 44, φ₂(0) 22, φ₃(0) 4, Γ₀ 24, φ(1,1,0) 4. (2,2,2), 300 tables: ω 24, ε₀ 108, φ₂(0) 42, φ₃(0) 6, Γ₀ 96, φ(1,1,0) 12, φ(2,0,0) 12. New is only that order matters among strong ones: for arities 3 and 2, x,y,z below F gives φ(1,1,0,0), x,y,z above F gives φ(1,0,0,0), as Ω² + Ω and Ω + Ω² = Ω² say.
 
@@ -169,13 +172,42 @@ By (i), (ii) and `Col.lt_iff` the value is strictly increasing on the collapse. 
 
 *Literature:* one search for the exact type of the lexicographic path order from precedence and arities: not found; suprema and bounds are in print (section 3).
 
-## 11. Dead ends
+## 11. Infinitely many levels, bounded arity [hand; both bounds tested by program]
+
+The levels are now ordered like an ordinal α, each with finitely many constructors, m ≤ M.
+
+> **Theorem.** Let b_λ = Σ_{ℓ<λ} Ω^(m_ℓ − 1), and S_λ the type of the collapse of the levels below λ. Then, once products are there,
+> - S_{ℓ+1} is the least ordinal of the form φ(b_{ℓ+1}, j) **above S_ℓ**;
+> - S_λ = sup of the S_ℓ for limits λ.
+
+*So the rule goes on as φ at the transfinite sum, with one supplement:* if S_ℓ has already passed φ(b_{ℓ+1}, 0), the next value of the same function counts. With finitely many levels this never happens, since φ(b + Ω^(m−1), 0) is above φ(b, 0). It happens only if the sum swallows a long stretch of levels.
+
+*Proof.* Limits: by induction on terms, each term without symbols of level ≥ ℓ is below each term that has one, so the collapses of the lower levels are initial parts. Successors: steps 3 and 4 of section 10 work with ordinals as places of b. New is only that a place of b need not be below the ranks. There are at least ℓ terms below a term of level ℓ, so no place of b is above its rank; and φ(b, 0) is at least each place of b. Ranks at level ℓ are at least S_ℓ, and S_ℓ itself is one, so S_{ℓ+1} > S_ℓ. ∎
+
+| levels, from the lowest | type |
+|---|---|
+| α times F (α infinite) | **φ(α, 0, 0)**, that is φ at Ω·α |
+| α times L (or f), α infinite | φ_α(0) |
+| F, L, F, L, …, α limit | φ(α, 0, 0) |
+| α times L, then one F, α < Γ₀ | Γ₀ |
+| Γ₀ times L, then one F | **Γ₁**; the sum alone would say Γ₀ |
+| ω levels with m = 1, 2, 3, … | ϑ(Ω^ω), reached |
+
+**The new ceiling.** With m ≤ M the type stays below φ(1, 0^{M+1}) exactly as long as α does. So this ordinal is the first that these systems cannot reach by fewer levels than itself. **It is the type of one constructor with M + 1 records** (x, y, z in this order for M = 2): one more argument does the work of all levels, since the number of the level becomes a term. For F alone it is the least α with φ(α, 0, 0) = α, that is φ(1, 0, 0, 0). For α < ϑ(Ω^ω) and bounded arity the old ceiling ϑ(Ω^ω) stays. Without a bound on α there is no countable ceiling, trivially, as the type is at least α.
+
+*If a level has β constructors, β infinite:* the same, with S_{ℓ+1} ≥ β in addition [hand, not tested].
+
+**Tests** (`scratch/levels.py`). Upper bound: 16 systems, α = ω, ω² + 3, ω^ω, ε₀, φ₂(0), Γ₀, Γ₀ + ω, arbitrary ordinals as levels and arguments, about 7600 pairs each, no failure. Lower bound: the map of `embed.py` for F with ω + 3 and ε₀ + 1 levels and L with ω + 2 levels, 341 notations that name chosen levels only, no failure. Controls: "Γ₀ times L, then F" with size Γ₀, F^ω with size φ(5, 0, 0), and L-levels with the size of F-levels: all three fail, as they should. No program tested the lower bound of Γ₁ in the table; there the argument is short: F(0, 1), F(0, 2), … have rank at least Γ₀, and the type is closed under φ.
+
+*In print:* finite signatures as in section 3; path orders belong to Ackermann's notations (Dershowitz and Okada 1988, quoted in the encyclopedia, not read), where the label is itself a term; this fits the ceiling φ(1, 0, 0, 0) for M = 2 [memory for the size]. A game with natural numbers as labels reaches φ_ω(0) (quoted in arXiv 2001.08478, from the search result only), the same size as ω times L. A statement for the lexicographic order with an infinite precedence and bounded arity: not found in one search.
+
+## 12. Dead ends
 
 - *A finite system beyond the small Veblen ordinal*: impossible (section 3).
 - *A separate finite test for the collapse, next to `Up`*: not needed; the collapse asks for nothing more.
 - *Sizes between ω and ε₀ from one constructor of two arguments*: none.
 - *The number m, or the type over Ω, decides the size*: false (section 6).
 
-## 12. Checks
+## 13. Checks
 
-RoadFoothillPath, RoadFoothillEpsilon, RoadFoothillThree: official builds here, in no root file. Axioms propext, Classical.choice, Quot.sound; no sorry. Sections 5 and 7: rows by hand. Sections 9 and 10: upper bounds tested by program, lower bounds by hand; no second reader.
+RoadFoothillPath, RoadFoothillEpsilon, RoadFoothillThree, RoadFoothillTwo: official builds here, in no root file. Axioms propext, Classical.choice, Quot.sound; no sorry. Sections 5 and 7: rows by hand. Sections 9 to 11: proofs by hand, both bounds tested by program; no second reader.
