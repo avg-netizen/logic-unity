@@ -441,3 +441,43 @@ The rank of w is at most v(w).
 - **The step.** S 2 becomes S 1(S 1(…)). The new points of kind 1 have different labels m in the proof of section 25, but no leaf ever tells them apart: a leaf of kind 1 passes them all, whatever their m, and a leaf of kind 2 stops at the first, whatever its m. In the hydra a leaf stops *between* two labels. So here the count m is no new kind; it only moves on to the next ε-number.
 - **So `lb_wf` can overshoot.** Labels from a well-order show that runs end, but the size of the labels says nothing about the strength. The upper bound in section 25 (iterate the height of the hydra with labels below a) is correct and far too large.
 - **A way to read strength off a table (a guess).** Cardinals are needed only where one leaf passes a mixed stretch of path. If the sets P(i) are pairwise disjoint, one cardinal might do for any number of kinds. Then a table with cycles would be weaker than the same number of kinds in order, and "position in place of letters" can work at most in tables where the sets P(i) overlap.
+
+## 29. Disjoint tables: a value with one reading for each kind of leaf almost works for 0 → 1 → 2 → 0 [computation]
+
+*Question (outpost 18).* Each kind of point is passed by at most one kind of leaf, and there is no loop. Is there a value with one uncountable cardinal that falls with every call? *Test:* the table 1 passes 1, 2 passes 2, 3 passes 0.
+
+**Not settled. No assignment was found that falls at every call.** 58 versions were tried, each changed after the failures of earlier ones. The best, `scratch/disjoint-veb18.py`, still fails at rare calls. So termination of 0 → 1 → 2 → 0 remains open, and nothing here is a proof. Every failure is a failure of the assignment; it says nothing about an endless run, and none was found.
+
+*The best version, in words.* One collapse θ. A point of kind j that stands in a row read for kind j is worth φ_j(Ω + b + ω^c): φ_j is the Veblen function of level j, b says where the next value of φ_j starts after the row before it, c is the value of the contents. In a reading for a higher kind the point is collapsed to a countable number. New against section 27 are two things:
+- a Veblen level for each kind in place of ε-numbers for all. The 33 versions with ε-indices all failed (that they must is not proved);
+- a second argument of the reading: the uncountable part of the rows already passed on the way in ("known"). A point that is worth no more than what is known outside counts short, by its collapse; otherwise a copy of the outer row inside would count twice.
+
+*What was tested with this version.*
+
+| table | test | calls or starts | failures |
+|---|---|---|---|
+| 0 → 1 → 2 → 0 | all forests with at most 5 points, n = 0, …, 3 | 175,969 calls | 0 |
+| 0 → 1 → 2 → 0 | random forests, 3 2ᵐ 3, and runs from them | 67,683 calls | 0 |
+| 0 → 1 → 2 → 0 | starts P 0(… parts of P …), made to hit weak places, n = 1, 2 | 350,147 starts | 6 |
+| four kinds, 1 : 1, 2 : 2, 3 : 3, 4 : 0 | all forests with at most 4 points | 35,677 calls | 0 |
+| the same | starts of the third line | 106,013 starts | 3 |
+| P(1) = {1}, P(2) = {0} (settled in section 27) | at most 5 points; starts of the third line | 42,111 calls; 117,460 starts | 0 |
+
+The first two lines had no failure for earlier versions that the third line refuted at once. **So no failure in a list of small forests is weak evidence here.** 146,078 of the 350,147 starts come from seeds that were also used to choose the version.
+
+*The failing calls, shrunk* (`scratch/disjoint-hunt.py`):
+1. 3 0(3 1(2(3) 1)) → 3 0(3 1(2(3) 0(3 1(2(3)))))
+2. 3 0(2(2(3) 0(3) 1 0(0))) → 3 0(2(2(3) 0(3) 1 0 0))
+3. four kinds: 4 0(2(3(4) 1 1)) → 4 0(2(3(4) 1 0(3(4) 1)))
+
+*What they have in common* (read off the printed values of these three calls). The greatest leaf stands at the bottom, and a point 2(3), or 3(4), inside carries it again, so this point is known. The leaf that moves stands behind it. In the value before the call, the known point, or a leaf 1 behind it, enters only by a collapse. In the value after the call the same piece enters one new collapse in full, below a φ. So the new collapse is greater than the old one, and the value rises.
+
+*Why repairs move the failure.* Counting such a piece in full before the call as well repairs call 1, but then 3 0(3 2(3) 2) → 3 0(3 2(3) 1(3 2(3) 1(3 2(3)))) fails (version 19, not committed; it also still fails at calls 2 and 3). Whether a known piece may count short depends on which leaf will later carry it off and where that leaf will stop. The pair (kind of the reading, what is known) does not contain this.
+
+*Other disjoint tables.* The assignment is made for leaves k that pass k, and a greatest leaf that passes 0. For 1 : 1, 2 : 2 alone no failure was found in 14,670 starts. For six other disjoint tables without a loop it fails at small forests, for example at 2(1) → 2(0(2)) if 1 passes 2. This includes the second cycle of length three, 0 → 2 → 1 → 0 (1 : 2, 2 : 0, 3 : 1).
+
+## 30. What is left of the idea
+
+- The guess in section 28, that one cardinal is enough for disjoint sets, is neither proved nor refuted. The rare failures do not speak against it; they speak against a value that knows only the reading and one bound for what lies outside.
+- Not tried: the assignment for every number of kinds, a hand proof, and classes in place of values for Lean (points 2 and 3 of the plan). They all need a rule for known pieces first.
+- *Idea, not tested:* give the value to a place in the forest, not to a row: for each kind i keep the row at which a leaf that passes i would stop. Then "short or in full" is decided for each leaf separately, and the three calls above would be the first test.
