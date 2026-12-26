@@ -29,3 +29,5 @@ New: 7. a condition on S alone that gives the two places. 8. How far one must lo
 
 **State after the second climb** (`NOTE-2.md`). 7 done [Lean]: rest and exponent inside the system, equivalent to names below ε₀; read off from the calls for worms, trees and Goodstein. 8 done [sandbox, hand]: at most the size of the element, at most 1 for normal forms. 9 done [Lean] for systems with the same sequences: a program for "how many entries determine the limit".
 New: 10. the same above ε₀, with φ. 11. natural sums. 12. systems that only span.
+
+**State after the third climb** (`NOTE-3.md`). 10 done [Lean]: what must be added from ε₀ on is that taking apart ends; counterexample at ε₀. 11 done [Lean]: natural sums from the calls. Open: 12, and the second condition of `phi_rank` in terms of elements.
