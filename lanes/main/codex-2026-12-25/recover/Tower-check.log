@@ -1,0 +1,9 @@
+lean-slot: waiting for a free slot (0s so far, 24 GB available); this run starts by itself, do not start it again
+'LogicUnity.CrossRepo.CodexRecoverTower.exact_copy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexRecoverTower.point_of_transfers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexRecoverTower.reflects_of_transfers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.CodexRecoverTower.transfers_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexRecoverTower.signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexRecoverTower.signed_subfamily' depends on axioms: [propext, Classical.choice, Quot.sound]

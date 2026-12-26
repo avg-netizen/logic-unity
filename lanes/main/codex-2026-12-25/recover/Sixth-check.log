@@ -1,0 +1,15 @@
+warning: mathlib: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/mathlib' has local changes
+warning: plausible: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/plausible' has local changes
+warning: LeanSearchClient: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/LeanSearchClient' has local changes
+warning: importGraph: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/importGraph' has local changes
+warning: proofwidgets: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/proofwidgets' has local changes
+warning: aesop: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/aesop' has local changes
+warning: Qq: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/Qq' has local changes
+warning: batteries: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/batteries' has local changes
+warning: Cli: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/Cli' has local changes
+'LogicUnity.CrossRepo.CodexRecoverSixth.app_agree_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexRecoverSixth.app_app_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexRecoverSixth.sixth_below_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexRecoverSixth.sixth_ne_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexRecoverSixth.two_sixth_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexRecoverSixth.seventh_lt_cube' depends on axioms: [propext, Classical.choice, Quot.sound]

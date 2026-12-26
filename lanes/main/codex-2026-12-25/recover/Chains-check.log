@@ -1,0 +1,6 @@
+lean-slot: waiting for a free slot (6s so far, 25 GB available); this run starts by itself, do not start it again
+'LogicUnity.CrossRepo.CodexRecoverChains.one_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexRecoverChains.uniform_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexRecoverChains.avoid_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexRecoverChains.valid_chains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexRecoverChains.transfers_chains' depends on axioms: [propext, Classical.choice, Quot.sound]

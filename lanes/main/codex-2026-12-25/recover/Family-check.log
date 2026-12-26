@@ -1,0 +1,5 @@
+lean-slot: waiting for a free slot (1s so far, 26 GB available); this run starts by itself, do not start it again
+lean-slot: waiting for a free slot (61s so far, 20 GB available); this run starts by itself, do not start it again
+'LogicUnity.CrossRepo.CodexRecoverFamily.valid_attach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexRecoverFamily.closed_attach' depends on axioms: [propext]
+'LogicUnity.CrossRepo.CodexRecoverFamily.transfers_attach' depends on axioms: [propext, Classical.choice, Quot.sound]

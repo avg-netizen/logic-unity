@@ -1,0 +1,5 @@
+'LogicUnity.CrossRepo.CodexRecoverRules.two_iff_rules' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexRecoverRules.Rule.after' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexRecoverRules.rule_iff_objects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexRecoverRules.test_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexRecoverRules.two_iff_tests_from' depends on axioms: [propext, Classical.choice, Quot.sound]

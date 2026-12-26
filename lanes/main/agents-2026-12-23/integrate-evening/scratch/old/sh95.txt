@@ -1,0 +1,1 @@
+- The same question for single classes: known for `OrdK`, open for `OrdC` and the classes above it. Table: end of section 4 of the exposition. Section 7 there names two things that together would answer the main question with yes.

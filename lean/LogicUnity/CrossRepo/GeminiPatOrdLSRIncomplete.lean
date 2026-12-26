@@ -5,8 +5,8 @@ import LogicUnity.CrossRepo.RoadPatMatRefl
 /-!
 # Row 35 (`pattern-order`, §8–9): a candidate pair for the incompleteness of `(D, W, R, T, T⁺, LSR₁)` at Order 3, and Multi-Point Parameterized Limit-Source Reflection
 
-(By Gemini. Header corrected when filed, N:integrate-gemini-12: incompleteness is NOT proved here, in spite of the name of the module; it would follow from
-`¬ DerivesLSR BStar PStar`, which is open.)
+(By Gemini. Header corrected when filed, N:integrate-gemini-12: incompleteness is not proved in this module, in spite of its name; it follows from
+`¬ DerivesLSR BStar PStar`, which is proved in `GeminiPatOrdLSRRefute`, N:integrate-evening.)
 
 Works on, and does not settle, the open question at the end of `pattern-order/NOTE.md` (§8–9) and `BLOCKED-OPUS56.md` Row 35:
 whether adding the 1-point limit-source reflection rule `LSR₁` (from `GeminiPatOrdPairPA` /
@@ -17,7 +17,7 @@ soundness and D-and-W-last for `(D, W, R, T, T⁺, LSR₁)` in every pure or add
 `presents A b R` (`A 1 ∧ A 2 ∧ A 3`), and constructs the order-3 pair `(PStar, BStar)` with
 `HasPatCoverTop R PStar γ ↔ HasPatCoverTop R BStar γ`, `DerivesLSR PStar BStar`, and
 `¬ DerivesLSR PStar (plus BStar)`. The remaining syntactic half `¬ DerivesLSR BStar PStar`
-is not yet formalized.
+is in `GeminiPatOrdLSRRefute`.
 
 ## Main Theorems
 
@@ -44,7 +44,7 @@ is not yet formalized.
      in every presentation `presents A b R` (`A 1 ∧ A 2 ∧ A 3`).
    - `BStar_realizable`: `BStar` is realizable in `canon (fun _ => True) false`.
    - `PStar_not_derivesLSR_plus_BStar`: `¬ DerivesLSR PStar (plus BStar)`.
-   (The remaining syntactic half `¬ DerivesLSR BStar PStar` is open; see the accompanying memo.)
+   (The remaining syntactic half `¬ DerivesLSR BStar PStar`: `GeminiPatOrdLSRRefute.BStar_not_derivesLSR_PStar`.)
 -/
 
 namespace LogicUnity.CrossRepo.GeminiPatOrdLSRIncomplete

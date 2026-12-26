@@ -1,0 +1,3 @@
+lean-slot: waiting for a free slot (1s so far, 25 GB available); this run starts by itself, do not start it again
+'LogicUnity.CrossRepo.CodexRecoverTags.no_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexRecoverTags.signed_incl' depends on axioms: [propext, Classical.choice, Quot.sound]

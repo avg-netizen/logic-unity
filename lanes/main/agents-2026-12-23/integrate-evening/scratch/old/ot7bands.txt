@@ -1,0 +1,1 @@
+Left: for n = 7 the points in [γ(3), μ₄); for n = 8 those in [σ, γ(4)); for n = 9 those in [μ, γ(4)); for n ≥ 10 those in [μ, γ(n−2)). 

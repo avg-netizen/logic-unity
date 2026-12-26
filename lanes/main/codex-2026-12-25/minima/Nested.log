@@ -1,0 +1,6 @@
+started 20:51:06, available MemAvailable:   24925672 kB
+'LogicUnity.CrossRepo.CodexMinimaNested.lift_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexMinimaNested.nested' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexMinimaNested.seed_nested' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexMinimaNested.lift_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexMinimaNested.mixed_nested' depends on axioms: [propext, Classical.choice, Quot.sound]

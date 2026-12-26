@@ -1,0 +1,5 @@
+'LogicUnity.CrossRepo.CodexRecoverWeak.transfer_of_atlas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexRecoverWeak.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexRecoverWeak.proj_weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexRecoverWeak.atlas_iff_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexRecoverWeak.recover_iff_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]

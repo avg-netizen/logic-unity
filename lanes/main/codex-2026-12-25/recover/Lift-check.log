@@ -1,0 +1,6 @@
+lean-slot: waiting for its turn (10s so far, 16 GB available); this run starts by itself, do not start it again
+lean-slot: waiting for its turn (70s so far, 13 GB available); this run starts by itself, do not start it again
+lean-slot: waiting for its turn (130s so far, 24 GB available); this run starts by itself, do not start it again
+'LogicUnity.CrossRepo.CodexRecoverLift.read_sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexRecoverLift.inside_keep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexRecoverLift.outside_keep' depends on axioms: [propext, Classical.choice, Quot.sound]

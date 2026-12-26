@@ -1,0 +1,5 @@
+'LogicUnity.CrossRepo.CodexRecoverRoot.sample_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexRecoverRoot.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexRecoverRoot.root_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexRecoverRoot.Primitive.hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexRecoverRoot.Primitive.miss' depends on axioms: [propext, Classical.choice, Quot.sound]

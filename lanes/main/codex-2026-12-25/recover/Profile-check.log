@@ -1,0 +1,8 @@
+'LogicUnity.CrossRepo.CodexRecoverProfile.multiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexRecoverProfile.two_iff_copies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexRecoverProfile.full_iff_copies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexRecoverProfile.copies_of_connected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.CodexRecoverProfile.copies_of_proj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexRecoverProfile.first_failure' depends on axioms: [propext, Classical.choice, Quot.sound]

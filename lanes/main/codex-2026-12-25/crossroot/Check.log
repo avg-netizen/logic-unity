@@ -1,0 +1,309 @@
+LogicUnity.CrossRepo.CodexCrossRoot.jumpTab : LogicUnity.CrossRepo.RoadCrossRoot.Jump.JumpTab
+LogicUnity.CrossRepo.CodexCrossRoot.startTab : LogicUnity.CrossRepo.RoadCrossRoot.Jump.StartTab
+LogicUnity.CrossRepo.CodexCrossRoot.namesC : LogicUnity.CrossRepo.RoadCrossRoot.Open.NamesC
+LogicUnity.CrossRepo.CodexCrossRoot.namesA : LogicUnity.CrossRepo.RoadCrossRoot.Open.NamesA
+LogicUnity.CrossRepo.CodexCrossRoot.namesB :
+  LogicUnity.CrossRepo.RoadCrossRoot.Open.Names LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Back.OrdB
+LogicUnity.CrossRepo.CodexCrossRoot.namesJ :
+  LogicUnity.CrossRepo.RoadCrossRoot.Open.Names LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Entry.OrdJ
+LogicUnity.CrossRepo.CodexCrossRoot.namesE :
+  LogicUnity.CrossRepo.RoadCrossRoot.Open.Names LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.OutsideFour.OrdE
+LogicUnity.CrossRepo.CodexCrossRoot.namesG :
+  LogicUnity.CrossRepo.RoadCrossRoot.Open.Names LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tail.OrdG
+LogicUnity.CrossRepo.CodexCrossRoot.comparesC :
+  LogicUnity.CrossRepo.GeminiCrossRootNamesBridge.ComparesOn LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.OrdC
+LogicUnity.CrossRepo.CodexCrossRoot.comparesA :
+  LogicUnity.CrossRepo.GeminiCrossRootNamesBridge.ComparesOn LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.OrdA
+LogicUnity.CrossRepo.CodexCrossRoot.comparesB :
+  LogicUnity.CrossRepo.GeminiCrossRootNamesBridge.ComparesOn LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Back.OrdB
+LogicUnity.CrossRepo.CodexCrossRoot.comparesJ :
+  LogicUnity.CrossRepo.GeminiCrossRootNamesBridge.ComparesOn LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Entry.OrdJ
+LogicUnity.CrossRepo.CodexCrossRoot.comparesE :
+  LogicUnity.CrossRepo.GeminiCrossRootNamesBridge.ComparesOn
+    LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.OutsideFour.OrdE
+LogicUnity.CrossRepo.CodexCrossRoot.comparesG :
+  LogicUnity.CrossRepo.GeminiCrossRootNamesBridge.ComparesOn LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tail.OrdG
+LogicUnity.CrossRepo.CodexCrossRoot.mulPow : LogicUnity.CrossRepo.GeminiCrossRootNamesBridge.HasNameMulPow
+LogicUnity.CrossRepo.CodexCrossRoot.nextP : LogicUnity.CrossRepo.RoadCrossRoot.NOrdE.NextP
+LogicUnity.CrossRepo.CodexCrossRoot.jumpP : LogicUnity.CrossRepo.RoadCrossRoot.NOrdE.JumpP
+LogicUnity.CrossRepo.CodexCrossRoot.epsP : LogicUnity.CrossRepo.RoadCrossRoot.NOrdE.EpsP
+LogicUnity.CrossRepo.CodexCrossRoot.arbitrary_jump :
+  ∃ f,
+    Computable f ∧
+      ∀ (i j : LogicUnity.CrossRepo.RoadCrossRoot.Walk.CutAddr) (x y : LogicUnity.CrossRepo.RoadCrossRoot.Walk.O✝),
+        LogicUnity.CrossRepo.RoadCrossRoot.Walk.denotesE LogicUnity.CrossRepo.BOPath.Above.Product.epsStep i x →
+          LogicUnity.CrossRepo.RoadCrossRoot.Walk.denotesE LogicUnity.CrossRepo.BOPath.Above.Product.epsStep j y →
+            LogicUnity.CrossRepo.RoadCrossRoot.Walk.denotesE LogicUnity.CrossRepo.BOPath.Above.Product.epsStep
+              (f (i, j)) (Ordinal.epsilon (LogicUnity.CrossRepo.RoadCrossRoot.NOrdE.ix x + y))
+LogicUnity.CrossRepo.CodexCrossRoot.epsilon_inverse :
+  ∃ f,
+    Computable f ∧
+      ∀ (i : LogicUnity.CrossRepo.RoadCrossRoot.Walk.CutAddr) (x : Ordinal.{0}),
+        LogicUnity.CrossRepo.RoadCrossRoot.Walk.denotesE LogicUnity.CrossRepo.BOPath.Above.Product.epsStep i x.epsilon →
+          LogicUnity.CrossRepo.RoadCrossRoot.Walk.denotesE LogicUnity.CrossRepo.BOPath.Above.Product.epsStep (f i) x
+LogicUnity.CrossRepo.CodexCrossRoot.succAll : LogicUnity.CrossRepo.RoadCrossRoot.Open.SuccAll
+LogicUnity.CrossRepo.CodexCrossRoot.basesBelow : LogicUnity.CrossRepo.RoadCrossRoot.Open.BasesBelow
+LogicUnity.CrossRepo.CodexCrossRoot.fixedBelow : LogicUnity.CrossRepo.RoadCrossRoot.Open.FixedBelow
+LogicUnity.CrossRepo.CodexCrossRoot.nextZeta :
+  ∃ f,
+    Computable f ∧
+      ∀ (i : LogicUnity.CrossRepo.RoadCrossRoot.Walk.CutAddr) (x : LogicUnity.CrossRepo.RoadCrossRoot.Walk.O✝),
+        LogicUnity.CrossRepo.RoadCrossRoot.Walk.denotesE LogicUnity.CrossRepo.BOPath.Above.Product.epsStep i x →
+          LogicUnity.CrossRepo.RoadCrossRoot.Walk.denotesE LogicUnity.CrossRepo.BOPath.Above.Product.epsStep (f i)
+            (LogicUnity.CrossRepo.BOPath.Above.Product.nextOf LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.zet x)
+LogicUnity.CrossRepo.CodexCrossRoot.fixedAll : LogicUnity.CrossRepo.RoadCrossRoot.Open.FixedRule fun x => True
+LogicUnity.CrossRepo.CodexCrossRoot.core_fixed {u : LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.CNam}
+  (e : u.ord = Alexander313.Carlson.coreBound) (n : ℕ) : Ordinal.epsilon (u.fs n).ord = (u.fs n).ord
+LogicUnity.CrossRepo.CodexCrossRoot.main_iff_outside_step {at' : LogicUnity.TrackA.Raw.Pat → ℕ} (c : Computable at') :
+  LogicUnity.CrossRepo.RoadCrossRoot.Open.MainQuestion ↔ OutsideStep at'
+LogicUnity.CrossRepo.CodexCrossRoot.main_iff_residual :
+  LogicUnity.CrossRepo.RoadCrossRoot.Open.MainQuestion ↔ LogicUnity.CrossRepo.RoadCrossRoot.Open.Names Residual
+LogicUnity.CrossRepo.CodexCrossRoot.main_iff_bare_rule :
+  LogicUnity.CrossRepo.RoadCrossRoot.Open.MainQuestion ↔ RuleOn Bare
+LogicUnity.CrossRepo.CodexCrossRoot.Words.bare_cut {W : LogicUnity.TrackA.Raw.Pat}
+  (h : Bare (LogicUnity.CrossRepo.BOPath.Above.Product.stem ++ W))
+  (u : LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Back.Pre W) :
+  ∃ A V,
+    W = A ++ Words.capAt (LogicUnity.CrossRepo.BOPath.Above.Product.slot A) V ∧
+      A ≠ [] ∧
+        V ≠ [] ∧
+          (∀ (r : Words.Script), ¬Words.ReadsW (LogicUnity.CrossRepo.BOPath.Above.Product.slot A) V r) ∧
+            (Words.OtherUpper (LogicUnity.CrossRepo.BOPath.Above.Product.slot A) V ∨
+              Words.Crossing (Words.capAt (LogicUnity.CrossRepo.BOPath.Above.Product.slot A) V))
+LogicUnity.CrossRepo.CodexCrossRoot.weak_substitute {U V : LogicUnity.TrackA.Raw.Pat}
+  {x y : LogicUnity.CrossRepo.CodexCrossRoot.O✝} (u : LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.StandIns.Weak U x)
+  (n : U ≠ []) (v : LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.StandIns.Weak V y) :
+  LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.StandIns.Weak (substitute U V)
+    (Ordinal.epsilon (LogicUnity.CrossRepo.RoadCrossRoot.NOrdE.ix x + if V = [] then 0 else y))
+LogicUnity.CrossRepo.CodexCrossRoot.weak_raise {U : LogicUnity.TrackA.Raw.Pat}
+  {x : LogicUnity.CrossRepo.CodexCrossRoot.O✝} (b : LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.StandIns.Weak U x)
+  (l : 0 < List.length U) :
+  LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.StandIns.Weak (raise U)
+    (LogicUnity.CrossRepo.BOPath.Above.Product.nextOf LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.zet x)
+LogicUnity.CrossRepo.CodexCrossRoot.WeakWords.right_words :
+  LogicUnity.CrossRepo.RoadCrossRoot.More.Right LogicUnity.CrossRepo.RoadCrossRoot.More.TN WeakWords.WordClass
+LogicUnity.CrossRepo.CodexCrossRoot.WeakWords.names_words :
+  LogicUnity.CrossRepo.RoadCrossRoot.Open.Names WeakWords.WordClass
+LogicUnity.CrossRepo.CodexCrossRoot.WeakWords.compares_words :
+  LogicUnity.CrossRepo.GeminiCrossRootNamesBridge.ComparesOn WeakWords.WordClass
+LogicUnity.CrossRepo.CodexCrossRoot.WeakWords.of_derivative {P : LogicUnity.TrackA.Raw.Pat} (h : WithDerivative P) :
+  WeakWords.WordClass P
+LogicUnity.CrossRepo.CodexCrossRoot.WeakWords.strict_words :
+  ∃ P,
+    WeakWords.WordClass P ∧
+      ¬WithDerivative P ∧
+        LogicUnity.CrossRepo.RoadCrossRoot.Joint.Prime P ∧
+          ¬LogicUnity.CrossRepo.BOPath.NoDel P ∧
+            LogicUnity.TrackA.Raw.HasRankRaw P (Ordinal.epsilon 0).epsilon ∧
+              (Ordinal.epsilon 0).epsilon < LogicUnity.CrossRepo.PointerCover.Stack.height fun a => Ordinal.epsilon a
+LogicUnity.CrossRepo.CodexCrossRoot.WeakWords.main_iff_remaining :
+  LogicUnity.CrossRepo.RoadCrossRoot.Open.MainQuestion ↔
+    LogicUnity.CrossRepo.RoadCrossRoot.Open.Names fun P =>
+      LogicUnity.CrossRepo.RoadCrossRoot.Joint.Prime P ∧ ¬WeakWords.WordClass P ∧ ¬SplitTape P ∧ ¬Words.WordTape P
+LogicUnity.CrossRepo.CodexCrossRoot.WeakWords.cone_stand_in :
+  LogicUnity.CrossRepo.RoadCrossRoot.More.Finds WeakWords.WordClass
+    LogicUnity.CrossRepo.GeminiCrossRootNamesBridge.InChainCone
+LogicUnity.CrossRepo.CodexCrossRoot.WeakWords.main_iff_stand_in :
+  LogicUnity.CrossRepo.RoadCrossRoot.Open.MainQuestion ↔
+    LogicUnity.CrossRepo.RoadCrossRoot.More.Finds Bare WeakWords.WordClass
+'LogicUnity.CrossRepo.CodexCrossRoot.Tall.fixed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.hit_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.advance_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.advance_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.lowTable_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.lowTable_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.fullTable_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.jumpTab' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.namesC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.namesA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.namesB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.namesJ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.nextP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.mulPow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.comparesC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.comparesA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.start_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.startTab' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.namesE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.jumpP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.namesG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.comparesG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.comparesE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.comparesJ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.comparesB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.main_iff_finds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.main_iff_outside_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.prime_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.sub_induction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.runCode_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.main_iff_prime_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.main_iff_prime_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.main_iff_prime_names' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.framed_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.Paired.zeta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.Paired.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.framed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.index_reports' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.graph_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.higher_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.evalCmds_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.graph_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.graph_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.epsP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.ix_program' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.arbitrary_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.epsilon_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.fromAny_adv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.substitute_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.op_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.digit_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.names_extended' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.compares_extended' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.proper_on_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.c_readTree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.treeTest_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.names_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.main_iff_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.residual_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.succAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.pair_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.next_zet_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.paired_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.Paired.fixed_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.no_double_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.free_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.basesBelow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.fixedBelow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.Windows.all_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.Windows.derivative_window' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.zetaStep_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.zetaStep_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.zetaPair_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.zeta_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.nextZeta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.fixedAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.core_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.fromAny_sup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.raise_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.op_raise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.derivative_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.names_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.compares_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.extended_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.main_iff_residual_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.weak_omega' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.weak_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.WeakAdvances.index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.weak_fromAny' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.weak_substitute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.weak_raise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.pre_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.weak_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.layer_call' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.layer_right_ranked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.first_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.flat_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.flat_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.before_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.before_induction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.main_iff_earlier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.split_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.findSplit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.result_program' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.split_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.main_iff_unsplit_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.main_iff_unsplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.cutPrime_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.cutPrime_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.unsplit_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.Words.c_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.Words.plan_reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.Words.ReadsW.plan_yes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.Words.atTime_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.Words.execute_computable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.Words.ReadsW.brief' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.Words.findWord_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.Words.ask_computable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.Words.word_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.main_iff_bare_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.main_iff_bare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.Words.open_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.Words.bare_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.WeakWords.right_G' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.WeakWords.op_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.WeakWords.op_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.WeakWords.op_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.WeakWords.op_lap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.WeakWords.right_build' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.WeakWords.right_produced' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.WeakWords.right_tapes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.WeakWords.right_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.WeakWords.names_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.WeakWords.compares_words' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.WeakWords.of_G' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.WeakWords.of_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.WeakWords.of_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.WeakWords.produced_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.WeakWords.prime_extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.WeakWords.strict_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.WeakWords.word_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.WeakWords.bare_excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.WeakWords.bare_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.WeakWords.main_iff_remaining' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.WeakWords.cone_stand_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexCrossRoot.WeakWords.main_iff_stand_in' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+LogicUnity.CrossRepo.CodexCrossRootAdvance checked 70 declarations including 68 theorems
+LogicUnity.CrossRepo.CodexCrossRootAlgebra checked 17 declarations including 7 theorems
+LogicUnity.CrossRepo.CodexCrossRootAllFixed checked 4 declarations including 3 theorems
+LogicUnity.CrossRepo.CodexCrossRootBoundary checked 13 declarations including 7 theorems
+LogicUnity.CrossRepo.CodexCrossRootCoverage checked 15 declarations including 7 theorems
+LogicUnity.CrossRepo.CodexCrossRootDerivative checked 26 declarations including 13 theorems
+LogicUnity.CrossRepo.CodexCrossRootDigits checked 38 declarations including 22 theorems
+LogicUnity.CrossRepo.CodexCrossRootEpsilon checked 12 declarations including 6 theorems
+LogicUnity.CrossRepo.CodexCrossRootFixed checked 56 declarations including 53 theorems
+LogicUnity.CrossRepo.CodexCrossRootFlat checked 22 declarations including 13 theorems
+LogicUnity.CrossRepo.CodexCrossRootFree checked 52 declarations including 50 theorems
+LogicUnity.CrossRepo.CodexCrossRootFreeNames checked 23 declarations including 9 theorems
+LogicUnity.CrossRepo.CodexCrossRootGenerators checked 22 declarations including 11 theorems
+LogicUnity.CrossRepo.CodexCrossRootHarness checked 18 declarations including 8 theorems
+LogicUnity.CrossRepo.CodexCrossRootHighCode checked 27 declarations including 13 theorems
+LogicUnity.CrossRepo.CodexCrossRootHighGraph checked 21 declarations including 14 theorems
+LogicUnity.CrossRepo.CodexCrossRootHigher checked 44 declarations including 29 theorems
+LogicUnity.CrossRepo.CodexCrossRootIncludes checked 31 declarations including 23 theorems
+LogicUnity.CrossRepo.CodexCrossRootIndex checked 76 declarations including 71 theorems
+LogicUnity.CrossRepo.CodexCrossRootInsertion checked 65 declarations including 41 theorems
+LogicUnity.CrossRepo.CodexCrossRootLowGraph checked 33 declarations including 20 theorems
+LogicUnity.CrossRepo.CodexCrossRootObstruction checked 21 declarations including 14 theorems
+LogicUnity.CrossRepo.CodexCrossRootOutside checked 21 declarations including 9 theorems
+LogicUnity.CrossRepo.CodexCrossRootPrime checked 60 declarations including 35 theorems
+LogicUnity.CrossRepo.CodexCrossRootRows checked 104 declarations including 98 theorems
+LogicUnity.CrossRepo.CodexCrossRootRule checked 17 declarations including 8 theorems
+LogicUnity.CrossRepo.CodexCrossRootSplit checked 58 declarations including 39 theorems
+LogicUnity.CrossRepo.CodexCrossRootSplitWitness checked 14 declarations including 6 theorems
+LogicUnity.CrossRepo.CodexCrossRootStarts checked 61 declarations including 54 theorems
+LogicUnity.CrossRepo.CodexCrossRootSuccessors checked 36 declarations including 34 theorems
+LogicUnity.CrossRepo.CodexCrossRootTable checked 32 declarations including 27 theorems
+LogicUnity.CrossRepo.CodexCrossRootTrace checked 17 declarations including 10 theorems
+LogicUnity.CrossRepo.CodexCrossRootUnsplit checked 10 declarations including 4 theorems
+LogicUnity.CrossRepo.CodexCrossRootWeakFactors checked 22 declarations including 15 theorems
+LogicUnity.CrossRepo.CodexCrossRootWeakIndex checked 30 declarations including 20 theorems
+LogicUnity.CrossRepo.CodexCrossRootWindows checked 62 declarations including 35 theorems
+LogicUnity.CrossRepo.CodexCrossRootWordAct checked 21 declarations including 14 theorems
+LogicUnity.CrossRepo.CodexCrossRootWordCode checked 34 declarations including 20 theorems
+LogicUnity.CrossRepo.CodexCrossRootWordCrossing checked 30 declarations including 21 theorems
+LogicUnity.CrossRepo.CodexCrossRootWordRule checked 31 declarations including 18 theorems
+LogicUnity.CrossRepo.CodexCrossRootWords checked 62 declarations including 40 theorems
+LogicUnity.CrossRepo.CodexCrossRootZeta checked 28 declarations including 17 theorems
+Passed 42 modules and 1456 declarations including 1026 theorems

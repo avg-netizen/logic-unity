@@ -1,0 +1,5 @@
+'LogicUnity.CrossRepo.CodexRecoverPower.run_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexRecoverPower.run_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexRecoverPower.lift_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexRecoverPower.lift_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexRecoverPower.first_power' depends on axioms: [propext, Classical.choice, Quot.sound]

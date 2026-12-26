@@ -1,4 +1,4 @@
-Compiled from source outside the shared build folder, 25 December 22:07-22:45 CST; module, exit code, time.
+Compiled from source outside the shared build folder, 25 December 22:07-22:31 CST; module, exit code, time.
 CodexForwardFour exit 0 5s 
 CodexForwardEight exit 0 5s 
 CodexForwardRun exit 0 4s 
@@ -167,3 +167,5 @@ CodexRecoverOrdinal exit 0 8s
 CodexRecoverPairs exit 0 7s 
 CodexRecoverFifth exit 0 7s 
 CodexRecoverSixth exit 0 8s 
+
+lake build of 30 inbox modules (all but GeminiRecoverFirstFailureReflection), 25 December: Build completed successfully (13148 jobs), no error, no sorry.
