@@ -45,7 +45,7 @@ The conditions of `order_iff`: every call goes down; whatever is smaller lies at
 
 Both forms give the same order on all words up to length 7 (jumps ≤ 3), 6 (≤ 4), 5 (≤ 6), and the Lean definition for kinds 0 and 1, written out in Python, agrees with nf on 52,787 words. A run with jumps ≤ 3 and length 8 ended for lack of memory (limit 4 GB) without a result.
 
-At most 10 copies. Also about 287,000 random pairs of longer words (up to 14 letters, jumps up to 6): 0 failures. Three earlier versions of the rule were refuted by these tests, at lengths 4, 7 and 7; so the tests do bite. A forest whose ground has points of kind ≥ 1 is not covered.
+At most 10 copies. Also about 287,000 random pairs of longer words (up to 14 letters, jumps up to 6): 0 failures. Three earlier versions of the rule were refuted by these tests, by words of 4 and 5 letters; so the tests do bite. A forest whose ground has points of kind ≥ 1 is not covered.
 
 ## 3. Proof for kinds 0 and 1 [hand]
 
