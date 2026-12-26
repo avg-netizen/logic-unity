@@ -293,7 +293,8 @@ One round, reports by 06:45; order: `foothills/BRIEF.md`. The five steps under "
 | F | the same with colours modulo ω^s, through `RoadFoothillsFamily` | `foothills/U` | done 11:47: **the same for ≤₁ over the order with colours modulo ω^s, s < ε₀, with quantifiers over sets** (`RoadFoothillsMonadicMod.{certificate,certificate_mark,cert_iff,sentences,mark_iff}`; also with colour 0 in the language) [Lean, checked]; so in "order and resemblance do not show strength" the ε₀ side has nothing left by hand; what is left on the κ* side stands on one sheet, `foothills/U/NOTE-11.md` (H1–H5; Lemma 1′ read once, H2, H3 and H5 without a second reader) |
 | C | the translation for the list (1): rank of w with the limit = rank of tr(w) without; "at most" first, in Lean if it fits | `foothills/Q` | running since 11:45 |
 | F | how far up the tower must one go for depth n? lower and upper bounds for the place where types of depth n become constant | `foothills/U` | running since 11:47 |
-| A | second reader for lane F's comparison of the two runs (H5 in `foothills/U/NOTE-11.md`) | `foothills/U` | running since 11:51 |
+| A | second reader for lane F's comparison of the two runs (H5 in `foothills/U/NOTE-11.md`) | `foothills/U` | done 11:53: **H5 holds, with additions A1–A5** (one missing link, A1; no step that fails) [reading by hand, same model] (`foothills/U/READING-3.md`); so H1, H2, H4 and H5 have one reading each, only H3 (the name κ* = ordinal of Π¹₁-CA₀) has none |
 | D | the size as a function of the label κ (growth, limits, countable stays countable, first fixed point); then the rank of a hydra that is not normal | `foothills/R` | running since 11:53 |
+| A | the three-step test for ranks (steps fall, stay normal, each smaller normal term is passed by one step) as one general Lean theorem, with examples | `foothills/N` | running since 11:53 |
 
 Extended by the user at 05:06: the lanes go on for 8 hours, until about 13:05.
