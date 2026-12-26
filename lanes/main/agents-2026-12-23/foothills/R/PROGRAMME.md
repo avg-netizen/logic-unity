@@ -1,0 +1,27 @@
+# foothills R: nested collapses. Map
+
+Lane D, Claude Opus 5.6, 26 December 2026. Results: `NOTE.md`. Term systems only; no resemblance of order 2 or 3, no labelled patterns, no tapes.
+
+**The region.** Region M gives the size of the collapse of a finite system D. The collapse of D over an arbitrary order X is again a system, C(D)(X), now with infinitely many constructors. So it can be collapsed itself: C(C(D)), and so on. With the least term of each level read as Ω₁ < Ω₂ < …, these are the usual nested collapses.
+
+**In print** ("search result" = only seen there, not read)
+
+| Known | Source |
+|---|---|
+| ψ₀, ψ₁, … over Ω₁ < Ω₂ < …; ψ₀(Ω₂) is the Bachmann–Howard ordinal, ψ₀(Ω_ω) that of Π¹₁-CA₀ | Buchholz 1986 [literature; search result] |
+| Variants ϑᵢ; Jäger, Pohlers, Schütte on collapsing over many cardinals | names from search results and memory only |
+| A collapse of any dilator exists; well-foundedness for all is Π¹₁ comprehension | Freund, arXiv 1809.06774 [literature] |
+| Iterated versions | Freund and Rathjen, arXiv 2112.08005 [search result] |
+| Trees over a constructor W have the maximal order type ϑ(W(Ω)), conjecture of Weiermann with proved cases; big Veblen number | van der Meeren, Rathjen, Weiermann, arXiv 1411.4481 and later papers [search result; the formula from memory] |
+| ϑ-functions without addition, finitely many labels: order types below ε₀, in the limit ε₀ | Rathjen, van der Meeren, Weiermann, arXiv 1505.01359 [abstract; the limit from a search result]; Schütte and Simpson [search result] |
+
+**Outposts**
+
+1. **Two levels with F or L on top. DONE [both bounds tested; hand].** Bachmann–Howard, and the small Veblen ordinal.
+2. **The rule for all n. DONE [hand; tested for F and L, n ≤ 4].** `NOTE.md`, sections 2 and 3.
+3. **Lower levels. DONE [hand; upper bounds tested].** Swallowed below, added above.
+4. **How weak may the top be? DONE [hand; tested].** Two arguments are enough for ψ₀(Ω_ω); one argument never passes ε₀.
+5. **Dictionary to bounded reach (lane B). DONE for m ≤ 1 as equal sizes; m ≥ 2 as a formula.** `NOTE.md`, section 5.
+6. **A map between B's words and the nested terms**, for m = 0 and one unlimited kind: words 0 3 … against C²(F). It would turn equal sizes into an equality with a reason, and would give B's ranks a proof. Medium. Near.
+7. **The rule as one Lean theorem:** the step "type t above gives E(ω^t) below". Needs an ordinal notation with Ω in Lean, or a proof that avoids it. Large. Far.
+8. **Infinitely many levels Ω₁ < Ω₂ < … < Ω_ν, ν from a well-order**, with a fixed system on each: the analogue of `../M/NOTE.md`, section 11. In print for full collapsing functions; only the weak top would be of interest. Medium. Far.
