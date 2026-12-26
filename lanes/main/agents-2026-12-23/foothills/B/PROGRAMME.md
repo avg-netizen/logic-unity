@@ -1,0 +1,41 @@
+# Foothills B: well-quasi-orders with moving parts
+
+Lane B, 26 December 2026. Exploration in general settings. No row of `BLOCKED-OPUS56.md` is attempted; labels on a chain **with** leaves (row 41) are left out everywhere.
+
+## The region
+
+A combinatorial proof of termination gives an order on the states such that no run ever goes up, and shows that the order has no bad sequence. Two questions decide what such a proof can do: *which systems have such an order that one can write down*, and *how long a run can such an order allow*. The first is about computability, the second about maximal order types. Both can be asked without any tape. The orders here are "coverings": maps into a finite structure that may already have more relations than the first one.
+
+## Landmarks
+
+- Kruskal, Higman, Nash-Williams; gap theorems of Friedman and Kříž [memory].
+- A run is a bad sequence, so the rank of a system is at most the maximal order type of its order (de Jongh and Parikh, Schmidt) [memory].
+- A computable well-founded partial order has a computable well-founded linear extension (Kierstead and Rosenstein; discussed by Downey, Hirschfeldt, Lempp, Solomon, *Computability-theoretic and proof-theoretic aspects of partial and linear orderings*, 2003) [search result; own proof in Lean].
+- Here: coverings of order-2 patterns without labels, of one ≤₁-chain with labels, and of leaves on such a chain are WQO (N:labelled-wqo, NOTE to NOTE-3) [Lean]. Maximal types of eight orders (N:max-types) [Lean]. A program cannot name the ranks from the calls alone (N:from-calls-only) [Lean].
+
+## Outposts, ranked
+
+**1. Which systems have a computable certificate? — climbed, `NOTE.md` part 1.** *Own idea.* A certificate is a relation with a good pair in each sequence that no run climbs. *Test that could fail:* find a computable system with short runs and no computable certificate. *Yes:* existence of a WQO is a real condition, not a formality. *Effort* small. *Nearest rows* 1 and 18 (names, an order read from the rows); not touched, as tapes do not occur.
+
+**2. How strong is a covering order without a gap condition? — climbed, part 2.** *Own idea, from the gap/covering question of N:labelled-wqo.* Conjecture: for ordered forests with k labels the maximal type is φ_k(0). *Test:* value against covering on all small forests. *Yes:* the reason why no gap condition is needed is that the order is weak, and a limit for what it can prove. *Effort* medium. *Nearest row* 41 (there leaves are added).
+
+**3. Decidable reachability as a dividing line.** *Follows from 1.* For which natural classes of terminating systems is "y is reached from x" decidable: Hydra, Goodstein, Worms, fundamental sequences of a notation system? *Test:* the Hydra game where Hercules' opponent picks the number of copies freely. *Yes for a class:* a computable well-order as certificate exists at once, type at most ω^ρ for rank ρ. *No:* look for a WQO, not for a linear order. *Effort* small for each class. *Nearest row* 1.
+
+**4. Type of coverings = ordinal of the core?** *Own idea.* If patterns of order n have least copies in the ordinals, then the greatest point of the least copy does not fall under coverings, so the maximal type is at least the order type of the set of these points. Is it equal? *Test:* order 1 without labels, where part 2 gives ε₀. *Yes:* the strength of "coverings are WQO" is known from the core, and the other way round. *No:* coverings lose or gain something that should be named. *Effort* medium for n = 1, large for n = 2; n ≥ 3 stays out. *Nearest rows* 33, 35, 37.
+
+**5. Labels from a WQO Q: is the type φ_{o(Q)}(0)?** *From 2.* Upper bound for o(Q) < Γ₀ by the same proof [hand, part 2]. Open: the lower bound when Q is not an antichain. *Yes:* "for each WQO Q, forests over Q under coverings are WQO" should be equivalent to ATR₀. *Test:* Q = two comparable labels; is the type φ₂(0)? *Effort* small to medium. *Nearest row* 41.
+
+**6. One chain without labels, leaves with labels.** *Left over from NOTE-3.* What is the maximal type? The proof uses an induction on two label sets, one inside the other. *Test:* one kind of leaf; is the type still below Γ₀? *Yes:* leaves cost nothing in strength. *No:* the pointers of the leaves carry strength, and that is worth knowing before anybody mixes them with other labels. *Effort* medium. *Nearest row* 41, at a small distance: go no further than the settled case.
+
+**7. Can width replace length? — climbed, part 1.** *From `wqo_not_linear`.* For each w there is a computable system with a computable certificate of width w + 1 and no enumerable one of width w [Lean]. So the number of incomparable things that a proof handles cannot be lowered effectively. *Next question:* the same for infinite width (Higman's order against orders of finite width). *Effort* small. *Nearest row* none.
+
+**8. Certificates for infinite states.** *Distant: better-quasi-orders.* If a state is an infinite sequence of finite ones, compared entry by entry along an increasing map, WQO of the entries is not enough (Rado's example), bqo is. For which orders by coverings is bqo known? *Test:* does the proof for leaves use minimal bad sequences only on words, so that minimal bad arrays do the same? *Effort* medium to large. *Nearest row* none.
+
+**9. A certificate from finitely many linear ones.** *Distant: transition invariants (Podelski, Rybalchenko; Blass, Gurevich).* If reachability lies in a union of k well-founded relations, runs end, and the rank is at most the natural product. Is each computable WQO certificate, computably, such a union? *Test:* Higman's order over two letters. *Yes:* finite dimension is all that proofs use. *Effort* small for the test. *Nearest row* none.
+
+## Dead ends
+
+- **"Every terminating system has a WQO certificate"** says nothing without a condition of computability: compare by rank.
+- **Monotone steps** (as in well-structured transition systems) do not turn a WQO into a computable linear order: refuted in Lean, part 1.
+- **Comparing two states by the lists of what lies above them**, digit by digit, extends a well-founded order to a linear one, but not to a well-order: if z₀, z₁, … are pairwise incomparable, x_i is below exactly z₀, …, z_i, and z_{i+1} is listed before x_i, then x₀ > x₁ > … . One has to insert each new state as high as possible.
+- **Certificates that cannot be enumerated but whose complement can** are free: "y is not reached from x" has a good pair in each sequence as soon as runs end. Only transitivity is missing (`good_not_reach`).
