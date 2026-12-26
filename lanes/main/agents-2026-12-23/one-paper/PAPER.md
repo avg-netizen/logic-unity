@@ -4,7 +4,7 @@
 
 **Abstract.** Carlson's structure R₂⁺ consists of the ordinals with addition and two relations ≤₁, ≤₂ of elementary substructure. We show that its core has order type |Π¹₂-CA₀|, and that this is also the order type of the standard Bashicu matrices with three rows. The lower bound holds for all orders: matrices with n+1 rows are at most as long as the core of Rₙ⁺. Most of this is checked in Lean 4. One part of the upper bound for order 2, the count of the strength in section 6, is on paper only.
 
-**Grades.** [Lean]: proved in our Lean files, without hypotheses, with the axioms propext, Classical.choice and Quot.sound only. [Lean + outside]: checked by Lean together with projects of other people; we compiled these and checked their axioms and definitions, but have not read their proofs. [hand]: our own argument on paper. [source]: read in a text that we opened. [reading]: our comparison of two texts. [memory]: from the literature, not opened. Lean names are in section 12.
+**Grades.** [Lean]: proved in our Lean files, without hypotheses, with the axioms propext, Classical.choice and Quot.sound only. [Lean + outside]: checked by Lean together with projects of other people; we compiled these and checked their axioms and definitions, but have not read their proofs. [hand]: our own argument on paper. [computation]: the result of a program run. [source]: read in a text that we opened. [reading]: our comparison of two texts. [memory]: from the literature, not opened. Lean names are in section 12.
 
 ## 1. Results
 

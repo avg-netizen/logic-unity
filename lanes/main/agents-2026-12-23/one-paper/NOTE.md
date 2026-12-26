@@ -4,7 +4,7 @@
 
 ## Length
 
-12004 words, against 15,788 for the two texts together (`wc -w`, tables included): about three quarters, not two thirds. Sections 4 to 6 are about half of the paper. Sections 5 and 6 were shortened little, because the count is by hand and refers to the steps of section 5; a reader who is to check it needs both in full.
+12,010 words, against 15,788 for the two texts together (`wc -w`, tables included): about three quarters, not two thirds. Sections 4 to 6 are about half of the paper. Sections 5 and 6 were shortened little, because the count is by hand and refers to the steps of section 5; a reader who is to check it needs both in full.
 
 ## What changed against the two texts
 
@@ -32,4 +32,4 @@
 
 ## For the log
 
-25 December 2026, one-paper (lane E): `PAPER.md`, one draft from additive-text and patterns-text: order 2 with addition first, then all orders, R_ω, order 1, and what the matrices miss; one set of definitions, one table of Lean names with a column for the small project. 12004 words, about three quarters of the two texts. The count stays by hand. OVERVIEW, section 4, adapted to the small project. Nothing sent.
+25 December 2026, one-paper (lane E): `PAPER.md`, one draft from additive-text and patterns-text: order 2 with addition first, then all orders, R_ω, order 1, and what the matrices miss; one set of definitions, one table of Lean names with a column for the small project. 12,010 words, about three quarters of the two texts. The count stays by hand. OVERVIEW, section 4, adapted to the small project. Nothing sent.
