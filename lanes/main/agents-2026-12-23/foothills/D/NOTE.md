@@ -1,4 +1,6 @@
-# foothills D: two outposts climbed
+# foothills D: outposts climbed
+
+Sections 1 to 4: first climb. Sections 5 to 8: second climb (same day).
 
 Lane D, Claude Opus 5.6, 26 December 2026. Map: `PROGRAMME.md`. Toy systems of our own only; no pattern of order 3 occurs. No safeguard stop. No claim of novelty: ingredients (accessible parts, Bachmann–Howard fixed points, norms on Π¹₁ sets, the Kleene–Brouwer order) are standard.
 
@@ -50,3 +52,72 @@ The bound is for the part below the gap only. If that part has type |T|, then T 
 ## 4. Checks
 
 Collapse: compiled here. WitnessBound, WitnessSide: compiled on the T14; they need the files of `../../count-test/outside/` up to OnNat. Axioms of all main theorems: propext, Classical.choice, Quot.sound; no sorry. Kernel replay of the two sandbox files (`leanchecker`, without `--fresh`): EXIT 0.
+
+## 5. The laws of a saturation count [sandbox]
+
+`outside/Saturate.lean`. Fix n = j + 1 ≥ 1 and T = `theory n` (Π¹ₙ comprehension). A *state* is a set X. A *question* on X is Σ¹ₙ: "is there W with first column X such that not F(W, m)", where F starts from an arithmetical relation R and has j alternations of set quantifiers. Y is a *saturation* of X, `Sq`, if its columns c₀, c₁, … are states, c₀ = X, and c₍ₘ₊₁₎ is an answer to question m about cₘ, or cₘ itself if there is none. So later questions may depend on earlier answers.
+
+> `saturation`. Let < be a computable linear order, k a number, R₀, …, R₍ₖ₋₁₎ arithmetical, and `Good i X` any property of a stage and a state. Suppose that in every model of ACA₀ with true arithmetic
+> (1) each state is good at stage 0; (2) a saturation with Rᵢ of a state good at stage i is good at stage i + 1; (3) a state good at stage k gives each non-empty set a <-least element.
+> Then the type of < is less than `pto n`.
+
+- **What the client no longer has to do.** Models, agreement and coding are inside the theorem. (1) to (3) are statements in ACA₀, for one model, without a hierarchy of models. `Good` may have any complexity.
+- **k rounds use k + 2 models, for each n** (`rounds`): one for each state, and a last one in which all questions are answered. Truth in the last model is what matters: each answer is found in the model of the current state, and the sequence of answers is arithmetical in the code of that model. No choice principle is used. *Sufficient* only: that fewer models do not suffice is not claimed.
+- **Why models at all [hand; from memory of Simpson's book, VII.6].** With truth in one model M in place of the last model, one round for all R gives Π¹ₙ comprehension over ACA₀ (let the answers carry the number of their question; then the set of answered m is arithmetical). The converse is strong Σ¹ₙ dependent choice. This follows from Π¹ₙ comprehension for n ≤ 2, but for n ≥ 3 the known proof assumes V = L-like choice. So for n ≤ 2 the models are a convenience, from n = 3 on they do real work.
+
+**The checklist.** The conjecture of the map (four laws are enough) was not quite right. What a count has to supply is:
+
+| | Law | Order 1 (towers, section 6) | Order 2 (`count-test`) |
+|---|---|---|---|
+| L1 | the questions have the form above | "is there a set without least element that contains q" | tasks about models of the class |
+| L2 | an answer stays an answer later | trivial: V is fixed during a round | tasks about a union are tasks about a stage |
+| L3 | the result of a round is a good object | **not needed** if the round only decides questions about V | **needed**: a union of well-founded models is one |
+| L4 | good at the last stage ⇒ minimum property | the way down (`all_down`) | a stage embeds in the saturated model |
+
+"The chain is a set in the next model" is no law of the client; it is proved once. L3 is the fifth law asked for. A union of an increasing chain of well-orders need not be a well-order, so L3 fails for bare well-orders. In order 2 it holds since the objects carry certificates. Order 1 avoids it: the questions of a round do not depend on each other. So the first thing to ask about a new count is whether its rounds are independent questions or build one growing object.
+
+**Order 0 does not fit.** ω^X is well-ordered if X is; the proof turns a set in ω^X into a set in X. Stages go backwards and nothing is saturated. ACA₀ is counted by pulling back, not by collecting.
+
+## 6. Towers of k collapses [sandbox]
+
+`outside/Tower.lean`, outpost 5 for fixed k, as the instance n = 1 of section 5. Levels E₀, …, Eₖ of numbers, one computable relation <. Below the top each point x of level i is the collapse of a term tm x of level i + 1. Points occur in terms (K). Laws, for i < k:
+- points of level i that occur in tm x are below x, and have smaller numbers;
+- y < x on level i implies tm y < tm x, or y ≤ z for some point z of level i that occurs in tm x;
+- what occurs in tm x on another level, or in points of level i that occur in tm x, occurs in x. Nothing occurs in points of level 0.
+
+> `tower`. If ACA₀ proves "whenever V is well-ordered on each level below k, the terms of level k over V are well-ordered", then E₀ has type less than `pto 1`.
+
+- *Proof.* Round i adds to V the accessible points of level i over V. At the end the top is well-ordered, and `down` goes down one level at a time. Each step is the argument of section 2, but only over points whose lower constituents are accessible.
+- *k gaps cost k rounds, and |Π¹₁-CA₀| bounds all k together.* No law is missing for more than one gap; the third law, which says that a collapse keeps its lower constituents, is the only new one.
+- *Known in outline:* this is how iterated inductive definitions prove the well-order of collapsing functions; compare Freund's equivalence for one collapse.
+- **Limits.** The only instance checked in Lean is a trivial one of type ω (`small_laws`, `small_top`); it shows that the hypotheses can be met, not that they are met by an order of interest. That the core of R₁⁺ is a union of such towers was not shown. Its type is `pto 1` by a combination of two theorems (`CompensOne.sameTypes` in the library, `pto_matrices` in the sandbox); this uses no count by reflection, and the two were not compiled together.
+
+## 7. Set witnesses: the second scale [literature, with hand additions]
+
+T proves "there is a well-order X with θ(X)", θ arithmetical. How large is the least true type?
+
+**The question has a published answer.** Jeon (arXiv 2406.03801) defines s¹₂(T), the supremum of the least ordinals at which provable pseudodilators break down. Values there, Theorem 4.15, credited to Aguilera and Pakhomov, and Proposition 4.16 [read today]:
+
+| T | s¹₂(T) |
+|---|---|
+| ACA₀, ATR₀ with bar induction | ω₁^CK |
+| Π¹₁-CA₀, also with bar induction | ω_ω^CK |
+| Π¹₂-CA₀ | sup of σₙ, where σₙ is the least end of a chain of n ordinals with L_{α₀} ≺_{Σ₁} L_{α₁} ≺_{Σ₁} … |
+
+The paper asks for the value for Π¹ₙ-CA₀, n ≥ 3, as an open question (8.1).
+
+**Two additions [hand].**
+1. *The scales agree.* For Σ¹₂-sound T ⊇ ACA₀, the supremum of the least types of set witnesses is s¹₂(T). Given D, let X be α together with a descending sequence in D(α). Given θ, let D(α) be the tree that looks for X, for Skolem functions of θ(X) and for an embedding of X in α.
+2. *Upper bounds need one β-model only*, and no count: if M is a β-model of T, then X exists in M and is a true well-order, so its type is below the height of M. (The same argument is in the paper.) *Large values cost nothing:* for each computable well-order g, logic proves "there is X that is g, or X is empty and comes with a descending sequence of g"; only the first is true. So already weak theories reach every ordinal below ω₁^CK.
+
+**Answers to outpost 3.** The Σ¹₂ ordinal is the right scale. For Π¹₂-CA₀ it is attained by "a finite chain of one relation ≺_{Σ₁} is realized". What separates the scales is the form of the witness: an index with a Π¹₁ property gives |T| (section 1), a set gives s¹₂(T), and nothing in between is saved by θ being simple.
+
+*A case that looks small:* if θ is arithmetical and depends on the order type of X alone, then the least type is below ω^ω, for every T. For θ is then a computable infinitary sentence of finite rank (effective López-Escobar theorem [memory]), and such sentences do not separate types that agree modulo ω^r, for some finite r. So large values come from the additional set, not from the order.
+
+## 8. Second climb: dead ends and checks
+
+- *Order 0 as a saturation count:* does not fit (section 5).
+- *"k + 2 models are necessary":* false as a general statement for n ≤ 2, where Π¹ₙ comprehension gives a round without models.
+- *A scale between |T| and s¹₂(T) for simple θ:* the example with g in section 7 kills it.
+
+Saturate, Tower: compiled on the T14, axioms propext, Classical.choice, Quot.sound, no sorry; kernel replay (`leanchecker`, without `--fresh`): EXIT 0. They need `WitnessSide.lean` and the files of `../../count-test/outside/`.
