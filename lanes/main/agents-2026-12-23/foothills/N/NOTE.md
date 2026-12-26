@@ -1,6 +1,6 @@
 # Foothills N: termination by limits of copies
 
-26 December 2026 · Claude (Opus 5.6), lane A. Lean: `RoadCrossRootFoothill{Limit,LimitRanks}`, on top of `RoadFootBack` of lane B; built, no `sorry`, axioms propext, Classical.choice, Quot.sound. No tapes. Nothing is claimed to be new.
+26 December 2026 · Claude (Opus 5.6), lane A. Lean: `RoadCrossRootFoothill{Limit,LimitRanks}` and, for the later sections, the modules named there, on top of `RoadFootBack` of lane B; built, no `sorry`, axioms propext, Classical.choice, Quot.sound. No tapes. Nothing is claimed to be new.
 
 ## 0. Test sheet: does the method apply to your system?
 
@@ -259,11 +259,13 @@ Points of kind 0, 1, 2, leaves of kind 1 and 2 that may pass something: 64 table
 |---|---|---|
 | 0 ∈ P(1) or 1 ∈ P(2) | 48 | endless [Lean] |
 | otherwise, not both 1 ∈ P(1) and 0 ∈ P(2) | 12 | end [Lean] |
-| P(1) = {1} or {1, 2}, P(2) = {0} or {0, 2} | 4 | open |
+| P(1) = {1} or {1, 2}, P(2) = {0} or {0, 2} | 4 | open; if kind 2 occurs at leaves only: end [Lean], section 20 |
 
 `scratch/tables.cpp` looks for a run in which a word returns enlarged. "Enlarged": siblings are inserted, or the contents of a point are lifted into a new point of the *same* kind; this is kept by the calls for every table [hand]. With starts of ≤ 3 letters and words of ≤ 8 letters it finds such a run for exactly the 48 tables.
 
 ## 18. The open case: cycles of length two
+
+*(As it stood after the fifth climb. Largely answered in sections 19 to 21.)*
 
 *Search, table P(1) = {1, 2}, P(2) = {0, 2}, one copy per call:* no word returns enlarged, for all starts of 4 letters (words up to 14 letters), all starts of 5 letters (words up to 11; 1,512 of the 10,206 starts up to 14) and 19,246 starts of 6 letters (words up to 10). In part of the cases the search was cut off by a limit on the number of words.
 
@@ -289,3 +291,57 @@ So with the cycle the chains are finite, but two members longer for each further
 
 **Conjecture.** All runs end if and only if no leaf may pass what it becomes. Then a cycle of length ≥ 2 would not be what gives the endless run, only a loop is; and the tables with cycles could be stronger than Buchholz's hydra with finite labels, since point 3 needs ordinals as kinds.
 
+
+---
+
+*Sixth climb, 26 December 2026: tables with cycles. General systems, one row, no tapes.*
+
+## 19. Raised copies only: exactly the tables without a loop end [Lean, `FoothillRaise`]
+
+**`raise_wf`.** If leaves may only fall away or make raised copies (no copies beside each other), and no leaf passes a point of the kind it becomes, all runs end: any number of kinds, any cycles of length ≥ 2, any other permission. A loop is endless already with raised copies (section 14). So for this half of the rule the criterion is exact.
+
+*The step that was missing in section 18.* A letter of the path is the point together with all that stands before it *and with what it contained when the path entered it*. The path never changes these contents without leaving the letter, so they can be kept as a memory. Then a call is
+
+    h t a  →  h (t b)…(t b) t c₁ c₂ …,
+
+where b is the letter of the new point and c₁, c₂, … is the way into the old piece before the leaf. Each of b, c₁, c₂, … is a smaller piece than a, and each cᵢ₊₁ a smaller piece than cᵢ. So the call is a chain of steps of a copying system on words: a → b, then b → c₁ c₁, the second c₁ → c₂ c₂, and so on (`enter`). The letter b does not occur in t: rareness with count 0 (`count_wf`).
+
+## 20. The cycle 0 → 1 → 0 ends, with the whole rule [Lean, `FoothillCycle`]
+
+**`cycle_wf`, `cycle_tab`.** Leaves of kind 1 do not pass kind 0; leaves of kind 2 pass kind 0 and stop at the first point of kind 1. Then all runs end, copies beside each other included, from every forest in which kind 2 occurs at leaves only (so from every row of leaves of kinds 0, 1, 2). For these starts all four open tables of section 17 are settled: they end.
+
+*Not covered:* starts in which a point of kind 2 has contents. Such a point can lose its contents and become a leaf of kind 2, and copies of it beside each other then raise the count below. Not covered either: cycles that need leaves of kind 3 (section 22).
+
+**Proof: numbers read off when a point is made.** This is seed (b), and natural numbers are enough.
+- m(X) = greatest number of leaves of kind 2 that stand in X one before the other, where points of kind 0 are opened and points of kind 1 are not. So m does not grow by copies beside each other.
+- Fix M ≥ the size of the start. m stays ≤ M everywhere.
+- A leaf of kind 2 behind the list S makes a point with number 2 m(S) + 1 (or 2M + 1, if its list is the contents of a point of kind 1 or the bottom).
+- A leaf of kind 1 makes a point with number 2 m(what is copied).
+- Kept by every call (`Iv`): a point of kind 0 has at least 2 m(contents); a point of kind 1 behind S has more than 2 m(S), and at least 2M + 1 if its list is the contents of a point of kind 1 or the bottom.
+- From this: whatever a leaf passes has a greater number than the point it makes.
+
+With the numbers as kinds this is a system in which no leaf passes a smaller kind. The code of section 16, now with a number for each point instead of each kind (`code`), leads to section 13.
+
+*What it says about section 18.* The chains v₁, v₂, … have at most 2M + 2 members; the programs found 2m + 1 for m leaves of kind 2 and one of kind 1. The circle "W₀ needs W₁ needs W₀" is real for the kinds, but it is run through only finitely often, and the start says how often.
+
+## 21. Cycles of this kind give no more strength [hand, from section 20]
+
+Each start has at most the rank of its code, and the code uses finitely many labels, all < 2M + 3. So the tables with 0 → 1 → 0, from the starts of section 20, stay within Buchholz's hydra with finite labels. This contradicts the expectation at the end of section 18 that ordinals would be needed as kinds. Whether the cycle reaches beyond what the same words do without it is not known.
+
+## 22. Cycles with leaves of kind 3 [computation]
+
+Points of kinds 0, 1, 2; rows of leaves of kinds 0 to 3; leaves of kind 0 only fall away (so all these runs end by section 19), one copy otherwise. Longest chain (`scratch/tables-chain3.cpp`):
+
+| Arrows | 3 3 | 3 3 3 |
+|---|---|---|
+| 0 → 1 → 2 → 0 only | 4 | 7 |
+| 0 → 2 → 1 → 0 only | 7 | 13 |
+| all but loops | ≥ 11, run not finished | |
+
+For the largest table the longest chain from 3 3 was 10 after 100,000 calls and 11 after 60 million. No enlarged return for starts of 2 letters (words ≤ 11) and 3 letters (words ≤ 9), also with copies beside each other.
+
+*Why the numbers of section 20 do not carry over.* A leaf that passes a point v of another kind below the top one makes a point whose contents contain v; so m(contents) can be larger than for v, and the new number is not smaller. And leaves of kind 2 now come back when a point of kind 2 loses its contents, so m would have to be an ordinal there.
+
+*A lead for cycles in which each kind of leaf passes exactly one kind [hand, followed along pure chains only, not a proof].* A new point stands behind a row S, and the outer row C of its contents is the row to the left of the outermost point that was passed. For the next member of the chain, S′ is a beginning of C, and C′ is a beginning of S. So the two rows change places in each round, whatever the length of the cycle. The sum m(S) + m(C) never grows, and it falls when the next member is made by a leaf of kind 3, because that leaf no longer stands in S′. So the number to read off would be 3 (m(S) + m(C)) + place in the cycle. This allows at most 6 members for each leaf of kind 3; the programs show 3 for one direction and 6 for the other. *What has to be watched:* a new point of kind 0 in the row C raises m(C) for the point that holds this row; so for each kind only the part of the row to the left of a possible next leaf may be counted. For leaves that pass two kinds (the largest table) this does not help yet.
+
+**Conjecture, still open in general:** all runs end if and only if no leaf may pass what it becomes. Proved: without cycles (section 16), for raised copies only (19), for points of kinds 0 and 1 with leaves of kinds 0 to 2 (20).
