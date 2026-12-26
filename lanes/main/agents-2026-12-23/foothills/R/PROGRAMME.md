@@ -22,6 +22,9 @@ Lane D, Claude Opus 5.6, 26 December 2026. Results: `NOTE.md`. Term systems only
 3. **Lower levels. DONE [hand; upper bounds tested].** Swallowed below, added above.
 4. **How weak may the top be? DONE [hand; tested].** Two arguments are enough for ψ₀(Ω_ω); one argument never passes ε₀.
 5. **Dictionary to bounded reach (lane B). DONE for m ≤ 1 as equal sizes; m ≥ 2 as a formula.** `NOTE.md`, section 5.
-6. **A map between B's words and the nested terms**, for m = 0 and one unlimited kind: words 0 3 … against C²(F). It would turn equal sizes into an equality with a reason, and would give B's ranks a proof. Medium. Near.
+6. **A map between B's words and the nested terms. DONE for m = 0** (words → terms: every start and set of unlimited kinds tried; proof by hand for 0 3; terms → words for 0 3). `NOTE.md`, sections 8 and 9. *Result on the way:* for jumps ≤ 2 the bound m = 2 is already as good as none, section 10, `FOR-B.md`.
 7. **The rule as one Lean theorem:** the step "type t above gives E(ω^t) below". Needs an ordinal notation with Ω in Lean, or a proof that avoids it. Large. Far.
 8. **Infinitely many levels Ω₁ < Ω₂ < … < Ω_ν, ν from a well-order**, with a fixed system on each: the analogue of `../M/NOTE.md`, section 11. In print for full collapsing functions; only the weak top would be of interest. Medium. Far.
+9. **Reach 2 for all jumps.** Is a bound m ≥ 2 on every kind as good as no bound? Then 0 N has ψ₀(Ω_(N−1)) for each m ≥ 2. Needs the code of `NOTE.md`, section 10, for several kinds. Medium. Near; a question for lane B as well.
+10. **Section 10 in Lean:** the lemma on reached words, then the code. Large.
+11. **A direct map for m = 1, K = 0** (Γ₀; L below F). Small.

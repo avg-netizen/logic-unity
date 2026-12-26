@@ -83,14 +83,14 @@ In the first run of the lower bound the map had wrong pairs (its codes for pairs
 | 1, 0, 0 N (N ≥ 3) | ψ₀(Ω₂^(N−2)) | n = 2: F, above it N−3 times L |
 | 1, 1, 0 4 and 0 5 | ψ₀(Ω₂^Ω₂), ψ₀(Ω₂^(Ω₂²)) | n = 2: L below F; one constructor x, y, z |
 | 2, 0, 0 4 and 0 6 | ψ₀(Ω₃), ψ₀(Ω₃³) | n = 3: F; F, L, L |
-| K, all finite m | ψ₀(Ω_{K+2}) | n = K+2: F |
+| K, all finite m | ψ₀(Ω_{K+2}) (B's formula; for K = 0, jumps ≤ 2 already m = 2, section 10) | n = K+2: F |
 | no bound | ψ₀(Ω_ω) | all n, any top with two arguments |
 
 Ceilings: K, m = 1 has the ceiling of all finite tops for n = K + 1, which is the size of L for n = K + 2.
 
 *What this is worth as a check for B.* The sizes come from different rules and different programs, and agree in every row listed, including the shift by one (K = 0 starts at exponent N−1, K = 1 at N−2: with K = 1 the unlimited kind has used up one step). This is agreement of numbers. It does not prove that B's words have these ranks; for this one needs a map between words and terms (outpost 6).
 
-*m ≥ 2:* no finite system has these sizes. The top must have type Ω^(Ω^ω), Ω^(Ω^(Ω^ω)), … over Ω: formal sums Σ Ω^{aᵢ}·cᵢ with exponents nested m−1 times. For n = 1 and exponent b = Ω^Ω it is the system of finite functions from X to X (large Veblen ordinal). [hand, not tested.] This is the pattern of B's table, whose formula is not finished for m ≥ 2; the dictionary gives ceilings only, not B's missing values for single words.
+*m ≥ 2* (**refuted as a statement on B's words, section 10**; the sizes of the systems stay): no finite system has these sizes. The top must have type Ω^(Ω^ω), Ω^(Ω^(Ω^ω)), … over Ω: formal sums Σ Ω^{aᵢ}·cᵢ with exponents nested m−1 times. For n = 1 and exponent b = Ω^Ω it is the system of finite functions from X to X (large Veblen ordinal). [hand, not tested.] This is the pattern of B's table, whose formula is not finished for m ≥ 2; the dictionary gives ceilings only, not B's missing values for single words.
 
 **Why the two meet.** A leaf with unlimited reach stops only at a point of smaller kind: this is a collapse, the parts of lower level being its parameters. A leaf that may pass only m points repeats what it finds there, and each point passed puts the content once more into an exponent. So reach without bound makes symbols Ω, bounded reach makes storeys over the last one.
 
@@ -103,3 +103,76 @@ Ceilings: K, m = 1 has the ceiling of all finite tops for n = K + 1, which is th
 ## 7. Checks
 
 RoadFoothillSub: official build here, in no root file; axioms propext, Classical.choice, Quot.sound; no sorry. Programs: `scratch/nested.py`, `scratch/nested2.py`. That X ↦ C(D)(X) is a system in the sense of `Sys` is by hand; nested collapses themselves are not defined in Lean.
+
+# Second climb: words and terms (outpost 6)
+
+Words, kinds and calls as in `../B/NOTE-7.md` to `NOTE-9.md`: first letter 0; the kind of a point is its jump − 1; a point with its contents is written k(X). A word is *reached* if calls lead to it from the start 0 N. Among reached words the order of the ranks is the order of the words (`../B/NOTE-9.md`, section 3), which is lexicographic. So a map from reached words is a bound for ranks as soon as it is increasing.
+
+## 8. Which words are reached (jumps ≤ 2)
+
+> **Lemma.** For the start 0 3 and any bound m, a word with jumps ≤ 2 is reached iff for each of its letters b, with u before it: if u (b+1) is reached, then what follows b is lexicographically below what u (b+1) runs into, that is, the letters behind u b in its call with enough copies. [hand; the test by calls agrees on all words with ≤ 7 letters, m = 1, 2, 3 and without bound: `scratch/criterion.py`]
+
+*Reason:* u b y can only come from u (b+1), and there the order decides. As long as y repeats the letters of that call, nothing more is asked; the conditions inside y begin at the first place where y drops below it.
+
+For forests this says:
+- (i) neighbours of the same kind: the contents do not rise; kinds do not rise either;
+- (ii) for a point 0(Z) in a point F of kind 1: Z lies below the contents, up to and with this 0(Z), of the point c at which a leaf of kind 1 in its place would stop. Without bound c is the next point of kind 0 below. For m = 2 it is the point two below F, if F has depth ≥ 3 (counted from that point of kind 0).
+
+## 9. Half (a): words → terms
+
+**The map** (`scratch/wordterm.py`), for any finite set U of unlimited kinds, all other leaves stopping at the parent, start 0 N. Let K be the number of unlimited kinds, t the greatest of them (t = 0 if none), n(k) the number of unlimited kinds ≤ k. Terms: nested K + 1 times, on top F, written c(x, y), and above it N − 2 − t constructors g₁, g₂, … of type L.
+- A point k(Y) with k ≤ t has the entry e = c(p_k, code of Y collapsed down to level n(k)), where p₀ < p₁ < … are points.
+- The contents of a point: the list of the entries e₁ ≥ e₂ ≥ … ≥ e_r is **c(e_r, … c(e₂, c(e₁, c(o, e₁))) …)**.
+- A block of points of a kind k > t: g_{k−t}(s, list of the block), s the code of what stands before (or o). Entries behind such a block that are ≥ s are first put into one list J, as c(s, J).
+- Without unlimited kinds the entry of 0(Y) is the code of Y itself.
+- The word itself: its code collapsed down to level 0.
+
+| Unlimited | Start: all reached words of length | Words | Wrong pairs |
+|---|---|---|---|
+| none | 0 3 (≤ 9), 0 4 (≤ 8) | 29,923; 56,667 | 0 |
+| 1 | 0 3 (≤ 10), 0 4 (≤ 8) | 174,446; 76,201 | 0 |
+| 1, 2 | 0 4 (≤ 8) | 85,027 | 0 |
+| only 2 | 0 4 (≤ 8), 0 5 (≤ 7) | 64,518; 46,819 | 0 |
+| only 3 | 0 5 (≤ 7) | 43,296 | 0 |
+| *control:* words with 1 (or 1, 2; or only 2) unlimited, code for fewer | `scratch/wordctl.py` | 2,297 to 2,631 | 5 to 35 in each of five |
+
+So in the rows m = 0 the ranks are at most the sizes of section 5, and no value formula is used.
+
+**Proof for one unlimited kind, start 0 3** [hand]. Write τ(X) = ϑ₀(code X). Claim: X < X′, both reached, gives code X < code X′ and τ(X) < τ(X′). Induction on the length of both.
+1. *Entries.* Points of different kind are separated by p₁ < p₂; equal kinds by induction.
+2. *Lists.* Let s be the code of the common beginning and e < e′ the first different entries. All later entries of X are ≤ e by (i). Then c(e, s) < c(e′, s), and the same for each further step: the smaller argument is an entry < e′, compared first, and the other argument is below by induction. This is why F must compare the smaller argument first.
+3. *Collapse.* The parts of level 0 of code X are points and the τ(Z) for the outer points 0(Z) of X. By (ii) without bound, Z is below X up to this place, so Z < X′, and τ(Z) < τ(X′) by induction. ∎
+
+Step 3 is the whole reason why unlimited reach is a collapse: condition (ii) for words *is* the condition on the parameters of ϑ₀.
+
+**B's conjecture on the place of the unlimited kinds** (`../B/NOTE-9.md`, section 5). The rows "only 2" and "only 3" give the upper half of its smallest cases: 0 4 with only kind 2 unlimited has size at most ψ₀(Ω₂); 0 5 with only kind 2, at most ψ₀(Ω₂²); 0 5 with only kind 3, at most ψ₀(Ω₂) [computed]. With B's lower half [Lean, and Buchholz's ordinals] the first is an equality. The kinds in between need no constructor of their own: a point p_k in the entry is enough. That is how they are swallowed.
+
+**Half (b): terms → words.** For 0 3 with kind 1 unlimited: `scratch/words.py` sends each ordinal notation below ψ₀(Ω₂) to a word. All 23,051 notations with ≤ 10 signs: reached, in the right order. After the values of terms (section 2) this is a map from terms to words. For longer start words this half is still only B's formula.
+
+*The case m = 1, K = 0* has no direct map yet: only through B's values and the maps of region M, each tested by itself.
+
+## 10. Reach 2 is already everything (jumps ≤ 2)
+
+> **Theorem** [hand, no second reader; computed]. For jumps ≤ 2 and the start 0 3, the bound m = 2 gives the same rank as no bound: ψ₀(Ω₂) [the ordinal from the source]. So does every m ≥ 2.
+
+At most: `less_reach2` of lane B [Lean]. At least: a code of the words reached without bound by words reached for m = 2. The idea, the code and the tests are in `FOR-B.md`. Here is the proof that it works.
+
+*Notation.* Points of kind 1 lie in each other p ∋ E ∋ F, F of depth ≥ 3. For each p let (Q₁, T₁), (Q₂, T₂), … be the announcements made in it, Q₁ < Q₂ < …; T_i(Z) = (contents of p before the announcing point) E(H 0(c(Z))), with H the coded beginning of E with F(A leaf) at its end, and c the naming in use at that place, one level lower, or the plain code. The name of Z is T_i(Z) for the first i with Z ≤ Q_i. It never changes later.
+
+1. **Naming is increasing.** Z < Z′ with the same i: by induction for c. With i < i′: T_i(Z) ≤ T_i(Q_i), and this is a beginning of T_{i′}(Z′).
+2. **The code is increasing.** Read two sources up to their first difference; the output is the same up to there. Compare what comes next inside E:
+   - a point of kind 1 in F: letter of F + 2, and *behind it later at least one point of kind 1 beside F or one deeper* (rule 1);
+   - 0(Q) in F, to be announced: also letter F + 2, but behind it a letter < F, that of 0(Q) in E or a lower one;
+   - 0(Z) in F, already named: F + 1;
+   - end of F: at most F, the leaf behind.
+   These four fall in this order, as the source letters do. Two announced Q < Q′ or two named ones: induction and 1.
+3. **Condition (i).** By 2 applied to neighbours: all announcements made in the first are known in the second, and by the fixed naming the common beginnings have the same code. An announcing point stands before its E and is greater, since it has F + 2 where E has F + 1. The leaf behind is the least point of kind 1.
+4. **Condition (ii), depth of F ≥ 3.** Here c is p. The name T_i(Z) ≤ T_i(Q_i), which is a proper beginning of the contents of p so far.
+5. **Condition (ii), depth ≤ 2.** Here c is the next point of kind 0, as without bound. The source has Z < X, X the contents there up to 0(Z); by 2, read up to this place, the code of Z is below the code so far.
+6. **Inside a name.** T_i(Z) repeats the contents of p letter by letter up to c(Z), so nothing is asked there (section 8). From c(Z) against c(Q_i) on it is the same question one level lower, and at the end one about the plain code, where the conditions inside 0(Z) concern Z alone. ∎
+
+*Where m = 2 is used:* in rule 1 the leaf behind F stands in E, at depth 3 or more. In 5 a 0(Q) in E, depth of E = 2, is free up to the whole word, because a leaf there passes E and p and reaches the point of kind 0. With m = 1 such a leaf stops at p.
+
+*Weak points.* Point 2 is a check of cases which I did once. An earlier form of rule 3 was wrong, and the first tests, 200,000 words, did not show it; the proof did. The theorem is not in Lean. A statement for jumps ≥ 3 is a conjecture (`FOR-B.md`).
+
+**What it changes in section 5.** The dictionary keeps the rows m = 0 and m = 1. The line for m ≥ 2 ("height m") has no words of B belonging to it: for jumps ≤ 2 bounded reach jumps from Γ₀ (m = 1) to Bachmann–Howard (m = 2) with nothing in between. The systems with nested exponents exist and have those sizes, but they are not B's words. So the third point of the order (the top for m = 2) has the answer: no new top; F nested once more.
