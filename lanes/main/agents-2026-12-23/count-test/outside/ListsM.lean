@@ -119,6 +119,30 @@ theorem sg_LE (y l : Num M) (g : LE r (Ops.sg y) l) : ∃ z, (∀ j, ¬ below j 
   · refine ⟨g2, g3.elim (fun e => absurd (e ▸ h2) (num_irr _)) fun g3 => .inr ?_⟩
     have := g3.2; rwa [gt_sg _ _ h2] at this
   · exact ⟨lt_tr _ _ _ e g2, .inl ((g1 z e).symm.trans (gt_sg _ _ h2))⟩
+theorem fst_eq {z z' : Num M} (h : ∀ j, ¬ below j z) (h' : ∀ j, ¬ below j z') : z = z' := by
+  rcases num_tri z z' with k | k | k
+  · exact absurd k (h' _)
+  · exact k
+  · exact absurd k (h _)
+/-- The converse of `sg_LE`. -/
+theorem LE_sg {y l z : Num M} (h1 : ∀ j, ¬ below j z) (h2 : below z (Ops.ln l)) (h : Ops.gt l z = y ∨ r y (Ops.gt l z)) : LE r (Ops.sg y) l := by
+  obtain ⟨z', g1, g2, g3⟩ := sg_pl y
+  obtain rfl := fst_eq h1 g1
+  rcases h with h | h
+  · -- [y] is the beginning of l
+    rcases l_diff (Ops.sg y) l with e | ⟨i, k1, k⟩
+    · exact .inl e
+    have ne : ¬ i = z := fun e => by
+      subst e
+      rcases k with ⟨k, -⟩ | ⟨k, -⟩ | ⟨-, -, k⟩
+      · exact num_irr _ (k ▸ g2)
+      · exact num_irr _ (k ▸ h2)
+      · exact k ((gt_sg _ _ g2).trans h.symm)
+    rcases k with ⟨k, k'⟩ | ⟨-, k⟩ | ⟨k, -⟩
+    · exact .inr ⟨i, k1, k', .inl k⟩
+    · exact absurd (g3 _ k) ne
+    · exact absurd (g3 _ k) ne
+  · exact .inr ⟨z, fun j hj => absurd hj (h1 j), h2, .inr ⟨g2, by rw [gt_sg _ _ g2]; exact h⟩⟩
 end order
 
 /-! ### 3. Images of lists -/
