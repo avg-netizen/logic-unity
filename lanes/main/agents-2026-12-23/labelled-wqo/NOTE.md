@@ -64,7 +64,7 @@ For one ≤₁-chain: replace ≤₁ by ≤₂ and ≤₂ by nothing. This has r
 
 **The smallest open case I can name:** the points labelled a form one ≤₁-chain, with any forest for ≤₂; the points labelled b are ≤₁-maximal and hang on this chain, each ≤₂-above some beginning of the ≤₂-chain below its place. Without the points b this is `code_chain_wqo`. With them, each b is a pointer from a point of a forest back to one of its ancestors.
 
-*Later the same day:* settled with "yes" when all points b lie on one side of the chain; open when both sides occur (`NOTE-2.md`).
+*Later the same day:* settled with "yes" when all points b lie on one side of the chain; then settled with "yes" in full, also for leaves with labels from any WQO (`NOTE-2.md`, `NOTE-3.md`).
 
 I expect the answer "yes", because each special family I tried is WQO. This is an expectation and not a result.
 

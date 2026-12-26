@@ -2,11 +2,11 @@
 import sys
 R='/home/other/storage/projects/palace2/projects/logic-unity/'
 T=[
-('module-2','lanes/main/cross-root/MODULES.md',
- "`rank_wqo`, `code_chain_wqo`, `bad_unbounded` *(N:labelled-wqo)* Unbounded rank is open.\n",
- "`rank_wqo`, `code_chain_wqo`, `bad_unbounded` *(N:labelled-wqo)* Unbounded rank is open.\n- **`RoadLabelledSpine`** One ≤₁-chain with ≤₁-maximal leaves of a second label: WQO under coverings with no bound, if all leaves lie on one side of the chain; for bounded alternation with labels from any WQO. `left_spine_wqo`, `right_spine_wqo`, `alt_wqo` *(N:labelled-wqo, NOTE-2)* Two kinds of leaves with no bound are open.\n"),
+('module-3','lanes/main/cross-root/MODULES.md',
+ "*(N:labelled-wqo, NOTE-2)* Two kinds of leaves with no bound are open.\n",
+ "*(N:labelled-wqo, NOTE-2)*\n- **`RoadLabelledLeaves`** One ≤₁-chain without labels, with ≤₁-maximal leaves on both sides that have labels from any WQO: WQO under coverings with no bound on depth or rank. `spine_code_wqo`, `spine_finite_wqo`, `leaf_label_wqo` *(N:labelled-wqo, NOTE-3)* Open with no bound: labels on the chain, and patterns that are not on one ≤₁-chain.\n"),
 ]
-LOGTEXT="25 December 2026, labelled-wqo-2 (lane B): patterns of order 2 whose points a form one ≤₁-chain, with any forest for ≤₂, and whose points b are ≤₁-maximal and hang on this chain. Proved [Lean, `RoadLabelledSpine`, standard axioms]: WQO under coverings that keep both labels, with no bound on depth or rank, if the points b all come before the next point of the chain (`left_spine_wqo`) or all after the chain (`right_spine_wqo`). The main step holds for labels from any WQO on all points if the alternation is bounded (`alt_wqo`); large alternation covers everything only when there is one kind of leaf. Open: leaves on both sides (this would follow from the case of two kinds of leaves on one side [hand]), and two kinds of leaves. No counterexample in 12000 families in which the reach of the leaves changes along the sequence. Note: lanes/main/agents-2026-12-23/labelled-wqo/NOTE-2.md."
+LOGTEXT="25 December 2026, labelled-wqo-3 (lane B): patterns of order 2 with one ≤₁-chain of points without labels, any forest for ≤₂, and ≤₁-maximal leaves on both sides of the chain. Proved [Lean, `RoadLabelledLeaves`, standard axioms]: WQO under coverings with no bound on depth or rank, with labels of the leaves from any WQO (`spine_code_wqo`), and for any finite number of leaf labels kept exactly (`spine_finite_wqo`). The induction is on the set of labels, for words on a base with letters from any WQO: up to the first moment at which all labels have been met one label is missing, and after it the number of repetitions is smaller. Open with no bound: labels on the chain, and patterns that are not on one ≤₁-chain. Row 2c does not change. Note: lanes/main/agents-2026-12-23/labelled-wqo/NOTE-3.md."
 if __name__=='__main__':
     bad=0; B={}
     for k,f,a,b in T:
