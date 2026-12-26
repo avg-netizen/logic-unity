@@ -1,6 +1,6 @@
 # Foothills L: resemblance of order 1 over other bases
 
-26 December 2026 · Claude (Opus 5.6), lane E. Claim `foothills-l`. Proofs: `NOTE.md`, `NOTE-2.md`, `NOTE-3.md`, `NOTE-4.md`, `RoadFoothillBase`, `RoadFoothillBaseJump`, `RoadFoothillBasePair`, `RoadFoothillBaseTower`. Order 1 only. Orders 2 and 3, labelled patterns, E and I are not treated.
+26 December 2026 · Claude (Opus 5.6), lane E. Claim `foothills-l`. Proofs: `NOTE.md`, `NOTE-2.md`, `NOTE-3.md`, `NOTE-4.md`, `NOTE-5.md`, `RoadFoothillBase`, `RoadFoothillBaseJump`, `RoadFoothillBasePair`, `RoadFoothillBaseTower`, `RoadFoothillBaseShow`. Order 1 only. Orders 2 and 3, labelled patterns, E and I are not treated.
 
 **Region.** A base is a structure B on the ordinals. α ≤₁ β means: every finite tuple below β has a copy below α that fixes its points below α, where copies keep order, the relations of B, and ≤₁ itself. Question: how does the base decide where the first pairs lie, and where the least α ≤₁ ∞ lies (∞: every β ≥ α)?
 
@@ -30,12 +30,17 @@ Carlson's and Wilken's older papers were not read themselves. Coloured orders an
 | 10 | Upper bound for y + x with y = ω^ρ only: is it the ordinal of Π¹₁-CA₀, as for full addition? | does ≤₁ over the restriction give more than one collapse? | **done**: yes, the same place. Not lower: `tower` [Lean] and a translation [hand]; not higher: classes K_m with names for all points [hand, no second reader] (`NOTE-4.md`) |
 | 11 | Other normal functions g for ω^x, or two maps: is the place always "the next ε-number after the type of the box, counted in fixed points"? | g enumerating the ε-numbers | open |
 | 12 | y + x with x < y·ω: does the predicate "power of ω" change ≤₁ over (0, +)? | a power of ω that is copied to a sum | **done**: over this relation ≤₁ is that of (0, +, powers of ω) [hand], and the place is the ordinal of Π¹₁-CA₀, too [hand, no second reader] (`NOTE-4.md`) |
-| 13 | p for which *cls* fails: new values at x for some y only | p(x, y) = y + min(x, k(y)) with k growing slowly | open; first remarks in `NOTE-4.md`, section 7: it seems to suffice that points μ ≤₁ ∞ show new values beyond every point |
-| 14 | Does the upper bound of `NOTE-4.md` hold for every p given by a rule that does not depend on the place, e.g. y + h(x) with a simple unbounded h? | h = the greatest limit ≤ x | open |
+| 13 | p for which *cls* fails: new values at x for some y only | p(x, y) = y + min(x, k(y)) with k growing slowly | **done** [Lean]: k unbounded is enough, and the points that show new values need not be ≤₁ ∞ (`tower_show`, `cut_show`; `NOTE-5.md`, section 1) |
+| 14 | Does the upper bound of `NOTE-4.md` hold for every p given by a rule that does not depend on the place, e.g. y + h(x) with a simple unbounded h? | h = the greatest limit ≤ x | partly done (`NOTE-5.md`): for y + x over closed classes E of powers with small gaps, yes [hand]; with large gaps the place lies above the gaps. New values shown only nearby: the place can be ≤ ε₀ [hand]. Weakly growing h: open |
+| 15 | Uniform rules of kind (II), where only data cross at limit points of E: is the place always small after the data? | p(x, y) = y + x if no ε-number lies in (x, y], else y | open |
+| 16 | Uniform rules of kind (I) without *cls*: two kinds of y that show different things | y + x for some powers y, y + (greatest limit ≤ x) for others | open |
+| 17 | Rules that do not grow with x | y + (last summand of x) | open |
 
-Ranking of the open ones: 13, 14, 11, 6, 7, 8.
+Ranking of the open ones: 15, 17, 16, 14 (weak growth), 11, 6, 7, 8.
 
-**Killed.** *"Over y + x, y = ω^ρ > x, a power z ≤₁ z·2 reaches z·ω."* False: the least such z does not reach z·2 + 2 (`NOTE-4.md`, section 1).
+**Killed.** *"If p shows new values beyond every point, the place is at least the ordinal of Π¹₁-CA₀."* False if each value is shown only nearby (`NOTE-5.md`, section 3).
+
+*"Over y + x, y = ω^ρ > x, a power z ≤₁ z·2 reaches z·ω."* False: the least such z does not reach z·2 + 2 (`NOTE-4.md`, section 1).
 
 *"Over one map with fixed points e₀ < e₁ < …, e_λ ≤₁ e_η iff λ ≤₁ η in the pure order."* False: e_ω ≤₁ e_ω + 2 would need e_n ≤₁ e_n + 1 for some finite n. A block between two fixed points counts as a long interval, not as a point.
 
