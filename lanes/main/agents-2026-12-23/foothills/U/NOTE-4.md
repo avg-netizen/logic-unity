@@ -19,7 +19,9 @@ This corrects `NOTE.md`, section 5: there I said that "the greatest length of a 
 >
 > | the certificate of section 3, both directions, for first-order types | `RoadFoothillsCertificate` (`cert_iff`, `Q_eq`, `certificate`) |
 >
-> By hand only: quantifiers over sets, that the data of the procedure can be computed (section 3a), and sections 4 and 5.
+> | all this with quantifiers over sets | `RoadFoothillsFamily`, `RoadFoothillsMonadic` (`sentences`, `certificate`) |
+>
+> By hand only: that the operations on types and the data of the procedure can be computed (section 3a), and sections 4 and 5.
 
 ## 1. Every tail looks like the whole
 
@@ -45,7 +47,7 @@ So the whole structure is built from one point by sums, sums of ω copies, and R
 
 Fix a quantifier depth n. Monadic types of depth n form a finite monoid S with operations x·y, x^ω and R, all computable (Büchi, Shelah). Let m(a) be the type of M(a), and b(a) = m(a) · R(type of A(a)) that of β(a).
 
-> **Theorem 1** [algebra: Lean, `steady`; the use of it: hand]. There are c < ε₀ and p ∈ S with m(a) = p for all a with c < a ≤ ε₀.
+> **Theorem 1** [Lean, `RoadFoothillsMonadic.sentences`; for M(a) `Cong.constant_M`]. There are c < ε₀ and p ∈ S with m(a) = p for all a with c < a ≤ ε₀.
 
 *Proof.* By Lemma 2 (3) the right ideals m(a)·S fall as a grows. S is finite, so they are the same from some c on. Let d ≥ c, e = m(d), f = b(d) = e·r. Then m(d + 1) = f^ω, and e = f^ω·z for some z, so f·e = f·f^ω·z = f^ω·z = e. All e of this kind are right multiples of each other. So for two such f, g we get f·g = g and g·f = f, and
 
@@ -66,7 +68,7 @@ Fix a quantifier depth n. Monadic types of depth n form a finite monoid S with o
 
 *Why it is found.* Let c be so large that m is constant from c on (Theorem 1). Then each s in Q is the type of A(x) for some x ≥ c, and so the certificate holds, since m(x + 1) = p. To see this, let s be the type of A(δ), δ ≥ c, and u that of A(ε). If no exponent of ε is greater than δ, then p·R(s)·u is the type of A(ω^δ + ε). Otherwise u = p·R(s₁)·u₁ where the first exponent of ε is > δ ≥ c; and p·R(s)·p = p, because p = (p·R(s))^ω. So p·R(s)·u = u, which is the type of A(ε). The places c = 1, ω, ω^ω, … are cofinal in ε₀, and the data at each of them can be computed (`NOTE-5.md`, section 4). So one goes through them until the certificate holds. ∎
 
-> **Theorem 2** [hand]. The monadic second-order theory of (ε₀, <, ≤₁) is decidable. So is that of (ω^a, <, ≤₁) for each a < ε₀, uniformly in a.
+> **Theorem 2** [the finite check for ε₀: Lean; that it can be carried out, and ω^a: hand]. The monadic second-order theory of (ε₀, <, ≤₁) is decidable. So is that of (ω^a, <, ≤₁) for each a < ε₀, uniformly in a.
 
 (ε₀ is the point 0, which reaches nothing else, followed by M(ε₀).)
 
@@ -90,13 +92,21 @@ Fix a quantifier depth n. Monadic types of depth n form a finite monoid S with o
 
 Here Q is closed under s ↦ p·R(s)·u for u in N₀ or in Q, and N₀, Q₀ are the sets of the types of A(x) for x < ω^c and for c ≤ x < ω^c, as in section 3. All this lives in the finite monoid `Cl n`. The check itself is therefore a finite one, *once the data are given as a finite table*.
 
-**What of "decidable" stays by hand.** Nothing about computability is in Lean. Two things are needed:
+**What of "decidable" stays by hand.** Nothing about computability is in Lean, neither for first-order types nor for types with sets. Two things are needed:
 1. *The operations can be computed.* Types of depth n are written as finite nested sets (`Tp n k`, with k named points). For these there are explicit recursions on n for the product, for R and for the ω-power. That these operations are well defined on types is Lean (`same_add`, `same_rt`, `same_om`); that they are given by an algorithm is by hand, and well known for sums. The same holds for reading the truth of a sentence from its type.
 2. *The data (p, N₀, Q₀) at each step of the tower can be computed.* Let the state at a be (type of A(a), m(a)). The step a ↦ a + 1 acts on states: (t, m) ↦ (t·R(1), (m·R(t))^ω). The step a ↦ a + ω^(l+1), for a = 0 or with last exponent > l, repeats the step a ↦ a + ω^l infinitely often. There are finitely many states, so this becomes periodic. The new m is f^ω for an f = m·R(t) in the period (as in Theorem 1), and the new t is t·m(l + 1)·R(type of A(l + 1)), where (type of A(l + 1), m(l + 1)) is the state at l + 1. So from the action of a ↦ a + ω^l, as a finite table, one gets that of a ↦ a + ω^(l+1), together with the set of the states passed. The tables again form a finite set, and run through l they do the same one layer up. The step number k of the tower needs about k such layers. This is the argument of `NOTE-5.md`, section 4.
 
 With 1 and 2 the algorithm is: go through the steps of the tower until the check succeeds. That it stops, and that the answer is right, is what Lean gives. How many steps are needed for depth n is not bounded by the proof.
 
-*Quantifiers over sets* are not covered by the Lean text. The two directions use only the finite monoid, R, (xy)^ω = x(yx)^ω and the isomorphisms of Lemma 2; missing in Lean is that sums, ω-sums and R respect the monadic types.
+**Quantifiers over sets** [Lean, thirteenth climb].
+
+> **`RoadFoothillsMonadic.certificate`, `sentences`.** The theorem above holds word for word for sentences with quantifiers over points and over sets of points. So does the statement that each such sentence has the same truth value in (ω^a, <, ≤₁) for all large a ≤ ε₀.
+
+- *Types.* All variables are sets, and a point is a set with one element (`sing`; `exP` is the quantifier over points, `real_exP`). First-order formulas are contained, with the same meaning and depth (`real_tr`, `dep_tr`). There are finitely many types of each depth (`fin_mtp`).
+- *Sums* (`mtp_gsum`, over any index order; `mtp_add`, `mtp_rt`). A set of the sum is the family of its parts, and one answers part by part. **Ramsey's theorem is not needed**, neither here nor at limits: both sums have the same index order, and at a limit ω^a one may choose the sequence so that all pieces have one type, by finiteness alone. It would be needed for a sum whose pieces are given and not chosen.
+- *One proof for both kinds of types.* `RoadFoothillsFamily.Cong` is any equivalence of structures with finitely many classes that respects isomorphism, sums, ω-sums and R. `constant_M`, `cert_iff`, `Q_eq`, `exists_cert` are proved for each `Cong`; first-order types (`firstOrder n`) and types with sets (`monadic n`) are two examples.
+
+So what stays by hand in Theorem 2 of section 3 is, for (ε₀, <, ≤₁), computability alone, points 1 and 2 above, now for types with sets.
 
 ## 4. Beyond ε₀
 
