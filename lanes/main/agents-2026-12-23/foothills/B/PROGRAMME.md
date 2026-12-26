@@ -33,7 +33,9 @@ A combinatorial proof of termination gives an order on the states such that no r
 
 **9. A certificate from finitely many linear ones.** *Distant: transition invariants (Podelski, Rybalchenko; Blass, Gurevich).* If reachability lies in a union of k well-founded relations, runs end, and the rank is at most the natural product. Is each computable WQO certificate, computably, such a union? *Test:* Higman's order over two letters. *Yes:* finite dimension is all that proofs use. *Effort* small for the test. *Nearest row* none.
 
-**10. The smallest copying rule with undecidable reachability.** *From NOTE-2.* Words that change at one end only are decidable, two counters with a clock are not. What about words that a step may change at both ends, or an ordered Hydra in which each cut must make at least two copies? *Test:* can a common part be changed by many copies in turn? *Yes for a natural rule:* the line "copies multiply" against "copies work together" is sharp. *Effort* small to medium. *Nearest row* none.
+**10. The smallest copying rule with undecidable reachability. — climbed, `NOTE-3.md` part 1.** *From NOTE-2.* Words that change at one end only are decidable, two counters with a clock are not. What about words that a step may change at both ends, or an ordered Hydra in which each cut must make at least two copies? *Test:* can a common part be changed by many copies in turn? *Yes for a natural rule:* the line "copies multiply" against "copies work together" is sharp. *Effort* small to medium. *Nearest row* none.
+
+**11. Which sight between copies still gives names?** *From NOTE-3, part 2, with lane C.* Copies that see nothing of each other: names, ranks below ω^ω. Copies that see everything: no names at ω·2. Guess: comparing letters in a decidable well-order is harmless. *Test:* a rule that looks at two letters. *Yes:* a class with long ranks and names. *Effort* medium. *Nearest row* 32, by the picture only.
 
 ## Dead ends
 
