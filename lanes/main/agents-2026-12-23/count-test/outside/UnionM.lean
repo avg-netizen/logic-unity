@@ -211,7 +211,7 @@ theorem dn_ext {A B : Num M → Sr (Num M)} (h : Dn3 A) (h' : Dn3 B) : Dn₂ fun
     intros; dn
   exact k h.E h'.E p h.lt h'.lt h.R1 h'.R1 h.R2 h'.R2
 
-/-- V is the sequence of the stages of C(V₀/N), for some enumeration of the data in which each number occurs again and again. (That the enumeration is free makes the notion
+/-- V is the sequence of the stages of C(V₀/N), for some enumeration of the data in which all data occur again and again. (That the enumeration is free makes the notion
 invariant under a change of names, `RenM`.) -/
 structure Run (N : Sr (Num M)) (V₀ : Num M) (V : Num M → Num M) : Prop where
   dN : DnS N
@@ -219,11 +219,11 @@ structure Run (N : Sr (Num M)) (V₀ : Num M) (V : Num M → Num M) : Prop where
   dt : Dt₁ V
   z : V (zero M) = V₀
   ok : ∀ n, Okn N V n
-  ex : ∃ e, Dt₁ e ∧ (∀ t m, ∃ n, below m n ∧ e n = t) ∧ ∀ n, Stp N V (e n) n
+  ex : ∃ e, Dt₁ e ∧ (∀ t m, ∃ n, below m n ∧ Cmp t (e n)) ∧ ∀ n, Stp N V (e n) n
 /-- The enumeration. -/
 noncomputable def Run.e (h : Run N V₀ V) : Num M → Num M := h.ex.choose
 theorem Run.dt_e (h : Run N V₀ V) : Dt₁ h.e := h.ex.choose_spec.1
-theorem Run.fair (h : Run N V₀ V) : ∀ t m, ∃ n, below m n ∧ h.e n = t := h.ex.choose_spec.2.1
+theorem Run.fair (h : Run N V₀ V) : ∀ t m, ∃ n, below m n ∧ Cmp t (h.e n) := h.ex.choose_spec.2.1
 theorem Run.st (h : Run N V₀ V) (n : Num M) : Stp N V (h.e n) n := h.ex.choose_spec.2.2 n
 /-- Stage n. -/
 noncomputable abbrev sg' (N : Sr (Num M)) (V : Num M → Num M) (n : Num M) : Sr (Num M) := stS N (V n)

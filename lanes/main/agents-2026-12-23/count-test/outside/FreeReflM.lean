@@ -51,11 +51,14 @@ theorem Run.use (h : Run N V₀ V) (hT : Tw W) (hf : Dt₁ f) (r : Rl (frS N V) 
   obtain ⟨k4, h4⟩ := hd
   obtain ⟨p, p1', p2', p3', p4'⟩ := bd4 k1 k2 k3 k4
   obtain ⟨p', q1, q2⟩ := mx_ex p k₀
-  obtain ⟨n, n1, n2⟩ := h.fair t p'
+  obtain ⟨n, n1, c0, c1, c2, c3, c4⟩ := h.fair t p'
+  obtain ⟨t', n2⟩ : ∃ t', h.e n = t' := ⟨_, rfl⟩
+  replace t0 := c0.trans t0; replace t1 := c1.trans t1; replace t2 := c2.trans t2; replace t3 := c3.trans t3; replace t4 := c4.trans t4
+  rw [n2] at t0 t1 t2 t3 t4
   have le : ∀ {k}, below k p → Le k n := fun g => .inr (lt_tr _ _ _ (lt_tr _ _ _ g q1) n1)
   have B' := h1 n (le p1'); have F' := h2 n (le p2'); have G' := h3 n (le p3'); have d' := h.mE (le p4') h4
   have gE : ∀ x, nw W x → (stS N (V n)).E (f x) := fun x hx => G' _ ((hG _).2 ⟨x, hx, rfl⟩)
-  have hm := mv n (.inr (lt_tr _ _ _ q2 n1)) B' F' d' gE t (by rw [t1]; exact hG) (by
+  have hm := mv n (.inr (lt_tr _ _ _ q2 n1)) B' F' d' gE t' (by rw [t1]; exact hG) (by
     rw [t1]; exact fun i j hij hj => (h.fL (G' _ ((mem_pl _ _).2 ⟨i, lt_tr _ _ _ hij hj, rfl⟩)) (G' _ ((mem_pl _ _).2 ⟨j, hj, rfl⟩))).1 (g2 i j hij hj)) (by rw [t3]; exact hU) t0 t2 t4
   obtain ⟨τ, Q, e, dat, hQ, hO, st⟩ := h.suc (n2.symm ▸ hm)
   rw [n2] at e
