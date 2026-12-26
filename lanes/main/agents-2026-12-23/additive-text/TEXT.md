@@ -22,9 +22,9 @@ The proof goes once around a circle of three inequalities (≤ compares order ty
 | **B1** | The core of R₂⁺ is the union of explicit orders C_k^∞, k = 1, 2, …, each an initial segment of it; its type is the supremum of their types | **Lean** | 4 |
 | **B2** | Each C_k^∞ is well-ordered, by a construction that uses k times that certain existence statements reflect | **Lean** | 5 |
 | **B3** | For each single k this construction can be carried out in Π¹₂-CA₀. So the type of C_k^∞ is below \|Π¹₂-CA₀\| | **by hand**, with a second reader of the same model; it cites that Π¹₂-CA₀ puts every set into a coded β₂-model | 6 |
-| **C** | \|Π¹₂-CA₀\| is at most the order type of the three-row matrices | **cited**: a theorem of hzyhhzy, checked in Lean by its author, used in this direction only | 7 |
+| **C** | \|Π¹₂-CA₀\| is at most the order type of the three-row matrices | **Lean**, together with an outside project: a theorem of hzyhhzy, compiled next to our library and joined to our matrices there; used in this direction only | 7 |
 
-So a reader who trusts Lean has two things to check: section 6, and the citation in section 7. In addition one must agree that the formal definitions are the usual ones; section 11 names the files to read.
+So a reader who trusts Lean has one proof to check: section 6. In addition one must agree that the formal definitions are the usual ones; section 11 names the files to read.
 
 *Without step C* one still has: matrices with three rows ≤ Core(R₂⁺) ≤ |Π¹₂-CA₀|. Steps B1 to B3 do not mention matrices.
 
@@ -343,7 +343,7 @@ With Theorem B1, the type of the core of R₂⁺ is the supremum of these types,
 
 ### 6.6 Three checks
 
-- *All k at once.* The proof does not show in T₂ that all C_k^∞ are well-ordered: that would need an induction for a Σ¹₃ formula. This is as it must be. With step A and C the supremum of their types is |T₂|, so T₂ cannot prove it, not even with true Σ¹₁ sentences added. Let W be this statement, "every C_k^∞ is well-ordered". It is a true Π¹₁ sentence on explicit computable orders; T₂ proves each instance and not the whole. Over ACA₀, W follows from the reflection principle "every Π¹₁ sentence provable in T₂ is true", and with one true Σ¹₁ sentence added, which expresses the equality of the ordinals, W is equivalent to it [hand; N:chains-reverse]. Whether ACA₀ alone proves the equivalence depends on whether the outside proof of (C) can be carried out there; this is open here.
+- *All k at once.* The proof does not show in T₂ that all C_k^∞ are well-ordered: that would need an induction for a Σ¹₃ formula. This is as it must be. With step A and C the supremum of their types is |T₂|, so T₂ cannot prove it, not even with true Σ¹₁ sentences added. For T₂ itself this is in Lean, together with the outside project of section 7: for every computable coding of the orders C_k^∞, uniform in k, and every arithmetical formula for it, T₂ has no derivation (`QiOutside.not_derivable`; N:row-limit-sandbox). With Σ¹₁ sentences it is by hand. Let W be this statement, "every C_k^∞ is well-ordered". It is a true Π¹₁ sentence on explicit computable orders; T₂ proves each instance and not the whole. Over ACA₀, W follows from the reflection principle "every Π¹₁ sentence provable in T₂ is true", and with one true Σ¹₁ sentence added, which expresses the equality of the ordinals, W is equivalent to it [hand; N:chains-reverse]. Whether ACA₀ alone proves the equivalence depends on whether the outside proof of (C) can be carried out there; this is open here.
 - *Weaker models.* Both halves of Lemma 4 pass from "true" to "true in M" for a formula "there is N′ (Π¹₁ ∧ Σ¹₁)", which says that N′ is well-ordered. β-models agree with the truth for Σ¹₁ formulas only, and with them the proof stops.
 - *Order 1.* Without ⊏₂ there is nothing to agree about: k good points, one after the other, are enough. This gives |Π¹₁-CA₀| for the core of R₁⁺ [sketch by hand], the known value.
 
@@ -357,9 +357,9 @@ With Theorem B1, the type of the core of R₂⁺ is the supremum of these types,
 
 That is, if Π¹₂-CA₀ proves that a recursive order is well-ordered, then this order is no longer than the three-row matrices. This is the direction that analyses the theory. The other one, that the three-row matrices are not longer than |Π¹₂-CA₀|, we do not use. It follows here a second time, from steps A and B.
 
-*The definition of the ordinal there* is a supremum over a somewhat larger class of orders than usual: they are defined by arithmetical formulas, and that they are linear and decidable must only be true, not provable. So the ordinal there is at least the usual one [reading], and (C) holds for the usual one, which section 6 is about. No theorem of Kreisel is needed.
+*The definition of the ordinal there* is a supremum over a somewhat larger class of orders than usual: they are defined by arithmetical formulas, and that they are linear and decidable must only be true, not provable. So the ordinal there is at least the usual one, and (C) holds for the usual one, which section 6 is about. In Lean: a computable linear order on a computable set of numbers, given by any arithmetical formula, that Π¹ₙ-CA₀ proves well-founded is shorter than the ordinal there (`QiOutside.order_lt_pto`; N:row-limit-sandbox). That this covers the usual definition is by reading. No theorem of Kreisel is needed.
 
-*The matrices there* are ours by a theorem in Lean up to Hunter's definition, and from there by reading the definitions and, for small matrices, by a program.
+*The matrices there* are ours, by a theorem in Lean (`QiOutside.pto_matrices`). For this both outside projects were compiled next to our library, in a separate place, with small changes in the proofs of a few files and none in statements or definitions. In that place Lean also checks the consequence that we need: the ordinal of Π¹ₙ-CA₀, as defined there, is at most the order type of the core of R_n⁺, for every n ≥ 1, and for n = 2 at most the supremum of the types of the C_k^∞ (`pto_le_core`, `pto_two_le_sup`).
 
 **End of the proof.** Step A for n = 2, Theorem B1 with B3, and (C) give three-row matrices ≤ Core(R₂⁺) ≤ |Π¹₂-CA₀| ≤ three-row matrices. So all three are equal. ∎
 
@@ -435,7 +435,9 @@ We do not know where the difference comes from. We found no argument for the sen
 
 `Strength.core_eq` shows that the core of the plain definitions is the one of the library, for every n.
 
-**Not in Lean:** section 6; everything that speaks of theories, except inside the outside project.
+Step C, and the unprovability of W in section 6, are in one file that needs the outside projects (`RowCores.lean`, theorems `QiOutside.pto_matrices`, `pto_le_core`, `pto_two_le_sup`, `not_derivable`, `order_lt_pto`); it is not part of our library.
+
+**Not in Lean:** section 6, except for that point.
 
 **Credits.**
 

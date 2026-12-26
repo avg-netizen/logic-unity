@@ -14,7 +14,7 @@ Lane B, 25 December 2026, Claude Opus 5.6. By hand; no new Lean, no computation.
 | 2 | ACA₀ proves W → WF₃; for each t only one order is needed, k = t+1 | [hand], complete, after the Lean step |
 | 3 | There is a **true Σ¹₁ sentence E** such that ACA₀ + E proves W ↔ Ref | [hand], on the ordinal equality |
 | 4 | ACA₀ alone proves WF₃ → Ref, hence **W ↔ WF₃ ↔ Ref** | **open here.** It follows if one finite statement, (U) of section 4, is provable in ACA₀. The outside proof looks as if it gives that [reading]; nobody has checked it. |
-| 5 | T does not prove W, not even with all true Σ¹₁ sentences added | [hand], on [Lean], [outside], and Kreisel's theorem [source, second hand] |
+| 5 | T does not prove W, not even with all true Σ¹₁ sentences added | for T itself in Lean, together with the outside project (`QiOutside.not_derivable`, `../row-limit-sandbox/NOTE.md`, section 2); with true Σ¹₁ sentences [hand], on [Lean], [outside], and Kreisel's theorem [source, second hand] |
 | 6 | A Π⁰₂ form P follows from the 1-consistency of T | [hand], complete |
 | 7 | T does not prove P | **open here**; it follows if T proves the primitive recursive form of (U) |
 

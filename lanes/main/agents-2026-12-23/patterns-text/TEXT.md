@@ -113,6 +113,8 @@ Write |T| for the proof-theoretic ordinal of T, and Π¹₀-CA₀ for ACA₀. Fo
 
 Step 4 is there because the definition in step 3 asks the theory to prove only the minimum principle, not that the order is linear. For the supremum, step 3 is `Z2BM4.z2_eq_bm4` in github.com/apgoucher/z2_eq_bm4, commit 9bd7bb0. Steps 2 to 4 are not in our Lean library.
 
+**Each N by itself.** Steps 1 to 3 are one theorem that Lean checks from end to end, in a separate place where both outside projects are compiled next to our library [outside for step 3; N:row-limit-sandbox]: p_{N−1} is the order type of our standard matrices with N rows, so p_{N−1} ≤ κ_N, and for n ≥ 1 p_n ≤ the order type of the core of R_n⁺. For step 4 Lean has: every computable linear order on a computable set of numbers that Π¹ₙ-CA₀ proves well-founded, by whatever arithmetical formula it is given, is shorter than p_n. That the usual definition is covered by this is by reading.
+
 **All orders together.** For the supremum, steps 1 to 3 are now one theorem that Lean checks from end to end, in a separate place where that project (commit fd800ecc) is compiled next to our library [outside for step 3; steps 1 and 2 are ours; N:romega-z2]. Let |Z₂| be the ordinal defined there. Then:
 
 - |Z₂| ≤ sup κ_N;
@@ -169,7 +171,7 @@ The third point is strict for a simple reason [Lean, in our library: `Romega.rom
 | κ₂ + 1 is less than the type for three rows | `RoadTwo.first_case_true` | Lean |
 | All standard matrices, with any number of rows: shorter than the core of R_ω, with and without addition | `Romega.romega` | Lean, from plain definitions |
 | sup κ_N ≥ \|Z₂\|; the same for the cores of R_n⁺; core of R_ω > \|Z₂\| | `QiOutside.z2_le_values`, `z2_le_orders`, `z2_lt_romega` | Lean together with the outside project, section 5 |
-| κ_N ≥ \|Π¹_{N−1}-CA₀\| for single N | none | citation, section 5 |
+| κ_N ≥ \|Π¹_{N−1}-CA₀\| for single N; core of R_n⁺ ≥ \|Π¹ₙ-CA₀\|, n ≥ 1 | `QiOutside.pto_le_value`, `pto_le_core`, `order_lt_pto` | Lean together with the outside project, section 5 |
 
 The names without prefix are in the namespace `LogicUnity.CrossRepo.PatMat`. All use only the axioms propext, Classical.choice and Quot.sound. The repository is private.
 
