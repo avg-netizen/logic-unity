@@ -36,7 +36,7 @@ Copying says which pictures *exist*. The list alone has the model "≤₁ is =",
 
 Let ≤ⁿ be defined as ≤₁, but only sets with at most n points above the cut must be copied (any number of points below it).
 
-**Theorem.** Over the order alone, all pictures with at most n + 1 points occur exactly for ≤ⁿ [Lean: `order_few`], and not all with n + 2 points do [hand]. So **copying n points is what pictures with n + 1 points need, no more and no less.**
+**Theorem.** Over the order alone, all pictures with at most n + 1 points occur exactly for ≤ⁿ [Lean: `order_few`], and not all with n + 2 points do [Lean: `sharp`, second climb]. So **copying n points is what pictures with n + 1 points need, no more and no less.**
 
 **Theorem** [hand; numbers computed for n ≤ 9, `few.py`]. The least α that reaches everything for ≤ⁿ is ω^{s(n)}, where s(n) is the number of unordered rooted trees with at most n nodes:
 
@@ -51,7 +51,7 @@ Count of values. A tree with child forest G needs a root with last exponent k(G)
 
 **What this says.** All s(n) are finite, so the places for ≤ⁿ grow only to **ω^ω**, while full copying puts the place at **ε₀**. No fixed number of points gives anything near ε₀. The strength is not in one bound after another, but in the fact that ≤₁ copies the full relation, for all numbers of points at once.
 
-For bases with sums: every closed picture with k points needs copies of at most k − 1 points (`exactN`, any base) [Lean]. Whether fixed n already reaches large ordinals there is open (outpost 2).
+For bases with sums: every closed picture with k points needs copies of at most k − 1 points (`exactN`, any base) [Lean]. What fixed n reaches there: `NOTE-2.md`.
 
 ## 4. A correction: how far θ + ω^a reaches
 
