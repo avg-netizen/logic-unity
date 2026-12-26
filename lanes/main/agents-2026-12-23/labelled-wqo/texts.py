@@ -2,11 +2,11 @@
 import sys
 R='/home/other/storage/projects/palace2/projects/logic-unity/'
 T=[
-('module','lanes/main/cross-root/MODULES.md',
- "In `lean/`, but in no root file:\n",
- "In `lean/`, but in no root file:\n\n- **`RoadLabelledPatterns`** Patterns of order 2 with labels from any WQO, under coverings: WQO for each bounded rank (the depth of ≤₂ is free), and for one ≤₁-chain with no bound. `rank_wqo`, `code_chain_wqo`, `bad_unbounded` *(N:labelled-wqo)* Unbounded rank is open.\n"),
+('module-2','lanes/main/cross-root/MODULES.md',
+ "`rank_wqo`, `code_chain_wqo`, `bad_unbounded` *(N:labelled-wqo)* Unbounded rank is open.\n",
+ "`rank_wqo`, `code_chain_wqo`, `bad_unbounded` *(N:labelled-wqo)* Unbounded rank is open.\n- **`RoadLabelledSpine`** One ≤₁-chain with ≤₁-maximal leaves of a second label: WQO under coverings with no bound, if all leaves lie on one side of the chain; for bounded alternation with labels from any WQO. `left_spine_wqo`, `right_spine_wqo`, `alt_wqo` *(N:labelled-wqo, NOTE-2)* Two kinds of leaves with no bound are open.\n"),
 ]
-LOGTEXT="25 December 2026, labelled-wqo (lane B): patterns of order 2 with labels from any WQO, under coverings that keep order, ≤₁, ≤₂ and labels (the image may have more relations). Proved [Lean, `RoadLabelledPatterns`, standard axioms]: they are WQO for each bounded rank (`rank_wqo`), where the rank bounds the complete binary trees in the forest of ≤₂ and not its depth; patterns that are one ≤₁-chain are WQO with no bound (`code_chain_wqo`, Kruskal without gap condition); bounded depth is a special case, now for labels from any WQO. A bad sequence must have unbounded rank, and no later member has a ≤₂-chain with the list of labels of an earlier one (`bad_unbounded`). Open: unbounded rank, already with two labels; no counterexample by hand or in 3000 random families. The gap theorem with growing levels does not give coverings [hand]. Row 2c does not change, since no coding of tapes by such patterns is proved. Note: lanes/main/agents-2026-12-23/labelled-wqo/NOTE.md."
+LOGTEXT="25 December 2026, labelled-wqo-2 (lane B): patterns of order 2 whose points a form one ≤₁-chain, with any forest for ≤₂, and whose points b are ≤₁-maximal and hang on this chain. Proved [Lean, `RoadLabelledSpine`, standard axioms]: WQO under coverings that keep both labels, with no bound on depth or rank, if the points b all come before the next point of the chain (`left_spine_wqo`) or all after the chain (`right_spine_wqo`). The main step holds for labels from any WQO on all points if the alternation is bounded (`alt_wqo`); large alternation covers everything only when there is one kind of leaf. Open: leaves on both sides, which is the case of two kinds of leaves [hand]. No counterexample in 12000 families in which the reach of the leaves changes along the sequence. Note: lanes/main/agents-2026-12-23/labelled-wqo/NOTE-2.md."
 if __name__=='__main__':
     bad=0; B={}
     for k,f,a,b in T:
