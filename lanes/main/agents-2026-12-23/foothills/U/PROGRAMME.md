@@ -1,6 +1,6 @@
 # Region U: a list for order 1
 
-26 December 2026, lane F. Claim `foothills-u`. Order 1 only; orders 2 and 3, labelled patterns, E and I are not treated. Proofs in `NOTE.md`, `NOTE-2.md`, `NOTE-3.md`, `NOTE-4.md`, `NOTE-5.md`, `NOTE-6.md`, `NOTE-7.md`, `NOTE-8.md`; Lemma 1′ in `LEMMA-1.md`; Lean: `RoadFoothillsMinimal`, `-Powers`, `-Slots`, `-Sharp`, `-Height`, `-Heads`, `-Sums`, `-Few`, `-Steady`, `-Rule`, `-Types`, `-Tower`, `-RuleMod`, `-TowerMod`, `-PlaceMod`, `-Double`, `-Chains`.
+26 December 2026, lane F. Claim `foothills-u`. Order 1 only; orders 2 and 3, labelled patterns, E and I are not treated. Proofs in `NOTE.md`, `NOTE-2.md`, `NOTE-3.md`, `NOTE-4.md`, `NOTE-5.md`, `NOTE-6.md`, `NOTE-7.md`, `NOTE-8.md`, `NOTE-9.md`; Lemma 1′ in `LEMMA-1.md`; Lean: `RoadFoothillsMinimal`, `-Powers`, `-Slots`, `-Sharp`, `-Height`, `-Heads`, `-Sums`, `-Few`, `-Steady`, `-Rule`, `-Types`, `-Tower`, `-RuleMod`, `-TowerMod`, `-PlaceMod`, `-Double`, `-Chains`, `-Ties`.
 
 | Question | Answer | Grade |
 |---|---|---|
@@ -21,7 +21,8 @@
 | The recursion with a fixed start S | ends at σ·ε⁺(τ), never at a collapse | hand; S = ∅ and bare S of length ω^s, s < ε₀, Lean (`RoadFoothillsPlaceMod.place`) |
 | Which addition to < and ≤₁ shows a collapse? | the colour "x reaches its double"; the monadic theory stays decidable. Arbitrary sets do not; one guessed binary relation does | false for bare ω^s: Lean (`RoadFoothillsDouble`); else hand, on Lemma 1′ |
 | Do chains of points that reach their double count collapses? | no: none for a fixed stretch, else every length | Lean for sums and bare ω^s (`RoadFoothillsChains`), hand for M and M_D |
-| Does anything count them? | chains of "x loses at a label that is a later power in its reach": 0 for M, 1 for two collapses, all for sums | hand, on the lowering of labels; n classes sketch |
+| Does anything count them? | for the bases of regions L and T: chains of "x loses at a label that is a later power in its reach": 0 for M, 1 for two collapses, all for sums | hand, on the lowering of labels; n classes sketch |
+| Can ties occur without a collapse? | yes: they occur for every class D with blocks of two powers; place ≤ ε₁ for the rule that shows only the tie, BH for M_D with short blocks | ties: Lean (`RoadFoothillsTies.tie`); places: hand |
 | Comparing finite losses of far points | true arithmetic | hand |
 
 ## Outposts, ranked
@@ -39,3 +40,22 @@
 Dead end: Catalan numbers for s(n) (ordered forests); only an upper bound.
 
 Dead end: forests of height ≤ h with free labels, ordered as by Higman and Kruskal. Their type is too small from h = 3 on, because the reach of a point is a place in the same picture.
+
+## What region U says, in ten sentences
+
+For somebody who wants to use it on other relations. Everything is about resemblance of order 1: x ≤₁ y if every finite set below y has a copy below x that fixes the points below x. "By hand" means without a second reader.
+
+1. **Finite pictures are solved.** Over a base of terms in generators the universal theory is linear order, the base, and four laws for ≤₁, and a least covering of a finite picture is automatically exact. [Lean for the order alone and for 0, +, ω^x; by hand for 0, + (`NOTE.md`)]
+2. **Copying fewer sets is weaker.** Over 0, + a bound on the number of new points cuts the place down to at most ϑ(Ω^ω); over the order alone and over 0, + no bound on the length of ≤₁-chains gives the full place, and the bound can be seen as the first chain that is one point too long. [the second in Lean; the first partly in Lean, the values by hand (`NOTE-2.md`, `NOTE-3.md`)]
+3. **There is one recursion.** The stretch before the next point with a given loss is built by M ↦ (M · R(T))^ω, where T is the reach so far and R adds a point that reaches all of T; the base enters only through the stretch behind a point. [Lean for the order alone and for colours modulo ω^s, s < ε₀; by hand for sums (`LEMMA-1.md`)]
+4. **Finite algebra makes the types constant.** In a finite monoid with (xy)^ω = x(yx)^ω every such recursion stops changing, so each first-order sentence has the same truth value in all late stages. [Lean: `steady`, `sentences`]
+5. **So the structures with < and ≤₁ alone are tame.** The monadic theory of (ε₀, <, ≤₁) over the order, and of (κ*, <, ≤₁) over sums, κ* the ordinal of Π¹₁-CA₀, is decidable. [by hand; the second rests on Lemma 1′ and on the names of region L; the procedure was run for first-order depth 1 and 2]
+6. **They do not show strength.** (κ*, <, ≤₁ over sums) has the same monadic theory as a structure of type ε₀, so no sentence, and no number of guessed sets, tells a collapse from none. [by hand, on Lemma 1′]
+7. **A stretch of fixed length never gives a collapse.** The place is then σ·ε⁺(τ), σ the length of one block and τ the type of its closed points. [Lean for bare ω^s, s < ε₀, with place ε₀; otherwise by hand, partly sketch (`NOTE-6.md`)]
+8. **Arithmetic comes from comparing far points, not from strength.** Already "x and x′ lose after the same finite number of steps" gives true arithmetic, while a colour that depends only on the point's own loss, such as "x reaches x·2", keeps the monadic theory decidable. [by hand; the second on Lemma 1′]
+9. **Lengths do not measure collapses.** In all cases looked at, chains of points that reach their double have every length or do not occur; and points that stop exactly at a later power of their own reach occur for every rule that ties blocks, even with a place ≤ ε₁. [Lean for sums, for fixed bare stretches and for the ties; the place ≤ ε₁ and the other rules by hand (`NOTE-8.md`, `NOTE-9.md`)]
+10. **What a collapse needs is new names.** Unboundedly many labels that are seen for ever give the first one, and a tie adds something only if its blocks reach the next ε-number. [the first: Lean in region T, `label_rule`, with the order type of the terms by hand; the second by hand and only for the rules M_D of region T]
+
+**How to use it on another relation.** Find what the relation shows behind a point x (the stretch), and ask whether it depends on x only through finitely many types. Check that a limit of points with loss γ reaches further than γ; if this fails, the recursion fails (`NOTE-6.md`, section 5). Then sentences 3 and 4 apply, and the names that are new at x decide about strength.
+
+**The weakest link** is Lemma 1′ (`LEMMA-1.md`): sentences 5, 6 and 8 rest on it for sums. It should be read by somebody else first.

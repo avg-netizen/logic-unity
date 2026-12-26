@@ -2,7 +2,9 @@
 
 Order 1 only. Orders 2 and 3, labelled patterns, E and I are not treated. Grades: [Lean]; [hand], without a second reader; [sketch]. κ* = the ordinal of Π¹₁-CA₀, BH = the Bachmann–Howard ordinal. *Place* = the least point that reaches everything. ℓ(x) = the greatest point that x reaches. D(x): x reaches x·2. Rules p, M, M_D as in `../L/NOTE-4.md`, `../L/NOTE-7.md`, `../T/NOTE.md`.
 
-**Answer.** The sketch in `NOTE-7.md`, section 2, is **wrong**. Chains of D-points do not count collapses. They tell only "none" from "at least one": wherever D occurs because of a collapse, chains of every finite length occur. Rule M is the counterexample to "h = 1 but not h = 2". More than that: no monadic sentence in <, ≤₁ and D separates M from p [hand, conditional, section 3]. What counts is another relation, "x loses at a label that is itself a later point" (section 4).
+**Answer.** The sketch in `NOTE-7.md`, section 2, is **wrong**. Chains of D-points do not count collapses. They tell only "none" from "at least one": wherever D occurs because of a collapse, chains of every finite length occur. Rule M is the counterexample to "h = 1 but not h = 2". More than that: no monadic sentence in <, ≤₁ and D separates M from p [hand, conditional, section 3]. What counts for the bases in the table is another relation, "x loses at a label that is itself a later point" (section 4).
+
+> **Limit of this note** (tenth climb). T and D measure strength only for the bases in the table. `NOTE-9.md` has a rule with place ≤ ε₁ for which both occur, and one with place BH for which T occurs.
 
 | | place | longest chain of D-points | longest chain of T, in steps (section 4) |
 |---|---|---|---|

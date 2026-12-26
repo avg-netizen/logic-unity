@@ -11,6 +11,8 @@ Order 1 only. Orders 2 and 3, labelled patterns, E and I are not treated. Grades
 | one arbitrary binary relation Q, guessed | **yes**: "Q copies the points before some x onto the points behind x, within its reach" | for a suitable Q **decidable** |
 | "x and x′ lose after the same finite number of steps" | not needed here | true arithmetic |
 
+> **Limit** (tenth climb). "Shows the collapse" is meant against bare stretches of fixed length, as in Theorem 1. A base that itself supplies long blocks with nothing new in them can make D true without a collapse (`NOTE-9.md`, section 2).
+
 So no relation between far points is needed to see a collapse. One bit for each point is enough. And both candidates of the task are too strong: they give arithmetic already for finite losses.
 
 ## 1. The colour side in Lean
