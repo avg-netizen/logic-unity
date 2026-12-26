@@ -1,5 +1,5 @@
 #!/bin/bash
-# worker.sh N RUN: one of the three replay workers; modules N, N+3, N+6, … of list.txt (or of $LIST; with NW=2 there are two workers, modules N, N+2, …), one at a time. Working files in wN/ (done.tsv, big.txt, fail.log, out.txt, peak.txt, run.lock, run.out).
+# worker.sh N RUN: one of the three replay workers; modules N, N+3, N+6, … of list.txt (or of $LIST; with NW=2 there are two workers, modules N, N+2, …; with NW=1 one; GUARD=../../tools/guard.sh takes the shared guard, one Lean run of ours at a time), one at a time. Working files in wN/ (done.tsv, big.txt, fail.log, out.txt, peak.txt, run.lock, run.out).
 # Skipped: a module with a line OK in any done.tsv with the present size and time of its olean, or in a big.txt. No new module is started while a Lean run of the lanes is at the shared guard.
 # A failure writes the file stop-RUN: all workers of this RUN stop before their next module. For a new start take a new RUN.
 cd "$(dirname "$0")"; S=$PWD; N=$1; RUN=$2; W=$S/w$N; mkdir -p $W; touch $W/done.tsv $W/big.txt; LIMIT=6000
@@ -18,7 +18,7 @@ while read m <&3; do
   for try in 1 2 3 4 5; do
     [ "$WAIT" = 0 ] || while pgrep -f '^(/bin/)?bash [^ ]*tools/guard[.]sh' > /dev/null; do sleep 3; done   # WAIT=0: for a short urgent list, beside the lanes
     s=$(date +%s); : > $W/out.txt; : > $W/peak.txt
-    ./guard3.sh $S/one3.sh $W $LIMIT $K -v $m > $W/out.txt 2>&1 8>&- 3<&-; c=$?; t=$(($(date +%s)-s)); [ $c = 75 ] || break; sleep 60
+    ${GUARD:-./guard3.sh} $S/one3.sh $W $LIMIT $K -v $m > $W/out.txt 2>&1 8>&- 3<&-; c=$?; t=$(($(date +%s)-s)); [ $c = 75 ] || break; sleep 60
   done
   n=$(grep -c '^replaying' $W/out.txt); k=$(cat $W/peak.txt); r=OK; [ $c = 0 ] || r=FAIL; [ $c = 76 ] && { r=BIG; echo "$m" >> $W/big.txt; }
   [ $c = 75 ] && fail "$m: no memory on the machine five times"

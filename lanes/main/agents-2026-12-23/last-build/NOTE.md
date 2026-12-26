@@ -117,3 +117,13 @@ Passed on the main machine, **state e7792ed**: six roots, 17469 jobs, exit 0; 0 
 * **Words in the code** (comments and strings left out) of all 134 new or changed files, `GeminiTrackAInvPullback` and the root files among them: no `sorry`, `admit`, `native_decide`, `axiom`, `unsafe`, `opaque`, `partial`, `implemented_by`, `extern`, `csimp`, `skipKernelTC` (`scratch/words.py`, `words.log`).
 * **Not in it:** `GeminiCrossRootOrdECallOut` and `GeminiTrackAInvPullback` (memory; the second was built and replayed on the T14, N:zfc-d-lower), and everything uncommitted.
 * **`MODULES.md`:** section 5.12 (groups) is written by hand since N:integrate-gemini-12; `modules.py` now keeps its text. New single lines in 5.9.
+
+## Kernel replay after the eighth build, 25 December, 18:59 to 19:39
+
+**Passed: all 141 modules that were due for the state e7792ed, exit code 0 for each, no failure, none over the limit of 6 GB.** With this all 2761 modules of `own.txt` without the six root files, and all 5684 modules of this project under them, have a replay with the present compiled file (`under.py`: 0 due).
+
+* **What was due:** 123 modules without a replay so far, and 18 that had been compiled again since their replay in the afternoon. 136 of the 141 are own modules, 5 stand underneath (`Rn*`).
+* **Compiled files against sources:** 0 differences for the 141 (`fresh-g.log`).
+* **Cost:** one at a time through the shared guard, 1222 seconds of run time in all; at most 145 seconds (`RoadWalls3UniqueCore`) and 0.4 GB (`GeminiRecoverZeroBitCoinc`). The T14 was not needed.
+* **Still trusted:** as before Mathlib, the toolchain, the neighbouring projects.
+* **Files:** `../replay-all/scratch/`: `todo-g.tsv` (reasons), `list-g.txt`, `results-g.tsv`. `state.py` corrected: if a module was replayed twice, the line for the present compiled file counts; before, it could report such a module as due although it was done, never the other way round.
