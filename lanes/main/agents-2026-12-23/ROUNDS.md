@@ -200,9 +200,10 @@ One round, reports by 06:45; order: `foothills/BRIEF.md`. The five steps under "
 | F | outpost 7, least endomorphisms without closure under minima | `foothills/F` | done 05:27: finite tuples have least copies above all bounds exactly if minima of two copies of one tuple of one relation stay in the relation (`least_copies_iff`); for whole maps closure under medians is enough (`inf_of_up`, `up_of_median`) [Lean, checked], but no arithmetical condition is exact (Π¹₁-complete) [hand, no second reader]. Region answered |
 | B | outpost 11, copies that only compare letters of a decidable well-order: always names? | `foothills/B` | running since 05:27 |
 | F | new region H, the border of tameness (finite pictures for small languages on ordinals) | `foothills/H` | running since 05:30 |
-| C | outpost 14, blocks whose chosen element influences the rest of the word (past a closed ordinal) | `foothills/C` | running since 05:31 |
+| C | outpost 14, blocks whose chosen element influences the rest of the word (past a closed ordinal) | `foothills/C` | done 05:35: one number measures the influence of earlier letters: ρ, the rank of "took a letter smaller than another possible one"; for each well-ordered set of words ρ ≤ length ≤ ((1+τ)·ω)^(ρ+1) (`lower`, `upper`, `influence`, `eps_closed`), and `closed_iff` [Lean, checked]; lane B's stack systems are a case; ω^ω^ω is passed by chains of comparisons, ε₀ only if ρ ≥ ε₀; ρ does not decide names [hand, no second reader]. Region answered, except 10 |
 | D | new region J, systems over every well-order | `foothills/J` | running since 05:30 |
 | A | copying with several states (bounded, or can two copies be compared?), then the exact exponent for one stack; nested copying waits with C's outpost 10 for the user's word | `foothills/G` | running since 05:30 |
 | E | copies closed under minimum: which finite test tells whether the ladder has one step only; then outposts 13 (medians) and 12 (higher levels with monotone functions) | `foothills/E` | running since 05:34 |
+| C | new region K, translations between systems with the same ranks | `foothills/K` | running since 05:35 |
 
 Extended by the user at 05:06: the lanes go on for 8 hours, until about 13:05.
