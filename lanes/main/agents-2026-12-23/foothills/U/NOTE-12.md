@@ -34,13 +34,15 @@ So there are fewer than N changes, each at most N + 1 steps above the one before
 
 **What this gives for the procedure.** `NOTE-4.md` said that the number of steps is not bounded by the proof. Now it is: N² steps are enough, and N has a computable bound.
 
-## 3. A chain can carry any word, so the number of steps is a tower [hand]
+## 3. A chain can carry any word, so the number of steps is a tower [lemma and translation Lean, the rest hand]
 
-> **Lemma.** Let b₁, …, b_{L−1} be natural numbers. Put e_L = 0, e_i = ω^(e_{i+1}) + b_i, x₁ = ω^(e₁), x_{i+1} = x_i + ω^(e_{i+1}). Then the points ≤ x_L that reach x_L are exactly x₁, …, x_L, and x_i reaches exactly b_i points further than x_{i+1}. Also e₁ < t(L).
+*The grades of each part are in section 3a (sixteenth climb, module `RoadFoothillsWords`).*
+
+> **Lemma.** Let b₁, …, b_{L−1} be natural numbers. Put e_L = 0, e_i = ω^(e_{i+1}) + b_i, x₁ = ω^(e₁), x_{i+1} = x_i + ω^(e_{i+1}). Then the points ≤ x_L that reach x_L are exactly x₁, …, x_L, and x_i reaches exactly b_i points further than x_{i+1}. Also e₁ < t(L). [Lean: `only`, `reach`, `ee_tower`]
 
 *Proof.* ρ(ω^l + b) = ω^l + ρ(l) + b for finite b, l < ε₀. So x_i reaches x_i + ω^(e_{i+1}) + ρ(e_{i+1}) + b_i, which is the reach of x_{i+1} and b_i points more. By `closedM`, a point strictly between x_i and x_{i+1}, or before x₁, does not reach x_{i+1}, or x₁. ∎ (`scratch/words.py`: the reaches are right for all 120 words with L ≤ 5, b_i < 3 [computed].)
 
-For a point v let C(v) be the set of the points ≤ v that reach v. It is a finite linear order. Give its points letters: x has the letter b if x reaches exactly b points further than its successor in C(v). For b ≤ B this needs depth log₂ B + O(1). **So every first-order sentence about finite words can be translated into a sentence "there is v such that C(v) …", and every word occurs.** A sentence whose shortest word has length L becomes true only above t(L − O(1)), and stays true.
+For a point v let C(v) be the set of the points ≤ v that reach v. It is a finite linear order. Give its points letters: x has the letter b if x reaches exactly b points further than its successor in C(v). For b ≤ B this needs depth log₂ B + O(1). **So every first-order sentence about finite words can be translated into a sentence "there is v such that C(v) …", and every word occurs** [Lean: `translation`, `exists_enc`]. A sentence whose shortest word has length L becomes true only above t(L − O(1)), and stays true.
 
 > **Theorem.** For each h there is a sentence of depth 2h + O(log h) about words, whose shortest word has length ≥ T(h − 1).
 
@@ -52,9 +54,25 @@ With 2h + O(log h) = n this is the lower bound of the table. Both bounds are tow
 
 *Proof.* The satisfiability of first-order sentences on finite words has no such procedure, and it is translated by the lemma. ∎ So the certificate cannot be replaced by something quick. What makes the theory hard is the long chains, not the ordinals.
 
+## 3a. Which part of "not elementary" is Lean (sixteenth climb)
+
+| Step | Grade |
+|---|---|
+| The points ≤ x_L that reach x_L are exactly x₁, …, x_L; x_i reaches exactly b_i points further than x_{i+1}; the exponents are below t(L) | Lean (`only`, `reach`, `ee_tower`) |
+| Every finite word over ℕ is carried by some v < ε₀ | Lean (`exists_enc`) |
+| Conversely, for each v < ε₀ the points before v that reach v are finitely many, and they carry a word if no letter is above B | Lean (`finite_chain`, `word_of`) |
+| **A first-order sentence φ is true in some finite word with letters ≤ B iff `star B φ` is true in (ε₀, <, ≤₁)** | Lean (`translation`) |
+| `star B φ` can be written down quickly from φ: linear in the length of φ, up to the writing of variables, for fixed B and letters ≤ B; its depth is at most the depth of φ plus B + O(1) | hand, by reading off the recursion `tr`; Lean only has that it is a function defined by recursion |
+| Whether a first-order sentence is true in some finite word is not decidable in elementary time, for a fixed finite alphabet | literature: Stockmeyer 1974, **not seen first-hand**, only as quoted |
+| So the first-order theory of (ε₀, <, ≤₁) is not elementary | follows from the two lines above; no complexity theory in Lean |
+| The theory is decidable | the finite check is Lean (`RoadFoothillsMonadic.certificate`); that its data can be computed is hand (`NOTE-4.md`, section 3a) |
+| The sentence of depth 2h + O(log h) with shortest word ≥ T(h − 1), and with it the better lower bound of the table | hand; not used for the corollary |
+
+Details of the Lean statement. The word has the letters of the points *before* v, so v itself has no letter, and the empty word is allowed. The formulas on words have <, = and "the letter at x is c"; the signs of `WF` are `lt`, `eq`, `let'`, `neg`, `and`, `ex`. `star B φ` says: there is v such that no point of its chain reaches more than B points further than the next one, and φ holds with its quantifiers restricted to the chain. The letter c is said by counting, with c + 2 quantifiers; section 3 says how to do it with log₂ c + O(1), which is by hand and matters only for the constants. The Lean theorem is stated for every relation R that satisfies the definition of ≤₁ over the order alone (`ResP`).
+
 ## 4. What could be wrong
 
-Sections 1 and 2 are Lean. In section 3 the depth count and the letters in positions "just before m_j" and "just after m₁" should be read again; the constants do not matter. That satisfiability of first-order sentences on finite words is not elementary is Stockmeyer's (thesis, 1974); I saw this only as quoted in later papers found by a search (for example arXiv 2101.01968, on first-order logic on words), and did not read the thesis. By hand, too: that the bound for N passes to a bound in n.
+Sections 1 and 2 are Lean, and in section 3 the lemma and the translation. In the theorem of section 3 the depth count and the letters in positions "just before m_j" and "just after m₁" should be read again; the constants do not matter. That satisfiability of first-order sentences on finite words is not elementary is Stockmeyer's (thesis, 1974); I saw this only as quoted in later papers found by a search (for example arXiv 2101.01968, on first-order logic on words), and did not read the thesis. By hand, too: that the bound for N passes to a bound in n.
 
 The statements are for M(a), the points > 0. With the point 0 nothing changes for n ≥ 2.
 
@@ -67,3 +85,5 @@ The statements are for M(a), the points > 0. With the point 0 nothing changes fo
 ## For the log
 
 26 December 2026, foothills U, fifteenth climb (lane F). **For depth n the types of (ω^a, <, ≤₁) change at least up to step 2ⁿ − 2 of the tower and not after step N², N the number of types** [Lean, `RoadFoothillsSteps.lower`, `lower_monadic`, `upper`]. For n = 1, 2 the lower bound is the exact place. By hand: chains carry arbitrary finite words, so the number of steps is a tower of exponentials of height at least n/2 − O(log n); the theory of (ε₀, <, ≤₁) is decidable but not elementary. Orders 2 and 3, labelled patterns, E and I not treated.
+
+26 December 2026, foothills U, sixteenth climb (lane F). **A first-order sentence is true in some finite word with letters ≤ B iff its translation is true in (ε₀, <, ≤₁)** [Lean, `RoadFoothillsWords.translation`]. With Stockmeyer's theorem on words (1974, not seen first-hand) the theory of (ε₀, <, ≤₁) is not elementary.
