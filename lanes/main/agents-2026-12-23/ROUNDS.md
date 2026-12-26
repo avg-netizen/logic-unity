@@ -77,6 +77,8 @@ Waiting for the user: building systems with few points at width 4 (`HasWeak 4`),
 
 **Extended at 20:13 by the user by four hours, so until about 01:35 on 26 December.** Codex works again and has claimed: forward selection (WITNESSES), RECOVER (ordinals), width (RANK), CROSS-ROOT, the three points of row 36. Our lanes stay away from these; F checks and files what gets finished.
 
+**20:21, the user: pause after the current round, to be resumed later, when Codex has had time to work.** Running to their end: A `standalone-3`, B `count-beta`, C `count-short`, D `count-lean` (P3). After these nothing new is started; new inbox files wait until the user resumes.
+
 Common rules for this stretch: work on `main`; read `lanes/main/BLOCKED-OPUS56.md` before starting and take up nothing listed there (rows 33 to 36 are new); filing a finished result of Gemini or Dot on such a row is allowed, going on with the row is not; at a safeguard stop: write nothing of it again, report at once. Lean through `tools/guard.sh`, one run at a time on this machine. No Astra. Inbox files are read, never changed. Nothing is deleted. Not to be started, waiting for the user: `HasWeak 4`/`HasLong 4`, `CertConverse`, route 2 of `zfc-review`.
 
 | Lane | Task | Folder | State |
