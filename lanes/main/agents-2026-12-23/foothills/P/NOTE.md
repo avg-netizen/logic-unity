@@ -65,4 +65,101 @@ If a notion of order 2 is to be compared with a finite calculus, count and decid
 ## 7. Dead ends and what is left
 
 - "Order with colours is surely few": false.
-- Left: sums with ω·x; ω^x without sums; the exact place of the ∃∀-pictures of ε₀ between Σ₁ and Σ₂; whether "nothing between" for generators alone is decidable (outposts 3–6 of the programme).
+- Left after the first climb: sums with ω·x (now section 12); ω^x without sums; the exact place of the ∃∀-pictures of ε₀ between Σ₁ and Σ₂; whether "nothing between" for generators alone is decidable (now sections 8–10).
+
+---
+
+*Second climb. M is a nonempty set closed under sums, φ_0, …, φ_{n-1} (n ≥ 1) and parts; A is the set of its generators (common fixed points), τ the order type of A. Letters w stand for generators. A **plain term** is built from points and generators with sums and φ_0, …, φ_{n-1}.*
+
+## 8. Generators see only boundedly much of a point [Lean]
+
+`critical` (`RoadFoothillsCritical`). Let t, t' be two plain terms in points x̄ and generators w̄. For every choice of x̄ there is a set C of at most 7^(length of t and t') ordinals such that the comparison of t and t' depends only on the position of w̄ among each other and to C. **The bound depends on the terms and not on x̄**, however long the normal forms of x̄ are.
+
+*Why.* Write terms as sums of items: points, generators, values φ_a(s). Two sums are compared by their first items. Equal items cancel; a smaller first item is swallowed by the rest or decides; for two points x ≤ x' = x + r the point x cancels as a whole, whatever its length. φ_a(s) against a point c is s against the least d with φ_a(d) ≥ c. Each step makes the terms shorter and needs at most six shorter comparisons; at the end a generator is compared with a generator or with one ordinal.
+
+So a generator that runs along a point cannot read its entries: x + w = x' + w only says that x and x' agree above w. Test by computer: 250 pairs of terms, points with up to 17 fixed points: never more than two changes of sign (`scratch/critical.py`).
+
+## 9. Decidable again, for every pattern of quantifiers over generators [hand, on section 8]
+
+**Theorem.** Consider statements
+
+> there are points x̄ such that Ψ(x̄),
+
+where Ψ is any first-order statement whose quantifiers, ∀ and ∃ in any order and number, run through generators only, and whose basic parts are t ≤ t' and t = t' for plain terms. For M as above their truth is decidable if the first-order theory of (A, <) is, and depends only on this theory (and n). So it is decidable for every explicitly given τ, and there are only countably many sets of such pictures.
+
+*Proof.* (1) In `critical` all critical points arise from x̄ by a fixed finite list of steps: x' = x + r; first summand and rest; the least d with φ_a(d) ≥ c. The last is described without quantifiers: d = 0, or φ_a(d) = c, or d = e + 1 and φ_a(e) < c ≤ φ_a(d). All these points lie in M. So Ψ(x̄) is equivalent to a finite disjunction of: "there are points c̄ that stand to x̄ in the ∃-picture Π_j, and Θ_j(c̄)", where Θ_j speaks only about the order of A and the places of c̄ in it.
+
+(2) Let e_i be the greatest generator ≤ c_i, if there is one. It exists: it is the greatest generator hidden in c_i. The place of c_i in A is given by e_i and by whether c_i = e_i. So Θ_j becomes a first-order statement about (A, <, ē).
+
+(3) Apply the map ν of region H, section 14, with the e_i as visible generators and all others replaced by points that are not generators. Π_j survives, since every point of Π_j that is a generator is counted among the c_i. The new points are built from the e_i alone, and each new c_i is built from generators ≤ e_i, so it stays below the next generator of M. Nothing changes in (A, <, ē). So we may assume that x̄ and c̄ contain no hidden generators except the boundedly many e_i.
+
+(4) Two separate questions are left. Has Π_j a solution built from finitely many given generators ē in this order? That is the procedure of region H, section 14. Are there ē in A in this order with Θ_j? That is a sentence about (A, <). ∎
+
+For well-orders the first-order theory is decidable and there are countably many of them (Mostowski and Tarski; Doner), hence the last sentence of the theorem.
+
+With one block ∀w̄, everything reduces to one kind of universal statement: **"between two given points (or below the first, or beyond the last) there are at most k generators."** A finite disjunction of ∃-pictures with such bounds is equivalent to every ∃∀-statement of this kind.
+
+## 10. The list: which universal statements are allowed
+
+A calculus may, after its points x̄ are given, say the following "for all generators w, w', …" (also "there is a generator", in any order):
+
+1. comparison of generators with each other and with points: w < x, w = x, x < w < y; so "no generator between", "at most k between", "only finitely many" as far as first-order logic on a well-order can say it, "each generator between x and y has a next one below y";
+2. comparison of sums: x + w ≤ y + w', w + x + w = z, w·k + x ≤ y for fixed k;
+3. comparison of values: φ_a(x + w) ≤ y + φ_b(w' + z), at any depth, a, b < n;
+4. leading exponents and first summands of plain terms: the leading exponent of x + T is the greater of the two leading exponents, that of φ_0(s) is s, that of φ_a(s) for a > 0 is φ_a(s), so they reduce to 1–3.
+
+Not allowed:
+
+5. "the part of x below w" together with its leading exponent (section 11: undecidable with one w);
+6. a new point after a generator: "for every w there is a point y …", even if y is a part of x (the same example);
+7. quantifiers over points in the place of quantifiers over generators (section 3).
+
+Not decided here: "w is a summand of x" alone, and "the part of x below w" used only in comparisons of plain terms. Both break the bound of section 8, so the proof does not reach them.
+
+## 11. The smallest step beyond: one generator with remainders [Lean]
+
+`mul_iff_one` (`RoadFoothillsOneGenerator`), for every list φ_a, a < m, m > 0. Let x|e be the part of x below ω^e, and ℓ(x) the leading exponent. Let z be the sum of the first generators up to a, and x a sum of terms ω^(w + c_w), one for each of them. The statement
+
+> for every generator w ≤ a: ℓ(z|(w+1)) = w, and if w is not the first, then v = ℓ(z|w) is a generator and v ≤ ℓ(x|w) < v + ω, and ℓ(x|(w + ω)) = w + (ℓ(x|w))|1 + n
+
+says that the numbers c_w grow by n from one generator to the next. Such rows are automatically finite. So k = l·n if and only if there are a and rows x, x' with steps n and 1 that end with a + k and a + l.
+
+**One universal quantifier, over generators only, is enough to define multiplication**, once x|e and ℓ may be used. So with infinitely many generators the pictures "points x̄, one quantifier ∀w over generators, then remainders of points" are undecidable [Lean for the definition; Matiyasevich and others for the last step; M is replaced by the ordinals below φ_n(ω) by `extend`]. With finitely many generators this example says nothing.
+
+**Answer to outpost 4.** It is not the number of universal quantifiers that does the damage. Any number and any alternation over generators is harmless as long as the terms are plain; one is too many as soon as it can cut a point open. What matters is whether the quantified thing can be *located inside* a point.
+
+For quantifiers over all points with plain terms: four variables suffice (section 3). Whether fewer do was not settled. One variable is not trivially harmless, since x + y = y + x with x = ω + 1 holds exactly for y = 0 and the points ω·j + 1, so the truth value can change infinitely often. I found no way to compute with that.
+
+## 12. Sums with x ↦ ω·x on ω^ω: not decidable either [hand; checked by computer for short rows]
+
+Points are Σ ω^i·c_i with finitely many c_i. Choffrut's theorem says that the full first-order theory of (ω^ω, +, x ↦ ωx) is undecidable. **One alternation is enough.**
+
+*Level comparison without quantifiers:* for x, y ≠ 0, x + ω·y = ω·y says that the degree of x is at most that of y.
+
+*Rulers.* s = t + s' = ω²·s' + ω has exactly the solutions s = ω^(2L+1) + … + ω³ + ω. Likewise t + s' = ω·s' + 1 gives s₁ = ω^K + … + ω + 1. If s = h + q + r and q + r = ω²·r + ω, then q is a single power ω^(2i+1), up to lower terms that r swallows, and r is the ruler below it. So universal quantifiers over h, q, r run through the levels.
+
+*A row* is x = Σ (ω^(2i+1) + ω^(2i)·c_i), i ≤ L, all c_i ≥ 1. It is described, with s and s₁ of the same degree as x, by
+
+- **no gaps:** if s₁ = h + q + r, q + r = ω·r + 1 and x = u + q + W, then the degree of r is at most that of W;
+- **separators are single:** if s = h + r, r ≠ 0, x = u + V, and V has the degree of r, then V + r = r + r;
+- **steps:** if s = h + q' + q + r, with q + r = ω²·r + ω =: R and q' + R = ω²·R + ω, and x = u + q + B, B < q, and x = u' + q' + B', B' < q', then B' + ωR = ω²·B + ωR·(n + 1).
+
+In the last one B begins right after the separator, so it holds the *whole* block ω^(2i)·c_i; ωR has the level of the next block and swallows everything below it. So the equation says c_{i+1} = c_i + n.
+
+For a step n that is itself a variable, take a row N with steps 0 and write B' + ωR = ω²·B + B_N' + ωR, where B_N' is the block of N at the level of B'. The first entry c_0 is read off as x = y + ω + c_0. The last entries of two rows are compared by B + ωr = B* + ωr at the top. So for k, n, l ≥ 1: k = n·l if and only if there are rows of one length with first entries and steps (n, n), (1, 1), (n, 0), (k, 0), (l, 0), such that the first ends like the fourth and the second like the fifth. This is ∃∀; every Diophantine equation follows as in section 3.
+
+Test (`scratch/omegax.py`): for L = 1 with coefficients up to 5 and L = 2 with coefficients up to 4 (13,580 points; lower terms of q with coefficients 0 and 1), the three conditions single out exactly the expected rows for the steps 0, 1, 2 and 0, 1. The rows with a variable step were not run.
+
+The number of universal quantifiers was not kept small; there are about ten. Existential statements alone were not looked at: the rulers show that they can already describe points of unbounded length.
+
+## 13. The idea for others
+
+**Quantify over what the structure is built from, never over what a point is built from.** A finite calculus stays decidable if, after its points are named, it speaks about generators with any quantifiers it likes, but only through values of whole terms. The test for a proposed rule is short: does it let a generator w return a part of a given point that depends on w (a remainder, the next entry, "the summand at w")? If yes, one such quantifier may hold a computation. If no, section 8 gives a bound that does not depend on the points.
+
+If a notion of order 2 behaves well although it says "nothing between", a first question is whether its "nothing" is about generators in this sense.
+
+## 14. Dead ends and what is left
+
+- "Every universal quantifier costs something": false, see section 9.
+- First try at section 12 without separators failed: one cannot see from below whether a block is cut in the middle. "V < ω·r" is not the comparison of degrees either (found by the computer test); x + ωy = ωy is.
+- Left: "w is a summand of x" as the only addition to plain terms; one, two or three universal quantifiers over points; ∃-statements for ω·x; ω^x without sums; the two-place function (a, x) ↦ φ_a(x) in section 8, where the index a may contain generators.

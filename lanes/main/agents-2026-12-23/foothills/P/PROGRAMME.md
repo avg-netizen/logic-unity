@@ -12,6 +12,9 @@ An *∃-picture* of a structure: a finite pattern occurs. An *∃∀-picture*: a
 | closed under sums, 1 a member | yes / yes | **no / no**, already below ω³ | Lean |
 | closed under sums, φ_0, …, φ_{n-1} and parts | yes / yes | **yes / no** | few: hand, on a Lean theorem; not decidable: Lean and the theorem on Diophantine equations |
 | the same with infinitely many marks | yes / yes | **no / no** | hand |
+| the same, but after ∃ all quantifiers run through generators, any number and order, plain terms | yes / yes | **yes / yes** (note, sections 8–10) | bound: Lean; procedure: hand |
+| the same with one ∀ over generators and remainders of points | | few / **no** (section 11) | Lean |
+| ω^ω with sums and x ↦ ω·x | | one structure / **no** (section 12) | hand, short rows checked by computer |
 
 The ∃ columns are from `foothills/H/NOTE.md`.
 
@@ -27,7 +30,9 @@ The ∃ columns are from `foothills/H/NOTE.md`.
 
 1. **Sums and ω^x with one alternation.** *Climbed: few, not decidable (sections 2, 3).*
 2. **Sets closed under sums with a unit.** *Climbed: neither (section 4).*
-3. **Sums and x ↦ ωx on ω^ω with one alternation:** the full theory is undecidable (Choffrut). Does one alternation suffice? First test: a row of coefficients c_i with c_{i+1} = c_i + n, said with universal quantifiers only.
-4. **ω^x with order but without sums:** one increasing map with very regular gaps. Probably decidable; test: is the theory of (ε₀, <, ω^x) that of a sum of simple pieces?
-5. **How low can the quantifiers go?** Four universal variables here, all bounded by one point. With one or two?
-6. **A repaired form of "between":** allow "nothing between" only for common fixed points. Then the set is few and perhaps decidable again; it says how much one alternation is harmless.
+3. **Sums and x ↦ ωx on ω^ω.** *Climbed: one alternation suffices for undecidability (section 12).*
+4. **How low can the quantifiers go?** *Climbed for generators: any number is harmless with plain terms, one is too many with remainders (sections 9, 11).* Open for quantifiers over all points: four suffice; one, two, three?
+5. **A repaired form of "between".** *Climbed: decidable, with the exact list in section 10.*
+6. **"w is a summand of x"** as the only addition to the allowed list. It lets a point stand for a finite set of generators, so weak monadic logic on the generators is a lower bound for what is said; is it also an upper bound?
+7. **∃-statements for sums with ω·x.** Equations such as t + s = ω²s + ω already have solutions of unbounded length. Decidable?
+8. **ω^x with order but without sums:** one increasing map with very regular gaps. Probably decidable; test: is the theory of (ε₀, <, ω^x) that of a sum of simple pieces?

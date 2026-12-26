@@ -1,0 +1,10 @@
+fixed points in x and y up to 3 | most sign changes over all pairs of terms: 2 | sum over pairs: 193
+fixed points in x and y up to 5 | most sign changes over all pairs of terms: 2 | sum over pairs: 171
+fixed points in x and y up to 9 | most sign changes over all pairs of terms: 2 | sum over pairs: 170
+fixed points in x and y up to 17 | most sign changes over all pairs of terms: 2 | sum over pairs: 169
+pairs of terms whose number of changes grows from 8 to 16: 1
+('f', 1, ('+', 'y', 'w')) ('+', ('+', ('+', 'w', 'w'), ('+', 'w', 'y')), ('+', ('+', 'x', 'x'), ('+', 'w', 'w')))
+  size 2 most changes 2
+  size 4 most changes 2
+  size 8 most changes 2
+  size 16 most changes 2
