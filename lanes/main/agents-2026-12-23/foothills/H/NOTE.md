@@ -1,0 +1,65 @@
+# Region H, first climb: sums, and what a small unit does
+
+Lean: `lean/LogicUnity/CrossRepo/RoadFoothillsSums.lean`. Scripts with logs: `scratch/border.py` (1,011 tests, 0 bad), `scratch/unit.py` (389,542 pairs, 0 bad). Hand proofs have no second reader. No claim of novelty; a short search did not turn up sections 1–3.
+
+A picture of (M, <, +) is a finite set of members with its order and the exact list of triples a + b = c. "Degree" is the first exponent in the Cantor normal form.
+
+## 1. Below ω³ there are continuum many [Lean]
+
+For D ⊆ ℕ let M_D consist of all ωs, all ω²n + ωa, and ω²n + ωa + 1 for a ∈ D (n ≥ 1). M_D is closed under addition. A member x is *double* for s if some x' > x in M_D has x + s = x' + s. With s + x = x this happens exactly at x = ω²n + ωa with a ∈ D. So "x, x+s and x+s+s·k are double" says that D contains a, a+t, a+t+kt.
+
+- `sums`: for every S ⊆ ℕ there is a submonoid of the ordinals below ω³ in which the l-th of these statements holds exactly for l ∈ S. So there are continuum many picture sets, with an antichain of that size.
+- `sums_range`: the same for the range of any h : ℕ → ℕ. If h is computable, so is the set D (by hand), and the statements that hold are those with number in the range. So a decidable set of ordinals of type ω², closed under addition, can have an undecidable picture set.
+
+## 2. Below ω² nothing of the kind happens
+
+- `copy` [Lean]: a submonoid with a nonzero finite member and a member in [ω, ω²) contains a copy of all of ω², order and sum included. So it has the same pictures as ω².
+- [hand] The others below ω² have members ωn + r (n ≥ 1) only, besides 0. If R_n is the set of the r for n, then R_n ⊆ R_{n+m} when level m is not empty, and the picture set depends only on w = sup |R_n| ∈ {1, …, ω}. The same holds for every submonoid all of whose nonzero members have one degree.
+
+So below ω² the picture sets form a chain of type ω + 2: {0}, then w = 1, 2, …, ω, then ω² itself.
+
+## 3. The unit theorem [hand, computed]
+
+**Let M be a set of ordinals closed under addition, with a nonzero finite member, and let k be the number of degrees of members (ω if infinite). Then M has exactly the pictures of ω^k.** So these picture sets form a chain, and each is decidable (Presburger arithmetic with k-tuples).
+
+*M has the pictures of ω^k.* Choose a member t_i of the i-th degree. The map Σ ω^i n_i ↦ Σ t_i n_i, highest term first, keeps order and sum, since a term absorbs everything of smaller degree to its left.
+
+*ω^k has the pictures of M.* Let F be a finite set of members, D the set of their degrees together with 0, and N larger than twice all coefficients in F. For x ∈ F and d ∈ D let the new coefficient at d be the sum of N^{r(h)} x_h over the exponents h that occur in F from d up to, not including, the next member of D, where r(h) numbers these exponents from 0. This keeps the order (base N). For y ∈ F the degree is some d ∈ D; then x + y has the coefficients of x above d, those of y below, and x_d + y_d at d, and y has nothing in the rest of the block of d. So sums are kept, and N is large enough for exactness. Exponents that no member has as its degree disappear into the visible exponent below them. ∎
+
+Where the unit is used: every exponent needs a visible one at or below it. The proof works in the same way if all members are multiples of ω^δ from the left, δ the least degree. The sets M_D fail exactly there: the 1 at the end is smaller than every nonzero member, so nothing in M_D measures it, but it can be seen, because s swallows it.
+
+What is left: no unit and at least two degrees. Section 1 shows that this can be wild with degrees 1 and 2.
+
+## 4. With differences the sum is forced
+
+`place_add` [Lean]: let p be a two-place operation on a well-order such that, for each a, the map x ↦ p(a, x) is strictly increasing and runs exactly through the points from a on. Then the place of p(a, x) is the ordinal sum of the places. Associativity is not assumed. Hence a set of ordinals closed under sums and left differences (y with x + y = z) is a copy of some ω^ξ, or {0}.
+
+For ω^ξ itself: a finite picture uses finitely many exponents, and moving them down keeps everything; so ω^ξ has the pictures of ω^min(ξ, ω).
+
+## 5. Sums that are not sums of ordinals [hand]
+
+- *Commutative, strictly increasing, 0 least, not trivial:* one picture set, that of (ℕ, +). The structure sits in an ordered abelian group; each finite picture there goes to the integers with all signs kept (Gurevich–Kokorin); and the multiples of one element are a copy of ℕ.
+- *One named point destroys this.* Take {i + jθ} with i, j ∈ ℕ, 1 named, and θ irrational, 1 < θ < 2. The only element strictly between 1 and 2 is θ. So "some b with 1 < b < 2 has p < qb and q'b < p'" says p/q < θ < p'/q'. Different θ give incomparable picture sets.
+- *Not commutative, strict on both sides:* take ℤ[λ, 1/λ] with a further generator b that multiplies by λ, 2 < λ < 3, and in it the monoid generated by two positive elements a and b. It is well-ordered (Higman). For p'/q' and p/q in (2, 3), "x^q y < y x^p and y x^p' < x^q' y for some x, y" holds exactly if p'/q' < λ < p/q: the degree of x in b must be 0, y then multiplies by a power λ^i with i ≥ 0, and only i = 1 falls between 2 and 3. Continuum many again.
+
+## 6. The rest of the table [hand]
+
+- *Neighbours alone.* A well-order of type ωβ + n shows all runs if β ≥ 1; otherwise only those that fit into n.
+- *Map and colour.* ω with x ↦ x+1 and a colour: a picture reads factors of the colour word. Words built from 1 0^n 1 with n ∈ S (n ≥ 1) show the factor 1 0^n 1 exactly for n ∈ S. Neighbours and colour: the same.
+- *Map and neighbours.* On ω the number of points between f(x) and f(x+1) is free for each x, and k consecutive points between them can be said. This also kills outpost 8 of region F: pictures with one alternation can say "neighbours".
+- *Weakly increasing map.* An orbit y_0 < y_1 < …, and for i ∈ D one more point z_i between y_i and y_{i+1} with f(z_i) = y_{i+1}. Two forks at distance n occur exactly if n is a difference of D.
+- *Equivalence relation.* Chains of n classes, each crossing only its neighbours, inner classes with two points and end classes with three, are an antichain; sums of them show no others.
+- *Marks.* Let I be a cofinal set of points without a last one, such that for a < x < y with x, y ∈ I the value f(a) lies to x as it lies to y (below, equal, above), for each of the strictly increasing one-place maps f. Then f(a) < x for all a < x: if f(a) ≥ x, then f(a) ≥ y for every later y ∈ I, and I has no last point. So the marks cut the structure into closed pieces. The picture set of a sum of pieces depends only on the finite words of picture sets that embed into the sequence of the pieces. If the pieces come from a countable class that is better-quasi-ordered, so do the sums (Higman, Nash-Williams). With one map the marks are therefore harmless.
+- *Laws.* Let G be the group of Bludov and Glass with generators a_i. Take maps A_i, A_i', Z with the laws A_iA_i' = A_i'A_i = Z², Z commuting with all, and each relator, written with A_i and A_i', equal to the power of Z of the same length. In every structure with these laws a word w that is 1 in G acts as Z^{|w|} (pass to the limit along Z, where all maps are invertible). If w ≠ 1, then G × ℤ, ordered by ℤ first, with a_iz, a_i⁻¹z and z acting from the left, contains a well-ordered orbit in which w(p) ≠ Z^{|w|}(p). So no program decides which finite pictures occur on well-orders under this finite list of laws.
+
+## 7. The idea for others
+
+Ask of a core or a pattern with sums: *does it contain a member as small as the smallest piece that occurs in its members?* If yes, only the number of degrees matters, and there are countably many kinds. If no, sums can hide and show the small piece, and every set of numbers can be written into the structure. Closing under left differences always gives the unit and even forces the structure.
+
+How this looks at the summit, in short: ONE MEASURE and RECOVER work with finite sets closed under sums; there it is customary to close under the parts of normal forms, and this section says what that habit buys. It says nothing on moving maps.
+
+## 8. Dead ends
+
+- Outpost 8 of F (one alternation): wild at once (section 6).
+- "The number of residue classes below ω² matters": false, a finite picture cannot say that two members are in different classes (section 2).
+- "Hidden exponents between two degrees matter": false for the same reason (section 3).
