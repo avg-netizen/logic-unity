@@ -1,0 +1,11 @@
+ends (1, 0) 67 all {'exact': 62, 'loss': 0, 'idle': 34} tidy violations 0
+ends (2, 0) 3637 all {'exact': 3849, 'loss': 3, 'idle': 3863} tidy violations 0
+ends (1, 1, 0) 547 all {'exact': 534, 'loss': 3, 'idle': 732} tidy violations 0
+loops (1, 0) 5002 cap {'exact': 13010, 'loss': 0, 'idle': 8397} tidy violations 0
+ends random runs 60 stopped by itself 60 longest of these 29
+loops random runs 60 stopped by itself 49 longest of these 0
+ends (1, 0) 67 all {'exact': 62, 'loss': 0, 'idle': 34} tidy violations 0
+ends (2, 0) 250 cap {'exact': 251, 'loss': 3, 'idle': 132} tidy violations 0
+ends (1, 1, 0) 250 cap {'exact': 237, 'loss': 3, 'idle': 192} tidy violations 0
+loops (1, 0) 250 cap {'exact': 197, 'loss': 0, 'idle': 82} tidy violations 0
+Sat Dec 26 06:34:51 AM CST 2026

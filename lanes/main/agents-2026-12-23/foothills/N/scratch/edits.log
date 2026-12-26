@@ -1,0 +1,5 @@
+ends (1, 0) 67 all {'exact': 62, 'loss': 0, 'idle': 34} tidy violations 0
+ends (2, 0) 3637 all {'exact': 3849, 'loss': 3, 'idle': 3863} tidy violations 0
+ends (1, 1, 0) 547 all {'exact': 534, 'loss': 3, 'idle': 732} tidy violations 0
+loops (1, 0) 12000 cap {'exact': 28903, 'loss': 0, 'idle': 29711} tidy violations 0
+Sat Dec 26 06:25:08 AM CST 2026

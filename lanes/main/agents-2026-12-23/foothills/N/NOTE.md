@@ -57,3 +57,64 @@ Let o(F) be the rank of the relation "longer word in F(b) with one more b". Rare
 Do not look for an ordinal first. Ask: what does a run without end leave behind, and which law does it obey? Write this law down so that the converse holds too, as in section 2. Then look for an operation (here: limit along copies) that leads from one such object to another one with less in it.
 
 *What the method needs beyond words.* (i) What does not lie at the end stays, so that something is left behind. (ii) Every late place is a copy of an earlier one, up to a first difference where it is smaller. (iii) Each place has finitely many copies. (iv) A finite quantity that falls in the limit, here the set of letters. For (iv) finitely many letters are used; for infinitely many see lane B, outpost 14.
+
+---
+
+*Second climb, 26 December 2026. The sets F(b) of parts that may be copied are now given by finite automata.*
+
+## 6. Rules by automata: undecidable, already for two letters
+
+**Theorem.** There is no program that decides, for a finite automaton for F(0) over the letters 0 < 1, whether all runs end. [The passage from copying to edits: Lean. The machine: hand, tested by program.]
+
+*Step 1: copying carries out edits* [Lean, `FoothillEdit.wf_iff_edit`, `FoothillTwo.wf_iff`]. An edit changes a finite word C = p a z into p b y, where b < a and y is an end part of C. The rule sees p, b and y, but not a and z. If the word ends with C ⊥ p a and the part y ⊥ p is copied, C ⊥ p b y ⊥ p b … appears. So one step copies, and the copied block has been edited. All runs of the copying system end if and only if all runs of the edits end. There is one condition (`Tidy`): an edit inside the part y just written must not take over a longer end part that contains y. For two letters the number m is the block 1^m 0 and the empty block is ⊥; then the first letter of y may come out smaller, and no rule may have an empty y.
+
+*Step 2: edits carry out a machine* [hand]. The machine has finitely many counters. An instruction reads: if counter i > 0, move one unit from i to j ≠ i and go to n, otherwise go to n′. Whether such a machine has a run without end *from some starting position* is undecidable: let it simulate a two-counter machine from (0, 0) with a store of units and a store of fuel, one unit of fuel for each step, and put everything back and start again when the simulated machine stops. The number of units is constant. So there is a run without end if and only if the simulated machine stops.
+
+- *Word.* X | B₁ | … | B_k | Y |, all marks | different. X and Y are records of control states, only the last letter counts. A block B_i is made of pieces U c T and U U c T; its value is the number of pieces U U c T.
+- *Control.* Two records are needed because a rule does not see a. Y is changed with X in full view, X with Y in full view. If the letter is not written at the end but earlier, the record becomes shorter and its last letter is still right.
+- *One unit less.* The second U of a piece becomes a mark m, and T | with what follows is taken over. Later m becomes c. The letter in question can only be a U. If an earlier U is taken, more units are lost, never fewer.
+- *One unit more.* U, U, c, T are written one by one before the mark | of the block. There nothing else is possible.
+
+So every run of edits is a run of the machine in which units may get lost. They get lost finitely often only, and after that the run is exact. `Tidy` holds, since every y begins with a mark |, or with a T just before one.
+
+*Test* (`scratch/edits.py`). Two small machines that stop, one of them from two starting positions, and one that runs for ever; rules as regular expressions, linearly ordered letters. In the three cases that stop all reachable words were found (67, 3637 and 547), in the last case the search was cut off at 12000 (5000 with first letters that may come out smaller). No edit against the machine. `Tidy` was tested on fewer words: at most 700 for each machine, at most 250 with smaller first letters; no violation.
+
+*What this says.*
+- An exact condition in place of rareness that can be read off an automaton does not exist. Rareness itself can be read off.
+- For the live word: no class of laws that can be checked by program comes with a computable bound for the description.
+- *Compared with lane B's undecidable systems (NOTE-3).* There a word changes at both ends, all runs end, and reachability is undecidable. Here it changes at one end only, and the ending of runs is undecidable. What computes is the copying: the rule looks through the whole part before it is copied. With one end and finitely many parts all runs end, by rareness.
+- *Not covered:* the ending of all runs from one given word; these machines have only finitely many positions from a given start.
+
+## 7. Sets closed under parts: decidable, and the live word is simple
+
+In section 6 the rule must see its part as a whole. Now let F contain with a word all its parts.
+
+Compare infinite words lexicographically. Call x **top** if it is greater than each of its proper tails (an infinite Lyndon word, for the reversed order).
+
+**[Lean, `FoothillLyndon`]**
+- `top_of_live`: whatever may be copied, every live word has a top tail.
+- `live_iff`: if everything may be copied, a word is live if and only if it has a top tail.
+- `two`: over two letters, if the beginnings of a top word that stand before a 0 lie in F(0), there is a run without end.
+
+**Theorem [hand].** Let finitely many letters be linearly ordered and let one regular set F, closed under parts, serve for all letters (over two letters this is no restriction, only F(0) counts). All runs end if and only if F does not contain all beginnings of a top word. This is decidable. If there is such a word, there is one of the form s v v v ….
+
+*Examples.* F = parts of 1 0 0 0 …: the word 1 0 0 0 … is top, so there is a run without end (1 0ⁿ 1 → 1 0ⁿ⁺¹ 1). F = parts of 1 0 1 0 …: no top word, all runs end, although F is not rare.
+
+*Proof.* One direction is `two`. For the other let F contain no top word but let x be live. Take an automaton for F in which every state is initial and final.
+
+1. *No branching.* If two different loops u, v pass through one state, some u…u v v v … has a top tail. So the loops are separate, every infinite word of F (all beginnings in F) ends in v v v … =: v^ω, and with v the greatest rotation all its tails are ≤ v^ω; otherwise the last one of the greatest tails would be top.
+2. If infinitely many copied parts begin at the same place r, the tail of x from r is live and in F, and `top_of_live` gives a top word in F. So the places r tend to infinity.
+3. Then the line of copies of copies (section 1) exists: tails R₀ > R₁ > … of x, where R_i and R_{i+1} first differ at l_i, with a limit y in F. By 1, y = s v^ω.
+4. *Crossing step.* Let a last visit j lie in a stretch of x that agrees with v^ω, after so many v that the automaton must have gone round its loop. Then the next last visit j′ does not pass the next start k of a v while the stretch agrees with v^ω up to j′ or up to a first difference that is greater. Reason: the copied part p = x[r, j] can be continued by v^ω inside F, so all tails of p v′…, the continuation of p along v^ω, are ≤ v^ω. If the stretch reached past k with a greater letter in p^ω, the same letters would already stand in the continuation of p, at the place of p that is copied to k. That would be a tail > v^ω.
+5. Let β_i be the least of l_i, l_{i+1}, …. For large i, R_{i+1} agrees with y beyond β_i, up to β_{i+1}, where it is greater. By 4, applied to the last visit at β_i, the place β_{i+1} lies before the next start of v after β_i. This start is then the same for all later i. So β_i is bounded, but it tends to infinity. Contradiction.
+
+*To decide it:* look for a state with two loops; otherwise, for each loop with greatest rotation v, look for a path that reads a beginning of v^ω, then a greater letter, and still reaches this loop.
+
+*Test.* Step 4 by brute force (`scratch/barrier.py`, two letters with |v| ≤ 7, three letters with |v| ≤ 5): 1,262,710 crossings, none against it; without the condition on tails it fails. Of the closed sets with at most two states 8 are rare, 10 have a top word, 5 have neither; with at most three states 32, 161 and 31 (`scratch/closed.py`; sets that agree on words up to length 9 are counted once). Longest chains of last visits for the last kind stay short, but this is weak evidence, since they may grow with the length in systems that end.
+
+*Not covered:* different closed sets for different letters, from three letters on; closed sets that are not regular (one direction holds).
+
+## 8. What to take along for another system
+
+- The question "do all runs end" is hard as soon as a rule may judge the unread part as a whole. If every part of a permitted part is permitted, it becomes a question about one word that is greater than its tails, and such words are simple.
+- The live words of all these systems are of one kind. The rules decide only which of them can be reached.
