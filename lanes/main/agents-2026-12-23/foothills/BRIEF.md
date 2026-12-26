@@ -29,3 +29,12 @@ Use both sources: (i) what came up here and was left: "open", "not pursued", fai
 3. **Report**, by 06:45 at the latest, at most 30 lines: the outposts ranked; what was proved, refuted or computed, with grade; the one idea that you would give to another agent for the summit, in words that agent can use without your notes; what turned out to be a dead end.
 
 Commit your own files as usual and push `main`. No page texts.
+
+## Continued: until about 13:05 on 26 December (user, 05:06: "keep the lanes going for 8hrs")
+
+- The limit of 06:45 falls away. Hand back when a climb is finished, or after about 90 minutes with what there is; then you get the next one. Last hand-backs by 12:50.
+- Each climb starts from the ranked outposts of your `PROGRAMME.md`. Add outposts that the work itself throws up, and strike those that died. If a region has run dry, say so: a new region is better than a weak outpost.
+- Order of preference: a question whose answer changes how a summit looks; then a theorem of its own worth; then more cases of something known. Leave the last kind.
+- New Lean modules go through `lake` in the usual way (`tools/runlake.sh`), so that they can be imported. No page texts, no audits.
+- Read the other lanes' `foothills/*/NOTE.md` for ten minutes at the start of a climb: a tool of one region may be what another needs. Results so far: F (`least_iff`, `two_points`, `three_points`), D (`witness`, `Collapse.lean`), E (`par_of_tail`, `par_of_control`, `Ex.main`, `collapse`).
+- All limits above stay.
