@@ -114,7 +114,7 @@ Not allowed:
 6. a new point after a generator: "for every w there is a point y …", even if y is a part of x (the same example);
 7. quantifiers over points in the place of quantifiers over generators (section 3).
 
-"w is a summand of x" is safe, although it breaks the bound of section 8; so are all statements about the entries at one place w (section 15). Not decided: "the part of x below w" used only in comparisons of plain terms.
+"w is a summand of x" is safe, although it breaks the bound of section 8; so are all statements about the entries at one place w (section 15). "The part of x below w" is not safe, even in plain terms only (section 23).
 
 ## 11. The smallest step beyond: one generator with remainders [Lean]
 
@@ -205,8 +205,9 @@ Only the *equality* of entries at two places was added to section 15. Even the a
 | entry of x at w = entry of y at w' | not safe |
 | part of x below w, with leading exponents | not safe with one w (section 11) |
 | "there is a point y" after a quantifier over generators | not safe |
-| part of x below w, in plain terms only | not decided |
-| "w is hidden somewhere in x" (at any depth) | not decided; I expect it to be safe by the same colouring |
+| part of x below w, in plain terms only | not safe (section 23) |
+| "w is hidden somewhere in x" (at any depth), x a given point | only finite sets of generators can be said; which ones occur together is not worked out (section 24) |
+| "w is hidden somewhere in t", t a plain term with a quantified generator | not safe (section 24) |
 
 ## 17. One universal quantifier over all points: safe [hand; tested]
 
@@ -223,11 +224,11 @@ So "for all y" says that certain of these boundedly many classes are empty. Whet
 
 Test (`scratch/onevar.py`): 450 pairs of terms, about 60 to 230 points y for each draw near all places of x̄, with j ≤ 2 and divided by which φ_a fix y: at most 5 changes of sign, and no growth from points with 5 generators to points with 33. Without the division by fixed points the number grows; that was my first, wrong, version of the claim.
 
-## 18. Three are too many [Lean]; two open
+## 18. Three are too many [Lean]; two: see section 22
 
 `mul_iff_three` (`RoadFoothillsThree`). In section 3 the rest v is not needed: "after u + ω^p comes the exponent q" is u + ω^p + ω^q ≤ z < u + ω^p + ω^(q+1). So **three universal quantifiers over points, with order, sums and ω^x, define multiplication** below every epsilon number.
 
-*Two:* not settled. I expect them to be safe, for this reason, which is a sketch and not a proof. If y follows a point x up to an entry e, the terms in y and z can compare z with e, with the parts of e, and with the tail of x that begins at e. They cannot reach the entry before e: it is the end of y, and no plain term returns the end of a point. They cannot reach the next one except as part of the whole tail, since every term in z that is not constant is at least the first summand of z. So two quantifiers seem to say only "each entry, and each tail, has a property by itself", and rules of this kind survive when entries are left out. A rule between neighbours needs three: the head, one entry, the next. A proof would have to do section 17 with the entry as a parameter.
+*Two:* **the expectation in the rest of this section was wrong; two are already too many (section 22).** It is kept because the mistake is instructive. I wrote: they should be safe, for this reason. If y follows a point x up to an entry e, the terms in y and z can compare z with e, with the parts of e, and with the tail of x that begins at e. They cannot reach the entry before e: it is the end of y, and no plain term returns the end of a point. They cannot reach the next one except as part of the whole tail, since every term in z that is not constant is at least the first summand of z. So two quantifiers seem to say only "each entry, and each tail, has a property by itself", and rules of this kind survive when entries are left out. A rule between neighbours needs three: the head, one entry, the next. A proof would have to do section 17 with the entry as a parameter.
 
 ## 19. ω^x and order, without sums: decidable even in full [hand, sketch]
 
@@ -246,4 +247,69 @@ So ω^x alone holds no computation, sums alone hold none, and both together do s
 - One universal quantifier over points does *not* leave a bounded number of intervals for y: φ_0(y) < y + y changes at every fixed point, and x + y = y + x at every multiple. The right statement is the one of section 17.
 - Attempts to forbid a wrong neighbour with two universal quantifiers failed: "s(q) is an entry of z" is existential, "it is not" is universal, and one needs "if q is an entry, then s(q) is one".
 - Left: a proof for two quantifiers over points; the part of x below w in plain terms; generators hidden at any depth; sections 15 and 17 with the two-place function.
+
+---
+
+*Fourth climb.*
+
+## 22. Two universal quantifiers over points are too many [Lean]
+
+`mul_iff_two` (`RoadFoothillsTwo`). Write "y comes after z in X" for z + ω^y ≤ X < z + ω^(y+1): cut at z, the rest of X begins with the exponent y. Take the rule, for all points z and y:
+
+1. if ω + y + n comes after z in X, then y comes after z + ω^(ω+y+n) in X;
+2. if y comes after z in X, then y = 0 or y ≥ ω;
+3. if y + ω = ω + y, y ≥ ω and z + ω^y ≤ X, then z + ω^(y+n) ≤ X.
+
+**If X obeys the rule and begins with the exponent ω·i + j, then j = n·i;** and X = Σ ω^(ω·i + n·i), i ≤ m, obeys it. So, with order, sums and ω^x below any epsilon number: k = n·m if and only if there are points L, X, X' with L + ω = ω + L such that X obeys the rule for n and begins with L + k, and X' obeys the rule for 1 and begins with L + m. The number n is itself a point here, so products of variables are covered at once, n = 0 included. ∃∀-pictures with two universal quantifiers over points and plain terms are undecidable.
+
+*Why it works.* Entry ω·(i+1) + j has the form ω + y + n only if j ≥ n, and then y = ω·i + (j − n) must come next. (3) says that j ≥ n as long as i ≥ 1: y + ω = ω + y holds exactly for the multiples ω·a, a finite, so no exponent lies in [ω·a, ω·a + n). At i = 0 only the exponent 0 is allowed, by (2). So i and j must run out together.
+
+*What was wrong in section 18.* I looked for terms that compute the next entry from the present one, and there are none, since terms only grow. But the quantified y may be the *next* entry, and then a plain term names the *present* one. A quantifier inverts every increasing term for nothing.
+
+**So the border for quantifiers over points runs between one and two.** One is the place, the other the entry; that is already two moving things.
+
+*Section 17 in more detail, since everything now rests on it.* Let y ≠ 0 with first summand λ, y = λ·j + r, r < λ. Consider two plain terms, each a sum of items: points x, y, and values φ_a(s). The value of a sum is q·J + (rest of the last item with first summand q) + (the items after it, all < q), where q is the greatest first summand of its items and J counts it.
+
+- Finding q means comparing first summands: λ with constants (a cut in y); φ_a(s) with φ_b(s') or with a constant (shorter terms, or s against a constant); φ_a(s) with λ. If y occurs in s, then φ_a(s) ≥ λ, with equality only if s(y) = y = λ is fixed by φ_a. If not, both are covered already.
+- If the two sums have different q, that decides. Let q be the same.
+- If q = λ, the counts are j·u + v and j·u' + v' with fixed numbers, so finitely many thresholds for j. If they agree, the items after the last one with first summand λ do not contain y, because items with y are at least λ. So what is left is r + d or a constant on each side: a cut in r, or nothing at all.
+- If q ≠ λ, then q comes from points x or from values. Points on both sides cancel as in section 8 (x' = x + u). Otherwise a value is used up, and what is left is shorter, with the rest of x as a new constant.
+
+So the length goes down, and only boundedly many constants arise. A place in X can enter only as one of these constants, and that is why a single quantifier cannot run along X. For two quantifiers this fails exactly at "constant": with z in the place of a constant the rest of X after z is a new constant for every z. ∎
+
+## 23. The part of x below w, in plain terms only: not safe [Lean]
+
+`mul_iff_tails` (`RoadFoothillsTails`), for every list φ_a, a < m, m > 0. Let w' be the next generator after w. The point
+
+> x = Σ ω^(w + p(w)), for finitely many generators w,
+
+holds an arbitrary map p with p(w) ≤ w, and "p(w) = v" is ω^(w+v) ≤ (x below w') < ω^(w+v+1). So with quantifiers over generators one can speak about arbitrary maps on a finite row. Two of them are a clock: one counts up to b and begins again, the other counts how often. With the generators as numbers this defines multiplication. No leading exponents are used. The number of quantifiers over generators was not kept small.
+
+## 24. "w is hidden in x at any depth" [hand]
+
+*For the given points x* each gives only a finite set of generators. This adds nothing worse than finite colourings, as in section 15. But I have not worked out which colourings a given ∃-picture allows, since hidden arguments bring conditions at every depth. So: no way to compute was found, and the decision procedure is not finished.
+
+*For plain terms with a quantified generator it is not safe.* "v is hidden in x + w" says, for v < w, that v is hidden in a summand of x that is ≥ w. So for x = Σ ω^(w + p(w)) with p injective, the greatest w with this property is the place that points to v. A point holds in this way an arbitrary injective map g with g(v) ≥ v on a finite set of generators. Take h(j) = j + n, given by h(0) = n and h(next j) = next h(j), and g(i) = n·i, given by g(0) = 0 and g(next i) = h(g(i)). For n ≥ 1 both are injective and nowhere below the identity. So k = n·l is again defined. The rule "the statement may be applied to every plain term" is what does the harm.
+
+The same check for section 15: the entry of x + w' at w is the entry of x if w ≥ w' (plus 1 if w = w'), and 0 below. So nothing new arises there, and section 15 stands.
+
+## 25. The border in one table
+
+| Quantifiers after ∃ | may use | |
+|---|---|---|
+| any, over generators | plain terms; entries at one place; finite sets | safe |
+| any, over generators | also entries at two places, or parts below w, or hidden in x + w | not safe |
+| one ∀, over points | plain terms | safe |
+| two ∀, over points | plain terms | not safe |
+
+## 26. The idea for others, corrected
+
+*Count the moving places* holds, but the count must be made honestly. **A quantifier over points counts as a place and as an entry, and a quantified entry can be read backwards through every increasing term.** So the test for a rule is not "can a term reach the next entry?" but "can two quantified things be tied to neighbouring entries of one given point, in any way?" For quantifiers over generators the test is whether the statement gives a map from generators to generators; a set of generators is harmless, a map is not.
+
+## 27. Dead ends, and the end of the region
+
+- The sketch for two quantifiers in section 18. It also shows what to distrust: arguments of the form "no term returns …".
+- Left as remainders: which colourings by hidden generators occur; the least number of quantifiers over generators in sections 16 and 23; ∃-statements for ω·x.
+
+The questions with which this region was opened are answered. What is left would only add cases.
 
