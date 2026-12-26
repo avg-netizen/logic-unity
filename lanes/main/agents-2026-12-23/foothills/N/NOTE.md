@@ -404,3 +404,40 @@ Carried out in the real system: 9 for m = 1 and 12 for m = 2 with one further co
 *What a proof would need:* an ordinal for a position of the game (two rows, the kind to move) that falls with each move for every number of copies, and then the check that calls outside the chain do not raise it.
 
 **State of the conjecture.** "All runs end if and only if no leaf may pass what it becomes": still open. No endless run found. Proved: tables without a cycle; raised copies only; 0 → 1 → 0 from starts with kind 2 at leaves only; and for P(1) = {1}, P(2) = {0} from all starts.
+
+## 27. The table with walls is weak: one uncountable cardinal is enough [hand; computation]
+
+*Question (outpost 17).* In the table P(1) = {1}, P(2) = {0} the proof of section 25 gives a leaf of kind 1 a label 2 m + 1, where m counts what stands before it at kind 2, and m can be any rank that occurs inside. Does 2(X) 1 therefore reach the hydra with labels below the rank of X?
+
+**Answer: no.** Every forest with kinds ≤ 2 has a rank below θ(ε_{Ω²}), Ω = ω₁, with one collapse θ to the countable ordinals. (All indices stay below Ω², since ω^(Ω+v) = Ω·ω^v with v countable.) That is below ψ₀(Ω₂), hence below the hydra with three kinds (the word 0 4 without bounds, lane D). From below: with kinds 0 and 1 only, the table *is* the hydra with two kinds, so the leaf 2 already has the rank of the word 0 3 without bounds. All points of kind 2 together, however deep, stay between 0 3 and 0 4.
+
+*The idea.* Leaves of kind 2 pass kind 0 only, leaves of kind 1 pass kind 1 only. So a row is seen from outside in one of two ways: in a point of kind 0, or in a point of kind 1. What the one reading must treat as uncountable is closed off, and countable, in the other. Both readings can use the same Ω. A leaf that passes kinds 0 and 1 mixed would need a second cardinal; here no leaf does.
+
+*The assignment.* Countable ordinals and ε_{Ω+j}, ω^(Ω+x); + is the natural sum; ⌊b⌋ is the greatest countable part of b, taken hereditarily; idx(b) is the greatest j with ε_{Ω+j} in b; idx′ is its uncountable part. Of θ only this is used: θ(a) is an ε-number, ⌊a⌋ < θ(a), and (*) b < a and ⌊b⌋ < θ(a) give θ(b) < θ(a). Put W(x) = ω^(Ω+x), and v(X) = θ(B(X)). For a row S k(X), with s the value of S in the same reading:
+
+| point | B: at the bottom, in kinds 0 and 2 | A: in kind 1 |
+|---|---|---|
+| 0(X) | s + W(B(X)) | s + θ(W(B(X)) + ⌊s⌋) |
+| 1(X) | s + ε_{Ω+i+t}, i = idx(s), t = θ(W(ε_{Ω+i′+Ω} + A(X)) + ⌊s⌋), i′ = idx′(s) | s + W(A(X)) |
+| 2(X) | s + ε_{Ω+i+ω^(Ω+v(X))} | s + ε_{Ω+i+ω^v(X)} |
+
+The rank of w is at most v(w).
+
+*Proof that v falls with every call.* Say that a row x′ is under x in a reading R if R(x′) < R(x) and ⌊R(x′)⌋ < θ(W(R(x))).
+1. If X′ is under X, in the reading that belongs to kind k, then S k(X′) is under S k(X), in both readings: by (*) the collapsed values fall, the rest is monotone.
+2. Leaf of kind 0, copies beside: the contents fall, and W, θ(W(·) + ·) and ω^(·) absorb finitely many smaller copies, each made after the other.
+3. ⌊A(T)⌋ < θ(b) whenever W(B(T)) < b and ⌊B(T)⌋ ≤ ⌊b⌋: by induction on T. So a row may pass from the bottom into a point of kind 1.
+4. *Leaf 1 after S, stops at once* (reading B): S 0(S 0(… S)) stays below the next ε, ε_{Ω+idx(S)+t}, and has no new countable parts.
+5. *Leaf 1 after S, passes points of kind 1 above P* (P in reading B, S in reading A). The leaf is worth W(0), and what it becomes, a θ, is countable, so A falls. Countable parts: P 1(Y′) has an index idx(P) + countable, so its value is below ε_{Ω+i′+Ω}, which stands in the value t of the point above P. By induction on the number of copies all new θ are below t. So t falls.
+6. *Leaf 2 after S, stops at once in kind 1* (reading A): S 1(S 1(… S)) stays below the next ε.
+7. *Leaf 2 after S, S in reading B* (at the bottom, in kind 2, or below points of kind 0). It becomes S 1(Y), with index idx(S) + countable, below idx(S) + ω^(Ω+v), so B falls. Countable parts: the new t's are collapses of ε_{Ω+i′+Ω} + A(…), and the stopping place collapses something with ε_{Ω+i+ω^(Ω+v)}, v ≥ 1, which is greater; the parts of the outermost row are there by ⌊s⌋ or by 3. ∎
+
+*Computation* (`scratch/walls-size4.py`, `walls-size4-long.py`): the value falls for every call with n = 0, …, 3 from all forests with at most 6 points (396,405 calls), and for some 92,000 more calls along random runs, with up to 591 points. The test can fail: an earlier version with + in place of the power in θ failed at 1(0) → 1 1. (The first two versions used a wrong rule for calls; nothing from them is used.)
+
+*Limits.* Not in Lean. The bound is not claimed to be exact. A likely exact picture, not proved: k leaves of kind 2 in a point of kind 1 are worth ε_{Ω+k}.
+
+## 28. Where the label is lost, and what it means
+
+- **The step.** S 2 becomes S 1(S 1(…)). The new points of kind 1 have different labels m in the proof of section 25, but no leaf ever tells them apart: a leaf of kind 1 passes them all, whatever their m, and a leaf of kind 2 stops at the first, whatever its m. In the hydra a leaf stops *between* two labels. So here the count m is no new kind; it only moves on to the next ε-number.
+- **So `lb_wf` can overshoot.** Labels from a well-order show that runs end, but the size of the labels says nothing about the strength. The upper bound in section 25 (iterate the height of the hydra with labels below a) is correct and far too large.
+- **A way to read strength off a table (a guess).** Cardinals are needed only where one leaf passes a mixed stretch of path. If the sets P(i) are pairwise disjoint, one cardinal might do for any number of kinds. Then a table with cycles would be weaker than the same number of kinds in order, and "position in place of letters" can work at most in tables where the sets P(i) overlap.
