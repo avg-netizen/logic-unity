@@ -6,6 +6,19 @@ Order 1 over the order alone. Orders 2 and 3, labelled patterns, E and I are not
 
 This corrects `NOTE.md`, section 5: there I said that "the greatest length of a chain is even" is a monadic statement. It is not; otherwise the types of the steps would not become constant.
 
+> **In Lean since the sixth climb (first-order part, complete).** `RoadFoothillsTower.sentences`: let ≤₁ be any relation on the ordinals with the defining property `ResP` over the order alone. For each first-order sentence φ in < and ≤₁ there is c < ε₀ such that φ has the same truth value in (ω^a, <, ≤₁) for all a with c < a ≤ ε₀. No hypothesis is left: the rule for the reach is proved from the definition, too.
+>
+> | Here | Lean |
+> |---|---|
+> | the rule for the reach, below ε₀ (section 1; known from Carlson) | `RoadFoothillsRule.rule` |
+> | Lemma 1 | `RoadFoothillsRule.rel_shift`, `RoadFoothillsTower.isoShift` |
+> | Lemma 2 (1), (2), (3), (4) | `iso_succ`, `iso_lim`, `iso_down`, `iso_A` in `RoadFoothillsTower` |
+> | all M(a), a ≤ ε₀, and A(a), a < ε₀, are built from the empty structure by sums, ω-sums and R | `RoadFoothillsTower.built` |
+> | types of depth n: finitely many; sums, ω copies and R respect them; (xy)^ω = x(yx)^ω | `RoadFoothillsTypes` (`Cl n`, `eqv_gsum`, `same_rt`, `w_mul`) |
+> | Theorem 1 for first-order types | `RoadFoothillsTower.constant` |
+>
+> By hand only: quantifiers over sets, the procedure (section 3), and sections 4 and 5.
+
 ## 1. Every tail looks like the whole
 
 Let ρ(a) be the reach: θ + ω^a reaches θ + ω^a + ρ(a) and no further. By the rule in print, for h at most the last exponent of a,
@@ -101,7 +114,7 @@ So + is not definable either, not even on small numbers. The danger named in the
 
 ## 7. What could be wrong
 
-The place to check first is Lemma 1 with the rule for the reach; everything rests on it. The rule is in print, and `reach.py` compared it with least coverings. Theorem 1 is then short. Section 3 is by hand; `decide.py` (the older search) and `sums_run.py ... alone` (the way of `NOTE-5.md`) give the same types at depth 1 and 2, and the certificate holds there. The program computes first-order types only; for monadic types the same steps apply, but I did not run them.
+Lemma 1, the rule for the reach, Lemma 2 and the first-order part of Theorem 1 are in Lean. For quantifiers over sets what is missing in Lean is that sums and R respect the monadic types (in print for sums). Section 3 is by hand; `decide.py` (the older search) and `sums_run.py ... alone` (the way of `NOTE-5.md`) give the same types at depth 1 and 2, and the certificate holds there. The program computes first-order types only; for monadic types the same steps apply, but I did not run them.
 
 ## For the log
 

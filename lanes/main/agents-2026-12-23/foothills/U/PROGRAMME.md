@@ -1,6 +1,6 @@
 # Region U: a list for order 1
 
-26 December 2026, lane F. Claim `foothills-u`. Order 1 only; orders 2 and 3, labelled patterns, E and I are not treated. Proofs in `NOTE.md`, `NOTE-2.md`, `NOTE-3.md`, `NOTE-4.md`, `NOTE-5.md`; Lean: `RoadFoothillsMinimal`, `-Powers`, `-Slots`, `-Sharp`, `-Height`, `-Heads`, `-Sums`, `-Few`, `-Steady`.
+26 December 2026, lane F. Claim `foothills-u`. Order 1 only; orders 2 and 3, labelled patterns, E and I are not treated. Proofs in `NOTE.md`, `NOTE-2.md`, `NOTE-3.md`, `NOTE-4.md`, `NOTE-5.md`; Lean: `RoadFoothillsMinimal`, `-Powers`, `-Slots`, `-Sharp`, `-Height`, `-Heads`, `-Sums`, `-Few`, `-Steady`, `-Rule`, `-Types`, `-Tower`.
 
 | Question | Answer | Grade |
 |---|---|---|
@@ -13,14 +13,14 @@
 | Copying of n powers of ω at a time over 0, + | n = 1: φ(ω, 0); all n together: ϑ(Ω^ω) | hand; upper bound Lean (`full`, `few`) up to the type of the pictures and the size of the classes |
 | Copying of sets with ≤₁-chains of at most h points, order alone and 0, + | no h is enough; the place is the first point of the first chain with h + 1 points | Lean |
 | Its value over 0, + | ω^ω, φ(ω^ω, 0) for h = 1, 2; h − 1 nested collapses, supremum κ* | hand for h ≤ 2 and the supremum, else sketch |
-| All quantifiers, even over sets, order alone: (ε₀, <, ≤₁) | decidable; types of ω^a are constant for large a ≤ ε₀; the same for ω₁ and each countable ordinal | hand; algebraic core Lean (`steady`); procedure run for first-order depth 1, 2 |
+| All quantifiers, even over sets, order alone: (ε₀, <, ≤₁) | decidable; types of ω^a are constant for large a ≤ ε₀; the same for ω₁ and each countable ordinal | constancy for first-order sentences: Lean (`RoadFoothillsTower.sentences`); sets and the procedure: hand; procedure run for first-order depth 1, 2 |
 | With + added, ≤₁ still over the order alone | undecidable already on ω^ω; on ε₀ it computes true arithmetic | hand, one step in print |
 | With only "x and y reach equally far" added, on ε₀, first-order | computes true arithmetic | hand |
 | All quantifiers, even over sets, ≤₁ over sums with + forgotten: (κ*, <, ≤₁) | decidable; the same for ω₁; far points cannot be compared | hand, on the names of region L; recursion run for depth 1, 2 |
 
 ## Outposts, ranked
 
-1. **The theory of (ε₀, <, ≤₁) with all quantifiers.** *Climbed (`NOTE-4.md`):* decidable, even monadic. Left (near): Lemma 1 and 2 there in Lean; how long the procedure must run (how large c is for depth n).
+1. **The theory of (ε₀, <, ≤₁) with all quantifiers.** *Climbed (`NOTE-4.md`):* decidable, even monadic. The first-order part is in Lean, with the rule for the reach. Left (near): the certificate in Lean, over `RoadFoothillsTypes.Cl`; how large c is for depth n.
 1a. **The same for ≤₁ over 0, +, with + forgotten.** *Climbed (`NOTE-5.md`):* decidable, as far as the hand proof goes. Left (near): a second look at Lemma 1′ there; the certificate in Lean.
 1c. **For which bases does the recursion of `NOTE-5.md` hold?** (middle). There the base gives only the start.
 1b. **Which relation may be added to < and ≤₁?** *Answered in part (`NOTE-4.md`, section 5):* already "x and y reach equally far" gives arithmetic. Left (near): the theory with this relation restricted to points at a bounded distance, for example x and the next point with the same reach.
