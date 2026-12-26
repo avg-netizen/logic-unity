@@ -101,6 +101,8 @@ In the first run of the lower bound the map had wrong pairs (its codes for pairs
 
 | Statement | Grade |
 |---|---|
+| **all bounds 0: 0 N has rank φ_{N−1}(0), every N ≥ 2** | [Lean] `RoadFootRankZero.rank_start` |
+| **0 3, no bound or any bound ≥ 2 on kind 1: exactly the size of F nested twice** | [Lean] `RoadFootRankLow.start_eq`, `start_bd`; that this size is ψ₀(Ω₂), Bachmann–Howard: section 3 and the literature, not Lean |
 | all bounds ≥ 2 are equal, if the others are 0 | [Lean] `RoadFootTwoAll.start_rank'` (lane B) |
 | from below: only the kinds with bound ≥ 2 count, whatever the others do, also bounds 1 | [Lean] `RoadFootTwoAll.start_ge` (lane B) |
 | only bounds 0 and 1, 14 lists, N ≤ 6 | [computed] `scratch/bounds.py`: up to 81,905 words each, 0 wrong pairs, values in normal form; small terms all hit, except two each for (0,1,0), (0,1,1), (0,0,1) |
@@ -135,7 +137,7 @@ A greater entry removes smaller ones before it, as in a sum. Point 5 was found f
 
 ## 7. Checks
 
-RoadFoothillSub: official build here, in no root file; axioms propext, Classical.choice, Quot.sound; no sorry. Programs: `scratch/nested.py`, `scratch/nested2.py`. That X ↦ C(D)(X) is a system in the sense of `Sys` is by hand; nested collapses themselves are not defined in Lean.
+RoadFoothillSub: official build here, in no root file; axioms propext, Classical.choice, Quot.sound; no sorry. Programs: `scratch/nested.py`, `scratch/nested2.py`. That X ↦ C(D)(X) is a system in the sense of `Sys`, and keeps well-orders, is now [Lean]: `RoadFoothillNest.lean`, `nest`, `nest_wf`; `Col.two` takes a collapse of `nest D` apart into two levels.
 
 # Second climb: words and terms (outpost 6)
 
@@ -244,3 +246,32 @@ The result is section 5. Everything there under [computed] is from this climb.
 Programs only, no Lean. `swallow2.py`, `swallow3.py` and `bounds3.py` had faulty forms before the present ones, each found by wrong pairs and then changed; so the maps are fitted to short words, and the longer and random words are the real test. All numbers are for the last forms. `swallow.py` is kept as a failed attempt, `swallow1.py` is the map for (1, u) alone.
 
 *Runs that did not finish:* random words of up to 14, 15 and 16 letters for the three lists that begin with u and have a bound 1. The terms grow very large (one run held about 17 GB when it was killed); such runs need `ulimit -v`. Repeated with at most 9 letters, about 2,000 words each: 0 wrong pairs.
+
+# Fourth climb: the ordinals in Lean
+
+## 15. What is proved [Lean]
+
+Words 0 N as in section 5; one row, changed at the end. `start n` in Lean is the word 0 (n+2).
+
+| Module | Content |
+|---|---|
+| `RoadFootRankZero` | bound 0 everywhere: `rank_start`, the rank of 0 N is `veblen (N−1) 0`: ε₀ for 0 2, φ₂(0) for 0 3 |
+| `RoadFoothillNest` | the nested collapse as a `Sys`; two levels as one structure, `Nested` |
+| `RoadFootRankNest` | no bound, `start_le`: the rank of 0 3 is at most the size of F nested twice over two points |
+| `RoadFootRankLow` | the other half and `start_eq`: **equal**. `start_bd`: the same for every bound ≥ 2 on kind 1. `exists_size`: such a collapse exists |
+
+The size does not depend on the collapse chosen (`Col.type_unique`).
+
+**At most.** The map of section 9 needs its lists in descending order. A sum without loss, x ⊕ y = c(y, c(x, y)) with the smaller argument first, does without: no normal forms.
+
+**At least.** No map from terms to words, but ranks:
+1. Let Λ be an ε-number above all sizes in question. A term of level 1 gets an ordinal, c(x, z) ↦ ω^ω^(Λ+1+x)·(z+1). This is increasing.
+2. X *realizes* α if the calls inside X, with a free leaf of kind 1 replaced by a point of kind 0 with any large contents, go up to α. Contents built from points of kind 1 realize all ordinals made with +, ω^(Λ+·) and small parts.
+3. *Collapse* (`main`): if X realizes more than the value of q, and the rank of P 1(X) is above all points in q, then it is above ϑ₀(q). Induction on the rank of P 1(X). A free leaf at the end of X brings up the word itself, as often as wanted; at some step these contents are above all points in q, and they are the "large contents" of 2.
+4. The word 0 3 is above every word with jumps ≤ 2 (`below_start`).
+
+Step 3 is the counterpart of step 3 in section 9: the condition on the parameters of ϑ₀ is used up by the copies of the word in itself.
+
+## 16. Checks of the fourth climb
+
+All four modules: official build here, in no root file; no sorry. Axioms of `rank_start`, `start_eq`, `exists_size` (printed on the T14): propext, Classical.choice, Quot.sound. No programs were needed. Dead end: a direct map from terms to words in Lean; it needs normal forms, the realizers do not.

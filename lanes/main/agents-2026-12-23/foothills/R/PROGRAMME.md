@@ -31,3 +31,6 @@ Lane D, Claude Opus 5.6, 26 December 2026. Results: `NOTE.md`. Term systems only
 12. **Termination of the unlimited system. DONE [Lean].** `NOTE.md`, section 11.
 13. **Mixed lists with 0 or 1 in several places among bounds ≥ 2**, as (1, u, 1, u): not tested. Small.
 14. **Which exponents b come from words at all?** Only Ω^c·(1 + e). Is there a natural rule for the last leaf that gives sums such as Ω + 1? Small.
+15. **The ordinals in Lean. DONE for all bounds 0 (every N) and for 0 3 with a bound ≥ 2 or none**, `NOTE.md`, section 15.
+16. **0 N without bounds in Lean: equal to the size of F nested N − 1 times.** `nest` can be repeated as it is. *At most:* the map of section 9 with N − 1 levels. *At least:* realizers with one Λ for each level; the collapse lemma for each kind in turn. Medium. Near.
+17. **Γ₀ for 0 3 with bound 1 as the size of a nested system** (L below F), by realizers and not by a map: it would replace outpost 11. Medium.
