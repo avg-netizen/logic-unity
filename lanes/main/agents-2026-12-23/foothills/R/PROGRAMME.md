@@ -21,11 +21,13 @@ Lane D, Claude Opus 5.6, 26 December 2026. Results: `NOTE.md`. Term systems only
 2. **The rule for all n. DONE [hand; tested for F and L, n ≤ 4].** `NOTE.md`, sections 2 and 3.
 3. **Lower levels. DONE [hand; upper bounds tested].** Swallowed below, added above.
 4. **How weak may the top be? DONE [hand; tested].** Two arguments are enough for ψ₀(Ω_ω); one argument never passes ε₀.
-5. **Dictionary to bounded reach (lane B). DONE for m ≤ 1 as equal sizes; m ≥ 2 as a formula.** `NOTE.md`, section 5.
+5. **Dictionary to bounded reach (lane B). DONE as a rule for all lists of bounds** [conjecture; parts Lean, rest tested], `NOTE.md`, section 5.
 6. **A map between B's words and the nested terms. DONE for m = 0** (words → terms: every start and set of unlimited kinds tried; proof by hand for 0 3; terms → words for 0 3). `NOTE.md`, sections 8 and 9. *Result on the way:* for jumps ≤ 2 the bound m = 2 is already as good as none, section 10, `FOR-B.md`.
 7. **The rule as one Lean theorem:** the step "type t above gives E(ω^t) below". Needs an ordinal notation with Ω in Lean, or a proof that avoids it. Large. Far.
 8. **Infinitely many levels Ω₁ < Ω₂ < … < Ω_ν, ν from a well-order**, with a fixed system on each: the analogue of `../M/NOTE.md`, section 11. In print for full collapsing functions; only the weak top would be of interest. Medium. Far.
-9. **Reach 2 for all jumps.** Is a bound m ≥ 2 on every kind as good as no bound? Then 0 N has ψ₀(Ω_(N−1)) for each m ≥ 2. Needs the code of `NOTE.md`, section 10, for several kinds. Medium. Near; a question for lane B as well.
-10. **Section 10 in Lean:** the lemma on reached words, then the code. Large.
+9. **Reach 2 for all jumps. DONE [Lean] by lane B** (`RoadFootTwoAll`).
+10. **The rule for mixed bounds 0, 1, ≥ 2. Stated and tested**, `NOTE.md`, section 5. Open: the proof of the upper half with bounds 1; smallest case (1, ≥ 2), start 0 4. Lane B.
 11. **A direct map for m = 1, K = 0** (Γ₀; L below F). Not at hand without normal forms, `NOTE.md`, section 12. Medium.
 12. **Termination of the unlimited system. DONE [Lean].** `NOTE.md`, section 11.
+13. **Mixed lists with 0 or 1 in several places among bounds ≥ 2**, as (1, u, 1, u): not tested. Small.
+14. **Which exponents b come from words at all?** Only Ω^c·(1 + e). Is there a natural rule for the last leaf that gives sums such as Ω + 1? Small.

@@ -40,15 +40,9 @@ For m = 1 the control must fail, since the rank is Γ₀ there [Lean]. The order
 
 *A proof by hand* is in `NOTE.md`, section 10. While writing it I found a fault that the first two tests had not shown: rule 3 with the *last* announcement instead of the first gives a code that is not reached for 0 2 4 6 8 7 6 7 8 4 6 8 7. The third test was made for this case. All numbers in the table are for the corrected code.
 
-## What it suggests
+## Since then
 
-**Conjecture.** For all jumps: a bound m ≥ 2 on every kind gives the same ranks as no bound. Then 0 N has ψ₀(Ω_(N−1)) for each m ≥ 2, the ceiling is ψ₀(Ω_ω), and only m = 0, 1 are special. *Reason:* for a chain of kind i the leaf behind should be a leaf of the kind of the point before it; lowered step by step it serves for all smaller kinds. I have not written the code for kinds ≥ 2. *It would fall* if 0 4 with m = 2 had a rank below ψ₀(Ω₃).
-
-With it the lines of the table in NOTE-7 for finite m ≥ 2 would also have to go; those for m = 0 and 1 stay.
-
-## Your conjecture on the place of the unlimited kinds
-
-The upper half of the smallest case holds in the test: see `NOTE.md`, section 9 (only kind 2 unlimited, 0 4: at most ψ₀(Ω₂)). With your lower half [Lean] the size is ψ₀(Ω₂), as you predicted.
+You have proved this in Lean, for all jumps (`RoadFootTwoEnough`, `RoadFootTwoAll`). The rule for bounds 0, 1 and ≥ 2 mixed, with tests and the recipe of a map for the upper half, is in `NOTE.md`, section 5; the smallest open case is kind 1 with bound 1, kind 2 without, start 0 4: size ψ₀(Ω₂) (`scratch/swallow1.py`).
 
 ## Termination is no longer a hypothesis
 

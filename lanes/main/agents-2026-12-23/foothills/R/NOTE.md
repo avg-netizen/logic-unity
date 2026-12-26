@@ -68,31 +68,64 @@ In the first run of the lower bound the map had wrong pairs (its codes for pairs
 
 **Also in Lean** (`LogicUnity/CrossRepo/RoadFoothillSub.lean`): `Col.type_unique`, the size of the collapse depends only on the system and the points; `eps_le_of_sub`, a system that contains F has size at least ε₀.
 
-## 5. Seed (c): the dictionary to bounded reach
+## 5. The dictionary to bounded reach
 
-> **K unlimited kinds, the others over at most m points ↔ n = K + 1 collapses, with an exponent b of height at most m on top.**
-> Height 0: b < ω. Height 1: b < Ω^ω. Height 2: b < Ω^(Ω^ω). And so on. Ceiling in both cases: ψ₀(Ω_n^b) for all such b.
+*Written anew in the third climb. The earlier form had a line "bound m ↔ exponents of height m". It was wrong from m = 2 on.*
 
-**Finite systems are exactly the heights 0 and 1:** height 0 if after the first level each level has one record only, height 1 in general. So the rows m = 0, 1 of B have finite systems with the same size, start word by start word:
+**The words.** Each kind i ≥ 1 has a bound m(i): how many points a last leaf of this kind may pass over. For the start 0 N only the list m(1), …, m(N−2) matters. (The leaf N itself has kind N−1 and stands in the first letter; it passes nothing.)
 
-| B: K, m, start | size there | nested system |
-|---|---|---|
-| 0, 0, 0 N (N ≥ 2) | φ_{N−1}(0) | n = 1: F, above it N−2 times L |
-| 0, 1, 0 3 | Γ₀ | n = 1: L, above it F |
-| 0, 1, 0 N (N ≥ 4) | ψ₀(Ω^(Ω^(N−2))) | n = 1: one constructor with N−1 arguments, smallest first |
-| 1, 0, 0 N (N ≥ 3) | ψ₀(Ω₂^(N−2)) | n = 2: F, above it N−3 times L |
-| 1, 1, 0 4 and 0 5 | ψ₀(Ω₂^Ω₂), ψ₀(Ω₂^(Ω₂²)) | n = 2: L below F; one constructor x, y, z |
-| 2, 0, 0 4 and 0 6 | ψ₀(Ω₃), ψ₀(Ω₃³) | n = 3: F; F, L, L |
-| K, all finite m | ψ₀(Ω_{K+2}) (B's formula; for K = 0, jumps ≤ 2 already m = 2, section 10) | n = K+2: F |
-| no bound | ψ₀(Ω_ω) | all n, any top with two arguments |
+> **Rule** [conjecture as a whole; parts proved, see the table]. Read the list from left to right, with b = 1 at the beginning.
+> - bound ≥ 2, finite or not: the next Ω, and b = 1 again;
+> - bound 1: b becomes the next power of Ω, that is Ω^(c+1) if b lay in [Ω^c, Ω^(c+1));
+> - bound 0: b becomes b + Ω^c.
+>
+> If K bounds are ≥ 2, the size of 0 N is **ψ₀(Ω_{K+1}^b)**, b written with Ω_{K+1}.
 
-Ceilings: K, m = 1 has the ceiling of all finite tops for n = K + 1, which is the size of L for n = K + 2.
+*Closed form.* After the last bound ≥ 2 let there be c bounds 1, and e bounds 0 behind the last of these (all bounds 0 there, if c = 0). Then b = Ω^c·(1 + e). **Everything before the last bound ≥ 2 counts only by the number K; a bound 0 before a later bound 1 does not count.**
 
-*What this is worth as a check for B.* The sizes come from different rules and different programs, and agree in every row listed, including the shift by one (K = 0 starts at exponent N−1, K = 1 at N−2: with K = 1 the unlimited kind has used up one step). This is agreement of numbers. It does not prove that B's words have these ranks; for this one needs a map between words and terms (outpost 6).
+| list | start | size | nested system of the same size |
+|---|---|---|---|
+| (0, …, 0) | 0 N | φ_{N−1}(0) = ψ₀(Ω^(N−1)) | n = 1: F, above it N−2 times L |
+| (1) | 0 3 | Γ₀ | n = 1: L, above it F |
+| (1, …, 1) | 0 N | ψ₀(Ω^(Ω^(N−2))) | n = 1: one constructor with N−1 arguments, smallest first |
+| (0, 1) | 0 4 | Γ₀, as (1) | the same as for (1) |
+| (1, 0) | 0 4 | ψ₀(Ω^(Ω·2)) | n = 1: exponent b = Ω·2 |
+| (≥2), also (0, ≥2), (1, ≥2) | 0 3; 0 4 | ψ₀(Ω₂), Bachmann–Howard | n = 2: F |
+| (≥2, 0) and (1, ≥2, 0) | 0 4; 0 5 | ψ₀(Ω₂²) | n = 2: F, above it L |
+| (≥2, 1) and (1, ≥2, 1) | 0 4; 0 5 | ψ₀(Ω₂^Ω₂) | n = 2: L, above it F |
+| all ≥ 2 | 0 N | ψ₀(Ω_{N−1}) | n = N−1: F |
 
-*m ≥ 2* (**refuted as a statement on B's words, section 10**; the sizes of the systems stay): no finite system has these sizes. The top must have type Ω^(Ω^ω), Ω^(Ω^(Ω^ω)), … over Ω: formal sums Σ Ω^{aᵢ}·cᵢ with exponents nested m−1 times. For n = 1 and exponent b = Ω^Ω it is the system of finite functions from X to X (large Veblen ordinal). [hand, not tested.] This is the pattern of B's table, whose formula is not finished for m ≥ 2; the dictionary gives ceilings only, not B's missing values for single words.
+**In terms of nested collapses:** n = K + 1; a bound ≥ 2 is one nesting more; a bound 1 gives the top one argument more; a bound 0 puts one level more on top. That lower things are swallowed is on this side the rule of section 4: finite systems below the nested part, and small exponents below greater ones, do not count.
 
-**Why the two meet.** A leaf with unlimited reach stops only at a point of smaller kind: this is a collapse, the parts of lower level being its parameters. A leaf that may pass only m points repeats what it finds there, and each point passed puts the content once more into an exponent. So reach without bound makes symbols Ω, bounded reach makes storeys over the last one.
+**What is proved, what is tested**
+
+| Statement | Grade |
+|---|---|
+| all bounds ≥ 2 are equal, if the others are 0 | [Lean] `RoadFootTwoAll.start_rank'` (lane B) |
+| from below: only the kinds with bound ≥ 2 count, whatever the others do, also bounds 1 | [Lean] `RoadFootTwoAll.start_ge` (lane B) |
+| only bounds 0 and 1, 14 lists, N ≤ 6 | [computed] `scratch/bounds.py`: up to 81,905 words each, 0 wrong pairs, values in normal form; small terms all hit, except two each for (0,1,0), (0,1,1), (0,0,1) |
+| lists u, …, u and then 0 and 1 (u: no bound), 10 lists | [computed] `scratch/bounds2.py`: 0 wrong pairs, values in normal form; not all small terms hit by words of 6 or 7 letters (worst: (u,0), 260 of 9,634 missing) |
+| **bounds 0 and 1 below a u do not count, from above** | [computed] `scratch/swallow2.py`, `swallow3.py`: maps words → terms of nested collapses, 27 lists, up to 82,149 words, random ones up to 16 letters, 0 wrong pairs |
+| the same with a bound 1 above the u as well, lists (1,u,1), (0,u,1), (1,1,u,1), (1,u,1,0), (1,u,0,1), (0,1,u,1), (1,u,1,1) | [computed] `scratch/bounds3.py`: values of counting on, up to 58,354 words, random ones up to 13 letters, 0 wrong pairs, no value above the size |
+| *controls:* the maps and values on the words of a list with greater bounds | wrong pairs in each of the 11 tried |
+
+A map or value that respects the order of all reached words gives an upper bound for the rank, since there the order of ranks is that of words (`../B/NOTE-9.md`, section 3). The tests cover short words only. *From below* the mixed lists have only `start_ge`, that is the number K; that the part b above the last u is reached as well was tested only without smaller bounds before it. *Not tested:* lists with 0 or 1 both between and before several bounds ≥ 2, as (1, u, 1, u).
+
+**The smallest mixed case, (1, u), start 0 4: why the bound 1 makes no Ω.** Let kind 1 have the bound 1 and kind 2 none. In a chain of points of kind 2 above the ground:
+- At depth ≥ 2 a leaf of kind 1 passes its point and stops at the one below. So from the first point of kind 1 on, all contents of a point count together as *one countable number*: the collapse of what the point below holds up to there.
+- In a point of kind 2 on the ground it does reach the ground. But the leaf of kind 2 reaches the ground from every depth, so all of this lies below every further point of kind 2.
+
+So the contents of such a chain are lists whose entries are again lists, or countable numbers, as if kind 1 had the bound 0. For the bound 2 the first point fails: the part Y brought up stands two points below, among what the leaf may still copy (`FOR-B.md`; `RoadFootTwoAll`).
+
+*In one line:* **passing one point makes a number out of a point; passing two makes an Ω.**
+
+**The recipe of the map** (for a proof; lists u…u, 0/1…, u…u, 0…0; s the last of the first block, f the first of the next u). Entry of a child of kind j:
+1. kinds ≤ s, and kinds ≥ f in a point of kind ≥ f: list of the contents, collapsed to its own level;
+2. 0 < j − s and j < f, on the ground: a marker for j above all entries inside lower kinds, with the list of its contents, not collapsed;
+3. such a j in a point of kind k on the ground: (number of bounds 1 among the kinds ≤ min(j, k); v), v the collapse of the row up to and with this child, or of the child's contents alone if no leaf in it can leave it;
+4. such a j farther up: v as above, and the rest of the row is left out; if there is no bound 1 among the kinds ≤ j, only the row itself counts;
+5. after a child that is stopped by k (kind > k) the collapse of the row is added to v as a second part.
+A greater entry removes smaller ones before it, as in a sum. Point 5 was found from wrong pairs such as (0,4,7,11,9,12) < (0,4,7,11,10) and is the least understood.
 
 ## 6. Dead ends
 
@@ -153,7 +186,7 @@ Step 3 is the whole reason why unlimited reach is a collapse: condition (ii) for
 
 ## 10. Reach 2 is already everything (jumps ≤ 2)
 
-> **Theorem** [hand, no second reader; computed]. For jumps ≤ 2 and the start 0 3, the bound m = 2 gives the same rank as no bound: ψ₀(Ω₂) [the ordinal from the source]. So does every m ≥ 2.
+> **Theorem** [Lean: `RoadFootTwoEnough.top_rank`, lane B; here an independent proof by hand]. For jumps ≤ 2 and the start 0 3, the bound m = 2 gives the same rank as no bound: ψ₀(Ω₂) [the ordinal from the source]. So does every m ≥ 2.
 
 At most: `less_reach2` of lane B [Lean]. At least: a code of the words reached without bound by words reached for m = 2. The idea, the code and the tests are in `FOR-B.md`. Here is the proof that it works.
 
@@ -173,9 +206,9 @@ At most: `less_reach2` of lane B [Lean]. At least: a code of the words reached w
 
 *Where m = 2 is used:* in rule 1 the leaf behind F stands in E, at depth 3 or more. In 5 a 0(Q) in E, depth of E = 2, is free up to the whole word, because a leaf there passes E and p and reaches the point of kind 0. With m = 1 such a leaf stops at p.
 
-*Weak points.* Point 2 is a check of cases which I did once. An earlier form of rule 3 was wrong, and the first tests, 200,000 words, did not show it; the proof did. The theorem is not in Lean. A statement for jumps ≥ 3 is a conjecture (`FOR-B.md`).
+*Weak points.* Point 2 is a check of cases which I did once. An earlier form of rule 3 was wrong, and the first tests, 200,000 words, did not show it; the proof did. The code of this section is not in Lean; B's proof does not use it.
 
-**What it changes in section 5.** The dictionary keeps the rows m = 0 and m = 1. The line for m ≥ 2 ("height m") has no words of B belonging to it: for jumps ≤ 2 bounded reach jumps from Γ₀ (m = 1) to Bachmann–Howard (m = 2) with nothing in between. The systems with nested exponents exist and have those sizes, but they are not B's words. So the third point of the order (the top for m = 2) has the answer: no new top; F nested once more.
+***What it changes in section 5.** For jumps ≤ 2 bounded reach goes from Γ₀ (m = 1) to Bachmann–Howard (m = 2) with nothing in between. The systems with nested exponents exist and have sizes in between, but they are not B's words. Lane B has since proved the theorem in Lean by another way (`RoadFootTwoEnough.top_rank`), and for all jumps (`RoadFootTwoAll.start_rank'`).
 
 ## 11. The unlimited system ends [Lean]
 
@@ -192,3 +225,20 @@ It gives no ordinals: the sizes ψ₀(Ω_n) remain from the source or from secti
 RoadFootReachEnds: official build here, in no root file; axioms propext, Classical.choice, Quot.sound; no sorry. Programs: all in `scratch/`, they use lane B's `ladder.py` and `onto.py` (`../B/scratch`). `reachtwo.py` had three faulty forms before the present one; the table in `FOR-B.md` is for the last. `wordterm.py` had two, both stopped by undefined terms and not by wrong order; the pure cases (kind 1, and kinds 1, 2, without bound) were right in the first form.
 
 *Not done:* the control m = 1, K = 0 (word 0 3, Γ₀ in Lean) by a direct map. A point of kind 1 has there an index, an argument and what stands before it; one two-place constructor with L below it can hold these only after they are brought into normal form, so a map without values, as in section 9, is not at hand. What agrees is only the size.
+
+# Third climb: mixed bounds
+
+The result is section 5. Everything there under [computed] is from this climb.
+
+## 13. How the rule was found, and dead ends
+
+- For bounds 0 and 1 I wrote down lane B's values with a bound for each kind. The first two forms had wrong pairs. What was missing: points of kind 0 behind a leaf that copies from below count with that leaf; and a leaf that is stopped can be lowered to one that is not.
+- (1, 0) has b = Ω·2 and not Ω + 1, as I first expected: a stopped leaf of kind 2 is lowered to kind 1, which passes.
+- With bounds 1 below a u, values as in `bounds2.py` leave normal form; the order was right, but this shows nothing. Terms of nested collapses, where every term is allowed, and values counted on after all parts, do not have this gap.
+- Plain tags for the kinds on the ground fail (first at (0,2,4,6,8,10) < (0,3)): the marker of a kind must lie above everything a lower kind can hold.
+
+*Beyond these systems.* The reason for "two are enough" needs that a copy, once brought up, stands where the next leaf can copy it again. A rule that looks back only one step, or that may not copy what was itself copied, would not have it.
+
+## 14. Checks of the third climb
+
+Programs only, no Lean. `swallow2.py`, `swallow3.py` and `bounds3.py` had faulty forms before the present ones, each found by wrong pairs and then changed; so the maps are fitted to short words, and the longer and random words are the real test. All numbers are for the last forms. `swallow.py` is kept as a failed attempt, `swallow1.py` is the map for (1, u) alone.
