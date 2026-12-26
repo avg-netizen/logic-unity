@@ -303,7 +303,7 @@ One round, reports by 06:45; order: `foothills/BRIEF.md`. The five steps under "
 | C | the same translation with K kinds without limit before the limits 0 and 1; first K = 1, list (none, 1) | `foothills/Q` | running since 12:04 |
 | B | the open corner of the table: "at least" for (2, 1, 1), start 0 5 | `foothills/B` | running since 12:06 |
 | A | an order without ordinals for a part of the table 0 → 1 → 2 → 0, with the three failing calls as the first test | `foothills/N` | running since 12:08 |
-| F | reader for H3: the place κ* is the ordinal of Π¹₁-CA₀ (region L, section 5), the last part of "order and resemblance do not show strength" without a second reader | `foothills/U` | running since 12:08 |
+| F | reader for H3: the place κ* is the ordinal of Π¹₁-CA₀ (region L, section 5), the last part of "order and resemblance do not show strength" without a second reader | `foothills/U` | done 12:13: **H3 holds, with one repair: the claim of the upper bound was false as written, as a point has several names; with one normal name for each point the proof goes through** (`foothills/U/READING-4.md`, A1; pointer in `foothills/L/NOTE-4.md`, section 5) [reading by hand, same model]; the hypotheses of `tower` for the base over sums are now in Lean (`RoadFoothillsTowerSums.tower_sums`) [Lean, checked]; so all hand parts of "order and resemblance do not show strength" have one reading each; that the ordinal of the notations is that of Π¹₁-CA₀ is [literature]. Lane F rests |
 | D | proof of the rule for the normal term of any hydra, any labels (outpost 28), first by hand | `foothills/R` | running since 12:10 |
 
 Extended by the user at 05:06: the lanes go on for 8 hours, until about 13:05.

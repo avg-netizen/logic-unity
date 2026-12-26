@@ -91,6 +91,8 @@ The points ν_m(ε₀) grow with m, and their supremum κ lies in every K_m. So 
 
 ## 5. κ ≤ κ*
 
+> **Correction** (26 December, reading by lane F, `../U/READING-4.md`, A1). As written, the Claim below is false, because a point has several names ⟨γ, b⟩. Take only names in which b is the base, or a parameter of γ, or a point of K₀ that itself reaches γ[b]. Then each point has exactly one name, over every base, and the proof goes through. The result does not change.
+
 Map the terms into the notations with +, Ω₁, Ω₂, … and collapses ϑᵢ (Wilken, arXiv 1710.01870, section 1), whose countable part is κ*. In region i the base c goes to Ωᵢ (in region 0 the base ε₀ goes to ε₀, and smaller ordinals to themselves). Sums go to sums, z·ω^h to tr(z)·ω^h, and
 
  tr(⟨γ, b⟩) = ϑᵢ( Ω_{i+1}·(1 + tr_{i+1}(γ)) + tr(b) ),
