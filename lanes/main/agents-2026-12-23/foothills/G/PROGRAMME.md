@@ -12,9 +12,15 @@
 **Outposts, ranked.** (All own ideas unless marked.)
 
 1. **One stack, only the top is read. DONE.** *Test:* do infinitely many rules help? *Result:* no; ranks below ω^(qk).
-2. **The unread part may be copied. DONE** for one state. *Result:* ranks below ω^(ω^k), sharp.
+2. **The unread part may be copied. DONE.** *Result:* one state: ranks below ω^(ω^k), sharp, no hypothesis on erasing.
 3. **Two unread parts may be compared. DONE.** *Result:* no bound at all, with four states and two letters.
-4. **Nested copying.** *Conjecture:* with stacks of stacks of … (n levels), one state and k letters, ranks stay below a tower of n letters ω with k on top. *Test:* n = 3; the step from 1 to 2 replaced "closed under +" by "closed under ·", so for 3 one needs the right operation that a letter performs on ranks. *Yes:* ε₀ is what finite width with copying reaches. *No:* copying alone already compares. Medium.
-5. **The exact bound with states.** For one letter and q states the exponent qk is far too large (all ranks are below ω·(q+1), by hand, sketch). For k ≥ 2, codes with q inner nodes give exponent q(k−1)+1. *Question:* is that the truth? *Test:* q = k = 2, exponent 3 or 4. Small to medium.
-6. **Copying with states.** Does the bound ω^(ω^(qk)) hold? *Test:* the state in which a copy is left may differ from the one in which the next begins; look for a system that uses this to compare two copies. Medium.
+4. **Nested copying. CLOSED for now** (coordinator; waits for the user's word, with lane C's outpost 10).
+5. **The exact bound with states, one stack. DONE.** *Result:* q(k−1)+1 for k ≥ 2; lower half in Lean, upper half by hand.
+6. **Copying with states. DONE.** *Result:* no comparison is possible, a bound stays; but the number of levels is exponential in q, so ω^(ω^(qk)) is false.
 7. **Bounded number of summands or branches** (seed a). Answered by easy remarks, `NOTE.md` section 5.
+
+**Thrown up by the second climb.**
+
+8. **How many levels do q states give with copying?** Between 2^(cq) and q·k·2^(q²). *Test:* can the copies compare blocks whose length is q², with the position written on the stack in place of the state? *Yes:* all types count. Medium; more a question of counting than of principle.
+9. **Finitely many types as a theorem.** *Conjecture:* let a terminating system have finitely many letters, and let the parts below a letter have finitely many types (what they can answer). If the rank of a whole is bounded by one operation on ordinals applied to its pieces, then the ranks stay below the closure point of this operation with number (letters × types). *Test:* derive sections 1, 2, 6 of the note from one statement. *No:* find a system with finitely many types and unbounded ranks. *Yes:* the guide becomes a theorem. Small to medium, best ratio.
+10. **Infinitely many types, but ordered.** One stack beside a counter that can only be tested for zero. *Question:* is there a bound between the two extremes? *Test:* one letter on the second stack. Medium.
