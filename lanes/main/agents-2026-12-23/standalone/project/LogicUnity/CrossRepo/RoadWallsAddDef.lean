@@ -8,16 +8,13 @@ import Mathlib.SetTheory.Ordinal.Veblen
 import Mathlib.Tactic
 import OriginalProblems.Patterns
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # RoadWallsAddDef
 
-# Statements with `k` blocks of quantifiers over the ordinals below a point, with addition
-
-As `RoadWallsDef`, for presentations with the graph of addition: atoms `v i + v j = v l`. New: `Sg.sum`, a statement on
-the sum of a list of parameters has one block more.
-
-`Sg R n k F`: `F β v` ("`F` holds in the ordinals below `β`, of the parameters `v`") is a statement with `k` blocks of
-quantifiers, the first one existential, over the rows `1..n` of `R`. The class is closed under the usual operations, so a
-statement can be written down in ordinary form. `Sg.transfer`: if `a ≤ₖ b`, the points `a` and `b` agree on it.
+39 of the 40 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.CrossRepo.RoadWallsAddDef.Sg:
+`LogicUnity.CrossRepo.RoadWallsAddDef.O`, `LogicUnity.CrossRepo.RoadWallsAddDef.QF`,
+`LogicUnity.CrossRepo.RoadWallsAddDef.QF.eval`, `LogicUnity.CrossRepo.RoadWallsAddDef.Stmt`,
+`LogicUnity.CrossRepo.RoadWallsAddDef.Sg`, `LogicUnity.CrossRepo.RoadWallsAddDef.Pg`, `congr`, `reindex`,
+`and`, `or`, `ex_of_pg`, `of_pg`, `zero_not`, `up`, `all`, `imp`, `lt`, `row`, `add`, `ex` and 10 more.
 -/
 
 namespace LogicUnity.CrossRepo.RoadWallsAddDef

@@ -2,14 +2,10 @@
 -- Author: Claude Opus 5.6 (co-author line of the commit).
 import LogicUnity.CrossRepo.RoadFreeExtTop
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # RoadFreeExtMain
 
-# Chains of order 2: the main theorem
-
-C_k is the pattern of k indecomposable points in which each earlier point is related (2) to each
-later one. We build a model that contains C_k, in k steps. One step uses one set of models that
-agrees with the truth on the existence of extensions (`Agr`). So the free extension of the empty
-model by C_k (Carlson's generated order of C_k) is well-founded.
+22 of the 23 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.CrossRepo.RoadFree:
+`emp`, `emp_mod`, `Ck`, `mem_ck1`, `mem_ck2`, `ck_x`, `ck_clo`, `emp_sub`, `emp_sta`, `gen_refl`, `chains`.
 -/
 
 namespace LogicUnity.CrossRepo.RoadFree

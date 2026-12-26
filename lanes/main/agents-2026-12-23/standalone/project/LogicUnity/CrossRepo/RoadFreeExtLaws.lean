@@ -2,9 +2,12 @@
 -- Author: Claude Opus 5.6 (co-author line of the commit).
 import Mathlib
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # RoadFreeExtLaws
 
-# Models over a linear order of indecomposables, templates, and insertions
+41 of the 42 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.CrossRepo.RoadFree:
+`lt_single`, `single_le`, `single_le_cons`, `single_le_single`, `single_lt_single`, `map_lt_on`, `map_le_on`,
+`map_lt_iff`, `map_le_iff`, `Pt`, `Pt.mono`, `pt_single`, `Pt.le_head`, `Pt.lt_of_lt_single`, `Pt.map`, `Str`,
+`Laws`, `Tm`, `il`, `ir` and 19 more.
 -/
 
 namespace LogicUnity.CrossRepo.RoadFree
@@ -120,8 +123,6 @@ structure Laws (K : Str A) : Prop where
   tr1 : ∀ {x y l}, K.R1 x [y] → K.R1 y l → K.R1 x l
   tr2 : ∀ {x y z}, K.R2 x y → K.R2 y z → K.R2 x z
   mix : ∀ {x y z}, K.R2 x z → K.R1 y [z] → x < y → K.R2 x y
-
-/-! ## Templates: finite patterns over parameters -/
 
 /-- n new points; required relations 1 between new points (targets are sums that may use
 parameters), relations 2 between new points, relations 2 from parameters. Relations 1 from

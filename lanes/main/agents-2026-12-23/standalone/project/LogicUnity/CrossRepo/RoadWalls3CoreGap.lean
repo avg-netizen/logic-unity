@@ -4,26 +4,10 @@ import LogicUnity.CrossRepo.LineagesImage
 import LogicUnity.CrossRepo.RnGeneralCarlsonRecurrence
 import LogicUnity.CrossRepo.RoadWalls3UniqueCore
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # RoadWalls3CoreGap
 
-# For orders n ≥ 3 the core of pure Rₙ is not an initial segment
-
-The core (`IsoCoreN`) is the union of the finite sets that no covering makes smaller at any point.
-`limit_not_core`: if `a` is a limit of points `x ≤ₖ a`, and has no relation of a row above `k` upwards and none of a row above `k + 1` downwards,
-then `a` lies in no such set: in any finite set one can put one of these `x` in the place of `a`.
-`core_not_initial`: so below the least `b` with a proper `b ≤₃ c` there is a point outside the core (a limit of its `≤₂`-predecessors), and `b` and the
-least such `c` are in the core. This holds for every `n ≥ 3`. For `n = 3` it is in the literature: Carlson, Patterns of resemblance of order 2
-(2009), section 16 (remark); Wilken, A glimpse of Σ₃-elementarity (2020): the interval from υ_ω to υ_(ω²) and the core of R₃ are disjoint.
-
-The rest is on the first gap, for any order `n` in which every finite set has a least isomorphic copy (for `n = 3` this is `isoCopy_three`).
-`Gap R n a b`: `a` is the least ordinal outside the core, `b` the next point of the core. Then
-* `Gap.copies`: over any finite part of the core `a` has copies in the core, cofinal below `a`;
-* `Gap.row`: `a ≤₁ b`;
-* `Gap.reach`: `a ≤₁ z` exactly up to the last point `c` with `b ≤₁ c` of any isominimal set that contains `b`;
-* `Gap.relation`: `b` has, in every isominimal set that contains it, a relation of a row `k ≥ 2` that `a` does not have: `b <ₖ s` with `k ≥ 2`,
-  or `x <ₖ b` with `k ≥ 3`. So for `n = 1` there is no gap (`no_gap_one`).
-`first_gap_three`: for order 3 there is a first gap, with these properties. `initial_of_collapse`: if the order isomorphism of the core with an
-ordinal kept the rows, there would be none; so for `n ≥ 3` it does not (`collapse_fails`).
+4 of the 17 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.CrossRepo.RoadWalls3CoreGap:
+`core_not_initial`.
 -/
 
 namespace LogicUnity.CrossRepo.RoadWalls3CoreGap

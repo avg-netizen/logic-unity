@@ -3,56 +3,11 @@
 import LogicUnity.CrossRepo.RnKappaIndex
 import LogicUnity.CrossRepo.RnSerialCalibrationShift
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # RnGeneralCarlsonRecurrence
 
-# General Pure-`R_n` (`n ≥ 2`) Carlson Structural Properties:
-# Main Structural Lemma, Hard-Wall & `Min1` Shift Isomorphisms, Recurrence Theorems,
-# `canonicalRange n` Additive Closure, and `coreBoundN n` / `canonicalAnswer n` Indecomposability
-
-Generalizes Carlson (2016) *Structural Properties of `R₂`, Part I* (§§4, 5, 7, 8)
-unconditionally from pure `R₂` (`RnCarlsonRecurrence`, A-R1147) to arbitrary pure `R_n`
-(`presents (· ≤ n) false rows`, for all `n ≥ 2`), and establishes additive closure of
-`canonicalRange n` and additive indecomposability of `coreBoundN n` and `canonicalAnswer n`
-for all `n ≥ 1`, with zero `sorry`, zero `native_decide`, and standard axioms
-`[propext, Classical.choice, Quot.sound]`:
-
-1. **General `n`-Row Atomic Types, `definableN`, and `Σ_k` Boolean Closure (`sigma_and_or`,
-   `sigma_disj_list`, `attachOrL`, `attachAndL`):**
-   For every `n : ℕ` and every `L > 0`, `Σ_k` formulas in `OriginalProblems.Patterns.sigma`
-   (arbitrary `blocks : List ℕ` of length `k`) are closed under finite conjunctions and
-   finite disjunctions preserving `blocks.length`.
-2. **General `n`-Row Main Structural Lemma (`mainStructuralLemmaN`), Hard-Wall Shift
-   (`hardWall_shiftN`), and `Min1` Shift (`min1_shiftN_iff`):**
-   For any `presents (· ≤ n) false rows` (`2 ≤ n`), if `NoRow2Across rows α γ`, then
-   `ξ ↦ α + ξ` is a full `{≤, rows 1, ..., rows n}`-isomorphism `[1, γ] ≅ [α + 1, α + γ]`.
-   Consequently, every `Wall (rows 1) H` gives a global `{≤, rows 1, ..., rows n}`-isomorphism
-   `[0, ∞) ≅ [H, ∞)`, and every `Min1 (rows 1) κ` gives a global `{≤, rows 1, ..., rows n}`-isomorphism
-   `[1, ∞) ≅ [κ + 1, ∞)`.
-3. **Global Hard-Wall Laws & Carlson §§5, 7 Recurrence on `W_B = {H < B | Wall (rows 1) H}`:**
-   - `wall_add`: hard walls are closed under `+` for all `n ≥ 2`.
-   - `not_wall_of_limitOfWallsN`: no limit of hard walls is a hard wall (`rows 1 L (L + 1)`).
-   - `wall_sub_of_isLh_noRow2AcrossN` & `wall_sub_of_min1_isLhN`: Carlson Lemma 7.1 globally
-     (no `coreBound` or `BoundedReach` hypothesis needed).
-   - For any additively indecomposable `B` (in particular `B = coreBoundN n`), on the
-     `κ`-enumeration `(kappaB, lhB)` of `W_B` (order type `thetaB`):
-     - **First Recurrence (`firstRecurrenceN_iso`):** `ξ ↦ lhB α + ξ` is a full `n`-row
-       isomorphism `I_β ≅ I_{α + β}`.
-     - **Additive Indecomposability (`kappaB_add_indecomp_iff`):**
-       `AddIndecomp (kappaB α) ↔ AddIndecomp α`.
-     - **Second Recurrence Step A & Lower Bound (`lhB_sub_kappaB_strictMono_of_addIndecomp`,
-       `kappaB_add_lhB_le_lhB_opow`):** `kappaB (ω^β) + lhB β ≤ lhB (ω^β)` unconditionally.
-4. **Unconditional `canonicalRange n` Hard-Wall & Additive-Closure Laws (`n ≥ 1`):**
-   - `canonicalValue_hardWall`: every `v ∈ canonicalRange n` is a hard wall in `canon (· ≤ n) false`.
-   - `canonicalRange_add_closed`: `canonicalRange n` is closed under `+` for all `n ≥ 1`.
-   - `coreBoundN_add_indecomp` and `canonicalAnswer_add_indecomp` for all `n ≥ 1`.
-5. **Exact Second Recurrence & Epsilon Law Bridge (`exists_smaller_component_ge_canonicalN`,
-   `secondRecurrenceN_of_mem_canonicalRange`, `secondRecurrenceN_of_wallEqCanonical`,
-   `canonicalAnswerN_epsilon_of_wallEqCanonical`):**
-   - Unconditional exact `lhB (ω^β) = kappaB (ω^β) + lhB β` whenever `lhB β ∈ canonicalRange n`.
-   - Pinpoints `WallBoundEqCanonical n` (`∀ H < coreBoundN n, Wall → H ∈ canonicalRange n`)
-     as the single hypothesis upgrading all of Carlson §7 (including `ω ^ (canonicalAnswer n) = canonicalAnswer n`)
-     to all `n ≥ 2` (discharged at `n = 2` by `RnUnmarkedCore313`).
-6. **`R1Calculator` `< ε₀` Verification (`by decide`)** for concrete `R_n` (`n ≥ 1`) core values.
+19 of the 165 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.CrossRepo.RnGeneralCarlsonRecurrence:
+`renameMat`, `renameMat_inScope`, `liftRen`, `liftRen_inScope`, `sigma_cons`, `sigma_rename_lift`,
+`sigma_and_or`, `rowsN_le`, `rowsN_refl`, `rowsN_mono`, `rowsN_trans`, `rowsN_laws1`.
 -/
 
 namespace LogicUnity.CrossRepo.RnGeneralCarlsonRecurrence
@@ -71,8 +26,6 @@ open scoped Ordinal
 
 private abbrev O := Ordinal.{0}
 
-/-! ### 1. General `n`-Row Language, Atomic Types, `definableN`, and `Σ_k` Boolean Closure -/
-
 section GeneralLanguage
 
 variable (n : ℕ) (rows : Rows)
@@ -88,8 +41,6 @@ theorem inScope_mono : ∀ (p : Mx) {m r : ℕ}, p.inScope m → m ≤ r → p.i
   | .conj p q, _, _, ⟨h1, h2⟩, hmr => ⟨inScope_mono p h1 hmr, inScope_mono q h2 hmr⟩
 
 end GeneralLanguage
-
-/-! ### 1b. Variable Renaming, Quantifier-Free Guards, and `Σ_k` Boolean Closure -/
 
 section SigmaBooleanClosure
 
@@ -303,8 +254,6 @@ theorem sigma_and_or {R : Rows} {A : ℕ → Prop} {b : Bool} :
             exact Or.inr h2'
 
 end SigmaBooleanClosure
-
-/-! ### 1c. Basic General-`n` Row Laws (`Laws (rows 1)`, `Closed (rows 1)`, `rowsN_mono`) -/
 
 section BasicRowLawsN
 

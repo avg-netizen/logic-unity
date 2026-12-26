@@ -5,13 +5,10 @@ import LogicUnity.CrossRepo.RoadCoreGenConv
 import LogicUnity.CrossRepo.RoadCoreGenInit
 import LogicUnity.CrossRepo.RoadCoreGenStart
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # RoadCoreGenLeast
 
-# The least copy of a free extension
-
-`Q` is a template over the empty structure, `free emp Q e` its free extension. If the free extension has a covering by ordinals, the pointwise least covering `mp` is
-an isomorphism onto a set of indecomposable ordinals (`emb`), and the sums over this set are a good set of ordinals (`good`). Each least set lies in one of these
-good sets (`exists_good`).
+10 of the 10 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.CrossRepo.RoadCoreGen:
+`Cvs`, `mp`, `emb`, `good`, `cov_of_rea`, `exists_good`.
 -/
 
 namespace LogicUnity.CrossRepo.RoadCoreGen

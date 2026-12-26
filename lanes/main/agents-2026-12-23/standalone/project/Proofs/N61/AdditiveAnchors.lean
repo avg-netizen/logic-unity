@@ -4,11 +4,11 @@ import Mathlib.SetTheory.Ordinal.Principal
 import Mathlib.SetTheory.Ordinal.Veblen
 import Proofs.N61.CoreExtraction
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
- Finite closed samples whose relevant positive arithmetic conditions
-force every coordinate. Such samples are least for their own *full*
-signed diagram. The anchor calculus lets separate supports be combined
-without reintroducing an ordering or closedness assumption. -/
+/-! # AdditiveAnchors
+
+8 of the 15 declarations of the library file are kept. Used by other files, or end theorems, in the namespace Proofs.N61:
+`addClosed_union`, `addClosed_insert_sum`, `anchor_zero`, `anchor_mem_signed_core`.
+-/
 
 namespace Proofs.N61
 

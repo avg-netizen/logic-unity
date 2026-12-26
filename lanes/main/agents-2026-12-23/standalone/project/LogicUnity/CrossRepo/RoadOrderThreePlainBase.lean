@@ -6,12 +6,10 @@ import LogicUnity.CrossRepo.RoadOrderThreePlain
 import Proofs.N27.Presents
 import Proofs.N61.StrictRows
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # RoadOrderThreePlainBase
 
-# The plain relations ≤ₖ are those of the project
-
-`le_canon`: `OrderThree.Le n plus k`, defined with mathlib's formulas and structures, is the row `k` of the presentation `canon (· ≤ n) plus`.
-`blocks_of_sigma` and `sigma_of_blocks` translate the Σₖ-formulas into lists of blocks of quantifiers and back.
+17 of the 17 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.OrderThree:
+`env`, `num`, `num_lt`, `env_num`, `env_snoc`, `IsSigma.mono`, `IsSigma.relabel`, `IsSigma.exs`, `le_canon`.
 -/
 
 namespace LogicUnity.OrderThree

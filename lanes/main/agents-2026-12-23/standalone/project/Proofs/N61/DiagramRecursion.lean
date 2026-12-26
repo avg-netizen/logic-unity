@@ -3,18 +3,10 @@
 import Mathlib.SetTheory.Ordinal.Principal
 import Proofs.N61.ZeroLanguage
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # DiagramRecursion
 
-# A signed-diagram recursion for the original additive R₂ and pure R₃
-
-Starting from the exact finite atomic signatures, the successor operator
-uses only equality of signatures, containment of finite extension
-spectra, and equality of the third-row blocking profiles. Comparisons
-look only at previously available right endpoints. This independently
-defined recursion is checked against the frozen prenex presentations.
-
-Quantification over finite tuples of ordinals remains; this is not an
-effective arithmetic normal form or a claim about the core order type.
+1 of the 19 declarations of the library file are kept. Used by other files, or end theorems, in the namespace Proofs.N61:
+`push_below`.
 -/
 
 namespace Proofs.N61

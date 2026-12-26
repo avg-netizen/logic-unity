@@ -3,16 +3,10 @@
 import LogicUnity.CrossRepo.RoadPatMatAddSum
 import LogicUnity.CrossRepo.RoadPatMatRefl
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # RoadPatMatAddDiag
 
-# Reflection of finite diagrams with addition
-
-`Dg R K a η L p y`: the points `y i < L` copy the points `p i`. Points below `a` stay; `≤`, `<`, true sums and the
-rows `1, …, K` are kept; a point `≥ a` goes above `η`, and if it is additively indecomposable, its copy absorbs `η`.
-
-* `dg_one` (R1): if `a <₁ b` and all `p i < b`, there is such a copy below `a`, for every `η < a`.
-* `dg_two` (R2): if also `a <₂ c`, there is one below `c`, for every `η < c`.
-* `target_principal`: `x <ₖ y` with `k ≥ 2` makes `y` additively indecomposable.
+15 of the 17 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.CrossRepo.PatMat.Add:
+`sg_not_add`, `Dg`, `Bad`, `sg_bad`, `par`, `par_lt`, `bad_iff`, `Dg.comp`, `dg_one`, `target_principal`.
 -/
 
 namespace LogicUnity.CrossRepo.PatMat.Add

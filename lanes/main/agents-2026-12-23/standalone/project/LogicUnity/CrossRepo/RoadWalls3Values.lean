@@ -7,20 +7,13 @@ import LogicUnity.CrossRepo.Walls3LocalizedIsoReflection
 import LogicUnity.CrossRepo.Walls3OpusCoveringReflection
 import Proofs.N61.CoreExtraction
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # RoadWalls3Values
 
-# Consequences of `minimal_exact` and `walls3` for the pure order R₃
-
-`Exact R n`: a minimal covering of a finite set of ordinals is an isomorphism (`exact_three` for `n = 3`). From this alone, for any `n`:
-* `Exact.hardWall_iff`: the hard walls are exactly the values; no bound by the core is needed;
-* `Exact.core_isLeast`: the core bound is the least ordinal that is `≤₁` every ordinal above it;
-* `Exact.exists_copy`: below every covering of a finite set there is an isomorphic one, inside the core;
-* `Exact.rowOne_iff`: at a limit `δ` of values, `δ ≤₁ b` iff all finite sets reflect below `δ` by coverings, for every `b`;
-* `Exact.isoCopy_iff_unique`: every finite set has a pointwise least covering that is an isomorphism iff minimal coverings are unique;
-* `Exact.mem_sourceCore_iff`, `Exact.core_isLUB`: the core of the catalogue (by isomorphic copies) is the one by coverings, its supremum is the core bound;
-* `lhB_eq`, `thetaB_eq`: the wall number `i` below the core is the value number `i`.
-`answer_three_epsilon`: the order type of the values of order three is an epsilon number.
-For `n = 3` the laws for the walls hold without the condition that all earlier walls are values (section `Laws`).
+15 of the 42 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.CrossRepo.RoadWalls3Values.Exact:
+`LogicUnity.CrossRepo.RoadWalls3Values.O`, `LogicUnity.CrossRepo.RoadWalls3Values.exact_three`, `value_tight`,
+`LogicUnity.CrossRepo.RoadWalls3Values.hardWall_iff_three`,
+`LogicUnity.CrossRepo.RoadWalls3Values.core_isLeast_three`,
+`LogicUnity.CrossRepo.RoadWalls3Values.core_three`.
 -/
 
 namespace LogicUnity.CrossRepo.RoadWalls3Values
@@ -187,8 +180,6 @@ theorem core_isLUB (E : Exact R n) (hR : presents (· ≤ n) false R) (hn : 1 �
     exact ⟨_, (E.mem_sourceCore_iff hR).2 ⟨U, HU, m⟩, h⟩
 
 end Exact
-
-/-! ### Order three, without hypotheses -/
 
 section Three
 

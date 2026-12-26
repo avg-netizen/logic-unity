@@ -3,13 +3,10 @@
 import Mathlib.SetTheory.Ordinal.Principal
 import Proofs.N61.ZeroLanguage
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # TwoBlockReflection
 
-# Finite signed extension spectra for the second resemblance row
-
-A first-block tuple is checked against the entire *set* of possible
-second-block signed diagrams. Only finite disjunction is needed at a
-fixed arity. The one-block contract supplies the other direction.
+1 of the 17 declarations of the library file are kept. Used by other files, or end theorems, in the namespace Proofs.N61:
+`sigma_two`.
 -/
 
 namespace Proofs.N61

@@ -1,5 +1,5 @@
 -- Origin: logic-unity, module LogicUnity.CrossRepo.LevelCore; 160 of 415 lines, cut by cut.py.
--- Author: no record of the author, added 2026-12-11.
+-- Author: GPT-6.3 Astra in Codex (log of round X0015, in which the commit was made).
 import Mathlib.Computability.Halting
 import Mathlib.Computability.TuringDegree
 import Mathlib.ModelTheory.Order
@@ -7,9 +7,11 @@ import Mathlib.Tactic
 import Proofs.N61.AdditiveAnchors
 import Proofs.N61.Reflection
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
- Downward copies into the signed additive core, and the first
-possible gap in that core. The proof uses all signed tests. -/
+/-! # LevelCore
+
+10 of the 33 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.CrossRepo:
+`CoreCopy`, `signed_core_copy`, `signed_core_strict_above`.
+-/
 
 namespace LogicUnity.CrossRepo
 

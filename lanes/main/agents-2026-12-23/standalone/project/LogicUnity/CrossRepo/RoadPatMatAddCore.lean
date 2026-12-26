@@ -5,13 +5,10 @@ import LogicUnity.CrossRepo.RoadPatMatAddStep
 import LogicUnity.CrossRepo.RoadPatMatVal
 import Proofs.N61.CoreBridge
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # RoadPatMatAddCore
 
-# Standard matrices with n+1 rows and the core of the additive patterns of order n
-
-`type_std_le_core`: for `n ≥ 1` the standard Bashicu matrices with `n+1` rows have order type at most
-`canonicalCoreType n true`, the order type of the core of the relations `≤₁, …, ≤ₙ` with addition.
-The value of a matrix is the least last value of its realizations; `signed_core_copy` puts it into the core.
+12 of the 14 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.CrossRepo.PatMat.Add:
+`T_intro`, `addVal`, `addVal_spec`, `addVal_le`, `addVal_expand`, `addVal_lt`, `type_std_le_core`.
 -/
 
 namespace LogicUnity.CrossRepo.PatMat.Add
@@ -133,8 +130,6 @@ theorem rz_expand (hR : presents A true R) (h1 : A 1) (hA : ∀ k, 1 ≤ k → k
     have h2 : p < (expand M n).length := by rw [hlen]; exact hp
     rw [ent_eq h2 ⟨m, hm⟩]
     rw [List.getElem_of_eq (expand_some c n) h2, List.getElem_map, List.getElem_range, hL']
-
-/-! ### The value -/
 
 /-- The least last value of a realization; 0 for the empty matrix. -/
 noncomputable def addVal (R : Rows) (M : Mx N) : Ord :=

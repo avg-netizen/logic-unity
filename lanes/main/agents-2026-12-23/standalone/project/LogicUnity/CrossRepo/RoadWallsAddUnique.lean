@@ -3,19 +3,12 @@
 import Mathlib.Data.DFinsupp.WellFounded
 import LogicUnity.CrossRepo.RoadWallsAddTwo
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # RoadWallsAddUnique
 
-# With addition, too, minimal coverings are unique (orders 2 and 3)
-
-`lexMin_le`: `U` finite and closed under summands, `n = 2` or `3` rows. The covering of `U` that is least in the lexicographic order lies
-pointwise below all others. The proof is the one of `RoadWalls3Unique`, for the indecomposable points; the sums follow.
-
-What addition changes:
-* A point that moves occurs as a term of later sums, which then move down. A relation to a sum has row one, and is kept by betweenness.
-* Copies need not be indecomposable; at the end each place is replaced by the first term of its normal form (`tidy`).
-* In the repair, the points `s` with `r ≤₁ s` get copies cofinal below `g r`. A sum among them may have terms `t < r`, and these have places of
-  their own. So the statement that goes from `g z` to `g r` speaks of all places `u` of these terms (`RoadWallsAddTwo.Cx.Slide`). It is used once,
-  with the highest places; if the terms move down later, betweenness is enough.
+39 of the 40 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.CrossRepo.RoadWallsAddUnique.Fr:
+`LogicUnity.CrossRepo.RoadWallsAddUnique.Cve`, `LogicUnity.CrossRepo.RoadWallsAddUnique.Cv`,
+`LogicUnity.CrossRepo.RoadWallsAddUnique.Cve.row`, `LogicUnity.CrossRepo.RoadWallsAddUnique.Fr`, `cv_of_cov`,
+`cov_of_cv`, `LogicUnity.CrossRepo.RoadWallsAddUnique.least_add`.
 -/
 
 namespace LogicUnity.CrossRepo.RoadWallsAddUnique
@@ -756,8 +749,6 @@ lemma cov_of_cv {e : ι → O} (c : Cv R n η tm e) : ∃ f : O → O, ACov R n 
     rw [ef, ef]; exact c.row _ _ k k1 kn r
 
 end Fr
-
-/-! ### The theorems -/
 
 theorem exists_fr (hR : presents (· ≤ n) true R) (n2 : 2 ≤ n) (n3 : n ≤ 3) (hU : AddClosed (U : Set O)) :
     ∃ (η : Fin U.card → O) (tm : Fin U.card → List (Fin U.card)), Fr R n U η tm := by

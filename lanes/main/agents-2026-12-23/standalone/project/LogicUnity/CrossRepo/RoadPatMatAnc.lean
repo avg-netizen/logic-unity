@@ -2,14 +2,11 @@
 -- Author: Claude Opus 5.6 (co-author line of the commit).
 import LogicUnity.CrossRepo.RoadPatMatDef
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # RoadPatMatAnc
 
-# Patterns and Bashicu matrices: the ancestors of a column
-
-`Anc a k i j` (`RoadPatMatDef`): column i is an ancestor of column j for the first k rows, k = m + 1 for the m-ancestors.
-* `Anc.trans`, `Anc.lin`, **`Anc.of_prev`**: the ancestors of a column form a chain; if i is an ancestor of l for k + 1 rows, then also of each column j between them that is an ancestor of l for k rows. `anc_congr`: only the entries up to column j, in the first k rows, matter.
-* **`anc_iff_transGen`**: the m-ancestors are the parent, its parent, and so on, as in the definition of Hunter (arXiv 2307.04606, Definition 1.1).
-* **`root_some`**, **`root_none`**: `root a L N` is the greatest row below N in which L has a parent, with this parent.
+15 of the 16 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.CrossRepo.PatMat:
+`Anc.pred`, `Anc.mono`, `Anc.lt`, `Anc.min`, `Anc.trans`, `Anc.lin`, `Anc.of_prev`, `anc_congr`, `Par.anc`,
+`anc_iff_transGen`, `root_some`, `root_none`.
 -/
 
 namespace LogicUnity.CrossRepo.PatMat

@@ -2,13 +2,10 @@
 -- Author: Claude Opus 5.6 (co-author line of the commit).
 import LogicUnity.CrossRepo.RoadWallsAddCore
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # RoadCoreGenRel
 
-# Reflection inside a set of ordinals, and the comparison of two reflecting sets
-
-`H` is a set of ordinals. `Rl m S H a b` is clause 1 of `a ∞ₖ b` with all points taken in `H` (with the marks `y ≤₁ b` if `m`), `Ul S H a b` is
-clause 2. They speak of the part of `H` below `b` only. So in two sets in which the relations are given by these clauses (`Gen`), the relations
-are determined by the order type, by recursion: an isomorphism onto an initial segment (`Ini`) keeps sums (`Ini.add`) and relations (`Ini.row`).
+23 of the 24 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.CrossRepo.RoadCoreGen:
+`O`, `PCov`, `Rl`, `Cf`, `Ul`, `Cl`, `Gen`, `Ini`, `Ini.least`, `Ini.add`, `Ini.zero`, `Ini.ind`, `Ini.row`.
 -/
 
 namespace LogicUnity.CrossRepo.RoadCoreGen
@@ -47,8 +44,6 @@ structure Cl (H : Set O) : Prop where
 structure Gen (S : Rows) (H : Set O) : Prop extends Cl H where
   one : ∀ a ∈ H, ∀ b ∈ H, a < b → (S 1 a b ↔ Rl False S H a b)
   two : ∀ a ∈ H, ∀ b ∈ H, a < b → (S 2 a b ↔ Rl True S H a b ∧ Ul S H a b)
-
-/-! ### Partial isomorphisms -/
 
 /-- `r` and `r'` are isomorphisms between the parts of `H` below `b` and of `H'` below `b'`. -/
 structure PI (S : Rows) (H H' : Set O) (r r' : O → O) (b b' : O) : Prop where

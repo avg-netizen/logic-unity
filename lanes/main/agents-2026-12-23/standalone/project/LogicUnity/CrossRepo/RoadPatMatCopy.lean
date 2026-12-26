@@ -2,14 +2,11 @@
 -- Author: Claude Opus 5.6 (co-author line of the commit).
 import LogicUnity.CrossRepo.RoadPatMatAnc
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # RoadPatMatCopy
 
-# Patterns and Bashicu matrices: the ancestors after an expansion
-
-The combinatorial part of the well-ordering proof (Hunter, arXiv 2307.04606, Lemma 2.5), as laws for one infinite array, with a proof by one induction on the rows.
-* An array a, the last column C = L, the bad root r < L in the row m₀: r is an m₀-ancestor of L, `Anc a (m₀+1) r L`. `ps r L t j` = r + t·(L−r) + j: column j of the copy number t. `Ex a r L m₀` (`RoadPatMatDef`): the part before r, then all copies; the entry of row m in column j of copy t is raised by t·(a L m − a r m), if m < m₀ and r is column j or an m-ancestor of it. A[n] is the beginning of length r + (n+1)·(L−r).
-* **`copy_within`**: the ancestors inside a copy are the same in each copy. **`copy_left`**: a column before r is an ancestor of column j of copy t iff of column j of copy 0. **`copy_cross`**: if column i of copy t′ < t is an ancestor, for k rows, of column j of copy t, then k ≤ m₀, it is one of the first column of copy t, and this is column j or one of its ancestors. **`copy_root`**: for k ≤ m₀, column i of copy t is an ancestor of the first column of copy t + 1 iff r + i is one of C in a.
-* **`copy_far`**: if a column before copy t is an ancestor of column j of copy t + 1, then of column j of copy t.
+36 of the 37 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.CrossRepo.PatMat:
+`ps`, `ps_zero`, `ps_lt_same`, `ps_lt`, `ps_cases`, `ex_old`, `anc_old`, `copy_within`, `copy_left`,
+`copy_cross`, `copy_far`.
 -/
 
 namespace LogicUnity.CrossRepo.PatMat
@@ -306,8 +303,6 @@ theorem laws (k : ℕ) : Laws a r L m₀ k := by
         obtain ⟨y, l1, l2, rfl⟩ := last hx hl.lt
         have h2 := h.min (ps_lt_same.mpr l1) ((R y l2).mp hl)
         rw [ex_yes hi (up hi h.1), ex_yes l2 (up l2 ((R y l2).mp hl))] at h2 ⊢; omega
-
-/-! ### The laws, for use -/
 
 /-- **Inside a copy** the ancestors are those of the bad part in a. -/
 theorem copy_within (t : ℕ) (hi : i < L - r) (hj : j < L - r) : Anc e k (P t i) (P t j) ↔ Anc a k (r + i) (r + j) := by

@@ -3,19 +3,11 @@
 import LogicUnity.CrossRepo.RoadWallsAddPat
 import LogicUnity.CrossRepo.RoadWallsAddUniqueCore
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # RoadWallsAddPatOccurs
 
-# Every pattern of order 2 or 3 with addition occurs
-
-A pattern (`Pattern n tm P`) is given without ordinals: a finite linear order `ι`, for each point `i` the list `tm i` of its terms, and rows `P`.
-* `Arith tm`: the laws for sums. The terms are indecomposable (`tm s = [s]`) and do not increase, the order of the points is the lexicographic order
-  of the lists, and a point with at least two terms is a sum of two smaller points. `frame_iff`: these are exactly the term lists of the finite
-  sets of ordinals that are closed under summands.
-* The laws for rows are those of Carlson 2009, Definition 5.6, there for order 2.
-
-`occurs`: for `n = 2, 3` every pattern is the pattern of a finite closed set of ordinals; there is one inside the core that lies pointwise below
-all coverings of the pattern. `occurs_iff`: the laws are necessary and sufficient. For order 2 and Carlson's variant of the relations this is
-Carlson 2009 (Lemma 15.11 and section 14); a covering is found as there, on points that reflect everything later.
+21 of the 22 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.CrossRepo.RoadWallsAddPat:
+`Arith`, `Pattern`, `ind_iff`, `rk`, `rk_lt`, `frame_iff`, `frame_of_cv`, `Covers`, `covers_iff`, `occurs`,
+`pattern_of_frame`.
 -/
 
 namespace LogicUnity.CrossRepo.RoadWallsAddPat
@@ -175,8 +167,6 @@ theorem frame_of_arith (A : Arith tm) : ∃ (U : Finset O) (η : ι → O), Fram
 /-- **The laws for sums are necessary and sufficient.** -/
 theorem frame_iff : Arith tm ↔ ∃ (U : Finset O) (η : ι → O), Frame U η tm :=
   ⟨frame_of_arith, fun ⟨_, _, F⟩ => arith_of_frame F⟩
-
-/-! ### Coverings -/
 
 lemma Pattern.isPat (h : Pattern n tm P) (F : Frame U η tm) : IsPat n η P :=
   ⟨h.refl, h.tr, h.dn, h.le, h.bet, h.resp, fun r l => (ind_iff F _).2 (h.src r l), fun r l => (ind_iff F _).2 (h.trg r l)⟩

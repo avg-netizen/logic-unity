@@ -5,14 +5,12 @@ import LogicUnity.CrossRepo.RoadPatMatAddDiag
 import LogicUnity.CrossRepo.RoadWallsAddDef
 import Proofs.N61.CoreExtraction
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # RoadWallsAddHat
 
-# Coverings of finite sets with addition are given by their values on the indecomposable points
-
-`U` is a finite set of ordinals, closed under the terms of normal forms; `η : ι → O` lists it, `tm i` is the list of the
-terms of `η i`. A map `g` of the indecomposable points extends to `U` by sums (`hat g`). If each value of `g` is absorbed
-by the later ones (`Ab`), `hat g` keeps the order (`Frame.hat_lt`) and the sums (`Frame.hat_add`). An additive covering is
-the extension of its values on the indecomposable points (`Frame.cov_eq`), and `Frame.glue` gives a covering back.
+30 of the 30 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.CrossRepo.RoadWallsAddHat:
+`O`, `Ind`, `Ind.absorb`, `ind_lead`, `Ab`, `Ab.mono`, `Ab.congr`, `Ab.pos`, `Ab.lt`, `hat_le_hat`, `tri`,
+`norm`, `ACov`, `AMin`, `exists_min_below`, `Frame`, `hat`, `exists_frame`, `Frame.ab`,
+`Frame.hat_lt` and 9 more.
 -/
 
 namespace LogicUnity.CrossRepo.RoadWallsAddHat

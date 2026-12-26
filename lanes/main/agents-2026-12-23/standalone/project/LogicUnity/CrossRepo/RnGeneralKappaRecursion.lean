@@ -3,32 +3,10 @@
 import LogicUnity.CrossRepo.RnGeneralCoreHierarchy
 import LogicUnity.CrossRepo.RnHardWall
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # RnGeneralKappaRecursion
 
-# General Pure-`R_n` (`n ≥ 1`) Carlson `κ`-Enumeration, `m ≤ n` Compatibility, and `coreBoundN` Index Laws
-
-Formalizes in Lean 4 (zero `sorry`, zero `native_decide`, standard axioms only):
-
-1. **Row-1 Laws & Closure for arbitrary pure `R_n` (`n ≥ 1`):**
-   - `lawsN`, `closedN` directly from `presents (· ≤ n) false rows`.
-2. **Exact `addIsolatedTop` Successor Law (ALL `n ≥ 1`):**
-   - `canonicalValue_addIsolatedTop_eq`: `canonicalValue n (addIsolatedTop n c) = canonicalValue n c + 1`.
-   - `zero_mem_canonicalRangeN`, `add_one_mem_canonicalRangeN`.
-   - `canonicalAnswer_add_one_lt`, `canonicalAnswer_isSuccLimit`, `coreBoundN_isSuccLimit`.
-3. **General `lhValN` & `kappaValN` Enumeration (ALL `n ≥ 1`):**
-   - `lhValN`, `kappaValN`, `lhValN_strictMono`, `lhValN_zero`, `lhValN_succ`.
-   - `iSup_lhValN_eq_coreBoundN`, `iSup_kappaValN_eq_coreBoundN`.
-   - `canonical_hardWall_N`, `canonical_root_N`, `kappaValN_strictMono`, `lhValN_lt_kappaValN_of_lt`,
-     `kappaValN_le_lhValN`, `le_kappaValN`, `kappaValN_zero`, `kappaValN_succ`.
-4. **Functorial `m ≤ n` Lift Compatibility & `n = 1, 2` Landmarks:**
-   - `lhValN_eq_of_le`, `kappaValN_eq_of_le`, `lhValN_two_eq`, `kappaValN_two_eq`.
-   - `lhValN_eps0`, `kappaValN_eps0` (for all `n ≥ 2`).
-5. **`HardWallConverseN n` & Full Normal-Function Recursion / `coreBoundN` Index:**
-   - Proves `hardWallConverseN_one` and `hardWallConverseN_two` unconditionally.
-   - Proves `mem_canonicalRangeN_iff`, `kappaIndexIsoN`, `isKappaIndex_valueIndexN`,
-     `kappaValN_limit`, `iSup_lhValN_eq_kappaValN_limit`, and `isKappaIndex_coreBoundN`
-     from `HardWallConverseN n`, with unconditional instantiations at `n = 1` and `n = 2`.
-6. **`R1Calculator` `< ε₀` checks (`by decide`).**
+5 of the 67 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.CrossRepo.RnGeneralKappaRecursion:
+`canonical_hardWall_N`, `zero_mem_canonicalRangeN`.
 -/
 
 namespace LogicUnity.CrossRepo.RnGeneralKappaRecursion
@@ -46,8 +24,6 @@ open LogicUnity.CrossRepo.RnGeneralCoreHierarchy
 open scoped Ordinal
 
 private abbrev O := Ordinal.{0}
-
-/-! ### 1. General Row-1 Laws and Limit Closure -/
 
 section RowOneLaws
 
@@ -96,8 +72,6 @@ theorem canonical_hardWall_N (hn : 1 ≤ n) (hR : presents (· ≤ n) false rows
   exact (hardWall_congr_N hn (presents_canon (· ≤ n) false) hR v.1).1 hwall_n
 
 end RowOneLaws
-
-/-! ### 2. Exact `addIsolatedTop` Successor Law, `0 ∈ canonicalRange n`, and Limitness -/
 
 section SuccessorAndLimits
 

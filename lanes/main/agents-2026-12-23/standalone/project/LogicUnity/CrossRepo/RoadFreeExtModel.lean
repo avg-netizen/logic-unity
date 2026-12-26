@@ -2,8 +2,10 @@
 -- Author: Claude Opus 5.6 (co-author line of the commit).
 import LogicUnity.CrossRepo.RoadFreeExtTools
 
-/-!
-# Models on ordinals: certificates, Lemma 3, and the extension by a legal template
+/-! # RoadFreeExtModel
+
+15 of the 15 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.CrossRepo.RoadFree:
+`O`, `Leg`, `Cert`, `Mod`, `finset_bound`, `ord_wf`, `good_reflect`, `cert_sub`, `Mod.rs`, `Mod.extend`.
 -/
 
 namespace LogicUnity.CrossRepo.RoadFree

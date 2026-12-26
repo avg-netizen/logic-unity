@@ -4,15 +4,10 @@ import LogicUnity.CrossRepo.RoadPatMatAddChain
 import LogicUnity.CrossRepo.RoadWallsAddCore
 import LogicUnity.CrossRepo.RoadWallsAddUnique
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # RoadChainsTwo
 
-# Chains cover every pattern with addition
-
-`Chain R n L g`: points `g 0 < … < g L` with `g i ≤ₖ g j` for all `i < j`, `1 ≤ k ≤ n`.
-
-* `chain_cov`: a finite set, closed under summands, with fewer than `L` points has a covering below `g (L-1)`.
-* `core_lt_chain`: for orders 2 and 3 each point of the core lies below the last but one point of every long chain.
-* `core_two_lt_iff`: for order 2 the core lies below `Λ` if and only if there are chains of each finite length below `Λ`.
+4 of the 6 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.CrossRepo.RoadChainsTwo:
+`le_cov`, `core_lt_chain`.
 -/
 
 namespace LogicUnity.CrossRepo.RoadChainsTwo

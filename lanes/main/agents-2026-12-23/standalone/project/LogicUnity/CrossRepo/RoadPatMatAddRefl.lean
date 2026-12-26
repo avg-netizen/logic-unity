@@ -2,18 +2,10 @@
 -- Author: Claude Opus 5.6 (co-author line of the commit).
 import LogicUnity.CrossRepo.RoadPatMatAddDiag
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # RoadPatMatAddRefl
 
-# Copies of finite sets with the relations between sums
-
-Let `a <₁ b`. For finitely many points `u j` in `[a, b)` there are copies `u' j` in `(η, a)`, for every `η < a`, that
-keep the order and the relations `T R k`, `k ≤ N` (`copy_one`). Last terms below `a` stay, last terms `≥ a` go above
-`η`, and the relations `<` and `<ᵣ`, `2 ≤ r < N`, of points `g i < a` to the last terms are kept. If also `a <₂ c`,
-there are such copies in `(η, c)`, for every `η < c` (`copy_two`).
-
-A copy of an additively indecomposable point may be a sum. So the last term is replaced by the first term of its copy
-(`copy_of_dg`). This keeps the strict order, since `s + s' = s'` is a part of the diagram for `s < s'`. The copies of
-the points that are the left side of `<₁`, or a side of `<ᵣ` with `r ≥ 2`, are indecomposable and do not change.
+9 of the 10 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.CrossRepo.PatMat.Add:
+`Ix`, `pt`, `copy_of_dg`, `last_copy`, `Copy.all`, `pt_lt`, `rows_max`, `copy_one`.
 -/
 
 namespace LogicUnity.CrossRepo.PatMat.Add

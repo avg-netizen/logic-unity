@@ -2,19 +2,10 @@
 -- Author: Claude Opus 5.6 (co-author line of the commit).
 import LogicUnity.CrossRepo.RoadPatMatAddRefl
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # RoadPatMatAddTop
 
-# Copies below the target of a row `k ≥ 2`, with relations to the target
-
-Let `a <₁ b` and `a <ₖ c`, `k ≥ 2`. The points `p i < b` have copies below `c`, above every `η < c` (`dg_top`), and
-these also keep finitely many relations to the target: if `z l <ᵣ c` with `1 ≤ r < k` and `a ≤ᵣ p i`, then `z l <ᵣ y i`.
-The `z l` may lie above `a`, so they are not parameters.
-
-Reason: the relation `z <ᵣ top` is given inside `top` by one formula with `r` blocks (`CP_iff`), for `top = a` and for
-`top = c`. So "for all `η`, `z` with these relations to the top there is such a copy" has `k` blocks and passes from `a`
-to `c`. In `a` it follows from `a <₁ b`, since `z <ᵣ a ≤ᵣ p i`.
-
-`copy_top` is the form for the relations `T R q` between sums; for `k = 2` it contains `copy_two`.
+9 of the 9 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.CrossRepo.PatMat.Add:
+`copy_top`.
 -/
 
 namespace LogicUnity.CrossRepo.PatMat.Add

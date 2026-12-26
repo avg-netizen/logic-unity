@@ -4,12 +4,10 @@ import LogicUnity.CrossRepo.RoadPatMatHunRow
 import LogicUnity.CrossRepo.RoadPatMatVal
 import LogicUnity.CrossRepo.RoadStrengthPlain
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # RoadStrengthPlainMat
 
-# The matrices of `RoadStrengthPlain` are those of the project
-
-`up` writes a matrix with N rows as one with zeros below. `expands_up`: expansion is the same. `matIso`: the standard matrices with at most N rows, as defined in `RoadStrengthPlain`,
-are isomorphic to `PatMat.StdLt N`.
+25 of the 25 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.Strength:
+`up`, `up_eq_iff`, `below_up`, `standard_down`, `standard_up`, `matIso`, `expansionUnique`, `fromStairs`.
 -/
 
 namespace LogicUnity.Strength

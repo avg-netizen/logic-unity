@@ -2,9 +2,11 @@
 -- Author: Claude Opus 5.6 (co-author line of the commit).
 import LogicUnity.CrossRepo.RoadFreeExtUniv
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # RoadFreeExtRefl
 
-# The free extension reflects: pairs of new points, and pairs from N upwards
+23 of the 23 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.CrossRepo.RoadFree:
+`Fair`, `free_r2`, `stage_of`, `FInv`, `free_inv`, `rea_of_tmpl`, `par_finite`, `free_ins`, `Tm.tg`, `mem_tg`,
+`par_mem`, `free_ref1`, `free_ref2`, `free_up`.
 -/
 
 namespace LogicUnity.CrossRepo.RoadFree

@@ -2,17 +2,10 @@
 -- Author: Claude and GPT Sol, by the README of that repository.
 import OriginalProblems.Patterns
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # Presents
 
-# N27: the prefix relations of `OriginalProblems.Patterns.presents` exist and are unique
-
-`presents allowed additive R` defines `R k a b` by Σₖ-elementarity of the structure below `a`
-in the structure below `b`. Every atom of the defining formulas is evaluated at ordinals
-`< b` (quantified values are `< a` or `< b`, parameters are `< a`), so the definition is a
-well-founded recursion on `b`. Consequently, for every `allowed` and `additive`:
-
-* `presents_unique`: two presenting row systems agree on row `0` and on every allowed row;
-* `presents_canon`: the recursion has a solution `canon allowed additive`.
+10 of the 12 declarations of the library file are kept. Used by other files, or end theorems, in the namespace Proofs.N27:
+`presents_unique`, `canon`, `presents_canon`.
 -/
 
 namespace Proofs.N27

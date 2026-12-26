@@ -11,10 +11,11 @@ import Mathlib.SetTheory.Ordinal.Veblen
 import Mathlib.Tactic.DeriveCountable
 import Mathlib.Tactic.FinCases
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
- A converse to the mixed decoder: every nonempty list of local blocks
-is represented by a legal original numerical code, with the exact
-previously verified arithmetic minimum. -/
+/-! # MixedEncode
+
+2 of the 16 declarations of the library file are kept. Used by other files, or end theorems, in the namespace Proofs.N61:
+`bitList`, `bitList_testBit`.
+-/
 
 namespace Proofs.N61
 

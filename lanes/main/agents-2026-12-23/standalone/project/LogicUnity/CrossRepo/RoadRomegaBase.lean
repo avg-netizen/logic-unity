@@ -3,12 +3,10 @@
 import LogicUnity.CrossRepo.RoadOrderThreePlainBase
 import LogicUnity.CrossRepo.RoadRomegaPlain
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # RoadRomegaBase
 
-# The plain relations of R_ω are those of the project
-
-`le_canon`: `Romega.Le plus k`, defined with mathlib's formulas and structures, is the row `k` of the presentation `canon (fun _ => True) plus`.
-The proofs are those of `RoadOrderThreePlainBase`, with a symbol for every row.
+9 of the 9 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.Romega:
+`le_canon`.
 -/
 
 namespace LogicUnity.Romega

@@ -10,51 +10,11 @@ import Proofs.N27.Presents
 import Proofs.N61.AdditiveSuccessor
 import Proofs.N61.StrictRows
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # RnSigmaBackAndForth
 
-# General `Σ_k` Finite Back-and-Forth Characterization of `R_n` / `R_n⁺` and Wilken 2020 §21.3
-
-Formalizes unconditionally in `OriginalProblems.Patterns.presents`:
-
-1. **Finite Relational Isomorphisms (`FinIso`) & `Matrix.eval` Invariance:**
-   - `FinIso R A ad X Y f`: order-, optional-addition-, and `A`-row-preserving bijection between
-     finite sets of ordinals `X, Y : Finset O`, closed under `id`, `comp`, and `symm`.
-   - `FinIso.eval_iff`: invariance of `Matrix.eval R A ad` under `FinIso`.
-2. **General `k`-Alternation Back-and-Forth Game (`BFDown`, `BFUp`) & Unconditional Soundness:**
-   - Mutually recursive `BFDown` / `BFUp` over arbitrary depth `k : ℕ`, arbitrary `A : ℕ → Prop`
-     (finite or infinite, e.g. `R_n`, `R_n⁺`, `R_ω`, `R_ω⁺`), and either additivity flag `ad`.
-   - `row_of_BFDown`: unconditional soundness `α ≤ β → (∀ X ⊆ Iio α, BFDown k X X id) → R k α β`
-     for all `k ≥ 1` with `A k`.
-   - Exact Wilken (2020, *A glimpse of Σ₃-elementarity*, §21.3) criteria:
-     - `wilken_prop_21_11_row1` (Proposition 21.11 part 1, `R 1 α β`)
-     - `wilken_prop_21_11_row2` (Proposition 21.11 part 2, `R 2 α β`)
-     - `wilken_prop_21_14_row3` (Proposition 21.14, `R 3 α β`)
-3. **Closure of `BFDown` under Composition and Suprema (Wilken 2020 Remark, pp. 428–429):**
-   - `BFDown_trans` / `BFUp_trans` for all `k : ℕ`.
-   - `BFDown_iSup_one` and `BFDown_iSup_two` for nonempty families of targets.
-4. **Block-Bounded Back-and-Forth (`BFDown2Bounded`) & Exact `↔` Completeness for Finite `A`:**
-   - Finite atomic diagram formula `diagMatrix` for any bounded `A` (`∀ r, A r → r ≤ N`).
-   - `row1_iff_BFDown1`: exact `↔` characterization of `R 1 α β` via unbounded `BFDown 1`.
-   - `row2_iff_BFDown2Bounded`: exact `↔` characterization of `R 2 α β` via block-bounded
-     `BFDown2Bounded s t` (using finiteness of abstract atomic diagrams of fixed size `t + (s + n)`).
-5. **Wilken (2020) Lemma 21.12(1–2):**
-   - `wilken_lemma_21_12_part1`: cofinal diagram copies of `(X, Y)` inside `β`.
-   - `wilken_lemma_21_12_part2`: cofinal diagram copies of `(X, Y)` inside `α` preserving
-     `R 1 y α ↔ R 1 (f y) β`.
-6. **Wilken (2020) Theorem 21.13 via Proposition 21.11:**
-   - `pure_row_ge2_target_ge_eps_mul_omega_succ`: in every pure `presents A false R` with `A 1 ∧ A 2`,
-     every proper pair along any row `k ≥ 2` has target `≥ ε₀ * (ω + 1)`.
-   - `wilken_thm_21_13_via_bf`: direct proof of `R 2 (ε₀ * ω) (ε₀ * (ω + 1))` in every pure
-     `presents A false R` with `A 1 ∧ A 2` (`R_2`, `R_n` for `n ≥ 2`, `R_ω`) using
-     `wilken_prop_21_11_row2`.
-7. **Wilken (2020) p. 432 `<₃`-Target Chain Theorem:**
-   - `third_source_cofinal_rowTwo_chains` & `third_target_cofinal_rowTwo_chains`: whenever `R 3 α β`
-     (`α < β`), for every `m : ℕ` and every `ρ < β`, there is a strictly increasing `<₂`-chain
-     `c 0 <₂ ⋯ <₂ c m` above `ρ` below `β` with `R 1 (c m) β`.
-   - `third_source_gt_of_min_rowTwo_target` & `pure_third_source_gt_eps_mul_omega_succ`: every proper
-     `<₃`-source `α` strictly exceeds every minimal proper `<₂`-target (hence `ε₀ * (ω + 1) < α < β`
-     in every pure `R` with `A 1 ∧ A 2 ∧ A 3`).
-8. **`R1Calculator` Corroboration Below `ε₀` (`by decide`).**
+43 of the 78 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.CrossRepo.RnSigmaBackAndForth:
+`FinIso`, `FinIso.injOn`, `FinIso.lt_iff`, `BFUp`, `row1_iff_BFDown1`, `BFDown2Bounded`,
+`row2_iff_BFDown2Bounded`, `wilken_lemma_21_12_part2`.
 -/
 
 namespace LogicUnity.CrossRepo.RnSigmaBackAndForth
@@ -64,8 +24,6 @@ open Classical OriginalProblems.Patterns Ordinal Proofs.N27 Proofs.N61
 open scoped Ordinal
 
 private abbrev O := Ordinal.{0}
-
-/-! ### 1. Finite Relational Isomorphisms (`FinIso`) & `Matrix.eval` Invariance -/
 
 section FinIsoSection
 
@@ -130,8 +88,6 @@ lemma FinIso.eval_iff {R : Rows} {A : ℕ → Prop} {ad : Bool} {X Y : Finset O}
     and_congr (hf.eval_iff p hp hvw) (hf.eval_iff q hq hvw)
 
 end FinIsoSection
-
-/-! ### 2. General `k`-Alternation Back-and-Forth Game (`BFDown`, `BFUp`) & Unconditional Soundness -/
 
 section BackAndForthGame
 
@@ -956,8 +912,6 @@ theorem row2_iff_BFDown2Bounded {R : Rows} {A : ℕ → Prop} {ad : Bool} {N : �
     · simp at hlen
 
 end FiniteDiagramCompleteness
-
-/-! ### 5. Wilken (2020) Lemma 21.12(1–2): Cofinal Diagram Copies and `<₁`-Reflection -/
 
 section WilkenLemma2112
 

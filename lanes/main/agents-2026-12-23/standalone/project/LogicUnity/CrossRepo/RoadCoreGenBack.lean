@@ -4,12 +4,15 @@ import LogicUnity.CrossRepo.RoadCarlsonDef
 import LogicUnity.CrossRepo.RoadCoreGenList
 import LogicUnity.CrossRepo.RoadFreeExtCover
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # RoadCoreGenBack
 
-# From reflection of templates to reflection in a set of ordinals
-
-`K` is a structure of `RoadFree` over any linear order, `φ` an isomorphism (`Emb`) of `K` onto a set of indecomposable ordinals. If templates reflect
-in `K`, the relations reflect in the set `Im K φ` of the sums (`Emb.one`, `Emb.two`).
+38 of the 38 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.CrossRepo.RoadCoreGen.Emb:
+`LogicUnity.CrossRepo.RoadCoreGen.Emb`, `LogicUnity.CrossRepo.RoadCoreGen.Im`,
+`LogicUnity.CrossRepo.RoadCoreGen.bk`, `LogicUnity.CrossRepo.RoadCoreGen.lst`, `bk_mem`, `bk_eq`, `bk_mono`,
+`Ii`, `cl`, `mem_im`, `lst_pt`, `lst_map`, `LogicUnity.CrossRepo.RoadCoreGen.zz`,
+`LogicUnity.CrossRepo.RoadCoreGen.code`, `LogicUnity.CrossRepo.RoadCoreGen.zz_mono`,
+`LogicUnity.CrossRepo.RoadCoreGen.zz_mem`, `LogicUnity.CrossRepo.RoadCoreGen.zz_surj`,
+`LogicUnity.CrossRepo.RoadCoreGen.Dat.code_z`, `refl`.
 -/
 
 namespace LogicUnity.CrossRepo.RoadCoreGen

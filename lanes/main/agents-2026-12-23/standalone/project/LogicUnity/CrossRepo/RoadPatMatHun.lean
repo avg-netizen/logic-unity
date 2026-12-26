@@ -2,16 +2,11 @@
 -- Author: Claude Opus 5.6 (co-author line of the commit).
 import LogicUnity.CrossRepo.RoadPatMatHunRow
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # RoadPatMatHun
 
-# Hunter's standard Bashicu matrices, with any number of rows, and those with at most N rows
-
-Hunter (arXiv 2307.04606v3, Definition 1.1): an array has any number of rows; an expansion A[n] is G + B₀ + … + Bₙ "with all rows of zeroes at the bottom removed"; the set BMS is the closure of all (0…0)(1…1) with N rows, N ∈ ℕ (also N = 0, two columns without entries), under expansion.
-* `Arr`: a number of rows and a matrix with this number of rows. `rows A`: the number of rows of A without the zero rows at the bottom. **`strip A`**: A without these rows. The matrix without columns has 0 rows.
-* **`Hun`**: Hunter's set, by his clauses: `Hun.seed N` and `Hun.expand n`, with `expand` of `RoadPatMatDef` (its ancestors are Hunter's by `anc_iff_transGen`), followed by `strip`. **`HLt`**: reached by one or more such expansions, his order.
-* **`hun_iff`**: X is in Hunter's set iff it is standard in the sense of `Std` for its own number of rows and has no zero row at the bottom. **`std_iff_hun`**: a matrix with N rows is in `Std N` iff `strip` of it is in Hunter's set.
-* **`hun_rows`**: the members of Hunter's set with at most N rows are exactly the `strip A` for A in `Std N`; `strip_inj`: A is unique. **`hlt_strip`**: on matrices with N rows, `HLt` between the stripped matrices is `Lt`.
-* **`hun_le_iff`**: a member has at most N rows iff it is below (0…0)(1…1) with N + 1 rows.
+28 of the 30 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.CrossRepo.PatMat:
+`Arr`, `rows_le`, `strip`, `strip_sm`, `strip_eq`, `strip_inj`, `seed`, `Hun`, `HRed`, `HLt`, `Hun.strip`,
+`Hun.std`, `Std.hun`, `hun_rows`, `hlt_back`, `hlt_strip`, `hun_le_iff`.
 -/
 
 namespace LogicUnity.CrossRepo.PatMat

@@ -3,14 +3,10 @@
 import LogicUnity.CrossRepo.RoadPatMatHun
 import LogicUnity.CrossRepo.RoadPatMatVal
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # RoadPatMatHunWo
 
-# Hunter's standard Bashicu matrices: the well-order and its parts by rows
-
-* **`stdHun N`**: the standard matrices with N rows (`Std N`, order `StdLt N`) and the members of Hunter's set with at most N rows (order `HunLt N`) are isomorphic, by `strip`. **`type_hun`**: so they have the same order type.
-* **`hunAll_wo`**: Hunter's whole set is well-ordered by `HunAll`.
-* **`type_eq_typein`**: the part with at most N rows is the initial segment below (0…0)(1…1) with N + 1 rows. `type_mono`: so the types grow strictly with N.
-* **`type_all`**: the type of the whole set is the supremum over N of the types of `Std N`. **`type_all_le`**: it is at most the supremum of `canonicalAnswer N`, the order types of the pure patterns of resemblance of order N.
+12 of the 13 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.CrossRepo.PatMat:
+`HunAll`, `hunAll_wo`, `type_mono`, `type_all`.
 -/
 
 namespace LogicUnity.CrossRepo.PatMat

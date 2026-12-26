@@ -4,8 +4,12 @@ import Mathlib.SetTheory.Ordinal.Principal
 import Proofs.N61.IV6Levels
 import Proofs.N61.ZeroLanguage
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
- Exact one-step behaviour of the self-referential additive row one. -/
+/-! # AdditiveSuccessor
+
+5 of the 15 declarations of the library file are kept. Used by other files, or end theorems, in the namespace Proofs.N61:
+`row_reflexive`, `finite_sup_lt`, `rowOne_right_at_limit`, `rowOne_strict_principal`,
+`positive_of_strict_rowOne`.
+-/
 
 namespace Proofs.N61
 

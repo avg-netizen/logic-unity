@@ -5,28 +5,10 @@ import LogicUnity.CrossRepo.RnRow1Exactness
 import LogicUnity.CrossRepo.RnSerialCalibrationShift
 import Proofs.N61.FiniteReflection
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # RnHardWall
 
-# Universal hard walls at canonical values, limit exclusion, and σ
-
-Blueprint: `_Inbox/gemini/logic-unity/processed/2026-12-15-rn-universal-hard-wall-and-sigma-nonattainment.md`.
-Draft note: `tracks/A-reflection-algebra/notes/drafts/I1-RN-HARDWALL-draft.md`.
-
-Setting: any `presents allowed additive rows` with row one allowed and every row
-`1 ≤ k ≤ n` allowed (pure or additive, any `n`).  `HardWall` is the existing
-`RnSerialCalibration.HardWall` (row-one reach never crosses `H` from at or below it).
-
-* `hardWall_of_valueIs` (general law): the canonical value of every valid code is a hard
-  wall.  Proof: reflect the full signed diagram of an optimal cover from the far endpoint
-  of a crossing row-one edge down to its source.
-* `exists_ge_of_hardWall_lt` (general gap law): in every optimal cover, if a hard wall
-  lies strictly below the value then some non-top coordinate lies at or above it.
-* `not_valueIs_of_limit_hardWalls`: no strict limit of hard walls is a value.
-* `not_valueIs_iSup_of_strictMono`: no strict supremum of an increasing ω-sequence of
-  values is a value.
-* `iterationSup_not_valueIs`: σ = sup_n B(n) is the value of no valid finite code.
-* `no_E_continuous_value`: E-continuity with the retained finite assignments forces a
-  non-value at the next limit source.
+4 of the 11 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.CrossRepo.RnHardWall:
+`rows_refl_of_allowed`, `hardWall_of_valueIs`.
 -/
 
 namespace LogicUnity.CrossRepo.RnHardWall

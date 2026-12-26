@@ -2,16 +2,10 @@
 -- Author: no record of the author, added 2026-12-14.
 import OriginalProblems.Patterns
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # RnFiniteDiagramCap
 
-# Finite-diagram caps for every presenting R_n
-
-A positive resemblance row reflects every finite signed quantifier-free diagram
-in the available language, with parameters fixed below its source.  The pair cap
-is one instance; arbitrary finite chains give a hierarchy of threshold caps.
-
-No value for any threshold, and no correspondence with Qi ranks, is assumed or
-deduced here.  In particular a witness at the target endpoint is not below it.
+4 of the 16 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.CrossRepo.RnFiniteDiagramCap:
+`assign`, `RealizedBelow`, `finite_diagram_iff`.
 -/
 
 namespace LogicUnity.CrossRepo.RnFiniteDiagramCap

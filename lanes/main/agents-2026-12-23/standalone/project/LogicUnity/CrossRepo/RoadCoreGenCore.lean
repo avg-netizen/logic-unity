@@ -2,16 +2,10 @@
 -- Author: Claude Opus 5.6 (co-author line of the commit).
 import LogicUnity.CrossRepo.RoadCoreGenLeast
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # RoadCoreGenCore
 
-# The core of order 2 with addition, from Carlson's generated orders
-
-`Ck k` is the pattern of a chain of `k` points, `free emp (Ck k) e` its free extension by the generating rules along the list `e` of tasks. `Cx k e` is the order
-`C_k^∞`: the non-increasing lists over the set of rational numbers that name the generated indecomposables, in the lexicographic order.
-
-* `core_generated`: for a fair list, each `Cx k e` is isomorphic to an initial segment of the core of `R₂⁺`, and the core is the union of these segments.
-* `cx_wo`: `Cx k e` is well-ordered.
-* `core_type`: the type of the core is the supremum of the types of the `Cx k e`.
+15 of the 16 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.CrossRepo.RoadCoreGen:
+`Zk`, `Cx`, `val`, `core_generated`, `cx_wo`, `core_type`, `fair_ex`.
 -/
 
 namespace LogicUnity.CrossRepo.RoadCoreGen

@@ -2,17 +2,11 @@
 -- Author: Claude Opus 5.6 (co-author line of the commit).
 import LogicUnity.CrossRepo.RoadWallsAddThree
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # RoadWallsAddPat
 
-# Abstract patterns of orders 2 and 3 with addition: minimal coverings are exact
-
-A pattern of order `n` with addition is a finite closed set of ordinals `U` (listed by `η`, with terms `tm`; only its order and sums matter) together
-with abstract rows `P` on it that satisfy `IsPat`. These are the laws of Carlson 2009, Definition 5.6, there for order 2: each row is a partial
-order, contained in the one before and respecting it; a source of a proper relation is indecomposable, and so is a target from row 2 on.
-`Exact.min_exact`: a pointwise minimal covering of such a pattern in Rₙ with addition, `n = 2, 3`, adds no relation.
-
-The proof is the one of `RoadWallsAddTwo` and `RoadWallsAddThree`, which are on the rows of a set of ordinals, with `P k i j` for
-`R k (η i) (η j)`: it uses only these laws.
+87 of the 88 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.CrossRepo.RoadWallsAddPat:
+`Rel`, `RowN`, `IsPat`, `IsPat.rowN`, `rowN_of_presents`, `Cve`, `Cv`, `Cve.row`, `CMin`, `Fr`, `Fr.one`,
+`Fr.betO`, `Fr.src`, `Fr.trgP`, `Fr.tm_nil`, `Fr.ab`, `Fr.tidy`, `min_exact`.
 -/
 
 namespace LogicUnity.CrossRepo.RoadWallsAddPat

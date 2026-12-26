@@ -3,8 +3,11 @@
 import Proofs.N27.Presents
 import Proofs.N61.Reflection
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
- Every finite pattern has a least attainable last point in the canonical rows. -/
+/-! # Minima
+
+9 of the 10 declarations of the library file are kept. Used by other files, or end theorems, in the namespace Proofs.N61:
+`canonicalValue`, `canonicalValue_spec`.
+-/
 
 namespace Proofs.N61
 

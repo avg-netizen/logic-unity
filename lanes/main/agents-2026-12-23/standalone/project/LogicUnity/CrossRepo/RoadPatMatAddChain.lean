@@ -2,18 +2,10 @@
 -- Author: Claude Opus 5.6 (co-author line of the commit).
 import LogicUnity.CrossRepo.RoadPatMatAddCore
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # RoadPatMatAddChain
 
-# Chains and the core of the additive patterns, for every reading of "core"
-
-A chain of order `n` is a sequence `g 0 < g 1 < … < g L` with `g i ≤ₖ g j` for all `i < j` and `1 ≤ k ≤ n`. In the
-relations with addition, the points of a chain before the last one realize every matrix with at most `n+1` rows and
-at most `L` columns (`rz_of_chain`). So the value of each such matrix is at most `g (L-1)`.
-
-Hence, if a set `C` of ordinals contains a chain of each finite length and lies below `Λ`, then the standard matrices
-with `n+1` rows have order type at most `Λ` (`type_std_le_of_chains`). It does not matter how `C` is defined: minimal
-or least copies, among all finite sets or only among those closed under summands. `openCore` is the core with
-minimal copies among all finite sets, `sourceCore` the one with closed sets; both contain the chains.
+9 of the 12 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.CrossRepo.PatMat.Add:
+`Chain`, `type_std_le_of_chains`, `exists_chain`, `openCore`, `openCore_chains`.
 -/
 
 namespace LogicUnity.CrossRepo.PatMat.Add
@@ -101,8 +93,6 @@ theorem chains_of_copies (hR : presents (· ≤ n) true R) {C : Set Ord}
     · simp only [dif_pos (show i < L + 1 by omega), dif_pos (show j < L + 1 by omega)]
       exact ⟨g1 h, fun k _ k2 => g2 k k2 _ _ ((he i j h (by omega)).2 k (by omega) k2)⟩
     · simp only [dif_pos (show i < L + 1 by omega)]; exact g3 _
-
-/-! ### The two cores -/
 
 /-- The core with minimal copies among **all** finite sets, not only among those closed under summands. -/
 def openCore (n : ℕ) (R : Rows) : Set Ord :=

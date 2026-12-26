@@ -2,9 +2,11 @@
 -- Author: Claude Opus 5.6 (co-author line of the commit).
 import LogicUnity.CrossRepo.RoadFreeExtModel
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # RoadFreeExtChain
 
-# Lemma 2, unions of models, and chains of models in a class
+18 of the 18 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.CrossRepo.RoadFree:
+`Clo.sub`, `Rea.sub_up`, `Leg.down`, `pt`, `pt_par`, `pt_leg`, `fair_chain`, `lim`, `rs_part`, `chain_sub`,
+`lim_sub`, `lim_mod`.
 -/
 
 namespace LogicUnity.CrossRepo.RoadFree

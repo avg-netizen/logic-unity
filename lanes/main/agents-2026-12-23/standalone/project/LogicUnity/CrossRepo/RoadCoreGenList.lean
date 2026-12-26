@@ -3,13 +3,12 @@
 import LogicUnity.CrossRepo.RoadCoreGenRel
 import LogicUnity.CrossRepo.RoadFreeExtLaws
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # RoadCoreGenList
 
-# Ordinals as sums of lists of indecomposables
-
-The points of `RoadFree.Str` are non-increasing lists over a linear order of indecomposables. Here the order is that of the ordinals: `nf x` is the
-list of the terms of `x`, `lift φ` the extension by sums of a map `φ` of the indecomposables. `strOf S H` is the structure of the relations `S` on the
-indecomposables of a set `H`.
+44 of the 45 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.CrossRepo.RoadCoreGen:
+`IS`, `sum_lt_ind`, `le_sum`, `sum_lt_sum`, `sum_lt_iff`, `nf`, `nf_pt`, `nf_sum`, `nf_eq`, `nf_ind`,
+`nf_lt_iff`, `nf_le`, `nf_mem`, `lift`, `lift_ind`, `lift_congr`, `Good₁`, `lift_lt`, `nf_lift`,
+`lift_acov` and 15 more.
 -/
 
 namespace LogicUnity.CrossRepo.RoadCoreGen
@@ -218,8 +217,6 @@ lemma acov_lift (hZ : AddClosed (Z : Set O)) (c : ACov S n Z h) : ∀ x ∈ Z, h
     obtain ⟨a, ha, b, hb, l1, l2, e⟩ := hZ x hx (split h0 hi)
     have m : ∀ x ∈ Z, ∀ e ∈ nf x, e ∈ {e | e ∈ Z ∧ Ind e} := fun x hx e he => ⟨nf_mem hZ hx e he, (nf_pt x).1 e he⟩
     rw [← c.add a ha b hb x hx e, ← e, lift_add (good_of_acov c) (m a ha) (m b hb), ← ih a l1 ha, ← ih b l2 hb]
-
-/-! ### Finite closed sets from lists -/
 
 /-- The terms of a list and the sums of its ends. -/
 noncomputable def cls : List O → Finset O

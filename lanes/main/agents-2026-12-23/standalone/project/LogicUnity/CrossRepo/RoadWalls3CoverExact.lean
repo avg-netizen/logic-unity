@@ -4,20 +4,10 @@ import LogicUnity.CrossRepo.RoadWallsDef
 import LogicUnity.CrossRepo.Walls3CoverRepair
 import LogicUnity.CrossRepo.Walls3GeneralCofinalReflection
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # RoadWalls3CoverExact
 
-# In pure R₃ a minimal covering adds no relation, and every hard wall below the core is a value
-
-`Walls3CoverRepair` proves this for the rows one and two (every height), and for row three except for one crossing.
-Here the case of row three is closed (`row_three_exact`, `minimal_exact`), so `HardWallConverseN 3` holds (`walls3`).
-
-Let `f` be a minimal covering of the finite set `U`, `a ≤₂ b`, not `a ≤₃ b`, but `f a ≤₃ f b`, `b` least for `a`.
-Write `I = U ∩ [a, b)`, and call `y > b` *bound* if `b ≤₁ y` and `a ≤₃ y`. The bound points are the only ones that cannot
-stay where they are when `I` moves below `f a`: `fill` puts them, with all points above them for `≤₁`, just below their
-old place. For that a statement `Phi` with two blocks must hold for the new places of `I` in the ordinals below `f a`.
-It holds for `f I` in the ordinals below `f b`, as long as `b ≤₁` some point above the moved ones. So either `I` moves
-down, or (if `f a` or a bound point reaches further) a statement with three blocks goes up from `f a` to `f b` and moves
-the points from `b` on below `f b`.
+42 of the 43 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.CrossRepo.RoadWalls3CoverExact:
+`minimal_exact`.
 -/
 
 namespace LogicUnity.CrossRepo.RoadWalls3CoverExact

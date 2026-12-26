@@ -3,13 +3,10 @@
 import LogicUnity.CrossRepo.RoadCoreTwoPlainRec
 import LogicUnity.CrossRepo.RoadFreeExtMain
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # RoadCoreTwoPlainCount
 
-# The program's points are well-ordered: the short way, for the count
-
-`points_wf`: the points that the program of `RoadCoreTwoPlain` generates from k points are well-ordered. The proof uses only two things: a model with a chain of k good points
-(`RoadFree.chains`), and the extension of coverings (`sq_cov`). It does not use that every possible step is carried out, nor reflection among the generated points, nor the free
-extension of `RoadFreeExt*`. This is the form that `lanes/main/agents-2026-12-23/count-program/NOTE.md` counts in Π¹₂-CA₀.
+4 of the 4 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.CoreTwo:
+`points_wf`.
 -/
 
 namespace LogicUnity.CoreTwo

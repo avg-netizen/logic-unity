@@ -2,9 +2,10 @@
 -- Author: Claude Opus 5.6 (co-author line of the commit).
 import LogicUnity.CrossRepo.RoadFreeExtChain
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # RoadFreeExtClass
 
-# The class of extensions, agreement, and the limit N_i (section 2.4)
+14 of the 16 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.CrossRepo.RoadFree:
+`Kl`, `Agr`, `Star`, `exists_limit`, `exists_agr`.
 -/
 
 namespace LogicUnity.CrossRepo.RoadFree

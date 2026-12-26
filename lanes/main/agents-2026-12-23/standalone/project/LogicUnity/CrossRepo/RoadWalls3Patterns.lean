@@ -2,18 +2,11 @@
 -- Author: Claude Opus 5.6 (co-author line of the commit).
 import LogicUnity.CrossRepo.RoadWalls3Values
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # RoadWalls3Patterns
 
-# Order 3: a minimal covering of an abstract pattern is exact, and every pattern of order 3 occurs in pure R₃
-
-`RoadWalls3CoverExact.minimal_exact` is about finite sets of ordinals. Its proof uses of the finite set only the laws of a
-pattern (`Row3`, `Laws`: reflexive, transitive, each row contained in the one before, coherence). Here it is carried out for
-any finite linear order `ι` with rows `P` that satisfy these laws (`min_exact`). Hence below every covering of a pattern of
-order 3 there is an exact one (`exists_exact_below`), and every pattern of order 3 is the pattern of a finite set of ordinals
-below the supremum of the core (`pattern_occurs`). Whether the exact minimal copy is unique is not decided here.
-`hardWall_iff_top`: the ordinals that no `≤₁` passes are the largest points of the isominimal sets.
-The part on row three (`Spur`) is the text of `RoadWalls3CoverExact` with `P k i j` for `R k (η i) (η j)`. The rows one and two
-(`one`, `two`) are done with the same tools; the first new target `b` is the only choice, no crossing is needed.
+62 of the 62 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.CrossRepo.RoadWalls3Patterns:
+`Rel`, `Row3`, `Laws`, `Cov`, `Min`, `Good`, `min_exact`, `row3_of_presents`, `rows`, `row3_rows`,
+`laws_rows`, `pattern_occurs`, `hardWall_iff_top`.
 -/
 
 namespace LogicUnity.CrossRepo.RoadWalls3Patterns

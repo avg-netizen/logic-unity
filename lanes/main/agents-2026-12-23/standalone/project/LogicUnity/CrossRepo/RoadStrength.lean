@@ -10,18 +10,10 @@ import Mathlib.SetTheory.Ordinal.Veblen
 import Mathlib.Tactic
 import Proofs.N61.Reflection
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # RoadStrength
 
-# Patterns of order N against matrices with N rows
-
-`κ_N = canonicalAnswer N` is the order type of the values of the pure patterns of order `N`, `τ_N = type (StdLt N)` that of
-the standard matrices with `N` rows; `τ_N ≤ κ_N` is `type_std_le`.
-
-* `exists_matrix`: every pattern of order `N` is the pattern of ancestors of a matrix with `N` rows, standard or not: the
-  entry in row `r` is the number of points that are `≤ᵣ₊₁` this one. So the values are those of all matrices (`exists_val`).
-* **`answer_eq_iff`**: `κ_N = τ_N` iff for each `k` the number of the value of `(0…0)(1…1)…(k…k)` is less than `τ_N`.
-* `exact_label`, `label_lt`, `label_order`: for three rows each matrix has a least stable label, it is an exact copy of its pattern of
-  ancestors, and on standard matrices its last value follows the order of the matrices.
+1 of the 29 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.CrossRepo.RoadStrength:
+`exists_chain`.
 -/
 
 namespace LogicUnity.CrossRepo.RoadStrength
@@ -31,8 +23,6 @@ open Classical OriginalProblems.Patterns Ordinal
 open Proofs.N61
 
 variable {N c k r i j l x : ℕ}
-
-/-! ### Three rows: the least stable label is an exact copy -/
 
 section Three
 

@@ -3,8 +3,11 @@
 import Proofs.N27.Presents
 import Proofs.N61.CoreExtraction
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
- A non-junk specialization of the source core interface, with the exact remaining identification. -/
+/-! # CoreBridge
+
+5 of the 8 declarations of the library file are kept. Used by other files, or end theorems, in the namespace Proofs.N61:
+`ordSet_has_orderType`, `canonicalCore`, `canonicalCoreType`, `canonicalCore_orderIso`.
+-/
 
 namespace Proofs.N61
 

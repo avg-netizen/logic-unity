@@ -2,16 +2,10 @@
 -- Author: Claude Opus 5.6 (co-author line of the commit).
 import LogicUnity.CrossRepo.RoadWalls3Unique
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # RoadWalls3UniqueCore
 
-# Consequences of the uniqueness of minimal coverings for order 3
-
-* `unique_three`: two minimal coverings of a finite set of ordinals in pure R₃ agree;
-* `isoCopy_three`: every finite set has an isomorphic copy that lies pointwise below all its coverings (Carlson's theorem for order 3);
-* `isominimal_iff_tight`: if no covering makes a finite set smaller, then every covering lies above it;
-* `core_eq_isoCore`: the core is the union of the isominimal sets;
-* `pattern_least`: every pattern of order 3 has exactly one isominimal set of its form, the pointwise least covering;
-* `pattern_least_rows`: this set is also the least covering for the rows one to three of every pure Rₙ, `n ≥ 3`, with the same relations there.
+7 of the 12 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.CrossRepo.RoadWalls3Unique:
+`least_three`, `pattern_least`.
 -/
 
 namespace LogicUnity.CrossRepo.RoadWalls3Unique

@@ -2,9 +2,12 @@
 -- Author: Claude Opus 5.6 (co-author line of the commit).
 import LogicUnity.CrossRepo.RoadFreeExtLaws
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # RoadFreeExtCover
 
-# Coverings of an insertion; the template of a finite set; reflection
+32 of the 32 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.CrossRepo.RoadFree:
+`Cov`, `map_ev`, `ins_cov`, `ins_r1_old`, `ins_r2_old`, `ins_r1_new`, `ins_r2_new`, `ins_rea`, `ins_mark`,
+`tmpl`, `mem_tmpl1`, `mem_tmpl2`, `mem_tmplx`, `tmpl_par`, `tmpl_rea`, `tmpl_clo`, `tmpl_r1`, `Bel`, `Cop`,
+`Cof` and 12 more.
 -/
 
 namespace LogicUnity.CrossRepo.RoadFree

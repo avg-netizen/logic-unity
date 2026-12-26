@@ -2,8 +2,10 @@
 -- Author: Claude Opus 5.6 (co-author line of the commit).
 import LogicUnity.CrossRepo.RoadFreeExtMove
 
-/-!
-# Lemma 1, first half: coverings extend over the free extension
+/-! # RoadFreeExtUniv
+
+14 of the 14 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.CrossRepo.RoadFree:
+`Tgt`, `Cv`, `Rea.up`, `run_mono`, `free_cov`.
 -/
 
 namespace LogicUnity.CrossRepo.RoadFree

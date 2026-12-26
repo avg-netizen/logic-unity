@@ -2,8 +2,10 @@
 -- Author: Claude Opus 5.6 (co-author line of the commit).
 import LogicUnity.CrossRepo.RoadFreeExtRefl
 
-/-!
-# Upward reflection from N, legal templates, and Lemma 1
+/-! # RoadFreeExtReal
+
+10 of the 11 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.CrossRepo.RoadFree:
+`cof_full`, `free_up_old`, `Sub`, `Real`, `Legal`, `legal_of_real`.
 -/
 
 namespace LogicUnity.CrossRepo.RoadFree
@@ -13,8 +15,6 @@ open Set
 universe u
 
 variable {A : Type u} [LinearOrder A]
-
-/-! ## A template with cofinal copies has a closed one -/
 
 theorem cof_full {K : Str A} (hK : Laws K) {P : Tm A} {c : A} (hPc : ∀ x, P.Par x → x < c)
     (hco : Cof K P c) : ∃ (y : Fin P.n → A) (F : Finset A), (∀ x ∈ F, x ∈ K.E ∧ x < c) ∧

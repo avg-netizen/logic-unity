@@ -2,11 +2,11 @@
 -- Author: Dot (producer in our notes).
 import LogicUnity.CrossRepo.RnSignedWallLemma
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
- At an attaining positive tuple, add all the true edges to the
-demand. This produces a valid original pattern code and preserves its
-least top. No finite signed table is presumed to have an exact positive
-cover. -/
+/-! # DotWallsPositiveCode
+
+7 of the 10 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.CrossRepo.DotWallsPositiveCode:
+`posMinSet_eq_canonicalRange`.
+-/
 
 namespace LogicUnity.CrossRepo.DotWallsPositiveCode
 

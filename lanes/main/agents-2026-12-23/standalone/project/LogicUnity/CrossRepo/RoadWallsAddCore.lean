@@ -2,19 +2,11 @@
 -- Author: Claude Opus 5.6 (co-author line of the commit).
 import LogicUnity.CrossRepo.RoadWallsAddThree
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # RoadWallsAddCore
 
-# Hard walls and the core, with addition
-
-`V` is a least set (`MinSet`) if it is finite, closed under summands, and no covering of `V` lies below it. The core (`Core`)
-consists of the points of least sets, the values (`Value`) are their largest points.
-
-* `value_iff`: a value is the same as a hard wall in the core. Every number of rows.
-* `add_wall`: if `κ` is a hard wall, `κ + x` is a hard wall for every `x < κ`.
-* `walls_are_values_iff`: the hard walls below the supremum of the core are the values if and only if the core has no gap.
-* `gap_wall`: from a gap `x` of the core, a hard wall below a point of the core that is no value.
-* `core_eq`, `core_eq_two`: for orders 3 and 2 this core is `sourceCore`, the one by isomorphic copies (uses `minimal_exact_add`).
-* `exists_copy`: for order 3, below every covering there is an isomorphic copy inside the core.
+24 of the 29 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.CrossRepo.RoadWallsAddCore:
+`MinSet`, `Core`, `Value`, `cov_id`, `cov_sub`, `MinSet.fix`, `split`, `Ind.not_split`, `minSet_union`,
+`exists_fin_frame`, `gap_wall`, `Exact`, `add_iff`, `core_eq_of_exact`, `core_eq_two`, `image_minSet`.
 -/
 
 namespace LogicUnity.CrossRepo.RoadWallsAddCore
@@ -268,8 +260,6 @@ theorem gap_wall (hR : presents (· ≤ n) true R) (h1 : 1 ≤ n) {x c : O} (hc 
   have xκ := xc.trans h2
   exact ⟨κ, h3, h4, xκ, add_wall hR h1 (h4.wall hR h1) xκ, fun h => hx (core_rest h3 xκ h.core), κ', h7.core,
     h6.2 h5 (xκ.trans h5)⟩
-
-/-! ### Comparison with the core by isomorphic copies -/
 
 /-- Minimal coverings add no relation. -/
 def Exact (R : Rows) (n : ℕ) : Prop := ∀ (U : Finset O) (f : O → O), AddClosed (U : Set O) → AMin R n U f →

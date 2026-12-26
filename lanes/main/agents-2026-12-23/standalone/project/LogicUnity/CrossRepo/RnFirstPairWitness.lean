@@ -8,25 +8,10 @@ import Mathlib.SetTheory.Ordinal.Veblen
 import Mathlib.Tactic
 import OriginalProblems.Patterns
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # RnFirstPairWitness
 
-# The actual pure-R₂ first pair: `ε₀·ω <₂ ε₀·(ω+1)`
-
-Under `presents (· ≤ 2) false rows` alone,
-
-  `rows 2 (ε₀·ω) (ε₀·ω + ε₀)`.
-
-Below `ε₀·(ω+1)` row two is diagonal (sharp target bound), so the defining
-Σ₂-equivalence reduces to the pure-R₁ language. There, Σ₀ and Σ₁ follow from
-`ε₀·ω ≤₁ ε₀·ω+ε₀`, and Σ₂ is a two-sided back-and-forth: the top block
-`[ε₀·ω, ε₀·ω+ε₀)` is exchanged with a finite block `[ε₀·M, ε₀·(M+1))` above
-all relevant lower points, and conversely arbitrary universal witnesses in
-`[ε₀·N, ε₀·ω)` are folded into the top block by ε₀-universality.
-Crossing edges are controlled by the epsilon-block periodicity laws.
-
-Corollaries: a proper pair exists, the canonical first coordinates are
-exactly `ε₀·ω` and `ε₀·(ω+1)`, and every finite ordinary Candidate A
-wrapper is calibrated, with no remaining numerical premise.
+1 of the 25 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.CrossRepo.RnFirstPairWitness:
+`push`.
 -/
 
 namespace LogicUnity.CrossRepo.RnFirstPairWitness

@@ -3,8 +3,11 @@
 import Mathlib.SetTheory.Ordinal.Principal
 import OriginalProblems.Patterns
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
- Ordinal arithmetic for the short-tail computation of the additive row one. -/
+/-! # AdditiveDivision
+
+1 of the 11 declarations of the library file are kept. Used by other files, or end theorems, in the namespace Proofs.N61:
+`limit_of_cofinal_above`.
+-/
 
 namespace Proofs.N61
 

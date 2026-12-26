@@ -2,18 +2,10 @@
 -- Author: Claude Opus 5.6 (co-author line of the commit).
 import LogicUnity.CrossRepo.RoadWallsAddCore
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # RoadCarlsonDef
 
-# Carlson's Definition 5.3 (*Patterns of resemblance of order 2*, 2009)
-
-`a ∞₁ b` and `a ∞₂ b` for the ordinals with `0`, `+`, `≤` and two relations `S 1`, `S 2`; the universe may be all ordinals or an ordinal closed
-under `+`, since only points below `b` and `S 1 · b` occur.
-
-* `Covers`: covering of a finite structure (Definition 5.2). `Inf₁`, `Inf₂`: the definition as printed.
-* `Refl₁`, `Refl₂`, `Up`: the same with the covering as a map; `inf₁_iff`, `inf₂_iff`.
-
-One word differs from the print: clause 2 for `k = 2` ends there with "cofinally many closed subsets `Y` below `b` such that `X ∪ Y` is closed".
-Here `Y` is finite and `X ∪ Y` closed, as in the premise of the clause and in his proofs. See `not_literal`.
+11 of the 22 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.CrossRepo.RoadCarlson:
+`O`, `Covers`, `Cof`, `Up`, `Rf`, `zero_iff`, `covers_iff`, `acov_two`, `acov_zero`, `fix`.
 -/
 
 namespace LogicUnity.CrossRepo.RoadCarlson
@@ -41,8 +33,6 @@ def Up (S : Rows) (a b : O) : Prop := ∀ (X Z : Finset O) (T : Rows), (∀ x �
 def Rf (m : Prop) (S : Rows) (a b : O) : Prop := a ≤ b ∧ ∀ X Y : Finset O, (∀ x ∈ X, x < a) → (∀ y ∈ Y, a ≤ y ∧ y < b) →
   AddClosed ((X ∪ Y : Finset O) : Set O) → ∃ h : O → O, ACov S 2 (X ∪ Y) h ∧ (∀ x ∈ X, h x = x) ∧
     ∀ y ∈ Y, (∀ x ∈ X, x < h y) ∧ h y < a ∧ (m → S 1 y b → S 1 (h y) a)
-
-/-! ### Coverings as maps -/
 
 lemma zero_iff (hZ : AddClosed (Z : Set O)) (c : ACov S n Z h) {x : O} (hx : x ∈ Z) : h x = 0 ↔ x = 0 := by
   have := add_iff hZ c hx hx hx

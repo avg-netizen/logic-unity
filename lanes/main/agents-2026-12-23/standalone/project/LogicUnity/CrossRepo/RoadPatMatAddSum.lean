@@ -2,17 +2,12 @@
 -- Author: Claude Opus 5.6 (co-author line of the commit).
 import LogicUnity.CrossRepo.RnAdditiveComponents
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # RoadPatMatAddSum
 
-# Last terms, leading terms, and the relations between sums
-
-`last y` is the last term of the normal form of `y`: the least nonzero `s` with `d + s = y`. `lead y` is the first one.
-For `x < y` the relation `T R 1 x y` says `last x <₁ last x + (y - x)`; `T R 2` adds `last x < last y`; `T R (k+1)` for
-`k ≥ 2` adds `last x <ₖ last y` to `T R 2`. If `x = d + s` with `s = last x` and `y = d + v`, then `last x + (y - x) = v` (`T_one_iff`).
-
-* `T_shift` (S): `T R k (d + u) (d + u') ↔ T R k u u'`, for all `d` and `u ≠ 0`.
-* `T_between` (I): `T R 1 x z` and `x < y ≤ z` give `T R 1 x y`.
-* `lt_lead`: `x + y = y`, `y ≠ 0` give `x < lead y`.
+26 of the 28 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.CrossRepo.PatMat.Add:
+`last`, `lead`, `last_ne`, `last_split`, `last_le`, `last_principal`, `last_add`, `last_of_principal`,
+`last_sum`, `lead_principal`, `lead_pos`, `lead_le`, `lead_of_principal`, `lt_lead`, `T`, `T_zero_def`,
+`T_one_def`, `T_two_def`, `T_three_def`, `T_lt` and 4 more.
 -/
 
 namespace LogicUnity.CrossRepo.PatMat.Add
@@ -114,8 +109,6 @@ theorem lt_lead {x y : Ord} (h : y ≠ 0) (e : x + y = y) : x < lead y := by
   obtain ⟨c, hc, hyc⟩ := (lt_mul_iff_of_isSuccLimit isSuccLimit_omega0).1 h3
   obtain ⟨n, rfl⟩ := lt_omega0.1 hc
   exact (hyc.trans_le le_self_add).not_ge (h2 n)
-
-/-! ### The relations -/
 
 /-- The order (`k = 0`) and the relations of the rows `1, 2, 3, …`. -/
 def T (R : Rows) : ℕ → Ord → Ord → Prop

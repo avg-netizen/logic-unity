@@ -3,17 +3,10 @@
 import LogicUnity.CrossRepo.RoadPatMatRefl
 import LogicUnity.CrossRepo.RoadPatMatStd
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # RoadPatMatVal
 
-# The patterns of resemblance of order N reach the Bashicu matrices with N rows
-
-Column `i` of a matrix is point `i` of a pattern, and `i ≤ₖ j` for `1 ≤ k ≤ N` iff `i = j` or column `i` is a
-`(k-1)`-ancestor of column `j`. `val A` is the value of this pattern with an isolated point on top.
-
-* `cov_expand`: in every presentation with the rows `1, …, N`, a covering of `A` whose last value is `β` gives one of
-  `expand A n` below `β`.
-* `val_lt : Lt A B → val A < val B`; `lt_wf`: expansion of matrices with `N` rows ends, for all matrices.
-* `type_std_le : type of the standard matrices with N rows ≤ canonicalAnswer N`.
+20 of the 23 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.CrossRepo.PatMat:
+`CovF`, `val`, `Rw`, `exists_cov`, `val_le`, `val_expand_lt`, `lt_wf`, `StdLt`, `stdLt_wo`.
 -/
 
 namespace LogicUnity.CrossRepo.PatMat
@@ -174,8 +167,6 @@ theorem cov_expand (hR : presents A b R) (hA : ∀ k, 1 ≤ k → k ≤ N → A 
           rw [this]
       exact h3.trans_lt (e ▸ hf.1 _ _ (by omega) (Nat.lt_succ_self L))
 
-/-! ### The value of a matrix -/
-
 /-- The pattern of `M`, with an isolated point on top. -/
 def code (M : Mx N) : ℕ :=
   encodeMatrix N (M.length + 1) (fun k i j => decide (i = j ∨ (j < M.length ∧ Anc (ent M) k i j)))
@@ -297,8 +288,6 @@ theorem val_lt {M M' : Mx N} (h : Lt M M') : val M < val M' := by
 /-- **Expansion ends:** for all matrices with `N` rows, standard or not, and all choices of the numbers `n`. -/
 theorem lt_wf (N : ℕ) : WellFounded (@Lt N) :=
   Subrelation.wf (fun h => val_lt h) (InvImage.wf val wellFounded_lt)
-
-/-! ### The end theorem -/
 
 /-- The standard matrices with `N` rows, ordered by expansion (equivalently, by `std_lt_iff`, lexicographically). -/
 def StdLt (N : ℕ) (M M' : {M : Mx N // Std N M}) : Prop := Lt M.1 M'.1

@@ -3,8 +3,12 @@
 import Mathlib.SetTheory.Ordinal.Principal
 import OriginalProblems.Patterns
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
- Exact finite signed diagrams for one-block reflection in the frozen languages. -/
+/-! # FiniteReflection
+
+10 of the 21 declarations of the library file are kept. Used by other files, or end theorems, in the namespace Proofs.N61:
+`atomList`, `atomList_scope`, `mem_atomList_le`, `mem_atomList_row`, `andMatrix`, `andMatrix_scope`,
+`andMatrix_eval`, `signedLit`, `signedLit_scope`, `signedLit_eval`.
+-/
 
 namespace Proofs.N61
 

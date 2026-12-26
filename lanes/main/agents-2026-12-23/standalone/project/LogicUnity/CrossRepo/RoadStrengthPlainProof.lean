@@ -4,12 +4,11 @@ import LogicUnity.CrossRepo.RoadChainsTwo
 import LogicUnity.CrossRepo.RoadOrderThreePlainSets
 import LogicUnity.CrossRepo.RoadStrengthPlainMat
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # RoadStrengthPlainProof
 
-# The plain statements on Bashicu matrices and the core of Rₙ with addition: proofs
-
-`strength : Results`. Bridges from the definitions of `RoadStrengthPlain` to the theorems of the project. New are two points: `addVal_mem_cov`, the value of a matrix lies also in the core by
-coverings, a subset of the core; and `core_eq`, the core of Carlson 2009 as stated in `RoadOrderThreePlain` is `canonicalCore n true`, for every n.
+27 of the 36 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.Strength:
+`hasType_type`, `hasType_le`, `hasType_unique`, `exists_enum`, `core_eq`, `core_type`, `types`,
+`exists_closed`, `bound`, `boundCov`, `boundLeast`, `boundChains`, `chainsInCores`, `coreBelowChains`.
 -/
 
 namespace LogicUnity.Strength

@@ -2,45 +2,10 @@
 -- Author: Gemini Web (producer in our notes).
 import LogicUnity.CrossRepo.DotWallsPositiveCode
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # Walls3IsominimalCore
 
-# General `R_n` Isominimal Core, Limit-Wall `R₁(σ, σ+1)`, and Concrete `R_3` Witnesses
-
-Target: `ROADMAP.md` Queue target `WALLS3` (`HardWallConverseN 3`, components 1, 3, 6, 9).
-
-Main results (all sorry-free, standard axioms only):
-
-1. **General `R_n` Isominimal Core (`IsCoveringN`, `IsominimalN`, `IsoCoreN`) for all `n ≥ 1`:**
-   - Closure under empty set and finite unions (`isominimalN_empty`, `isominimalN_union`),
-     uniqueness of `n`-isominimal realizations (`isominimalN_eq_of_bij`),
-     maximum lies in `PosMinSet rows n = canonicalRange n` (`isominimalN_max_mem_posMinSet`),
-     hence `IsoCoreN rows n ⊆ Set.Iio (coreBoundN n)` (`isoCoreN_subset_Iio_coreBoundN`).
-   - **Hard-wall truncation (`hardWall_mem_posMinSet_of_mem_isoCoreN`):**
-     Every hard wall `H ∈ IsoCoreN rows n` lies in `PosMinSet rows n = canonicalRange n`.
-   - **Reduction of `HardWallConverseN n` (`hardWallConverseN_of_isoCoreN`,
-     `hardWallConverseN_of_downwardClosed_cofinal`):**
-     `Set.Iio (coreBoundN n) ⊆ IsoCoreN (canon (· ≤ n) false) n` implies `HardWallConverseN n`.
-     In particular, if `IsoCoreN` is downward-closed and cofinal in `coreBoundN n`, then
-     `HardWallConverseN n` holds.
-   - **Hard-wall shift closure (`isominimalN_shift_union_of_hardWall`):**
-     Shifting any positive `n`-isominimal set `U` above a hard wall `H` witnessed by an
-     `n`-isominimal set `V` with `max V = H` yields an `n`-isominimal set `V ∪ (H + ·) '' U`.
-2. **Limit-of-Hard-Walls Reach (`rowOne_isLimitOfHardWalls_succ`):**
-   For every `n ≥ 1`, every pure `presents (· ≤ n) false rows`, and every strict limit of hard
-   walls `σ`, `rows 1 σ (σ + 1)` holds unconditionally. Corollaries:
-   `rowOne_mul_omega_succ`, `leastNonPosWall_sup_rowOne_succ`, and `leastNonPosWall_not_mem_isoCoreN`.
-3. **Concrete `R_n` & `R_3` Isominimal Witnesses:**
-   - `Iio_coreBound_subset_isoCoreN`: for every `n ≥ 2` and pure `presents (· ≤ n) false rows`,
-     `Set.Iio coreBound ⊆ IsoCoreN rows n` (lifting `RnUnmarkedCore313` across `coreBound` using
-     `IsLimitOfHardWalls rows coreBound` and hard-wall shift).
-   - `first_proper_rowN_pair_isominimal`: for every `n ≥ 1`, if `T` is the least proper row-`n`
-     target (`RowTargetsAbove rows n T`) and `a₀ < T` is the least source with `rows n a₀ T`,
-     then `0 < a₀`, `HardWall rows T`, and `IsominimalN rows n {a₀, T}`.
-   - `first_proper_rowN_mul_nat_mem_isoCoreN`: iterating hard-wall shift gives
-     `T * (k + 1) ∈ IsoCoreN rows n` and `T * k + a₀ ∈ IsoCoreN rows n` for all `k : ℕ`.
-   - `walls3_core_and_first_pair_witnesses`: combined `n = 3` summary.
-4. **`R1Calculator` `< ε₀` Verification (`by decide`):**
-   Checks `endpoint` at `ω²`, `ω² + 2`, `ω^ω`, and `ω^ω + ω + 1`.
+5 of the 42 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.CrossRepo.Walls3IsominimalCore:
+`O`, `IsCoveringN`, `IsominimalN`, `IsoCoreN`, `max_mem_posMinSet_of_topMinimal`.
 -/
 
 namespace LogicUnity.CrossRepo.Walls3IsominimalCore
@@ -56,8 +21,6 @@ open LogicUnity.CrossRepo.RnSerialCalibration (HardWall)
 open scoped Ordinal
 
 abbrev O := Ordinal.{0}
-
-/-! ### 1. General `R_n` Isominimal Core -/
 
 section IsoCore
 

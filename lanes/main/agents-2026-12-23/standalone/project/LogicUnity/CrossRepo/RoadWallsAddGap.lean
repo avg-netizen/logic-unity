@@ -6,14 +6,10 @@ import LogicUnity.CrossRepo.LevelCore
 import LogicUnity.CrossRepo.RoadPatOrdTrans
 import LogicUnity.CrossRepo.RoadWallsAddCore
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # RoadWallsAddGap
 
-# With addition, too, the core has a gap for orders n ≥ 3; so there are hard walls below it that are no values
-
-`limit_not_core`: a limit `a` of points `x ≤ₖ a` (`k ≥ 2`), without a relation of a row above `k` upwards and without one of a row above `k + 1`
-downwards, lies in no least set: one of these `x` can take the place of `a`, also in the sums. (As `RoadWalls3CoreGap.limit_not_core`.)
-`core_not_initial`: so there is a gap for every order `n ≥ 3`. `wall_not_value`: hence a hard wall below a point of the core that is no value.
-In pure R₃ the hard walls below the core bound are the values (`RoadWalls3Values`); with addition this is false.
+4 of the 5 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.CrossRepo.RoadWallsAddGap:
+`core_not_initial`, `wall_not_value`.
 -/
 
 namespace LogicUnity.CrossRepo.RoadWallsAddGap

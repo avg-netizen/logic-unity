@@ -4,11 +4,11 @@ import LogicUnity.CrossRepo.RoadCoreTwoPlain
 import LogicUnity.CrossRepo.RoadCoreTwoPlainSeq
 import LogicUnity.CrossRepo.RoadFreeExtRefl
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # RoadCoreTwoPlainRef
 
-# The generations of `RoadCoreTwoPlain`: the laws hold and all relations reflect
-
-`gen_sq`: a generation is a sequence of insertions. `gen_rfl`: in its union the laws hold, and each relation <₁ and <₂ reflects.
+41 of the 41 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.CoreTwo:
+`toSg`, `str_ext`, `allowed_below`, `step_nx`, `start_laws`, `start_fin`, `sq_of`, `gen_sq`, `U`, `u_E`,
+`u_list`, `gen_rfl`.
 -/
 
 namespace LogicUnity.CoreTwo

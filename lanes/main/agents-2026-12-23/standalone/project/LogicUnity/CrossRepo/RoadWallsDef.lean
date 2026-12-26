@@ -8,13 +8,14 @@ import Mathlib.SetTheory.Ordinal.Veblen
 import Mathlib.Tactic
 import OriginalProblems.Patterns
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # RoadWallsDef
 
-# Statements with `k` blocks of quantifiers over the ordinals below a point
-
-`Sg R n k F`: `F β v` ("`F` holds in the ordinals below `β`, of the parameters `v`") is a statement with `k` blocks of
-quantifiers, the first one existential, over the rows `1..n` of `R`. The class is closed under the usual operations, so a
-statement can be written down in ordinary form. `Sg.transfer`: if `a ≤ₖ b`, the points `a` and `b` agree on it.
+36 of the 37 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.CrossRepo.RoadWallsDef.Sg:
+`LogicUnity.CrossRepo.RoadWallsDef.O`, `LogicUnity.CrossRepo.RoadWallsDef.Stmt`,
+`LogicUnity.CrossRepo.RoadWallsDef.Sg`, `LogicUnity.CrossRepo.RoadWallsDef.Pg`, `congr`, `reindex`, `and`,
+`or`, `ex_of_pg`, `zero_not`, `up`, `all`, `imp`, `lt`, `row`, `LogicUnity.CrossRepo.RoadWallsDef.Pg.congr`,
+`LogicUnity.CrossRepo.RoadWallsDef.Pg.of_sg`, `LogicUnity.CrossRepo.RoadWallsDef.Pg.up`,
+`LogicUnity.CrossRepo.RoadWallsDef.Pg.and`, `LogicUnity.CrossRepo.RoadWallsDef.Pg.all` and 4 more.
 -/
 
 namespace LogicUnity.CrossRepo.RoadWallsDef

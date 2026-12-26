@@ -3,8 +3,11 @@
 import Proofs.N61.AdditiveDivision
 import Proofs.N61.TwoBlockReflection
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
- Strict source and target restrictions independent of the other admitted rows. -/
+/-! # StrictRows
+
+4 of the 9 declarations of the library file are kept. Used by other files, or end theorems, in the namespace Proofs.N61:
+`presented_row_le`, `presented_row_down`, `strict_row_source_isLimit`, `strict_higher_row_target_isLimit`.
+-/
 
 namespace Proofs.N61
 

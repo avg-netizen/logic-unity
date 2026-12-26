@@ -1,5 +1,5 @@
 -- Origin: logic-unity, module LogicUnity.CrossRepo.RnRowKComponents; 144 of 876 lines, cut by cut.py.
--- Author: no record of the author, added 2026-12-16.
+-- Author: Gemini Web (note A-R1136).
 import Mathlib.Computability.Halting
 import Mathlib.Computability.TuringDegree
 import Mathlib.ModelTheory.Order
@@ -7,47 +7,10 @@ import Mathlib.SetTheory.Ordinal.Notation
 import Mathlib.Tactic
 import LogicUnity.CrossRepo.R3FirstLaws
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # RnRowKComponents
 
-# RnRowKComponents: General `R_n` (`k ≥ 1`) `≤_k`-Components, Right/Left Closure, `lh_k`, Pure-`R₂` `lh₂` Calibration, and Pure-`R₃` Transfer Through `coreBound · ω^(ω·2)`
-
-Advances Carlson (2009) and Wilken (2018, 2020, 2021) structural theory unconditionally in
-`OriginalProblems.Patterns.presents`:
-
-1. **General `R_n` (`k ≥ 1`) Predecessor Linearity, Right-Closure, Left-Closure, and Trichotomy**:
-   - `rowK_preds_related`: `x ≤ y → R k x c → R k y c → R k x y` for every `k ≥ 1`.
-   - `rowK_closed_right_of_chain`: right-closure of `{y | R k x y}` along any `R (k - 1)`-chain
-     for every `k ≥ 1`.
-   - `rowOne_closed_right` and `rowTwo_closed_right`: unconditional right-closure of `{y | R 1 x y}`
-     and `{y | R 2 x y}` (no chain hypothesis required).
-   - `rowK_closed_left`: unconditional left-closedness of `{β < α | R k β α}` for every `k ≥ 1`.
-   - `exists_greatest_rowK_pred` and `rowK_pred_trichotomy`: greatest proper `<_k`-predecessor
-     and 3-way predecessor trichotomy for every `k ≥ 1`.
-
-2. **General `R_n` (`k ≥ 1`) `≤_k`-Component Partition (`MinK`, `rootK`, `CompK`) and `lh_k` (`IsLhK`)**:
-   - Exact partition of `Ord` into disjoint `≤_k`-components `CompK R k κ` (`κ ∈ MinK R k`),
-     with nested hierarchy `CompK R k (rootK R k α) ⊆ CompK R j (rootK R j α)` and
-     `rootK R j (rootK R k α) = rootK R j α` for `1 ≤ j ≤ k`.
-   - Unconditional existence and uniqueness of `lh₁` and `lh₂` whenever bounded above
-     (`exists_lh1_of_bddAbove`, `exists_lh2_of_bddAbove`, `exists_lh2_of_bddAbove_rowOne`,
-     `exists_lh2_of_lt_coreBound`, `lh2_le_lh1`, `lh2_mono_of_rowTwo`).
-
-3. **Pure-`R₂` `lh₂` & `≤₂`-Component Calibration**:
-   - `lh2_eq_self_of_min1`, `min2_of_lt_eps0`, `lh2_eq_self_of_lt_eps0`, plus `R1Calculator`
-     `< ε₀` checks (`by decide`) verifying exact `≤₁`-endpoints where `lh₂ = id`.
-   - Exact 2-element `≤₂`-components at the first pair `(ε₀·ω, ε₀·(ω+1))` and every serial pair
-     `(ε₀·(ω·k), ε₀·(ω·k+1))` (`k ≥ 1`), and explicit proof `min2_not_closed_at_limit` that
-     `MinK rows 2` is not closed at limits (`ε₀·(ω+1)` is a limit of `MinK rows 2` ordinals).
-   - Beyond-core `lh₂` calibration at `Lw = coreBound · ω^ω` (`lh₂(Lw) = Mw`) and every
-     `Lω n = coreBound · ω^(ω+n)` (`n ≥ 1`, `lh₂(Lω n) = Tω n`).
-
-4. **Pure-`R₃` Transfer Through `coreBound · ω^(ω·2)`**:
-   - `pureR3_min3_and_lh3_through_omega_mul_two`: every `α ≤ coreBound · ω^(ω·2)` is
-     `≤₃`-minimal (`MinK R 3 α`) with `IsLhK R 3 α α` (`lh₃(α) = α`).
-   - `pureR3_rowOne_succ_iff_below_omega_mul_two` and
-     `pureR3_existsUnique_tracking_decomposition_below_omega_mul_two`: upgrades
-     `RnCarlsonWilkenTracking`'s pure-`R₃` transfer of Wilken Lemma 3.2(2) and eq. (1) from
-     `coreBound · ω^ω` to `coreBound · ω^(ω·2)`.
+4 of the 63 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.CrossRepo.RnRowKComponents:
+`rowK_preds_related`, `rowK_closed_right_of_chain`.
 -/
 
 namespace LogicUnity.CrossRepo.RnRowKComponents
@@ -57,8 +20,6 @@ open Classical Ordinal OriginalProblems.Patterns Proofs.N61
 open LogicUnity.CrossRepo.R3FirstLaws (row_succ_respects rowTwo_closed)
 
 open scoped Ordinal
-
-/-! ### 1. General `R_n` (`k ≥ 1`) Predecessor Linearity, Right-Closure, and Left-Closure -/
 
 section GeneralRowK
 

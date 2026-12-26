@@ -2,12 +2,10 @@
 -- Author: Claude Opus 5.6 (co-author line of the commit).
 import LogicUnity.CrossRepo.RoadCoreTwoPlainProg
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # RoadCoreTwoPlainRec
 
-# The program is primitive recursive
-
-Rational numbers are coded by numerator and denominator (`instance : Primcodable ℚ`). Comparison, midpoints, the lexicographic order of lists, the test `Data.Can` and the
-insertion `Data.put` are primitive recursive; so is the function (k, n) ↦ `prog k tl n`, for the list `tl` of instructions (`prog_prim`).
+97 of the 97 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.CoreTwo:
+`tl`, `tl_often`, `dl`, `Fld`, `Rk`, `rkP`, `rk_iso`.
 -/
 
 namespace LogicUnity.CoreTwo

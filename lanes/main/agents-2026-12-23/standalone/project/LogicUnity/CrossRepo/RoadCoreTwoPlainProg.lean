@@ -2,12 +2,10 @@
 -- Author: Claude Opus 5.6 (co-author line of the commit).
 import LogicUnity.CrossRepo.RoadCoreTwoPlainRef
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # RoadCoreTwoPlainProg
 
-# The program gives a generation
-
-`put_step`: carrying out a possible instruction is a step by a rule. `can_of`: each allowed step is an instruction. `prog_gen`: if each instruction returns in the list, the
-stages of the program form a generation.
+25 of the 25 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.CoreTwo:
+`prog_gen`, `instrEquiv`, `list_ex`, `programGenerates`.
 -/
 
 namespace LogicUnity.CoreTwo

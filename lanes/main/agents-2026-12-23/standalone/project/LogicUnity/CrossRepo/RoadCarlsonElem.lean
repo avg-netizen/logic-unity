@@ -2,16 +2,10 @@
 -- Author: Claude Opus 5.6 (co-author line of the commit).
 import LogicUnity.CrossRepo.RoadCarlsonDef
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # RoadCarlsonElem
 
-# The elementary relations satisfy Carlson's Definition 5.3
-
-`S` presents `≤₁, ≤₂` by `Σ₁`- and `Σ₂`-elementarity, with the graph of addition.
-
-* **`inf₁_of_row`, `inf₂_of_row`**: `a ≤ₖ b` implies `a ∞ₖ b`, `k = 1, 2`.
-* **`hyp_of_presents`**: with the laws, sums, and chains of every finite length these are the hypotheses of the categoricity theorem of
-  T. J. Carlson, *Categoricity for patterns of order 2* (arXiv 1104.1686), which he states for this `S` in Corollary 0.9.
-The converse, `a ∞₂ b` implies `a ≤₂ b`, is not proved here.
+15 of the 20 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.CrossRepo.RoadCarlson:
+`rf_of_row`, `up_of_row`.
 -/
 
 namespace LogicUnity.CrossRepo.RoadCarlson

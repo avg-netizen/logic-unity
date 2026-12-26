@@ -3,9 +3,10 @@
 import Mathlib.SetTheory.Ordinal.CantorNormalForm
 import LogicUnity.CrossRepo.RnPatternWQODichotomy
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # LineagesImage
 
-# From all-row minima to actual signed coordinates at every finite order
+4 of the 8 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.CrossRepo.Lineages:
+`tripleCode`, `triple_size`, `triple_rel`, `triple_pattern`.
 -/
 
 namespace LogicUnity.CrossRepo.Lineages

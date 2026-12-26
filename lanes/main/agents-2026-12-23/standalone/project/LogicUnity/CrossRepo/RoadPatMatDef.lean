@@ -2,23 +2,10 @@
 -- Author: Claude Opus 5.6 (co-author line of the commit).
 import Mathlib.Tactic
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # RoadPatMatDef
 
-# Bashicu matrices with N rows: the definitions
-
-BM4, after Hunter (arXiv 2307.04606v3, Def. 1.1). Rows are counted from 0. An array is a function
-`a : ℕ → ℕ → ℕ` (column, row); a matrix with `N` rows is a list of columns `Fin N → ℕ`, read through `ent`.
-
-* `Par a m i j`: column `i` is the `m`-parent of column `j`: the last column before `j` with a smaller entry in
-  row `m` among the `(m-1)`-ancestors of `j` (among all columns before `j` for `m = 0`).
-* `Anc a k i j`: `i` is a `(k-1)`-ancestor of `j` (`k` = number of rows used); `Anc a 0` is `i < j`. The defining
-  clause is a direct test; that `Anc a (m+1)` is the transitive closure of `Par a m`, which is Hunter's
-  definition, is proved in `RoadPatMatAnc`.
-* `root`: the greatest row `m₀` in which the last column has a parent, with this parent `r` (the bad root).
-* `Ex a r L m₀`: the first `r` columns, then all copies of the columns `r, …, L-1`; `expand A n` is its beginning
-  with the copies `0, …, n`, and `A` without its last column if there is no root.
-* `Std N`: the matrices reached by expansions from the chains `(0…0)(1…1)…(k…k)`; `Lt`: reached by at least one
-  expansion.
+13 of the 14 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.CrossRepo.PatMat:
+`Anc`, `decAnc`, `Par`, `decPar`, `root`, `Ex`, `Mx`, `ent`, `expand`, `chain`, `Std`, `Red`, `Lt`.
 -/
 
 namespace LogicUnity.CrossRepo.PatMat

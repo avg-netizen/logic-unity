@@ -3,29 +3,11 @@
 import LogicUnity.CrossRepo.RnKappaIndex
 import Proofs.N61.StrictRows
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # RnGeneralWallShiftKappa
 
-# General Pure-`R_n` Hard-Wall Shift Isomorphism, `κ_n`-Recursion, Additivity, and `coreBoundN` Closure
-
-Formalizes unconditionally in Lean 4 against `OriginalProblems.Patterns.presents (· ≤ n) false rows`
-for **all** `n : ℕ` (`n ≥ 1`):
-
-1. **General Pure-`R_n` Language, Atomic Tables, and Type-Definability (`TblN`, `SameTypeN`, `definableN`).**
-2. **Quantifier Prefix Closure (`sigma_and_iff`, `sigma_or_iff`, `sigma_pad_zeros`, `sigma_disj_list`).**
-   Finite conjunctions and disjunctions of `sigma` prefixes of length `≤ k` collapse to a single
-   `sigma` prefix of length `≤ k` over the same bound.
-3. **General All-Row Hard-Wall Shift Isomorphism (`shift_iff_N`, `wall_shift_iso_N`).**
-   For every `n : ℕ`, every pure presentation `presents (· ≤ n) false rows`, and every hard wall `H`
-   (`Wall (rows 1) H`):
-   `∀ k ≤ n, ∀ a b, a ≤ b → (rows k (H + a) (H + b) ↔ rows k a b)`.
-   (Generalizes `RnSerialCalibration.shift_iff` from `n = 2` to arbitrary `n : ℕ`.)
-4. **General `R_n` Component & `κ`-Index Shift Laws:**
-   `hardWall_zero_N`, `wall_add_iff_of_wall_N`, `min1_add_iff_of_wall_N`, `isLh_add_iff_of_wall_N`,
-   `root_add_of_wall_N`, `minK_add_iff_of_wall_N`, `isLhK_add_iff_of_wall_N`.
-5. **General `R_n` Normal-Function `κ_n`-Recursion, Additivity, and `coreBoundN` Closure (`n ≥ 1`):**
-   - `canonicalRange_add_of_mem`, `canonicalAnswer_n_add_principal`, `coreBoundN_add_principal`.
-   - `lhValN_add`, `kappaValN_add`, `isKappaIndex_coreBoundN`.
-6. **`R1Calculator` `< ε₀` Verification (`by decide`).**
+28 of the 104 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.CrossRepo.RnGeneralWallShiftKappa:
+`Mx`, `evN`, `SameTypeN`, `rows_le_N`, `eval_congrN`, `TblN`, `tblN`, `diagN`, `diagN_scope`, `evN_diag`,
+`sameTypeN_of_tbl`, `wall_not_rows_N`.
 -/
 
 namespace LogicUnity.CrossRepo.RnGeneralWallShiftKappa
@@ -39,8 +21,6 @@ open scoped Ordinal
 private abbrev O := Ordinal.{0}
 
 abbrev Mx := OriginalProblems.Patterns.Matrix
-
-/-! ### 1. Pure-`R_n` Language, Atomic Tables, and Type-Definability -/
 
 section Language
 
@@ -213,8 +193,6 @@ theorem sameTypeN_of_tbl {N : ℕ} {u w : ℕ → O} (h : tblN rows level N u = 
   simpa [show k - 1 + 1 = k by omega] using er
 
 end Definability
-
-/-! ### 2. Hard-wall atoms for arbitrary `level` -/
 
 section ShiftAtoms
 

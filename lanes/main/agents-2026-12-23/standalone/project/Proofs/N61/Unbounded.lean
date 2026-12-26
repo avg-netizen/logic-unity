@@ -2,8 +2,11 @@
 -- Author: Claude and GPT Sol, by the README of that repository.
 import OriginalProblems.Patterns
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
- Unbounded truth for the frozen prenex pattern language, with exact finite scope. -/
+/-! # Unbounded
+
+8 of the 8 declarations of the library file are kept. Used by other files, or end theorems, in the namespace Proofs.N61:
+`prepend`, `wholeSigma`, `prepend_env`, `whole_env`, `WitnessClosed`, `reflect_sigma`.
+-/
 
 namespace Proofs.N61
 

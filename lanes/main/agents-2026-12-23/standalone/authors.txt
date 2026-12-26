@@ -1,0 +1,4 @@
+# module: author, where neither a producer line of a note nor a co-author line of a commit names one, with the place where it was found
+LogicUnity.CrossRepo.LevelCore: GPT-6.3 Astra in Codex (log of round X0015, in which the commit was made)
+LogicUnity.CrossRepo.RnRowKComponents: Gemini Web (note A-R1136)
+LogicUnity.CrossRepo.Walls3CoverRepair: Codex (head of its report of 2026-12-19)

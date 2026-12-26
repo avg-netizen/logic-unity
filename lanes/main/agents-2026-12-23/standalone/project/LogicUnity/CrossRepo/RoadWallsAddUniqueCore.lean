@@ -3,14 +3,10 @@
 import LogicUnity.CrossRepo.RoadWallsAddCore
 import LogicUnity.CrossRepo.RoadWallsAddUnique
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # RoadWallsAddUniqueCore
 
-# Isominimal copies with addition, orders 2 and 3
-
-`U` is a finite set of ordinals, closed under summands.
-* `isoCopy_add`: `U` has an isomorphic copy (rows and sums) inside the core that lies pointwise below all coverings of `U`. This is Carlson's
-  theorem on isominimal copies; for order 2 it is Carlson 2009, section 14 (for his variant of the relations), for order 3 it is new here.
-* `minSet_iff`: no covering makes `U` smaller at any point if and only if every covering lies above `U`.
+3 of the 4 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.CrossRepo.RoadWallsAddUnique:
+`isoCopy_add`.
 -/
 
 namespace LogicUnity.CrossRepo.RoadWallsAddUnique

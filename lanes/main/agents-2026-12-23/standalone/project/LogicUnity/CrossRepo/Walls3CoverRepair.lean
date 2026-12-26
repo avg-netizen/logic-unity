@@ -1,16 +1,13 @@
 -- Origin: logic-unity, module LogicUnity.CrossRepo.Walls3CoverRepair; 320 of 987 lines, cut by cut.py.
--- Author: no record of the author, added 2026-12-19.
+-- Author: Codex (head of its report of 2026-12-19).
 import LogicUnity.CrossRepo.RnSigmaBackAndForth
 import LogicUnity.CrossRepo.Walls3IsoCoreDownwardCofinal
 import Proofs.N61.RespectContinuity
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # Walls3CoverRepair
 
-# Exactness through row two in an arbitrary finite pure hierarchy
-
-A covering minimal under pointwise decreases need not be assumed least.
-The cofinal transfer between two targets of one row-two source is the
-step needed when reflection of a prefix would lose a later edge.
+15 of the 26 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.CrossRepo.Walls3CoverRepair:
+`Minimal`, `exists_minimal_below`, `exact_through_two`.
 -/
 
 namespace LogicUnity.CrossRepo.Walls3CoverRepair

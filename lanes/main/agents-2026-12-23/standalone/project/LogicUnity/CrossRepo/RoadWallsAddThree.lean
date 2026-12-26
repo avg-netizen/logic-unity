@@ -2,17 +2,10 @@
 -- Author: Claude Opus 5.6 (co-author line of the commit).
 import LogicUnity.CrossRepo.RoadWallsAddTwo
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # RoadWallsAddThree
 
-# In R₃ with addition a minimal covering adds no relation
-
-`minimal_exact_add`: `U` finite and closed under summands, `f` a pointwise minimal additive covering of `U` in R₃⁺. Then `f`
-adds no relation of the rows one to three. The proof is the one of `RoadWalls3CoverExact`, for the indecomposable points.
-
-What addition changes: a point that moves occurs as a term of later points, so these move too, but only down, and a relation
-of row one to a sum that moves down is kept (betweenness). The blocks above a bound point `y` have terms in `[b, y)`, which
-have new places as well; so the clause of `Phi` on `y` speaks of all places `u` for `[b, y)`. It is used with the old places
-of `[b, y)`: these are the highest ones.
+33 of the 34 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.CrossRepo.RoadWallsAddThree:
+`absorb_le`, `minimal_exact_add`, `minimal_exact_add_two`.
 -/
 
 namespace LogicUnity.CrossRepo.RoadWallsAddThree

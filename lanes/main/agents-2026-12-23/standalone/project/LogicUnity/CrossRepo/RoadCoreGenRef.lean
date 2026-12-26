@@ -3,10 +3,10 @@
 import LogicUnity.CrossRepo.RoadCoreGenList
 import LogicUnity.CrossRepo.RoadFreeExtRefl
 
-/-!
-# From reflection in a set of ordinals to reflection of templates
+/-! # RoadCoreGenRef
 
-If the relations on `H` reflect inside `H` (`Rl`, `Ul`), then the structure `strOf S H` reflects templates (`Ref1`, `Ref2`, `Up` of `RoadFree`).
+11 of the 11 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.CrossRepo.RoadCoreGen:
+`UlI`, `ref_of`, `Gen.ref`.
 -/
 
 namespace LogicUnity.CrossRepo.RoadCoreGen

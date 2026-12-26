@@ -2,9 +2,12 @@
 -- Author: Claude Opus 5.6 (co-author line of the commit).
 import LogicUnity.CrossRepo.RoadFreeExtReal
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # RoadFreeExtTools
 
-# Fair lists, sums over ordinals, restrictions, isomorphic copies
+34 of the 34 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.CrossRepo.RoadFree:
+`tm_set_countable`, `exists_often`, `exists_fair`, `pt_induction`, `Sub.rfl'`, `Sub.trans`, `Sub.of_le`, `rs`,
+`rs_laws`, `rs_eq`, `Sub.gd`, `rea_sub`, `Sub.pt_lt`, `ref1_sub`, `ref2_sub`, `up_sub`, `Iso`, `iso_ref1`,
+`iso_ref2`, `iso_up` and 2 more.
 -/
 
 namespace LogicUnity.CrossRepo.RoadFree

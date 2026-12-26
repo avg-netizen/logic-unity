@@ -8,17 +8,10 @@ import Mathlib.SetTheory.Ordinal.Veblen
 import Mathlib.Tactic
 import OriginalProblems.Patterns
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # RoadPatOrdTrans
 
-# Transfer of copies to the target
-
-Let `R h a d`, `a < d`, `h ≥ 2`, and `R k a c`, `a < c`, `k ≥ 1`. A finite set `y` in `[a, c)` has copies below `a`, as high
-as one likes (`reflect`). `transfer_up`: it has copies below `d`, as high as one likes, that keep the order, the
-relations from points `x < a` and those among the `y j`; `R m (y j) c` gives `R m (y'' j) d` for `m < k`, `m ≤ h - 2`;
-and **every `z < d` with `R μ z d`, `μ ≤ h - 1`, is related to the copy `y'' j` in each row `m ≤ μ` in which `a` is related to `y j`**.
-The last clause applies to `z = a`, which reflection below `a` cannot say.
-
-The proof is one sentence with `h` blocks and the parameters `x`: for all `z` with the property `CP` in the rows `μ` there is a copy above them.
+1 of the 2 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.CrossRepo.PatMat:
+`row_trans'`.
 -/
 
 namespace LogicUnity.CrossRepo.PatMat

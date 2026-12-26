@@ -3,12 +3,10 @@
 import LogicUnity.CrossRepo.RoadPatMatAddTop
 import LogicUnity.CrossRepo.RoadPatMatCopy
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # RoadPatMatAddStep
 
-# Additive patterns: the step
-
-`Rz R N a L f`: `f` realizes the first `L` columns of `a` in the rows `1, …, N` with the relations `T`.
-`add_step`: a realization of the columns `0, …, L` gives one of the copies `0, …, n`, below the value of column `L`.
+24 of the 24 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.CrossRepo.PatMat.Add:
+`T_row`, `T_mk`, `T_one`, `T_last`, `Rz`, `Rz.congr`, `Rz.mono`, `add_step`.
 -/
 
 namespace LogicUnity.CrossRepo.PatMat.Add

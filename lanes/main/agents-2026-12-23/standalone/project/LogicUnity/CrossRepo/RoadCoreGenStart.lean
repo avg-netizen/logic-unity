@@ -5,15 +5,11 @@ import LogicUnity.CrossRepo.RoadCoreGenRef
 import LogicUnity.CrossRepo.RoadFreeExtMain
 import LogicUnity.CrossRepo.RoadWallsAddPatOccurs
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # RoadCoreGenStart
 
-# The start for the assembly
-
-* `univ_ref`: templates reflect in the structure of all ordinals.
-* `tgt`: what a set of ordinals has to satisfy so that the free extension of a template can be mapped into it.
-* `free_ref`: templates reflect in the free extension.
-* `basis`: in a stage, finitely many targets of relation 1 are enough.
-* `pat`: a finite set of points of a structure with the laws is realized by a least set of ordinals.
+18 of the 18 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.CrossRepo.RoadCoreGen:
+`univ_ref`, `gd₀`, `sta₀`, `tgt`, `run_new`, `free_ref`, `start_rea`, `basis`, `Lc`, `lc`, `sub_lc`, `lc_lc`,
+`Kp`, `pat`.
 -/
 
 namespace LogicUnity.CrossRepo.RoadCoreGen

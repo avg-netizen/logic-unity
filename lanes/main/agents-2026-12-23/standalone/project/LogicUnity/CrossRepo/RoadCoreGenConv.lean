@@ -3,13 +3,10 @@
 import Mathlib.Data.DFinsupp.WellFounded
 import LogicUnity.CrossRepo.RoadCoreGenRel
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # RoadCoreGenConv
 
-# On unions of least sets reflection gives back the relations
-
-`K` is a set of ordinals such that each finite part lies in a least set inside `K` (`Dir`), and `≤₁` reflects inside `K`. If `a ∞₁ b` holds inside `K`,
-then `a ≤₁ b`; if `a ∞₂ b` holds inside `K`, then `a ≤₂ b` (`conv_one`, `conv_two`; compare Carlson 2009, 14.8 (8)). The proof is that of
-`RoadWallsAddTwo.Cx.row_one`, `row_two`: otherwise a least set has a covering below itself.
+22 of the 22 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.CrossRepo.RoadCoreGen:
+`gen_of`.
 -/
 
 namespace LogicUnity.CrossRepo.RoadCoreGen

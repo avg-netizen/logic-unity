@@ -3,15 +3,11 @@
 import Mathlib.Order.WellQuasiOrder
 import OriginalProblems.Patterns
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # CoreExtraction
 
-# Source-shaped isominimal cores
-
-The pure extraction is the one in Wilken's *Pure patterns of order 2*:
-finite signed isomorphism types, ordered by coordinatewise comparison of
-increasing enumerations. The arithmetic variant includes the partial
-addition graph, the zero predicate, and Carlson's finite closedness
-condition. These are not reductions to positive coverings or least maxima.
+11 of the 13 declarations of the library file are kept. Used by other files, or end theorems, in the namespace Proofs.N61:
+`SignedDiagram`, `signedDiagram`, `AddClosed`, `RealizesSigned`, `SignedMinimal`, `sourceCore`,
+`signedDiagram_exact`, `exists_signed_minimal_below`, `sourceCore_countable`.
 -/
 
 namespace Proofs.N61

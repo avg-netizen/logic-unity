@@ -2,9 +2,11 @@
 -- Author: Claude Opus 5.6 (co-author line of the commit).
 import LogicUnity.CrossRepo.RoadFreeExtCover
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # RoadFreeExtStart
 
-# The start of a free extension: a template above all of N
+27 of the 27 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.CrossRepo.RoadFree:
+`io`, `iq`, `io_lt`, `iq_lt`, `io_lt_iq`, `io_inj`, `iq_inj`, `io_ne_iq`, `io_or_iq`, `Gd`, `Sta`, `w0`,
+`st0`, `w0_mono`, `io_lt_w0`, `pt_cases`, `ev0_mono`, `st0_laws`, `Inv`, `st0_inv`.
 -/
 
 namespace LogicUnity.CrossRepo.RoadFree

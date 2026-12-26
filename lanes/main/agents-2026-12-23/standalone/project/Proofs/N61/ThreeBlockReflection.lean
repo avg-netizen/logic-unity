@@ -3,16 +3,10 @@
 import Mathlib.SetTheory.Ordinal.Principal
 import Proofs.N61.ZeroLanguage
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # ThreeBlockReflection
 
-# The exact third row as a finite obstruction profile
-
-For each first/second-block tuple, record all final-block signed atom
-types. A set of types blocks a first-block choice if it contains the
-whole final spectrum of some second-block tuple. The third-row test
-compares the sets that block *every* first-block choice. These profiles
-are finite at each arity; no effectiveness of the ordinal realizations
-is assumed.
+1 of the 9 declarations of the library file are kept. Used by other files, or end theorems, in the namespace Proofs.N61:
+`sigma_three`.
 -/
 
 namespace Proofs.N61

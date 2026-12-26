@@ -4,15 +4,10 @@ import LogicUnity.CrossRepo.RoadPatMatHunWo
 import LogicUnity.CrossRepo.RoadRomegaBase
 import LogicUnity.CrossRepo.RoadStrengthPlainProof
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # RoadRomegaPlainProof
 
-# All Bashicu matrices and the core of R_ω: proofs
-
-`romega : Results` proves all statements of `RoadRomegaPlain`.
-
-The value of a matrix is the least last value of its realizations by finite sets of ordinals. Realizations are kept by isomorphisms, and each finite set has an isominimal copy pointwise
-below it (`exists_copy`), so the values lie in the core (`addVal_mem`, `val_mem`). An expansion has a smaller value. The matrices (0…0)(1…1), with any number of rows, are realized by the
-first points of one and the same set x < y < z with x ≤ₖ y ≤ₖ z for all k (`triple`); so one point of the core is above all values.
+38 of the 38 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.Romega:
+`romega`.
 -/
 
 namespace LogicUnity.Romega

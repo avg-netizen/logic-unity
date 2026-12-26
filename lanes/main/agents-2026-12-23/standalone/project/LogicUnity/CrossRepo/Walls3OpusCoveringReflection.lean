@@ -2,51 +2,11 @@
 -- Author: Claude Fable 5.2 (co-author line of the commit).
 import LogicUnity.CrossRepo.Walls3IsominimalCore
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # Walls3OpusCoveringReflection
 
-# WALLS3: the relative wall-witness argument on the pure side, and where it stops
-
-`RelativeWallWitness.relWitnessed_wall` (A-R1590) shows that every bounded wall of Carlson's
-relative rows is *witnessed*: a finite set with greatest element the wall has no covering that
-moves the wall down.  This module carries that argument to the pure rows
-`presents (· ≤ n) false rows`, for every `n ≥ 1`.
-
-1. **Witnessed = canonical value (no definitional gap).**  `TopMinimal rows n U H`: `H` is the
-   greatest element of the finite set `U` and every `R_n`-covering of `U` (order and rows
-   `1..n` preserved one way) sends `H` to something `≥ H`.
-   `mem_canonicalRange_iff_witnessed`: `H ∈ canonicalRange n ↔ ∃ U, TopMinimal rows n U H`.
-   The pure code value `valueIs` is itself defined by coverings, so no isomorphic or signed
-   least copy is needed.
-
-2. **The witness argument, pure version (`coverReflects_of_cofinal_posMin`).**  If the
-   canonical values are cofinal below `δ > 0` and none lies in `[δ, b)`, then every finite
-   `X < δ`, `Y ⊆ [δ, b)` has a covering of `X ∪ Y` that fixes `X` and sends `Y` below `δ`
-   (`CoverReflects rows n δ b`).  Proof: put a witness `V` of a value `W` between `X` and `δ`
-   under `Y`, take a covering of `V ∪ Y` with least top; that top is a value, hence `< δ`;
-   the copy of `V` stays `≥ W` by minimality of `W`, so the copy of `Y` lies in `(W, δ)`;
-   the hard wall `W` separates `X` from both `Y` and its copy, so the identity on `X` glues.
-
-3. **Where it stops.**  The relative proof ends by contradicting `¬ K ≤₁ W + 1` with a covering,
-   which is legitimate there because Carlson's relative `≤₁` is characterized by coverings
-   (`DotAnswerCoreWall.rel1_spec`).  Pure `rows 1` is `Σ₁`-elementarity: refuting it needs a
-   *signed* configuration, and a covering copy carries only the positive part.
-   `CoverRowOneN n` is the missing pure statement: at every limit `δ` of canonical values below
-   `coreBoundN n`, covering reflection up to `b` gives `rows 1 δ b`.
-   **`hardWallConverseN_iff_coverRowOneN`: `HardWallConverseN n ↔ CoverRowOneN n` for every
-   `n ≥ 1`.**  So the route proves `HardWallConverseN n` exactly when the covering
-   characterization of pure row one holds at limits of values; at `n = 1, 2` it does
-   (`coverRowOneN_one`, `coverRowOneN_two`), and at `n = 3` it is the open content of WALLS3.
-   `not_hardWallConverseN_iff`: a counterexample to `HardWallConverseN n` is the same thing as a
-   limit `δ` of values and a hard wall `H ≥ δ` below the core such that `[δ, H]` reflects below
-   `δ` by coverings but `rows 1 δ (H + 1)` fails.
-   `coverReflects_of_rowOne` gives the other direction at limits of values, so
-   `coverRowOneN_iff`: `CoverRowOneN n` says that there `rows 1 δ b ↔ CoverReflects δ b`.
-
-4. **The least counterexample (`leastNonPosWall_root_shape`).**  At a least non-value hard wall
-   `H`, the supremum `δ` of the values below `H` is `≤₁`-minimal, `H` is its greatest reach, the
-   values (hence `≤₁`-minimal translation points) are cofinal below `δ`, and `[δ, H]` reflects
-   below `δ` by coverings.  Every hypothesis of the relative argument holds there except the
-   covering refutation of `δ ≤₁ H + 1`, which cannot exist.
+9 of the 24 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.CrossRepo.Walls3OpusCoveringReflection:
+`posMin_hardWall`, `covering_comp`, `isCoveringN_id`, `TopMinimal`, `posMin_of_topMinimal`,
+`mem_canonicalRange_iff_witnessed`.
 -/
 
 namespace LogicUnity.CrossRepo.Walls3OpusCoveringReflection
@@ -64,8 +24,6 @@ open scoped Ordinal
 private abbrev O := Ordinal.{0}
 
 variable {rows : Rows} {n : ℕ}
-
-/-! ### Basic facts -/
 
 theorem posMin_hardWall (hR : presents (· ≤ n) false rows) (hn : 1 ≤ n) {W : O}
     (hW : W ∈ PosMinSet rows n) : HardWall rows W :=

@@ -3,8 +3,11 @@
 import Mathlib.SetTheory.Ordinal.FixedPoint
 import OriginalProblems.Patterns
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
- Adding the named zero of the additive source does not change the frozen rows. -/
+/-! # ZeroLanguage
+
+2 of the 15 declarations of the library file are kept. Used by other files, or end theorems, in the namespace Proofs.N61:
+`push`, `zero_row_strict_impossible`.
+-/
 
 namespace Proofs.N61
 

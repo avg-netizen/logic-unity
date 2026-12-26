@@ -4,9 +4,11 @@ import Mathlib.Order.WellFoundedSet
 import OriginalProblems.Patterns
 import Proofs.N61.MixedEncode
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
- Extending a finite input with a diagonal top row is an operation
-on the original bit encoding, not a change of presentation. -/
+/-! # FiniteCodeExtensions
+
+4 of the 12 declarations of the library file are kept. Used by other files, or end theorems, in the namespace Proofs.N61:
+`encodeMatrix`, `size_encodeMatrix`, `rel_encodeMatrix`.
+-/
 
 namespace Proofs.N61
 

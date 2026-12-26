@@ -3,8 +3,11 @@
 import Mathlib.SetTheory.Ordinal.FixedPoint
 import OriginalProblems.Patterns
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
- Nonemptiness and canonical minimum of the frozen IV-6 epsilon intersection. -/
+/-! # IV6Levels
+
+2 of the 15 declarations of the library file are kept. Used by other files, or end theorems, in the namespace Proofs.N61:
+`one_block_up`, `rowOne_between`.
+-/
 
 namespace Proofs.N61
 

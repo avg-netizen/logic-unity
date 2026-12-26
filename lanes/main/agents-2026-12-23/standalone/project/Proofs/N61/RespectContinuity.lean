@@ -4,8 +4,11 @@ import Mathlib.SetTheory.Ordinal.Veblen
 import Proofs.N61.DiagramRecursion
 import Proofs.N61.StrictRows
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
- Relative convexity and continuity through lower reflecting cuts. -/
+/-! # RespectContinuity
+
+3 of the 4 declarations of the library file are kept. Used by other files, or end theorems, in the namespace Proofs.N61:
+`presented_row_trans`, `row_respects_previous`.
+-/
 
 namespace Proofs.N61
 

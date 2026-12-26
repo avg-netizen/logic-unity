@@ -2,9 +2,11 @@
 -- Author: Claude Opus 5.6 (co-author line of the commit).
 import LogicUnity.CrossRepo.RoadFreeExtStart
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # RoadFreeExtMove
 
-# The free extension as an explicit order: moves and stages
+26 of the 26 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.CrossRepo.RoadFree:
+`pos`, `pos_lt`, `lt_pos`, `wp`, `Inv.pos`, `ins_inv`, `Stg`, `Move`, `Ok`, `move_ok`, `Tri`, `act`, `run`,
+`run_ok`, `free`.
 -/
 
 namespace LogicUnity.CrossRepo.RoadFree

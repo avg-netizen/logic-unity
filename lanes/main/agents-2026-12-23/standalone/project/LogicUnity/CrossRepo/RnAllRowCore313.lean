@@ -13,27 +13,10 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Order
 import Proofs.N61.StrictRows
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # RnAllRowCore313
 
-# All-row pure presentations agree with Carlson below `coreBound`
-
-For any pure presentation `presents A false R` with `A 1` and `A 2`
-(in particular the all-row presentation `presents (fun _ => True) false R`
-of `OriginalProblems.Patterns.ii3 2`), no proper row `k ≥ 3` can have its
-source below `coreBound`:
-
-1. `rowTwo_between_of_rowOne`: `R 2 a c → R 1 y c → a ≤ y → y ≤ c → R 2 a y`.
-2. `rowTwo_right_at_limit`: cofinal `R 2 a y` below a limit `c` implies `R 2 a c`.
-3. `strict_higher_incoming_rowTwo`: every proper source `a < c` of `R j a c`
-   (`j ≥ 3`) has cofinally many `w < a` with `R 2 w a`.
-4. Hence `a` bounds a strictly increasing ω-chain of `R 2`-related ordinals.
-5. Taking the least target `c` of a proper row `≥ 3`, below `c` rows 1 and 2
-   agree with the two-row pure presentation (`RnWilken313.rows`), hence with
-   Carlson's relations below `min c coreBound`. If `a < coreBound`, the ω-chain
-   covers every `CoreSeed` below `a`, forcing `coreBound ≤ a`, contradiction.
-6. Therefore `coreBound ≤ a < c` for every proper `R k a c` (`k ≥ 3`), so
-   `coreBound < κ_{≥ 3}(R)`, all-row `CoreAgreement R` holds, and the first
-   three conjuncts of `OriginalProblems.Patterns.ii3 2` follow.
+2 of the 22 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.CrossRepo.RnAllRowCore313:
+`strict_row_target_isLimit`.
 -/
 
 namespace LogicUnity.CrossRepo.RnAllRowCore313

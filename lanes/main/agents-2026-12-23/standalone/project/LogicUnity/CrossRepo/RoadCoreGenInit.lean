@@ -3,14 +3,10 @@
 import LogicUnity.CrossRepo.RoadChainsTwo
 import LogicUnity.CrossRepo.RoadCoreGenRel
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # RoadCoreGenInit
 
-# Generated sets are initial segments of the core
-
-`Good S H`: the relations on `H` are given by reflection in `H`, and `H` is generated from small parts: each finite part of `H` lies in a least set
-`V ⊆ H` such that `H` has a map that keeps the order and fixes `V` into every reflecting set that contains `V`. If each least set lies in a good
-set, then every good set is an initial segment of the core (`Good.init`), and the core is the union of good sets that contain chains
-(`core_eq_union`), so its order type is the supremum of theirs (`type_union`).
+10 of the 10 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.CrossRepo.RoadCoreGen:
+`Good`, `Good.core`, `Good.init`, `core_iff_union`, `type_union`.
 -/
 
 namespace LogicUnity.CrossRepo.RoadCoreGen

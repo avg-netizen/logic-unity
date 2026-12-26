@@ -3,13 +3,15 @@
 import LogicUnity.CrossRepo.RoadWallsAddHat
 import Proofs.N61.RespectContinuity
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # RoadWallsAddTwo
 
-# With addition a minimal covering adds no relation of the rows one and two
-
-`U` is closed under summands, `f` a pointwise minimal additive covering, `n ≥ 2` rows. The argument of `Walls3CoverRepair`,
-for the indecomposable points; the sums follow. New places of points that do not take part (the points in `[a, b)` when a
-part from `b` on moves) are quantified in the statement that is reflected (`Slide`), since they occur as terms.
+44 of the 44 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.CrossRepo.RoadWallsAddTwo.Cx:
+`LogicUnity.CrossRepo.RoadWallsAddTwo.exmin`, `LogicUnity.CrossRepo.RoadWallsAddTwo.Gd`,
+`LogicUnity.CrossRepo.RoadWallsAddTwo.sg_ab`, `LogicUnity.CrossRepo.RoadWallsAddTwo.old`,
+`LogicUnity.CrossRepo.RoadWallsAddTwo.jn`, `LogicUnity.CrossRepo.RoadWallsAddTwo.jn_eq`,
+`LogicUnity.CrossRepo.RoadWallsAddTwo.sg_gd2`, `LogicUnity.CrossRepo.RoadWallsAddTwo.sg_gd3`,
+`LogicUnity.CrossRepo.RoadWallsAddTwo.Cx`, `mono`, `mono'`, `cov`, `ind`, `ind_back`, `heq`, `refl'`, `dn`,
+`tr`, `betO`, `respO` and 19 more.
 -/
 
 namespace LogicUnity.CrossRepo.RoadWallsAddTwo

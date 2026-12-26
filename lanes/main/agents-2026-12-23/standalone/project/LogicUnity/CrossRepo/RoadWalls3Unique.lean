@@ -3,21 +3,10 @@
 import Mathlib.Data.DFinsupp.WellFounded
 import LogicUnity.CrossRepo.RoadWalls3Patterns
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # RoadWalls3Unique
 
-# Order 3: minimal coverings are unique
-
-`least`: a pattern of order 3 that has a covering in pure R₃ has one that lies pointwise below all others. Together with exactness
-(`RoadWalls3Patterns.min_exact`) this is Carlson's theorem on isominimal copies for order 3 (`isoCopy_three`).
-
-Let `f` be the covering that is least in the lexicographic order, `g` any covering, `v` the first point with `g v < f v`. Below `v`
-we have `f ≤ g`. We look for a covering `G ≤ g` that is `f` below `v` (`repair`); it contradicts the choice of `f`.
-Take `f` below `v` and `g` from `v` on. Only the third row can fail: `z ≤₃ r`, `f z < g z`, and not `g z ≤₂ f r`. Then the points
-`f s`, `r ≤₁ s`, have copies cofinal below `g z`, by `≤₂` also cofinal below `g r`, and `r` and all `s` go there.
-This needs that `f c ≤ g c` for the last `c` with `z ≤ₖ c`, `k = 1, 2` (`reach`). If this fails, take the first such `z`: then `repair` works
-below `z`, and the new covering has a copy below `f z`, so `f` was not least (`lower_one`, `lower_two`).
-
-Only the rows one to three are used, so the proof is stated for them in pure Rₙ, `n ≥ 3`. Nothing is said on the rows from four on.
+29 of the 30 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.CrossRepo.RoadWalls3Unique:
+`O`, `least`.
 -/
 
 namespace LogicUnity.CrossRepo.RoadWalls3Unique

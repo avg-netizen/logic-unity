@@ -2,8 +2,10 @@
 -- Author: Claude Opus 5.6 (co-author line of the commit).
 import LogicUnity.CrossRepo.RoadFreeExtClass
 
-/-!
-# A new good point on top of a model
+/-! # RoadFreeExtTop
+
+15 of the 15 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.CrossRepo.RoadFree:
+`Tp`, `top`, `Pre`, `Pre.lt`, `Pre.not_mem`, `top_sub`, `top_mod`.
 -/
 
 namespace LogicUnity.CrossRepo.RoadFree

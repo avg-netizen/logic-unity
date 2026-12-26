@@ -2,16 +2,11 @@
 -- Author: Claude Opus 5.6 (co-author line of the commit).
 import LogicUnity.CrossRepo.RoadPatMatStd
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # RoadPatMatHunRow
 
-# Bashicu matrices: zero rows at the bottom do not matter
-
-A matrix with N rows and one with M rows are the same up to zero rows, **`Sm A B`**, if they have the same number of columns and the same entries, where a row that is not there counts as a zero row (`ent`).
-* `eq_of_sm`: with the same number of rows, the same matrix. `rs M A`: A with M rows, rows of zeros added or the last rows taken away.
-* **`expand_sm`**: expansion respects `Sm`. `Le.sm`, `Lt.sm`: so does "reached by expansions".
-* `seed_expand`: (0…0)(1…1) with N + 1 rows, expanded at n, is (0…0)(1…1)…(n…n) with N rows and a zero row.
-* **`std_zero_row`**: a standard matrix with N + 1 rows whose last row is zero is reached from (0…0)(1…1) with N + 1 rows, and it is, up to this row, a standard matrix with N rows.
-* **`std_sm`**: if `Sm A B`, then A is standard among the matrices with its number of rows iff B is among those with its number.
+29 of the 31 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.CrossRepo.PatMat:
+`ent_out`, `Sm`, `Sm.symm`, `Sm.trans`, `Sm.ne`, `eq_of_sm`, `rs`, `rs_sm`, `rs_up`, `expand_sm`, `Le.sm`,
+`ent_chain`, `seed_expand`, `Std.le_chain`, `std_zero_row`, `std_sm`.
 -/
 
 namespace LogicUnity.CrossRepo.PatMat
@@ -63,8 +58,6 @@ theorem rs_sm (A : Mx N) (h : ∀ p m, M ≤ m → ent A p m = 0) : Sm (rs M A) 
     · rw [ent_far A d]
 
 theorem rs_up (A : Mx N) (h : N ≤ M) : Sm (rs M A) A := rs_sm A fun p _ l => ent_out A (h.trans l) p
-
-/-! ### Expansion -/
 
 theorem root_zero {a : ℕ → ℕ → ℕ} {L : ℕ} (d : ℕ) (h : ∀ p m, N ≤ m → a p m = 0) : root a L (N + d) = root a L N := by
   induction d with

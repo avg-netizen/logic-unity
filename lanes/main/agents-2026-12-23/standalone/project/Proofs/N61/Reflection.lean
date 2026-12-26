@@ -2,8 +2,12 @@
 -- Author: Claude and GPT Sol, by the README of that repository.
 import Proofs.N61.Unbounded
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
- Arbitrarily large reflecting initial segments for the frozen ordinal structure. -/
+/-! # Reflection
+
+15 of the 15 declarations of the library file are kept. Used by other files, or end theorems, in the namespace Proofs.N61:
+`reflectAbove`, `lt_reflectAbove`, `reflectAbove_closed`, `exists_reflecting_above`,
+`presenting_row_of_closed`.
+-/
 
 namespace Proofs.N61
 

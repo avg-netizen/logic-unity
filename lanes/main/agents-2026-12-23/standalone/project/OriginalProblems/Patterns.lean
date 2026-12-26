@@ -4,6 +4,13 @@ import Mathlib.Computability.RE
 import Mathlib.SetTheory.Ordinal.Exponential
 import Mathlib.SetTheory.Ordinal.Rank
 
+/-! # Patterns
+
+13 of the 25 declarations of the library file are kept. Used by other files, or end theorems, in the namespace OriginalProblems.Patterns:
+`Ord`, `Rows`, `Matrix`, `Matrix.eval`, `sigma`, `Matrix.inScope`, `presents`, `size`, `rel`, `pattern`,
+`covers`, `valueIs`.
+-/
+
 namespace OriginalProblems.Patterns
 
 abbrev Ord := Ordinal.{0}

@@ -3,11 +3,10 @@
 import LogicUnity.CrossRepo.RoadOrderThreePlainSets
 import LogicUnity.CrossRepo.RoadWallsAddGap
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # RoadOrderThreePlainProof
 
-# The plain statements on walls, on the core and on the law; `orderThree`
-
-`orderThree : Results` proves all statements of `RoadOrderThreePlain`.
+8 of the 18 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.OrderThree:
+`wallsAreValues`, `wallsNotValues`, `gap`, `coreBound`.
 -/
 
 namespace LogicUnity.OrderThree

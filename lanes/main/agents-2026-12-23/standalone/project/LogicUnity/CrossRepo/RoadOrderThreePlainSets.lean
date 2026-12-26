@@ -5,12 +5,12 @@ import LogicUnity.CrossRepo.RoadStrength
 import LogicUnity.CrossRepo.RoadWalls3CoreGap
 import LogicUnity.CrossRepo.RoadWallsAddPatOccurs
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # RoadOrderThreePlainSets
 
-# The plain statements on patterns and on finite sets of ordinals: proofs
-
-Bridges from the definitions of `RoadOrderThreePlain` to the theorems of the project. New is only `gap_pure`: for every order n ≥ 3 the pure core, defined by
-isomorphisms and not by coverings, has a gap.
+31 of the 31 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.OrderThree:
+`hQ`, `pattern_of_rows`, `PatternAdd.pat`, `coversAdd_iff`, `leastCopy`, `minimalExactUnique`, `occurs`,
+`leastCopyAdd`, `minimalExactUniqueAdd`, `closed_iff`, `occursAdd`, `covMinimal_pure`, `leastCopySet`,
+`isominimal_iff`, `sameNotion`, `coresAgree`, `covCore_add`, `covCore_sub`, `gap_pure`.
 -/
 
 namespace LogicUnity.OrderThree

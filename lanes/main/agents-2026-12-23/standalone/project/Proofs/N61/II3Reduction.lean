@@ -2,8 +2,11 @@
 -- Author: Claude and GPT Sol, by the README of that repository.
 import Proofs.N61.Minima
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
- The exact II-3 target reduces to computable comparison of explicit canonical minima. -/
+/-! # II3Reduction
+
+1 of the 12 declarations of the library file are kept. Used by other files, or end theorems, in the namespace Proofs.N61:
+`canonicalRange`.
+-/
 
 namespace Proofs.N61
 

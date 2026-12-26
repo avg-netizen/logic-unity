@@ -3,7 +3,8 @@
 cut.py <tables> <mathlib names> <target directory>
 <tables>: output of ../slim-closure/scratch/graph.py and deps.lean; <mathlib names>: output of names.lean.
 Read by it: targets.txt (theorems, one per line; `file M` keeps module M whole), extra.txt (declarations to keep that neither the terms nor the text show),
-drop.txt (`module: text` of a line to leave out), remarks.txt, new/ (files written by hand, copied).
+drop.txt (`module: text` of a line to leave out), remarks.txt, authors.txt, new/ (files written by hand, copied).
+The old text at the head of a cut file is replaced by a list of the declarations that other files use; of the texts between declarations only headings stay, and only if everything below them is kept.
 A unit is a declaration of the source (with its docstring, attributes and `… in` lines). A unit is kept if a target needs it through terms (types and
 values in the compiled files) or through the text of a kept unit (names given to simp, unfold and so on)."""
 import sys, re, pathlib, collections, subprocess, shutil
@@ -13,6 +14,7 @@ tab, mlf, out = sys.argv[1], sys.argv[2], pathlib.Path(sys.argv[3])
 d = load(tab); ML = set(open(mlf).read().split('\n'))
 def words(f): return [l.split('#')[0].strip() for l in open(H/f) if l.split('#')[0].strip()] if (H/f).exists() else []
 REM = [tuple(x.split(': ', 1)) for x in words('remarks.txt')]
+AUTH = dict(x.split(': ', 1) for x in words('authors.txt'))
 TARGET, EXTRA, DROP = words('targets.txt'), words('extra.txt'), [tuple(x.split(': ', 1)) for x in words('drop.txt')]
 ID = r"[^\W\d][\w'!?₀-₉ᵢ-ᵪ]*(?:\.[^\W\d][\w'!?₀-₉ᵢ-ᵪ]*|\.\d+)*"
 CMD = re.compile(r"(import|open|end|variable|section|namespace|noncomputable section|public section|include|omit|set_option|mutual|universe|attribute|example|#\w+|local|scoped|notation|infix\w*|prefix|postfix|macro\w*|syntax|elab\w*|run_cmd|export|deriving|initialize|suppress_compilation|/-!|/-|--)")
@@ -206,6 +208,7 @@ def authors():
         if d.repo[m] == 'lineages': return 'logic-lineages', 'Claude and GPT Sol, by the README of that repository'
         if d.repo[m] == 'alexander': return 'alexander-open-problems-results', 'AI systems at the direction of the repository owner, by its README'
         if d.repo[m] == 'papers': return 'logic-lineages-papers', 'no record of the author'
+        if m in AUTH: return 'logic-unity', AUTH[m]
         c = first.get(d.file[m], ['?', '']); by = re.sub(r'\s*<.*?>', '', c[1])
         if notes[s]: return 'logic-unity', ' / '.join(sorted(notes[s]))+' (producer in our notes)'
         if s.startswith('Dot'): return 'logic-unity', 'Dot (by the name of the module)'+(f', filed by {by}' if by else '')
@@ -272,11 +275,33 @@ def binders(t):
     return r + ([cur.strip()] if cur.strip() else [])
 def bnames(b):
     q = re.match(r'[({⦃\[]([^:]*):', b); return set(re.findall(ID, q[1])) if q else set()
+outside = set()       # units that a target names or that another file uses
+for t in TARGET:
+    if not t.startswith('file '): outside |= {unitof(i) for i in byname(t)}
+for u in kept:
+    for i in inunit[u]: outside |= {unitof(j) for j in d.use[i] if unitof(j) in kept and unitof(j)[0] != u[0]}
+def uname(u):
+    x = [d.name[i] for i in inunit[u] if d.rng[i][0]]; x = [n for n in x if not n.startswith('_private')]
+    return min(x, key=len) if x else None
+def heading(m, segs):
+    ns = max((s.ns for s in segs if s.kind == 'decl' and (m, s.a) in kept), key=lambda n: sum(s.ns == n for s in segs if s.kind == 'decl' and (m, s.a) in kept), default='')
+    al = [s for s in segs if s.kind == 'decl']; k = [s for s in al if (m, s.a) in kept]
+    x = [uname((m, s.a)) for s in k if (m, s.a) in outside]; x = [n[len(ns):] if ns and n.startswith(ns) else n for n in x if n]
+    t = f"{len(k)} of the {len(al)} declarations of the library file are kept." + (f" Used by other files, or end theorems{f', in the namespace {ns[:-1]}' if ns else ''}:" if x else '')
+    more = len(x)-20; o, line = [t], ''
+    for w in [f'`{n}`'+(',' if j+1 < min(len(x), 20) else f' and {more} more.' if more > 0 else '.') for j, n in enumerate(x[:20])]:
+        if len(line)+len(w) > 110: o.append(line.rstrip()); line = ''
+        line += w+' '
+    return f"/-! # {m.split('.')[-1]}\n\n" + '\n'.join(o+([line.rstrip()] if line else [])) + '\n-/'
 def write(m):
     L, segs = file(m); here, res, stack, gone = set(nsin[m]), [], [], [set()]
     wh = m in whole; keep = lambda s: (m, s.a) in kept
     # nested blocks: [open line, content, close line]
     root = ['', [], '']; stack = [root]; head = None; nk = 0
+    lossy, h = set(), None     # headings of parts from which something is cut
+    for s in segs:
+        if s.kind == '/-!': h = id(s)
+        elif s.kind == 'decl' and not keep(s): lossy.add(h)
     for s in segs:
         t = '\n'.join(s.lines).rstrip(); top = stack[-1][1]
         if any(m == a and b == s.lines[0].strip() for a, b in DROP): continue
@@ -289,7 +314,9 @@ def write(m):
             continue
         if s.kind == '/-!':
             if head is None: head = t; continue
-            top.append(('doc', t)); continue
+            t = '\n'.join(l for l in re.sub(r'^/-!|-/\s*$', '', t).strip().split('\n') if re.match(r'\s*#', l))
+            if t: top.append(('doc', '' if id(s) in lossy else f'/-! {t} -/'))
+            continue
         if s.kind in ('/-', '--'):
             if wh: top.append(('c', t))
             continue
@@ -347,7 +374,7 @@ def write(m):
     E = {x for x in E if x not in have}; E = sorted(x for x in E if not any(x != y and x in mcl(y) for y in E))
     repo, a = who(m); n = len(L)-(not L[-1])
     top = [f'-- Origin: {repo}, module {m}; {"whole file" if wh else f"{nk} of {n} lines, cut by cut.py"}.', f'-- Author: {a}.'] + [f'-- Remark: {y}' for x, y in REM if x == m]
-    if head and not wh: head = re.sub(r'^/-!', '/-! (Text of the whole file in the library; not everything it names is kept here.)\n', head, count=1) if nk < .9*n else head
+    if not wh: head = heading(m, segs)
     imps = [f'import {x}' for x in E+mn]
     p = out/(m.replace('.', '/')+'.lean'); p.parent.mkdir(parents=True, exist_ok=True)
     if wh:             # the text of the library, unchanged below the head
@@ -355,14 +382,20 @@ def write(m):
         p.write_text('\n'.join(top)+'\n'+'\n'.join(L)); return nk
     p.write_text('\n'.join(top+imps)+'\n\n'+(head+'\n\n' if head else '')+'\n\n'.join(body)+'\n')
     return nk
-if (out/'files.txt').exists():     # files of an earlier run that are not made again are emptied out of the way
-    old = set((out/'files.txt').read_text().split())
+if (H/'files.txt').exists():     # files of an earlier run that are not made again are emptied out of the way
+    old = set((H/'files.txt').read_text().split())
     for x in old - mods:
         p = out/(x.replace('.', '/')+'.lean')
         if p.exists(): p.unlink()
 out.mkdir(parents=True, exist_ok=True); tot = sum(write(m) for m in sorted(mods))
-(out/'files.txt').write_text('\n'.join(sorted(mods))+'\n')
+(H/'files.txt').write_text('\n'.join(sorted(mods))+'\n')
 new = [p for p in (H/'new').rglob('*') if p.is_file()] if (H/'new').exists() else []
 for p in new: q = out/p.relative_to(H/'new'); q.parent.mkdir(parents=True, exist_ok=True); shutil.copyfile(p, q)
-(out/'cut.log').write_text('\n'.join([f'by text: {u[0]}:{u[1]}: {t} = {n}' for u, t, n in bytext]+log)+'\n')
+if (out/'README.md').exists():     # the table of authors
+    c = {}
+    for m in mods: r_, a = who(m); a = {'Claude and GPT Sol, by the README of that repository': 'Claude and GPT Sol (`logic-lineages`)'}.get(a, a.split(' (')[0]); c.setdefault(a, []).append(m)
+    t = [f'| {"no record" if a.startswith("no record") else a} | {len(x)}{": `"+"`, `".join(y.split(".")[-1] for y in x)+"`" if len(x) < 3 else ""} |' for a, x in sorted(c.items(), key=lambda z: (z[0].startswith('no record'), -len(z[1])))]
+    t.append(f'| Claude Opus 5.6, new files | {sum(p.suffix == ".lean" for p in new)} |')
+    q = out/'README.md'; q.write_text(q.read_text().replace('@TABLE@', '\n'.join(t)))
+(H/'cut.log').write_text('\n'.join([f'by text: {u[0]}:{u[1]}: {t} = {n}' for u, t, n in bytext]+log)+'\n')
 print(len(mods), 'files', tot, 'lines of declarations,', sum(sum(1 for _ in open(out/(m.replace('.', '/')+'.lean'))) for m in mods), 'lines in all; units', len(kept), dict(why), '; notes', len(log))

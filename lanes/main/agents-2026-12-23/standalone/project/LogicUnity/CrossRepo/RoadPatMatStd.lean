@@ -2,14 +2,11 @@
 -- Author: Claude Opus 5.6 (co-author line of the commit).
 import LogicUnity.CrossRepo.RoadPatMatCopy
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # RoadPatMatStd
 
-# Patterns and Bashicu matrices: the order of the standard matrices
-
-After Hunter (arXiv 2307.04606), Lemmas 2.1, 2.3 and Corollary 2.4, for matrices with N rows; `Lt A B`: A is reached from B by one or more expansions.
-* **`expand_zero`**: A[0] is A without its last column. **`expand_prefix`**: A[n] is a beginning of A[m] for n ≤ m. `prefix_le`: a beginning of B is B or reached from it.
-* **`std_total`**: two standard matrices are equal, or one is reached from the other. The proof uses no well-foundedness: the matrices comparable with a given one are closed under expansion (`Cmp.expand`).
-* **`expand_lt`**, `lt_lex`: A[n] is below A in the lexicographic order, columns compared lexicographically as well. **`std_lt_iff`**: on the standard matrices `Lt` is this order. `std_lt_irrefl`.
+24 of the 32 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.CrossRepo.PatMat:
+`ent_eq`, `expand_none`, `expand_some`, `Le`, `Le.refl`, `Le.trans`, `Lt.le`, `le_iff`, `expand_le`,
+`prefix_le`, `Le.of_prefix`, `chain_prefix`, `std_total`, `Std.of_le`.
 -/
 
 namespace LogicUnity.CrossRepo.PatMat

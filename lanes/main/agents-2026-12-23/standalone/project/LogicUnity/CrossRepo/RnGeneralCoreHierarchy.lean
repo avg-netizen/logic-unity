@@ -5,41 +5,11 @@ import LogicUnity.CrossRepo.RnRowKComponents
 import Proofs.N61.FiniteCodeExtensions
 import Proofs.N61.II3Reduction
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # RnGeneralCoreHierarchy
 
-# General Pure-`R_n` (`1 ≤ m < n`) Core Hierarchy: Incoming `R_m` Chains, `m`-Row Core Agreement, `coreBoundN m`, and Strict `canonicalAnswer m < canonicalAnswer n` Tower
-
-Advances Components 1, 3, 6 & 8 unconditionally in `OriginalProblems.Patterns.presents`:
-
-1. **General Incoming `R_m` Chains (`strict_higher_incoming_rowM`, `exists_strictMono_rowM_below`):**
-   By induction on `m ≥ 1` using exact `Π_m`-complexity formulas `matC m` (`m` quantifier blocks)
-   together with `RnRowKComponents.rowK_closed_right_of_chain` and `rowK_preds_related`,
-   every proper `R j a c` (`a < c`, `j ≥ m + 1`) in any presentation `presents A b R` (both pure
-   `b = false` and additive `b = true`, with `A 1, ..., A m, A j`) admits cofinal incoming `R m`
-   below `a` (`∀ p < a, ∃ w < a, p < w ∧ R m w a`) and a strictly increasing ω-chain `w : ℕ → O`
-   below `a` with `∀ i ≤ k, R m (w i) (w k)`.
-2. **General `m`-Row Agreement & Core Bound `coreBoundN m` (`m ≥ 1`):**
-   - `agree_m_row_below`: below any ordinal `c` where all allowed rows `k > m` are trivial,
-     `R` agrees with `canon (· ≤ m) false` on all rows `0 ≤ r ≤ m` through `c`.
-   - `coreBoundN m := ⨆ c : {c : ℕ // pattern m c}, canonicalValue m c.1`, with strict upper
-     bound `canonicalValue_lt_coreBoundN` (via `addIsolatedTop`).
-   - `no_proper_higher_row_le_coreBoundN`: in any pure presentation `presents A false R` with
-     `A 1, ..., A m`, every proper `R k a c` (`k > m`, `A k`, `a < c`) satisfies `coreBoundN m < c`
-     (and the least target's source satisfies `coreBoundN m ≤ a₀ < c₀`).
-   - `all_row_coreAgreement_N`: every pure presentation `presents A false R` with `A 1, ..., A m`
-     agrees with `canon (· ≤ m) false` on all rows `0 ≤ r ≤ m` through `coreBoundN m`.
-3. **Exact Base Coincidences (`m = 1` and `m = 2`) & `R1Calculator` Checks:**
-   - `coreBoundN_one_eq_eps0 : coreBoundN 1 = ε_ 0` and `canonicalAnswer_one_eq_eps0 : canonicalAnswer 1 = ε_ 0`.
-   - `coreBoundN_two_eq_coreBound : coreBoundN 2 = coreBound`.
-   - `R1Calculator.endpoint` / `intervalCheck` (`by decide`) checks below `ε₀`.
-4. **General `R_m ↪ R_n` (`1 ≤ m ≤ n`) Initial-Segment Hierarchy & Strict Tower (`1 ≤ m < n`):**
-   - `canonicalValue_liftCodeMN`, `canonicalRange_subset_of_le`, and exact initial-segment equality
-     `canonicalRange_eq_lt_coreBoundN : canonicalRange m = {v ∈ canonicalRange n | v < coreBoundN m}`.
-   - `valueIndex_liftMN_eq`: Carlson's κ-enumeration `valueIndex` is preserved verbatim across all `1 ≤ m ≤ n`.
-   - `coreBoundN_strictMono` and `canonicalAnswer_strictMono`: unconditional strict hierarchies
-     `ε₀ = canonicalAnswer 1 < canonicalAnswer 2 < canonicalAnswer 3 < ...` and
-     `ε₀ = coreBoundN 1 < coreBound = coreBoundN 2 < coreBoundN 3 < ...`.
-   - `hasValueRaw_liftMN`: functorial transfer of `RnEncoderRawBLP.HasValueRaw` across all `1 ≤ m ≤ n`.
+55 of the 90 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.CrossRepo.RnGeneralCoreHierarchy:
+`strict_higher_incoming_rowM`, `coreBoundN`, `canonicalValue_lt_coreBoundN`,
+`canon_all_agree_m_below_coreBoundN`, `all_row_coreAgreement_N`, `canonicalRange_subset_of_le`.
 -/
 
 namespace LogicUnity.CrossRepo.RnGeneralCoreHierarchy
@@ -941,8 +911,6 @@ theorem all_row_coreAgreement_N {R : Rows} {A : ℕ → Prop} {m : ℕ}
   exact (hAgreeM y hy k hk x).trans (canon_all_agree_m_below_coreBoundN hm y hy k hk x).symm
 
 end CoreBoundN
-
-/-! ### 4. General `R_m ↪ R_n` (`1 ≤ m ≤ n`) Initial-Segment Hierarchy & Strict Tower (`1 ≤ m < n`) -/
 
 section InitialSegmentHierarchy
 

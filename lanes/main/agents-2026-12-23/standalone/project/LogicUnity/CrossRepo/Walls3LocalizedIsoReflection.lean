@@ -2,56 +2,10 @@
 -- Author: Claude Fable 5.2 (co-author line of the commit).
 import LogicUnity.CrossRepo.Walls3IsoCoreDownwardCofinal
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # Walls3LocalizedIsoReflection
 
-# Walls3LocalizedIsoReflection: Unanchored Signed Reflection, Top-Covering-Is-Iso Hierarchy,
-# and Universal Edge-Maximal Covering-Rigidity after A-R1602
-
-Advances `ROADMAP.md` Queue target `WALLS3` (`HardWallConverseN 3 ↔ CoverRowOneN 3`,
-components 1, 3, 6, 9) directly after `A-R1602` (`Walls3OpusCoveringReflection`).
-
-All results are unconditional in every pure `R_n` presentation (`presents (· ≤ n) false rows`,
-`1 ≤ n`), with zero `sorry`, zero `native_decide`, and standard axioms
-`[propext, Classical.choice, Quot.sound]` only.
-
-## Main results
-
-1. **Bounded & Unanchored Signed Reflection (`IsoReflects`, `LocalIsoReflects`):**
-   - `rows1_iff_isoReflects`: for every `δ ≤ b`, `rows 1 δ b ↔ IsoReflects rows n δ b`.
-   - `isoReflects_iff_localIsoReflects_of_principal_limit` &
-     `rows1_iff_localIsoReflects_of_principal_limit`: at every additively principal limit of
-     hard walls `δ` and every `b ≥ δ`, the fixed parameter prefix `X < δ` is redundant:
-     `rows 1 δ b ↔ LocalIsoReflects rows n δ b`.
-   - `hardWallConverseN_iff_localIsoReflectsAtLimitsN` & `walls3_iff_localIsoReflectsAtLimits_three`:
-     **`HardWallConverseN n ↔ CoverRowOneN n ↔ LocalIsoReflectsAtLimitsN n`** for every `n ≥ 1`.
-
-2. **Localized Top-Covering-Is-Isomorphism & Strict-Upgrade Inversion Hierarchy:**
-   - `IsTopMinCov`, `exists_isTopMinCov`, `HasIsoTopMinCov`, `NoStrictUpgradeInversion`.
-   - `hasIsoTopMinCov_iff_noStrictUpgradeInversion`: for every finite nonempty `Y`, having an
-     isomorphic top-minimal covering is equivalent to having no strict-upgrade inversion
-     (`H_p(Y) = H_s(Y)`).
-   - Hierarchy between `EveryFinsetHasIsoCopyN` and `HardWallConverseN`:
-     `EveryFinsetHasIsoCopyN → TopCovEqTopIsoN → LocalTopCovIsIsoAtLimitsN → HardWallConverseN`,
-     with `topCovEqTopIsoN_two` at `n = 2`.
-   - `signedMin_iff_signedTopMinimal` & `hardWallConverseN_iff_exists_noUpgrade_witness`:
-     `HardWallConverseN n` holds iff every hard wall `< coreBoundN n` admits a signed-minimal
-     witness with no strict-upgrade inversion.
-
-3. **Universal Edge-Maximal Covering-Rigidity (`CoveringRigidN`, `CoveringRigidBelowN`) & Sharp Obstruction:**
-   - `CoveringRigidN rows n U`: every `R_n`-covering of `U` is an `R_n`-isomorphism on `U`.
-   - `CoveringRigidBelowN rows n δ U`: every `R_n`-covering of `U` landing below `δ` is an `R_n`-isomorphism on `U`.
-   - `exists_coveringRigid_image` & `exists_topMinimal_coveringRigid_image`: EVERY finite
-     nonempty `S` admits an `R_n`-covering `f` whose image `U₀ = S.image f` is simultaneously
-     `CoveringRigidN` and `TopMinimal` (`f (max S) ∈ PosMinSet`).
-   - `exists_topMinimal_coveringRigidBelow_image`: whenever `S` has a covering below `δ`, it
-     admits a covering below `δ` whose image is simultaneously `TopMinimal` and
-     `CoveringRigidBelowN rows n δ`.
-   - `signedTopMinimal_and_coveringRigid_mem_posMinSet`: any covering-rigid signed-minimal
-     witness of a hard wall `H` forces `H ∈ PosMinSet`.
-   - `leastNonPosWall_witness_obstruction`: at any `IsLeastNonPosWall rows n H₀` with
-     `δ := prevWallSup rows H₀`, every signed-minimal witness `Y` fails `CoveringRigidBelowN`,
-     admits a `TopMinimal` + `CoveringRigidBelowN` strict-upgrade image below `δ`, and admits
-     strict-upgrade coverings with tops in `PosMinSet ∩ (β, δ)` for every `β < δ`.
+9 of the 46 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.CrossRepo.Walls3LocalizedIsoReflection:
+`IsoReflects`, `rows1_iff_isoReflects`.
 -/
 
 namespace LogicUnity.CrossRepo.Walls3LocalizedIsoReflection
@@ -71,8 +25,6 @@ open LogicUnity.CrossRepo.Walls3IsoCoreDownwardCofinal
 open scoped Ordinal
 
 private abbrev O := Ordinal.{0}
-
-/-! ### 1. Bounded & Unanchored Signed Reflection (`IsoReflects`, `LocalIsoReflects`) -/
 
 section BoundedSignedReflection
 

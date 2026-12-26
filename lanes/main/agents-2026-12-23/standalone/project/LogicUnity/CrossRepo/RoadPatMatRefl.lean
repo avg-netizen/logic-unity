@@ -3,18 +3,11 @@
 import LogicUnity.CrossRepo.RnGeneralCarlsonRecurrence
 import LogicUnity.CrossRepo.RnGeneralCoreHierarchy
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # RoadPatMatRefl
 
-# Finite reflection with the relations to the target
-
-Let `R` present patterns (pure or additive) with the rows `1, …, n` admitted, `R n α β`, `α < β`. For finitely many
-points `x i < α` and `α ≤ y j < β` there are `y' j < α`, above all `x i`, in the same order as the `y j`, that keep
-all relations of the rows `1, …, K` from the `x i` to the `y j` and among the `y j`; and `R m (y j) β` gives
-`R m (y' j) α` for `1 ≤ m < n` (`reflect`).
-
-The last part is the point: `R m · β` for `m < n` is expressed inside `β` by a formula with `m` blocks (`CP`), and
-this is correct in `α` and in `β` (`CP_iff`). The class `Sg` of predicates given by one formula with `k` blocks for
-all bounds is closed under finite disjunction, renaming, padding and one more block.
+21 of the 21 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.CrossRepo.PatMat:
+`Sg`, `Sg.congr`, `Sg.atom`, `Sg.or`, `Sg.ren`, `Sg.mono`, `Sg.ex`, `Sg.false`, `Sg.and_const`, `Sg.exFin`,
+`Sg.transfer`, `sg_le`, `sg_not_row`, `CP`, `sg_not_CP`, `CP_iff`, `reflect`.
 -/
 
 namespace LogicUnity.CrossRepo.PatMat

@@ -3,45 +3,13 @@
 import LogicUnity.CrossRepo.RnGeneralKappaRecursion
 import LogicUnity.CrossRepo.RnGeneralWallShiftKappa
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # RnSignedWallLemma
 
-# Astra's Signed-Wall Lemma for Pure `R_n` (`n ≥ 1`)
-
-Formalizes ROADMAP.md queue item `WALLS3` (Astra's signed-wall lemma from
-`lanes/astra/R-roadmap/REPORT.md` §II) unconditionally in Lean 4 against
-`OriginalProblems.Patterns.presents (· ≤ level) false rows` for every `level ≥ 1`:
-
-1. **Signed & Positive Minimum Sets (`SignedMinSet`, `PosMinSet`):**
-   For a fixed pure presentation `presents (· ≤ level) false rows`:
-   - `SignedMinSet rows level` (`S`): least possible last points of nonempty finite
-     induced signed ordered diagrams (recording order and both signs of rows `1..level`,
-     without parameters).
-   - `PosMinSet rows level` (`P`): least possible last points of nonempty finite
-     positive ordered demands (recording strict order and positive rows `1..level`).
-   - Proves `PosMinSet rows level ⊆ SignedMinSet rows level` (`posMinSet_subset_signedMinSet`)
-     and `canonicalRange level ⊆ PosMinSet rows level` (`canonicalRange_subset_posMinSet`).
-
-2. **Signed-Wall Equality (`signedMinSet_eq_hardWall`):**
-   - `signedMinSet_subset_hardWall`: `S ⊆ HardWall rows` (via `RnFiniteDiagramCap.finite_diagram_iff`).
-   - `zero_mem_signedMinSet` and `add_one_mem_signedMinSet`: `0 ∈ S` and `W ∈ S → W + 1 ∈ S`.
-   - `reflect_of_cofinal_signedMin`: unified one-block reflection theorem for any ordinal `δ > 0`
-     whose signed walls are cofinal below `δ` and absent on `[δ, b)`.
-   - `hardWall_subset_signedMinSet`: `HardWall rows ⊆ S`, yielding `P ⊆ S = HardWall rows`.
-
-3. **Countability & Global Wall Ceiling (`hardWall_countable`, `wallSup_rowOne_all`):**
-   - `hardWall_countable`: `{ H | HardWall rows H }` is countable for every `level ≥ 1`.
-   - `wallSup`: the supremum of all hard walls (exists as an ordinal by smallness/countability).
-   - `wallSup_rowOne_all`: `∀ y ≥ wallSup rows, rows 1 (wallSup rows) y` (generalizing
-     `RnBeyondCore.coreBound_rowOne_all` to all `level ≥ 1`).
-   - `wallSup_eq_coreBound_two` & `wallSup_eq_eps0_one`: exact identification at `level = 1, 2`.
-
-4. **Bridge to `WALLS3` (`HardWallConverseN` below `coreBoundN level`):**
-   - `hardWallConverseN_iff_signedMinSet`: `HardWallConverseN level` holds iff every
-     `H ∈ SignedMinSet (canon (· ≤ level) false) level` below `coreBoundN level` lies in
-     `canonicalRange level`.
-   - `posMinSet_eq_signedMinSet_below_coreBoundN_of_converse`: under `HardWallConverseN level`,
-     `P ∩ Iio (coreBoundN level) = S ∩ Iio (coreBoundN level) = canonicalRange level`
-     (instantiated unconditionally at `level = 1` and `level = 2`).
+30 of the 43 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.CrossRepo.RnSignedWallLemma:
+`ext0`, `RealizesTbl`, `IsSignedMinOf`, `SignedMinSet`, `PosDemand`, `SatPos`, `IsPosMinOf`, `PosMinSet`,
+`posMinSet_subset_signedMinSet`, `signedMinSet_subset_hardWall`, `zero_mem_signedMinSet`,
+`hardWall_subset_signedMinSet`, `wallSup`, `lt_wallSup_of_hardWall`, `wallSup_rowOne_all`,
+`coreBoundN_le_wallSup`, `canonicalRange_subset_posMinSet`.
 -/
 
 namespace LogicUnity.CrossRepo.RnSignedWallLemma
@@ -525,8 +493,6 @@ theorem signedMinSet_eq_hardWall (hR : presents (· ≤ level) false rows) (hl :
 
 end ReflectionAndMain
 
-/-! ### 4. Countability of Hard Walls & Global Reflection at the Wall Ceiling -/
-
 section CountabilityAndCeiling
 
 variable {rows : Rows} {level : ℕ}
@@ -599,8 +565,6 @@ theorem coreBoundN_le_wallSup (hR : presents (· ≤ level) false rows) (hl : 1 
       (canonical_hardWall_N hl hR ⟨canonicalValue level c.1, c.1, c.2, rfl⟩)).le
 
 end CountabilityAndCeiling
-
-/-! ### 5. Bridge to `WALLS3` (`HardWallConverseN` and `P = S` below `coreBoundN`) -/
 
 section Walls3Bridge
 

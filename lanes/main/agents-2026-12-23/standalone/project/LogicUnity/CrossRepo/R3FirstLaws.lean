@@ -3,27 +3,10 @@
 import Proofs.N61.HigherIncoming
 import Proofs.N61.ThreeBlockReflection
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # R3FirstLaws
 
-# R3FirstLaws
-
-General laws of the `presents` semantics used by Wilken's first R₃
-landmarks ("A glimpse of Σ₃-elementarity", 2020):
-
-* `row_succ_respects` — `≤_{i+1}` respects `≤_i` (Lemma 21.7.2, p. 426),
-  for every level `i ≥ 1`;
-* `rowTwo_closed` — `{β | α ≤₂ β}` is closed at limits (Lemma 21.7.4);
-* `third_target_rowOne_cofinal` — a proper `<₃`-target is a limit of its
-  `<₁`-predecessors (first step in the proof of Lemma 21.15, p. 431);
-* `third_source_rowTwo_cofinal` — **Lemma 21.15**: a proper `<₃`-source is
-  the proper supremum of its `<₂`-predecessors;
-* `third_source_limit_of_rowTwo_limits` — the next step on p. 432: a proper
-  `<₃`-source is a limit of points that are themselves proper suprema of
-  their `<₂`-predecessors.
-
-All statements hold for any `allowed` containing rows 1, 2 (and 3 where
-used) and either additivity flag. Lemma 21.10 (`<₂`-source is a limit of
-`<₁`-predecessors) is `Proofs.N61.strict_higher_incoming_rowOne`.
+12 of the 13 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.CrossRepo.R3FirstLaws:
+`row_succ_respects`, `third_target_rowOne_cofinal`, `third_source_limit_of_rowTwo_limits`.
 -/
 
 namespace LogicUnity.CrossRepo.R3FirstLaws

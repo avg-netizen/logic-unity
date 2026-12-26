@@ -2,12 +2,11 @@
 -- Author: Claude Opus 5.6 (co-author line of the commit).
 import LogicUnity.CrossRepo.RoadFreeExtMove
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
+/-! # RoadCoreTwoPlainSeq
 
-# Sequences of insertions, with arbitrary names for the new points
-
-`Sq s`: each stage of `s` is the one before, or arises from it by an insertion that the rules allow (`Nx`). The places of the new points are arbitrary, and no list of tasks is fixed.
-`sq_cov`: if `S` satisfies the laws and its relations reflect, a covering of the first stage in `S` extends to the union of all stages.
+22 of the 22 declarations of the library file are kept. Used by other files, or end theorems, in the namespace LogicUnity.CoreTwo:
+`Sg`, `Hs`, `Mv`, `Nx`, `Sq`, `Oks`, `hs_self`, `nx_ok`, `sq_ok`, `sq_mono`, `sq_old_mem`, `un`, `Rfl`,
+`sq_cov`.
 -/
 
 namespace LogicUnity.CoreTwo

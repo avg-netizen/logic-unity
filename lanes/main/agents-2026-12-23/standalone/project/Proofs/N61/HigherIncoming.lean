@@ -4,8 +4,11 @@ import Mathlib.SetTheory.Ordinal.Veblen
 import Proofs.N61.AdditiveSuccessor
 import Proofs.N61.StrictRows
 
-/-! (Text of the whole file in the library; not everything it names is kept here.)
- A proper higher source admits cofinally many strict row-one predecessors. -/
+/-! # HigherIncoming
+
+1 of the 6 declarations of the library file are kept. Used by other files, or end theorems, in the namespace Proofs.N61:
+`strict_higher_incoming_rowOne`.
+-/
 
 namespace Proofs.N61
 
