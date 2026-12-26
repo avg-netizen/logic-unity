@@ -22,7 +22,7 @@ My code of round 11 stopped at a leaf behind a child of greater kind. A code has
 
 *Why it works at the place in question.* The leaf j in P k(S leaf) brings a point of kind j − 1 whose contents are again P k(…). The new V must dominate S and P k(…) together. Since M dominates S and P from the beginning, M 1(E′) 1(E″) … does it, with finitely many E′, E″, … below E. These are all brought by one call of the leaf in E, and copies (`rows`, `climb`). So M grows only by finitely many smaller points.
 
-*Seed (a)* of the coordinator, to carry the row twice, is what the common M does: X is dominated once by M, open, and once inside E, closed off. Seeds (b) and (c) were not needed, nor any program.
+*Seed (a)* of the coordinator, to carry the row twice, is what the common M does: X is dominated once by M, open, and once inside E, closed off. Seeds (b) and (c) were not needed. Of programs I used only lane D's map, on a few words of the case in question; its values fell along the calls.
 
 ## What remains of the rule
 
