@@ -108,7 +108,7 @@ class Lin:
             t=v-sum(ci for i,ci in enumerate(c) if a>>(n-1-i)&1)
             if eq: return t//2 if t%2==0 else None
             return t//2
-        return Fm(build(-s.k,step,lambda v:v is not None and (v==0 if eq else v>=0),2**n))
+        return Fm(build(-s.k,step,lambda v:v is not None and (v==0 if eq else v>=0),2**n),('eq' if eq else 'le',c,-s.k))
     def __le__(s,o): return (s-o)._atom(False)
     def __lt__(s,o): return (s-o+1)._atom(False)
     def __ge__(s,o): return s._o(o)<=s
@@ -117,15 +117,15 @@ class Lin:
     def __ne__(s,o): return ~(s==o)
     __hash__=None
 class Fm:
-    def __init__(s,A): s.A=A
-    def __and__(s,o): return Fm(combine(s.A,o.A,AND))
-    def __or__(s,o): return Fm(combine(s.A,o.A,lambda a,b:a or b))
-    def __invert__(s): return Fm(neg(s.A))
+    def __init__(s,A,e): s.A=A; s.e=e
+    def __and__(s,o): return Fm(combine(s.A,o.A,AND),('and',s.e,o.e))
+    def __or__(s,o): return Fm(combine(s.A,o.A,lambda a,b:a or b),('or',s.e,o.e))
+    def __invert__(s): return Fm(neg(s.A),('not',s.e))
 def mod(x,m,r):
     """x = r modulo m, for a sum x of variables with natural coefficients"""
     n=len(x.c)
     def step(q,a): v,p=q; return (v+p*sum(ci for i,ci in enumerate(x.c) if a>>(n-1-i)&1))%m,p*2%m
-    return Fm(build((x.k%m,1),step,lambda q:q[0]==r%m,2**n))
+    return Fm(build((x.k%m,1),step,lambda q:q[0]==r%m,2**n),('md',tuple(x.c),m,r-x.k))
 
 # ------------------------------------------------ steps given by rules at the end of a word: h v -> h v', v in A, v' in B, h in H
 def parse(r):
@@ -201,7 +201,7 @@ class System:
         S.M=M
         if hasattr(M,'VARS'):
             n=M.VARS; S.s=2**n; S.n=n; x=[Lin([int(i==j) for j in range(2*n)],0) for i in range(2*n)]
-            S.R=M.step(*x).A; S.V=D([[0]*S.s],[1])
+            f=M.step(*x); S.R=f.A; S.e=f.e; S.o=M.order(*x) if hasattr(M,'order') else None; S.V=D([[0]*S.s],[1])
             if hasattr(M,'elements'):
                 e=[Lin([int(i==j) for j in range(n)],0) for i in range(n)]; S.V=M.elements(*e).A
         else:
@@ -428,7 +428,7 @@ def exact(S,H):
     return None
 
 def main():
-    ap=argparse.ArgumentParser(); ap.add_argument('system'); ap.add_argument('--seconds',type=float,default=60); ap.add_argument('--bound',type=int,default=4200); ap.add_argument('--show',action='store_true'); a=ap.parse_args()
+    ap=argparse.ArgumentParser(); ap.add_argument('system'); ap.add_argument('--seconds',type=float,default=60); ap.add_argument('--bound',type=int,default=4200); ap.add_argument('--show',action='store_true'); ap.add_argument('--lean',metavar='FILE.lean',help='write a proof for Lean (numbers only)'); a=ap.parse_args()
     sp=importlib.util.spec_from_file_location('system',a.system); M=importlib.util.module_from_spec(sp); sys.modules.setdefault('proveorder',sys.modules['__main__']); sp.loader.exec_module(M)
     t0=time.time(); S=System(M); say=lambda *x:print(*x,flush=True)
     say(f'{a.system}: automaton of the steps has {len(S.R)} states, {S.s} letters')
@@ -456,6 +456,8 @@ def main():
             if r is None:
                 say(f'  PROVED. "rank x <= rank y" is read by an automaton with {len(H)} states ({rounds} rounds). Checked exactly: total, transitive,\n  every step goes down, nothing left out, no infinite descent. So all runs end, and this is the order of the ranks.')
                 if a.show: say('  accepting:',np.nonzero(H.acc)[0].tolist(),'\n  table (letter of x times',S.s,'+ letter of y):\n',H.T)
+                if a.lean:
+                    import leancert; say(leancert.write(a.lean,S,H,a.system))
                 say(f'  {time.time()-t0:.0f} s'); return H
             why=f'{r[0]}: '+', '.join(S.show(w) for w in r[1])
             if not L.widen(r[1]): break
