@@ -23,6 +23,9 @@ Structures on well-orders in a small language; the *picture set* of a structure 
 | sets closed under the sum and x ↦ ω^x | tame with a member below the first fixed point, else possibly wild: note, section 10 | Lean, hand |
 | sets closed under the sum and finitely many Veblen functions, with 0 and 1 | tame exactly for the lists φ_0, …, φ_{n-1} without a gap: note, sections 14–15 | Lean, hand |
 | sets closed under the sum, with a unit and one mark | continuum, antichain; first possible below ω³ | Lean, hand |
+| sets closed under the sum, φ_0, …, φ_{n-1} and parts, with any marks that no operation reaches | countable, wqo, decidable: note, section 19 | Lean, hand |
+| the same without parts, one mark | continuum, antichain | Lean |
+| sets closed under the sum and (a, x) ↦ φ_a(x) | two chains, no condition: note, sections 20–21 | Lean, hand |
 | ω^ξ with marks that look the same from below | countable, wqo | hand |
 | sets closed under the sum, with a unit and infinitely many marks | continuum, antichain | Lean |
 
@@ -43,3 +46,4 @@ Structures on well-orders in a small language; the *picture set* of a structure 
 5. **Two mixed degrees**: which submonoids without a unit are still tame (section 3, last lines)? Short.
 6. **Closure under other operations** (x ↦ ω^x, fixed points) without closure under parts: does the unit theorem have a counterpart? *Climbed (sections 10, 14, 15).*
 7. **Finite pictures themselves** (not the sets) are not wqo already for one map (overlapping chains with triangles at the ends). Does a bound on the overlap repair it? Weak.
+8. After the fourth climb the region is essentially done; what is left is ranked in section 23 of the note.

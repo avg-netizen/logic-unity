@@ -1,6 +1,6 @@
 # Region H: sums, exponentials and marks, and what a small unit does
 
-First climb: sections 1–8. Second climb: sections 9–13. Third climb: sections 14–18.
+First climb: sections 1–8. Second climb: sections 9–13. Third climb: sections 14–18. Fourth climb: sections 19–23.
 
 Lean: `lean/LogicUnity/CrossRepo/RoadFoothillsSums.lean`. Scripts with logs: `scratch/border.py` (1,011 tests, 0 bad), `scratch/unit.py` (389,542 pairs, 0 bad). Hand proofs have no second reader. No claim of novelty; a short search did not turn up sections 1–3.
 
@@ -177,3 +177,59 @@ Three questions, sharper.
 - "One mark leaves only countably many": false (section 16).
 - "A member below the first fixed point of each function is enough for any two normal functions": false, for two reasons (section 15).
 - Left: marks together with φ_0, …, φ_{n-1} and 0, where closure under the parts of normal forms holds below the first atom and marks could be harmless; functions with two arguments that are not named level by level; infinite lists of levels with a gap at a limit.
+
+# Fourth climb
+
+Lean: `RoadFoothillsParts.lean`, `RoadFoothillsTwoPlace.lean`. Script: `scratch/twoplace.py` (4,189,698 tests, 0 bad).
+
+## 19. Closed under the operations and their parts: any marks are harmless
+
+Operations: sums and φ_0, …, φ_{n-1}, n ≥ 1. *Parts:* if x ∈ M is a sum in normal form, its summands and its remainders are members; if φ_a(b) ∈ M with a < n and b < φ_a(b), then b ∈ M. Such a set contains 0. Atoms are the common fixed points of the φ_a, a < n.
+
+A member x is a *mark point* if no operation on members below x leads to x or above it. This is what "looks the same from all smaller points" gives: if x < z are marks and all values a + b, φ_a(b) with a, b < x lie to x as they lie to z, then no such value is x itself, and that is all that is used below. (For the last of several marks nothing follows; see the end of this section.)
+
+- `mark_fixed` [Lean]: in a set closed under parts, every nonzero member that is no value of an operation at smaller members is an atom.
+- `extend` [Lean]: let M be closed under parts, and let h send the atoms of M increasingly to atoms. Then h extends to a map of M that keeps 0, order, sums and the functions φ_a. The values lie in every set that contains 0 and the new atoms and is closed under the operations. Atoms, and only they, go to atoms.
+
+**Theorem [hand, from these two and section 14].** Let M be nonempty and closed under the operations and parts, and I any set of mark points of M. Colour the atoms of M by I. Then the pictures of (M, <, +, φ_0, …, φ_{n-1}, I) depend only on whether 0 ∈ I and on the set of finite coloured words that occur in the line of the atoms of M; and one picture set contains another exactly if the set of words does. So there are countably many picture sets, they are well-quasi-ordered, and each is decidable.
+
+*Proof.* Marks other than 0 are atoms. A finite F ⊆ M lies in the closure of finitely many atoms, and this closure is closed under parts. If M' shows the coloured word of the atoms in F, then `extend`, after the map ν of section 14 has removed the atoms that are only parts of members of F, puts F into M' with marks kept. In the other direction an atom is seen: φ_{n-1}(x) = x. Sets of words over two letters closed under subwords are countable in number and well-quasi-ordered (Higman, Nash-Williams), and each is given by finitely many forbidden words. Decidability as in section 14, with coloured atoms. ∎
+
+The same holds with any finite number of mark sets.
+
+**What the hypotheses do**
+- *The functions have to be asked for, not only the sums.* In ε₀ with sums and ω^x the points ω^n, n ∈ J, look the same from below for sums. With 0 in the set each number n is named, so J can be read off: continuum many picture sets. One such mark, ω^n for n = 1, 2, …, already gives an infinite antichain.
+- *The parts are needed.* `wild_mark` [Lean]: all ordinals ε₀q + r, r < ε₀, with q = 0, or r ≠ 0, or q a limit, or q = ωp + a with p ≠ 0 and a ∈ D. This set contains 0 and is closed under sums and ω^x. The mark is ε₀ + 1, the least member from ε₀ on. No operation on smaller members reaches it (`below`), so it looks like a fixed point. But ε₀ is missing, and with the one mark the differences of D can be read: continuum many picture sets, an antichain. So asking for the functions does not replace the parts.
+- *The last of several marks* may be any later member if one only asks that values lie to x as to later marks. Then it is a named point: the marks ε₀, ε₀ + j for j = 1, 2, … give an infinite antichain, but finitely many named points in a set closed under parts give only countably many picture sets, since a named point is a term over finitely many atoms, and what is left are the words between these atoms.
+
+## 20. The two-place function: the shift survives, with no condition at all
+
+`shift` in `RoadFoothillsTwoPlace` [Lean]: every nonempty set closed under sums and (a, x) ↦ φ_a(x) contains a copy of all nonzero ordinals below Γ₀, with order, sums and the graph. Write any member g for 0 at every place, levels included. For the φ_a with fixed levels g had to satisfy g < ω^g. Here every g will do, since g < φ_g(g).
+
+## 21. Which small members are needed: none
+
+**Theorem [hand, the map tested].** Let M be nonempty and closed under sums and (a, x) ↦ φ_a(x). Let k be the number of strongly critical numbers Γ in M, *the least member of M not counted*. Then M has the pictures of Γ_k (k-th from Γ₀ on, the sup for k = ω), with or without 0 according to whether 0 ∈ M. So there are two chains of picture sets, and each is decidable.
+
+*From Γ_k into M:* the shift with g the least member, or 0 if 0 ∈ M, and Γ_i sent to the i-th strongly critical member of M other than the least one. Terms over g stay below them.
+
+*From M into Γ_k:* as in section 14, with levels among the parts. A strongly critical number that is not in F, or is the least member of F, goes to φ_T(0), where T is 1 + the largest value so far (1 if there is none). It is larger than all values before it and fixed by all levels before it, but it is not strongly critical. For the least member of F this cannot be seen: it would take a member a below it, or 0, to say φ_a(x) = x or φ_x(0) = x. Decidability as in section 14; the hidden levels are treated like the hidden arguments. ∎
+
+(If the least member of M is not in F, the map still works, with one Γ less.)
+
+*Compare section 10.* With ω^x alone, a set of ordinals from ε₀ on can be wild, since ω^s = s singles out ε₀. There the level 0 is a constant that is not a member. Here all constants are arguments, and nothing singles out the least member. So the wild case of sections 10 and 14 comes from the constants in the names of the functions.
+
+## 22. The idea for others, last version
+
+A set with operations has few and decidable finite pictures, and stays so with marks, if
+1. nothing is left out: every ordinal below the first common fixed point is a sum of smaller ones or a value at a smaller one;
+2. it is closed under parts;
+3. marks are asked to look like common fixed points for *all* operations, not only for sums.
+
+Then what is marked is a common fixed point, and only the order of the marked and unmarked fixed points counts. Without marks, 2 can be replaced by one small member below the first common fixed point, and for the two-place function by nothing. With a mark, 2 cannot be dropped, even if 0 is a member and 3 holds.
+
+## 23. What is left
+
+The questions with which the region began are answered for order, colours, one map, sums, and the Veblen functions. What is left, in order of worth:
+1. *Pictures with one alternation in the tame cases.* "No member lies between x and y" was the end for one map (section 6). For sets closed under parts it is not clear: neighbours are x and x + 1 there, which is a sum. This would be a new climb, not a completion.
+2. *Operations that are not continuous or not increasing,* such as collapsing functions given only by order conditions. The condition "nothing left out" makes sense there, but nothing was tried.
+3. Infinite lists of levels with a gap at a limit; the wild sets that remain when neither parts nor a small member are there. More cases of something known.
