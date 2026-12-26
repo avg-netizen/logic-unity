@@ -105,7 +105,7 @@ In the first run of the lower bound the map had wrong pairs (its codes for pairs
 | from below: only the kinds with bound ≥ 2 count, whatever the others do, also bounds 1 | [Lean] `RoadFootTwoAll.start_ge` (lane B) |
 | only bounds 0 and 1, 14 lists, N ≤ 6 | [computed] `scratch/bounds.py`: up to 81,905 words each, 0 wrong pairs, values in normal form; small terms all hit, except two each for (0,1,0), (0,1,1), (0,0,1) |
 | lists u, …, u and then 0 and 1 (u: no bound), 10 lists | [computed] `scratch/bounds2.py`: 0 wrong pairs, values in normal form; not all small terms hit by words of 6 or 7 letters (worst: (u,0), 260 of 9,634 missing) |
-| **bounds 0 and 1 below a u do not count, from above** | [computed] `scratch/swallow2.py`, `swallow3.py`: maps words → terms of nested collapses, 27 lists, up to 82,149 words of at most 8 letters, 0 wrong pairs; random words for 8 of the lists, up to 16 letters, but only up to 9 for (u,1,u), (u,1,1,u), (u,1,u,u) |
+| **bounds 0 and 1 below a u do not count, from above** | [computed] `scratch/swallow2.py`, `swallow3.py`: maps words → terms of nested collapses, 27 lists, up to 82,149 words of at most 8 letters, 0 wrong pairs; random words for 9 of the lists, up to 16 letters, but only up to 9 for (u,1,u), (u,1,1,u), (u,1,u,u) |
 | the same with a bound 1 above the u as well, lists (1,u,1), (0,u,1), (1,1,u,1), (1,u,1,0), (1,u,0,1), (0,1,u,1), (1,u,1,1) | [computed] `scratch/bounds3.py`: values of counting on, up to 58,354 words, random ones up to 13 letters, 0 wrong pairs, no value above the size |
 | *controls:* the maps and values on the words of a list with greater bounds | wrong pairs in each of the 11 tried |
 
