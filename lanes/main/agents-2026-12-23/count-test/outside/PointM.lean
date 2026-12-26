@@ -74,7 +74,7 @@ theorem PtM.leg (hD : DnS N) (hN : GdM N) (hW : WfM N) : LegM N V₀ := by
       obtain ⟨⟨k1, k2, -⟩, m⟩ := m
       simp only [ih] at k1 m
       have e := (E0 _ k1).resolve_left k2
-      rw [show Md1 (stS N V₀) (en n) ↔ _ from Iff.rfl] at m
+      rw [show Md1 (stS N V₀) (r.e n) ↔ _ from Iff.rfl] at m
       rcases m with ⟨b, q, -⟩ | ⟨b, q, -⟩ | ⟨j, -, a, -, -, q, -⟩ | ⟨c, -, q, -⟩
       · exact no1 _ (e ▸ q)
       · rw [e] at q

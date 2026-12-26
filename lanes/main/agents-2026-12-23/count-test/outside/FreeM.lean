@@ -191,10 +191,10 @@ end dn
 /-- New names, also different from e. -/
 def Fr (K : Sr (Num M)) (e τ : Num M) : Prop := Ops.ln (Ops.cp 5 τ) = Ops.ln (Ops.cp 1 τ) ∧ (∀ x, Ops.mem x (Ops.cp 5 τ) → ¬ K.E x ∧ ¬ x = e) ∧ Inj (Ops.cp 5 τ)
 
-/-- **One step**: from stage n to stage n + 1. -/
-def Stp (N : Sr (Num M)) (V : Num M → Num M) (n : Num M) : Prop :=
-  (Mv N (fun j => stS N (V j)) n (en n) ∧ ∃ τ Q, Cmp (en n) τ ∧ Fr (stS N (V n)) (Ops.cp 0 (V n)) τ ∧ TT (stS N (V n)) τ Q ∧ StaM N (V (succ n)) ∧
-    stS N (V (succ n)) = Ins (stS N (V n)) Q) ∨ (¬ Mv N (fun j => stS N (V j)) n (en n) ∧ V (succ n) = V n)
+/-- **One step** with the data t: from stage n to stage n + 1. -/
+def Stp (N : Sr (Num M)) (V : Num M → Num M) (t n : Num M) : Prop :=
+  (Mv N (fun j => stS N (V j)) n t ∧ ∃ τ Q, Cmp t τ ∧ Fr (stS N (V n)) (Ops.cp 0 (V n)) τ ∧ TT (stS N (V n)) τ Q ∧ StaM N (V (succ n)) ∧
+    stS N (V (succ n)) = Ins (stS N (V n)) Q) ∨ (¬ Mv N (fun j => stS N (V j)) n t ∧ V (succ n) = V n)
 
 #print axioms mv_dat
 #print axioms dn_mv

@@ -51,7 +51,7 @@ theorem Run.use (h : Run N V₀ V) (hT : Tw W) (hf : Dt₁ f) (r : Rl (frS N V) 
   obtain ⟨k4, h4⟩ := hd
   obtain ⟨p, p1', p2', p3', p4'⟩ := bd4 k1 k2 k3 k4
   obtain ⟨p', q1, q2⟩ := mx_ex p k₀
-  obtain ⟨n, n1, n2⟩ := en_fair t p'
+  obtain ⟨n, n1, n2⟩ := h.fair t p'
   have le : ∀ {k}, below k p → Le k n := fun g => .inr (lt_tr _ _ _ (lt_tr _ _ _ g q1) n1)
   have B' := h1 n (le p1'); have F' := h2 n (le p2'); have G' := h3 n (le p3'); have d' := h.mE (le p4') h4
   have gE : ∀ x, nw W x → (stS N (V n)).E (f x) := fun x hx => G' _ ((hG _).2 ⟨x, hx, rfl⟩)

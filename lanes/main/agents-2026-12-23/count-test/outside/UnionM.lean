@@ -97,7 +97,7 @@ theorem nxt_ex {Rs : Num M → Prop} (dRs : Dn₁ Rs) (hD : DnS N) (hN : GdM N) 
 
 /-- **The sequence of the stages.** -/
 theorem run_ex {Rs : Num M → Prop} (dRs : Dn₁ Rs) (hD : DnS N) (hN : GdM N) (fr : Room N Rs) (h0 : StaM N V₀) :
-    ∃ V : Num M → Num M, Dt₁ V ∧ V (zero M) = V₀ ∧ (∀ n, Okn N V n ∧ Stp N V n) ∧ ∀ n x, nw (V n) x → Rs x → nw V₀ x := by
+    ∃ V : Num M → Num M, Dt₁ V ∧ V (zero M) = V₀ ∧ (∀ n, Okn N V n ∧ Stp N V (en n) n) ∧ ∀ n x, nw (V n) x → Rs x → nw V₀ x := by
   have s3 := dn3_st hD
   have c0 := dt_cp (M := M) 0; have c1 := dt_cp (M := M) 1; have c5 := dt_cp (M := M) 5
   have a' := dt_ln (M := M); have a2 := dt_gt (M := M); have a3 : Dn₂ (M := M) Ops.lt := dn_below; have a4 := dn_mem (M := M)
@@ -146,7 +146,7 @@ theorem run_ex {Rs : Num M → Prop} (dRs : Dn₁ Rs) (hD : DnS N) (hN : GdM N) 
     show stS N (Ops.gt (s n) j) = stS N (V j); rw [old n j hj]
   have self : ∀ n, Ops.gt (s n) n = V n := fun n => old n n (.inl rfl)
   -- one step
-  have step : ∀ n, Okn N V n → (Stp N V n ∧ ∀ x, nw (V (succ n)) x → Rs x → nw (V n) x) ∧ Okn N V (succ n) := by
+  have step : ∀ n, Okn N V n → (Stp N V (en n) n ∧ ∀ x, nw (V (succ n)) x → Rs x → nw (V n) x) ∧ Okn N V (succ n) := by
     intro n h
     have ex : ∃ W, R n (s n) W := by
       by_cases hm : Mv N (fun j => stS N (V j)) n (en n)
@@ -160,7 +160,7 @@ theorem run_ex {Rs : Num M → Prop} (dRs : Dn₁ Rs) (hD : DnS N) (hN : GdM N) 
       · exact ⟨_, .inr ⟨fun g => hm ((cong _ _).1 g), rfl⟩⟩
     have hR := hf n (s n) ex
     rw [← V1] at hR
-    have st : Stp N V n ∧ ∀ x, nw (V (succ n)) x → Rs x → nw (V n) x := by
+    have st : Stp N V (en n) n ∧ ∀ x, nw (V (succ n)) x → Rs x → nw (V n) x := by
       rcases hR with ⟨hm, z, τ, h0, h1, h2, h3, ⟨h4, h6⟩, h5⟩ | ⟨hm, h1⟩
       · have hm := (cong _ _).1 hm
         rw [self] at h0 h2 h3 h6
@@ -211,14 +211,20 @@ theorem dn_ext {A B : Num M → Sr (Num M)} (h : Dn3 A) (h' : Dn3 B) : Dn₂ fun
     intros; dn
   exact k h.E h'.E p h.lt h'.lt h.R1 h'.R1 h.R2 h'.R2
 
-/-- V is the sequence of the stages of C(V₀/N). -/
+/-- V is the sequence of the stages of C(V₀/N), for some enumeration of the data in which each number occurs again and again. (That the enumeration is free makes the notion
+invariant under a change of names, `RenM`.) -/
 structure Run (N : Sr (Num M)) (V₀ : Num M) (V : Num M → Num M) : Prop where
   dN : DnS N
   gd : GdM N
   dt : Dt₁ V
   z : V (zero M) = V₀
   ok : ∀ n, Okn N V n
-  st : ∀ n, Stp N V n
+  ex : ∃ e, Dt₁ e ∧ (∀ t m, ∃ n, below m n ∧ e n = t) ∧ ∀ n, Stp N V (e n) n
+/-- The enumeration. -/
+noncomputable def Run.e (h : Run N V₀ V) : Num M → Num M := h.ex.choose
+theorem Run.dt_e (h : Run N V₀ V) : Dt₁ h.e := h.ex.choose_spec.1
+theorem Run.fair (h : Run N V₀ V) : ∀ t m, ∃ n, below m n ∧ h.e n = t := h.ex.choose_spec.2.1
+theorem Run.st (h : Run N V₀ V) (n : Num M) : Stp N V (h.e n) n := h.ex.choose_spec.2.2 n
 /-- Stage n. -/
 noncomputable abbrev sg' (N : Sr (Num M)) (V : Num M → Num M) (n : Num M) : Sr (Num M) := stS N (V n)
 
@@ -250,7 +256,7 @@ include h
 theorem inv (n : Num M) : InvM N (stS N (V n)) := (st_inv h.dN h.gd (h.ok n).1).1
 theorem dn3 : Dn3 fun n => stS N (V n) := (dn3_st h.dN).comp h.dt
 /-- What a successful step is. -/
-theorem suc (hm : Mv N (fun j => stS N (V j)) n (en n)) : ∃ τ Q, Cmp (en n) τ ∧ Dat (stS N (V n)) (Ops.cp 0 τ) (Ops.cp 1 τ) (Ops.cp 5 τ) (Ops.cp 2 τ) (fun g => Ops.mem g (Ops.cp 4 τ)) ∧
+theorem suc (hm : Mv N (fun j => stS N (V j)) n (h.e n)) : ∃ τ Q, Cmp (h.e n) τ ∧ Dat (stS N (V n)) (Ops.cp 0 τ) (Ops.cp 1 τ) (Ops.cp 5 τ) (Ops.cp 2 τ) (fun g => Ops.mem g (Ops.cp 4 τ)) ∧
     TT (stS N (V n)) τ Q ∧ Ok (stS N (V n)) Q ∧ stS N (V (succ n)) = Ins (stS N (V n)) Q := by
   rcases h.st n with ⟨-, τ, Q, h1, h2, h3, h4, h5⟩ | ⟨g, -⟩
   · have hI := h.inv n
@@ -265,7 +271,7 @@ theorem ext (hj : Le j n) : Ext (stS N (V j)) (stS N (V n)) := by
   refine Dn₁.ind (R := fun n => Le j n → Ext (stS N (V j)) (stS N (V n))) (.imp (Dn.rel₂ dl (.const _ _) (.last _)) (Dn.rel₂ k (.const _ _) (.last _))) (fun hj => ?_) (fun n ih hj => ?_) n
   · rw [le_zero hj]; exact .rfl _
   · rcases le_succ.1 hj with hj | rfl
-    · by_cases hm : Mv N (fun j => stS N (V j)) n (en n)
+    · by_cases hm : Mv N (fun j => stS N (V j)) n (h.e n)
       · obtain ⟨τ, Q, -, -, -, hO, e⟩ := h.suc hm
         rw [e]; exact (ih hj).ins (h.inv n).laws (h.inv n).lin hO
       · rcases h.st n with ⟨g, -⟩ | ⟨-, e⟩

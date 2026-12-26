@@ -188,7 +188,7 @@ structure ModM (N : Sr (Num M)) : Prop where
 theorem ModM.extend (hN : ModM N) (hL : LegM N V₀) : ∃ V, Run N V₀ V ∧ ModM (frS N V) ∧ SubM N (frS N V) := by
   obtain ⟨Rs, dR, room, res⟩ := split hN.dN hN.fre
   obtain ⟨V, dV, v0, ok, nr⟩ := run_ex dR hN.dN hN.gd room hL.1
-  have h : Run N V₀ V := ⟨hN.dN, hN.gd, dV, v0, fun n => (ok n).1, fun n => (ok n).2⟩
+  have h : Run N V₀ V := ⟨hN.dN, hN.gd, dV, v0, fun n => (ok n).1, _, dt_en, en_fair, fun n => (ok n).2⟩
   have hs := fr_sub h
   have I := h.invF
   obtain ⟨wf, lr⟩ := hL.2 V h

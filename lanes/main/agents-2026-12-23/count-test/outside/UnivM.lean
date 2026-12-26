@@ -65,12 +65,12 @@ variable (h : Run N V₀ V) (hS : TgM N S H₀ D)
 include h hS
 
 theorem act_val (hf : Dt₁ f) (hc : CvM N S H₀ D (stS N (V n)) f) (hH : ∀ j, Le j n → HsV N S H₀ D (stS N (V j)) (stS N (V n)) f)
-    (hB : ∀ h, Ops.mem h H → S.lt h (f (Ops.cp 0 (en n)))) :
+    (hB : ∀ y, Ops.mem y H → S.lt y (f (Ops.cp 0 (h.e n)))) :
     ∃ f', Dt₁ f' ∧ CvM N S H₀ D (stS N (V (succ n))) f' ∧ (∀ x, (stS N (V n)).E x → f' x = f x) ∧
-      ∀ q, (stS N (V (succ n))).E q → ¬ (stS N (V n)).E q → (stS N (V n)).E (Ops.cp 0 (en n)) ∧ ¬ N.E (Ops.cp 0 (en n)) ∧ (stS N (V (succ n))).lt q (Ops.cp 0 (en n)) ∧
-        (∀ z, (stS N (V n)).E z → (stS N (V (succ n))).lt z (Ops.cp 0 (en n)) → (stS N (V (succ n))).lt z q) ∧ ∀ h, Ops.mem h H → S.lt h (f' q) := by
+      ∀ q, (stS N (V (succ n))).E q → ¬ (stS N (V n)).E q → (stS N (V n)).E (Ops.cp 0 (h.e n)) ∧ ¬ N.E (Ops.cp 0 (h.e n)) ∧ (stS N (V (succ n))).lt q (Ops.cp 0 (h.e n)) ∧
+        (∀ z, (stS N (V n)).E z → (stS N (V (succ n))).lt z (Ops.cp 0 (h.e n)) → (stS N (V (succ n))).lt z q) ∧ ∀ h, Ops.mem h H → S.lt h (f' q) := by
   have dm := dn_mem (M := M)
-  by_cases hm : Mv N (fun j => stS N (V j)) n (en n)
+  by_cases hm : Mv N (fun j => stS N (V j)) n (h.e n)
   swap
   · rcases h.st n with ⟨g, -⟩ | ⟨-, e⟩
     · exact absurd g hm
@@ -82,7 +82,7 @@ theorem act_val (hf : Dt₁ f) (hc : CvM N S H₀ D (stS N (V n)) f) (hH : ∀ j
   have dE := hm.1.1
   have dN := hm.1.2.1
   have dL := (h.dN.st (V n)).lt
-  obtain ⟨Z, hZ⟩ := sep_ex (R := fun x => (stS N (V n)).lt x (Ops.cp 0 (en n))) (Dn.rel₂ dL (.last _) (.const _ _)) (Ops.cp 1 (V n))
+  obtain ⟨Z, hZ⟩ := sep_ex (R := fun x => (stS N (V n)).lt x (Ops.cp 0 (h.e n))) (Dn.rel₂ dL (.last _) (.const _ _)) (Ops.cp 1 (V n))
   obtain ⟨H1, hH1⟩ := uni_ex H H₀
   obtain ⟨H', hH'⟩ := uni_ex H1 (mp f Z)
   obtain ⟨κ, ck, κd⟩ := move_val h hS hf hc hH hm (H := H') fun x hx => by
@@ -241,7 +241,7 @@ theorem run_val (n : Num M) : ∀ m, Le m n → ValAt N S V H₀ D m n := by
   have L1 := (h.inv (succ n)).lin
   have up : ∀ {x y}, (stS N (V n)).E x → (stS N (V n)).E y → ((stS N (V (succ n))).lt x y ↔ (stS N (V n)).lt x y) := fun hx hy => (h.ext (Le.succ (.inl rfl))).2.1 _ _ hx hy
   have mE : ∀ {x}, (stS N (V m)).E x → (stS N (V n)).E x := h.mE hm
-  by_cases hB : ∀ h, Ops.mem h H → S.lt h (fv τ₁ (Ops.cp 0 (en n)))
+  by_cases hB : ∀ y, Ops.mem y H → S.lt y (fv τ₁ (Ops.cp 0 (h.e n)))
   · obtain ⟨f', df, h4, h5, h6⟩ := act_val h hS (dt_fv₁ τ₁) h1 (hist_val h hS ih h1) hB
     obtain ⟨τ', t1, t2⟩ := cv_num h df h4
     refine ⟨τ', t1, fun x hx => (t2 x (h.mE (Le.succ (.inl rfl)) (mE hx))).trans ((h5 x (mE hx)).trans (h2 x hx)), fun q hq hqn hqa gap y hy => ?_⟩
