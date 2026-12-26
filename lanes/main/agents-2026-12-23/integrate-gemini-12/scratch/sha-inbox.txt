@@ -1,0 +1,7 @@
+dacb629b5c709b19e6af7e0c29e4d605e4bfee5acd8a049345406b44a5333978  /home/other/storage/projects/palace2/_Inbox/gemini/logic-unity/GeminiPatOrdLSRIncomplete.lean
+fc1d72d2e3fc07ac81205b370e2d19ca5051c0eebde8804d46641d4a22cd2656  /home/other/storage/projects/palace2/_Inbox/gemini/logic-unity/GeminiSeedJ11J13Order.lean
+6f981169654c7f6be8ea068dea12bacea705b3fd87c07c1c591a3fee2eea76f6  /home/other/storage/projects/palace2/_Inbox/gemini/logic-unity/GeminiRecoverRightCompSep.lean
+1496410db9fa9061173a52fa7f3d6b28a31a9620bcc89f9fc16791c34a0a7255  /home/other/storage/projects/palace2/_Inbox/gemini/logic-unity/GeminiRecoverAppCompFullDichotomy.lean
+1167bcd8e09c24b7cda2cc0c44d3fe305f2a91100b1fda8837f4dab05b710f6b  /home/other/storage/projects/palace2/_Inbox/gemini/logic-unity/GeminiRecoverZeroBitCoinc.lean
+ee3b2a7efc8fa74ee83b8332560d6a3c84e3c6890699ec3c2982eecbbf2da740  /home/other/storage/projects/palace2/_Inbox/gemini/logic-unity/GeminiRecoverActiveLowerLift.lean
+fc6e7470b16d6af2f01eea2ebfcc722bd30104e617906e51bf5364e047829cfb  /home/other/storage/projects/palace2/_Inbox/gemini/logic-unity/GeminiRecoverPureAppPair.lean

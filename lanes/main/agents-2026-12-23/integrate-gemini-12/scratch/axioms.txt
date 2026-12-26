@@ -1,0 +1,8 @@
+PatOrdLSRIncomplete propext, Classical.choice, Quot.sound 6
+RecoverActiveLowerLift propext, Classical.choice, Quot.sound 9
+RecoverAppCompFullDichotomy propext, Classical.choice, Quot.sound 18
+RecoverPureAppPair propext, Classical.choice, Quot.sound 7
+RecoverPureAppPair propext, Quot.sound 2
+RecoverRightCompSep propext, Classical.choice, Quot.sound 25
+RecoverZeroBitCoinc propext, Classical.choice, Quot.sound 9
+SeedJ11J13Order propext, Classical.choice, Quot.sound 10
