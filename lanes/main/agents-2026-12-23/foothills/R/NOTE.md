@@ -104,6 +104,7 @@ In the first run of the lower bound the map had wrong pairs (its codes for pairs
 | **all bounds 0: 0 N has rank φ_{N−1}(0), every N ≥ 2** | [Lean] `RoadFootRankZero.rank_start` |
 | **0 N, no bound, or bounds ≥ 2 on the kinds 1, …, N−2: exactly the size of F nested N − 1 times, every N ≥ 2** | [Lean] `RoadFootRankAll.start_eq`, `start_bd`; for plain words `RoadFootRankTable.words_eq` |
 | **the same size is that of the terms D_0 τ in Buchholz's notation with D_0, …, D_{N−2}; the supremum over N that of the terms D_0 τ with all D_n** | [Lean] `RoadFootBuchholzLow.start_nu`, `sup_nu`, `start_psi`, `sup_psi` (section 19) |
+| **no bounds, any word that begins with 0: its rank is the order type of the normal sums of D_0 a below its term, and each normal term is reached** | [Lean] `RoadFootTermRank.rank_eq`, `word_rank_eq`, `term_word`, `type_psi` (section 23) |
 | **K > 0 kinds without a bound or with bounds ≥ 2, then e bounds 0: exactly the terms D_0 τ with τ < Ω_{K+1}^(1+e)** | [Lean] `RoadFootZerosSize.start_eq`, `start_nu` (section 20) |
 | **bound 1 on the kind 1, the others arbitrary: 0 3 has rank Γ₀** | [Lean] `RoadFootBoundOne.start_eq` (section 21); the number also in lane B's `RoadFootGamma.rank_top`, for calls written on forests |
 | one bound ≥ 2 on the top kind, bounds 0 and 1 below it: the size of F nested twice | [Lean] `RoadFootRankSwallow.swallow_eq`, with lane B's `swallow_all` |
@@ -347,3 +348,37 @@ So the step to the literature that was left in section 17 is gone. Both halves a
 ## 22. Checks of the sixth climb
 
 All ten modules: official build here, in no root file. No sorry. Axioms of `start_nu`, `sup_nu`, `sup_psi`, both `start_eq` and `RoadFootZerosSize.start_nu` (printed on the T14): propext, Classical.choice, Quot.sound. No programs. A slip: a draft of mine had the name of lane B's `RoadFootGamma` and for some minutes replaced the copy *on the T14*; put back and built again (same checksum). The file in the repository was never touched.
+
+# Seventh climb: every word is a term
+
+Words that begin with 0, no bounds. `scratch/word_terms.py`, and in Lean `RoadFootTermMap`, `RoadFootTermSelf`, `RoadFootTermRank`.
+
+## 23. The statement [Lean]
+
+Terms are written out: rows of children D_k a, falling, k finite; D_k a is normal if a is normal and all of G_k a is below a, with Buchholz's G_k (contents of all points of kind ≥ k reached through such points). A term is a word in the plainest way: **D_k a is a point with jump k + 1 and contents a.** So D_0(D_1 0 + D_0 0) is 0 2 1.
+
+> 1. Each word w has a term; the terms are exactly the normal sums of terms D_0 a, and rank w ≤ rank w′ exactly if term w ≤ term w′ (`rank_le_iff`, `term_ot`).
+> 2. A normal term, read as a word, has itself as its term (`term_word`). So each word has the rank of exactly one word that is written like a normal term (`rank_term`).
+> 3. **The rank of w is the order type of the normal terms below the term of w** (`rank_eq`, for lists of numbers `word_rank_eq`).
+> 4. All words together have the order type of all these terms, and this is the order type of the D_0 τ in the notation of Freund and Rathjen with all D_n (`sup_eq`, `type_psi`). [literature] That is the ordinal of Π¹₁-CA₀.
+
+*Words without bounds, up to equal rank, are Buchholz's notation with D_0, D_1, D_2, …; normal terms are the words in normal form.* 0 N is D_0 D_{N−1} 0 (`start_term`).
+
+*Not covered:* words with bounds; ω as an index. Point 4 speaks of order types only.
+
+## 24. From lane C's values to terms
+
+Lane C's value on level j (`RoadFootRowAll.v j`) is not yet Buchholz's term: contents of a D_j have children of kind ≤ j + 1 only, and the condition looks only at points of kind j. The map `ph j`: let the row begin with D_{j+1} z, and let M be the children of z of kind ≥ j + 2. If M is not empty, put M in front, and leave out D_{j+1} z if z = M. (All children first mapped on their own level.) Example: 0 3 has the value 0 2 5, that is D_0 D_1 D_2 0, which is not normal for Buchholz; its term is D_0 D_2 0.
+
+- *Order* (`ph_lt`): M grows with z; equal M are followed by the old comparison.
+- *Normal* (`ph_b`): for G_j a < a it is enough to look at points of kind k ≥ j that are reached through kinds > k (`gb_of`). For k = j this is lane C's condition, `gp_ph`. For k > j it follows since z is at most the new row.
+- *All terms* (`ph_onto`): backwards, D_{j+1} M goes in front again, unless the rest begins with a D_{j+1} z, z ≠ M, whose great part is M. For a normal term this is a normal value: between M and M + rest there are only rows that begin with M (`between`), and such a row cannot be a part of M.
+- *The word of a term* (`self`): by the last child. A child of kind ≤ j + 1 is added on both sides (`fx_snoc`); a greater child closes the whole row one level higher (`fx_close`), and this is the case z = M.
+
+**For another agent:** *to show that a value belongs to a term, read the term itself as a word. Induction on the last letter then replaces the search for a word that reaches the term.*
+
+## 25. Checks of the seventh climb
+
+Program: rows for D_0 a with at most 7 points. Values: 5,362 normal ones, `ph` increasing, images normal, inverse correct. Terms with kinds ≤ 3: 45,177, all come back through the inverse and through the word itself, 0 failures. First form of the inverse was wrong (377 failures: the case z = M). Runs with kinds ≤ 5, or with 8 points, ended for lack of memory (5 GB) before the last tests.
+
+Lean: official build here, in no root file, no sorry. Axioms of `rank_eq`, `word_rank_eq`, `term_word`, `start_term`, `sup_eq`, `type_psi`, `ph_onto` (printed on the T14): propext, Classical.choice, Quot.sound.

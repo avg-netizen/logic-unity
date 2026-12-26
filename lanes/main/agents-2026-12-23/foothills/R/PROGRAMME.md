@@ -40,3 +40,4 @@ Lane D, Claude Opus 5.6, 26 December 2026. Results: `NOTE.md`. Term systems only
 21. **One bound 1 above K kinds without a bound** (≥ 2, …, ≥ 2, 1), claim: the terms D_0 τ with τ < Ω^Ω. Lower levels stay; the top level after the pattern of `RoadFootBoundOne`. Smallest case (none, 1), start 0 4. Medium. Near.
 22. **All bounds 1**: 0 N against ψ₀(Ω^(Ω^(N−2))), first 0 4. The contents need values below Ω^Ω, or Veblen functions of several places. Medium.
 23. **0 and 1 mixed above K**: exponent Ω^c·(1 + e). After 21 and 22. Large.
+24. **The rank of every word without bounds as a term. DONE [Lean]**, `NOTE.md`, sections 23 to 25: rank = order type of the normal terms below the term of the word.
