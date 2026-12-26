@@ -105,7 +105,7 @@ In the first run of the lower bound the map had wrong pairs (its codes for pairs
 | from below: only the kinds with bound ≥ 2 count, whatever the others do, also bounds 1 | [Lean] `RoadFootTwoAll.start_ge` (lane B) |
 | only bounds 0 and 1, 14 lists, N ≤ 6 | [computed] `scratch/bounds.py`: up to 81,905 words each, 0 wrong pairs, values in normal form; small terms all hit, except two each for (0,1,0), (0,1,1), (0,0,1) |
 | lists u, …, u and then 0 and 1 (u: no bound), 10 lists | [computed] `scratch/bounds2.py`: 0 wrong pairs, values in normal form; not all small terms hit by words of 6 or 7 letters (worst: (u,0), 260 of 9,634 missing) |
-| **bounds 0 and 1 below a u do not count, from above** | [computed] `scratch/swallow2.py`, `swallow3.py`: maps words → terms of nested collapses, 27 lists, up to 82,149 words, random ones up to 16 letters, 0 wrong pairs |
+| **bounds 0 and 1 below a u do not count, from above** | [computed] `scratch/swallow2.py`, `swallow3.py`: maps words → terms of nested collapses, 27 lists, up to 82,149 words of at most 8 letters, 0 wrong pairs; random words for 8 of the lists, up to 16 letters, but only up to 9 for (u,1,u), (u,1,1,u), (u,1,u,u) |
 | the same with a bound 1 above the u as well, lists (1,u,1), (0,u,1), (1,1,u,1), (1,u,1,0), (1,u,0,1), (0,1,u,1), (1,u,1,1) | [computed] `scratch/bounds3.py`: values of counting on, up to 58,354 words, random ones up to 13 letters, 0 wrong pairs, no value above the size |
 | *controls:* the maps and values on the words of a list with greater bounds | wrong pairs in each of the 11 tried |
 
@@ -242,3 +242,5 @@ The result is section 5. Everything there under [computed] is from this climb.
 ## 14. Checks of the third climb
 
 Programs only, no Lean. `swallow2.py`, `swallow3.py` and `bounds3.py` had faulty forms before the present ones, each found by wrong pairs and then changed; so the maps are fitted to short words, and the longer and random words are the real test. All numbers are for the last forms. `swallow.py` is kept as a failed attempt, `swallow1.py` is the map for (1, u) alone.
+
+*Runs that did not finish:* random words of up to 14, 15 and 16 letters for the three lists that begin with u and have a bound 1. The terms grow very large (one run held about 17 GB when it was killed); such runs need `ulimit -v`. Repeated with at most 9 letters, about 2,000 words each: 0 wrong pairs.
