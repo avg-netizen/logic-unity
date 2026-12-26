@@ -139,7 +139,7 @@ Common rules for this stretch: work on `main`; read `lanes/main/BLOCKED-OPUS56.m
 | A | the small project on another machine (T14), a page for a reader, short headers | `standalone-2` | done 20:03: built on the T14 without network and without our repositories (mathlib as compiled files), same types and axioms; README, short headers; A rests |
 | F | new inbox files since 17:56: `DotLongPort*` | `integrate-dot-longport` | done 20:08: 21 modules by Dot filed; row 39: long rows are unique for right-clean starts (`grown_ports_unique`), open for others; F rests |
 | D | can the last step by hand of the main result (Π¹₂-CA₀ proves each C_k^∞ well-ordered) be done in Lean in the sandbox? plan and first piece | `count-lean` | running |
-| E | one paper from additive-text and patterns-text, as a new draft | `one-paper` | running |
+| E | one paper from additive-text and patterns-text, as a new draft | `one-paper` | done 20:18: `PAPER.md`, joint draft, about 12,000 words, not sent; `OVERVIEW.md` names the small project; E rests |
 | A | the small project with all five theorems complete | `standalone-3` | running |
 | F | new Gemini files since 16:49: order of patterns (row 35) and RECOVER | `integrate-gemini-11` | done 17:27: eleven RECOVER modules filed, the question stays open; PatOrdLSRIncomplete (row 35) had no memo yet |
 | E | `additive-text/TEXT.md` as one text on the exact strength of order 2 with addition | `additive-text-3` | done 16:56: one text, main theorem on order 2 with addition; E rests |
