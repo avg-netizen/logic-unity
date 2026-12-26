@@ -94,10 +94,11 @@ theorem Rt.leg (h : Rt σ V₀ V₁) (k : LegM N V₀) : LegM (trS σ N) V₁ :=
 theorem Rt.leg' (h : Rt σ V₀ V₁) (k : LegM (trS σ N) V₁) : LegM N V₀ := by have := (h.symm hs).leg hs k; rwa [hs.tt] at this
 
 /-- A witness that V₀ is illegal, with the names changed. -/
-theorem IlW.tr {V : Num M → Num M} {P : Num M → Prop} (hρ : ∀ x, Rt σ x (ρ x)) (dρ : Dt₁ ρ) (k : IlW N V₀ V P) : IlW (trS σ N) (ρ V₀) (fun n => ρ (V n)) fun x => P (σ x) := by
-  rcases k with k | ⟨r, k⟩
+theorem IlW.tr {V E δ : Num M → Num M} {P : Num M → Prop} (hρ : ∀ x, Rt σ x (ρ x)) (dρ : Dt₁ ρ) (dδ : Dt₁ δ) (hδ : ∀ x, Dm σ x (δ x)) (k : IlW N V₀ V E P) :
+    IlW (trS σ N) (ρ V₀) (fun n => ρ (V n)) (fun n => δ (E n)) fun x => P (σ x) := by
+  rcases k with k | ⟨r, en, k⟩
   · exact .inl fun q => k (by have := ((hρ V₀).symm hs).sta hs q; rwa [hs.tt] at this)
-  · refine .inr ⟨r.tr hs hρ dρ, ?_⟩
+  · refine .inr ⟨r.tr hs hρ dρ, en.tr hs hρ dδ hδ fun n => (r.inv n).lin, ?_⟩
     rw [fr_tr hs hρ V]
     rcases k with ⟨⟨x, h1, h2⟩, h3⟩ | ⟨c, u, h1, h2, h3, h4⟩
     · refine .inl ⟨⟨σ x, by rw [tE, hs.i]; exact h1, by show P _; rw [hs.i]; exact h2⟩, fun x hx px => ?_⟩
@@ -130,11 +131,16 @@ theorem CtW.tr {α β : Num M → Num M} {e : Num M → Prop} (C : CtW S α β e
   obtain ⟨o', ho⟩ := rt_ex hs (zero M)
   obtain ⟨ρ, dρ, hρ, -⟩ := rt_fun hs _ o' ho
   have d1 := hs.dt; have a1 := C.da; have a2 := C.db; have a3 := C.de; have a5 := dt_pr (M := M)
+  obtain ⟨δ, dδ, hδ⟩ := dm_fun hs
   -- the task is carried back by ρ; the first stage of the run gets the number of the task
   have dw : Dt₁ fun q => β (Ops.pr (Ops.pr (Ops.pr (σ (π (π (π q)))) (κ (π (π q)))) (ρ (κ (π q)))) (κ q)) := by dn
   obtain ⟨γ, dγ, g1, g2⟩ := dt_ite (P := fun q => β (Ops.pr (Ops.pr (Ops.pr (σ (π (π (π q)))) (κ (π (π q)))) (ρ (κ (π q)))) (κ q)) = ρ (κ (π q))) (f := fun q => κ (π q))
     (g := fun q => ρ (β (Ops.pr (Ops.pr (Ops.pr (σ (π (π (π q)))) (κ (π (π q)))) (ρ (κ (π q)))) (κ q)))) (by dn) (by dn) (dt_comp dρ dw)
-  refine ⟨fun q => σ (α (Ops.pr (σ (π q)) (κ q))), γ, fun q => e (Ops.pr (Ops.pr (Ops.pr (σ (π (π (π q)))) (κ (π (π q)))) (ρ (κ (π q)))) (σ (κ q))), by dn, dγ, by dn, fun v hv => ?_⟩
+  obtain ⟨θ, dθ, h1, h2⟩ := dt_ite (P := fun q => π (κ q) = zero M) (.eq (.fn₁ dπ (.fn₁ dκ (.last _))) (.const _ _)) dγ (dt_comp dδ dw)
+  have z : ¬ succ (zero M) = zero M := fun e => by
+    have k : below (zero M) (succ (zero M)) := below_succ.2 (.inr rfl)
+    rw [e] at k; exact not_below_zero _ k
+  refine ⟨fun q => σ (α (Ops.pr (σ (π q)) (κ q))), θ, fun q => e (Ops.pr (Ops.pr (Ops.pr (σ (π (π (π q)))) (κ (π (π q)))) (ρ (κ (π q)))) (σ (κ q))), by dn, dθ, by dn, fun v hv => ?_⟩
   simp only [(hπ _ _).1, (hπ _ _).2]
   refine (C.k (σ v) hv).tr hs hρ fun l V₁ K k => ?_
   obtain ⟨ρ', dρ', r1, r2⟩ := dt_ite (P := fun x => x = ρ V₁) (f := fun _ => V₁) (g := ρ) (by dn) (show Dt (Cx.nil M).more fun _ => V₁ from .const _ _) dρ
@@ -142,15 +148,18 @@ theorem CtW.tr {α β : Num M → Num M} {e : Num M → Prop} (C : CtW S α β e
     by_cases q : x = ρ V₁
     · rw [r1 x q, q]; exact (hρ V₁).symm hs
     · rw [r2 x q]; exact hρ x
-  have := IlW.tr hs hρ' dρ' k
+  have := IlW.tr hs hρ' dρ' dδ hδ k
   rw [r1 _ rfl] at this
   unfold JW
   simp only [(hπ _ _).1, (hπ _ _).2]
-  have e1 : (fun i => γ (Ops.pr (Ops.pr (Ops.pr v l) V₁) i)) = fun n => ρ' (β (Ops.pr (Ops.pr (Ops.pr (σ v) l) (ρ V₁)) n)) := funext fun n => by
-    by_cases q : β (Ops.pr (Ops.pr (Ops.pr (σ v) l) (ρ V₁)) n) = ρ V₁
+  have e1 : (fun i => θ (Ops.pr (Ops.pr (Ops.pr v l) V₁) (Ops.pr (zero M) i))) = fun n => ρ' (β (Ops.pr (Ops.pr (Ops.pr (σ v) l) (ρ V₁)) (Ops.pr (zero M) n))) := funext fun n => by
+    rw [h1 _ (by simp only [(hπ _ _).1, (hπ _ _).2])]
+    by_cases q : β (Ops.pr (Ops.pr (Ops.pr (σ v) l) (ρ V₁)) (Ops.pr (zero M) n)) = ρ V₁
     · rw [r1 _ q, g1 _ (by simp only [(hπ _ _).1, (hπ _ _).2]; exact q)]; simp only [(hπ _ _).1, (hπ _ _).2]
     · rw [r2 _ q, g2 _ (by simp only [(hπ _ _).1, (hπ _ _).2]; exact q)]; simp only [(hπ _ _).1, (hπ _ _).2]
-  rw [e1]; exact this
+  have e2 : (fun i => θ (Ops.pr (Ops.pr (Ops.pr v l) V₁) (Ops.pr (succ (zero M)) i))) = fun n => δ (β (Ops.pr (Ops.pr (Ops.pr (σ v) l) (ρ V₁)) (Ops.pr (succ (zero M)) n))) := funext fun n => by
+    rw [h2 _ (by simp only [(hπ _ _).1, (hπ _ _).2]; exact z)]; simp only [(hπ _ _).1, (hπ _ _).2]
+  rw [e1, e2]; exact this
 
 /-- **A model with the names changed is a model.** -/
 theorem ModM.tr (h : ModM S) (fr : Fre (trS σ S)) : ModM (trS σ S) := by

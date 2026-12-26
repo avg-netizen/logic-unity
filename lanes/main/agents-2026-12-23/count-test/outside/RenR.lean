@@ -238,6 +238,11 @@ theorem Run.tr (dρ : Dt₁ ρ) (h : Run N V₀ F) : Run (trS σ N) (ρ V₀) (f
   · obtain ⟨t', ht⟩ := dm_ex σ t
     obtain ⟨n, n1, n2⟩ := h.fair t' m
     exact ⟨n, n1, (ht.symm hs).cmp hs n2 (hδ _)⟩
+theorem EnE.tr {E δ : Num M → Num M} (dδ : Dt₁ δ) (hδ : ∀ x, Dm σ x (δ x)) (hL : ∀ n, LinS (stS N (F n))) (h : EnE N F E) : EnE (trS σ N) (fun n => ρ (F n)) fun n => δ (E n) := by
+  refine ⟨dt_comp dδ h.1, fun t m => ?_, fun n => (hδ _).stp hs hρ (hL n) (h.2.2 n)⟩
+  obtain ⟨t', ht⟩ := dm_ex σ t
+  obtain ⟨n, n1, n2⟩ := h.2.1 t' m
+  exact ⟨n, n1, (ht.symm hs).cmp hs n2 (hδ _)⟩
 theorem fr_tr (F : Num M → Num M) : frS (trS σ N) (fun n => ρ (F n)) = trS σ (frS N F) := by
   have e : ∀ n, stS (trS σ N) (ρ (F n)) = trS σ (stS N (F n)) := fun n => ((hρ (F n)).st hs).symm
   refine sr_ext (fun x => ?_) (fun x y => ?_) (fun x l => ?_) (fun x y => ?_) fun x => Iff.rfl <;>

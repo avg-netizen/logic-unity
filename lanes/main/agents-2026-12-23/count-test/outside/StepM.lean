@@ -29,7 +29,7 @@ structure ChM (B : Sr (Num M)) (X : Num M) (c : Num M → Sr (Num M)) : Prop whe
   fre : Fre (limS c)
   t1 : ∀ m W D, en m = Ops.pr (Ops.pr W D) (zero M) → Tw W → (∀ x, Pm W x → (c m).E x) → ∀ N', KlM B X N' → SubM (c m) N' → (∃ f, Rz (c m) N' W D f) → ∃ f, Rz (c m) (c (succ m)) W D f
   t2 : ∀ m V₀ D, en m = Ops.pr (Ops.pr V₀ D) (succ (zero M)) → (∀ x, Pm V₀ x → (c m).E x) → ∀ N', KlM B X N' → SubM (c m) N' → ¬ N'.E (Ops.cp 0 V₀) → (∀ x, nw V₀ x → ¬ N'.E x) → ¬ LegM N' V₀ → ¬ LegM (c (succ m)) V₀
-  wi : ∃ (b : Num M → Num M → Num M) (e : Num M → Num M → Prop), Dt₂ b ∧ Dn₂ e ∧ ∀ m V₀ D, en m = Ops.pr (Ops.pr V₀ D) (zero M) → ¬ LegM (c m) V₀ → IlW (c m) V₀ (b m) (e m)
+  wi : ∃ (b : Num M → Num M → Num M) (e : Num M → Num M → Prop), Dt₂ b ∧ Dn₂ e ∧ ∀ m V₀ D, en m = Ops.pr (Ops.pr V₀ D) (zero M) → ¬ LegM (c m) V₀ → IlW (c m) V₀ (fun i => b m (Ops.pr (zero M) i)) (fun i => b m (Ops.pr (succ (zero M)) i)) (e m)
 
 /-! ### 1. V₀ is realized in its free extension -/
 

@@ -76,18 +76,21 @@ structure CrtJ (J : Num M → Num M → Sr (Num M) → Prop) (S : Sr (Num M)) (v
 abbrev Crt (S : Sr (Num M)) (v : Num M) (α : Num M → Num M) : Prop := CrtJ (fun _ V₀ K => ¬ LegM K V₀) S v α
 def CertM (S : Sr (Num M)) (v : Num M) : Prop := ∃ α, Crt S v α
 
-/-- V and P witness that V₀ is illegal over N: a free extension with a set without least element, or with a relation 2 from N that does not reflect. -/
-def IlW (N : Sr (Num M)) (V₀ : Num M) (V : Num M → Num M) (P : Num M → Prop) : Prop :=
-  ¬ StaM N V₀ ∨ (Run N V₀ V ∧ (((∃ x, (frS N V).E x ∧ P x) ∧ ∀ x, (frS N V).E x → P x → ∃ y, (frS N V).E y ∧ P y ∧ (frS N V).lt y x) ∨
+/-- E is an enumeration for the run V. -/
+def EnE (N : Sr (Num M)) (V E : Num M → Num M) : Prop := Dt₁ E ∧ (∀ t m, ∃ n, below m n ∧ Cmp t (E n)) ∧ ∀ n, Stp N V (E n) n
+
+/-- V, with the enumeration E, and P witness that V₀ is illegal over N: a free extension with a set without least element, or with a relation 2 from N that does not reflect. -/
+def IlW (N : Sr (Num M)) (V₀ : Num M) (V E : Num M → Num M) (P : Num M → Prop) : Prop :=
+  ¬ StaM N V₀ ∨ (Run N V₀ V ∧ EnE N V E ∧ (((∃ x, (frS N V).E x ∧ P x) ∧ ∀ x, (frS N V).E x → P x → ∃ y, (frS N V).E y ∧ P y ∧ (frS N V).lt y x) ∨
     ∃ c u, N.E c ∧ ¬ N.E u ∧ (frS N V).R2 c u ∧ ¬ Ref2 (frS N V) c u))
-theorem IlW.not {V : Num M → Num M} {P : Num M → Prop} (h : IlW N V₀ V P) (dP : Dn₁ P) : ¬ LegM N V₀ := fun ⟨h1, h2⟩ => by
-  rcases h with h | ⟨r, ⟨q1, q2⟩ | ⟨c, u, q1, q2, q3, q4⟩⟩
+theorem IlW.not {V E : Num M → Num M} {P : Num M → Prop} (h : IlW N V₀ V E P) (dP : Dn₁ P) : ¬ LegM N V₀ := fun ⟨h1, h2⟩ => by
+  rcases h with h | ⟨r, -, ⟨q1, q2⟩ | ⟨c, u, q1, q2, q3, q4⟩⟩
   · exact h h1
   · obtain ⟨x, x1, x2, x3⟩ := (h2 V r).1 P dP q1
     obtain ⟨y, y1, y2, y3⟩ := q2 x x1 x2
     exact x3 y y1 y2 y3
   · exact q4 ((h2 V r).2 c u q1 q2 q3)
-theorem IlW.of (h : ¬ LegM N V₀) : ∃ V P, Dt₁ V ∧ Dn₁ P ∧ IlW N V₀ V P := by
+theorem IlW.of (h : ¬ LegM N V₀) : ∃ V E P, Dt₁ V ∧ Dt₁ E ∧ Dn₁ P ∧ IlW N V₀ V E P := by
   have t : Dn₁ fun x : Num M => x = x := by dn
   by_cases st : StaM N V₀
   · have h : ¬ ∀ V, Run N V₀ V → _ := fun q => h ⟨st, q⟩
@@ -95,16 +98,16 @@ theorem IlW.of (h : ¬ LegM N V₀) : ∃ V P, Dt₁ V ∧ Dn₁ P ∧ IlW N V�
     obtain ⟨V, r, h⟩ := h
     by_cases w : WfM (frS N V)
     · obtain ⟨c, u, q1, q2, q3, q4⟩ := h w
-      exact ⟨V, _, r.dt, t, .inr ⟨r, .inr ⟨c, u, q1, q2, q3, q4⟩⟩⟩
+      exact ⟨V, _, _, r.dt, r.dt_e, t, .inr ⟨r, r.ex.choose_spec, .inr ⟨c, u, q1, q2, q3, q4⟩⟩⟩
     · unfold WfM at w
       push Not at w
       obtain ⟨P, dP, q1, q2⟩ := w
-      exact ⟨V, P, r.dt, dP, .inr ⟨r, .inl ⟨q1, q2⟩⟩⟩
-  · exact ⟨fun x => x, _, show Dt₁ fun x : Num M => x from Dt.last (Cx.nil M), t, .inl st⟩
+      exact ⟨V, _, P, r.dt, r.dt_e, dP, .inr ⟨r, r.ex.choose_spec, .inl ⟨q1, q2⟩⟩⟩
+  · exact ⟨fun x => x, fun x => x, _, show Dt₁ fun x : Num M => x from Dt.last (Cx.nil M), show Dt₁ fun x : Num M => x from Dt.last (Cx.nil M), t, .inl st⟩
 
-/-- The witness for v, l and V₀ is read off from two sets b and e. -/
+/-- The witness for v, l and V₀ is read off from two sets b and e; b gives the run and its enumeration. -/
 def JW (b : Num M → Num M) (e : Num M → Prop) (v l V₀ : Num M) (K : Sr (Num M)) : Prop :=
-  IlW K V₀ (fun i => b (Ops.pr (Ops.pr (Ops.pr v l) V₀) i)) fun x => e (Ops.pr (Ops.pr (Ops.pr v l) V₀) x)
+  IlW K V₀ (fun i => b (Ops.pr (Ops.pr (Ops.pr v l) V₀) (Ops.pr (zero M) i))) (fun i => b (Ops.pr (Ops.pr (Ops.pr v l) V₀) (Ops.pr (succ (zero M)) i))) fun x => e (Ops.pr (Ops.pr (Ops.pr v l) V₀) x)
 /-- **All certificates with their witnesses, as three sets** (`Mod*` of count-lean, section 5: with it "N is a model" needs no choice in Σ¹₂ form). -/
 structure CtW (S : Sr (Num M)) (a b : Num M → Num M) (e : Num M → Prop) : Prop where
   da : Dt₁ a
