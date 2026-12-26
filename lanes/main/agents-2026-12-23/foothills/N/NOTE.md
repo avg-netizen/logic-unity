@@ -409,7 +409,7 @@ Carried out in the real system: 9 for m = 1 and 12 for m = 2 with one further co
 
 *Question (outpost 17).* In the table P(1) = {1}, P(2) = {0} the proof of section 25 gives a leaf of kind 1 a label 2 m + 1, where m counts what stands before it at kind 2, and m can be any rank that occurs inside. Does 2(X) 1 therefore reach the hydra with labels below the rank of X?
 
-**Answer: no.** Every forest with kinds ≤ 2 has a rank below θ(ε_{Ω²}), Ω = ω₁, with one collapse θ to the countable ordinals. (All indices stay below Ω², since ω^(Ω+v) = Ω·ω^v with v countable.) That is below ψ₀(Ω₂), hence below the hydra with three kinds (the word 0 4 without bounds, lane D). From below: with kinds 0 and 1 only, the table *is* the hydra with two kinds, so the leaf 2 already has the rank of the word 0 3 without bounds. All points of kind 2 together, however deep, stay between 0 3 and 0 4.
+**Answer: no.** Every forest with kinds ≤ 2 has a rank below θ(ε_{Ω²}), Ω = ω₁, with one collapse θ to the countable ordinals. (All indices stay below Ω², since ω^(Ω+v) = Ω·ω^v with v countable.) [Corrected in section 31: it is above ψ₀(Ω₂), the rank of 0 3.] It is below the hydra with three kinds (the word 0 4 without bounds, lane D). From below: with kinds 0 and 1 only, the table *is* the hydra with two kinds, so the leaf 2 already has the rank of the word 0 3 without bounds. All points of kind 2 together, however deep, stay between 0 3 and 0 4.
 
 *The idea.* Leaves of kind 2 pass kind 0 only, leaves of kind 1 pass kind 1 only. So a row is seen from outside in one of two ways: in a point of kind 0, or in a point of kind 1. What the one reading must treat as uncountable is closed off, and countable, in the other. Both readings can use the same Ω. A leaf that passes kinds 0 and 1 mixed would need a second cardinal; here no leaf does.
 
@@ -481,3 +481,74 @@ The first two lines had no failure for earlier versions that the third line refu
 - The guess in section 28, that one cardinal is enough for disjoint sets, is neither proved nor refuted. The rare failures do not speak against it; they speak against a value that knows only the reading and one bound for what lies outside.
 - Not tried: the assignment for every number of kinds, a hand proof, and classes in place of values for Lean (points 2 and 3 of the plan). They all need a rule for known pieces first.
 - *Idea, not tested:* give the value to a place in the forest, not to a row: for each kind i keep the row at which a leaf that passes i would stop. Then "short or in full" is decided for each leaf separately, and the three calls above would be the first test.
+
+## 31. The size of the table with walls is ψ₀(ε_{Ω²}) [hand; lower half also by program]
+
+*Question.* P(1) = {1}, P(2) = {0}. Section 27 gives the upper bound θ(ε_{Ω²}). Is it reached?
+
+> **Yes. The supremum of the ranks of all forests with kinds ≤ 2 is λ = ψ₀(ε_{Ω²}).** It is the limit of 0(2), 0(2(0(2))), 0(2(0(2(0(2))))), …
+> **0(2) has rank φ₂(0) = ψ₀(Ω²). 0(2(2)) has rank ψ₀(ε_{Ω·β}), where β = ψ₀(ε_{Ω+1}) is the rank of the leaf 2 alone** (the Bachmann–Howard ordinal, the word 0 3).
+
+With Ω₂ inside, ε_{Ω+a} = ψ₁(Ω₂·(1 + a)), so λ = ψ₀(Ω₂·Ω²).
+
+*Correction to section 27.* It says that the bound is below ψ₀(Ω₂). That is wrong if ψ₀(Ω₂) is the rank of 0 3, as elsewhere in these notes: λ is above it. Right is: above 0 3 and below 0 4. The conclusion there, between 0 3 and 0 4, stays.
+
+*What is not covered.* There is no exact value for every forest. Three versions for all forests failed (section 33). The exact values below are for a part F of the forests, which is enough for the supremum. Nothing is in Lean.
+
+**Upper half.** Take for θ the least function with the properties used in section 27: θ(a) is the least ε-number γ > ⌊a⌋ with θ(b) < γ for all b < a with ⌊b⌋ < γ. *Claim:* if ψ₀(d) is normal and ⌊a⌋ < ψ₀(d), then θ(a) ≤ γ = ψ₀(d + ω^(Ω+a)). Induction on a: let b < a and ⌊b⌋ < γ. Then ⌊b⌋ < ψ₀(d′) for some normal d′ with d ≤ d′ < d + ω^(Ω+a), and d′ + ω^(Ω+b) is still below d + ω^(Ω+a), so θ(b) < γ. Hence θ(a) < λ whenever a < ε_{Ω²} and ⌊a⌋ < λ. In section 27 all B(X) are below ε_{Ω²}, so by induction every rank is below λ.
+
+**Lower half: the part F.** Closed rows C are rows of points 0(Z). Rows Z consist of points 0(Z), 1(C) and 2(C). F is closed under calls: a leaf 1 stands directly in a point 0 and stops there; a leaf 2 climbs through points 0 and stops at a closed row, which goes into a point 1.
+
+*Values.* r(C) is a countable ordinal, Z a value that may be uncountable, i the index of the last ε-number up to what stands before:
+
+| point | in a row Z after s | in a closed row |
+|---|---|---|
+| 0(Z) | s + ω^Z | ω^Z if Z is countable, else ω^(Ω+Z); r(C) is ψ₀ of the uncountable part of the sum, plus the rest |
+| 1(C) | ε_{i + ω^r(C)} | does not occur |
+| 2(C) | ε_{i + Ω·ω^r(C)}; the first leaf 2 is ε_Ω = Ω | does not occur |
+
+So in a point 0, **k leaves of kind 2 are worth ε_{Ω·k}**, not ε_{Ω+k}. Values at fixed points need care: 0(1(0(2))) has the value of 0(2), not a greater one. The program treats these cases by a rule of its own (`eadd`).
+
+*Why nothing is left out* (sketch, for rows whose ψ₀-arguments are normal). All functions in the table are continuous and strictly increasing in r(C), so it is enough to look at the place that moves.
+1. Leaf 0: finite multiples of ω^x reach ω^(x+1), in sums and in indices.
+2. Leaf 1 after S: S 0(S 0(…)) iterates x ↦ s + ω^x, with limit the next ε-number.
+3. Leaf 2: the value is g(ε_{i+Ω}), g given by the points 0 around it. The calls give x₀, x_{k+1} = ψ₀(g(ε_{i + ω^(x_k)})). A normal e < g(ε_{i+Ω}) has countable parts below some x_k, by induction on its length, so e < g(ε_{i + ω^(x_k)}) for a later k. This is `cof` in `RoadFootDiag`.
+
+*The supremum.* C₀ = ∅, C_{n+1} = 0(2(C_n)) has the value ψ₀(ε_{Ω·ω^r(C_n)}). A normal term below ε_{Ω²} with countable parts below r(C_n) is below ε_{Ω·ω^r(C_{n+1})}, so by induction on its length every normal ψ₀(a) < λ is passed. ∎
+
+*0(2(2)).* The calls are 0(2(X_n)) with X_n = 1(1(…)), rows with kinds 0 and 1 only. In a point 2 such a row runs by itself, so only its rank counts, and the ranks of the X_n have the limit β. Since ω^β = β, the limit is ψ₀(ε_{Ω·β}).
+
+| start | rank |
+|---|---|
+| 0(1) | ε₀ |
+| 0(2) | ψ₀(Ω²) = φ₂(0) |
+| 0(2) 0(2) | ψ₀(Ω²·2), the next fixed point of a ↦ ε_a |
+| 0(2 0(2)) | ψ₀(Ω³) |
+| 0(2 1), and the leaf 2 alone | ψ₀(ε_{Ω+1}) |
+| 0(2 2) | ψ₀(ε_{Ω·2}) |
+| 0(2(0)) | ψ₀(ε_{Ω·ω}) |
+| 0(2(2)) | ψ₀(ε_{Ω·β}), β = ψ₀(ε_{Ω+1}) |
+| all forests | λ = ψ₀(ε_{Ω²}) |
+
+## 32. What the program says [computation]
+
+`scratch/walls-exact.py`, the two conditions of `RoadFootDiag` (values fall; the next smaller value in the list is reached), calls with n < 9:
+
+| forests | forests | starts with a value | not falling | left out |
+|---|---|---|---|---|
+| F, at most 7 points | 46,258 | 22,228 | 0 | 0 |
+| F, at most 8 points | 335,768 | 133,709 | 0 | 0 |
+| F and 2(X), X with kinds 0 and 1, at most 7 points | 61,203 | 27,238 | 0 | 0 |
+
+- Forests without a value are those in which the program meets a sum or an index that swallows an earlier part. No call from a start with a value led to one.
+- *Is every number named?* (`walls-exact-onto.py`) All 272 countable normal terms with at most 6 symbols below λ are values of rows in F with at most 8 points. With 7 symbols 17 of 630 were not found with 8 points; not followed further.
+- *The values of section 27* (`walls-exact-old.py`): among all forests with at most 3 points 77 of 156 starts leave a value out (calls with n < 7), with at most 4 points 816 of 1,290. Part of this is only that different forests with equal rank get different values. But 0(2) and 2 have the *same* value there, and their ranks are φ₂(0) and ψ₀(ε_{Ω+1}). So the bound of section 27 is exact for the table and far too large for single forests.
+
+*How the program came about.* Three versions for all forests failed, then I restricted the forests to F. There the formulas of the table did not change, but the arithmetic of sums and fixed points was corrected three times, with up to 7 points as the test. The lines with 8 points and with 2(X) had not been used before.
+
+## 33. Why there are three readings, and what is open
+
+- **Three readings, not two.** In a point 0 a leaf 1 stops and a leaf 2 goes on. In a point 1 it is the other way round. At the bottom and in a point 2 both stop. Section 27 joins the first and the third, and that makes 0(2) as large as 2.
+- **Open: the exact value of every forest.** The three versions fail where a leaf 2 stands at the bottom before the moving place. Example: 2 0(2) → 2 0(1(2 0)). The first 2 is copied into a point 1 and counts there in another reading, so 2 0(2) is not the sum of its two points. (The version tried gave it such a sum, and the value rose.)
+- The guess at the end of section 27, k leaves of kind 2 in a point of kind 1 are worth ε_{Ω+k}, is neither proved nor used.
+- **For disjoint tables** (outposts 18 and 20): "short or in full" was the trouble there. Here it disappears for the forests of F, in which no leaf 1 can leave its row. The same restriction can be tried for 0 → 1 → 2 → 0; it would give lower bounds, not termination.
