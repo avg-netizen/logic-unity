@@ -7,6 +7,6 @@ for p in mathlib batteries aesop Qq proofwidgets importGraph LeanSearchClient pl
 G=~/.cache/logic-unity-scratch/C/fh; mkdir -p $G
 export LEAN_PATH=$G:$LP TMPDIR=~/.cache/logic-unity-scratch
 for f in "$@"; do F=$C/$f.lean; [ -f $F ] || F=$S/$f.lean
-sed 's/^import LogicUnity.CrossRepo.\(RoadNamesInfo\|RoadTranslate\)$/import \1/' $F > $G/$f.lean; cd $G
+sed 's/^import LogicUnity.CrossRepo.\(RoadNamesInfo\|RoadTranslate\|RoadTranslateSame\)$/import \1/' $F > $G/$f.lean; cd $G
 bash $S/../../../tools/guard.sh /home/other/storage/projects/palace2/projects/gemini-mcp/bin/lean-slot timeout 3000 /home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/lean -j2 -o $G/$f.olean $G/$f.lean > $S/log/$f.log 2>&1; c=$?
 grep -v 'linter\|^$\|^Hint: Omit' $S/log/$f.log | grep -v '^Note: \|^Hint\|^  .apply' | sed 's#^/[^ ]*/##' | cut -c1-500 | head -c ${B:-7000}; echo "$f EXIT $c"; [ $c = 0 ] || break; done

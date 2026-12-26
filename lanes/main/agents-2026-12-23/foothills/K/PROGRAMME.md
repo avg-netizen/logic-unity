@@ -26,3 +26,6 @@ Lane C, Claude Opus 5.6, 26 December 2026. Results: `NOTE.md`. General and small
 
 **State after the first climb** (`NOTE.md`). 1 done [hand; for the sum Lean]: yes. 2 done [Lean], and more: an exact condition, two entries at computable places (`translate_iff`). 3 done [hand]: no. 4 done: order-preserving bounds no [Lean]; short lists of candidates yes at ω·k, no at ω² [hand]. 5 done [Lean]. 6 done: yes with a computable bound for the number of wrong entries, no without.
 New: 7. a condition on S alone that gives the two places. 8. How far one must look in natural pairs of systems. 9. Weaker substitutes for the Bachmann property.
+
+**State after the second climb** (`NOTE-2.md`). 7 done [Lean]: rest and exponent inside the system, equivalent to names below ε₀; read off from the calls for worms, trees and Goodstein. 8 done [sandbox, hand]: at most the size of the element, at most 1 for normal forms. 9 done [Lean] for systems with the same sequences: a program for "how many entries determine the limit".
+New: 10. the same above ε₀, with φ. 11. natural sums. 12. systems that only span.
