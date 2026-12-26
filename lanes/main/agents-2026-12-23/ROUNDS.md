@@ -197,7 +197,8 @@ One round, reports by 06:45; order: `foothills/BRIEF.md`. The five steps under "
 | D | core of R₁⁺ has type `pto 1`, compiled in one file; then outpost 9, growing rounds against independent questions | `foothills/D` | running since 05:21 |
 | C | outpost 12, ordinal grammars with blocks of unknown type; then 13 | `foothills/C` | running since 05:23 |
 | A | new region G, width against length (toy systems) | `foothills/G` | running since 05:25 |
-| F | outpost 7, least endomorphisms without closure under minima | `foothills/F` | running since 05:26 |
+| F | outpost 7, least endomorphisms without closure under minima | `foothills/F` | done 05:27: finite tuples have least copies above all bounds exactly if minima of two copies of one tuple of one relation stay in the relation (`least_copies_iff`); for whole maps closure under medians is enough (`inf_of_up`, `up_of_median`) [Lean, checked], but no arithmetical condition is exact (Π¹₁-complete) [hand, no second reader]. Region answered |
 | B | outpost 11, copies that only compare letters of a decidable well-order: always names? | `foothills/B` | running since 05:27 |
+| F | new region H, the border of tameness (finite pictures for small languages on ordinals) | `foothills/H` | running since 05:30 |
 
 Extended by the user at 05:06: the lanes go on for 8 hours, until about 13:05.

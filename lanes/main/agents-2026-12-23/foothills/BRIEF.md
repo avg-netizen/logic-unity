@@ -40,3 +40,5 @@ Commit your own files as usual and push `main`. No page texts.
 - All limits above stay.
 
 **New region G, "width against length" (lane A, from 05:25):** notation systems and terminating systems with a parameter that bounds the width of a single piece (branching of a tree, length of a row, size of a letter, number of columns that a step may read). Does the part of bounded width already reach all large ranks, or is there a hierarchy? Looks at RANK (W), rows 3 and 31, which are not the task. Folder `foothills/G`.
+
+**New region H, "the border of tameness" (lane F, from 05:30):** languages on ordinals (order; one map; two maps with a law; addition; a constant that looks the same from all smaller points, as an indiscernible does). For which of them are the finite pictures decidable, few, or well-quasi-ordered, and what is the smallest addition that destroys it? Pictures with one alternation belong here. Looks at ONE MEASURE (a finite calculus that says more), rows 21, 22 and 29, which are not the task. Folder `foothills/H`.
