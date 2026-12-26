@@ -1,6 +1,6 @@
 # foothills D: outposts climbed
 
-Sections 1 to 4: first climb. Sections 5 to 8: second climb (same day).
+Sections 1 to 4: first climb. Sections 5 to 8: second climb. Sections 9 to 12: third climb (all on the same day).
 
 Lane D, Claude Opus 5.6, 26 December 2026. Map: `PROGRAMME.md`. Toy systems of our own only; no pattern of order 3 occurs. No safeguard stop. No claim of novelty: ingredients (accessible parts, Bachmann–Howard fixed points, norms on Π¹₁ sets, the Kleene–Brouwer order) are standard.
 
@@ -90,7 +90,7 @@ Collapse: compiled here. WitnessBound, WitnessSide: compiled on the T14; they ne
 - *Proof.* Round i adds to V the accessible points of level i over V. At the end the top is well-ordered, and `down` goes down one level at a time. Each step is the argument of section 2, but only over points whose lower constituents are accessible.
 - *k gaps cost k rounds, and |Π¹₁-CA₀| bounds all k together.* No law is missing for more than one gap; the third law, which says that a collapse keeps its lower constituents, is the only new one.
 - *Known in outline:* this is how iterated inductive definitions prove the well-order of collapsing functions; compare Freund's equivalence for one collapse.
-- **Limits.** The only instance checked in Lean is a trivial one of type ω (`small_laws`, `small_top`); it shows that the hypotheses can be met, not that they are met by an order of interest. That the core of R₁⁺ is a union of such towers was not shown. Its type is `pto 1` by a combination of two theorems (`CompensOne.sameTypes` in the library, `pto_matrices` in the sandbox); this uses no count by reflection, and the two were not compiled together.
+- **Limits.** The only instance checked in Lean is a trivial one of type ω (`small_laws`, `small_top`); it shows that the hypotheses can be met, not that they are met by an order of interest. That the core of R₁⁺ is a union of such towers was not shown. Its type is `pto 1` by another way (section 9).
 
 ## 7. Set witnesses: the second scale [literature, with hand additions]
 
@@ -121,3 +121,49 @@ The paper asks for the value for Π¹ₙ-CA₀, n ≥ 3, as an open question (8.
 - *A scale between |T| and s¹₂(T) for simple θ:* the example with g in section 7 kills it.
 
 Saturate, Tower: compiled on the T14, axioms propext, Classical.choice, Quot.sound, no sorry; kernel replay (`leanchecker`, without `--fresh`): EXIT 0. They need `WitnessSide.lean` and the files of `../../count-test/outside/`.
+
+## 9. Orders 1 and 2 in one file [sandbox]
+
+`outside/CoreOne.lean`:
+- **`cores_pto`: the core of R₁⁺ has type `pto 1`, the core of R₂⁺ has type `pto 2`.**
+- `oneInf_pto`: Wilken's 1^∞ is `pto 1`. `core_pure_two_pto`: the core of R₂ without addition has type `pto 1`, too.
+
+Order 1 comes from `CompensOne.sameTypes` and `pto_matrices`, by comparison with the matrices of two rows, not by a count by reflection. Ten modules were missing on the T14; they were built there from the same sources with `tools/t14.sh build`.
+
+## 10. Growing rounds and independent questions [Lean]
+
+Outpost 9. `LogicUnity/CrossRepo/RoadFoothillRounds.lean` (mathlib only). States form a preorder; a state answers tasks 0, 1, 2, …, and answers persist. A growing round passes, for one task after the other, to a larger state with an answer, if there is one. The question was when independent questions about the first state X can replace it. It splits into three.
+
+1. **Do the choices matter?** `sat_iff_stable` (if increasing sequences of states have upper bounds): all saturated states above X answer the same tasks if and only if no state above X destroys a task that has an answer above X. Then "has an answer above X" gives the result (`sat_eq_can`).
+2. **Which tasks can be answered?** Independent questions are always enough (`decisions`). Ask for each *finite set* F of tasks whether some state above X answers all of F. From these answers one gets, without any growing state and without limits, a maximal set G of tasks with all finite parts answerable.
+3. **Is there one state that answers all of G?** Only this needs a law on limits. `Lin.no_state`: well-ordered sets of rationals, with the tasks "the point q is there". All tasks are independent, all finite sets of them have answers, nothing is ever destroyed, and no well-ordered set answers all.
+
+**When limits of well-founded relations exist.**
+- `wf_of_stable_rank`: if each point changes its rank finitely often. `Down`: bounded ranks are not enough (all ranks finite at each stage, and the union descends for ever).
+- `limits_wf`: always, if each step is *conservative*, that is, old points keep their ranks. End extensions are a special case.
+- `one_state`: so if each answerable task keeps a conservative answer, one well-founded state answers all of them.
+
+**Correction to section 5.** "Independent or growing" was not the right line. Independence settles the answers, never the existence of a common state (point 3 has both). The right question is **what the harvest uses**. If it uses only which tasks have answers, or finitely many at a time, no law on unions is needed; the towers of section 6 are of this kind. If it uses one state that has all answers, the law is needed, and conservative answers are a sufficient condition for it.
+
+## 11. Provable disjunctions, and names for witnesses [sandbox; the negative part by hand]
+
+Outpost 7. `outside/Names.lean`. T = `theory n` with all true arithmetic. "C is not well-founded", for computable C, is a Σ¹₁ sentence, and by Kleene's normal form each Σ¹₁ sentence is of this kind. `Provable n A`: T and one true sentence of this form prove that A is well-founded (finitely many can be joined to one, by the product of the relations).
+
+- **`provable_iff`: for computable A, `Provable n A` holds if and only if A is well-founded with ranks below some β < `pto n`.**
+- **`names`: if T and a true Σ¹₁ sentence prove "for some e, R_e is well-founded", then `Provable n R_e` for some number e.** So the Π¹₁ part of T with all true Σ¹₁ sentences has the numerical existence property.
+- **`disj`**: in particular the disjunction property.
+- `fm_of`: arithmetical formulas of the outside language are formulas of ours. So a proof about an outside presentation can be used in all models with true arithmetic.
+
+*Proof of `provable_iff`, right to left.* Take an order W that T proves well-founded and that is longer than A. "There is an increasing map from A to W" is true and Σ¹₁; its attempts are finite lists. In a model where the attempts are not well-founded there is such a map.
+
+**Without the Σ¹₁ sentences both properties fail, for n ≥ 1 [hand].** There are computable A and B, both well-founded, such that T proves "A or B is well-founded", but neither of the two.
+*Proof.* T proves that the set H of true arithmetic exists, and decides each sentence "k ∈ H" correctly. T itself is recursive in H. So Rosser's argument works for T, with sentences that are arithmetical in H; T proves these equivalent to Π¹₁ sentences and to Σ¹₁ sentences. Let ρ be true and not provable in T, and let δ be undecided in T + ¬ρ. Then ρ ∨ δ and ρ ∨ ¬δ are true, their disjunction is provable, and neither is: a proof of ρ ∨ δ would decide δ in T + ¬ρ. Write both as "A is well-founded" and "B is well-founded". ∎
+By `witness` one of A, B has ranks below some β < |T|. So **a small rank does not make a well-order provable, even with all true arithmetic; what is missing is exactly one true Σ¹₁ sentence, an embedding.**
+
+**What this says about counts.** A count that cannot name its witness loses nothing but such an embedding. The ordinal |T| never sees the difference.
+
+*Not searched:* the literature on existence properties of this kind. That |T| does not change under true Σ¹₁ sentences is standard (Kreisel).
+
+## 12. Third climb: checks
+
+`RoadFoothillRounds` and `RoadFoothillCollapse` (section 2, now with namespace `LogicUnity.FoothillCollapse`) are in the library, built with `tools/build.sh`, and in no root file. CoreOne and Names: compiled on the T14; kernel replay (`leanchecker`, without `--fresh`): EXIT 0. Axioms everywhere propext, Classical.choice, Quot.sound; no sorry.
