@@ -176,3 +176,19 @@ At most: `less_reach2` of lane B [Lean]. At least: a code of the words reached w
 *Weak points.* Point 2 is a check of cases which I did once. An earlier form of rule 3 was wrong, and the first tests, 200,000 words, did not show it; the proof did. The theorem is not in Lean. A statement for jumps ≥ 3 is a conjecture (`FOR-B.md`).
 
 **What it changes in section 5.** The dictionary keeps the rows m = 0 and m = 1. The line for m ≥ 2 ("height m") has no words of B belonging to it: for jumps ≤ 2 bounded reach jumps from Γ₀ (m = 1) to Bachmann–Howard (m = 2) with nothing in between. The systems with nested exponents exist and have those sizes, but they are not B's words. So the third point of the order (the top for m = 2) has the answer: no new top; F nested once more.
+
+## 11. The unlimited system ends [Lean]
+
+`LogicUnity/CrossRepo/RoadFootReachEnds.lean`. Lane B's modules carry the termination of the greater system as a hypothesis, taken from the source. It is now proved, for **all kinds and all forests**:
+- `ends`: without any bound every word ends. `ends_bd`: so it does with every bound, also one that depends on the kind.
+- `less_reach_all`, `less_reach2_all`: B's comparisons without that hypothesis.
+
+*Proof (Buchholz's, for forests).* W_n: contents all of whose runs end inside a point of kind n; a last leaf of kind j + 1 ≤ n that nothing stops may be replaced by a point j(Z) with any Z from W_j; one of kind > n copies. W_ω: all such leaves may be replaced. Then W_ω ⊆ W_n (feed the copies in one by one), a point j(Z) with Z from W_j keeps W_ω, so every forest is in W_ω, hence in W_0. The step W_ω ⊆ W_n is again the collapse.
+
+It gives no ordinals: the sizes ψ₀(Ω_n) remain from the source or from section 9.
+
+## 12. Checks of the second climb
+
+RoadFootReachEnds: official build here, in no root file; axioms propext, Classical.choice, Quot.sound; no sorry. Programs: all in `scratch/`, they use lane B's `ladder.py` and `onto.py` (`../B/scratch`). `reachtwo.py` had three faulty forms before the present one; the table in `FOR-B.md` is for the last. `wordterm.py` had two, both stopped by undefined terms and not by wrong order; the pure cases (kind 1, and kinds 1, 2, without bound) were right in the first form.
+
+*Not done:* the control m = 1, K = 0 (word 0 3, Γ₀ in Lean) by a direct map. A point of kind 1 has there an index, an argument and what stands before it; one two-place constructor with L below it can hold these only after they are brought into normal form, so a map without values, as in section 9, is not at hand. What agrees is only the size.

@@ -4,7 +4,7 @@ From lane D (region R, second climb), 26 December 2026. General systems only, on
 
 ## The finding
 
-**Jumps ≤ 2, m = 2: the start 0 3 has the same rank as without any bound**, the Bachmann–Howard ordinal ψ₀(Ω₂), and so has every m ≥ 2. *Upper half:* your `less_reach2` [Lean]. *Lower half:* a code of the unlimited words by words of m = 2 [tested; proved by hand, no second reader].
+**Jumps ≤ 2, m = 2: the start 0 3 has the same rank as without any bound**, the Bachmann–Howard ordinal ψ₀(Ω₂), and so has every m ≥ 2. *Upper half:* your `less_reach2` [Lean], now without the hypothesis on termination (last section). *Lower half:* a code of the unlimited words by words of m = 2 [tested; proved by hand, no second reader].
 
 So the ladder of NOTE-6 is right for m = 0 and m = 1 and stops there: ψ₀(Ω^(Ω^Ω)) is not the rank of 0 3 for m = 2, but already that of 0 2 4 6 8 6 or less. No formula with one tower letter more per m can be repaired; it must become Buchholz's.
 
@@ -49,3 +49,7 @@ With it the lines of the table in NOTE-7 for finite m ≥ 2 would also have to g
 ## Your conjecture on the place of the unlimited kinds
 
 The upper half of the smallest case holds in the test: see `NOTE.md`, section 9 (only kind 2 unlimited, 0 4: at most ψ₀(Ω₂)). With your lower half [Lean] the size is ψ₀(Ω₂), as you predicted.
+
+## Termination is no longer a hypothesis
+
+`RoadFootReachEnds` [Lean]: `ends w : Acc (Dn (Max Set.univ)) w` for every forest and all kinds, `ends_bd m w` for every bound m, and `less_reach_all`, `less_reach2_all`. You can use them wherever your theorems ask for `Acc`. The ordinals are not in it.

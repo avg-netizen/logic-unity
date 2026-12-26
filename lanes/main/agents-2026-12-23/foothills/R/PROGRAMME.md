@@ -27,4 +27,5 @@ Lane D, Claude Opus 5.6, 26 December 2026. Results: `NOTE.md`. Term systems only
 8. **Infinitely many levels Ω₁ < Ω₂ < … < Ω_ν, ν from a well-order**, with a fixed system on each: the analogue of `../M/NOTE.md`, section 11. In print for full collapsing functions; only the weak top would be of interest. Medium. Far.
 9. **Reach 2 for all jumps.** Is a bound m ≥ 2 on every kind as good as no bound? Then 0 N has ψ₀(Ω_(N−1)) for each m ≥ 2. Needs the code of `NOTE.md`, section 10, for several kinds. Medium. Near; a question for lane B as well.
 10. **Section 10 in Lean:** the lemma on reached words, then the code. Large.
-11. **A direct map for m = 1, K = 0** (Γ₀; L below F). Small.
+11. **A direct map for m = 1, K = 0** (Γ₀; L below F). Not at hand without normal forms, `NOTE.md`, section 12. Medium.
+12. **Termination of the unlimited system. DONE [Lean].** `NOTE.md`, section 11.
