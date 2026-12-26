@@ -45,7 +45,7 @@ So the objection of the last note (the display asks for completions that no tape
 ## 5. Where to go on
 
 - The first question is now `HasLong 4` or `HasWeak 4` in the plain form of section 4. It asks for a system with few points, so it is next to row 36 and waits for the user's decision. Not started.
-- `CertConverse n` is the most modest converse: does a tape of width n, all of whose width has ranks, have a certificate in some system? Not looked at.
+- `CertConverse n` looked like the most modest converse: does a tape of width n, all of whose width has ranks, have a certificate in some system? **It is not easier** (25 December, evening): for n ≥ 4, `HasCert n` and `HasLong n` are equivalent (`DotWidthFourDisplay.cert_iff_long_plain` [Lean, by Dot, statements checked N:integrate-evening]), so `CertConverse 4` is the same as `HasLong 4`. It is enough to find certificates for one computable list of tapes (`universal_iff_cert`); at width 4 these tapes have ranks, whether they have certificates is open.
 
 ## 6. Checks
 

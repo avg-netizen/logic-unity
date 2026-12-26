@@ -92,7 +92,7 @@ Lake's lines "repository … has local changes" for mathlib and its companions c
 
 - **The main question:** a program for all valid tapes with a rank below H, `MainQuestion`.
 - Has every valid tape a rank? Yes, if there is a normal measure; otherwise not known.
-- The same question for single classes: known for `OrdK`, open for `OrdC` and the classes above it. Table: end of section 4 of the exposition. Section 7 there names two things that together would answer the main question with yes.
+- The same question for single classes is settled with yes for all classes from `OrdK` to `OrdG` (25 December, `CodexCrossRootCoverage`, by Codex, statements checked N:integrate-evening). Table: end of section 4 of the exposition. Section 7 there names what is left.
 - Which small tapes are outside all these classes? Four with four rows are, for example `(0,1,2)(0,1,2,3)(2,3,4)(0,1,2,3,4,5)/3`; they have rank 0 (`GeminiCrossRootFourRanked.out4_rank_zero`, by Gemini, second reader N:check-gemini-1).
 
 The list with exact statements is section 7 of the exposition. For the theorems of the library by subject, go on with [`README.md`](README.md).
