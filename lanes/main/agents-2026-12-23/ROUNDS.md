@@ -179,7 +179,7 @@ One round, reports by 06:45; order: `foothills/BRIEF.md`. The five steps under "
 
 | Lane | Region | Folder | State |
 |---|---|---|---|
-| A | engines of termination (ranks) | `foothills/A` | running |
+| A | engines of termination (ranks) | `foothills/A` | done 05:11: with left distributivity chains with m critical points are shorter than 2^m (`length_lt`), without it one can go round for ever (`exists_periodic_chain`); a well-order of critical points is not enough (`exists_bounded_chain`), exactly one condition on bounds is missing (`no_bounded_chain_iff`); a model without trivial elements exists exactly if every term is nontrivial in some dyadic table (`nontrivial_iff`) [Lean, checked] |
 | B | well-quasi-orders with moving parts (2c) | `foothills/B` | done 05:07: a computable terminating system need not have a computable certificate, can have a computable WQO but no computable linear order (`wqo_not_linear`), each width counts (`width_hierarchy`); with decidable reachability a computable well-order exists (`linear_of_decidable_reach`) [Lean, checked]; coverings of forests with k labels have type φ_k(0): at least [Lean], at most [hand, no second reader] |
 | C | names from presentations (CROSS-ROOT) | `foothills/C` | done 05:09: a program for names exists exactly if an enumerable sound relation settles every single element (`names_iff_certs`); the last exponent and a place are enough, neither alone (`names_of_parts`, `exponent_not_enough`, `place_not_enough`); a program that compares all ranks does not give names (`compare_not_enough`) [Lean, checked]; one stack: always names, two stacks: never in general [hand, no second reader] |
 | D | counts by reflection (orders 3 and more) | `foothills/D` | done: if Π¹ₙ-CA₀ proves "some R_e is well-founded" for a computable family, a true one has ranks below some β < |Π¹ₙ-CA₀| (`witness`, `witness_side`) [sandbox, checked]; four laws give the well-order of the part below a gap and its count by pieces, none can be left out (`Collapse.lean`) [Lean, checked, not in the library]; no bound for witnesses that are sets [hand] |
@@ -190,5 +190,6 @@ One round, reports by 06:45; order: `foothills/BRIEF.md`. The five steps under "
 | F | outpost 4, equal pictures on n points but not on n + 1, then 5 | `foothills/F` | running since 05:08 |
 | B | outpost 3, decidable reachability for natural systems (Hydra, Worms, notation systems), then 4 for order 1 only | `foothills/B` | running since 05:10 |
 | C | outpost 8, do finitely many plays determine the rank below ε₀, then 7, ordinal grammars; 10 (stacks of stacks) waits for the user | `foothills/C` | running since 05:12 |
+| A | outpost 1, which laws of a local measure give termination, and models not built from embeddings; then 2 | `foothills/A` | running since 05:14 |
 
 Extended by the user at 05:06: the lanes go on for 8 hours, until about 13:05.
