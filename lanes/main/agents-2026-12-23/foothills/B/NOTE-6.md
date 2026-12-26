@@ -2,10 +2,12 @@
 
 Lane B, 26 December 2026. No safeguard stop. General systems only, one row of letters, no tapes. Read with `NOTE-5.md`.
 
+> **Correction, 26 December, tenth round (`NOTE-10.md`).** The lines for **finite m ≥ 2 are wrong**. Proved in Lean: each bound m ≥ 2 gives the words 0 N the same rank as no bound. So the ladder has only the steps m = 0, m = 1 and "no bound". Struck lines are marked below; m = 0 and m = 1 stay.
+
 ## Verdict
 
 1. **Γ₀ falls at m = 1**, that is, as soon as a last letter may pass over one point. The word 0 3 has the rank Γ₀ exactly, and 0 3 0 is the first word above it. With jumps ≤ 2 only, m = 1 ends exactly at Γ₀, and m = 2 passes it.
-2. **Finite m give a ladder**, and the whole ladder stays below the Bachmann–Howard ordinal. Without a bound on m the ceiling jumps to ψ₀(Ω_ω).
+2. ~~**Finite m give a ladder**, and the whole ladder stays below the Bachmann–Howard ordinal.~~ *Wrong for m ≥ 2: from m = 2 on the ceiling is ψ₀(Ω_ω), as without a bound.*
 3. Grade: a value formula, checked by program in both directions (order and completeness) on small words; the reasons are by hand. For words with jumps ≥ 3 and m ≥ 2 the formula is not finished.
 4. **Outpost 14 stays open** for one letter ω above ℕ. New in Lean: it is enough to look at the words ω ω … ω; and for *partial* orders the answer is no.
 
@@ -13,9 +15,9 @@ Lane B, 26 December 2026. No safeguard stop. General systems only, one row of le
 |---|---|---|
 | m = 0 | ψ₀(Ω^ω) = φ_ω(0) | φ₂(0) |
 | m = 1 | ψ₀(Ω^Ω^ω), the small Veblen ordinal | Γ₀ |
-| m = 2 | ψ₀(Ω^Ω^Ω^ω) | ψ₀(Ω^Ω^Ω), the large Veblen ordinal |
-| m | tower with m+1 letters Ω and ω on top | tower with m+1 letters Ω (m ≥ 1) |
-| all finite m together | ψ₀(ε_(Ω+1)), Bachmann–Howard | the same |
+| m = 2 | ~~ψ₀(Ω^Ω^Ω^ω)~~ ψ₀(Ω_ω) | ~~ψ₀(Ω^Ω^Ω), the large Veblen ordinal~~ ψ₀(Ω₂) |
+| m ≥ 2 | ~~tower with m+1 letters Ω and ω on top~~ ψ₀(Ω_ω) | ~~tower with m+1 letters Ω (m ≥ 1)~~ ψ₀(Ω₂) |
+| all finite m together | ~~ψ₀(ε_(Ω+1)), Bachmann–Howard~~ ψ₀(Ω_ω) | ψ₀(Ω₂), Bachmann–Howard |
 | no bound (Buchholz) | ψ₀(Ω_ω) [source] | ψ₀(Ω₂), Bachmann–Howard [source] |
 
 ## 1. The rule, and what is Buchholz's
@@ -39,7 +41,7 @@ Words over ℕ, first letter 0; jump = distance to the last smaller letter, the 
 * **r ≥ 1:** Y = Y_r(j) + the values of the children in order, children of higher jump taken with r − 1.
 * **r = 0:** Y = Ω·j + ξ. If all children have jump 1, ξ is the sum of their ψ₀-values. Otherwise ξ is the *countable* value of all that stands above the point from which one copies.
 
-*The reason for the last line [hand].* If a leaf cannot get down to the point with jump 1, it calls on a point c higher up. The copies then stand inside a new point with jump 1 less. For kind 1 this is a point with jump 1, inside which counting starts again. So what is reached is the fixed point ξ of "value of the content of c", a countable ordinal. **The bound m cuts the tower of Ω off after m+1 storeys and puts a countable ordinal on top.** The ladder is the list of what can still stand on top.
+*The reason for the last line [hand].* If a leaf cannot get down to the point with jump 1, it calls on a point c higher up. The copies then stand inside a new point with jump 1 less. For kind 1 this is a point with jump 1, inside which counting starts again. So what is reached is the fixed point ξ of "value of the content of c", a countable ordinal. ~~**The bound m cuts the tower of Ω off after m+1 storeys and puts a countable ordinal on top.** The ladder is the list of what can still stand on top.~~ *Right for m = 1 only. For m ≥ 2 a leaf behind the point opens the way again (`NOTE-10.md`).*
 
 *m = 1 by hand, as a check.* Kind 1, written D. D is ε₀; D(D) is the fixed point of ξ ↦ ε_ξ, φ₂(0); D(D … D) with n points D inside is φ_(n+1)(0); D(D(S)) is φ_w(0) with w the value of D(S). So 0 2 4 6 … gives w ↦ φ_w(0) again and again, with limit Γ₀. This is 0 3 → 0 2 4 6 ….
 

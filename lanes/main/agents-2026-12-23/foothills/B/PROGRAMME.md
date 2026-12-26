@@ -45,19 +45,23 @@ A combinatorial proof of termination gives an order on the states such that no r
 
 **15. Between the parent and the first smaller jump. — climbed (computed, reasons by hand), `NOTE-6.md`.** *From NOTE-5, section 2.* Raised copies from the parent stay below Γ₀, back to the first smaller jump they reach ψ₀(Ω_ω). *Question:* what if at most m points may be passed over? *Yes:* one sees which step of reach passes Γ₀. *Effort* medium. *Nearest row* none, as long as there is one letter at a time.
 
-**16. The value formula for bounded passing, complete and proved. — first half climbed [Lean]; m = 1 complete [computed]; m ≥ 2 failed, open: `NOTE-7.md`.** *From NOTE-6, section 2.* Open for jumps ≥ 3 with m ≥ 2; for m = 1 computed without error up to 0 4. *Yes:* ladder of ceilings as a theorem. *Effort* medium. *Nearest row* none.
+**16. The value formula for bounded passing, complete and proved. — first half climbed [Lean]; m = 1 complete [computed]; m ≥ 2: the ranks of 0 N are those without a bound [Lean], so no ladder; a formula for single words with jumps ≤ 2 [computed]: `NOTE-10.md`.** *From NOTE-6, section 2.* Open for jumps ≥ 3 with m ≥ 2; for m = 1 computed without error up to 0 4. *Yes:* ~~ladder of ceilings as a theorem~~ (there is none beyond m = 1). *Effort* medium. *Nearest row* none.
 
-**17. Between Bachmann–Howard and ψ₀(Ω_ω). — climbed (computed, one half by hand), `NOTE-7.md`, section 3.** *From NOTE-6.* All finite m stay below Bachmann–Howard, no bound gives ψ₀(Ω_ω). *Question:* let m depend on the jump: which ceilings occur between? *Effort* medium. *Nearest row* none, as long as there is one letter at a time.
+**17. Between Bachmann–Howard and ψ₀(Ω_ω). — climbed (computed, one half by hand), `NOTE-7.md`, section 3; the steps come only from bounds 0 and 1.** *From NOTE-6.* ~~All finite m stay below Bachmann–Howard~~ (false for m ≥ 2), no bound gives ψ₀(Ω_ω). *Question:* let m depend on the jump: which ceilings occur between? *Effort* medium. *Nearest row* none, as long as there is one letter at a time.
 
 **18. Less reach, less rank. — climbed for greater bounds 0 or infinite, and "only the number of unlimited kinds counts" [Lean], `NOTE-8.md`.** *From NOTE-7, section 3.* If a leaf may pass over fewer points, does every rank stay the same or fall? *Yes:* only the number of unlimited kinds decides between which ψ₀(Ω_k) the ceiling lies. *Test:* m = 0 against m = 1, jumps ≤ 2. *Effort* medium. *Nearest row* none.
 
-**19. Lifting contents for finite reach. — climbed for jumps ≤ 2 (all bounds) and for bounds 0, 1, infinite (all jumps) [Lean]; m ≥ 2 with jumps ≥ 3 open, `NOTE-9.md`.** *From NOTE-8, section 2.* Rule "at most m points", m finite: does the rank ever fall when all contents X of a point of kind q are replaced by T p(X), kind p ≥ q? *No:* outpost 18 holds for all bounds. *Test:* m = 1, jumps ≤ 2, in Lean below Γ₀; the values gave no counterexample. *Effort* medium. *Nearest row* none.
+**19. Lifting contents for finite reach. — climbed for jumps ≤ 2 (all bounds) and for bounds 0, 1, infinite (all jumps) [Lean]; for the words 0 N settled for all greater bounds 0 or ≥ 2 [Lean, `NOTE-10.md`]; for arbitrary words with m ≥ 2, jumps ≥ 3 open, of little weight now.** *From NOTE-8, section 2.* Rule "at most m points", m finite: does the rank ever fall when all contents X of a point of kind q are replaced by T p(X), kind p ≥ q? *No:* outpost 18 holds for all bounds. *Test:* m = 1, jumps ≤ 2, in Lean below Γ₀; the values gave no counterexample. *Effort* medium. *Nearest row* none.
 
-**20. The number of unlimited kinds, others with a finite bound.** *From NOTE-8, section 4.* Is the ceiling still below ψ₀(Ω_(K+2))? *Effort* medium. *Nearest row* none.
+**20. The number of unlimited kinds, others with a finite bound. — answered: *no* if all the others have a bound ≥ 2, `NOTE-10.md`; open if the bound 1 occurs.** *From NOTE-8, section 4.* Is the ceiling still below ψ₀(Ω_(K+2))? *Effort* medium. *Nearest row* none.
 
 **21. The place of the unlimited kinds, exactly.** *From NOTE-9, section 5; for lane D.* Conjecture: kinds of bounded reach below an unlimited one are swallowed. *Test:* only kind 2 unlimited, 0 4 = Bachmann–Howard? *Effort* small to medium. *Nearest row* none.
 
+**22. The bound 1, mixed with greater ones.** *From NOTE-10, section 4.* The kinds with a bound ≥ 2 count as unlimited, those with 0 not at all [Lean]. What does a kind with bound 1 add? Computed for kinds 1, …, K unlimited and the rest with bound 1: ψ₀(Ω_(K+1)^Ω_(K+1)^ω). *Question:* the same from above, in Lean; and kinds with bound 1 *between* unlimited ones. *Test:* kind 1 with bound 1, kind 2 unlimited, start 0 4. *Effort* medium. *Nearest row* none.
+
 ## Dead ends
+
+- **A ladder of ordinals by the bound m, or any formula with one storey more for each m**: refuted for m ≥ 2, `NOTE-10.md`.
 
 - **"More reach, more rank" without a condition on the points passed** is false: `NOTE-8.md`, section 3.
 - **"Every terminating system has a WQO certificate"** says nothing without a condition of computability: compare by rank.

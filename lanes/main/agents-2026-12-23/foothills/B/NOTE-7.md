@@ -2,6 +2,8 @@
 
 Lane B, 26 December 2026. No safeguard stop. General systems only, one row of letters, no tapes. Read with `NOTE-6.md`.
 
+> **Correction, 26 December, tenth round (`NOTE-10.md`).** Everything here for **finite m ≥ 2** falls: each such bound gives the words 0 N the same rank as no bound [Lean]. This concerns verdict 3, the rules of section 2 for r ≥ 1 with m ≥ 2, and two lines of the table in section 3. Γ₀, m = 0, m = 1 and mixtures of "no bound" with 0 or 1 stay.
+
 ## Verdict
 
 1. **Proved [Lean]: for m = 1 and jumps ≤ 2 the ranks end exactly at Γ₀**; the word 0 3 has rank Γ₀. Module `RoadFootGamma`.
@@ -67,8 +69,8 @@ For m = 1 all values are in normal form and different. The runs 0 5 (≤ 7) and 
 | 1 | 0 | 0 3: ψ₀(Ω₂), Bachmann–Howard; 0 4: ψ₀(Ω₂²); 0 N: ψ₀(Ω₂^(N−2)) | ψ₀(Ω₂^ω) |
 | 1 | 1 | 0 4: ψ₀(Ω₂^Ω₂); 0 5: ψ₀(Ω₂^Ω₂²) | ψ₀(Ω₂^Ω₂^ω) |
 | 2 | 0 | 0 4: ψ₀(Ω₃); 0 6: ψ₀(Ω₃³) | ψ₀(Ω₃^ω) |
-| K | m | 0 (K+2): ψ₀(Ω_(K+1)) | ψ₀(tower of m+1 letters Ω_(K+1), ω on top) |
-| K | all finite m | | ψ₀(Ω_(K+2)) |
+| K | m ≤ 1 | 0 (K+2): ψ₀(Ω_(K+1)) | ψ₀(tower of m+1 letters Ω_(K+1), ω on top); ~~any m~~ |
+| K | finite m ≥ 2 | 0 N: ψ₀(Ω_(N−1)) | ~~ψ₀(Ω_(K+2))~~ ψ₀(Ω_ω) |
 
 The last two lines are computed only for m ≤ 1, K ≤ 2; beyond that they are the pattern.
 
