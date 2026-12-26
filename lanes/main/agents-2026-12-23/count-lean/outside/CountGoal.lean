@@ -32,9 +32,12 @@ def Count (R : ℕ → ℕ → ℕ → Prop) : Prop := ∀ k, ∃ (φ : FormulaR
 
 variable {R : ℕ → ℕ → ℕ → Prop}
 
+/-- For each k there is a derivation from `theory 2` that C_k^∞ is well-founded. -/
+def Derivable (R : ℕ → ℕ → ℕ → Prop) : Prop := ∀ k, ∃ ψ : FormulaR, Arithmetic ψ ∧ (∀ x y : ℕ, Rel fullModel ψ x y ↔ R k x y ∧ x ≠ y) ∧
+  Nonempty (HilbertDerivation (theory 2) [] (sentence ψ))
+
 /-- **The derivations**, one for each k. -/
-theorem derivations (c : Count R) (k : ℕ) : ∃ ψ : FormulaR, Arithmetic ψ ∧ (∀ x y : ℕ, Rel fullModel ψ x y ↔ R k x y ∧ x ≠ y) ∧
-    Nonempty (HilbertDerivation (theory 2) [] (sentence ψ)) := by
+theorem derivations (c : Count R) : Derivable R := fun k => by
   obtain ⟨φ, g, h1, h2, h3, h4, h5⟩ := c k
   refine ⟨guardFormula g φ, ⟨arithmetic_subst _ _ h2, h1⟩, fun x y => ?_, ⟨guardedProof g φ fun M hM hg => ?_⟩⟩
   · exact (guard_read (M := fullModel) g φ x y).trans ((and_iff_right h3).trans (h4 x y))
@@ -42,9 +45,9 @@ theorem derivations (c : Count R) (k : ℕ) : ∃ ψ : FormulaR, Arithmetic ψ �
     obtain ⟨C, a, b⟩ := h5 M hM hg P
     exact ⟨C, a, (mins_read φ _).2 b⟩
 
-theorem type_lt (c : Count R) (h : Codes R) {k : ℕ} {s : ℕ → CoreTwo.Stage} (hs : CoreTwo.Generation k s) {θ : Ord} (hθ : HasType (CoreTwo.Lt s) θ) :
+theorem type_lt (c : Derivable R) (h : Codes R) {k : ℕ} {s : ℕ → CoreTwo.Stage} (hs : CoreTwo.Generation k s) {θ : Ord} (hθ : HasType (CoreTwo.Lt s) θ) :
     θ < pto 2 := by
-  obtain ⟨ψ, h1, h2, ⟨D⟩⟩ := derivations c k
+  obtain ⟨ψ, h1, h2, ⟨D⟩⟩ := c k
   have L := h.lin
   have hR := h.1
   refine order_lt_pto (A := fun x => R k x x) (lt := fun x y => R k x y ∧ x ≠ y)
@@ -61,8 +64,8 @@ theorem type_lt (c : Count R) (h : Codes R) {k : ℕ} {s : ℕ → CoreTwo.Stage
       funext fun x => funext fun y => propext (and_congr_right fun _ => Subtype.ext_iff.not)
     rw [e] at t; exact t
 
-/-- **From `Count`: the order type of the core of R₂⁺ is the ordinal of Π¹₂-CA₀.** -/
-theorem core_two (c : Count R) (h : Codes R) : HasType (fun x y : Core 2 true => x < y) (pto 2) := by
+/-- **From the derivations: the order type of the core of R₂⁺ is the ordinal of Π¹₂-CA₀.** -/
+theorem core_two (c : Derivable R) (h : Codes R) : HasType (fun x y : Core 2 true => x < y) (pto 2) := by
   obtain ⟨κ, h1, h2⟩ := pto_le_core (n := 2) (by decide)
   choose s hs using gen
   have w : ∀ k, ∃ θ, HasType (CoreTwo.Lt (s k)) θ := fun k => by
@@ -71,7 +74,7 @@ theorem core_two (c : Count R) (h : Codes R) : HasType (fun x y : Core 2 true =>
   have up : κ ≤ pto 2 := (CoreTwo.typeIsSup s θ κ hs hθ h1).2 (by rintro _ ⟨k, rfl⟩; exact (type_lt c h (hs k) (hθ k)).le)
   exact le_antisymm h2 up ▸ h1
 
-theorem core_two_matrices (c : Count R) (h : Codes R) : ∃ κ, HasType (fun x y : Core 2 true => x < y) κ ∧ HasType (MatLt 3) κ :=
+theorem core_two_matrices (c : Derivable R) (h : Codes R) : ∃ κ, HasType (fun x y : Core 2 true => x < y) κ ∧ HasType (MatLt 3) κ :=
   ⟨pto 2, core_two c h, pto_matrices 2⟩
 
 #print axioms derivations

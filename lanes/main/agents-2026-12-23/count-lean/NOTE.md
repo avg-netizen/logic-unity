@@ -4,10 +4,12 @@ Lane D, 25 December 2026. T is Π¹₂-CA₀, in the outside project `theory 2`.
 
 ## 0. State
 
-- **The goal is exact, and what follows from it is proved [sandbox]:** `outside/CountGoal.lean`, 80 lines.
-- **The first piece is finished [sandbox]:** `outside/ModelChains.lean`, `aca_of_closed`: the columns of a set closed under the six operations of the outside project are a model of ACA₀.
-- **The count itself is not proved.** The large part, the construction of the model with k points inside a model of `theory 2`, has not been started.
-- Both files: axioms propext, Classical.choice, Quot.sound; no sorry. No kernel replay yet.
+- **The goal is exact, and what follows from it is proved [sandbox]:** `outside/CountGoal.lean`.
+- **P2a is finished [sandbox]:** `outside/ModelChains.lean`, `aca_of_closed`: the columns of a set closed under the six operations of the outside project are a model of ACA₀.
+- **P3 is finished [sandbox]:** `outside/Truth.lean`, `outside/Finite.lean`. All true arithmetic may be assumed in M, statements on ℕ are moved to M by a tactic, and M has comprehension, induction, least numbers, finite choice and recursion for relations given by its sets. Statements in section 6.
+- **The count can be done inside U without a β₂-model that is correct for the universe [hand]:** section 5. It rests on (R), which is open in Lean until P2b is proved.
+- **The count itself is not proved.** The large part, the construction of the model with k points inside a model of `theory 2`, has not been started. Work pauses here, by the user's wish; to take it up again: P4 (6.5), then P6 or what `count-short` finds.
+- All four files: axioms propext, Classical.choice, Quot.sound; no sorry. No kernel replay yet.
 
 ## 1. The goal
 
@@ -15,7 +17,7 @@ Lane D, 25 December 2026. T is Π¹₂-CA₀, in the outside project `theory 2`.
 
 > for each k there are an arithmetical formula φ for "x is before y in C_k^∞" and an arithmetical sentence g, true in ℕ, such that for each model M of `theory 2` with g true in M, and each set P of M, there is a family C of sets of M with P in C, such that in C each non-empty set has a minimal element for φ.
 
-From `Count R` and `Codes R` [sandbox]:
+From `Count R` (or `CountT R`, 6.1) and `Codes R` [sandbox]:
 
 | Theorem | Statement |
 |---|---|
@@ -70,7 +72,7 @@ Sizes are estimates of lines of Lean.
 | P1 | goal and consequences | – | 80 | done |
 | P2a | closed sets are models of ACA₀; programs for arithmetical formulas | – | 380 | done |
 | P2b | **`Reflection M h → BetaChains M h`**: a normal form for Σ¹ₖ₊₁ formulas (∃V: arithmetical, and no listed test of lower level), by induction on `Prefix`; then agreement by `universal` | P2a | 250 | open |
-| P3 | finite objects in models of `theory 0`: section 6 | – | 600 | in work |
+| P3 | finite objects in models of `theory 0`: section 6 | – | 830 | done |
 | P4 | sums over a well-order are well-ordered: 6.5 | P3 | 250 | open |
 | P5 | the formula φ_k from `CoreTwo.prog`, the guard, and `cov_into` in a model: the stages map into S (`sq_val`), so C_k^∞ has minimal elements | P3, P4 | 700 | open |
 | P6a | the free extension C(Q/N) over a structure N of the model: stages, laws, coverings, reflection (`Tools`, `Laws`, `Move`, `Cover`, `Refl`, `Real`) | P3 | 3500 | open |
@@ -150,7 +152,17 @@ The new state is arithmetical in the code of A. So it is a set of A⁺ = Aᵢ₊
 
 ## 6. P3: the interface
 
-Statements first; the proofs follow in `outside/Finite.lean`. M is a model of `theory m`, any m.
+Proved in the sandbox, except 6.5. In Lean the assumptions on M are two classes: `Tru M` (6.1) and `Th0 M` (M is a model of `theory 0`; `Th0.of` gives it from `theory m`).
+
+| Section | File | Names |
+|---|---|---|
+| 6.1 | `Truth` | `Tru`, `guard_of_true`, `CountT`, `derivations_true` (gives `Derivable R`, from which `type_lt`, `core_two`, `core_two_matrices` follow) |
+| 6.2 | `Truth` | `sr`, `sr₁`, `sr₂`, `sr₃`, `sf₁`, `sf₂`; `Q.transfer` and the tactic `transfer h`; `ari₁`, `ari₂`, `ari₃`, `arf₁`, `arf₂` (computable relations and functions are arithmetical); `L`, `ln`, `gt`, `sn`, and in M `Ln`, `Gt`, `Sn` with `Ln_nil`, `Ln_Sn`, `Gt_Sn`, `Gt_Sn_last`, `Gt_ext` |
+| 6.3 | `Finite` | `Dn`, `Dt`, for relations and functions `Dn₁`, `Dn₂`, `Dn₃`, `Dt₁`, `Dt₂`; the tactic `dn`; `Dn₁.set`, `Dn₁.ind`, `Dn₁.least` |
+| 6.4 | `Finite` | `seq_ex`, `choose_ex`, `rec_ex` |
+| – | `Finite` | `tru_model`, `sr_model`, `sf₁_model`, `sf₂_model`: a model given by sets of M (U and the Aᵢ) has the numbers of M, `Tru`, and the same `sr`, `sf` |
+
+*Use.* For a computable F: `instance : Arf₁ F := arf₁ h`. A theorem h on ℕ with quantifiers over numbers, built from =, <, +, ·, +1 and such F and R, gives the theorem on M by `by transfer h`, with `sf₁ M F` for F, `succ` for +1 and `below` for <. In `dn`, relations and functions for which `Dn₂ …` or `Dt₁ …` is among the hypotheses may occur. A relation defined by `let` has to be unfolded first.
 
 **6.1 All true arithmetic may be assumed.** `Tru M`: each sentence with number quantifiers only that is true in ℕ is true in M.
 
@@ -185,6 +197,8 @@ So **the finite combinatorics is done in ordinary Lean over ℕ**, with `List`, 
 | File | Contents | Check |
 |---|---|---|
 | `outside/CountGoal.lean` | section 1 | compiled in the sandbox on the T14, after `RowCores` |
+| `outside/Truth.lean` | 6.1, 6.2 | compiled there |
+| `outside/Finite.lean` | 6.3, 6.4 | compiled there |
 | `outside/ModelChains.lean` | P2a: `term`, `dec` (each arithmetical formula has a program), `encode`, `comp_closed`, `aca_of_closed`, `code` | compiled there |
 
-Both need outside modules and are not part of our library. No outside text or code was copied. No page text changes: the main theorem has the same status as before.
+All need outside modules and are not part of our library. No outside text or code was copied. No page text changes: the main theorem has the same status as before.
