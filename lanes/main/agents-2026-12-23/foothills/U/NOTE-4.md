@@ -45,11 +45,11 @@ Fix a quantifier depth n. Monadic types of depth n form a finite monoid S with o
 
 ## 3. The procedure
 
-For given n, run through the ordinals and note the changes of two things: m(a), and N(h) = { type of A(x) : x < ω^h }. By Lemma 2 (4), N(h + 1) = b(h)*·N(h), and N only grows. So both change finitely often. Between two changes b(a) = m · R(type of A(a)).
+(Rewritten in the fifth climb: a certificate in place of the search for the next change.)
 
-*The next change.* After the last change, at a₀, with values m and N, the next change comes from the least x ≥ a₀ such that the type of A(x) lies in the set Y = { s ∈ N : (m·R(s))^ω ≠ m, or m·R(s)·N ⊄ N }. Whether there is one, and which, is found by recursion: write x = ω^g + x′. The type of A(x) is b(g) times that of A(x′), and b(g) depends on the type of A(g). So the question for x becomes questions of the same kind for g and for x′, with other sets Y′ ⊆ N, and with lower bounds that are parts (exponents, remainders, successors of these) of the finitely many changes noted so far.
+*What is checked.* Take a place c with value p = m(c). Let N₀ be the set of types of A(x), x < ω^c, and let Q₀ be the types of A(x) for c ≤ x < ω^c. Let Q be the least set that contains Q₀ and, with s, also p·R(s)·u for each u in N₀ ∪ Q. The certificate is: **(p·R(s))^ω = p for all s in Q.** If it holds, then m(x) = p and the type of A(x) is in Q for all x ≥ c, by induction on x. Successors: m(x + 1) = (p·R(s))^ω with s in Q. Limits: a product of elements p·R(s) with s in Q; one element f = p·R(s) can be taken for all factors, as in Theorem 1, and f^ω = p. For A(x) with x ≥ ω^c the first exponent h₁ of x is at least c, so A(x) = M(h₁)·R(A(h₁))·A(x′) with x′ < x, of type p·R(s)·u. So the finite data at c decide everything after c.
 
-*It ends.* There are finitely many such questions. If a question comes back inside itself, that branch has no solution: a least solution x would contain, as g or x′ or a part of these, a smaller solution of the same question. When no next change exists, the values are final. By Theorem 1 and the growth of N this happens. ∎
+*Why it is found.* Let c be so large that m is constant from c on (Theorem 1). Then each s in Q is the type of A(x) for some x ≥ c, and so the certificate holds, since m(x + 1) = p. To see this, let s be the type of A(δ), δ ≥ c, and u that of A(ε). If no exponent of ε is greater than δ, then p·R(s)·u is the type of A(ω^δ + ε). Otherwise u = p·R(s₁)·u₁ where the first exponent of ε is > δ ≥ c; and p·R(s)·p = p, because p = (p·R(s))^ω. So p·R(s)·u = u, which is the type of A(ε). The places c = 1, ω, ω^ω, … are cofinal in ε₀, and the data at each of them can be computed (`NOTE-5.md`, section 4). So one goes through them until the certificate holds. ∎
 
 > **Theorem 2** [hand]. The monadic second-order theory of (ε₀, <, ≤₁) is decidable. So is that of (ω^a, <, ≤₁) for each a < ε₀, uniformly in a.
 
@@ -101,7 +101,7 @@ So + is not definable either, not even on small numbers. The danger named in the
 
 ## 7. What could be wrong
 
-The place to check first is Lemma 1 with the rule for the reach; everything rests on it. The rule is in print, and `reach.py` compared it with least coverings. Theorem 1 is then short. The termination argument in section 3 is by hand; the program follows it and agrees with direct summation where both run. The program computes first-order types only; for monadic types the same steps apply, but I did not run them.
+The place to check first is Lemma 1 with the rule for the reach; everything rests on it. The rule is in print, and `reach.py` compared it with least coverings. Theorem 1 is then short. Section 3 is by hand; `decide.py` (the older search) and `sums_run.py ... alone` (the way of `NOTE-5.md`) give the same types at depth 1 and 2, and the certificate holds there. The program computes first-order types only; for monadic types the same steps apply, but I did not run them.
 
 ## For the log
 

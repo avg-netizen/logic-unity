@@ -54,9 +54,46 @@ class Dec:
                 if r not in N2: N2.add(r); new.append(r)
             s.ev.append((plus(x, ONE), om(b), frozenset(N2)))
             print("change at a = %s: type of M: %d, |N| = %d" % (show(plus(x, ONE)), om(b), len(N2)), flush=True)
+def interval(d, u, v):                 # { type of A(x) : u <= x < v }, only for exponents before the last change; recursion on v
+    out = set()
+    if u >= v: return out
+    if not u: out.add(d.ac[Z]); u = None
+    lv = v[0]
+    if u is not None and u[0] == lv:     # same first exponent: cancel it
+        b = d.beta(lv); return {add(b, t) for t in interval(d, u[1:], v[1:])}
+    for t in interval(d, Z, v[1:]): out.add(add(d.beta(lv), t))
+    if u is not None:                    # first exponent of u, then a rest from u[1:] up to w^(u0+1)
+        for t in rests(d, u[1:], u[0]): out.add(add(d.beta(u[0]), t))
+    lo = plus(u[0], ONE) if u is not None else Z
+    cuts = [lo] + sorted(e[0] for e in d.ev if lo < e[0] < lv) + [lv]
+    for p, q in zip(cuts, cuts[1:]):     # exponents g in [p, q): m is constant, N(g+1) is constant but for the last g
+        if p >= q: continue
+        e = d.state(p); m = d.m(e[1]); last = q[:-1] if q[-1] == Z else None
+        body = interval(d, p, last) if last is not None else interval(d, p, q)
+        out |= {add(add(m, root(t)), r) for t in body for r in e[2]}
+        if last is not None: out |= {add(d.beta(last), r) for r in d.state(q)[2]}
+    return out
+def rests(d, u, c):                      # { type of A(x) : u <= x < w^(c+1) }
+    if not u: return set(d.state(plus(c, ONE))[2])
+    out = {add(d.beta(u[0]), t) for t in rests(d, u[1:], u[0])}
+    if u[0] < c:
+        g = plus(u[0], ONE); top = (c,)
+        out |= interval(d, (g,), top) if g < c else set()
+        out |= {add(d.beta(c), r) for r in d.state(plus(c, ONE))[2]}
+    return out
+def certificate(d):                      # NOTE-4.md, section 3: closed set Q without a bad type, so no later change
+    a0, m, N = d.ev[-1]
+    Q = set(interval(d, a0, (a0,))) if a0 < (a0,) else set(); new = list(Q)
+    while new:
+        b = add(m, root(new.pop()))
+        for r in N:
+            t = add(b, r)
+            if t not in Q: Q.add(t); new.append(t)
+    return len(Q), all(om(add(m, root(t))) == m and all(add(add(m, root(t)), r) in N for r in N) for t in Q)
 if __name__ == "__main__":
     n = int(sys.argv[1]); d = Dec(n)
     print("depth", n, ": stable from a =", show(d.ev[-1][0]), " types used", len(tab))
+    print("certificate: size, valid:", certificate(d), " changes", len(d.ev)-1)
     b, opn, J, seg0 = run(n); bad = k = 0
     for a in [nat(i) for i in range(0, 9)] + [W, plus(W, ONE), plus(W, nat(2)), plus(W, W), plus(plus(W, W), ONE), W2, plus(W2, ONE), plus(W2, W)]:
         k += 1; bad += opn(a) != d.m(d.state(a)[1]) or (a != Z and seg0(plus(rho(a), ONE)) != d.alpha(a))

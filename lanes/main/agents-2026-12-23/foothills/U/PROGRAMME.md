@@ -1,6 +1,6 @@
 # Region U: a list for order 1
 
-26 December 2026, lane F. Claim `foothills-u`. Order 1 only; orders 2 and 3, labelled patterns, E and I are not treated. Proofs in `NOTE.md`, `NOTE-2.md`, `NOTE-3.md`, `NOTE-4.md`; Lean: `RoadFoothillsMinimal`, `-Powers`, `-Slots`, `-Sharp`, `-Height`, `-Heads`, `-Sums`, `-Few`, `-Steady`.
+26 December 2026, lane F. Claim `foothills-u`. Order 1 only; orders 2 and 3, labelled patterns, E and I are not treated. Proofs in `NOTE.md`, `NOTE-2.md`, `NOTE-3.md`, `NOTE-4.md`, `NOTE-5.md`; Lean: `RoadFoothillsMinimal`, `-Powers`, `-Slots`, `-Sharp`, `-Height`, `-Heads`, `-Sums`, `-Few`, `-Steady`.
 
 | Question | Answer | Grade |
 |---|---|---|
@@ -16,11 +16,13 @@
 | All quantifiers, even over sets, order alone: (ε₀, <, ≤₁) | decidable; types of ω^a are constant for large a ≤ ε₀; the same for ω₁ and each countable ordinal | hand; algebraic core Lean (`steady`); procedure run for first-order depth 1, 2 |
 | With + added, ≤₁ still over the order alone | undecidable already on ω^ω; on ε₀ it computes true arithmetic | hand, one step in print |
 | With only "x and y reach equally far" added, on ε₀, first-order | computes true arithmetic | hand |
+| All quantifiers, even over sets, ≤₁ over sums with + forgotten: (κ*, <, ≤₁) | decidable; the same for ω₁; far points cannot be compared | hand, on the names of region L; recursion run for depth 1, 2 |
 
 ## Outposts, ranked
 
 1. **The theory of (ε₀, <, ≤₁) with all quantifiers.** *Climbed (`NOTE-4.md`):* decidable, even monadic. Left (near): Lemma 1 and 2 there in Lean; how long the procedure must run (how large c is for depth n).
-1a. **The same for ≤₁ over 0, +, with + forgotten:** is the theory of (κ*, <, ≤₁) decidable, where ≤₁ comes from sums? (middle to far). Tails are no longer copies of the whole, since a power z reaches terms *over z*. First test: below φ(ω, 0) no power reaches another one, so the reach of a power is a bare well-order; I expect decidability there. The question begins where a reach holds powers: can a formula compare the parameters in the reaches of two far points? If yes, the theory is undecidable as in `NOTE-4.md`, section 5.
+1a. **The same for ≤₁ over 0, +, with + forgotten.** *Climbed (`NOTE-5.md`):* decidable, as far as the hand proof goes. Left (near): a second look at Lemma 1′ there; the certificate in Lean.
+1c. **For which bases does the recursion of `NOTE-5.md` hold?** (middle). There the base gives only the start.
 1b. **Which relation may be added to < and ≤₁?** *Answered in part (`NOTE-4.md`, section 5):* already "x and y reach equally far" gives arithmetic. Left (near): the theory with this relation restricted to points at a bounded distance, for example x and the next point with the same reach.
 2. **Copying of n points over 0, +** (middle). *Climbed (`NOTE-2.md`):* no finite n is enough; the supremum over n is the small Veblen ordinal ϑ(Ω^ω), far below full copying. Left: the exact place for n = 2 (φ(ω², 0, 0)?).
 2a. **Bounded length of ≤₁-chains** *Climbed (`NOTE-3.md`):* no length is enough; over 0, + each point more in the chain is one more collapse. Left (near): chains counted through the parameters too; the exact values for h ≥ 3.
