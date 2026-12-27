@@ -1,0 +1,1117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Patterns of resemblance</title>
+<meta name="claude:search" content="An interactive, offline explanation of patterns of resemblance. Test whether one infinite number looks like a larger one, step Bashicu matrices down, colour Laver tables, and see on a map which sizes are proved and which are open.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1128);--ink:light-dark(#111b3d,#eef0fb);--soft:light-dark(#525c7d,#aab2d3);--line:light-dark(#d4d9ea,#2f3761);--panel:light-dark(#f1f3fb,#171d3d);
+--r1:light-dark(#1f45d1,#8ea6ff);--r2:light-dark(#d93a17,#ff8a68);--r3:light-dark(#a87400,#ffc83d);--hero:light-dark(#1f45d1,#15277f);--copy:#ffc2ad;--tint:light-dark(#dfe6ff,#25306b);--tint2:light-dark(#ffe3d9,#54291f)}
+*,*:before,*:after{box-sizing:border-box}*{min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,"Avenir Next",Avenir,"Segoe UI",Cantarell,"Noto Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+h1{font-size:clamp(34px,5.2vw,56px);line-height:1.03;letter-spacing:-.025em;margin:0 0 14px;font-weight:800}
+h2{font-size:clamp(28px,3.6vw,42px);line-height:1.08;letter-spacing:-.02em;margin:0 0 12px;font-weight:800;text-wrap:balance}
+h3{font-size:19px;margin:0 0 6px;font-weight:750}p{margin:0 0 14px;max-width:68ch}
+a{color:var(--r1)}sup{line-height:0;font-size:.72em}
+button,select,input[type=text]{font:inherit;font-size:16px;min-height:44px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 14px}
+button{cursor:pointer;font-weight:650}button:disabled{opacity:.45;cursor:default}
+button[aria-pressed=true],.go{background:var(--r1);border-color:var(--r1);color:var(--bg)}
+:focus-visible{outline:3px solid var(--r2);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.row+.row{margin-top:12px}
+.lab{font-size:15px;color:var(--soft);font-weight:600;flex:0 0 auto}
+.scroll{overflow-x:auto}svg{display:block}svg text{font-family:inherit;fill:currentColor}
+.note{font-size:15px;color:var(--soft)}.err{color:var(--r2);font-weight:650;min-height:0}
+.err:empty{display:none}
+/* first band */
+.hero{background:var(--hero);color:#fff;padding-top:22px}.hero nav{display:flex;flex-wrap:wrap;gap:4px 22px;margin-bottom:clamp(24px,4vw,48px);font-size:16px}
+.hero a{color:#fff;padding:10px 0}.hero .lead{font-size:clamp(18px,1.7vw,21px);max-width:60ch}
+.hero .lab,.hero .note{color:#dbe2ff}.hero button,.hero input[type=text]{background:transparent;color:#fff;border-color:#ffffff80}
+.hero button[aria-pressed=true]{background:#fff;color:#1f45d1;border-color:#fff}.hero .go{background:var(--copy);border-color:var(--copy);color:#3a1206}
+.hero :focus-visible{outline-color:var(--copy)}.hero .err{color:var(--copy)}
+#line{margin:10px 0 4px}.pt{cursor:pointer}.pt:hover .dot{stroke-width:5}
+.verdict{font-size:clamp(20px,2.2vw,27px);line-height:1.25;font-weight:750;margin:4px 0 6px;max-width:64ch;text-wrap:balance}
+input[type=range]{accent-color:var(--copy);width:min(330px,100%);height:44px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.reach{background:var(--panel);border-radius:12px;padding:20px 22px}.reach b.big{display:block;font-size:clamp(28px,3.4vw,40px);line-height:1.15;margin:2px 0 8px;letter-spacing:-.01em}
+.rows{display:flex;flex-wrap:wrap;gap:3px 14px;font-weight:650;font-size:15px;margin:6px 0 2px}
+.k1{color:var(--r1)}.k2{color:var(--r2)}.k3{color:var(--r3)}
+#hist{display:flex;align-items:flex-end;gap:3px;height:112px;margin-top:8px}#hist i{flex:1 1 0;max-width:26px;background:var(--r1);border-radius:3px 3px 0 0;min-height:3px}#hist i:last-child{background:var(--r2)}
+code,.mono{font-family:ui-monospace,"SF Mono",Consolas,"Liberation Mono",monospace;font-size:.9em;overflow-wrap:anywhere}
+details{border-top:1.5px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:700;min-height:28px}
+.laver{background:var(--tint2)}#tab{width:100%;aspect-ratio:1;image-rendering:pixelated;border-radius:6px;display:block;cursor:crosshair;touch-action:manipulation}
+.wrap{position:relative}#cur{position:absolute;left:0;right:0;border-block:2px solid var(--ink);min-height:4px;pointer-events:none}
+.per{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;align-items:end;height:170px;margin:12px 0 4px;text-align:center;font-size:14px;font-weight:700}
+.per div{display:flex;flex-direction:column;justify-content:flex-end;height:100%}.per i{background:var(--r1);border-radius:3px 3px 0 0;display:block}.per .far i{background:repeating-linear-gradient(0deg,var(--r2) 0 8px,transparent 8px 13px)}.per span{color:var(--soft);font-weight:600}
+/* map */
+.map{display:grid;grid-template-columns:minmax(130px,.8fr) repeat(3,minmax(0,1.2fr));margin-top:26px}
+.map>*{padding:16px 14px 20px}.map .hd{font-weight:800;font-size:18px;padding-bottom:10px;align-self:end}
+.map .alt{font-size:clamp(20px,2vw,25px);font-weight:800;line-height:1.15}.map .alt small{display:block;font-size:14px;font-weight:500;color:var(--soft);margin-top:4px;line-height:1.35}
+.st{position:relative;padding-left:44px!important;font-size:15.5px;line-height:1.4}.st:before{content:"";position:absolute;left:18px;top:0;bottom:0;width:7px;background:var(--c)}
+.st.top:before{top:30px}.st.none:before{display:none}.st.dots:before{background:repeating-linear-gradient(0deg,var(--c) 0 8px,transparent 8px 14px)}.st.base:before{bottom:calc(100% - 30px)}
+.st.s:after{content:"";position:absolute;left:10px;top:17px;width:23px;height:23px;border-radius:50%;background:var(--c);border:3px solid var(--bg);box-shadow:0 0 0 2.5px var(--c)}
+.st.atleast:after{background:var(--bg)}.st b{display:block;font-size:16.5px}.st.main{background:var(--tint)}.alt.main{background:var(--tint);border-radius:10px 0 0 10px}.st.main.last{border-radius:0 10px 10px 0}
+.st.main:after{border-color:var(--tint)}
+.q{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 48px;margin:22px 0 0;padding:0;list-style:none}.q li{border-top:3px solid var(--r2);padding-top:10px}
+footer{background:var(--panel)}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}.q{grid-template-columns:minmax(0,1fr)}
+.map{grid-template-columns:repeat(3,minmax(0,1fr))}.map .hd:first-child{display:none}.map .hd{font-size:15px;padding:8px 6px}.map .alt{grid-column:1/-1;padding:18px 0 4px}.alt.main{border-radius:10px 10px 0 0;padding-left:10px!important}.alt.main+.st{border-radius:0 0 0 10px}
+.map .st{padding:8px 4px 14px 30px!important;font-size:14px;line-height:1.35}.st:before{left:8px;width:5px}.st.s:after{left:2px;top:9px;width:17px;height:17px;border-width:3px}.st b{font-size:14px}.map .st.none{display:none}.map .st.top.dots[style*=r3]{grid-column:1/-1;padding:4px 0 14px!important}.st.top.dots[style*=r3]:before{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="band hero"><div class="in">
+<nav aria-label="Sections"><a href="#machine">The copying machine</a><a href="#laver">Laver tables</a><a href="#map">What is proved</a><a href="#trust">How far to trust it</a></nav>
+<h1>Patterns of resemblance</h1>
+<p class="lead">Some infinite numbers look like larger ones: every finite pattern of points up there has an exact copy further down. Timothy Carlson turned that into a way of naming and measuring infinity. Try to break the resemblance.</p>
+<div class="scroll" id="line" tabindex="0" role="group" aria-label="Line of ordinals. Press the points to change the pattern."></div>
+<p class="verdict" id="verdict" aria-live="polite"></p>
+<p class="note" id="why"></p>
+<div class="two" style="margin-top:18px">
+<div>
+<div class="row" id="alphas"><span class="lab">Number</span></div>
+<div class="row"><label class="lab" for="alphaIn">Another number below ε₀</label><input id="alphaIn" type="text" style="width:160px" placeholder="w^(w+1)" autocomplete="off" spellcheck="false"><button id="alphaGo">Use</button></div>
+<p class="err" id="alphaErr" role="alert"></p>
+</div>
+<div>
+<div class="row"><label class="lab" for="beta">Compare with</label><input id="beta" type="range" min="1" step="1"><strong id="betaOut" style="font-size:20px"></strong></div>
+<div class="row" id="given"><span class="lab">Copy must stay above</span></div>
+<div class="row"><button class="go" id="break">Show a pattern that breaks it</button></div>
+</div></div>
+<details style="border-color:#ffffff50;margin-top:22px"><summary>The exact rule</summary>
+<p class="note" style="margin-top:8px">Write α ≤₁ β if, for every finite set X below α and every finite set Y from α up to but not including β, there is a set Y′ below α such that X with Y′ has the same order and the same ≤₁ relations as X with Y. The relation is used in its own definition, and that is where the richness comes from. An arc joins two points in this relation; arcs that follow from others are left out. Order 2 adds a stronger relation ≤₂, and so on. The structure called R₂⁺ below has ≤₁, ≤₂ and also addition.</p></details>
+</div></header>
+<main>
+<section class="band" id="machine"><div class="in">
+<h2>The list grows, the ordinal falls</h2>
+<p>A Bashicu matrix is a short list of columns, and each column is a point. A step removes the last point and repeats the shaded block before it. The list usually gets longer. Yet the pattern of arcs needs a smaller place among the ordinals every time, so the process always ends.</p>
+<div class="row" id="rowsN"><span class="lab">Rows</span></div>
+<div class="row" id="presets"><span class="lab">Start with</span></div>
+<div class="scroll" id="mat" style="margin:18px 0 6px" tabindex="0" role="img" aria-label="Pattern of the current matrix"></div>
+<div class="rows" id="key"></div>
+<div class="row" style="margin:14px 0 26px"><button class="go" id="step">Take a step</button><button id="play">Run</button><button id="undo">Undo</button><label class="lab" for="reps">Blocks after the step</label><select id="reps"><option value="1">2</option><option value="2">3</option><option value="3">4</option></select><span class="note" id="mstat" aria-live="polite"></span></div>
+<div class="two">
+<div class="reach" id="reach"></div>
+<div><h3>Points after each step</h3><div id="hist" role="img" aria-label="Number of points after each step"></div>
+<div class="row" style="margin-top:16px"><label class="lab" for="matIn">Matrix</label><input id="matIn" type="text" class="mono" style="flex:1 1 220px" autocomplete="off" spellcheck="false"><button id="matGo">Use</button></div><p class="err" id="matErr" role="alert"></p>
+<details id="tapeBox" style="margin-top:14px"><summary>The same thing as a Laver pattern</summary><p class="note" style="margin-top:8px">With one row, the matrix is also one of Qi’s basic Laver patterns. This is its list of rows, and its rank is the ordinal shown here.</p><p class="mono" id="tape"></p></details></div>
+</div></div></section>
+
+<section class="band laver" id="laver"><div class="in">
+<h2>A small table that outruns arithmetic</h2>
+<p>Fill a square of size 2ᴺ with one rule: a·1 is a + 1 (the last row goes back to 1), and a·(b·c) = (a·b)·(a·c). There is exactly one way to do it. Richard Laver found these tables by studying maps of a large part of the set-theoretic universe into itself.</p>
+<div class="two" style="margin-top:22px"><div>
+<div class="wrap"><canvas id="tab" width="32" height="32" aria-label="Laver table, one coloured cell per product"></canvas><div id="cur"></div></div>
+<p class="note" style="margin-top:8px">Each cell is a product; lighter means larger. Press a row to follow it.</p>
+<div class="row"><label class="lab" for="N">Table size</label><input id="N" type="range" min="2" max="10" step="1" value="6" style="accent-color:var(--r1)"><strong id="Nout"></strong></div>
+</div><div>
+<h3 id="moveT">What this row moves</h3>
+<div class="scroll" id="move"></div><p class="note" id="moveNote"></p>
+<div class="row"><label class="lab" for="word">Word in j</label><input id="word" type="text" class="mono" style="width:170px" value="j" autocomplete="off" spellcheck="false"><button id="wordGo">Use</button></div>
+<div class="row" id="words"></div><p class="err" id="wordErr" role="alert"></p>
+<h3 style="margin-top:26px">When does the first row need 32 columns to repeat?</h3>
+<div class="per" id="per"></div><p class="note" style="margin-bottom:6px">Columns before row 1 repeats, for N = 0 to 10. Doubling gets rarer and rarer.</p>
+<p>Period 32 does come, but not before N passes Ack(9, Ack(8, Ack(8, 254))), a bound by Randall Dougherty built from the explosive Ackermann function. That the period keeps growing for ever has been proved only by assuming one of the strongest axioms known, called I3.</p>
+</div></div></div></section>
+
+<section class="band" id="map"><div class="in">
+<h2>Two very different ladders reach the same heights</h2>
+<p>The size of a system is itself an ordinal. The bars |·| mean the size at which a theory of arithmetic can no longer prove that such processes end. A full dot is an exact match. A ring means at least this high, with no matching upper bound known. A line without a dot only passes by.</p>
+<div class="map">
+<div class="hd"></div><div class="hd">Bashicu matrices</div><div class="hd">Resemblance</div><div class="hd">Laver patterns</div>
+<div class="alt">Unknown height</div>
+<div class="st none"></div><div class="st none"></div>
+<div class="st top dots" style="--c:var(--r3)"><b>All basic Laver patterns</b>Do all of them have a rank? Yes if a certain large cardinal exists. Without one: open.</div>
+<div class="alt">|Z₂|<small>full second-order arithmetic</small></div>
+<div class="st s top" style="--c:var(--r1)"><b>Any number of rows</b>Exact, by Goucher.</div>
+<div class="st s atleast top dots" style="--c:var(--r2)"><b>All orders together</b>At least this.</div>
+<div class="st s" style="--c:var(--r3)"><b>One explicit sequence</b>Its ranks climb exactly to here, so Z₂ cannot prove that all patterns have ranks.</div>
+<div class="alt">|Π¹ₙ-CA₀|<small>n = 3, 4, 5, …</small></div>
+<div class="st s" style="--c:var(--r1)"><b>n + 1 rows</b>Exact, by hzyhhzy.</div>
+<div class="st s atleast" style="--c:var(--r2)"><b>Order n with addition</b>At least this. An upper bound is open.</div>
+<div class="st" style="--c:var(--r3)"></div>
+<div class="alt main">|Π¹₂-CA₀|<small>the project’s main theorem</small></div>
+<div class="st s main" style="--c:var(--r1)"><b>Three rows</b>Exact.</div>
+<div class="st s main" style="--c:var(--r2)"><b>Order 2 with addition, R₂⁺</b>Exact, pinned from both sides. In Lean, together with outside projects.</div>
+<div class="st main last" style="--c:var(--r3)"></div>
+<div class="alt">|Π¹₁-CA₀|<small>Wilken’s 1<sup>∞</sup></small></div>
+<div class="st s" style="--c:var(--r1)"><b>Two rows</b>Exact.</div>
+<div class="st s" style="--c:var(--r2)"><b>Order 1 with addition; order 2 without</b>Exact. Known from Carlson and Wilken, now also in Lean.</div>
+<div class="st" style="--c:var(--r3)"></div>
+<div class="alt">ε₀<small>Peano arithmetic</small></div>
+<div class="st s base" style="--c:var(--r1)"><b>One row</b>Exact, classical.</div>
+<div class="st s base" style="--c:var(--r2)"><b>Order 1 without addition</b>Exact.</div>
+<div class="st s base" style="--c:var(--r3)"><b>Forest patterns</b>The ones in the machine above.</div>
+</div>
+<h2 style="margin-top:64px">Still open</h2>
+<ul class="q">
+<li><h3>Laver patterns without large cardinals</h3>Does every basic Laver pattern have a rank? The known proofs assume axioms far beyond ordinary mathematics. The project shows only that second-order arithmetic is not enough.</li>
+<li><h3>An upper bound from order 3 on</h3>The lower bounds hold for every order. From order 3 on, no matching bound from above is known. For the version without addition there is a very rough one, on paper only.</li>
+<li><h3>Patterns of maps that move ordinals</h3>Carlson’s aim was a finite calculus for large cardinals. For some restricted kinds, ranks can already be computed and compared. No kind has passed the project’s whole test yet.</li>
+<li><h3>One algebra behind it all</h3>Laver tables, idempotent ultrafilters and part of the theory of dilators share one list of laws here. Patterns of resemblance do not fit it.</li>
+</ul></div></section>
+</main>
+<footer class="band" id="trust"><div class="in two">
+<div><h2>How far to trust it</h2>
+<p>The project’s proofs were written mostly by language models and checked by the proof assistant Lean. For the main theorem Lean also uses projects of other people; their definitions were read here, not their proofs. No person outside the project has read the work. The literature may already contain some of it.</p>
+<p>The experiments on this page are ordinary JavaScript. They were compared with separate programs, not proved correct.</p></div>
+<div><h2>Go further</h2>
+<p>Full relation tables, other starting cuts, and import and export of single examples are in the <a href="../pattern-demo-v2-2026-12-27/index.html">second version</a>, a calculator for people who know the subject. The <a href="../pattern-demo-2026-12-26/index.html">first version</a> is there, too.</p>
+<p>People behind the ideas: Timothy Carlson and Gunnar Wilken (patterns of resemblance), Richard Laver and Randall Dougherty (Laver tables), R. Qi (basic Laver patterns), Bashicu and R. Hunter (the matrices and their well-ordering), koteitan (from matrices to patterns), A. P. Goucher and hzyhhzy (sizes of the matrices).</p></div>
+</div></footer>
+<script id="pattern-engine">
+function makePatternEngine() {
+  'use strict'
+  const MAX = 16
+  const need = (b, why) => { if (!b) throw new Error(why) }
+  const range = n => Array.from({length:n},(_,i)=>i)
+
+  // Ordinals below ε₀ in descending Cantor normal form: [[exp, coeff], ...]
+  const zero = []
+  const power = (a,c=1) => [[a,c]]
+  const one = power(zero)
+
+  function cmp(a,b) {
+    for (let i = 0; i < Math.min(a.length,b.length); i++) {
+      const d = cmp(a[i][0],b[i][0]) || a[i][1]-b[i][1]
+      if (d) return Math.sign(d)
+    }
+    return Math.sign(a.length-b.length)
+  }
+  function add(a,b) {
+    if (!b.length) return a
+    const [e,c] = b[0]
+    let i = a.length
+    while (i && cmp(a[i-1][0],e)<0) i--
+    if (i && cmp(a[i-1][0],e)===0)
+      return [...a.slice(0,i-1),[e,c+a[i-1][1]],...b.slice(1)]
+    return [...a.slice(0,i),...b]
+  }
+  function mulNat(a,n) {
+    need(Number.isInteger(n) && n>=0,'Multiplier must be a whole number.')
+    let out = zero
+    for (let i=0;i<n;i++) out = add(out,a)
+    return out
+  }
+  function principal(a) {
+    let sum = zero
+    for (const [e,c] of a) sum = add(sum,add(power(e,c),principal(e)))
+    return sum
+  }
+  function end(a) { return a.length ? add(a,principal(a.at(-1)[0])) : zero }
+  function ordinal(a,rich=false,depth=0) {
+    if (!a.length) return '0'
+    return a.map(([e,c]) => {
+      if (!e.length) return String(c)
+      let out = 'ω'
+      if (cmp(e,one)) {
+        const t = ordinal(e,rich,depth+1)
+        const atom = e.length===1 && (!e[0][0].length || (cmp(e[0][0],one)===0 && e[0][1]===1))
+        out += rich && depth<2 ? `<sup>${t}</sup>` : atom ? '^'+t : '^('+t+')'
+      }
+      return out+(c===1?'':'·'+c)
+    }).join(rich?' + ':'+')
+  }
+
+  // Parse an ordinal below ε₀: supports w/ω, +, */·, ^, (), and naturals.
+  function parseOrdinal(input) {
+    const src = String(input).trim()
+    need(src.length>0,'Enter an ordinal such as w^w + w*2 + 1 or 0.')
+    need(src.length<=120,'Ordinal expression is too long.')
+    const tokens = []
+    let i = 0
+    while (i < src.length) {
+      const ch = src[i]
+      if (/\s/.test(ch)) { i++; continue }
+      if (ch==='w' || ch==='W' || ch==='ω') { tokens.push({t:'w'}); i++; continue }
+      if ('+^()'.includes(ch)) { tokens.push({t:ch}); i++; continue }
+      if (ch==='*' || ch==='·') { tokens.push({t:'*'}); i++; continue }
+      if (/\d/.test(ch)) {
+        let j = i
+        while (j<src.length && /\d/.test(src[j])) j++
+        const val = Number(src.slice(i,j))
+        need(Number.isSafeInteger(val) && val<=999,'Use whole numbers up to 999.')
+        tokens.push({t:'n',v:val})
+        i = j
+        continue
+      }
+      throw new Error(`Unexpected character "${ch}" in ordinal.`)
+    }
+    let pos = 0
+    const peek = () => tokens[pos]
+    const take = t => {
+      const cur = tokens[pos]
+      need(cur && cur.t===t,`Expected "${t}" in ordinal.`)
+      pos++
+      return cur
+    }
+    function parseExpr() {
+      let acc = parseTerm()
+      while (peek()?.t==='+') { pos++; acc = add(acc,parseTerm()) }
+      return acc
+    }
+    function parseTerm() {
+      let base = parseBase()
+      while (peek()?.t==='*') {
+        pos++
+        const num = take('n')
+        base = mulNat(base,num.v)
+      }
+      return base
+    }
+    function parseBase() {
+      const cur = peek()
+      need(cur,'Incomplete ordinal expression.')
+      if (cur.t==='w') {
+        pos++
+        if (peek()?.t==='^') {
+          pos++
+          const exp = parseAtom()
+          return power(exp)
+        }
+        return power(one)
+      }
+      if (cur.t==='n') {
+        pos++
+        return cur.v===0 ? zero : power(zero,cur.v)
+      }
+      if (cur.t==='(') {
+        pos++
+        const inner = parseExpr()
+        take(')')
+        return inner
+      }
+      throw new Error(`Unexpected token "${cur.t}" in ordinal.`)
+    }
+    function parseAtom() {
+      const cur = peek()
+      need(cur,'Expected an exponent after ^.')
+      if (cur.t==='w') {
+        pos++
+        if (peek()?.t==='^') { pos++; return power(parseAtom()) }
+        return power(one)
+      }
+      if (cur.t==='n') {
+        pos++
+        return cur.v===0 ? zero : power(zero,cur.v)
+      }
+      if (cur.t==='(') {
+        pos++
+        const inner = parseExpr()
+        take(')')
+        return inner
+      }
+      throw new Error('Expected ω, a number, or parentheses after ^.')
+    }
+    const out = parseExpr()
+    need(pos===tokens.length,'Unexpected trailing characters in ordinal.')
+    return out
+  }
+
+  function canonicalForest(ord, maxNodes=MAX) {
+    let used = 0
+    function build(a) {
+      const out = []
+      for (const [e,c] of a) {
+        for (let k=0;k<c;k++) {
+          need(++used<=maxNodes,`The canonical forest for ${ordinal(ord)} needs more than ${maxNodes} points.`)
+          out.push(build(e))
+        }
+      }
+      return out
+    }
+    return build(ord)
+  }
+
+  function parse(text, maxNodes=MAX) {
+    const trees = [], stack = [trees]
+    let count = 0
+    for (const ch of text.replace(/\s/g,'')) {
+      if (ch==='(') {
+        need(++count<=maxNodes,`This view fits up to ${maxNodes} points.`)
+        const children = []
+        stack.at(-1).push(children)
+        stack.push(children)
+      } else if (ch===')') {
+        need(stack.length>1,'An extra closing parenthesis has no matching opening parenthesis.')
+        stack.pop()
+      } else throw new Error('Use only ( and ) to write the forest.')
+    }
+    need(stack.length===1,'A tree still needs a closing parenthesis.')
+    return trees
+  }
+  const print = ts => ts.map(t=>'('+print(t)+')').join('')
+  const weight = ts => ts.reduce((s,t)=>add(s,power(weight(t))),zero)
+
+  function step(ts,m) {
+    need(Number.isInteger(m) && m>=1 && m<=3,'Choose a step parameter from 1 to 3.')
+    if (!ts.length) return []
+    const init = ts.slice(0,-1), kids = ts.at(-1)
+    if (!kids.length) return init
+    if (!kids.at(-1).length) return init.concat(Array.from({length:2**m},()=>kids.slice(0,-1)))
+    return [...init,step(kids,m)]
+  }
+  function next(ts,m) {
+    if (!ts.length) return null
+    const f = step(ts,m), code = print(f), rank = weight(f)
+    need(cmp(rank,weight(ts))<0,'Unexpected nondecreasing step.')
+    return {code,count:code.length/2,rank,extent:principal(rank),kind:ts.at(-1).length?'limit':'successor'}
+  }
+  function traceDescent(code, m=1, maxSteps=36, maxNodes=256) {
+    let ts = parse(code, maxNodes)
+    const steps = [{step:0, code:print(ts), count:print(ts).length/2, rank:weight(ts), kind:ts.length?(ts.at(-1).length?'limit':'successor'):'zero'}]
+    let stoppedReason = null
+    for (let s=1; s<=maxSteps; s++) {
+      if (!ts.length) return {steps, completed:true, stoppedReason:null}
+      const nextTs = step(ts, m)
+      const nextCode = print(nextTs)
+      const count = nextCode.length/2
+      const nextRank = weight(nextTs)
+      need(cmp(nextRank, steps.at(-1).rank)<0, 'Non-decreasing descent step.')
+      steps.push({step:s, code:nextCode, count, rank:nextRank, kind:nextTs.length?(nextTs.at(-1).length?'limit':'successor'):'zero'})
+      ts = nextTs
+      if (count > maxNodes) { stoppedReason = `Stopped at step ${s} (${count} points exceeds trace limit ${maxNodes}).`; break }
+    }
+    if (!ts.length) return {steps, completed:true, stoppedReason:null}
+    if (!stoppedReason) stoppedReason = `Stopped after ${maxSteps} steps (rank still ${ordinal(steps.at(-1).rank)}).`
+    return {steps, completed:false, stoppedReason}
+  }
+
+  // Direct tree editing mutations (all pure, returning {code, select})
+  function cloneTrees(ts) { return ts.map(cloneTrees) }
+  function locate(trees, target) {
+    let cur = 0, found = null
+    function walk(arr) {
+      for (let idx=0; idx<arr.length; idx++) {
+        if (cur===target) { found = {arr, idx, node:arr[idx]}; return true }
+        cur++
+        if (walk(arr[idx])) return true
+      }
+      return false
+    }
+    walk(trees)
+    return found
+  }
+  function subtreeSize(node) { return 1 + node.reduce((s,c)=>s+subtreeSize(c),0) }
+  function addChild(code, idx) {
+    const trees = parse(code)
+    const total = code.length/2
+    need(total<MAX,`This view fits up to ${MAX} points.`)
+    const loc = locate(trees, idx)
+    need(loc,'Select a point first.')
+    const insertAt = idx + subtreeSize(loc.node)
+    loc.node.push([])
+    return {code:print(trees), select:insertAt}
+  }
+  function addSibling(code, idx) {
+    const trees = parse(code)
+    const total = code.length/2
+    need(total<MAX,`This view fits up to ${MAX} points.`)
+    if (!trees.length || idx===null || idx===undefined) {
+      trees.push([])
+      return {code:print(trees), select:total}
+    }
+    const loc = locate(trees, idx)
+    need(loc,'Select a point first.')
+    const insertAt = idx + subtreeSize(loc.node)
+    loc.arr.splice(loc.idx+1, 0, [])
+    return {code:print(trees), select:insertAt}
+  }
+  function addRoot(code) {
+    const trees = parse(code)
+    const total = code.length/2
+    need(total<MAX,`This view fits up to ${MAX} points.`)
+    trees.push([])
+    return {code:print(trees), select:total}
+  }
+  function deleteNode(code, idx) {
+    const trees = parse(code)
+    const loc = locate(trees, idx)
+    need(loc,'Select a point first.')
+    loc.arr.splice(loc.idx, 1)
+    const nextCode = print(trees)
+    const nextCount = nextCode.length/2
+    return {code:nextCode, select:nextCount ? Math.min(idx, nextCount-1) : 0}
+  }
+  function swapSibling(code, idx, dir) {
+    need(dir===-1 || dir===1,'Direction must be -1 or 1.')
+    const trees = parse(code)
+    const loc = locate(trees, idx)
+    need(loc,'Select a point first.')
+    const j = loc.idx + dir
+    need(j>=0 && j<loc.arr.length,'No sibling in that direction.')
+    const otherSize = subtreeSize(loc.arr[j])
+    const tmp = loc.arr[loc.idx]
+    loc.arr[loc.idx] = loc.arr[j]
+    loc.arr[j] = tmp
+    const nextSelect = dir===-1 ? idx - otherSize : idx + otherSize
+    return {code:print(trees), select:nextSelect}
+  }
+
+  // Forest analysis at arbitrary cut σ (default 0)
+  function forest(code, cutOrd=zero) {
+    const trees = parse(code)
+    const nodes = [], rows = [[[0,1,2],1],[[0,1,2,3],1]]
+    let cur = cutOrd
+    function place(ts,parent,depth,ancestorAbsorbed) {
+      const weights = ts.map(kids => weight(kids))
+      // Suffix max exponent among siblings to detect ordinal absorption
+      const suffixMax = new Array(ts.length)
+      for (let s=ts.length-1; s>=0; s--) {
+        suffixMax[s] = s===ts.length-1 ? weights[s] : (cmp(weights[s], suffixMax[s+1])>=0 ? weights[s] : suffixMax[s+1])
+      }
+      for (let s=0; s<ts.length; s++) {
+        const kids = ts[s]
+        const i = nodes.length, j = i+3, p = parent===null ? 0 : parent+3
+        const w = weights[s]
+        const inc = power(w)
+        const absorbed = s < ts.length-1 && cmp(w, suffixMax[s+1]) < 0
+        const inAbsorbed = ancestorAbsorbed || absorbed
+        cur = add(cur, inc)
+        const node = {
+          i, name:String.fromCharCode(65+i), parent, depth,
+          siblingIndex:s, siblingCount:ts.length,
+          label:cur, increment:inc, subtreeRank:w, endpoint:end(cur),
+          absorbed, inAbsorbed
+        }
+        nodes.push(node)
+        rows.push(p ? [[0,1,2,p,j,j+1],3] : [[0,1,2,j,j+1],2])
+        place(kids, i, depth+1, inAbsorbed)
+        node.last = nodes.length-1
+        need(cmp(node.endpoint,cur)===0,'Subtree endpoint mismatch.')
+      }
+    }
+    place(trees,null,0,false)
+    const rank = weight(trees)
+    const pRank = principal(rank)
+    const extent = add(cutOrd, pRank)
+    need(cmp(cur,extent)===0,'Forest extent mismatch.')
+    for (const a of nodes) {
+      if (cmp(cutOrd, a.label)>=0) throw new Error('Label failed to exceed cut.')
+      for (const b of nodes) {
+        const yes = cmp(a.label,b.label)<=0 && cmp(b.label,a.endpoint)<=0
+        need(yes===(a.i<=b.i && b.i<=a.last),'Incorrect induced relation.')
+      }
+    }
+    const absorbedCount = nodes.filter(a=>a.absorbed).length
+    const canonical = absorbedCount===0
+    const tape = rows.map(([r,s])=>'('+r.join(',')+')'+(s===3?'/3':'')).join('')
+    return {
+      code:print(trees), trees, nodes, rank, principalRank:pRank, cut:cutOrd, extent,
+      rows, tape, canonical, absorbedCount
+    }
+  }
+
+  function rowDiff(f, m) {
+    const q = next(f.trees, m)
+    if (!q) return null
+    if (q.count > MAX) return {kind:q.kind, tooLarge:true, count:q.count, shared:0, removed:[], added:[]}
+    const g = forest(q.code, f.cut)
+    let shared = 0
+    while (shared < f.rows.length && shared < g.rows.length &&
+      JSON.stringify(f.rows[shared]) === JSON.stringify(g.rows[shared])) shared++
+    return {
+      kind:q.kind, tooLarge:false, count:q.count, shared,
+      removed:f.rows.slice(shared).map((r,idx)=>({rowNum:shared+idx+1, row:r})),
+      added:g.rows.slice(shared).map((r,idx)=>({rowNum:shared+idx+1, row:r}))
+    }
+  }
+
+  // Laver tables A_N (N=2..8), cached per height
+  const tableCache = new Map()
+  function table(N) {
+    need(Number.isInteger(N) && 2<=N && N<=8,'Use table heights 2 through 8.')
+    if (tableCache.has(N)) return tableCache.get(N)
+    const size = 2**N
+    const t = new Array(size+1)
+    t[size] = Uint16Array.from(range(size+1))
+    for (let a=size-1;a>=1;a--) {
+      const row = t[a] = new Uint16Array(size+1)
+      row[1] = a+1
+      for (let b=2;b<=size;b++) row[b] = t[row[b-1]][a+1]
+    }
+    tableCache.set(N, t)
+    return t
+  }
+  function zeros(v) {
+    need(Number.isInteger(v) && v>0,'Positive cell required.')
+    return 31-Math.clz32(v & -v)
+  }
+  function period(N, x) {
+    const t = table(N), size = t.length-1
+    need(Number.isInteger(x) && x>=1 && x<=size,`Choose a row from 1 to ${size}.`)
+    const row = t[x]
+    let p = 1
+    while (p < size) {
+      let ok = true
+      for (let b=1; b<=size-p; b++) {
+        if (row[b] !== row[b+p]) { ok = false; break }
+      }
+      if (ok) return p
+      p *= 2
+    }
+    return size
+  }
+
+  // One-generator Laver words over j, plus u0..u6 and left-associated shiftWord(x)
+  function uWord(k) {
+    need(Number.isInteger(k) && k>=0 && k<=6,'Use u0 through u6.')
+    let w = {type:'j'}
+    for (let i=0;i<k;i++) w = {type:'app', l:{type:'j'}, r:w}
+    return w
+  }
+  function shiftWord(x) {
+    need(Number.isInteger(x) && x>=1 && x<=256,'Row count must be 1..256.')
+    return {type:'shift', count:x}
+  }
+  function parseWord(input) {
+    const src = String(input).trim()
+    need(src.length>0,'Enter a Laver word such as j, j·j, or j·(j·j).')
+    need(src.length<=128,'Word is too long.')
+    const tokens = []
+    let i = 0
+    while (i < src.length) {
+      const ch = src[i]
+      if (/\s/.test(ch)) { i++; continue }
+      if (ch==='j' || ch==='J' || ch==='x' || ch==='X') { tokens.push({t:'j'}); i++; continue }
+      if (ch==='u' || ch==='U') {
+        let j = i+1
+        while (j<src.length && /\d/.test(src[j])) j++
+        need(j>i+1,'Write u0, u1, u2, … with a digit.')
+        const idx = Number(src.slice(i+1,j))
+        need(idx>=0 && idx<=6,'Shorthand supports u0 through u6.')
+        tokens.push({t:'u', v:idx})
+        i = j
+        continue
+      }
+      if (ch==='*' || ch==='·' || ch==='.') { tokens.push({t:'*'}); i++; continue }
+      if (ch==='(' || ch===')') { tokens.push({t:ch}); i++; continue }
+      throw new Error(`Unexpected character "${ch}" in Laver word. Use j, u0..u6, · or *, and parentheses.`)
+    }
+    let pos = 0, leaves = 0
+    const peek = () => tokens[pos]
+    function parseExpr() {
+      let left = parseAtom()
+      while (peek()?.t==='*') {
+        pos++
+        left = {type:'app', l:left, r:parseAtom()}
+      }
+      return left
+    }
+    function parseAtom() {
+      const cur = peek()
+      need(cur,'Incomplete Laver word.')
+      if (cur.t==='j') { pos++; need(++leaves<=128,'Word is too large.'); return {type:'j'} }
+      if (cur.t==='u') { pos++; leaves += cur.v+1; need(leaves<=128,'Word is too large.'); return uWord(cur.v) }
+      if (cur.t==='(') {
+        pos++
+        const inner = parseExpr()
+        need(peek()?.t===')','Missing closing parenthesis in Laver word.')
+        pos++
+        return inner
+      }
+      throw new Error(`Unexpected "${cur.t}" in Laver word.`)
+    }
+    const ast = parseExpr()
+    need(pos===tokens.length,'Unexpected trailing tokens in Laver word.')
+    return ast
+  }
+  function evalWord(ast, N) {
+    const t = table(N), size = t.length-1
+    if (ast.type==='shift') return ((ast.count - 1) % size) + 1
+    function ev(node) {
+      if (node.type==='j') return 1
+      if (node.type==='shift') return ((node.count - 1) % size) + 1
+      return t[ev(node.l)][ev(node.r)]
+    }
+    return ev(ast)
+  }
+  function formatWord(ast) {
+    if (ast.type==='shift') {
+      if (ast.count===1) return 'j'
+      if (ast.count===2) return 'j·j'
+      if (ast.count===3) return '(j·j)·j'
+      if (ast.count===4) return '((j·j)·j)·j'
+      return `shift(${ast.count})`
+    }
+    function fmt(node, top) {
+      if (node.type==='j') return 'j'
+      const l = fmt(node.l, false)
+      const r = node.r.type==='app' ? '('+fmt(node.r, true)+')' : fmt(node.r, false)
+      const s = l + '·' + r
+      return top ? s : '('+s+')'
+    }
+    return fmt(ast, true)
+  }
+
+  function probe(N,x,k) {
+    const t = table(N), size = t.length-1
+    need(Number.isInteger(x) && x>=1 && x<=size,`Choose a row from 1 to ${size}.`)
+    need(Number.isInteger(k) && k>=0 && k<N,'Choose a source mark below the height.')
+    const cells = range(k+1).map(i=>{
+      const v = t[x][2**i], image = zeros(v)
+      return {i,column:2**i,v,image,clear:image<N}
+    })
+    const h = cells.map(c=>c.image)
+    const first = h.indexOf(N)
+    const clear = first<0
+    for (let i=1;i<=k;i++)
+      need(h[i-1]===N?h[i]===N:h[i-1]<h[i],'Unexpected critical action.')
+    const matches = range(size).map(i=>i+1).filter(a=>cells.every(c=>zeros(t[a][c.column])===c.image))
+    return {N,x,k,cells,h,clear,matches,period:period(N,x)}
+  }
+
+  function stabilization(wordAst, k) {
+    const rows = []
+    let firstClearN = null
+    for (let N=2; N<=8; N++) {
+      const size = 2**N
+      const x = evalWord(wordAst, N)
+      const reduced = wordAst.type==='shift' && wordAst.count > size
+      if (k >= N) {
+        rows.push({N, x, reduced, outOfRange:true, clear:false, image:null, cell:null})
+      } else {
+        const p = probe(N, x, k)
+        const lastCell = p.cells.at(-1)
+        if (p.clear && !reduced && firstClearN===null) firstClearN = N
+        rows.push({N, x, reduced, outOfRange:false, clear:p.clear, image:lastCell.image, cell:lastCell.v, h:p.h, period:p.period})
+      }
+    }
+    return {rows, firstClearN}
+  }
+
+  function twinDivergence(N, x1, x2, k) {
+    const t = table(N), size = t.length-1
+    need(x1>=1 && x1<=size && x2>=1 && x2<=size,'Rows out of range.')
+    if (x1===x2) return null
+    let firstCol = null
+    for (let c=1; c<=size; c++) {
+      if (t[x1][c] !== t[x2][c]) {
+        firstCol = {col:c, v1:t[x1][c], v2:t[x2][c], z1:zeros(t[x1][c]), z2:zeros(t[x2][c])}
+        break
+      }
+    }
+    let firstMark = null
+    for (let i=k+1; i<N; i++) {
+      const c = 2**i
+      const z1 = zeros(t[x1][c]), z2 = zeros(t[x2][c])
+      if (z1 !== z2) {
+        firstMark = {N, mark:i, col:c, v1:t[x1][c], v2:t[x2][c], z1, z2}
+        break
+      }
+    }
+    let higherMark = null
+    if (!firstMark) {
+      for (let M=N+1; M<=8; M++) {
+        const tM = table(M)
+        for (let i=0; i<M; i++) {
+          const c = 2**i
+          const z1 = zeros(tM[x1][c]), z2 = zeros(tM[x2][c])
+          if (z1 !== z2) {
+            higherMark = {N:M, mark:i, col:c, v1:tM[x1][c], v2:tM[x2][c], z1, z2}
+            break
+          }
+        }
+        if (higherMark) break
+      }
+    }
+    return {N, x1, x2, k, firstCol, firstMark, higherMark}
+  }
+
+  // Order-two tower diagram (Tower 1 ℕ: Low 2 blocks, 3-point tail T0 ≤₂ T1 ≤₂ T2)
+  function diagram(f,k,pairs) {
+    const points = range(k+1).map(i=>({type:'mark',label:'M'+i,i}))
+    for (const a of f.nodes) points.push({type:'node',label:a.name,i:a.i})
+    for (let i=0;i<3;i++) points.push({type:'tail',label:'T'+i,i})
+    function one(a,b) {
+      if (a.type==='mark') return b.type!=='mark' || a.i<=b.i
+      if (a.type!==b.type) return false
+      if (a.type==='tail') return a.i<=b.i
+      return a.i<=b.i && b.i<=f.nodes[a.i].last
+    }
+    function two(a,b) {
+      if (a===b) return true
+      if (a.type!==b.type || a.type==='mark') return false
+      if (a.type==='tail') return a.i<=b.i
+      return pairs && f.nodes[a.i].parent===null && f.nodes[b.i].parent===a.i
+    }
+    const matrix = points.map((a,i)=>points.map((b,j)=>[i<j,one(a,b),two(a,b)]))
+    const hasRootChild = f.nodes.some(a=>a.parent!==null && f.nodes[a.parent].parent===null)
+    const maxR2Chain = !f.nodes.length ? 0 : (pairs && hasRootChild ? 2 : 1)
+    return {points,matrix,maxR2Chain,tailLength:3}
+  }
+  function transport(f,p,pairs=true) {
+    if (!p.clear) return null
+    const from = diagram(f,p.k,pairs), to = diagram(f,p.h.at(-1),pairs)
+    const map = from.points.map((a,i)=>a.type==='mark'?p.h[a.i]:i+p.h.at(-1)-p.k)
+    let ordered = 0
+    for (const i of from.points.keys()) for (const j of from.points.keys()) {
+      const before = from.matrix[i][j], after = to.matrix[map[i]][map[j]]
+      need(before.every((v,c)=>v===after[c]),'A relation changed during transport.')
+      ordered++
+    }
+    return {from,to,map,ordered}
+  }
+
+  function decodeTape(input, cutOrd=zero) {
+    need(input.length<=4096,'This reader accepts tapes up to 4,096 characters.')
+    const rows = [], text=input.trim()
+    const token=/\(\s*(\d+(?:\s*,\s*\d+)*)\s*\)(?:\s*\/\s*(\d+))?\s*/y
+    let offset=0
+    while (offset<text.length) {
+      token.lastIndex=offset
+      const m=token.exec(text)
+      need(m,'Expected an integer row in parentheses at character '+(offset+1)+'.')
+      const r=m[1].split(',').map(Number)
+      const step=m[2]===undefined?(r.length<=4?1:r.length===5?2:null):Number(m[2])
+      need(step!==null,`Include /3 on the six-entry row ${rows.length+1}.`)
+      rows.push([r,step])
+      need(rows.length<=MAX+2,`This view fits ${MAX+2} rows including the base.`)
+      offset=token.lastIndex
+    }
+    need(rows.length>=2,'Include both base rows.')
+    const trees=[], path=[{row:0,children:trees}]
+    for (let idx=2;idx<rows.length;idx++) {
+      const row=rows[idx][0]
+      const parent=row.length===5?0:row[3]
+      while (path.length && path.at(-1).row!==parent) path.pop()
+      need(path.length,`Row ${idx+1} leaves the current depth-first path. This reader only handles forest tapes.`)
+      const children=[]
+      path.at(-1).children.push(children)
+      path.push({row:idx+1,children})
+    }
+    const result=forest(print(trees), cutOrd)
+    for (let i=0;i<rows.length;i++)
+      need(JSON.stringify(result.rows[i])===JSON.stringify(rows[i]),
+        i<2?`Check base row ${i+1}.`:`Row ${i+1} is outside the forest encoding. Other Qi tapes need a wider reader.`)
+    return result
+  }
+
+  return {
+    MAX, zero, one, power, cmp, add, mulNat, principal, end, ordinal, parseOrdinal, canonicalForest,
+    parse, print, weight, step, next, traceDescent, rowDiff,
+    addChild, addSibling, addRoot, deleteNode, swapSibling,
+    forest, decodeTape,
+    table, zeros, period, uWord, shiftWord, parseWord, evalWord, formatWord,
+    probe, stabilization, twinDivergence, diagram, transport
+  }
+}
+</script>
+<script id="resemblance-engine">
+function makeResemblanceEngine(E) {
+  'use strict'
+  const {zero, power, cmp, add, principal, end} = E
+  const max = (a,b) => cmp(a,b) < 0 ? b : a
+  const le1 = (a,b) => cmp(a,b) <= 0 && cmp(b,end(a)) <= 0   // α ≤₁ β in pure R₁, below ε₀
+
+  // Split α > 0 as γ + ω^e.
+  function split(a) {
+    const [e,c] = a.at(-1), g = a.slice(0,-1)
+    return [c > 1 ? [...g,[e,c-1]] : g, e]
+  }
+  // n-th member of a sequence below the limit α.
+  function below(a,n) {
+    const [g,e] = split(a)
+    if (!e.length) return g
+    const [d,f] = split(e)
+    return add(g, f.length ? power(below(e,n)) : power(d,n))
+  }
+  // Parents for ≤₁ inside an increasing list, and the forest weight of each point.
+  function shape(Y) {
+    const parent = Y.map((y,i) => { for (let j=i-1;j>=0;j--) if (le1(Y[j],y)) return j; return -1 })
+    const w = Y.map(() => zero)
+    const kids = Y.map((_,i) => parent.flatMap((p,j) => p===i ? [j] : []))
+    for (let i=Y.length-1;i>=0;i--) for (const j of kids[i]) w[i] = add(w[i],power(w[j]))
+    return {parent,w}
+  }
+  // Least exact copy of Y above X, with the relations to X kept. X < α ≤ Y, both increasing.
+  function mirror(X,Y) {
+    const {parent,w} = shape(Y)
+    let cur = X.length ? X.at(-1) : null
+    const copy = Y.map((y,i) => {
+      if (parent[i] < 0) for (const x of X) if (!le1(x,y)) cur = max(cur,end(x))
+      if (cur === null && !w[i].length) return cur = zero
+      return cur = add(cur || zero,power(w[i]))
+    })
+    return {copy,parent}
+  }
+  // A pattern that α cannot copy as soon as β > end(α).
+  function breaker(a) {
+    const [g,e] = split(a), Y = [a]
+    let cur = a
+    const place = ts => { for (const [f,c] of ts) for (let k=0;k<c;k++) { cur = add(cur,power(f)); Y.push(cur); place(f) } }
+    place(e)
+    return {X:g.length || !e.length ? [g] : [], Y}
+  }
+
+  // Bashicu matrices, version 4. M is a list of columns.
+  function parents(M) {
+    const R = M[0]?.length || 0, P = []
+    for (let k=0;k<R;k++) P.push(M.map((c,j) => {
+      let i = k ? P[k-1][j] : j-1
+      while (i >= 0 && M[i][k] >= c[k]) i = k ? P[k-1][i] : i-1
+      return i
+    }))
+    return P
+  }
+  function badPart(M) {
+    const P = parents(M), last = M.length-1
+    let m = P.length-1
+    while (m >= 0 && P[m][last] < 0) m--
+    return {P,m,r:m < 0 ? -1 : P[m][last]}
+  }
+  function expand(M,t) {
+    const last = M.length-1, {P,m,r} = badPart(M), out = M.slice(0,last)
+    if (m < 0) return out
+    const up = (k,j) => { while (j > r) j = P[k][j]; return j === r }
+    for (let i=1;i<=t;i++) for (let j=r;j<last;j++)
+      out.push(M[j].map((v,k) => k < m && up(k,j) ? v + i*(M[last][k]-M[r][k]) : v))
+    return out
+  }
+  function parseMatrix(s) {
+    const t = s.replace(/\s/g,'')
+    if (!/^(\(\d{1,3}(,\d{1,3})*\))+$/.test(t)) throw new Error('Write columns like (0,0)(1,1)(2,1).')
+    const M = t.slice(1,-1).split(')(').map(c => c.split(',').map(Number)), R = M[0].length
+    if (M.some(c => c.length !== R)) throw new Error('Every column needs the same number of rows.')
+    if (R > 3) throw new Error('This page draws up to three rows.')
+    if (M.length > 60) throw new Error('This page draws up to 60 columns.')
+    if (M[0].some(v => v)) throw new Error('The first column must be all zeros.')
+    return M
+  }
+  const showMatrix = M => M.map(c => '('+c.join(',')+')').join('')
+  // A one-row matrix as an ordered forest, in brackets.
+  function toForest(M) {
+    const p = parents(M)[0] || [], kids = M.map((_,i) => p.flatMap((q,j) => q === i ? [j] : []))
+    const show = i => '('+kids[i].map(show).join('')+')'
+    return p.flatMap((q,j) => q < 0 ? [show(j)] : []).join('')
+  }
+
+  const cache = new Map()
+  function laver(N) {
+    if (cache.has(N)) return cache.get(N)
+    const n = 2**N, T = new Uint16Array((n+1)*(n+1))
+    for (let b=1;b<=n;b++) T[n*(n+1)+b] = b
+    for (let a=n-1;a>0;a--) { T[a*(n+1)+1] = a+1; for (let b=2;b<=n;b++) T[a*(n+1)+b] = T[T[a*(n+1)+b-1]*(n+1)+a+1] }
+    const o = {N,n,at:(a,b) => T[a*(n+1)+b]}
+    cache.set(N,o); return o
+  }
+  const zeros = v => 31-Math.clz32(v & -v)
+  const period = (N,x) => { const L = laver(N); let p = 1; while (L.at(x,p) !== L.n) p *= 2; return p }
+  const marks = (N,x) => Array.from({length:N},(_,i) => zeros(laver(N).at(x,2**i)))   // N means “N or beyond”
+  function word(ast,N) {
+    const L = laver(N), f = a => a.type === 'j' ? 1 : L.at(f(a.l),f(a.r))
+    return f(ast)
+  }
+  return {le1,below,split,shape,mirror,breaker,parents,badPart,expand,parseMatrix,showMatrix,toForest,laver,period,marks,word}
+}
+</script>
+<script>
+{
+const E = makePatternEngine(), R = makeResemblanceEngine(E), $ = id => document.getElementById(id)
+const eq = (a,b) => E.cmp(a,b) === 0, rich = a => E.ordinal(a,true)
+const esc = s => String(s).replace(/[&<>"]/g,c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))
+// Ordinal as SVG text, with raised exponents.
+function osvg(a) {
+  let y = 0
+  const move = (to,s,z) => { const d = to-y; y = to; return `<tspan dy="${d}" font-size="${z}">${s}</tspan>` }
+  const go = (a,l) => !a.length ? move(-l*7,'0',16-l*3.5) : a.map(([e,c]) => {
+    const z = 16-l*3.5
+    if (!e.length) return move(-l*7,c,z)
+    return move(-l*7,'ω',z)+(eq(e,E.one) ? '' : go(e,l+1))+(c > 1 ? move(-l*7,'·'+c,z) : '')
+  }).join(move(-l*7,l ? '+' : ' + ',16-l*3.5))
+  return go(a,0)
+}
+const arc = (a,b,y,h,css) => `<path d="M${a} ${y}C${a+(b-a)*.12} ${y-h*1.32} ${b-(b-a)*.12} ${y-h*1.32} ${b} ${y}" fill="none" ${css}/>`
+const press = (box,f) => box.addEventListener('click',e => { const t = e.target.closest('[data-v]'); if (t) f(t.dataset.v,t) })
+
+// ---------- resemblance ----------
+const picks = ['w^w','w','w^2','w^w*2','w^(w+1)','5']
+let A
+function setAlpha(a,first) {
+  if (!a.length) throw new Error('Choose a number above 0.')
+  const [g,e] = R.split(a), off = [E.zero]
+  let cur = E.zero
+  const place = ts => { for (const [f,c] of ts) for (let k=0;k<c;k++) {
+    cur = E.add(cur,E.power(f)); off.push(cur); if (off.length > 9) throw new Error('That one needs too many points to draw. Try a smaller exponent.'); place(f) } }
+  place(e)
+  const top = E.principal(e), all = [...off], two = E.power(E.zero,2)
+  for (const d of [E.zero,...off]) for (const n of [E.one,two]) all.push(E.add(d,n))
+  const uniq = all.sort(E.cmp).filter((d,i,s) => (!i || !eq(d,s[i-1])) && E.cmp(d,E.add(top,two)) <= 0)
+  const must = d => off.some(o => eq(o,d)) || E.cmp(d,top) > 0
+  while (uniq.length > 10) { const i = uniq.findLastIndex(d => !must(d)); if (i < 0) break; uniq.splice(i,1) }
+  const xs = [...(g.length || !e.length ? [g] : []),...(e.length ? [R.below(a,1),R.below(a,3)] : [])].sort(E.cmp).filter((x,i,s) => !i || !eq(x,s[i-1]))
+  A = {a,e,off:uniq,must:uniq.map(d => off.some(o => eq(o,d))),xs,X:new Set(),Y:new Set([0]),b:1}
+  const reach = uniq.findIndex(d => eq(d,top))
+  A.reach = reach
+  A.b = Math.max(1,reach)
+  uniq.forEach((d,i) => { if (A.must[i] && i < A.b) A.Y.add(i) })
+  if (first) A.X.add(0)
+  A.fresh = true
+  $('beta').max = uniq.length-1
+  drawLine()
+}
+function drawLine() {
+  const val = i => E.add(A.a,A.off[i]), Yi = [...A.Y].filter(i => i < A.b).sort((a,b) => a-b)
+  const X = [...A.X].map(i => A.xs[i]).sort(E.cmp), Y = Yi.map(val)
+  const {copy,parent} = R.mirror(X,Y), fits = !copy.length || E.cmp(copy.at(-1),A.a) < 0
+  const left = [...X.map(v => ({v,t:'x'})),...(fits ? copy.map((v,i) => ({v,t:'c',i})) : [])]
+  const slots = Math.max(left.length,fits ? 2 : 3), n = slots+A.off.length, box = $('line'), W = Math.max(box.clientWidth,n*(innerWidth < 600 ? 56 : 66)+90)
+  const gap = (W-110)/(n-.2), y = 178, px = i => 34+gap*(i+.3), ax = i => 78+gap*(slots+i+.3)
+  const cx = [], S = []
+  left.forEach((p,i) => { p.x = px(i); if (p.t === 'c') cx[p.i] = p.x })
+  const bx = ax(A.b)
+  S.push(`<rect x="${ax(0)-24}" y="34" width="${bx-ax(0)}" height="190" fill="#ffffff1c" rx="6"/>`)
+  S.push(`<path d="M10 ${y}H${ax(0)-44}M${ax(0)-30} ${y}H${W-8}" stroke="#fff" stroke-width="3" opacity=".75"/><path d="M${ax(0)-46} ${y+9}l7-18M${ax(0)-37} ${y+9}l7-18" stroke="#fff" stroke-width="2.5"/>`)
+  const H = d => Math.min(118,26+d*.42)
+  Yi.forEach((i,k) => {
+    const p = parent[k]
+    if (p >= 0) S.push(arc(ax(Yi[p]),ax(i),y,H(ax(i)-ax(Yi[p])),'stroke="#fff" stroke-width="5" stroke-linecap="round"'))
+    if (fits) {
+      if (p >= 0) S.push(arc(cx[p],cx[k],y,H(cx[k]-cx[p]),'stroke="#ffc2ad" stroke-width="5" stroke-linecap="round"'))
+      const m = (cx[k]+ax(i))/2, d = 252+k*9
+      S.push(`<path d="M${ax(i)} ${y+44}C${ax(i)} ${d} ${cx[k]} ${d} ${cx[k]} ${y+44}" fill="none" stroke="#ffc2ad" stroke-width="2" stroke-dasharray="3 6" stroke-linecap="round" opacity=".85"/>`)
+    }
+  })
+  const label = (x,s,c='#fff',w=600) => `<text x="${x}" y="${y+33}" text-anchor="middle" font-size="16" font-weight="${w}" style="fill:${c}">${s}</text>`
+  for (const p of left) S.push(`<circle cx="${p.x}" cy="${y}" r="${p.t === 'c' ? 10 : 7}" fill="${p.t === 'c' ? '#ffc2ad' : '#fff'}"/>`,label(p.x,osvg(p.v),p.t === 'c' ? '#ffc2ad' : '#fff',p.t === 'c' ? 750 : 500))
+  if (!fits) S.push(`<text x="${(ax(0)-20)/2+10}" y="${y-58}" text-anchor="middle" font-size="18" font-weight="750" style="fill:#ffc2ad">No room for a copy here</text>`)
+  A.off.forEach((d,i) => {
+    const on = i < A.b && A.Y.has(i), out = i >= A.b, x = ax(i)
+    const lab = i ? '+ '+E.ordinal(d).replaceAll('·','·') : null
+    const t = `<circle class="dot" cx="${x}" cy="${y}" r="${on ? 10 : 9}" fill="${on ? '#fff' : 'var(--hero)'}" stroke="#fff" stroke-width="3"/>`+(i ? label(x,'+ '+osvg(d)) : label(x,osvg(A.a),'#fff',800))
+    if (out) S.push(`<g opacity="${i === A.b ? 1 : .5}">${i === A.b ? `<path d="M${x} 34V${y}" stroke="#fff" stroke-width="3"/><text x="${x}" y="24" text-anchor="middle" font-size="15" font-weight="750" style="fill:#fff">compared up to here</text>` : ''}${t}</g>`)
+    else S.push(`<g class="pt" data-v="${i}" tabindex="0" role="button" aria-pressed="${on}" aria-label="${i ? 'Point '+esc(E.ordinal(val(i))) : 'Point '+esc(E.ordinal(A.a))}"><rect x="${x-Math.min(26,gap/2)}" y="${y-30}" width="${Math.min(52,gap)}" height="76" fill="transparent"/>${t}</g>`)
+  })
+  S.push(`<text x="12" y="24" font-size="15" font-weight="600" style="fill:#dbe2ff">Smaller ordinals</text>`)
+  box.innerHTML = `<svg width="${W}" height="300" viewBox="0 0 ${W} 300">${S.join('')}</svg>`
+  if (A.fresh) { A.fresh = false; box.scrollLeft = Math.max(0,ax(0)-box.clientWidth*.55) }
+  const holds = E.cmp(val(A.b),E.end(A.a)) <= 0, a = rich(A.a), b = rich(val(A.b))
+  $('betaOut').innerHTML = b; $('beta').value = A.b; $('beta').setAttribute('aria-valuetext',E.ordinal(val(A.b)))
+  $('verdict').innerHTML = holds ? `${a} resembles ${b}. Whatever you pick, a copy fits below ${a}.` : fits ? `This pattern still fits, but ${a} does not resemble ${b}: some pattern has no copy.` : `Broken. This pattern has no copy below ${a}, so ${a} does not resemble ${b}.`
+  $('why').innerHTML = !Y.length ? 'Press points in the shaded stretch to build a pattern.' : fits ? `The coloured copy is the lowest one possible. Press points in the shaded stretch to change the pattern.` : `The lowest copy above the given points would need ${rich(copy.find(c => E.cmp(c,A.a) >= 0) || copy[0])}, which is not below ${a}. The resemblance of ${a} ends exactly at ${rich(E.end(A.a))}.`
+  $('alphas').innerHTML = '<span class="lab">Number</span>'+picks.map(s => { const v = E.parseOrdinal(s); return `<button data-v="${s}" aria-pressed="${eq(v,A.a)}">${rich(v)}</button>` }).join('')
+  $('given').innerHTML = '<span class="lab">Copy must stay above</span>'+A.xs.map((x,i) => `<button data-v="${i}" aria-pressed="${A.X.has(i)}">${rich(x)}</button>`).join('')
+}
+const flip = (s,i) => s.has(i) ? s.delete(i) : s.add(i)
+const keep = (id,f) => { const v = document.activeElement?.dataset?.v; f(); if (v !== undefined) $(id).querySelector(`[data-v="${CSS.escape(v)}"]`)?.focus() }
+press($('alphas'),v => keep('alphas',() => { $('alphaErr').textContent = ''; setAlpha(E.parseOrdinal(v),v === 'w^w') }))
+press($('given'),v => keep('given',() => { flip(A.X,+v); drawLine() }))
+press($('line'),v => keep('line',() => { flip(A.Y,+v); drawLine() }))
+$('line').addEventListener('keydown',e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.dataset.v) { e.preventDefault(); keep('line',() => { flip(A.Y,+e.target.dataset.v); drawLine() }) } })
+$('beta').addEventListener('input',e => { A.b = +e.target.value; drawLine() })
+$('break').addEventListener('click',() => {
+  A.b = A.reach+1; A.Y = new Set(A.must.flatMap((m,i) => m ? [i] : []))
+  const {X} = R.breaker(A.a); A.X = new Set(A.xs.flatMap((x,i) => X.some(z => eq(x,z)) ? [i] : [])); drawLine()
+})
+const attempt = (err,f) => { $(err).textContent = ''; try { f() } catch (e) { $(err).textContent = e.message } }
+const enter = (inp,btn) => $(inp).addEventListener('keydown',e => { if (e.key === 'Enter') $(btn).click() })
+$('alphaGo').addEventListener('click',() => attempt('alphaErr',() => setAlpha(E.parseOrdinal($('alphaIn').value)))); enter('alphaIn','alphaGo')
+
+// ---------- machine ----------
+const starts = {1:['(0)(1)(2)','(0)(1)(1)','(0)(1)(2)(1)','(0)(1)(2)(3)'],2:['(0,0)(1,1)','(0,0)(1,1)(1,1)','(0,0)(1,1)(2,1)','(0,0)(1,1)(2,2)'],3:['(0,0,0)(1,1,1)','(0,0,0)(1,1,1)(2,1,1)','(0,0,0)(1,1,1)(2,2,0)','(0,0,0)(1,1,1)(2,2,2)']}
+const sizes = {1:['ε₀','All matrices with one row together have this size, the ordinal of Peano arithmetic. So do Carlson’s patterns of order 1 without addition.'],
+2:['|Π¹₁-CA₀|','All standard matrices with two rows together have this size. So do Carlson’s patterns of order 1 with addition, and those of order 2 without.'],
+3:['|Π¹₂-CA₀|','All standard matrices with three rows together have this size. The project’s main theorem: it is exactly the length of the core of R₂⁺, Carlson’s order 2 with addition.']}
+let M, rowsN = 3, past = [], startText, timer
+function setMatrix(m) { stop(); M = m; past = []; if (m.length) rowsN = m[0].length; startText = R.showMatrix(m); drawMat() }
+function drawMat() {
+  const box = $('mat'), n = M.length, W0 = box.clientWidth, gap = n ? Math.max(20,Math.min(96,(W0-60)/Math.max(n,1))) : 0, W = Math.max(W0,n*gap+30), y = 170, x = i => 34+i*gap, S = []
+  if (n) {
+    const {P,m,r} = R.badPart(M), last = n-1
+    if (m >= 0) S.push(`<rect x="${x(r)-gap*.42}" y="16" width="${(last-r)*gap-gap*.04}" height="${168+rowsN*20}" rx="8" fill="var(--tint)"/>`)
+    P.forEach((p,k) => p.forEach((q,j) => { if (q >= 0) S.push(arc(x(q),x(j),y-2,Math.min(112,20+(x(j)-x(q))*.36)+k*11-(rowsN > 1 ? 6 : 0),`stroke="var(--r${k+1})" stroke-width="${n > 30 ? 2.5 : 4.5}" stroke-linecap="round"`)) }))
+    M.forEach((c,j) => {
+      S.push(`<circle cx="${x(j)}" cy="${y}" r="${gap < 28 ? 6 : 9}" fill="${j === last ? 'var(--bg)' : 'var(--ink)'}" stroke="${j === last ? 'var(--r2)' : 'var(--ink)'}" stroke-width="3" ${j === last ? 'stroke-dasharray="4 3"' : ''}/>`)
+      c.forEach((v,k) => S.push(`<text x="${x(j)}" y="${y+30+k*20}" text-anchor="middle" font-size="15" font-weight="650" style="fill:var(--r${k+1})">${v}</text>`))
+    })
+    if (gap > 60) S.push(`<text x="${x(last)}" y="${y+34+rowsN*20}" text-anchor="middle" font-size="14" style="fill:var(--r2)">removed</text>`)
+    if (m >= 0 && gap*(last-r) > 80) S.push(`<text x="${x(r)-gap*.42+10}" y="${y+34+rowsN*20}" font-size="14" style="fill:var(--soft)">repeated</text>`)
+  } else S.push(`<text x="34" y="100" font-size="24" font-weight="800">Nothing left. It ended after ${past.length} steps.</text>`)
+  box.innerHTML = `<svg width="${W}" height="${y+42+rowsN*20}" viewBox="0 0 ${W} ${y+42+rowsN*20}">${S.join('')}</svg>`
+  $('key').innerHTML = [1,2,3].slice(0,rowsN).map(k => `<span class="k${k}">Row ${k}: arcs for ≤${'₁₂₃'[k-1]}</span>`).join('')
+  $('rowsN').innerHTML = '<span class="lab">Rows</span>'+[1,2,3].map(k => `<button data-v="${k}" aria-pressed="${k === rowsN}">${['One','Two','Three'][k-1]}</button>`).join('')
+  $('presets').innerHTML = '<span class="lab">Start with</span>'+starts[rowsN].map(s => `<button class="mono" data-v="${s}" aria-pressed="${s === startText}">${s}</button>`).join('')
+  $('step').disabled = $('play').disabled = !n; $('undo').disabled = !past.length
+  $('mstat').textContent = `${past.length} ${past.length === 1 ? 'step' : 'steps'}, ${n} ${n === 1 ? 'point' : 'points'}`
+  const all = [...past.map(p => p.length),n].slice(-48), top = Math.max(...all,1)
+  $('hist').innerHTML = all.map(v => `<i style="height:${v/top*100}%"></i>`).join('')
+  if (document.activeElement !== $('matIn')) $('matIn').value = R.showMatrix(M)
+  let h = `<span class="lab">Size of all matrices with ${['one row','two rows','three rows'][rowsN-1]}</span><b class="big">${sizes[rowsN][0]}</b><p style="margin:0">${sizes[rowsN][1]}</p>`
+  if (rowsN === 1) {
+    const f = E.parse(R.toForest(M),200), g = E.weight(f)
+    h = `<span class="lab">Ordinal of this pattern</span><b class="big">${rich(g)}</b><p>${n ? `Its lowest copy among the ordinals above 0 ends at ${rich(E.principal(g))}.` : 'The countdown has reached 0.'} ${past.length ? `One step earlier the ordinal was ${rich(E.weight(E.parse(R.toForest(past.at(-1)),200)))}.` : ''}</p>`+h
+    $('tape').textContent = n <= 16 ? E.forest(R.toForest(M)).tape : 'Shown for up to 16 points.'
+  }
+  $('tapeBox').hidden = rowsN !== 1
+  $('reach').innerHTML = h
+  drawMove()
+}
+function step() {
+  if (!M.length) return stop()
+  const q = R.expand(M,+$('reps').value)
+  if (q.length > 160) { stop(); $('mstat').textContent = 'The next list has more than 160 points. It would still end; this page stops here.'; return }
+  past.push(M); M = q; drawMat()
+}
+function stop() { clearInterval(timer); timer = 0; $('play').textContent = 'Run' }
+$('step').addEventListener('click',() => { stop(); step() })
+$('play').addEventListener('click',() => { if (timer) return stop(); $('play').textContent = 'Stop'; step(); timer = setInterval(() => { step(); if (!M.length) stop() },450) })
+$('undo').addEventListener('click',() => { stop(); if (past.length) { M = past.pop(); drawMat() } })
+press($('rowsN'),v => { rowsN = +v; setMatrix(R.parseMatrix(starts[v][v === '1' ? 0 : 2])); $('rowsN').querySelector(`[data-v="${v}"]`).focus() })
+press($('presets'),v => keep('presets',() => { $('matErr').textContent = ''; setMatrix(R.parseMatrix(v)) }))
+$('matGo').addEventListener('click',() => attempt('matErr',() => setMatrix(R.parseMatrix($('matIn').value)))); enter('matIn','matGo')
+
+// ---------- Laver ----------
+const L = {N:6,x:1,ast:E.parseWord('j'),name:'j'}
+const ramp = [[24,52,166],[214,78,48],[255,240,214]]
+function drawTable() {
+  const t = R.laver(L.N), c = $('tab'); c.width = c.height = t.n
+  const g = c.getContext('2d'), im = g.createImageData(t.n,t.n)
+  for (let a=1,p=0;a<=t.n;a++) for (let b=1;b<=t.n;b++,p+=4) {
+    const v = (t.at(a,b)-1)/(t.n-1)*2, i = Math.min(1,Math.floor(v)), f = v-i
+    for (let k=0;k<3;k++) im.data[p+k] = ramp[i][k]+(ramp[i+1][k]-ramp[i][k])*f
+    im.data[p+3] = 255
+  }
+  g.putImageData(im,0,0)
+  $('Nout').textContent = `N = ${L.N}: ${t.n} × ${t.n}`; $('N').value = L.N
+}
+function drawMove() {
+  const N = L.N, n = 2**N
+  L.x = L.ast ? R.word(L.ast,N) : Math.min(L.x,n)
+  $('cur').style.top = (L.x-1)/n*100+'%'; $('cur').style.height = 100/n+'%'
+  const h = R.marks(N,L.x), k = h.findLastIndex(v => v < N), box = $('move')
+  $('moveT').textContent = L.name ? `What the word ${L.name} moves (row ${L.x})` : `What row ${L.x} moves`
+  const code = M && rowsN === 1 && M.length && M.length <= 7 ? R.toForest(M) : '((()))', f = E.forest(code), pw = f.nodes.length*13+16
+  const W = Math.max(box.clientWidth,420), g = Math.min(50,(W-pw-70)/N), x = i => 24+i*g, a = 76, b = 176, S = []
+  h.forEach((v,i) => { if (v < N) S.push(`<path d="M${x(i)} ${a+13}C${x(i)} ${(a+b)/2} ${x(v)} ${(a+b)/2} ${x(v)} ${b-15}" fill="none" stroke="${v === i ? 'var(--soft)' : 'var(--r1)'}" stroke-width="${v === i ? 2 : 4}"/>`) })
+  for (let i=0;i<N;i++) {
+    const hit = h.includes(i)
+    S.push(`<circle cx="${x(i)}" cy="${a}" r="13" fill="var(--bg)" stroke="var(--ink)" stroke-width="2" opacity="${i <= k ? 1 : .35}"/><text x="${x(i)}" y="${a+5}" text-anchor="middle" font-size="14" font-weight="700" opacity="${i <= k ? 1 : .5}">${i}</text>`,
+    `<circle cx="${x(i)}" cy="${b}" r="13" fill="${hit ? 'var(--r1)' : 'var(--bg)'}" stroke="${hit ? 'var(--r1)' : 'var(--ink)'}" stroke-width="2" opacity="${hit ? 1 : .35}"/><text x="${x(i)}" y="${b+5}" text-anchor="middle" font-size="14" font-weight="700" ${hit ? 'style="fill:var(--bg)"' : 'opacity=".5"'}>${i}</text>`)
+  }
+  const near = k >= 0 && h[k] < N ? E.transport(f,{k,h:h.slice(0,k+1),clear:true},true) : null
+  if (near) {
+    const at = i => Math.min(Math.max(x(i)+g/2,pw/2+3),W-pw/2-3)
+    const block = (c,cy) => `<rect x="${c-pw/2}" y="${cy-15}" width="${pw}" height="30" rx="15" fill="var(--bg)" stroke="var(--r2)" stroke-width="2.5"/>`+f.nodes.map(q => { const o = c-pw/2+14.5; return (q.parent !== null ? arc(o+q.parent*13,o+q.i*13,cy+6,7+(q.i-q.parent)*3,'stroke="var(--r2)" stroke-width="2"') : '')+`<circle cx="${o+q.i*13}" cy="${cy+6}" r="3.5" fill="var(--r2)"/>` }).join('')
+    const p = at(k), q = at(h[k]), css = 'fill="none" stroke="var(--r2)" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"'
+    S.push(`<path d="M${p} 40V${a}C${p} ${(a+b)/2} ${q} ${(a+b)/2} ${q} ${b}V212" ${css}/>`,block(p,24),block(q,228))
+  }
+  box.innerHTML = `<svg width="${W}" height="248" viewBox="0 0 ${W} 248" role="img" aria-label="Marks ${h.map((v,i) => v < N ? i+' to '+v : i+' to beyond').join(', ')}">${S.join('')}</svg>`
+  $('moveNote').textContent = (k < N-1 ? `Mark i goes to the number of times 2 divides the product in column 2ⁱ. A table of this size cannot tell where the marks from ${k+1} on go. ` : '')+(near ? `A pattern of resemblance placed right after mark ${k} is carried along, to just after mark ${h[k]}. All ${near.ordered} pairs of points keep their relations.` : '')
+  $('words').innerHTML = ['j','j·j','j·(j·j)','(j·j)·j'].map(w => `<button class="mono" data-v="${w}" aria-pressed="${L.name === w}">${w}</button>`).join('')
+}
+$('N').addEventListener('input',e => { L.N = +e.target.value; drawTable(); drawMove() })
+$('tab').addEventListener('click',e => { const r = $('tab').getBoundingClientRect(); L.ast = null; L.name = ''; L.x = Math.min(2**L.N,Math.max(1,Math.ceil((e.clientY-r.top)/r.height*2**L.N))); drawMove() })
+const setWord = s => attempt('wordErr',() => { L.ast = E.parseWord(s); L.name = E.formatWord(L.ast); $('word').value = L.name; drawMove() })
+press($('words'),v => keep('words',() => setWord(v)))
+$('wordGo').addEventListener('click',() => setWord($('word').value)); enter('word','wordGo')
+$('per').innerHTML = Array.from({length:11},(_,n) => { const p = R.period(n,1); return `<div>${p}<i style="height:${p/32*78}%"></i><span>${n}</span></div>` }).join('')+'<div class="far">32<i style="height:78%"></i><span>?</span></div>'
+
+setAlpha(E.parseOrdinal('w^w'),true); setMatrix(R.parseMatrix(starts[3][2])); $('reps').value = '2'; step(); step(); drawTable(); drawMove()
+let w = innerWidth, tm; addEventListener('resize',() => { if (w === innerWidth) return; w = innerWidth; clearTimeout(tm); tm = setTimeout(() => { drawLine(); drawMat() },80) })
+}
+</script>
+</body></html>
