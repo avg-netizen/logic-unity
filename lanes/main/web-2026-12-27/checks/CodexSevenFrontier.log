@@ -1,0 +1,33 @@
+'LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.LinkFrame.ThirdEntry.Inlet.Seven.pair_run' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.LinkFrame.ThirdEntry.Inlet.Seven.delayed_root' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.LinkFrame.ThirdEntry.Inlet.Seven.replay_bundle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.LinkFrame.ThirdEntry.Inlet.Seven.replay_sealed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.LinkFrame.ThirdEntry.Inlet.Seven.seven_of_live' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.LinkFrame.ThirdEntry.Inlet.Seven.all_of_live' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.LinkFrame.ThirdEntry.Inlet.Seven.capped_runs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.LinkFrame.ThirdEntry.Inlet.Seven.capped_closed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.LinkFrame.ThirdEntry.Inlet.Seven.low_terminal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.LinkFrame.ThirdEntry.Inlet.Seven.runs_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.LinkFrame.ThirdEntry.Inlet.Seven.closed_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

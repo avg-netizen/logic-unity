@@ -1,0 +1,6 @@
+'LogicUnity.CrossRepo.CodexRecoverDecJump.cutAt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexRecoverDecJump.strict_of_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexRecoverDecJump.first_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexRecoverDecJump.full_of_pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexRecoverDecJump.jump_of_not_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexRecoverDecJump.alternatives' depends on axioms: [propext, Classical.choice, Quot.sound]

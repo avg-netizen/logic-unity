@@ -1,0 +1,7 @@
+Compiler auxiliary skipped by Lean: LogicUnity.CrossRepo.CodexMatrixDec.pairs._unsafe_rec
+Compiler auxiliary skipped by Lean: LogicUnity.CrossRepo.CofinalRules.Marked.Interior.Iterated.Strand._unsafe_rec
+Compiler auxiliary skipped by Lean: LogicUnity.CrossRepo.CofinalRules.Marked.Interior.Iterated.Tail._unsafe_rec
+Compiler auxiliary skipped by Lean: LogicUnity.CrossRepo.CofinalRules.Marked.Interior.Iterated.Grade._unsafe_rec
+Replaying 24 modules with 37 direct external imports
+Read 1667 distinct constants. Lean skips 4 unsafe or partial entries.
+Kernel replay passed for 1663 constants

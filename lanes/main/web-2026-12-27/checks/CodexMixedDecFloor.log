@@ -1,0 +1,7 @@
+'LogicUnity.CrossRepo.CodexMixedDec.shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexMixedDec.new_floor_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexMixedDec.test_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexMixedDec.exact_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexMixedDec.interior_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexMixedDec.sixth_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexMixedDec.mixed_floor' depends on axioms: [propext, Classical.choice, Quot.sound]

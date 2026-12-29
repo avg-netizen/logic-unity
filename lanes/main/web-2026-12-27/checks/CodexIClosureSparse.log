@@ -1,0 +1,6 @@
+'LogicUnity.CrossRepo.CodexIClosureSparse.marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureSparse.reflects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureSparse.upwards' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureSparse.through' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureSparse.boundedRoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureSparse.two' depends on axioms: [propext, Classical.choice, Quot.sound]

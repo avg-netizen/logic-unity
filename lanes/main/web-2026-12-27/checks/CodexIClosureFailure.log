@@ -1,0 +1,2 @@
+'LogicUnity.CrossRepo.CodexIClosureFailure.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureFailure.classIII' depends on axioms: [propext, Classical.choice, Quot.sound]

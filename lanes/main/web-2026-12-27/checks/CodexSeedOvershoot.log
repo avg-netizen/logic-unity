@@ -1,0 +1,22 @@
+'LogicUnity.CrossRepo.CodexLiveMixed.Overshoot.strict_transport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.CodexLiveMixed.Overshoot.fourteenth_level' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.CodexLiveMixed.Overshoot.strict_fork' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexLiveMixed.Overshoot.eighteenth_level' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.CodexLiveMixed.Overshoot.band_aligned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexLiveMixed.Overshoot.band_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexLiveMixed.Overshoot.seed_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexLiveMixed.Overshoot.mixed_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexLiveMixed.Overshoot.strict_improvement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.CodexLiveMixed.Overshoot.narrow_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexLiveMixed.Overshoot.benchmark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexLiveMixed.Overshoot.fourth_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexLiveMixed.Overshoot.five_hundred' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexLiveMixed.Overshoot.mixed_narrow' depends on axioms: [propext, Classical.choice, Quot.sound]

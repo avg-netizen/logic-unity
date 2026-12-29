@@ -1,0 +1,61 @@
+'LogicUnity.CrossRepo.CofinalRules.Marked.Interior.Iterated.tail_cut' depends on axioms: [propext, choice, Quot.sound]
+'LogicUnity.CrossRepo.CofinalRules.Marked.Interior.Iterated.tail_build' depends on axioms: [propext, choice, Quot.sound]
+'LogicUnity.CrossRepo.CofinalRules.Marked.Interior.Iterated.tail_read' depends on axioms: [propext, choice, Quot.sound]
+'LogicUnity.CrossRepo.CofinalRules.Marked.Interior.Iterated.high_all' depends on axioms: [propext, choice, Quot.sound]
+'LogicUnity.CrossRepo.CofinalRules.Marked.Interior.Iterated.split_all' depends on axioms: [propext, choice, Quot.sound]
+'LogicUnity.CrossRepo.CofinalRules.Marked.Interior.Iterated.available_all' depends on axioms: [propext,
+ choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.CofinalRules.Marked.Interior.Iterated.strand_grade' depends on axioms: [propext,
+ choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.CofinalRules.Marked.Interior.Iterated.tail_demand' depends on axioms: [propext,
+ choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.CofinalRules.Marked.Interior.Iterated.flexible_at' depends on axioms: [propext,
+ choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.CofinalRules.Marked.Interior.Iterated.sealed_cofinal' depends on axioms: [propext,
+ choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.CofinalRules.Marked.Interior.Iterated.all_reduction' depends on axioms: [propext,
+ choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.CofinalRules.Marked.Interior.Iterated.grade_iff' depends on axioms: [propext, choice, Quot.sound]
+'LogicUnity.CrossRepo.CofinalRules.Marked.Interior.Iterated.depth_iff' depends on axioms: [propext, choice, Quot.sound]
+'LogicUnity.CrossRepo.CofinalRules.Marked.Interior.Iterated.bad_omega' depends on axioms: [propext, choice, Quot.sound]
+'LogicUnity.CrossRepo.CofinalRules.Marked.Interior.Iterated.strict' depends on axioms: [propext, choice, Quot.sound]
+'LogicUnity.CrossRepo.CofinalRules.Marked.Interior.Iterated.below_omega' depends on axioms: [propext,
+ choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.CofinalRules.Marked.Interior.Iterated.longer' depends on axioms: [propext, choice, Quot.sound]
+'LogicUnity.CrossRepo.CofinalRules.Marked.Interior.Iterated.omega_interval' depends on axioms: [propext,
+ choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.CofinalRules.Marked.Interior.Iterated.through_omega' depends on axioms: [propext,
+ choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.CofinalRules.Marked.Interior.Iterated.omega_agreement' depends on axioms: [propext,
+ choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.CofinalRules.Marked.Interior.Iterated.omega_height' depends on axioms: [propext,
+ choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.CofinalRules.Marked.Interior.Iterated.finite_reduction' depends on axioms: [propext,
+ choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.CofinalRules.Marked.Interior.Iterated.obstacle_short' depends on axioms: [propext,
+ choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.CofinalRules.Marked.Interior.Iterated.omega_iff' depends on axioms: [propext, choice, Quot.sound]
+'LogicUnity.CrossRepo.CofinalRules.Marked.Interior.Iterated.first_obstacle' depends on axioms: [propext,
+ choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.CofinalRules.Marked.Interior.Iterated.pair_eq' depends on axioms: [propext, choice, Quot.sound]
+'LogicUnity.CrossRepo.CofinalRules.Marked.Interior.Iterated.omega_collision' depends on axioms: [propext,
+ choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.CofinalRules.Marked.Interior.Iterated.omega_closed' depends on axioms: [propext,
+ choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.CofinalRules.Marked.Interior.Iterated.omega_lub' depends on axioms: [propext, choice, Quot.sound]

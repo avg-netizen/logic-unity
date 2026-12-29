@@ -1,0 +1,6 @@
+'LogicUnity.CrossRepo.CodexEClosure.Base.offset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexEClosure.Base.guard_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexEClosure.Base.down_guard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexEClosure.Base.up_guard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexEClosure.gap_absorbs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexEClosure.gap_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

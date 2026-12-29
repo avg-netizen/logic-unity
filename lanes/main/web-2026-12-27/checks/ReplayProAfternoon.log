@@ -1,0 +1,3 @@
+Replaying 4 modules with 12 direct external imports
+Read 783 distinct constants. Lean skips 0 unsafe or partial entries.
+Kernel replay passed for 783 constants

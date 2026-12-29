@@ -1,0 +1,4 @@
+'LogicUnity.CrossRepo.CodexIClosureWide.afterOmega' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureWide.earlyWide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureWide.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureWide.closed' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,8 @@
+'LogicUnity.CrossRepo.CodexIClosureGate.root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureGate.spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureGate.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureGate.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureGate.through' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureGate.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureGate.through_zeta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureGate.single_zeta' depends on axioms: [propext, Classical.choice, Quot.sound]

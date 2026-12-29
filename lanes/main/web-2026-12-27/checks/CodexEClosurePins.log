@@ -1,0 +1,50 @@
+'LogicUnity.CrossRepo.CodexEClosure.short_guard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexEClosure.short_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexEClosure.short_reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexEClosure.UnblockedRoot.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexEClosure.UnblockedRoot.high_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexEClosure.UnblockedRoot.flat_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexEClosure.UnblockedRoot.same_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexEClosure.UnblockedRoot.prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexEClosure.UnblockedRoot.prefix_extend' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.CodexEClosure.UnblockedRoot.marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexEClosure.UnblockedRoot.direct_of_marker' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.CodexEClosure.UnblockedRoot.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexEClosure.unit_raise_of_reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexEClosure.unit_raise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexEClosure.UnblockedRoot.double_free' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.CodexEClosure.UnblockedRoot.guarded_square' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.CodexEClosure.UnblockedRoot.beyond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexEClosure.UnblockedRoot.second_pin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexEClosure.UnblockedRoot.exact_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexEClosure.UnblockedRoot.copy_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexEClosure.UnblockedRoot.no_relative_tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.CodexEClosure.UnblockedRoot.extended_escape' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.CodexEClosure.UnblockedRoot.prefix_of_escape' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.CodexEClosure.UnblockedRoot.extended_prefix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.CodexEClosure.UnblockedRoot.third_tests' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.CodexEClosure.UnblockedRoot.pin_after_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.CodexEClosure.UnblockedRoot.third_pin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexEClosure.UnblockedRoot.reset_below' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

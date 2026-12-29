@@ -1,0 +1,55 @@
+import LogicUnity.CrossRepo.CodexIClosureSummary
+
+/-! Axiom audit of all public theorems in the signed I closure submission. -/
+#print axioms LogicUnity.CrossRepo.CodexIClosureSparse.markedBelow
+#print axioms LogicUnity.CrossRepo.CodexIClosureSparse.marked
+#print axioms LogicUnity.CrossRepo.CodexIClosureSparse.start
+#print axioms LogicUnity.CrossRepo.CodexIClosureSparse.reflects
+#print axioms LogicUnity.CrossRepo.CodexIClosureSparse.upwards
+#print axioms LogicUnity.CrossRepo.CodexIClosureSparse.holds
+#print axioms LogicUnity.CrossRepo.CodexIClosureSparse.through
+#print axioms LogicUnity.CrossRepo.CodexIClosureSparse.boundedRoot
+#print axioms LogicUnity.CrossRepo.CodexIClosureSparse.lower
+#print axioms LogicUnity.CrossRepo.CodexIClosureSparse.two
+#print axioms LogicUnity.CrossRepo.CodexIClosureOne.interval
+#print axioms LogicUnity.CrossRepo.CodexIClosureOne.confined
+#print axioms LogicUnity.CrossRepo.CodexIClosureOne.positive
+#print axioms LogicUnity.CrossRepo.CodexIClosureOne.earlier
+#print axioms LogicUnity.CrossRepo.CodexIClosureOne.closed
+#print axioms LogicUnity.CrossRepo.CodexIClosureSparse.interior
+#print axioms LogicUnity.CrossRepo.CodexIClosureSparse.uncut
+#print axioms LogicUnity.CrossRepo.CodexIClosureSparse.lastPin
+#print axioms LogicUnity.CrossRepo.CodexIClosureSparse.closed
+#print axioms LogicUnity.CrossRepo.CodexIClosureSparse.firstStep
+#print axioms LogicUnity.CrossRepo.CodexIClosureSparse.firstJump
+#print axioms LogicUnity.CrossRepo.CodexIClosureSparse.obstruction
+#print axioms LogicUnity.CrossRepo.CodexIClosureGate.root
+#print axioms LogicUnity.CrossRepo.CodexIClosureGate.spread
+#print axioms LogicUnity.CrossRepo.CodexIClosureGate.pairs
+#print axioms LogicUnity.CrossRepo.CodexIClosureGate.fixed
+#print axioms LogicUnity.CrossRepo.CodexIClosureGate.through
+#print axioms LogicUnity.CrossRepo.CodexIClosureGate.single
+#print axioms LogicUnity.CrossRepo.CodexIClosureGate.through_zeta
+#print axioms LogicUnity.CrossRepo.CodexIClosureGate.single_zeta
+#print axioms LogicUnity.CrossRepo.CodexIClosureMatrix.predecessor
+#print axioms LogicUnity.CrossRepo.CodexIClosureMatrix.sequence
+#print axioms LogicUnity.CrossRepo.CodexIClosureMatrix.head
+#print axioms LogicUnity.CrossRepo.CodexIClosureMatrix.ancestors
+#print axioms LogicUnity.CrossRepo.CodexIClosureMatrix.extracted
+#print axioms LogicUnity.CrossRepo.CodexIClosureMatrix.early
+#print axioms LogicUnity.CrossRepo.CodexIClosureMatrix.late
+#print axioms LogicUnity.CrossRepo.CodexIClosureMatrix.cofinal
+#print axioms LogicUnity.CrossRepo.CodexIClosureMatrix.reflects
+#print axioms LogicUnity.CrossRepo.CodexIClosureMatrix.closed
+#print axioms LogicUnity.CrossRepo.CodexIClosureFailure.cost
+#print axioms LogicUnity.CrossRepo.CodexIClosureFailure.classIII
+#print axioms LogicUnity.CrossRepo.CodexIClosureWide.afterOmega
+#print axioms LogicUnity.CrossRepo.CodexIClosureWide.earlyWide
+#print axioms LogicUnity.CrossRepo.CodexIClosureWide.cost
+#print axioms LogicUnity.CrossRepo.CodexIClosureWide.closed
+#print axioms LogicUnity.CrossRepo.CodexIClosureIteration.step
+#print axioms LogicUnity.CrossRepo.CodexIClosureIteration.firstLimit
+#print axioms LogicUnity.CrossRepo.CodexIClosureIteration.finite
+#print axioms LogicUnity.CrossRepo.CodexIClosure.obstructions
+#print axioms LogicUnity.CrossRepo.CodexIClosure.closed
+

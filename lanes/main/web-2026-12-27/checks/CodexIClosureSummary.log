@@ -1,0 +1,2 @@
+'LogicUnity.CrossRepo.CodexIClosure.obstructions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosure.closed' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,5 @@
+'LogicUnity.CrossRepo.CodexIClosureMatrix.ancestors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureMatrix.early' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureMatrix.late' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureMatrix.reflects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureMatrix.closed' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,134 @@
+/var/tmp/codex-icheck.u7QeOIg0
+Sun Dec 27 05:02:14 AM CST 2026
+FILE=CodexIClosureSparse
+d47af7b3baa7fc5921204fd46aff964953b30574949f75d4aa1b83ce591fc130  CodexIClosureSparse.lean
+'LogicUnity.CrossRepo.CodexIClosureSparse.marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureSparse.reflects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureSparse.upwards' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureSparse.through' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureSparse.boundedRoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureSparse.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+LeanExit=0
+FILE=CodexIClosureOne
+651c9be89f46287a56e37302c07456c5d7da548218e54905cf71a6d16b77a116  CodexIClosureOne.lean
+lean-slot: waiting for a free slot (7s so far, 19 GB available); this run starts by itself, do not start it again
+'LogicUnity.CrossRepo.CodexIClosureOne.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+LeanExit=0
+FILE=CodexIClosureOneTail
+94bcdf0600eff115f9249df1e3e250e2740508ba0458e42cf29fd87acef0e9d5  CodexIClosureOneTail.lean
+lean-slot: waiting for a free slot (0s so far, 19 GB available); this run starts by itself, do not start it again
+'LogicUnity.CrossRepo.CodexIClosureOne.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+LeanExit=0
+FILE=CodexIClosureResult
+7fb43ca83ca9140a2b48f6a48ec0762218f06b7660f74e66b21b6198113e4e4b  CodexIClosureResult.lean
+'LogicUnity.CrossRepo.CodexIClosureSparse.firstStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureSparse.firstJump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureSparse.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureSparse.lastPin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureSparse.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureSparse.uncut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureSparse.interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+LeanExit=0
+FILE=CodexIClosureGate
+bc305d48c380fac4e741ad3d8b4aadaefe1fbedd922fe5824c364a6ffc5ec8da  CodexIClosureGate.lean
+'LogicUnity.CrossRepo.CodexIClosureGate.root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureGate.spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureGate.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureGate.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureGate.through' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureGate.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureGate.through_zeta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureGate.single_zeta' depends on axioms: [propext, Classical.choice, Quot.sound]
+LeanExit=0
+FILE=CodexIClosureMatrix
+2913d7fe1fef58fa7e304720ecc51d51faa5ae7ef6dcf074c0c4faddf57eb650  CodexIClosureMatrix.lean
+'LogicUnity.CrossRepo.CodexIClosureMatrix.ancestors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureMatrix.early' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureMatrix.late' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureMatrix.reflects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureMatrix.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+LeanExit=0
+FILE=CodexIClosureFailure
+bc433deb54efeb44653021edc24654b9630d4b3dc8abcce447ed5e98348cdcf8  CodexIClosureFailure.lean
+'LogicUnity.CrossRepo.CodexIClosureFailure.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureFailure.classIII' depends on axioms: [propext, Classical.choice, Quot.sound]
+LeanExit=0
+Sun Dec 27 05:08:30 AM CST 2026
+ALL_OK
+FILE=CodexIClosureWide
+c5232b3c0e2a0b2e524d68eaa26e79f3f0d9f969b1a35cfca7e9d721c9a41f12  CodexIClosureWide.lean
+'LogicUnity.CrossRepo.CodexIClosureWide.afterOmega' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureWide.earlyWide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureWide.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureWide.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+LeanExit=0
+FILE=CodexIClosureIteration
+50f4097db32ddd9cb3170c76158b82a344b2737f7e3e819450bbd5678358220d  CodexIClosureIteration.lean
+'LogicUnity.CrossRepo.CodexIClosureIteration.firstLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureIteration.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+LeanExit=0
+Sun Dec 27 05:09:43 AM CST 2026
+ALL_OK
+FILE=CodexIClosureSummary
+ddcb79c5e3119db2b7a6ec26a22f1246c4fbc7e67c72c3f8e8a802425c17dd14  CodexIClosureSummary.lean
+'LogicUnity.CrossRepo.CodexIClosure.obstructions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosure.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+LeanExit=0
+Sun Dec 27 05:11:08 AM CST 2026
+ALL_OK
+FILE=CodexIClosureAudit
+e014d5024bfc3d7f2cfecb59d9c5c91b6921c924722837892e457ae8a2eb73d9  CodexIClosureAudit.lean
+'LogicUnity.CrossRepo.CodexIClosureSparse.markedBelow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureSparse.marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureSparse.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureSparse.reflects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureSparse.upwards' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureSparse.holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureSparse.through' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureSparse.boundedRoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureSparse.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureSparse.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureOne.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureOne.confined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureOne.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureOne.earlier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureOne.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureSparse.interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureSparse.uncut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureSparse.lastPin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureSparse.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureSparse.firstStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureSparse.firstJump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureSparse.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureGate.root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureGate.spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureGate.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureGate.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureGate.through' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureGate.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureGate.through_zeta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureGate.single_zeta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureMatrix.predecessor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureMatrix.sequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureMatrix.head' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureMatrix.ancestors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureMatrix.extracted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureMatrix.early' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureMatrix.late' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureMatrix.cofinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureMatrix.reflects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureMatrix.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureFailure.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureFailure.classIII' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureWide.afterOmega' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureWide.earlyWide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureWide.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureWide.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureIteration.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureIteration.firstLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosureIteration.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosure.obstructions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexIClosure.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+LeanExit=0
+Sun Dec 27 05:11:30 AM CST 2026
+ALL_OK

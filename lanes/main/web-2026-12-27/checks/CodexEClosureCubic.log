@@ -1,0 +1,40 @@
+'LogicUnity.CrossRepo.CodexEClosure.UnblockedRoot.square_test' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.CodexEClosure.UnblockedRoot.second_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.CodexEClosure.UnblockedRoot.blocks2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexEClosure.UnblockedRoot.repeat_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.CodexEClosure.UnblockedRoot.repeat_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.CodexEClosure.UnblockedRoot.repeat_block' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.CodexEClosure.UnblockedRoot.iter_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexEClosure.UnblockedRoot.iter_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexEClosure.UnblockedRoot.iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexEClosure.UnblockedRoot.repeat_step' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.CodexEClosure.UnblockedRoot.square_roofs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.CodexEClosure.UnblockedRoot.cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexEClosure.UnblockedRoot.first_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.CodexEClosure.UnblockedRoot.cubic_tests' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.CodexEClosure.UnblockedRoot.ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexEClosure.UnblockedRoot.cube_escape' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.CodexEClosure.UnblockedRoot.cube_prefix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.CodexEClosure.UnblockedRoot.limit_pin' depends on axioms: [propext, Classical.choice, Quot.sound]

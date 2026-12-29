@@ -1,0 +1,25 @@
+LogicUnity/CrossRepo/CodexMatrixDecHeight.lean:194:6: warning: This simp argument is unused:
+  List.map_map
+
+Hint: Omit it from the simp argument list.
+  simp only [List.cons_append, List.map_cons, fix, List.cons.injEq, D, L̵i̵s̵t̵.̵m̵a̵p̵_̵m̵a̵p̵,̵ ̵List.map_replicate]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+LogicUnity/CrossRepo/CodexMatrixDecHeight.lean:194:20: warning: This simp argument is unused:
+  List.map_replicate
+
+Hint: Omit it from the simp argument list.
+  simp only [List.cons_append, List.map_cons, fix, List.cons.injEq, D, L̵i̵s̵t̵.̵m̵a̵p̵_̵m̵a̵p̵,̵ ̵L̵i̵s̵t̵.̵m̵a̵p̵_̵r̵e̵p̵l̵i̵c̵a̵t̵e̵]̵L̲i̲s̲t̲.̲m̲a̲p̲_̲m̲a̲p̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'LogicUnity.CrossRepo.CodexMatrixDec.pairs_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexMatrixDec.pairs_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexMatrixDec.height_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexMatrixDec.sharp_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexMatrixDec.strict_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexMatrixDec.width_cofinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexMatrixDec.stable_tape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexMatrixDec.stable_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexMatrixDec.stable_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexMatrixDec.exact_layout_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CodexMatrixDec.witness_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
